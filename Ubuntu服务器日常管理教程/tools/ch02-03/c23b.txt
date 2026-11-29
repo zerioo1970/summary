@@ -1,0 +1,25 @@
+cd ~/practice
+cat -n site/logs/access.log
+head -n 3 site/logs/access.log
+tail -n 2 site/logs/access.log
+wc -l site/logs/access.log
+wc site/logs/access.log
+grep 404 site/logs/access.log
+grep -n 404 site/logs/access.log
+grep -c 404 site/logs/access.log
+grep api site/logs/access.log
+grep -i api site/logs/access.log
+grep -v '" 200 ' site/logs/access.log
+grep 10.0.0.5 site/logs/access.log
+grep -w 10 site/logs/access.log
+grep nosuchword site/logs/access.log
+grep GET /api site/logs/access.log
+grep 'GET /api' site/logs/access.log
+grep -i 'get /api' site/logs/access.log
+grep 404 site/logs/access.log | grep -c 192.168.1.23
+cd site/html
+find ~/practice -name *.html
+find ~/practice -name '*.html' -newer ~/practice/keep.txt
+cd ~/practice
+(for i in 1 2 3; do sleep 1; echo "192.168.1.88 - - [29/Nov/2026:12:30:0$i +0800] \"GET /new$i HTTP/1.1\" 200 10" >> site/logs/access.log; done) & timeout 5 tail -n 2 -f site/logs/access.log
+tail -n 3 site/logs/access.log
