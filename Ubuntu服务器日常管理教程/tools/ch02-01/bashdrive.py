@@ -1,6 +1,8 @@
 # interactive bash driver: python3 tty.py steps.json outdir ; screen snapshots as txt
 import os,pty,sys,json,time,select,fcntl,termios,struct
 sys.path.insert(0,'/projects/sandbox/.tools/pylib'); import pyte
+_sgr=pyte.Screen.select_graphic_rendition
+pyte.Screen.select_graphic_rendition=lambda self,*a,**k: _sgr(self,*a) if not k.get('private') else None
 COLS,ROWS=int(os.environ.get('COLS',90)),int(os.environ.get('ROWS',24))
 steps=json.load(open(sys.argv[1])); out=sys.argv[2]; os.makedirs(out,exist_ok=True)
 scr=pyte.Screen(COLS,ROWS); st=pyte.ByteStream(scr)
@@ -18,11 +20,15 @@ def pump(t):
             except OSError: return
 pump(2)
 for s in steps:
+    if 'raw' in s:
+        os.write(fd,s['raw'].encode()); pump(0.2)
     if 'k' in s:
         for ch in s['k']:
             os.write(fd,ch.encode()); pump(s.get('gap',0.05))
     pump(s.get('w',0.8))
     if 'shot' in s:
-        open(f"{out}/{s['shot']}.txt",'w').write("\n".join(l.rstrip() for l in scr.display).rstrip()+"\n")
+        lines=[l.rstrip() for l in scr.display]
+        if s.get('cur'): lines[scr.cursor.y]=lines[scr.cursor.y]+'    <<< cursor col %d'%scr.cursor.x
+        open(f"{out}/{s['shot']}.txt",'w').write("\n".join(lines).rstrip()+"\n")
     if s.get('clear'): os.write(fd,b'\x0c'); pump(0.5)
 os.kill(pid,9)
