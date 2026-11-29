@@ -46,11 +46,15 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 
 **根文件系统的符号链接修复（2026-11-28）**：用 7-Zip 解 squashfs 时，指向绝对路径的符号链接（如 `/usr/bin/which -> /etc/alternatives/which`）没有解出来，u2604 少了 536 个、w2604 少了 266 个（第 1-2 章补 `awk` 就是这个原因）。修复方法：在 r2404 里装 `squashfs-tools`、`liblzo2-2`，`unsquashfs -lls` 列出两层 squashfs 的全部符号链接，把缺的逐个建上。重建环境时直接用 `unsquashfs` 解包即可避免。
 
-## 6. PowerShell 输出
+## 6. 第 2-2 章起：按"会话"实测一串命令
+
+`ch02-02/sess.sh 命令清单.txt`：以 ubuntu 用户逐行执行清单里的命令，每行前面打印 `ubuntu@web01:当前目录$ 命令`，后面是输出和退出码；时区设为 Asia/Shanghai。用 `script -qc "wr.sh su - ubuntu -c 'bash /opt/t/sess.sh 清单'"` 运行，让 `ls` 以终端模式按列输出。输出经 `expand` 展开制表符，去掉测试环境特有的权限末尾 `+`（ACL 标记）。`cd` 的报错前缀按交互式登录 shell 写成 `-bash:`（用 `bashdrive.py` 核实）。
+
+## 7. PowerShell 输出
 
 `Get-FileHash` 等命令用 Linux 版 PowerShell 7.7.0（GitHub 发布页的 `linux-x64.tar.gz`）对真实 ISO 文件执行；Windows 上的路径写法按 Windows 改写。
 
-## 7. 测试环境做不到、正文标注 ⚠ 未实机验证 的内容
+## 8. 测试环境做不到、正文标注 ⚠ 未实机验证 的内容
 
 - VMware Workstation 的界面和菜单；
 - 安装进度、重启、控制台登录和欢迎信息；

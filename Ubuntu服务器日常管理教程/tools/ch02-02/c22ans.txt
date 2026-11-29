@@ -1,0 +1,16 @@
+cd ~/practice
+mkdir -p shop/html/images shop/logs
+echo '<h1>Shop</h1>' > shop/html/index.html
+cp -a shop backup/shop-20261129
+mv shop/html/index.html shop/html/home.html
+ls -R shop
+cat backup/shop-20261129/html/index.html
+ls -l shop/html/home.html backup/shop-20261129/html/index.html
+touch 1.tmp 2.tmp 3.tmp keep.txt
+echo rm *.tmp
+rm *.tmp
+pwd
+ls shop
+rm -r shop
+ls
+ls -R ~/practice

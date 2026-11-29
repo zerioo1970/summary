@@ -1,0 +1,115 @@
+# A navigate
+cd ~
+pwd
+cd /etc
+pwd
+cd ssh
+pwd
+cd ..
+pwd
+cd ../var/log
+pwd
+cd -
+cd
+pwd
+cd /var/log
+cd ~
+pwd
+cd /etc/nosuch
+cd /etc/hostname
+cd Desktop
+# B mkdir
+mkdir practice
+cd practice
+pwd
+mkdir site/html
+mkdir -p site/html site/logs backup
+ls
+ls -F
+mkdir backup
+# C touch & content
+touch site/html/index.html site/html/about.html site/logs/access.log
+echo '<h1>Hello</h1>' > site/html/index.html
+ls site/html
+ls -l site/html
+cat site/html/index.html
+ls -R
+ls -la
+ls -lh site/html
+# D cp
+cp site/html/index.html site/html/index.html.bak
+ls site/html
+cp site/html/index.html backup/
+ls -l backup
+cp site backup/
+cp -r site backup/site-copy
+ls -R backup
+touch -d '2026-01-01 08:00' site/html/about.html
+ls -l site/html/about.html
+cp -r site backup/site-r
+cp -a site backup/site-a
+ls -l backup/site-r/html/about.html backup/site-a/html/about.html
+echo 'version 2' > site/html/index.html
+cp site/html/index.html backup/index.html
+cat backup/index.html
+echo n | cp -i site/html/about.html backup/index.html
+cat backup/index.html
+# E mv
+mv site/html/about.html site/html/about-us.html
+ls site/html
+mv site/html/index.html.bak backup/
+ls backup
+mv backup/site-copy backup/site-20261128
+ls backup
+echo n | mv -i backup/index.html backup/index.html.bak
+mv nosuch.txt backup/
+# F rm
+touch junk.txt
+rm junk.txt
+ls
+rm backup/site-r
+rmdir backup/site-r
+mkdir empty
+rmdir empty
+rm -r backup/site-r
+ls backup
+echo n | rm -i backup/index.html.bak
+ls backup
+echo n | rm -ri backup/site-a
+ls backup
+rm -r backup/site-a
+rm nosuch.txt
+rm -f nosuch.txt
+# G wildcard
+touch a.log b.log c.txt ab.txt .hidden.log
+ls
+ls *.log
+ls -a *.log
+ls ?.txt
+ls ??.txt
+ls [ab].log
+ls *.zip
+echo rm *.log
+rm *.log
+ls -a
+rm c.txt ab.txt .hidden.log
+# H spaces
+touch 'my notes.txt'
+ls
+rm my notes.txt
+rm 'my notes.txt'
+ls
+# I symlink
+ln -s ~/practice/site/html ~/html
+ls -l ~/html
+cd ~/html
+pwd
+pwd -P
+ls
+cd ~
+rm html
+ls ~/practice/site/html
+ln -s /etc/nosuchfile badlink
+ls -l badlink
+cat badlink
+rm badlink
