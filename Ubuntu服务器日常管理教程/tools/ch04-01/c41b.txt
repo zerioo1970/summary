@@ -1,0 +1,26 @@
+!cat /usr/lib/systemd/system/nginx.service
+!systemctl is-enabled nginx
+systemctl disable nginx
+!systemctl is-enabled nginx
+systemctl enable nginx
+!systemctl is-enabled nginx
+!systemctl list-unit-files --type=service --no-pager | grep -E 'UNIT|nginx|ssh|cron'
+systemctl mask nginx
+!systemctl is-enabled nginx
+systemctl unmask nginx
+nginx -t
+nginx
+!ps -o user,pid,ppid,cmd -C nginx
+!ss -tlnp | grep -E 'State|:80 '
+!curl -sI http://localhost | head -3
+!curl -s http://localhost | grep title
+!cat /run/nginx.pid
+cp /etc/nginx/sites-available/default /root/default.bak
+sed -i 's/listen 80 default_server;/listen 80 default_server/' /etc/nginx/sites-available/default
+nginx -t
+!echo $?
+cp /root/default.bak /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+nginx -s quit
+!sleep 1; ps -C nginx -o pid,cmd
