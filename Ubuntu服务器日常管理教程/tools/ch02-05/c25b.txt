@@ -1,0 +1,8 @@
+cd ~/practice
+printf 'second\nthird\nfirst\n' > note.txt
+sort note.txt > note.sorted && mv note.sorted note.txt
+cat note.txt
+printf 'b\na\n' > n2.txt
+sort -o n2.txt n2.txt
+cat n2.txt
+rm -f note.txt n2.txt

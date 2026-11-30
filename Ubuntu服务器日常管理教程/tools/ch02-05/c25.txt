@@ -1,0 +1,58 @@
+cd ~/practice
+# A redirect >
+date > now.txt
+cat now.txt
+echo first > note.txt
+echo second > note.txt
+cat note.txt
+echo third >> note.txt
+cat note.txt
+ls site html > list.txt
+cat list.txt
+# B 2>
+ls site nosuchdir
+ls site nosuchdir > out.txt
+cat out.txt
+ls site nosuchdir 2> err.txt
+cat err.txt
+ls site nosuchdir > all.txt 2>&1
+cat all.txt
+ls site nosuchdir 2>/dev/null
+find /etc -name 'sshd_config' 2>/dev/null
+ls site nosuchdir &> all2.txt
+cat all2.txt
+# C pipe
+cat site/logs/access.log | wc -l
+wc -l < site/logs/access.log
+grep '" 404 ' site/logs/access.log | wc -l
+ls /etc | wc -l
+ls /etc | head -5
+# D cut awk
+cut -d ' ' -f 1 site/logs/access.log
+awk '{print $1}' site/logs/access.log
+awk '{print $9}' site/logs/access.log
+awk '{print $1, $7, $9}' site/logs/access.log
+# E sort uniq
+awk '{print $1}' site/logs/access.log | sort
+awk '{print $1}' site/logs/access.log | uniq
+awk '{print $1}' site/logs/access.log | sort | uniq
+awk '{print $1}' site/logs/access.log | sort | uniq -c
+awk '{print $1}' site/logs/access.log | sort | uniq -c | sort -rn
+awk '{print $1}' site/logs/access.log | sort | uniq -c | sort -rn | head -1
+awk '{print $9}' site/logs/access.log | sort | uniq -c | sort -rn
+awk '{print $1}' site/logs/access.log | sort | uniq -c | sort -n
+# F tee
+awk '{print $9}' site/logs/access.log | sort | uniq -c | tee status.txt
+cat status.txt
+# G xargs
+find ~/practice -name '*.txt' -newer site/logs/access.log
+find ~/practice -maxdepth 1 -name '*.txt' | xargs ls -l
+find ~/practice -maxdepth 1 -name '*.txt' | xargs echo rm
+# H traps
+sort note.txt > note.txt
+cat note.txt
+wc -c note.txt
+echo 'x' > /etc/test.txt
+echo hello | wc -l
+rm -f now.txt note.txt list.txt out.txt err.txt all.txt all2.txt status.txt
+ls
