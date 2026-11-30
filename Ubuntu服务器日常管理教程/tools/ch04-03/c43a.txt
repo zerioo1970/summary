@@ -1,0 +1,28 @@
+!TZ=Asia/Shanghai systemd-analyze calendar '*-*-* 02:30:00'
+!TZ=Asia/Shanghai systemd-analyze calendar --iterations=3 'Mon..Fri 18:00'
+!TZ=Asia/Shanghai systemd-analyze calendar --iterations=3 '*:0/5'
+!TZ=Asia/Shanghai systemd-analyze calendar daily
+!TZ=Asia/Shanghai systemd-analyze calendar '02:30 every day'
+!TZ=Asia/Shanghai systemd-analyze calendar '*-*-* 2:30'
+install -m 755 /opt/t/app43/site-backup.sh /usr/local/bin/site-backup.sh
+cp /opt/t/app43/site-backup.service /opt/t/app43/site-backup.timer /etc/systemd/system/
+!ls -l /usr/local/bin/site-backup.sh /etc/systemd/system/site-backup.*
+!systemd-analyze verify /etc/systemd/system/site-backup.timer /etc/systemd/system/site-backup.service 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+/usr/local/bin/site-backup.sh
+!ls -l /var/backups/site/
+!tar -tzf /var/backups/site/shop-*.tar.gz | head -5
+!for i in 1 2 3 4 5 6 7 8; do sleep 1; /usr/local/bin/site-backup.sh; done | tail -3
+!ls /var/backups/site/ | wc -l
+systemctl enable site-backup.timer
+!systemctl is-enabled site-backup.timer site-backup.service
+sed -i 's/OnCalendar=\*-\*-\* 02:30:00/OnCalendar=*-*-* 25:30:00/' /etc/systemd/system/site-backup.timer
+!systemd-analyze verify /etc/systemd/system/site-backup.timer 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+cp /opt/t/app43/site-backup.timer /etc/systemd/system/
+!grep -v '^#' /etc/cron.d/e2scrub_all
+!run-parts --test /etc/cron.daily
+!printf '#!/bin/sh\necho hi\n' | sudo tee /etc/cron.daily/my-job.sh >/dev/null; sudo chmod +x /etc/cron.daily/my-job.sh
+!run-parts --test /etc/cron.daily
+!mv /etc/cron.daily/my-job.sh /etc/cron.daily/my-job; run-parts --test /etc/cron.daily
+rm /etc/cron.daily/my-job
+!ls /usr/sbin/anacron 2>&1
+!grep -n anacron /etc/crontab
