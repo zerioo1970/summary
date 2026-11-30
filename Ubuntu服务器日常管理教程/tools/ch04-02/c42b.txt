@@ -1,0 +1,3 @@
+!cd /opt/shopapp && (timeout 3 runuser -u shopapp -- python3 app.py &) ; sleep 1; curl -s http://127.0.0.1:8080/; sleep 3
+!cd /opt/shopapp && (set -a && . /etc/shopapp.env && set +a && timeout 3 runuser -u shopapp -- python3 app.py &) ; sleep 1; curl -s http://127.0.0.1:8081/; sleep 3
+!su - ubuntu -c 'python3 /opt/shopapp/app.py'

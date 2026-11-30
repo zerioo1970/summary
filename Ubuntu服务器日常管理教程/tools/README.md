@@ -76,3 +76,5 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 ### 第 4 部分
 
 `ch04-01`：nginx 安装（`c41a.txt`）、`systemctl enable/disable/mask/list-unit-files`（只改文件，不需要 systemd 运行，可实测）、直接运行 `nginx` 测监听、网页、`nginx -t` 报错和端口占用（`c41b/c/d.txt`）。测试环境的 cgroup 根是 `threaded` 类型，systemd 不能作为 PID 1 启动（已尝试 bwrap `--as-pid-1` + cgroup 命名空间，报 `cgroup.procs` 写入 `EOPNOTSUPP`），所以 `start/stop/status/journalctl` 标未实机验证。
+
+`ch04-02`：shopapp 服务。程序要监听端口，宿主机的 8080/8081 已被占用，所以用 `wrn.sh`（`wr.sh` 加 `--unshare-net`，独立网络）运行；以 shopapp 身份手动运行用 `runuser -u shopapp -- sh -c '…'`。`systemd-analyze verify`、`systemctl enable`、`systemd-analyze cat-config` 不需要 systemd 运行，可实测。
