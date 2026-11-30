@@ -60,3 +60,15 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 - 安装进度、重启、控制台登录和欢迎信息；
 - 依赖真实虚拟机的命令输出：`ip`、`lsblk`、`df`、`vgs`、`systemctl`；
 - `sudo` 的密码提示。
+
+### 第 3 部分（3-1 ~ 3-5）
+
+`ch03-01/rsess.sh 命令清单.txt`：以 root 逐行执行清单，每行打印成 `ubuntu@web01:~$ sudo 命令`（以 `!` 开头的行不加 sudo），因为测试环境不允许 sudo 提权（`no new privileges`），脚本里把 `sudo` 定义成直接执行。用 `script -qc "wr.sh bash /opt/t/rsess.sh /opt/t/清单" /dev/null` 运行。输出里测试环境特有的组号 `64321` 换成 `root`，去掉 ACL 标记 `+`，去掉 apt 的进度行、mandb 权限报错、内核和处理器微码提示。
+
+以其他用户身份执行的命令，清单里写 `su - zhangsan -c '…'`、`su -s /bin/bash www-data -c '…'`，正文改写成真机上用的 `sudo -u 用户 …`。
+
+- `ch03-01`：用户和组（`c31.txt` root 部分、`c31u.txt` 用户部分、`t31.json` 交互改密码）
+- `ch03-02`：sudoers 规则和 `visudo -c`
+- `ch03-03`：权限（`c33u.txt` 在 ~/practice，`c33r.txt` /srv/www 规划，`c33x.txt` 练习 2 和 `chmod -R` 的坑；`c33u.log`、`c33r.log` 是输出）
+- `ch03-04`：apt（`c34*.txt`；换清华源、nginx.org 源要联网）
+- `ch03-05`：unattended-upgrades（`c35*.txt`）；`c3ans-全部练习.txt` 是第 3 部分全部练习的答案实测

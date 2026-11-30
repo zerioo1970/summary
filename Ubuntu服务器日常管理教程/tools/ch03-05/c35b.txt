@@ -1,0 +1,11 @@
+unattended-upgrade --dry-run -v
+!ls /var/log/unattended-upgrades/
+!printf 'Unattended-Upgrade::Automatic-Reboot "true";\nUnattended-Upgrade::Automatic-Reboot-Time "03:30";\nUnattended-Upgrade::Remove-Unused-Dependencies "true";\n' | sudo tee /etc/apt/apt.conf.d/52unattended-upgrades-local
+!apt-config dump | grep -E 'Unattended-Upgrade::(Automatic-Reboot|Remove-Unused-Dependencies)'
+!printf 'Unattended-Upgrade::Automatic-Reboot "true"\n' | sudo tee /etc/apt/apt.conf.d/53bad
+!apt-config dump | head -2
+rm /etc/apt/apt.conf.d/53bad
+!printf 'Unattended-Upgrade::Package-Blacklist {\n    "nginx";\n};\n' | sudo tee -a /etc/apt/apt.conf.d/52unattended-upgrades-local
+!apt-config dump | grep -A0 'Package-Blacklist'
+!cat /etc/apt/apt.conf.d/52unattended-upgrades-local
+rm /etc/apt/apt.conf.d/52unattended-upgrades-local

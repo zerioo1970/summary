@@ -1,0 +1,15 @@
+!grep '^URIs' /etc/apt/sources.list.d/ubuntu.sources
+!cat /etc/apt/sources.list | grep -v '^$'
+apt install -y ncdu
+!dpkg -l ncdu | tail -1
+apt purge -y ncdu
+!dpkg -l ncdu
+!apt policy openssh-client
+!curl -fsSL https://nginx.org/keys/nginx_signing.key | sudo gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg
+!ls -l /usr/share/keyrings/nginx-archive-keyring.gpg
+!printf 'Types: deb\nURIs: http://nginx.org/packages/ubuntu\nSuites: resolute\nComponents: nginx\nSigned-By: /usr/share/keyrings/nginx-archive-keyring.gpg\n' > /etc/apt/sources.list.d/nginx.sources
+apt update
+!apt policy nginx
+rm /etc/apt/sources.list.d/nginx.sources /usr/share/keyrings/nginx-archive-keyring.gpg
+apt update
+!apt policy nginx

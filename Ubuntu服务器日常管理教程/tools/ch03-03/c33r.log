@@ -1,0 +1,114 @@
+ubuntu@web01:~$ ls -ld /srv
+drwxr-xr-x 2 root root 6 Nov 30 20:29 /srv
+[rc=0]
+ubuntu@web01:~$ sudo mkdir -p /srv/www/shop/html /srv/www/shop/logs
+[rc=0]
+ubuntu@web01:~$ ls -ld /srv/www /srv/www/shop /srv/www/shop/html
+drwxr-xr-x 3 root root 18 Nov 30 20:29 /srv/www
+drwxr-xr-x 4 root root 30 Nov 30 20:29 /srv/www/shop
+drwxr-xr-x 2 root root  6 Nov 30 20:29 /srv/www/shop/html
+[rc=0]
+ubuntu@web01:~$ sudo su - ubuntu -c "touch /srv/www/shop/html/index.html"
+touch: cannot touch '/srv/www/shop/html/index.html': Permission denied
+[rc=1]
+ubuntu@web01:~$ sudo su - zhangsan -c 'touch /srv/www/shop/html/index.html'
+touch: cannot touch '/srv/www/shop/html/index.html': Permission denied
+[rc=1]
+ubuntu@web01:~$ sudo chown -R root:webadmin /srv/www/shop/html
+[rc=0]
+ubuntu@web01:~$ sudo chmod 2775 /srv/www/shop/html
+[rc=0]
+ubuntu@web01:~$ ls -ld /srv/www/shop/html
+drwxrwsr-x 2 root webadmin 6 Nov 30 20:29 /srv/www/shop/html
+[rc=0]
+ubuntu@web01:~$ sudo su - zhangsan -c 'echo "<h1>Shop</h1>" > /srv/www/shop/html/index.html; mkdir /srv/www/shop/html/css; touch /srv/www/shop/html/css/site.css'
+[rc=0]
+ubuntu@web01:~$ ls -l /srv/www/shop/html
+total 4
+drwxrwsr-x 2 zhangsan webadmin 22 Nov 30 20:29 css
+-rw-rw-r-- 1 zhangsan webadmin 14 Nov 30 20:29 index.html
+[rc=0]
+ubuntu@web01:~$ ls -l /srv/www/shop/html/css
+total 0
+-rw-rw-r-- 1 zhangsan webadmin 0 Nov 30 20:29 site.css
+[rc=0]
+ubuntu@web01:~$ sudo su -s /bin/bash www-data -c 'cat /srv/www/shop/html/index.html'
+<h1>Shop</h1>
+[rc=0]
+ubuntu@web01:~$ sudo su -s /bin/bash www-data -c 'echo hack > /srv/www/shop/html/index.html'
+bash: line 1: /srv/www/shop/html/index.html: Permission denied
+[rc=1]
+ubuntu@web01:~$ sudo su -s /bin/bash www-data -c 'touch /srv/www/shop/html/x.html'
+touch: cannot touch '/srv/www/shop/html/x.html': Permission denied
+[rc=1]
+ubuntu@web01:~$ sudo su - ubuntu -c 'touch /srv/www/shop/html/u.html'
+[rc=0]
+
+# without setgid comparison
+ubuntu@web01:~$ sudo mkdir /srv/www/demo
+[rc=0]
+ubuntu@web01:~$ sudo chown root:webadmin /srv/www/demo
+[rc=0]
+ubuntu@web01:~$ sudo chmod 775 /srv/www/demo
+[rc=0]
+ubuntu@web01:~$ sudo su - zhangsan -c 'touch /srv/www/demo/a.html'
+[rc=0]
+ubuntu@web01:~$ ls -l /srv/www/demo
+total 0
+-rw-rw-r-- 1 zhangsan zhangsan 0 Nov 30 20:29 a.html
+[rc=0]
+ubuntu@web01:~$ sudo rm -rf /srv/www/demo
+[rc=0]
+
+# logs owned by www-data
+ubuntu@web01:~$ sudo chown www-data:www-data /srv/www/shop/logs
+[rc=0]
+ubuntu@web01:~$ sudo chmod 755 /srv/www/shop/logs
+[rc=0]
+ubuntu@web01:~$ ls -ld /srv/www/shop/logs
+drwxr-xr-x 2 www-data www-data 6 Nov 30 20:29 /srv/www/shop/logs
+[rc=0]
+ubuntu@web01:~$ sudo su -s /bin/bash www-data -c 'echo ok >> /srv/www/shop/logs/access.log'
+[rc=0]
+ubuntu@web01:~$ ls -l /srv/www/shop/logs
+total 4
+-rw-rw-r-- 1 www-data www-data 3 Nov 30 20:29 access.log
+[rc=0]
+
+# 750 trap
+ubuntu@web01:~$ sudo chmod 750 /srv/www/shop/html
+[rc=0]
+ubuntu@web01:~$ sudo su -s /bin/bash www-data -c 'cat /srv/www/shop/html/index.html'
+cat: /srv/www/shop/html/index.html: Permission denied
+[rc=1]
+ubuntu@web01:~$ sudo chmod 2775 /srv/www/shop/html
+[rc=0]
+
+# private file
+ubuntu@web01:~$ sudo chmod 640 /srv/www/shop/html/index.html
+[rc=0]
+ubuntu@web01:~$ sudo su -s /bin/bash www-data -c 'cat /srv/www/shop/html/index.html'
+cat: /srv/www/shop/html/index.html: Permission denied
+[rc=1]
+ubuntu@web01:~$ sudo chmod 664 /srv/www/shop/html/index.html
+[rc=0]
+
+# find wrong perms
+ubuntu@web01:~$ sudo chmod 666 /srv/www/shop/html/css/site.css
+[rc=0]
+ubuntu@web01:~$ sudo find /srv/www -perm -o+w -type f
+/srv/www/shop/html/css/site.css
+[rc=0]
+ubuntu@web01:~$ sudo chmod o-w /srv/www/shop/html/css/site.css
+[rc=0]
+ubuntu@web01:~$ sudo find /srv/www -perm -o+w -type f
+[rc=0]
+ubuntu@web01:~$ namei -l /srv/www/shop/html/index.html
+f: /srv/www/shop/html/index.html
+drwxr-xr-x root     root    /
+drwxr-xr-x root     root    srv
+drwxr-xr-x root     root    www
+drwxr-xr-x root     root    shop
+drwxrwsr-x root     webadmin html
+-rw-rw-r-- zhangsan webadmin index.html
+[rc=0]
