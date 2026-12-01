@@ -92,3 +92,5 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 `ch05-04`：断线用 `kill -HUP $$` 模拟（`t54c.json`）；bashdrive 强行关闭终端后 tmux 会话仍在（`t54b.json`）。测试环境每次 `/tmp` 都是新的，tmux 需要 `TMUX_TMPDIR=/home/ubuntu/logs/tmuxsock`。`bashdrive.py` 已给 pyte 的 `report_device_status` 等方法加了 `private` 参数补丁，否则 tmux 画面会让它报错。
 
 `ch05-05`：nice 的效果用 `taskset -c 0` 把两个 `yes` 限定在同一个核心上对比；OOM 没有实际触发。
+
+`ch05-06`：先在测试根文件系统装回 sysstat（`c56i.txt`）。`c56r.txt` 依次制造 CPU（12 个 yes）、内存（3 GB bytearray）、磁盘（dd oflag=direct）压力，每段用 `sudo /usr/libexec/sysstat/sa1` 手动采集一次给 sar 用。`iostat`、`pidstat -d` 要读 `/sys/block`，用 `wrps.sh`（`wrp.sh` 加 `--ro-bind /sys /sys`）；dd 写入不落在 iostat 列出的设备上。
