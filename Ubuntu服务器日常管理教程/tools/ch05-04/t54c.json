@@ -1,0 +1,1 @@
+[{"k":"cd ~; rm -f nohup.out; clear\r","w":0.4},{"k":"sleep 621 &\r","w":0.4},{"k":"nohup sleep 622 &\r","w":0.8},{"k":"pgrep -a sleep\r","w":0.6,"shot":"c1"},{"k":"kill -HUP $$\r","w":1.5,"shot":"c2"}]

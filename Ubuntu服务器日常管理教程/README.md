@@ -96,10 +96,10 @@ Ubuntu服务器日常管理教程/
 | 4-3 | 定时任务 | ✅ |
 | 5-1 | 进程是什么：用 ps 找到进程 | ✅ |
 | 5-2 | 实时查看进程：top 和 htop | ✅ |
-| **5-3** | **结束进程：信号和 kill** | 📝 |
-| 5-4 | 前台、后台和断线不中断：nohup 和 tmux | 📝 |
-| 5-5 | 优先级和资源限制：nice、ulimit、OOM | 📝 |
-| 5-6 | 服务器变慢了：按顺序找出原因 | 📝 |
+| 5-3 | 结束进程：信号和 kill | ✅ |
+| 5-4 | 前台、后台和断线不中断：nohup 和 tmux | ✅ |
+| 5-5 | 优先级和资源限制：nice、ulimit、OOM | ✅ |
+| **5-6** | **服务器变慢了：按顺序找出原因** | 📝 |
 | 6-1 | 配置固定 IP 和 DNS | 📝 |
 | 6-2 | 端口和网络连接排查 | 📝 |
 | 6-3 | 用 ufw 配置防火墙 | 📝 |
@@ -171,9 +171,9 @@ Ubuntu服务器日常管理教程/
 |---|---|
 | [第 5-1 章 进程是什么：用 ps 找到进程](docs/05-进程管理/01-进程是什么.md) | 程序和进程的区别、PID 和父进程；`ps aux`、`ps -ef` 每一列的含义；`ps --sort=-%mem` 排序；`pgrep -a`、`pstree -p`；用 `systemctl status` 看一个服务下有哪些进程 |
 | [第 5-2 章 实时查看进程：top 和 htop](docs/05-进程管理/02-top和htop.md) | `top` 顶部五行（负载、任务数、CPU、内存、swap）怎么读；按 CPU、内存排序，只看某个用户；`htop` 的树形视图、搜索、筛选；进程状态 R、S、D、Z 的含义 |
-| 第 5-3 章 结束进程：信号和 kill | 信号是什么；`kill` 先发 `TERM`（让程序自己收尾），不行再发 `KILL`（强制结束）；`pkill`、`killall` 按名称结束；为什么服务进程要用 `systemctl stop` 而不是 `kill`；僵尸进程怎么处理 |
-| 第 5-4 章 前台、后台和断线不中断：nohup 和 tmux | `&` 放到后台、`jobs`、`fg`、`bg`、`Ctrl+Z`；ssh 断开后程序为什么会停；`nohup` 和输出文件；用 `tmux` 开会话、断开、重新连上，长时间的操作（大文件复制、系统升级）放在 tmux 里做 |
-| 第 5-5 章 优先级和资源限制：nice、ulimit、OOM | `nice`、`renice` 让备份这类任务少占 CPU；`ionice` 降低磁盘读写优先级；`ulimit -n` 和"打开的文件过多"错误；内存不够时系统结束进程（OOM killer）怎么查；在 `.service` 文件里用 `MemoryMax`、`CPUQuota` 限制服务 |
+| [第 5-3 章 结束进程：信号和 kill](docs/05-进程管理/03-信号和kill.md) | 信号是什么；`kill` 先发 `TERM`（让程序自己收尾），不行再发 `KILL`（强制结束）；`pkill`、`killall` 按名称结束；为什么服务进程要用 `systemctl stop` 而不是 `kill`；僵尸进程怎么处理 |
+| [第 5-4 章 前台、后台和断线不中断：nohup 和 tmux](docs/05-进程管理/04-nohup和tmux.md) | `&` 放到后台、`jobs`、`fg`、`bg`、`Ctrl+Z`；ssh 断开后程序为什么会停；`nohup` 和输出文件；用 `tmux` 开会话、断开、重新连上，长时间的操作（大文件复制、系统升级）放在 tmux 里做 |
+| [第 5-5 章 优先级和资源限制：nice、ulimit、OOM](docs/05-进程管理/05-优先级和资源限制.md) | `nice`、`renice` 让备份这类任务少占 CPU；`ionice` 降低磁盘读写优先级；`ulimit -n` 和"打开的文件过多"错误；内存不够时系统结束进程（OOM killer）怎么查；在 `.service` 文件里用 `MemoryMax`、`CPUQuota` 限制服务 |
 | 第 5-6 章 服务器变慢了：按顺序找出原因 | 排查顺序：`uptime` 看负载 → `top` 看 CPU → `free -h` 看内存和 swap → `vmstat 1` 看等待 → `iostat -x` 看磁盘 → 找出具体进程；每种情况的处理办法；用 `sar` 查看过去某个时间点的数据 |
 
 ### 第六部分 网络和安全

@@ -1,0 +1,6 @@
+[{"k":"export TMUX_TMPDIR=/home/ubuntu/logs/tmuxsock; mkdir -p $TMUX_TMPDIR; cd ~; clear\r","w":0.4},
+{"k":"tmux new -s work\r","w":1.5,"shot":"d1"},{"k":"for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do echo 第 $i 步; sleep 3; done\r","w":2.5,"shot":"d2"},
+{"raw":"\u0002","w":0.3},{"k":"d","w":1.0,"shot":"d3"},{"k":"tmux ls\r","w":0.8,"shot":"d4"},
+{"k":"tmux attach -t work\r","w":2.0,"shot":"d5"},{"raw":"\u0002","w":0.3},{"k":"d","w":0.8},
+{"k":"tmux new -s work\r","w":0.8,"shot":"d6"},{"k":"tmux attach -t nosuch\r","w":0.8,"shot":"d7"},
+{"k":"tmux attach\r","w":1.0},{"raw":"\u0003","w":0.5},{"k":"exit\r","w":1.0,"shot":"d8"},{"k":"tmux ls\r","w":0.8,"shot":"d9"}]

@@ -86,3 +86,9 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 `ch05-01`：`wrp.sh`（独立网络 + 独立 PID 空间）里运行 `boot51.sh`：先启动 rsyslogd、cron、nginx、shopapp 模拟一台运行中的服务器，再以 ubuntu 执行命令清单（第二个参数给 root 清单）。PID 1 是 bwrap，不是 systemd。
 
 `ch05-02`：`top`、`htop` 的交互画面用 `bashdrive2.py`（`WRAP=wrp.sh`，`SHCMD="bash /opt/t/boot52i.sh"`，`COLS=100 ROWS=30`）截取；htop 截图前先发 `Ctrl+L` 强制重画，否则 pyte 拼出的画面会错位。htop 的 F9、F1 面板没能截到。
+
+`ch05-03`：`c53*.txt` 在 `boot51.sh` 里运行（第二个参数是 root 清单）。用 `pkill -f` 清理测试进程时，模式不要和自己所在命令行里的文字相同，否则会把自己结束掉（例如写成 `'tmux new -s wor[k]'`）。
+
+`ch05-04`：断线用 `kill -HUP $$` 模拟（`t54c.json`）；bashdrive 强行关闭终端后 tmux 会话仍在（`t54b.json`）。测试环境每次 `/tmp` 都是新的，tmux 需要 `TMUX_TMPDIR=/home/ubuntu/logs/tmuxsock`。`bashdrive.py` 已给 pyte 的 `report_device_status` 等方法加了 `private` 参数补丁，否则 tmux 画面会让它报错。
+
+`ch05-05`：nice 的效果用 `taskset -c 0` 把两个 `yes` 限定在同一个核心上对比；OOM 没有实际触发。

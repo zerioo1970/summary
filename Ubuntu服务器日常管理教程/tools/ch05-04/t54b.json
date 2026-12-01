@@ -1,0 +1,5 @@
+[{"k":"cd ~; clear\r","w":0.4},{"k":"sleep 611 &\r","w":0.4},{"k":"nohup sleep 612 &\r","w":0.8},{"k":"nohup ls /nosuch &\r","w":0.8},{"k":"cat nohup.out\r","w":0.5},
+{"k":"nohup sleep 613 > ~/logs/s613.log 2>&1 &\r","w":0.8,"shot":"b1"},
+{"k":"export TMUX_TMPDIR=/home/ubuntu/logs/tmuxsock; mkdir -p $TMUX_TMPDIR\r","w":0.4},{"k":"clear\r","w":0.4},
+{"k":"tmux new -s work\r","w":1.5,"shot":"b2"},{"k":"sleep 614\r","w":0.8,"shot":"b3"},{"raw":"\u0002","w":0.3},{"k":"d","w":1.0,"shot":"b4"},
+{"k":"tmux ls\r","w":0.8,"shot":"b5"},{"k":"pgrep -a 'sleep|tmux'\r","w":0.8,"shot":"b6"}]

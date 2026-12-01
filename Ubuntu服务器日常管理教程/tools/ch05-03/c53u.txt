@@ -1,0 +1,28 @@
+kill -l | head -4
+kill -l TERM KILL HUP INT
+mkdir -p ~/logs; rm -f ~/logs/worker.*
+~/scripts/worker.sh &
+sleep 2; P=$(pgrep -f worker.sh); echo $P; ls ~/logs
+kill $P; sleep 1.5
+cat ~/logs/worker.log; ls ~/logs
+pgrep -f worker.sh; echo "退出码 $?"
+rm -f ~/logs/worker.*
+~/scripts/worker.sh &
+sleep 2; P=$(pgrep -f worker.sh)
+kill -9 $P; sleep 1
+cat ~/logs/worker.log; ls ~/logs
+pkill sleep
+sleep 300 &
+P=$!; kill -s TERM $P; sleep 0.3; ps -p $P; echo "退出码 $?"
+kill 99999
+kill $(pgrep -u shopapp python3)
+sleep 300 & sleep 301 & sleep 302 &
+pgrep -a sleep
+pkill -e -x sleep
+sleep 303 & sleep 304 &
+killall -v sleep
+killall nosuch
+pkill nosuch; echo "退出码 $?"
+sleep 305 &
+pkill -f 'sleep 30'; echo "退出码 $?"
+kill -0 $(pgrep -x cron); echo "退出码 $?"

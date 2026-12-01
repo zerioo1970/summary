@@ -1,0 +1,8 @@
+[{"k":"cd ~; clear\r","w":0.4},
+{"k":"sleep 300\r","w":1.0,"shot":"a1"},{"raw":"\u001a","w":0.8,"shot":"a2"},
+{"k":"jobs\r","w":0.5},{"k":"bg\r","w":0.5},{"k":"jobs\r","w":0.5,"shot":"a3"},
+{"k":"sleep 400 &\r","w":0.5},{"k":"jobs -l\r","w":0.5,"shot":"a4"},
+{"k":"fg %1\r","w":1.0,"shot":"a5"},{"raw":"\u0003","w":0.8,"shot":"a6"},
+{"k":"jobs\r","w":0.5},{"k":"kill %1\r","w":0.6},{"k":"jobs\r","w":0.6,"shot":"a7"},
+{"k":"clear\r","w":0.4},{"k":"ls -R /usr > ~/logs/ls.txt &\r","w":0.2},{"k":"echo 后台还在跑\r","w":2.5},{"k":"\r","w":0.5,"shot":"a8"},
+{"k":"clear\r","w":0.4},{"k":"sleep 500 &\r","w":0.4},{"k":"exit\r","w":1.0,"shot":"a9"},{"k":"jobs\r","w":0.4},{"k":"exit\r","w":1.0,"shot":"a10"}]
