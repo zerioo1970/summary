@@ -80,3 +80,7 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 `ch04-02`：shopapp 服务。程序要监听端口，宿主机的 8080/8081 已被占用，所以用 `wrn.sh`（`wr.sh` 加 `--unshare-net`，独立网络）运行；以 shopapp 身份手动运行用 `runuser -u shopapp -- sh -c '…'`。`systemd-analyze verify`、`systemctl enable`、`systemd-analyze cat-config` 不需要 systemd 运行，可实测。
 
 `ch04-03`：定时任务。`cronrun.sh`、`cronex.sh` 在同一条命令里启动 `rsyslogd -n` 和 `cron -f`，等到下一分钟任务执行后读结果再停止（每个脚本约 70 秒，`cronex.sh` 约 140 秒），用 `wrn.sh` 运行。普通用户的 `crontab` 需要 setgid，测试环境不允许，所以用 root 执行 `crontab -u ubuntu`。`crontab -e` 的界面用 `t43.json`（`SHCMD="bash --norc"`）驱动。`systemd-analyze calendar` 加 `TZ=Asia/Shanghai`。
+
+### 第 5 部分
+
+`ch05-01`：`wrp.sh`（独立网络 + 独立 PID 空间）里运行 `boot51.sh`：先启动 rsyslogd、cron、nginx、shopapp 模拟一台运行中的服务器，再以 ubuntu 执行命令清单（第二个参数给 root 清单）。PID 1 是 bwrap，不是 systemd。
