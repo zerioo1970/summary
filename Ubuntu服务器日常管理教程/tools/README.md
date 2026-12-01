@@ -84,3 +84,5 @@ sha256sum .tools/iso/ubuntu-26.04.1-live-server-amd64.iso
 ### 第 5 部分
 
 `ch05-01`：`wrp.sh`（独立网络 + 独立 PID 空间）里运行 `boot51.sh`：先启动 rsyslogd、cron、nginx、shopapp 模拟一台运行中的服务器，再以 ubuntu 执行命令清单（第二个参数给 root 清单）。PID 1 是 bwrap，不是 systemd。
+
+`ch05-02`：`top`、`htop` 的交互画面用 `bashdrive2.py`（`WRAP=wrp.sh`，`SHCMD="bash /opt/t/boot52i.sh"`，`COLS=100 ROWS=30`）截取；htop 截图前先发 `Ctrl+L` 强制重画，否则 pyte 拼出的画面会错位。htop 的 F9、F1 面板没能截到。
