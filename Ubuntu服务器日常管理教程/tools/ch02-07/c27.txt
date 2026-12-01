@@ -1,0 +1,63 @@
+mkdir -p ~/scripts
+cp /opt/t/s27/hello.sh ~/scripts/
+cd ~/scripts
+ls -l hello.sh
+./hello.sh
+bash hello.sh
+chmod +x hello.sh
+ls -l hello.sh
+./hello.sh
+hello.sh
+# vars
+name=web01
+echo "主机：$name"
+echo '主机：$name'
+today=$(date +%F)
+echo "今天是 $today"
+files=$(ls ~/practice | wc -l)
+echo "practice 里有 $files 项"
+# args
+printf '#!/bin/bash\necho "脚本名：$0"\necho "第一个参数：$1"\necho "第二个参数：$2"\necho "参数个数：$#"\n' > args.sh
+chmod +x args.sh
+./args.sh app.conf 8080
+./args.sh
+./args.sh "my file.txt"
+./args.sh my file.txt
+# exit code && ||
+ls ~/practice > /dev/null
+echo $?
+ls ~/nosuch
+echo $?
+ls ~/practice > /dev/null && echo 成功
+ls ~/nosuch 2>/dev/null && echo 成功
+ls ~/nosuch 2>/dev/null || echo 失败了
+mkdir -p ~/tmpdir && cd ~/tmpdir && pwd
+cd ~/scripts
+rmdir ~/tmpdir
+# test
+[ -f ~/practice/site/app.conf ] && echo 文件存在
+[ -f ~/practice/site/nosuch ] || echo 文件不存在
+[ -d ~/practice ] && echo 是目录
+[-f ~/practice/site/app.conf]
+[ -f~/practice/site/app.conf ]
+# if for
+printf '#!/bin/bash\nif [ -f "$1" ]; then\n    echo "$1 存在"\nelse\n    echo "$1 不存在"\nfi\n' > check.sh
+chmod +x check.sh
+./check.sh ~/practice/site/app.conf
+./check.sh ~/practice/site/nosuch
+for f in a b c; do echo "处理 $f"; done
+for f in ~/practice/site/*.conf*; do echo "找到：$f"; done
+for i in 1 2 3; do echo "第 $i 次"; done
+# backup script
+cp /opt/t/s27/backup-conf.sh /opt/t/s27/list-backups.sh ~/scripts/
+chmod +x backup-conf.sh list-backups.sh
+./backup-conf.sh
+echo $?
+./backup-conf.sh ~/practice/site/nosuch.conf
+echo $?
+./backup-conf.sh ~/practice/site/app.conf
+echo $?
+ls ~/practice/site
+./list-backups.sh ~/practice/site
+./list-backups.sh ~/practice/html
+./list-backups.sh /nosuchdir

@@ -1,0 +1,10 @@
+!python3 --version
+!which python3 runuser setpriv systemd-analyze
+!printf '[Unit]\nDescription=test\n[Service]\nExecStart=/usr/bin/true\nUser=nobody\n[Install]\nWantedBy=multi-user.target\n' > /etc/systemd/system/t1.service
+!systemd-analyze verify /etc/systemd/system/t1.service; echo rc=$?
+!printf '[Unit]\nDescription=test\n[Service]\nExecStart=true\nRestart=sometimes\n' > /etc/systemd/system/t2.service
+!systemd-analyze verify /etc/systemd/system/t2.service; echo rc=$?
+!systemctl daemon-reload; echo rc=$?
+!systemctl cat t1 2>&1 | head -3
+!systemd-analyze cat-config systemd/system/t1.service 2>&1 | head
+rm /etc/systemd/system/t1.service /etc/systemd/system/t2.service

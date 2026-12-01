@@ -1,0 +1,50 @@
+# 3-1 ex1
+adduser --disabled-password --comment 'Wang Wu' wangwu
+usermod -aG webadmin wangwu
+!id wangwu
+passwd -S wangwu
+!getent group webadmin
+# 3-1 ex2
+usermod -L -e 1 wangwu
+passwd -S wangwu
+chage -l wangwu | grep 'Account expires'
+deluser wangwu
+tar -czf /root/wangwu-home-20261130.tar.gz -C /home wangwu
+rm -rf /home/wangwu
+ls -l /root/wangwu-home-20261130.tar.gz
+!id wangwu
+# 3-2 ex1
+!printf '%%webadmin ALL=(root) /usr/bin/systemctl reload nginx, /usr/bin/systemctl status nginx\n' | sudo tee /etc/sudoers.d/webadmin
+chmod 440 /etc/sudoers.d/webadmin
+visudo -c
+ls -l /etc/sudoers.d
+rm /etc/sudoers.d/webadmin
+# 3-3 ex1
+mkdir -p /srv/www/blog/html
+chown root:webadmin /srv/www/blog/html
+chmod 2775 /srv/www/blog/html
+su - zhangsan -c 'echo "<h1>Blog</h1>" > /srv/www/blog/html/index.html'
+!ls -l /srv/www/blog/html
+su -s /bin/bash www-data -c 'cat /srv/www/blog/html/index.html'
+su -s /bin/bash www-data -c 'touch /srv/www/blog/html/x.html'
+# 3-3 ex2
+chmod 666 /srv/www/blog/html/index.html
+chmod 777 /srv/www/shop/html/css
+find /srv/www -perm -o+w
+chmod o-w /srv/www/blog/html/index.html /srv/www/shop/html/css
+find /srv/www -perm -o+w
+rm -rf /srv/www/blog
+# 3-4 ex1
+apt install -y htop
+!dpkg -S /usr/bin/htop
+!htop --version
+apt remove -y htop
+!dpkg -l htop | tail -1
+# 3-4 ex2
+!dpkg -S /usr/bin/ssh
+!apt policy openssh-client
+# 3-5
+!printf 'Unattended-Upgrade::Automatic-Reboot "true";\nUnattended-Upgrade::Automatic-Reboot-Time "04:00";\n' | sudo tee /etc/apt/apt.conf.d/52unattended-upgrades-local
+!apt-config dump | grep Automatic-Reboot
+!tail -5 /var/log/unattended-upgrades/unattended-upgrades.log
+rm /etc/apt/apt.conf.d/52unattended-upgrades-local

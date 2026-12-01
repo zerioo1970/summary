@@ -1,0 +1,13 @@
+!systemctl list-unit-files --no-pager | grep -E '^ssh'
+!systemctl cat nginx 2>&1 | head -3
+!systemctl status nginx 2>&1 | head -3
+!su - ubuntu -c 'nginx -t' 2>&1
+nginx
+nginx
+!sleep 1; nginx -s quit
+!printf 'zhangsan ALL=(root) /usr/bin/systemctl restart nginx, /usr/bin/systemctl status nginx, /usr/bin/systemctl reload nginx\n' | sudo tee /etc/sudoers.d/zhangsan-nginx
+chmod 440 /etc/sudoers.d/zhangsan-nginx
+visudo -c
+rm /etc/sudoers.d/zhangsan-nginx
+!ls -l /var/www/html/
+!grep -nE '^\s*(root|listen)' /etc/nginx/sites-available/default

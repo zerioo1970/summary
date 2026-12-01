@@ -1,0 +1,7 @@
+!printf '[Unit]\nDescription=Backup /srv/www/shop to /var/backups/site\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/site-backup.sh\nNice=19\nIOSchedulingClass=idle\n' | sudo tee /etc/systemd/system/site-backup.service >/dev/null
+!systemd-analyze verify /etc/systemd/system/site-backup.service 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+!systemd-analyze cat-config systemd/system/site-backup.service
+!P=$(cat /run/nginx.pid); ps -o pid,ni,cmd -p $P
+!P=$(cat /run/nginx.pid); prlimit -n -p $P
+!P=$(cat /run/nginx.pid); ls /proc/$P/fd | wc -l
+!P=$(cat /run/nginx.pid); cat /proc/$P/oom_score_adj

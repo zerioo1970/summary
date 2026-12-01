@@ -1,0 +1,5 @@
+!apt policy nginx | head -3
+apt install -y nginx
+!dpkg -l nginx | tail -1
+!ls /etc/nginx/
+!ls -l /etc/systemd/system/multi-user.target.wants/ | grep nginx

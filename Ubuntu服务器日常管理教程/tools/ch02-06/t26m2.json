@@ -1,0 +1,1 @@
+[{"k": "clear\r", "w": 0.5}, {"k": "echo $PATH\r", "w": 0.8}, {"k": "myhello\r", "w": 1, "shot": "m3"}, {"k": "exit\r"}]

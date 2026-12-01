@@ -1,0 +1,5 @@
+apt install -y sysstat
+!iostat -V
+!grep -v "^#" /etc/default/sysstat | grep .
+!ls /usr/lib/sysstat/
+!ls /var/log/sysstat/

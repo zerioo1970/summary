@@ -1,0 +1,10 @@
+!tail -8 /var/log/unattended-upgrades/unattended-upgrades.log
+!printf 'Unattended-Upgrade::Automatic-Reboot "true"\n' | sudo tee /etc/apt/apt.conf.d/53bad
+apt update
+!apt policy tree
+rm /etc/apt/apt.conf.d/53bad
+!grep -n "restart'" /etc/needrestart/needrestart.conf
+!grep -n restart /usr/share/update-notifier/notify-reboot-required | head
+!ls /etc/update-motd.d/
+!grep -l reboot /etc/update-motd.d/*
+!cat /etc/update-motd.d/98-reboot-required

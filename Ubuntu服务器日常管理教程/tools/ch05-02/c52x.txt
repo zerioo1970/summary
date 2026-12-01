@@ -1,0 +1,7 @@
+(sleep 1 & exec sleep 100) &
+sleep 2
+ps -eo pid,ppid,stat,cmd | awk '$3 ~ /^Z/'
+kill $(ps -eo ppid=,stat= | awk '$2 ~ /^Z/ {print $1}')
+sleep 1
+ps -eo pid,ppid,stat,cmd | awk '$3 ~ /^Z/'
+echo done

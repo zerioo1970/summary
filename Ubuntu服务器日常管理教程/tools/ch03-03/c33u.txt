@@ -1,0 +1,40 @@
+cd ~/practice
+ls -l site/app.conf
+ls -ld site
+umask
+touch perm.txt
+mkdir permdir
+ls -ld perm.txt permdir
+chmod 600 perm.txt
+ls -l perm.txt
+chmod 644 perm.txt
+ls -l perm.txt
+chmod u+x perm.txt
+ls -l perm.txt
+chmod go-r perm.txt
+ls -l perm.txt
+chmod a=r perm.txt
+ls -l perm.txt
+echo hi > perm.txt
+chmod u+w perm.txt
+echo hi > perm.txt
+cat perm.txt
+chmod 000 perm.txt
+cat perm.txt
+chmod 644 perm.txt
+touch permdir/a.txt
+chmod 644 permdir
+ls permdir
+ls -l permdir
+cd permdir
+cat permdir/a.txt
+chmod 755 permdir
+chmod 711 permdir
+ls permdir
+cat permdir/a.txt
+chmod 755 permdir
+chmod 755 perm.txt
+ls -l perm.txt
+stat -c '%a %A %U:%G %n' perm.txt permdir site/app.conf
+chown root perm.txt
+rm -r perm.txt permdir

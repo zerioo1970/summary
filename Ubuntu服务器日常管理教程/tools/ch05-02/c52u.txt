@@ -1,0 +1,13 @@
+yes > /dev/null &
+(sleep 1 & exec sleep 100) &
+sleep 3
+uptime
+nproc
+top -b -n 1 | head -15
+top -b -n 1 -o %MEM | sed -n '7,11p'
+top -b -n 1 -u shopapp | sed -n '7,9p'
+ps -eo pid,ppid,stat,cmd | grep -E ' Z|defunct|yes' | grep -v grep
+free -h
+cat /proc/loadavg
+htop --version
+pkill yes; pkill -f 'sleep 100'

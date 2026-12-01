@@ -1,0 +1,8 @@
+* * * * * env > /home/ubuntu/logs/cronenv.txt
+* * * * * date +%F > /home/ubuntu/logs/date1.txt
+* * * * * date +\%F > /home/ubuntu/logs/date2.txt
+* * * * * today >> logs/today.txt 2>&1
+* * * * * /home/ubuntu/bin/today >> logs/today2.txt 2>&1
+* * * * * pwd > logs/pwd.txt
+* * * * * echo no-redirect
+* * * * * /home/ubuntu/scripts/backup-conf.sh /home/ubuntu/practice/site/app.conf >> /home/ubuntu/logs/backup.log 2>&1

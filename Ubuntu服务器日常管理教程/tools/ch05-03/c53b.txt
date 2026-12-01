@@ -1,0 +1,9 @@
+!(runuser -u shopapp -- sleep 600 &) ; su - ubuntu -c 'sleep 600 > /dev/null 2>&1 &'; sleep 0.5
+!pgrep -a -u ubuntu sleep
+!pgrep -a -u shopapp sleep
+!su - ubuntu -c 'pkill -u ubuntu -x sleep'
+!sleep 0.3; pgrep -a -u ubuntu sleep; echo "退出码 $?"
+!pgrep -a -u shopapp sleep
+!su - ubuntu -c 'pkill -x sleep'; echo "退出码 $?"
+pkill -u shopapp -x sleep
+!pgrep -a -u shopapp sleep; echo "退出码 $?"

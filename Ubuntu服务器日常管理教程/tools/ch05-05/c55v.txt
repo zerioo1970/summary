@@ -1,0 +1,6 @@
+taskset -c 0 yes > /dev/null &
+taskset -c 0 nice -n 19 yes > /dev/null &
+sleep 4
+top -b -n 1 -d 3 | sed -n '7,9p'
+ps -o pid,ni,%cpu,cmd -C yes
+pkill yes

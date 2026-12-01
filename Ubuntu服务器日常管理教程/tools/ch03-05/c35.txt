@@ -1,0 +1,12 @@
+!dpkg -l unattended-upgrades | tail -1
+!cat /etc/apt/apt.conf.d/20auto-upgrades
+!grep -vE '^\s*//|^\s*$' /etc/apt/apt.conf.d/50unattended-upgrades
+!grep -nE 'Automatic-Reboot|Remove-Unused|Mail' /etc/apt/apt.conf.d/50unattended-upgrades
+!apt-config dump | grep -E 'Periodic|Unattended-Upgrade::(Automatic|Allowed)' | head -20
+!ls /var/log/unattended-upgrades/
+!apt list --upgradable 2>/dev/null
+unattended-upgrade --dry-run --debug 2>&1 | grep -vE '^(Checking|Marking|sanity)|adjusting candidate' | head -40
+!ls -l /lib/systemd/system/apt-daily*.timer /lib/systemd/system/apt-daily*.service
+!grep -E 'OnCalendar|RandomizedDelaySec' /lib/systemd/system/apt-daily.timer /lib/systemd/system/apt-daily-upgrade.timer
+!ls -l /var/run/reboot-required* 2>&1
+!cat /var/run/reboot-required.pkgs

@@ -1,0 +1,4 @@
+!su - ubuntu -c 'cd /opt/shopapp' 2>&1
+!su - ubuntu -c 'ls -ld /opt/shopapp /opt/shopapp/app.py' 2>&1
+ls -ld /opt/shopapp /opt/shopapp/app.py
+!(timeout 3 runuser -u shopapp -- sh -c 'cd /opt/shopapp && python3 app.py' &) ; sleep 1; curl -s http://127.0.0.1:8080/; sleep 3

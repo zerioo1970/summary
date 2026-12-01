@@ -1,0 +1,70 @@
+# prep
+cd ~/practice
+cat > site/logs/access.log <<'X'
+192.168.1.10 - - [29/Nov/2026:09:01:12 +0800] "GET / HTTP/1.1" 200 612 "-" "Mozilla/5.0"
+192.168.1.10 - - [29/Nov/2026:09:01:13 +0800] "GET /about-us.html HTTP/1.1" 200 1024 "-" "Mozilla/5.0"
+192.168.1.23 - - [29/Nov/2026:09:15:40 +0800] "GET /login HTTP/1.1" 404 153 "-" "curl/8.5.0"
+10.0.0.5 - - [29/Nov/2026:10:02:03 +0800] "POST /api/order HTTP/1.1" 500 87 "-" "Mozilla/5.0"
+192.168.1.23 - - [29/Nov/2026:10:20:55 +0800] "GET /admin HTTP/1.1" 404 153 "-" "curl/8.5.0"
+192.168.1.10 - - [29/Nov/2026:11:30:01 +0800] "GET /index.html HTTP/1.1" 200 612 "-" "Mozilla/5.0"
+10.0.0.5 - - [29/Nov/2026:11:45:19 +0800] "GET /API/status HTTP/1.1" 200 45 "-" "Mozilla/5.0"
+192.168.1.10 - - [29/Nov/2026:12:05:33 +0800] "GET /images/logo.png HTTP/1.1" 304 0 "-" "Mozilla/5.0"
+X
+# A cat
+cat site/html/index.html
+cat -n site/logs/access.log
+cat site/html/index.html site/html/about-us.html
+cat site/html
+cat nosuch.txt
+# B head tail
+head -n 3 site/logs/access.log
+head -3 site/logs/access.log
+tail -n 2 site/logs/access.log
+wc -l /etc/services
+head /etc/services
+# C wc file stat
+wc -l site/logs/access.log
+wc site/logs/access.log
+file site/html/index.html site/logs/access.log site backup /usr/bin/ls /etc/hostname
+stat site/html/index.html
+# D grep
+grep 404 site/logs/access.log
+grep -n 404 site/logs/access.log
+grep -c 404 site/logs/access.log
+grep api site/logs/access.log
+grep -i api site/logs/access.log
+grep -v '" 200 ' site/logs/access.log
+grep 10.0.0.5 site/logs/access.log
+grep -w 10 site/logs/access.log
+grep nosuchword site/logs/access.log
+grep GET /api site/logs/access.log
+grep 'GET /api' site/logs/access.log
+grep -i 'get /api' site/logs/access.log
+grep -r Hello ~/practice
+grep -rl Hello ~/practice
+grep -rn Hello ~/practice --include='*.html'
+grep -n '^PasswordAuthentication\|^Include' /etc/ssh/sshd_config
+grep -v '^#' /etc/ssh/sshd_config | grep -v '^$'
+grep -r PasswordAuthentication /etc/ssh
+grep -rs PasswordAuthentication /etc/ssh
+# E find
+find ~/practice -name 'index.html'
+find ~/practice -name '*.html'
+find ~/practice -name '*.HTML'
+find ~/practice -iname '*.HTML'
+find ~/practice -type d
+find ~/practice -type f -name '*.log'
+find ~/practice -name *.html
+head -c 5242880 /dev/zero > ~/practice/big.bin
+find ~/practice -size +1M
+find ~/practice -type f -size +1M -exec ls -lh {} \;
+ls -lh ~/practice/big.bin
+touch -d '10 days ago' ~/practice/site/html/about-us.html
+find ~/practice -type f -mtime +7
+find ~/practice -type f -mtime -1
+find ~/practice -type f -mmin -30 -name '*.log'
+find /etc -name 'sshd_config'
+find /etc -name 'sshd_config' 2>/dev/null
+find ~/practice -type f -empty
+find ~/practice -name '*.bin' -print
+rm ~/practice/big.bin

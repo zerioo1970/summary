@@ -1,0 +1,11 @@
+rm -f ~/logs/worker.*
+~/scripts/worker.sh &
+bash -c 'trap "" TERM; while true; do sleep 1; done' &
+sleep 1; pgrep -af 'worker.sh|trap'
+pkill -f 'worker.sh|trap'
+sleep 2
+cat ~/logs/worker.log
+ls ~/logs/worker.tmp
+pgrep -af 'worker.sh|trap'
+pkill -KILL -f 'trap'
+sleep 0.5; pgrep -af 'trap'; echo "退出码 $?"

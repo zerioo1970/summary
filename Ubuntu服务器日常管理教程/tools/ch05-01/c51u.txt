@@ -1,0 +1,25 @@
+echo $$
+ps
+sleep 600 &
+sleep 600 &
+ps
+ps aux | head -12
+ps aux | wc -l
+ps -ef | head -8
+ps aux | grep nginx
+pgrep nginx
+pgrep -a nginx
+pgrep -a -u shopapp
+pgrep -l sleep
+pgrep nosuchprog
+echo $?
+ps -o pid,ppid,user,cmd -p $$
+ps -o pid,ppid,user,stat,cmd -C nginx
+ps aux --sort=-%mem | head -5
+ps -eo pid,user,%cpu,%mem,rss,cmd --sort=-rss | head -6
+pstree -p
+pstree -pu ubuntu
+ls /proc | head -5
+cat /proc/$(pgrep -f app.py)/status | head -9
+ls -l /proc/$(pgrep -f app.py)/cwd
+pkill sleep

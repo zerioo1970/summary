@@ -1,0 +1,12 @@
+cp /etc/nginx/sites-available/default /root/default.bak
+sed -i 's#root /var/www/html;#root /var/www/html#' /etc/nginx/sites-available/default
+nginx -t
+cp /root/default.bak /etc/nginx/sites-available/default
+nginx -t
+nginx
+!ss -tlnp | grep ':80 '
+!curl -sI http://localhost | head -1
+!nginx -s quit
+!printf 'zhangsan ALL=(root) /usr/bin/systemctl restart nginx, /usr/bin/systemctl status nginx, /usr/bin/systemctl reload nginx\n' | sudo tee /etc/sudoers.d/zhangsan-nginx >/dev/null
+chmod 440 /etc/sudoers.d/zhangsan-nginx
+ls -l /etc/sudoers.d/zhangsan-nginx

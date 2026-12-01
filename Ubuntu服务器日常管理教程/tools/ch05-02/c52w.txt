@@ -1,0 +1,4 @@
+sleep 500 &
+P=$!; kill -STOP $P; sleep 0.5; ps -o pid,stat,cmd -p $P
+kill -CONT $P; sleep 0.5; ps -o pid,stat,cmd -p $P
+kill $P

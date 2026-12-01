@@ -1,0 +1,26 @@
+visudo --help
+visudo -c
+!echo 'zhangsan ALL=(root) /usr/bin/systemctl restart nginx, /usr/bin/systemctl status nginx' | sudo tee /etc/sudoers.d/zhangsan-nginx
+chmod 440 /etc/sudoers.d/zhangsan-nginx
+ls -l /etc/sudoers.d
+visudo -c
+!echo 'zhangsan ALL=(root) systemctl restart nginx' | sudo tee /etc/sudoers.d/bad1
+visudo -c
+rm /etc/sudoers.d/bad1
+!echo 'zhangsan ALL=(root /usr/bin/systemctl restart nginx' | sudo tee /etc/sudoers.d/bad2
+visudo -c
+visudo -c -f /etc/sudoers.d/bad2
+rm /etc/sudoers.d/bad2
+!echo '%webadmin ALL=(root) /usr/bin/systemctl reload nginx' | sudo tee /etc/sudoers.d/webadmin.conf
+visudo -c
+chmod 644 /etc/sudoers.d/zhangsan-nginx
+visudo -c
+chmod 440 /etc/sudoers.d/zhangsan-nginx
+rm /etc/sudoers.d/webadmin.conf
+usermod -aG sudo zhangsan
+!id zhangsan
+!getent group sudo
+gpasswd -d zhangsan sudo
+!getent group sudo
+!which systemctl
+cat /etc/sudoers.d/zhangsan-nginx

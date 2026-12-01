@@ -1,0 +1,42 @@
+!ls -ld /srv
+mkdir -p /srv/www/shop/html /srv/www/shop/logs
+!ls -ld /srv/www /srv/www/shop /srv/www/shop/html
+su - ubuntu -c "touch /srv/www/shop/html/index.html"
+su - zhangsan -c 'touch /srv/www/shop/html/index.html'
+chown -R root:webadmin /srv/www/shop/html
+chmod 2775 /srv/www/shop/html
+!ls -ld /srv/www/shop/html
+su - zhangsan -c 'echo "<h1>Shop</h1>" > /srv/www/shop/html/index.html; mkdir /srv/www/shop/html/css; touch /srv/www/shop/html/css/site.css'
+!ls -l /srv/www/shop/html
+!ls -l /srv/www/shop/html/css
+su -s /bin/bash www-data -c 'cat /srv/www/shop/html/index.html'
+su -s /bin/bash www-data -c 'echo hack > /srv/www/shop/html/index.html'
+su -s /bin/bash www-data -c 'touch /srv/www/shop/html/x.html'
+su - ubuntu -c 'touch /srv/www/shop/html/u.html'
+# without setgid comparison
+mkdir /srv/www/demo
+chown root:webadmin /srv/www/demo
+chmod 775 /srv/www/demo
+su - zhangsan -c 'touch /srv/www/demo/a.html'
+!ls -l /srv/www/demo
+rm -rf /srv/www/demo
+# logs owned by www-data
+chown www-data:www-data /srv/www/shop/logs
+chmod 755 /srv/www/shop/logs
+!ls -ld /srv/www/shop/logs
+su -s /bin/bash www-data -c 'echo ok >> /srv/www/shop/logs/access.log'
+!ls -l /srv/www/shop/logs
+# 750 trap
+chmod 750 /srv/www/shop/html
+su -s /bin/bash www-data -c 'cat /srv/www/shop/html/index.html'
+chmod 2775 /srv/www/shop/html
+# private file
+chmod 640 /srv/www/shop/html/index.html
+su -s /bin/bash www-data -c 'cat /srv/www/shop/html/index.html'
+chmod 664 /srv/www/shop/html/index.html
+# find wrong perms
+chmod 666 /srv/www/shop/html/css/site.css
+find /srv/www -perm -o+w -type f
+chmod o-w /srv/www/shop/html/css/site.css
+find /srv/www -perm -o+w -type f
+!namei -l /srv/www/shop/html/index.html

@@ -1,0 +1,19 @@
+cd ~/practice
+grep '" 404 ' site/logs/access.log | awk '{print $1}' | sort | uniq -c
+awk '{print $7}' site/logs/access.log | sort | uniq -c | sort -rn | head -3
+awk '{print $9}' site/logs/access.log | sort | uniq -c | sort -rn | tee status.txt
+cat status.txt
+find /etc -name '*.conf' > conf-list.txt 2> conf-err.txt
+wc -l conf-list.txt conf-err.txt
+head -2 conf-err.txt
+rm -f status.txt conf-list.txt conf-err.txt
+cp /opt/t/s27/answers/*.sh ~/scripts/
+chmod +x ~/scripts/backup-many.sh ~/scripts/top-ip.sh
+cd ~/scripts
+./backup-many.sh ~/practice/site/app.conf ~/practice/site/nosuch.conf ~/practice/backup/index.html
+ls ~/practice/site ~/practice/backup
+./top-ip.sh ~/practice/site/logs/access.log
+./top-ip.sh ~/practice/site/logs/access.log 1
+./top-ip.sh /nosuch.log
+./top-ip.sh
+rm -f ~/practice/site/*.bak.2* ~/practice/backup/*.bak.2*

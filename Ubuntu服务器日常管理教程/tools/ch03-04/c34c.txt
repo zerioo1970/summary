@@ -1,0 +1,7 @@
+!curl -fsSL https://nginx.org/keys/nginx_signing.key | sudo gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg
+!ls -l /usr/share/keyrings/nginx-archive-keyring.gpg
+!printf 'Types: deb\nURIs: http://nginx.org/packages/ubuntu\nSuites: resolute\nComponents: nginx\nSigned-By: /usr/share/keyrings/nginx-archive-keyring.gpg\n' | sudo tee /etc/apt/sources.list.d/nginx.sources
+apt update 2>&1 | grep -E 'nginx|Err|Error|Warning|upgraded'
+!apt policy nginx
+rm /etc/apt/sources.list.d/nginx.sources /usr/share/keyrings/nginx-archive-keyring.gpg
+apt update 2>&1 | tail -1

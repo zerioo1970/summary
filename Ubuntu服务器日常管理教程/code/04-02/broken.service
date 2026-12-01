@@ -1,0 +1,11 @@
+[Unit]
+Description=Broken demo
+
+[Service]
+User=shopapp
+WorkingDirectory=/opt/shopapp
+ExecStart=/usr/bin/python3.9 /opt/shopapp/app.py
+Restart=on-fail
+
+[Install]
+WantedBy=multi-user.target

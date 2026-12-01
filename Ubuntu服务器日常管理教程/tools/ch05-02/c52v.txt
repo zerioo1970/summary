@@ -1,0 +1,17 @@
+sleep 500 &
+kill -STOP $!
+ps -o pid,stat,cmd -C sleep
+kill -CONT $!
+ps -o pid,stat,cmd -C sleep
+(sleep 1 & exec sleep 100) &
+sleep 2
+ps -eo pid,ppid,stat,cmd | awk '$3 ~ /^Z/'
+ps -o pid,ppid,stat,cmd -p $(ps -eo ppid=,stat= | awk '$2 ~ /^Z/ {print $1}')
+yes > /dev/null &
+sleep 2
+mkdir -p ~/logs
+top -b -n 1 > ~/logs/top-snap.txt
+head -5 ~/logs/top-snap.txt
+sed -n '8p' ~/logs/top-snap.txt
+top -b -n 2 -d 2 | grep '^top -'
+pkill yes; pkill sleep

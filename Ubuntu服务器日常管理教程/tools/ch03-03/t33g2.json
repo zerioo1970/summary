@@ -1,0 +1,1 @@
+[{"k": "clear\r", "w": 0.8}, {"k": "id\r", "w": 0.8}, {"k": "touch /srv/www/shop/html/u.html\r", "w": 0.8}, {"k": "ls -l /srv/www/shop/html/u.html\r", "w": 0.8, "shot": "g2"}, {"k": "exit\r", "w": 0.8}]

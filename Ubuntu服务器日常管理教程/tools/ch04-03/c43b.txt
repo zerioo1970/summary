@@ -1,0 +1,2 @@
+!su - ubuntu -c 'env -i HOME=$HOME PATH=/usr/bin:/bin sh -c "today"'
+!su - ubuntu -c 'env -i HOME=$HOME PATH=/usr/bin:/bin sh -c "/home/ubuntu/bin/today"'
