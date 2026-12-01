@@ -1,0 +1,6 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bom.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/crlf.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/crlf.conf
+curl -s http://localhost:8080/
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/crlf.conf -s stop

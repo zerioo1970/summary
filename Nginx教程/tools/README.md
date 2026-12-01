@@ -6,6 +6,7 @@
 |---|---|
 | `u.sh` | 用 bwrap 进入根文件系统，以 root 逐行执行一个命令清单，输出 `$ 命令` 和结果。`NONET=1` 时在只有回环网卡的独立网络里执行（**ufw 等防火墙命令必须加**，否则会改到宿主机）。以 `#` 开头的行照常执行但不显示，用来做准备和清理 |
 | `pty_run.py` | 在真实终端（pty）里按"剧本"驱动交互式命令，用来实测 ssh 首次连接提示、输入密码、scp 进度等。剧本是 JSON：`setup` 是进入沙箱后先执行的命令，`steps` 是"等待出现的文字 → 要输入的内容"列表 |
+| `screen_run.py` | 用 pyte 模拟 80×24 终端驱动 nano 这类全屏程序，在指定时刻输出整屏文字（第 6 章 nano 画面）。需要 `pip install --target=/projects/sandbox/.tools/pylib pyte`，运行时设 `PYTHONPATH=/projects/sandbox/.tools/pylib` |
 | `cmds/` | 各章用到的命令清单（`.txt` 给 `u.sh`，`.json` 给 `pty_run.py`） |
 | `shot.mjs` | 用无头 Chromium 截取网页，生成 `docs/images/` 里的截图 |
 | `mmdcheck.mjs` | 检查 `docs/*.md` 里的 Mermaid 图能否被解析：`node tools/mmdcheck.mjs docs/*.md` |
@@ -50,3 +51,7 @@ ssh 类剧本模拟"Windows 连服务器"：在独立网络里给回环网卡加
 | 没有以 systemd 作为 1 号进程启动 | `systemctl` 的输出标注未实机验证；启动和停止用 `nginx`、`nginx -s stop` 代替 |
 | 没有 Windows | `ssh`、`scp`、`ssh-keygen`、`curl.exe` 用 Linux 版同名程序实测，Windows 上的路径写法按 Windows 改写并标注 |
 | sshd 和客户端在同一个终端 | 输错密码时 sshd 打出的 `unix_chkpwd` 日志行由 `pty_run.py` 去掉，真实客户端看不到这一行 |
+
+## 第 5、8 章的练习环境
+
+读者在家目录 `~/lab` 里以普通用户运行一个独立的 nginx（`nginx -c ~/lab/xxx.conf`，端口 8080/8081，pid 和日志都在 `~/lab`）。测试时用 `runuser -u ubuntu -- nginx -c /home/ubuntu/lab/xxx.conf`，文件来自 `code/ch05/` 和 `code/ch08/match.conf`。

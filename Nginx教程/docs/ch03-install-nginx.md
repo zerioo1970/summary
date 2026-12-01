@@ -37,7 +37,7 @@ graph TB
 
 ### 业务里的场景
 
-第 7 章安装 .NET 运行时、第 10 章安装申请证书的 certbot，都是同样的两条命令。
+第 11 章安装 .NET 运行时、第 14 章安装申请证书的 certbot，都是同样的两条命令。
 
 ### 💻 动手
 
@@ -120,7 +120,7 @@ nginx version: nginx/1.28.3 (Ubuntu)
 | `/usr/sbin/nginx` | nginx 程序本身 | IIS 的程序文件 |
 | `/etc/nginx/` | 所有配置文件（第 4 章） | IIS 管理器里的各种设置，以及 `applicationHost.config` |
 | `/var/www/html/` | 默认网站的文件 | `C:\inetpub\wwwroot` |
-| `/var/log/nginx/` | 访问日志和错误日志（第 11 章） | `C:\inetpub\logs\LogFiles` |
+| `/var/log/nginx/` | 访问日志和错误日志（第 20 章） | `C:\inetpub\logs\LogFiles` |
 
 ### 改坏一处试试：忘了加 sudo
 
@@ -265,7 +265,7 @@ LISTEN  0  511        [::]:80        [::]:*    users:(("nginx",pid=15,fd=7),...
 | master process | root | 读配置、打开 80 端口、管理 worker。只有 root 能打开 1024 以下的端口 |
 | worker process | www-data | 真正接待访问者。数量默认等于 CPU 核数，测试机有 8 核所以是 8 个 |
 
-worker 用权限很低的 `www-data` 用户运行，万一被攻破，攻击者也只有 www-data 的权限。这也意味着：**nginx 读取网站文件时，用的是 www-data 的身份**。第 5 章遇到 403 错误时会回到这一点。
+worker 用权限很低的 `www-data` 用户运行，万一被攻破，攻击者也只有 www-data 的权限。这也意味着：**nginx 读取网站文件时，用的是 www-data 的身份**。第 9 章遇到 403 错误时会回到这一点。
 
 这和 IIS 的设计思路一样：IIS 的工作进程 `w3wp.exe` 用应用池账户运行，不用管理员账户。
 
@@ -322,7 +322,7 @@ nginx: [emerg] still could not bind()
 
 ### 什么时候不该用 restart
 
-`restart` 是先停再启，正在下载文件、正在提交表单的访问者会被断开。只是改了配置文件时，用 `reload`：nginx 先检查新配置，没问题才换上，旧的连接处理完再退出，访问者感觉不到。第 4 章改配置时一律用 `reload`。
+`restart` 是先停再启，正在下载文件、正在提交表单的访问者会被断开。只是改了配置文件时，用 `reload`：nginx 先检查新配置，没问题才换上，旧的连接处理完再退出，访问者感觉不到。第 6 章起改配置时一律用 `reload`。
 
 `restart` 只在 nginx 没有响应，或者 `reload` 之后仍然不正常时使用。
 
@@ -338,7 +338,7 @@ nginx: [emerg] still could not bind()
 |---|---|
 | 22 | SSH，你登录服务器用的 |
 | 80 | HTTP 网站 |
-| 443 | HTTPS 网站（第 10 章） |
+| 443 | HTTPS 网站（第 14 章） |
 
 **防火墙**决定哪些端口允许从外面连进来。在 Ubuntu 上有两层可能挡住你：
 
@@ -358,7 +358,7 @@ graph TB
 
 ### 业务里的场景
 
-第 7 章的 .NET 程序会监听 5080 端口。这个端口**不要**在防火墙上放行，外面只能通过 nginx 的 80/443 访问，这正是第 1 章说的"后面的程序不直接暴露"。防火墙就是保证这一点的那道门。
+第 11 章的 .NET 程序会监听 5080 端口。这个端口**不要**在防火墙上放行，外面只能通过 nginx 的 80/443 访问，这正是第 1 章说的"后面的程序不直接暴露"。防火墙就是保证这一点的那道门。
 
 ### 💻 动手
 
@@ -413,7 +413,7 @@ Rules updated
 Rules updated (v6)
 ```
 
-**步骤 4**：放行 HTTP 80 端口。现在还没有 HTTPS，只放行 80；第 10 章再放行 443。
+**步骤 4**：放行 HTTP 80 端口。现在还没有 HTTPS，只放行 80；第 14 章再放行 443。
 
 ```bash
 ubuntu@web01:~$ sudo ufw allow 'Nginx HTTP'
@@ -558,7 +558,7 @@ ubuntu@web01:~$ grep -nE '^\s*(listen|root|index|server_name)' /etc/nginx/sites-
 | `root /var/www/html;` | 网站文件放在这个目录，相当于 IIS 网站的"物理路径" |
 | `index index.html index.htm index.nginx-debian.html;` | 访问者只输入了目录（比如 `/`）时，**按顺序**找这几个文件，找到第一个就返回。相当于 IIS 的"默认文档" |
 
-前两个 `index.html`、`index.htm` 都不存在，所以返回了第三个 `index.nginx-debian.html`。配置文件的完整写法第 4 章细讲。
+前两个 `index.html`、`index.htm` 都不存在，所以返回了第三个 `index.nginx-debian.html`。配置文件的完整写法在第 4–8 章细讲。
 
 **步骤 4**：验证上面的说法。在网站目录里放一个 `index.html`，它排在第一位，应该优先返回：
 
@@ -601,7 +601,7 @@ ubuntu@web01:~$ sudo echo '<h1>Hello nginx</h1>' > /var/www/html/index.html
 
 *图 3-2：nginx 默认的 404 页面（无头浏览器实测截图）。*
 
-`/var/www/html` 里没有 `nothing.html`，nginx 返回 404。页面底部显示了 nginx 的版本号，第 12 章会讲怎么隐藏它。
+`/var/www/html` 里没有 `nothing.html`，nginx 返回 404。页面底部显示了 nginx 的版本号，第 21 章会讲怎么隐藏它。
 
 ---
 
