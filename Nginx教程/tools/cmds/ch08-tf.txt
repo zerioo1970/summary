@@ -1,0 +1,21 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; nginx; cp /etc/nginx/sites-available/price /root/price.ok
+sed -i 's|try_files $uri $uri.html $uri/ =404;|try_files $uri $uri.html $uri/ /index.html;|' /etc/nginx/sites-available/price
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s -w '%{http_code}\n' http://192.168.1.50/nothing | grep -E '<h1>|^[0-9]'
+sed -i 's|try_files $uri $uri.html $uri/ /index.html;|try_files $uri $uri.html $uri/ /404.html;|' /etc/nginx/sites-available/price
+nginx -t
+nginx -s reload
+#sleep 1
+curl -sI http://192.168.1.50/nothing | head -1
+tail -1 /var/log/nginx/error.log
+#cp /root/price.ok /etc/nginx/sites-available/price; nginx -s reload; sleep 1; nginx -s stop
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/match.conf
+curl -s http://localhost:8080/docs/api
+curl -s http://localhost:8080/docs/api/data.csv
+curl -s http://localhost:8080/files/report.CSV
+curl -s http://localhost:8080/img/photo.JPG
+curl -s http://localhost:8080/index.htm
+curl -s http://localhost:8080/docs/api/
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/match.conf -s stop

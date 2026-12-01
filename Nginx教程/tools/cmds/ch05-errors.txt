@@ -1,0 +1,13 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/lab.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/semicolon.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/typo.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/context.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/brace_missing.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/brace_extra.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/args.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/dup.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/quote.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/server_out.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/size.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad/fullwidth.conf
