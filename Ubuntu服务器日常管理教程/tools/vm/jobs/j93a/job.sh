@@ -1,0 +1,41 @@
+P(){ echo "ubuntu@web01:~\$ $*"; eval "$@" 2>&1; }
+cd /root
+install -m 755 /mnt/job/golive-check.sh /usr/local/bin/golive-check.sh
+P 'golive-check.sh company.local; echo "退出码 $?"'
+echo "# === 系统"
+P 'hostnamectl | head -3'
+P 'timedatectl | head -5'
+P 'apt list --upgradable 2>/dev/null | head -5'
+P 'systemctl is-enabled unattended-upgrades; cat /etc/apt/apt.conf.d/20auto-upgrades'
+echo "# === 安全"
+P 'sshd -T | grep -E "^(passwordauthentication|permitrootlogin|pubkeyauthentication) "'
+P 'ls /etc/ssh/sshd_config.d/; cat /etc/ssh/sshd_config.d/*.conf'
+P 'ufw status'
+P 'ufw app list'
+P 'ufw allow OpenSSH'
+P 'ufw allow "Nginx Full"'
+P 'ufw --force enable'
+P 'ufw status'
+P 'fail2ban-client status sshd | head -4'
+echo "# === 网站"
+P 'mkdir -p /srv/www/company/html'
+P 'cp -r /mnt/job/site/* /srv/www/company/html/; ls -lR /srv/www/company/html'
+P 'chown -R root:webadmin /srv/www/company; chmod -R g+w /srv/www/company; ls -ld /srv/www/company/html'
+P 'cp /mnt/job/company.conf /etc/nginx/sites-available/company; ls -l /etc/nginx/sites-enabled/'
+P 'ln -s /etc/nginx/sites-available/company /etc/nginx/sites-enabled/company; nginx -t'
+P 'rm /etc/nginx/sites-enabled/default; nginx -t'
+P 'systemctl reload nginx'
+P 'curl -s -H "Host: company.local" http://127.0.0.1/'
+P 'curl -sI -H "Host: company.local" http://127.0.0.1/about.html | head -3'
+P 'curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1/no-such-page'
+P 'curl -s -o /dev/null -w "%{http_code}\n" http://10.0.2.15/'
+P 'tail -2 /var/log/nginx/company.access.log'
+P 'ls /var/log/nginx/'
+echo "# === 备份和监控"
+P 'grep -n "tar -czf \"\$dir/www.tar.gz\"" /usr/local/bin/server-backup.sh'
+P 'sed -i "s|-C /srv/www shop$|-C /srv/www shop company|" /usr/local/bin/server-backup.sh; grep -n "www.tar.gz\" -C" /usr/local/bin/server-backup.sh'
+P 'systemctl start server-backup.service; systemctl is-failed server-backup.service'
+P 'tar -tzf $(ls -1d /var/backups/server/2* | sort -r | head -1)/www.tar.gz | grep company'
+P 'grep -E "^(URL|SERVICES)" /etc/health-check.conf /usr/local/bin/health-check.sh'
+P 'systemctl is-enabled health-check.timer server-backup.timer'
+P 'golive-check.sh company.local; echo "退出码 $?"'
