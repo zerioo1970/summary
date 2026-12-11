@@ -1,0 +1,10 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>同样的问题只告警一次：每次检查和上一次比</h3>
+<div class=col style="width:840px">
+<div class=row style="margin:0"><div class="box gray" style="width:150px"><b>检查时间</b></div><div class="box gray" style="flex:1"><b>这次发现的问题</b></div><div class="box gray" style="width:110px"><b>上次</b></div><div class="box gray" style="width:150px"><b>发不发消息</b></div></div>
+<div class=row style="margin:0"><div class="box" style="width:150px">10:00</div><div class="box green" style="flex:1">没有</div><div class="box" style="width:110px">没有</div><div class="box" style="width:150px">不发</div></div>
+<div class=row style="margin:0"><div class="box" style="width:150px">10:05</div><div class="box red" style="flex:1">nginx 没有运行、网站返回 000</div><div class="box" style="width:110px">没有</div><div class="box orange" style="width:150px"><b>发【告警】</b></div></div>
+<div class=row style="margin:0"><div class="box" style="width:150px">10:10</div><div class="box red" style="flex:1">nginx 没有运行、网站返回 000</div><div class="box" style="width:110px">一样</div><div class="box" style="width:150px">不发（只记日志）</div></div>
+<div class=row style="margin:0"><div class="box" style="width:150px">10:15</div><div class="box red" style="flex:1">多了一条：/data 已用 94%</div><div class="box" style="width:110px">不一样</div><div class="box orange" style="width:150px"><b>发【告警】</b></div></div>
+<div class=row style="margin:0"><div class="box" style="width:150px">10:20</div><div class="box green" style="flex:1">没有</div><div class="box" style="width:110px">有问题</div><div class="box blue" style="width:150px"><b>发【恢复】</b></div></div>
+</div>
+<div class=note>不这样做，nginx 停一个小时，群里会收到 12 条一模一样的消息；而且群机器人每分钟最多发 20 条，超过会被限制。</div></div></body></html>

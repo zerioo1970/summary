@@ -1,0 +1,22 @@
+<html><head><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+#fig{background:#1e1e1e;padding:0;border-radius:6px;overflow:hidden}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+pre{margin:0;padding:12px 16px;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6}
+</style></head><body><div id=fig><div class=bar>第二个 ssh 窗口：假机器人收到的消息</div><pre>ubuntu@web01:~$ python3 webhook-test.py
+假机器人已启动，等待告警（Ctrl+C 退出）
+收到告警：
+【告警】web01
+服务 nginx 没有运行（inactive）
+网站 http://127.0.0.1/ 返回 000
+
+------------------------------
+收到告警：
+【告警】web01
+磁盘 /data 已用 94%（上限 85%）
+服务 nginx 没有运行（inactive）
+网站 http://127.0.0.1/ 返回 000
+
+------------------------------
+收到告警：
+【恢复】web01 所有检查都正常了
+------------------------------</pre></div></body></html>

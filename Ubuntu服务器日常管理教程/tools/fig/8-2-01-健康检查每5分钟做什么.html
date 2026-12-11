@@ -1,0 +1,16 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>健康检查每 5 分钟做什么</h3>
+<div class=col style="width:840px">
+<div class="box gray"><b>health-check.timer</b>　每到 0、5、10……分 → 启动 <b>health-check.service</b> → 执行 <span class=mono>/usr/local/bin/health-check.sh</span></div>
+<div class=arrow>↓　脚本逐项检查，发现问题就记一行</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>① 挂载点、磁盘</b><div class=small><span class=mono>mountpoint</span>、<span class=mono>df</span><br>没挂载？用了 ≥85%？</div></div>
+ <div class="box blue" style="flex:1"><b>② 内存</b><div class=small><span class=mono>free</span><br>用了 ≥90%？</div></div>
+ <div class="box blue" style="flex:1"><b>③ 服务</b><div class=small><span class=mono>systemctl is-active</span><br>nginx、ssh 在运行？</div></div>
+ <div class="box blue" style="flex:1"><b>④ 网站</b><div class=small><span class=mono>curl</span> 取状态码<br>返回 200？</div></div>
+</div>
+<div class=arrow>↓</div>
+<div class="box green"><b>⑤ 每次都用 logger 记进日志</b>（标签 health-check）：没问题记"正常"，有问题每条记一行 err</div>
+<div class=arrow>↓　和上一次的结果（/var/lib/health-check/last）比较</div>
+<div class="box orange"><b>⑥ 结果变了才发消息</b>：新出现问题、问题变了 →【告警】；问题都没了 →【恢复】<br><span class=small>用 <span class=mono>curl</span> 把 JSON 发到群机器人的 Webhook 地址，看返回的 <span class=mono>errcode</span> 是不是 0</span></div>
+</div>
+<div class=note>阈值、要检查的挂载点、服务、网址、Webhook 地址都写在 /etc/health-check.conf，改设置不用改脚本。</div></div></body></html>
