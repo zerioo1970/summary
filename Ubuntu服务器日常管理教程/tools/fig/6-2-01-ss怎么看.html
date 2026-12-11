@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+.scr{background:#1e1e1e;border-radius:6px;overflow:hidden;display:inline-block;vertical-align:top}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+table{border-collapse:collapse}
+pre{margin:0;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6;white-space:pre}
+td{padding:0 12px;vertical-align:middle}
+td.hl{background:#2f5d9a;box-shadow:inset 4px 0 0 #f1c40f}
+td{border:0}
+td.nt{background:#fff;color:#c0392b;font-size:14px;font-weight:bold;white-space:nowrap;padding-left:10px}
+.wrap td:first-child{background:#1e1e1e}
+</style></head><body><div id=fig><h3>sudo ss -tlnp 怎么看（实测）</h3>
+<table class=wrap><tr><td><pre>ubuntu@web01:~$ sudo ss -tlnp</pre></td><td></td></tr><tr><td class=hl><pre>State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess</pre></td><td class=nt>◀ Local Address:Port 是谁在听哪个端口</td></tr><tr><td class=hl><pre>LISTEN 0      5          127.0.0.1:8081      0.0.0.0:*    users:((&quot;python3&quot;,pid=827,fd=3))</pre></td><td class=nt>◀ 127.0.0.1:8081：只听本机，外面连不上（第 4-2 章的 shopapp）</td></tr><tr><td><pre>LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:((&quot;systemd-resolve&quot;,pid=184,fd=19))</pre></td><td></td></tr><tr><td><pre>LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:((&quot;systemd-resolve&quot;,pid=184,fd=17))</pre></td><td></td></tr><tr><td class=hl><pre>LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:((&quot;sshd&quot;,pid=673,fd=3),(&quot;systemd&quot;,p…</pre></td><td class=nt>◀ 0.0.0.0:22：所有网卡都在听，外面能连（ssh）</td></tr><tr><td class=hl><pre>LISTEN 0      511          0.0.0.0:80        0.0.0.0:*    users:((&quot;nginx&quot;,pid=728,fd=7),(&quot;nginx&quot;,pi…</pre></td><td class=nt>◀ 0.0.0.0:80：nginx，Process 列是程序名和进程号</td></tr><tr><td class=hl><pre>LISTEN 0      4096            [::]:22           [::]:*    users:((&quot;sshd&quot;,pid=673,fd=4),(&quot;systemd&quot;,p…</pre></td><td class=nt>◀ [::] 开头的是 IPv6</td></tr><tr><td><pre>LISTEN 0      511             [::]:80           [::]:*    users:((&quot;nginx&quot;,pid=728,fd=8),(&quot;nginx&quot;,pi…</pre></td><td></td></tr></table></div></body></html>

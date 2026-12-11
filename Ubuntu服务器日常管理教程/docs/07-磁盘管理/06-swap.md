@@ -39,6 +39,8 @@ graph TB
 
 **swap 一直被大量使用、`vmstat` 的 `si`/`so` 一直不为 0**，说明内存确实不够，服务器会很慢（第 5-6 章）。这时 swap 只是在拖延问题，要加内存或者查是谁在吃内存。
 
+![swap 是什么](image/7-6-01-swap是什么.png)
+
 ### 和 Windows 的对照
 
 | | Windows Server | Ubuntu Server |

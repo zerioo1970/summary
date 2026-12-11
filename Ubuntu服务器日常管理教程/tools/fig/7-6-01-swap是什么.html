@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>swap：内存不够时，把暂时不用的内存页挪到磁盘上</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:2"><b>内存（RAM）</b>　快，容量小<div class=small>正在用的程序和数据；空闲部分拿来做磁盘缓存（buff/cache）</div></div>
+ <div class="box orange" style="flex:1"><b>swap</b>　在磁盘上，慢几百倍<div class=small><span class=mono>/swapfile</span> 或一个分区</div></div>
+</div>
+<div class=arrow>↓　内存快用完时，内核把<b>很久没碰过</b>的内存页写到 swap，腾出内存；用到时再读回来</div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>偶尔用一点 swap</b><div class=small>正常：把闲置的东西挪走，内存留给忙的程序；也给你争取时间，不会马上 OOM</div></div>
+ <div class="box red" style="flex:1"><b>一直大量换进换出</b>（vmstat 的 si/so 持续不为 0）<div class=small>内存真的不够了，服务器会非常慢；该加内存或找出吃内存的进程</div></div>
+</div>
+<div class=arrow>↓　<span class=mono>vm.swappiness</span>（0–200，默认 60）</div>
+<div class="box">数字越小越不愿意用 swap，尽量把内存留给程序；本书设成 10。设成 0 也不等于关掉 swap。</div>
+</div>
+<div class=note>没有 swap 时，内存一满就直接 OOM 结束进程；有 swap 时会先变慢，你有机会发现和处理。</div></div></body></html>
