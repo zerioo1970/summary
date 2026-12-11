@@ -1,0 +1,4 @@
+!dig +short www.ubuntu.com @223.5.5.5 | head -3
+!dig www.ubuntu.com @223.5.5.5 | sed -n "/ANSWER SECTION/,/^$/p"
+!nslookup cn.archive.ubuntu.com 223.5.5.5 | tail -4
+!getent hosts cn.archive.ubuntu.com

@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>局域网里的四个设置：IP、子网掩码、网关、DNS</h3>
+<div class=row>
+ <div class="box blue" style="width:210px"><b>你的 Windows 电脑</b><br><span class=mono>192.168.1.10</span><div class=small>浏览器访问 http://192.168.1.50</div></div>
+ <div class=arrow>⇄</div>
+ <div class="box gray" style="width:230px"><b>家里/公司的路由器 = 网关</b><br><span class=mono>192.168.1.1</span><div class=small>去别的网络（上网）都要经过它</div></div>
+ <div class=arrow>⇄</div>
+ <div class="box orange" style="width:200px"><b>互联网</b><div class=small>cn.archive.ubuntu.com<br>DNS 服务器 223.5.5.5</div></div>
+</div>
+<div class=row style="margin-left:0">
+ <div class="box green" style="width:520px"><b>服务器 web01（VMware 虚拟机，桥接模式）</b><br>
+ <span class=mono>IP 地址 192.168.1.50 / 24</span>　<span class=small>门牌号；/24 = 子网掩码 255.255.255.0</span><br>
+ <span class=mono>网关　　192.168.1.1</span>　　<span class=small>不在 192.168.1.x 的地址都交给它</span><br>
+ <span class=mono>DNS　　223.5.5.5</span>　　　 <span class=small>把域名换成 IP 地址</span></div>
+</div>
+<div class=note>同一个网段（192.168.1.0 ~ 192.168.1.255）里的机器直接互相访问；访问网段以外的地址才经过网关。</div></div></body></html>

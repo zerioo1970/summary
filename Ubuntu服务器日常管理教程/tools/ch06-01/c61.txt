@@ -1,0 +1,29 @@
+!ip -br address
+!ip address show ens33
+!ip -br link
+!ip route
+!hostname -I
+!ls -l /etc/netplan/
+!cat /etc/netplan/50-cloud-init.yaml
+netplan get
+cp /etc/netplan/50-cloud-init.yaml /root/50-cloud-init.yaml.bak
+!printf 'network:\n  version: 2\n  ethernets:\n    ens33:\n      dhcp4: false\n      addresses:\n        - 192.168.1.50/24\n      routes:\n        - to: default\n          via: 192.168.1.1\n      nameservers:\n        addresses: [223.5.5.5, 119.29.29.29]\n' | sudo tee /etc/netplan/50-cloud-init.yaml
+netplan get ethernets.ens33
+netplan generate
+!ls /run/systemd/network/
+!cat /run/systemd/network/10-netplan-ens33.network
+chmod 644 /etc/netplan/50-cloud-init.yaml
+netplan generate
+chmod 600 /etc/netplan/50-cloud-init.yaml
+!sed -i 's/      addresses:/     addresses:/' /etc/netplan/50-cloud-init.yaml; sudo netplan generate
+!sed -i 's/     addresses:/      addresses:/' /etc/netplan/50-cloud-init.yaml
+!sed -i 's#192.168.1.50/24#192.168.1.50#' /etc/netplan/50-cloud-init.yaml; sudo netplan generate
+!sed -i 's#- 192.168.1.50$#- 192.168.1.50/24#' /etc/netplan/50-cloud-init.yaml
+!sed -i 's/^      dhcp4: false/\tdhcp4: false/' /etc/netplan/50-cloud-init.yaml; sudo netplan generate
+!sed -i 's/^\tdhcp4: false/      dhcp4: false/' /etc/netplan/50-cloud-init.yaml
+netplan generate
+!echo $?
+!ls -l /etc/resolv.conf
+!cat /etc/resolv.conf | grep -v '^#'
+!getent hosts web01 localhost
+!dig +short www.ubuntu.com @223.5.5.5 | head -3

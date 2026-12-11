@@ -1,0 +1,9 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>netplan：改 YAML 文件，由它生成真正的网络配置</h3>
+<div class=col>
+ <div class="box blue"><b>/etc/netplan/50-cloud-init.yaml</b>　<span class=small>你写的配置（YAML 格式，缩进用空格）</span></div>
+ <div class=arrow>↓　sudo netplan generate（try、apply 会自动先执行这一步）</div>
+ <div class="box gray"><b>/run/systemd/network/10-netplan-ens33.network</b>　<span class=small>netplan 生成的配置，不要手改</span></div>
+ <div class=arrow>↓　sudo netplan try / apply</div>
+ <div class="box green"><b>systemd-networkd</b> 按配置设置网卡 ens33：地址、路由、DNS</div>
+</div>
+<div class=note>Windows 上是在"网络适配器 → IPv4 属性"里点选；Ubuntu Server 上是改这个文本文件再应用。</div></div></body></html>
