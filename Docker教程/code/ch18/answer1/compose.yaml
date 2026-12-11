@@ -1,0 +1,21 @@
+# compose.yaml：.NET + Spring Boot + nginx（第 18 章练习 1）
+services:
+  price-api:
+    build: ../PriceApi
+    image: price-api:1.2
+    environment:
+      TZ: Asia/Shanghai
+
+  price-boot:
+    build: ../price-boot
+    image: price-boot:1.2
+    environment:
+      TZ: Asia/Shanghai
+
+  web:
+    image: price-web:2.1          # 第 17 章练习 1 构建好的镜像，这里不写 build
+    ports:
+      - "8080:80"
+    depends_on:
+      - price-api
+      - price-boot
