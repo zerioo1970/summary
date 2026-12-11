@@ -1,0 +1,48 @@
+# compose.yaml：价格系统 = SQL Server + 建库任务 + .NET 后端 + nginx 前端
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    hostname: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      # 能用 sa 登录并执行 SELECT 1，才算“健康”
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  # 一次性任务：执行建库脚本，执行完就退出
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "sqlserver", "-U", "sa", "-P", "${SA_PASSWORD}", "-b", "-i", "/db/init.sql"]
+    volumes:
+      - ./db:/db:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  price-api:
+    build: ../PriceApi
+    image: price-api:2.0
+    environment:
+      TZ: ${TZ}
+      ConnectionStrings__Default: "Server=sqlserver,1433;Database=PriceDemo;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+
+  web:
+    image: price-web:2.0
+    ports:
+      - "8080:80"
+    depends_on:
+      - price-api
+
+volumes:
+  mssql-data:
