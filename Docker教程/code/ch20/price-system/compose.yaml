@@ -1,0 +1,56 @@
+# compose.yaml：价格查询系统（nginx 前端 + .NET 后端 + SQL Server）
+# 用法：cp .env.example .env（改密码） → docker compose up -d --build
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    hostname: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - mssql-data:/var/opt/mssql
+    ports:
+      - "127.0.0.1:1433:1433"     # 只给本机（或 ssh 隧道）用的 SSMS 连接，不对局域网开放
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    entrypoint: ["/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "sqlserver", "-U", "sa", "-P", "${SA_PASSWORD}", "-b", "-i", "/db/init.sql"]
+    volumes:
+      - ./db:/db:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  api:
+    build: ./api
+    image: price-system-api:1.0
+    environment:
+      TZ: ${TZ}
+      ConnectionStrings__Default: "Server=sqlserver,1433;Database=PriceDemo;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: ./web
+    image: price-system-web:1.0
+    ports:
+      - "${WEB_PORT}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  mssql-data:
