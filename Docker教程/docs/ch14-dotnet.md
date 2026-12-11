@@ -145,6 +145,8 @@ ENTRYPOINT ["dotnet", "PriceApi.dll"]
 
 改代码是天天的事，加 NuGet 包很少。把还原依赖放在前面，平时改代码只需要重新编译，不用重新下载 NuGet 包。本章的项目没有引用 NuGet 包，还原很快；第 19 章加了数据库驱动以后，差别就明显了。
 
+![改源代码只让 publish 层重做，改 csproj 才让 restore 层重做](images/ch14-restore-cache.png)
+
 ## 14.3 构建和运行
 
 ### 💻 动手
@@ -372,6 +374,8 @@ The command could not be loaded, possibly because:
 
 从 .NET 8 开始，官方镜像默认让程序监听 **8080**，而不是以前的 80：
 
+![-p 5080:80 转到容器 80 没有程序；-p 5080:8080 转到 ASP.NET Core 监听的 8080](images/ch14-port-8080.png)
+
 ```bash
 docker run --rm --entrypoint printenv price-api:1.0 ASPNETCORE_HTTP_PORTS
 ```
@@ -475,6 +479,8 @@ uid=1654(app) gid=1654(app) groups=1654(app)
 ```
 
 现在程序以 app 用户运行，接口照常工作。这也是默认端口改成 8080 的原因之一：传统上 1024 以下的端口（比如 80）只有 root 能用，8080 普通用户也能用。
+
+![不写 USER 时以 root 运行，加 USER $APP_UID 后以 app 用户运行，8080 端口不受影响](images/ch14-user.png)
 
 ```bash
 docker rm -f api

@@ -431,6 +431,8 @@ WEB_PORT=8080
 
 `.gitignore` 只有一行 `.env`，保证真实密码不会被提交到 Git。
 
+![.env.example 放进 Git 作为模板，复制成 .env 填真实密码，.gitignore 挡住 .env](images/ch20-env-git.png)
+
 ## 20.6 启动和验证
 
 ### 💻 动手
@@ -509,6 +511,8 @@ curl "http://localhost:8080/api/products?keyword=x%27%20OR%201%3D1--"
 ```
 
 返回空列表：整个字符串被当成普通的关键字，没有被拼进 SQL。
+
+![一次关键字查询：浏览器编码后请求 nginx，nginx 转给 api，api 用参数化查询访问 SQL Server](images/ch20-query-path.png)
 
 **5. 后端连的是容器里的数据库**：
 

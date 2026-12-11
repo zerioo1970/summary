@@ -191,6 +191,8 @@ docker logs mysql84 2>&1 | grep -E 'Entrypoint|mysqld: ready for connections'
 
 所以判断“能不能用了”，看**最后一行带 `port: 3306` 的 `ready for connections`**。前面那条 `port: 0` 的是临时服务器，还不能用。
 
+![MySQL 第一次启动的六步：初始化数据文件、临时服务器、建库建用户、执行脚本、停临时服务器、正式启动](images/ch11-init-steps.png)
+
 `+08:00` 是 `TZ=Asia/Shanghai` 的效果。不过 MySQL 自己的 `[System]` 日志（带 `Z` 结尾的时间）默认用 UTC，这由 MySQL 的 `log_timestamps` 设置控制，和容器的 TZ 无关。
 
 grep 里写 `mysqld: ready for connections` 而不是只写 `ready for connections`，是因为 MySQL 8.4 还会打印一行 `X Plugin ready for connections`（另一个端口 33060 的插件），那一行不代表数据库能用。
@@ -388,6 +390,8 @@ mysql84   127.0.0.1:3306->3306/tcp, 33060/tcp
 
 `127.0.0.1:3306->3306/tcp` 表示只有服务器本机能通过 3306 连接。`33060/tcp` 是 MySQL 的另一个协议（X 协议）端口，没有映射，用不到。
 
+![同一网络的容器用 mysql84:3306 连接，宿主机上的工具通过 127.0.0.1:3306 的端口映射连接](images/ch11-connect-paths.png)
+
 从 Windows 电脑上用 MySQL Workbench、Navicat、DBeaver 等工具连接，有两种做法：
 
 | 做法 | 映射写法 | 工具里怎么填 | 安全性 |
@@ -396,6 +400,8 @@ mysql84   127.0.0.1:3306->3306/tcp, 33060/tcp
 | 直接连 | 改成 `-p 3306:3306` | 地址填服务器 IP，端口 3306 | 局域网里谁都能尝试连，密码要够强 |
 
 （⚠️ Windows 上图形工具的连接操作未实机验证。📷 截图占位 ch11-01：在 DBeaver 里配置 SSH 隧道连接。）
+
+![Windows 上的工具经过 ssh 隧道连到服务器本机的 127.0.0.1:3306](images/ch11-ssh-tunnel.png)
 
 用户名填 `price`、密码 `Price#2026`、数据库 `pricedb`。不建议用 root 远程连接。
 

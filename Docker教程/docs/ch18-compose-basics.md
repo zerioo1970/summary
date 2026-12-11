@@ -178,6 +178,8 @@ docker compose up -d
 | `Container price-stack-price-api-1 Created` | 容器名是“项目名-服务名-编号” |
 | price-api 先 `Started`，web 后 `Started` | `depends_on` 的效果 |
 
+![目录名就是项目名，决定网络名和容器名；服务名在网络里可以当作主机名](images/ch18-names.png)
+
 **项目名**默认就是 compose.yaml 所在目录的名字 `price-stack`。网络名、容器名都以它开头，所以同一台机器上两个不同目录里的 compose.yaml 不会互相干扰。
 
 看状态：
@@ -355,6 +357,8 @@ web         0.0.0.0:8090->80/tcp, [::]:8090->80/tcp   Up Less than a second
 
 只有配置变了的 web 被重建（Recreate），price-api 不受影响。第 6 章说过端口映射不能改、只能删掉重建，Compose 自动替你做了。
 
+![docker compose up -d 对比文件和正在运行的容器，只重建配置变了的服务](images/ch18-reconcile.png)
+
 （做完把端口改回 `"8080:80"` 再 `docker compose up -d`。）
 
 ### 全部删除
@@ -389,6 +393,8 @@ docker compose down
 ## 18.4 代码改了，镜像不会自动重新构建
 
 改了 `~/PriceApi` 里的代码，执行 `docker compose up -d`，结果还是旧版本：因为 `price-api:1.2` 这个镜像已经存在，Compose 直接用它。要重新构建，加 `--build`：
+
+![up 时本地已有镜像就直接用，没有才拉取，拉不到再构建；改了代码要加 --build](images/ch18-build-when.png)
 
 ```bash
 docker compose up -d --build

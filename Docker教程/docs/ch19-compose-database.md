@@ -325,6 +325,8 @@ docker compose config | grep -E 'MSSQL_SA_PASSWORD|ConnectionStrings|TZ'
 
 `${...}` 都换成了 .env 里的值；健康检查里的 `$$MSSQL_SA_PASSWORD` 原样保留，留给容器里的 shell。
 
+![Compose 读取 .env，替换 compose.yaml 里的 ${SA_PASSWORD}，三个服务都拿到同一个密码；$$ 留给容器里的 shell](images/ch19-password.png)
+
 ### 💻 动手：启动
 
 ```bash
@@ -473,6 +475,8 @@ DRIVER    VOLUME NAME
 
 **`down -v` 会把数据卷一起删掉，数据库里的数据全部丢失**。学习时用它“从头再来”很方便，正式环境上千万别顺手加 `-v`。
 
+![down 只删容器和网络，down -v 还删数据卷](images/ch19-down-v.png)
+
 ### 三件套（.env）
 
 | 项 | 内容 |
@@ -517,6 +521,8 @@ web Created
 ```
 
 原因和第 11 章的 MySQL 一样：**sa 的真实密码在第一次初始化时就定下来了，存在数据卷里**，之后改 `MSSQL_SA_PASSWORD` 不会改掉它。健康检查用新密码登录，一直失败。要改密码，先用旧密码连上去执行 `ALTER LOGIN sa WITH PASSWORD = '新密码'`，再改 .env。
+
+![sa 密码在第一次初始化时写进数据卷，之后改 .env 不会改掉它，健康检查一直失败](images/ch19-change-pw.png)
 
 **改法 3：建库脚本有语法错误。** 在 init.sql 里多写一个括号：
 

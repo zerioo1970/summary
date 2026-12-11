@@ -35,6 +35,8 @@ docker run --rm -v ./:/w -w /w -e CI=1 node:24 sh -c 'npm create vite@latest pri
 | `npm create vite@latest price-web -- --template react-ts --no-interactive` | 用 Vite 创建一个 React + TypeScript 项目，不进入交互问答 |
 | `npm install` | 安装依赖，同时生成 `package-lock.json`（下面的 Dockerfile 需要它） |
 
+![用 node:24 临时容器在挂载进去的主目录里创建项目，文件留在主机上](images/ch16-create-project.png)
+
 关键输出：
 
 ```text
@@ -441,6 +443,8 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 ```
 
 （在运行中的容器里也可以 `docker exec web nginx -t`，实测输出就是上面这两行。）
+
+![改 nginx 配置后先用临时容器 nginx -t 检查，通过再构建镜像](images/ch16-nginx-t.png)
 
 ### 三件套
 

@@ -268,6 +268,8 @@ docker logs web 2>&1 | grep '\[error\]' | tail -1
 
 `connect() failed ... while connecting to upstream`：连后端失败；`upstream: "http://172.18.0.2:8080/api/products"`：转发的目标地址。**看到 502，先查后端容器在不在运行、端口对不对**，问题几乎不会出在 nginx 本身。
 
+![浏览器到 nginx 正常，nginx 连后端失败，于是返回 502](images/ch17-502-where.png)
+
 把后端重新启动，等十几秒再访问，又是 200 了：
 
 ```bash
@@ -350,6 +352,8 @@ docker rm -f filler
 | 后端被删除重建（升级镜像版本时就是这样） | IP 可能变化，nginx 一直 502，直到 nginx 重新加载或重启 |
 
 **所以更新后端以后，顺手执行一次 `docker exec web nginx -s reload`**（或者 `docker restart web`）。第 18 章的 Compose 和第 25 章的升级流程会再提到这一点。
+
+![nginx 启动时把 price-api 解析成 IP，后端重建换了 IP 后要 reload](images/ch17-resolve-once.png)
 
 ### 三件套
 

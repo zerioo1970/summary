@@ -202,6 +202,8 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 | `USER spring` | 之后以 spring 用户运行 |
 | `ENTRYPOINT ["java", "-jar", "app.jar"]` | 启动命令，和你在命令行里 `java -jar` 一样 |
 
+![build 阶段用 gradle 镜像打出 jar，最终阶段只把 jar 复制到 JRE 镜像里](images/ch15-jar-flow.png)
+
 ### 第一次构建
 
 ```bash
@@ -472,6 +474,8 @@ README.md 是新文件，`COPY . .` 和编译都重新执行了。把 `README.md
 | 默认端口 | 8080（镜像的 `ASPNETCORE_HTTP_PORTS`） | 8080（application.properties 的 `server.port`） |
 | 普通用户 | 镜像自带 `app`，`USER $APP_UID` | 自己 `useradd` 建一个，`USER spring` |
 | 改配置的环境变量 | `ConnectionStrings__Default=...` | `SPRING_DATASOURCE_URL=...`（属性名写成环境变量的规则：全部大写，点换成下划线，去掉 `-`） |
+
+![.NET 和 Spring Boot 的 Dockerfile 套路相同：依赖层、编译层、运行时镜像、普通用户](images/ch15-two-stage.png)
 
 两者的思路完全一样，记住这个套路，其他语言（Node.js、Python、Go）的程序也照样能打包。
 

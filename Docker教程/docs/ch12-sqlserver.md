@@ -222,6 +222,8 @@ Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Client unable to establ
 
 连接失败：`certificate verify failed: self-signed certificate`。ODBC Driver 18 默认要求加密连接并验证服务器证书，而容器里的 SQL Server 用的是自己生成的证书（自签名，不是权威机构颁发的），验证通不过。加 `-C`（Trust Server Certificate，信任服务器证书）：
 
+![ODBC Driver 18 默认验证证书，容器里的 SQL Server 用自签名证书，加 -C 表示信任它](images/ch12-sqlcmd-C.png)
+
 ```bash
 docker exec sql2022 /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Sa#Price2026' -Q 'SET NOCOUNT ON; SELECT @@VERSION'
 ```
@@ -441,6 +443,8 @@ Exited (1) 12 seconds ago
 ### 🔍 看结果
 
 `mssql-bind` 是你（或 root）建的目录，SQL Server 用 uid 10001 运行，没有权限往里写，`Permission denied`。数据卷不会有这个问题，因为空卷第一次挂载时，Docker 会按镜像里这个目录的属主设置好权限（第 8 章 8.4 节）。
+
+![SQL Server 以 uid 10001 运行：数据卷可写，普通主机目录不可写，chown 10001 后可写](images/ch12-perm.png)
 
 确实要用主机目录（比如想直接把 .bak 备份文件放在主机上），先把目录的属主改成 10001：
 
