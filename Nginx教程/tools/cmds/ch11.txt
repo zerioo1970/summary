@@ -1,0 +1,30 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -rf /opt/priceapi
+apt-cache policy aspnetcore-runtime-10.0 | head -3
+dotnet --list-runtimes
+ls -l /usr/bin/dotnet
+mkdir -p /opt/priceapi
+cp -r /home/ubuntu/publish/. /opt/priceapi/
+ls /opt/priceapi
+cd /opt/priceapi && runuser -u www-data -- dotnet PriceApi.dll > /tmp/run1.log 2>&1 &
+#sleep 3
+cat /tmp/run1.log
+ss -tlnp | grep dotnet
+curl -s http://localhost:5000/api/products
+#pkill -x dotnet; sleep 2
+cat /tmp/run1.log | tail -3
+cd /opt/priceapi && ASPNETCORE_URLS=http://127.0.0.1:5080 runuser -u www-data -- dotnet PriceApi.dll > /tmp/run2.log 2>&1 &
+#sleep 3
+ss -tlnp | grep dotnet
+curl -s http://127.0.0.1:5080/api/products/2
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5080/api/products/9
+curl -sS http://192.168.1.50:5080/api/products
+#pkill -x dotnet; sleep 2
+cd /opt/priceapi && ASPNETCORE_URLS=http://127.0.0.1:5080 runuser -u www-data -- dotnet PriceApi.dll > /tmp/run3.log 2>&1 &
+#sleep 3
+cd /opt/priceapi && ASPNETCORE_URLS=http://127.0.0.1:5080 runuser -u www-data -- dotnet PriceApi.dll 2>&1 | grep -E 'fail|address|Failed' | head -3
+#pkill -x dotnet; sleep 2
+mv /usr/lib/dotnet/shared/Microsoft.AspNetCore.App /root/aspnet.bak
+cd /opt/priceapi && dotnet PriceApi.dll 2>&1 | head -8
+mv /root/aspnet.bak /usr/lib/dotnet/shared/Microsoft.AspNetCore.App
+cp /home/ubuntu/ch11/priceapi.service /etc/systemd/system/priceapi.service
+systemd-analyze verify /etc/systemd/system/priceapi.service

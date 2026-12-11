@@ -1,0 +1,23 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web; : > /var/log/nginx/access.log; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+ls -l /var/log/nginx
+cat /etc/logrotate.d/nginx
+W --interface 192.168.1.20 -o /dev/null -A "Mozilla/5.0 (Windows NT 10.0)" -e https://www.price.test/ https://www.price.test/products/2
+tail -1 /var/log/nginx/access.log
+cp /home/ubuntu/ch20/log-format.conf /etc/nginx/conf.d/
+sed -i 's|    include snippets/security-headers.conf;|    include snippets/security-headers.conf;\n\n    access_log /var/log/nginx/www.access.log detail;   # 这个网站单独一个日志文件，用 detail 格式|' /etc/nginx/sites-available/web
+grep -n 'access_log' /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+W --interface 192.168.1.20 -o /dev/null https://www.price.test/api/products
+W --interface 192.168.1.20 -o /dev/null https://www.price.test/assets/nothing.js
+W --interface 192.168.1.20 -o /dev/null "https://www.price.test/api/slow?seconds=1"
+#stop_api
+W --interface 192.168.1.20 -o /dev/null https://www.price.test/api/products
+cat /var/log/nginx/www.access.log
+ls -l /var/log/nginx/www.access.log
+awk '{print $9}' /var/log/nginx/www.access.log | sort | uniq -c
+grep -o 'rt=[0-9.]*' /var/log/nginx/www.access.log | sort -t= -k2 -rn | head -2
+cp /home/ubuntu/ch20/log-format.conf /root/x; sed -i 's/log_format detail/log_format detai/' /etc/nginx/conf.d/log-format.conf
+nginx -t
+cp /root/x /etc/nginx/conf.d/log-format.conf

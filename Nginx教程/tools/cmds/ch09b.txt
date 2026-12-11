@@ -1,0 +1,28 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /etc/nginx/sites-available/web /root/web.good; nginx
+ls -ld /home/ubuntu
+sed -i 's|    root /var/www/web;|    root /home/ubuntu/dist;|' /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+nginx -s reload
+#sleep 1
+curl -sI http://192.168.1.50/ | head -1
+tail -1 /var/log/nginx/error.log
+namei -l /home/ubuntu/dist/index.html
+#cp /root/web.good /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+chmod 600 /var/www/web/index.html
+ls -l /var/www/web/index.html
+curl -sI http://192.168.1.50/ | head -1
+tail -1 /var/log/nginx/error.log
+chmod 644 /var/www/web/index.html
+curl -sI http://192.168.1.50/ | head -1
+mkdir -p /srv/manual
+echo '<h1>操作手册</h1>' | tee /srv/manual/guide.html
+#sed -i 's|^    location /assets/ {|    location /manual/ {\n        root /srv/manual;\n    }\n\n    location /assets/ {|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+curl -sI http://192.168.1.50/manual/guide.html | head -1
+tail -1 /var/log/nginx/error.log
+#sed -i 's|        root /srv/manual;|        alias /srv/manual/;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+grep -n -A2 'location /manual/' /etc/nginx/sites-available/web
+curl -s http://192.168.1.50/manual/guide.html
+#sed -i 's|        alias /srv/manual/;|        alias /srv/manual;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+curl -sI http://192.168.1.50/manual/guide.html | head -1
+tail -1 /var/log/nginx/error.log
+#cp /root/web.good /etc/nginx/sites-available/web; nginx -s reload; sleep 1

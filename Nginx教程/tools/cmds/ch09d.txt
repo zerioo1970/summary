@@ -1,0 +1,11 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; nginx
+echo '<h1>常见问题</h1>' | tee /srv/manual/faq.html
+cp /home/ubuntu/ch09/web-manual.conf /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+curl -s http://192.168.1.50/manual/ | grep href
+curl -s http://192.168.1.50/manual/faq.html
+find /var/www/web -type d -exec chmod 755 {} +
+find /var/www/web -type f -exec chmod 644 {} +
+ls -lR /var/www/web | grep -c 'rw-r--r--'
+#cp /home/ubuntu/ch09/web.conf /etc/nginx/sites-available/web; rm /srv/manual/faq.html

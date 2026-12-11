@@ -1,0 +1,21 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch13/web.conf /etc/nginx/sites-available/web; cp /home/ubuntu/ch10/00-default.conf /etc/nginx/sites-available/00-default; rm -f /etc/ssl/certs/price.test.crt /etc/ssl/private/price.test.key; nginx
+openssl version
+ls -ld /etc/ssl/private
+openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout /etc/ssl/private/price.test.key -out /etc/ssl/certs/price.test.crt -subj "/CN=www.price.test" -addext "subjectAltName=DNS:www.price.test"
+ls -l /etc/ssl/certs/price.test.crt /etc/ssl/private/price.test.key
+openssl x509 -in /etc/ssl/certs/price.test.crt -noout -subject -issuer -dates -ext subjectAltName
+cp /home/ubuntu/ch14/web.conf /etc/nginx/sites-available/web
+nginx -t
+#nginx -s reload; sleep 1
+ss -tln | grep -E ':80 |:443 '
+curl -sI --resolve www.price.test:80:192.168.1.50 http://www.price.test/products/2?from=mail | grep -E 'HTTP|Location'
+curl -sS --resolve www.price.test:443:192.168.1.50 https://www.price.test/ 2>&1 | head -3
+curl -s -k --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | grep title
+curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/whoami
+curl -sI --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | head -1
+curl -sS --cacert /etc/ssl/certs/price.test.crt --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/ 2>&1 | head -2
+cp /home/ubuntu/ch14/00-default.conf /etc/nginx/sites-available/00-default
+nginx -t
+#nginx -s reload; sleep 1
+curl -sS -k --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/ 2>&1 | head -2
+curl -sS -k https://192.168.1.50/ 2>&1 | head -2

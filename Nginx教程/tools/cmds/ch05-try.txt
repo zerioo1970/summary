@@ -1,0 +1,6 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/lab.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/lab.conf
+curl -s http://localhost:8080
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/lab.conf -s stop
+runuser -u ubuntu -- nginx -t

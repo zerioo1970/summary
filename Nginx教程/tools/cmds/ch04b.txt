@@ -1,0 +1,13 @@
+#ip link set lo up; nginx
+cat /etc/nginx/sites-available/default
+#printf 'body{}\n' > /var/www/html/a.css; printf '{"a":1}\n' > /var/www/html/a.json; printf 'x\n' > /var/www/html/report.xyz
+curl -sI http://localhost/a.css | grep Content-Type
+curl -sI http://localhost/a.json | grep Content-Type
+curl -sI http://localhost/report.xyz | grep Content-Type
+cp /etc/nginx/sites-enabled/default /etc/nginx/sites-enabled/default.bak
+nginx -t
+rm /etc/nginx/sites-enabled/default.bak
+echo 'add_header X-From-Confd yes;' > /etc/nginx/conf.d/test.conf.bak
+nginx -t
+rm /etc/nginx/conf.d/test.conf.bak
+#rm -f /var/www/html/a.css /var/www/html/a.json /var/www/html/report.xyz; nginx -s stop

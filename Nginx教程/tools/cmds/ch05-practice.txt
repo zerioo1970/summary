@@ -1,0 +1,16 @@
+#ip link set lo up; cp /home/ubuntu/lab/broken.conf /root/b.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/broken.conf
+#sed -i '/^    root \/home\/ubuntu\/lab\/html\/a;$/d' /home/ubuntu/lab/broken.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/broken.conf
+#sed -i 's|access_log /home/ubuntu/lab/access.log$|access_log /home/ubuntu/lab/access.log;|' /home/ubuntu/lab/broken.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/broken.conf
+#sed -i 's|lisen|listen|' /home/ubuntu/lab/broken.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/broken.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/broken.conf
+curl -s http://localhost:8080/
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/broken.conf -s stop
+#sleep 0.5; cp /root/b.conf /home/ubuntu/lab/broken.conf
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/site-answer2.conf
+curl -sI http://localhost:8080/style.css | grep Content-Type
+curl -sI http://localhost:8081/style.css | grep Content-Type
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/site-answer2.conf -s stop

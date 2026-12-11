@@ -1,0 +1,7 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /etc/nginx/sites-available/price /root/p.ok; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+#sed -i 's|        autoindex on;|        autoindex on;\n        expires 10m;|' /etc/nginx/sites-available/price; nginx -s reload; sleep 1
+curl -s -D - -o /dev/null -H "Host: docs.price.test" http://192.168.1.50/files/notice.txt | grep -iE 'cache-control|expires'
+W -o /dev/null -w '%{size_download}\n' --compressed https://www.price.test/assets/index-M61W-sng.css
+W -o /dev/null -w '%{size_download}\n' https://www.price.test/assets/index-M61W-sng.css
+#cp /root/p.ok /etc/nginx/sites-available/price

@@ -1,0 +1,19 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; nginx
+#C(){ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 "$@"; }
+#P(){ curl -s -L -o /dev/null -w '%{http_code} %{method} %{url_effective}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 "$@"; }
+#sed -i 's|        return 301 $new_uri;|        return 301 $new_uri$is_args$args;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+C "https://www.price.test/about-us.aspx?from=old"
+C "https://www.price.test/about-us.aspx"
+P -d 'a=1' http://www.price.test/api/upload
+#sed -i 's|    return 301 https://$host$request_uri;      # 保留|    return 308 https://$host$request_uri;      # 保留|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+P -d 'a=1' http://www.price.test/api/upload
+curl -s -L --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 -d 'a=1' http://www.price.test/api/upload
+#cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; sed -i 's|    rewrite ^/product/(\\d+)$ /products/$1 permanent;|    rewrite ^/download/(.*)$ /assets/$1;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+grep -n 'rewrite' /etc/nginx/sites-available/web
+C https://www.price.test/download/index-M61W-sng.css
+curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/download/index-M61W-sng.css | head -c 60; echo
+#cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; sed -i 's|        return 302 /products/1;|        return 302 /promo;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+curl -sS -L --max-redirs 10 -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/promo
+#cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; sed -i 's|    rewrite ^/product/(\\d+)$ /products/$1 permanent;|    rewrite ^/product/(\\d+)$ /products/$1 permanen;|' /etc/nginx/sites-available/web
+nginx -t
+#cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web

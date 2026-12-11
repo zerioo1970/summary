@@ -1,0 +1,14 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch20/web.conf /etc/nginx/sites-available/web; cp /home/ubuntu/ch20/log-format.conf /etc/nginx/conf.d/; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+#head -c 2000000 /dev/zero > /tmp/2mb.bin; head -c 40000000 /dev/zero > /tmp/40mb.bin
+W -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
+W -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload | grep -E '<h1>|^[0-9]'
+#sed -i 's|    location /api/ {|    location = /api/upload {\n        client_max_body_size 50m;\n        proxy_pass http://127.0.0.1:5080;\n        include proxy_params;\n    }\n\n    location /api/ {|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+W -w ' %{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
+W -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin https://www.price.test/api/upload
+tail -1 /var/log/nginx/www.access.log
+grep -E 'Request body too large|BadHttpRequest' /tmp/api5080.log | head -2
+W -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/products
+W -o /dev/null -w '%{http_code}\n' "https://www.price.test/api/slow?seconds=5"
+#sed -i 's|    location /api/ {|    location /api/slow {\n        proxy_read_timeout 120s;\n        proxy_pass http://127.0.0.1:5080;\n        include proxy_params;\n    }\n\n    location /api/ {|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+W -o /dev/null -w '%{http_code} %{time_total}\n' "https://www.price.test/api/slow?seconds=5"

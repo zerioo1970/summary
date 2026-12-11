@@ -1,0 +1,3 @@
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq nginx curl ca-certificates iproute2 procps nano less tree openssl apache2-utils python3 sudo aspnetcore-runtime-10.0 > /tmp/a.log 2>&1; echo rc=$?; tail -3 /tmp/a.log
+nginx -v; dotnet --list-runtimes
+useradd -m -s /bin/bash -G sudo ubuntu; echo "ubuntu:Abc12345" | chpasswd; echo web01 > /etc/hostname; id ubuntu

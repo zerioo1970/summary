@@ -1,0 +1,2 @@
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/r1.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/r2.conf

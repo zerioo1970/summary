@@ -1,0 +1,6 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch13/answers/web-health.conf /etc/nginx/sites-available/web 2>/dev/null; cp /home/ubuntu/ch13/web-health.conf /etc/nginx/sites-available/web; nginx
+curl -s -o /dev/null -w '%{http_code}\n' -H "Host: www.price.test" http://192.168.1.50/api/health
+#stop_api
+curl -s -o /dev/null -w '%{http_code}\n' -H "Host: www.price.test" http://192.168.1.50/api/health
+#start_api; cp /home/ubuntu/ch13/web.conf /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+for u in /api/products/9 /assets/not-exist.js /products/9 /api /api/whoami; do curl -s -o /dev/null -w "$u %{http_code} %{content_type}\n" -H "Host: www.price.test" http://192.168.1.50$u; done

@@ -1,0 +1,8 @@
+#ip link set lo up; source /opt/lib.sh; start_api; nginx
+bash /home/ubuntu/check2.sh | tail -3
+touch /var/www/errors/maintenance.on
+bash /home/ubuntu/check2.sh | grep -E '失败|共' | cut -c1-80
+rm /var/www/errors/maintenance.on
+ln -sf /var/www/web-releases/20261211-2 /var/www/web
+ls -l /var/www/web /var/www/web-releases/20261211-1/ | grep -- '->'
+#rm -f /var/www/web-releases/20261211-1/20261211-2

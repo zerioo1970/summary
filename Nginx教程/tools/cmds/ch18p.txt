@@ -1,0 +1,8 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; ip addr add 10.0.0.5/24 dev lo; source /opt/lib.sh; start_api; cp /etc/nginx/sites-available/api /root/api.ok; cp /home/ubuntu/ch18/answers/price-satisfy-any.conf /etc/nginx/sites-available/price; cp /home/ubuntu/ch18/answers/ratelimit.conf /etc/nginx/conf.d/ratelimit.conf; cp /home/ubuntu/ch18/answers/api-upload-limit.conf /etc/nginx/sites-available/api; nginx
+#A(){ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: docs.price.test" "$@"; }
+A --interface 192.168.1.20 http://192.168.1.50/admin/
+A --interface 10.0.0.5 http://192.168.1.50/admin/
+A --interface 10.0.0.5 -u zhang:Abc12345 http://192.168.1.50/admin/
+for i in $(seq 10); do curl -s -o /dev/null -w '%{http_code}\n' -d 'a=1' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/upload; done | sort | uniq -c
+curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products
+#cp /root/api.ok /etc/nginx/sites-available/api; cp /home/ubuntu/ch18/price-admin.conf /etc/nginx/sites-available/price; rm /etc/nginx/conf.d/ratelimit.conf

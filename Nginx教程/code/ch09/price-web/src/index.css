@@ -1,0 +1,5 @@
+/* src/index.css：最少的样式，只为截图看得清 */
+body { font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; margin: 24px; }
+nav a { margin-right: 16px; }
+table { border-collapse: collapse; margin-top: 12px; }
+td, th { border: 1px solid #999; padding: 4px 12px; }

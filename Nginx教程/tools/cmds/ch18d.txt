@@ -1,0 +1,11 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 10.0.0.5/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch18/ratelimit.conf /etc/nginx/conf.d/; cp /home/ubuntu/ch18/api-limit.conf /etc/nginx/sites-available/api; nginx
+#for i in 1 2 3 4; do curl -s -o /dev/null --interface 10.0.0.5 -H "Host: api.price.test" "http://192.168.1.50/api/slow?seconds=2" & done; sleep 3
+grep -m1 'limiting connections' /var/log/nginx/error.log
+sed -i 's|        limit_req zone=api_rate burst=10 nodelay;|        limit_req zone=api_rat burst=10 nodelay;|' /etc/nginx/sites-available/api
+nginx -t
+cp /home/ubuntu/ch18/api-limit.conf /etc/nginx/sites-available/api
+sed 's|^limit_req_zone|#limit_req_zone|' /home/ubuntu/ch18/ratelimit.conf > /etc/nginx/conf.d/ratelimit.conf
+cp /home/ubuntu/ch18/api-limit.conf /etc/nginx/sites-enabled/zz; sed -i 's/server_name api.price.test;/server_name z.test;/' /etc/nginx/sites-enabled/zz; rm /etc/nginx/sites-enabled/zz
+chown root:www-data /etc/nginx/htpasswd-admin; chmod 640 /etc/nginx/htpasswd-admin; ls -l /etc/nginx/htpasswd-admin
+curl -s -o /dev/null -w '%{http_code}\n' -u zhang:Abc12345 -H "Host: docs.price.test" http://192.168.1.50/admin/
+#cp /home/ubuntu/ch18/ratelimit.conf /etc/nginx/conf.d/
