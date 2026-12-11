@@ -88,6 +88,8 @@ docker logs crash-of
 
 自动重启时（`always`、`on-failure`、`unless-stopped` 都一样），每次重启之间的等待时间会越来越长（从 100 毫秒开始翻倍，最长 1 分钟），避免一个起不来的程序把 CPU 占满。
 
+![每次自动重启前的等待时间从 100 毫秒开始翻倍，最长 1 分钟](images/ch21-backoff.png)
+
 `on-failure` 只管“失败”，退出码是 0 的正常结束不会重启：
 
 ```bash
@@ -258,6 +260,8 @@ Exited (137) 3 seconds ago
 
 没有重启。`docker stop` 和 `docker kill` 都是“你通过 Docker 主动停的”，重启策略不会和你作对。
 
+![从宿主机杀进程算程序自己退出，会按策略重启；docker stop/kill 算手工停止，不重启](images/ch21-kill-vs-stop.png)
+
 > 在容器**里面**执行 `kill -9 1` 是杀不掉主程序的：Linux 不允许同一个隔离环境里的进程用 SIGKILL 杀它的 1 号进程。所以要模拟崩溃，得像上面这样从宿主机上杀。
 
 ```bash
@@ -343,6 +347,8 @@ curl http://localhost:8080/api/health
 | web | nginx 启动时要解析 `api` 这个名字，只要 api 容器存在（哪怕还在启动中）就能解析成功 |
 
 如果你的程序**启动时**就必须连上数据库、连不上就退出，那么配上重启策略后，它会失败几次、自动重启，直到数据库准备好为止。这也是重启策略的一个用途。
+
+![docker compose up 按 depends_on 顺序启动；服务器开机时 Docker 同时启动所有容器](images/ch21-boot-order.png)
 
 ### 三件套
 

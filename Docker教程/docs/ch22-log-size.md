@@ -71,6 +71,8 @@ sudo head -c 300 $(docker inspect --format '{{.LogPath}}' chatty)
 
 每一行输出被包成一条 JSON：`log` 是原文，`stream` 是 stdout 还是 stderr（第 7 章的两个通道），`time` 是 Docker 记录的时间。所以文件比程序的原始输出还要大一些。
 
+![程序输出的一行被 json-file 驱动包成一条 JSON 写进日志文件，docker logs 再读出来还原](images/ch22-json-line.png)
+
 再看这个容器的日志配置：
 
 ```bash
@@ -262,6 +264,8 @@ total 4
 
 本教程推荐 json-file + 上限：文件是文本，`docker logs` 用不了的时候还能直接打开看，网上的资料也大多以它为准。
 
+![json-file 加上限、local、none 三种日志驱动的比较](images/ch22-drivers.png)
+
 ### 改坏一处试试：不记日志
 
 ```bash
@@ -342,6 +346,8 @@ docker inspect price-system-web-1 --format '{{.HostConfig.LogConfig}}'
 ```
 
 `docker compose config` 显示锚点已经展开到服务里了。改了 logging 的服务，`up -d` 会自动重建它们（第 18 章：配置变了就 Recreate）。
+
+![x-logging 定义一次日志配置，各服务用 *default-logging 引用，config 时展开](images/ch22-yaml-anchor.png)
 
 ---
 

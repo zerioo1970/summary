@@ -309,6 +309,8 @@ curl -s http://localhost:8080/api/health; echo
 
 > 注意：标签改回 1.0 时，`api/Program.cs` 里还是 1.1 的代码。如果这时执行 `docker compose build api` 或 `up -d --build`，会用 1.1 的代码构建出一个叫 1.0 的镜像，把真正的 1.0 顶替掉。回退时**不要加 `--build`**。代码的版本要靠 Git 管理（打标签、切分支），这已经超出本书范围。
 
+![回退时不加 --build 直接用旧镜像；加了 --build 会用新代码构建出“1.0”，顶替真正的旧版本](images/ch25-no-build.png)
+
 ### 改坏一处试试：只重建了 api，页面却报 502
 
 ![为什么只重建 api，nginx 却报 502](images/ch25-502.png)

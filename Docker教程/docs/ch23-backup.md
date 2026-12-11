@@ -198,6 +198,8 @@ docker compose up -d
 
 卷名必须和 Compose 期望的 `项目名_卷名` 一致，`up` 时它才会用这个卷而不是新建一个。
 
+![用备份替换原卷：down、删卷、建同名卷、解包、up](images/ch23-replace.png)
+
 ### 三件套
 
 | 项 | 内容 |
@@ -302,6 +304,8 @@ P-001 P-002 P-003 P-004 P-005
 ```
 
 P-005 回来了。
+
+![RESTORE 的步骤：停 api、拷 .bak 并改属主、RESTORE WITH REPLACE、启动 api](images/ch23-restore-steps.png)
 
 ### 改坏一处试试
 
@@ -423,6 +427,8 @@ crontab -e
 | `>> /home/zhang/backup.log 2>&1` | 输出和错误都追加到日志文件，第二天看它就知道备份成没成功 |
 
 你的用户在 docker 组里（第 2 章），所以 cron 以你的身份执行 docker 命令没有问题。
+
+![cron 每天执行 backup.sh：BACKUP DATABASE、拷出 .bak、只留 7 份、再拷到别的机器](images/ch23-daily.png)
 
 **最后一步别忘了：定期把 `~/backup` 里的文件拷到别的机器上**（比如用 `scp` 拷到另一台服务器或 NAS）。备份和数据库在同一块磁盘上，磁盘坏了就一起没了。
 

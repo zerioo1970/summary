@@ -551,6 +551,8 @@ curl -s -m 3 -o /dev/null -w '%{http_code}\n' http://192.168.1.10:8081      # �
 
 效果和手工加的一样。多次 `ufw reload` 规则也不会重复（实测 reload 两次后仍只有 1 条 DROP）。
 
+![开机时 UFW 先加载 after.rules 建好 DOCKER-USER 链和规则，Docker 启动后不清空它](images/ch26-boot.png)
+
 > ⚠ 整台服务器重启后规则自动生效，本书没有实机验证（实测环境不能重启）。重启后请用 `sudo iptables -L DOCKER-USER -n` 确认规则在，并从另一台电脑测一次。
 >
 > ⚠ 这条规则只管 IPv4。服务器的 IPv6 地址如果在局域网里能用，同样的端口仍然可以从 IPv6 访问；要挡就在 `/etc/ufw/after6.rules` 里加对应的 ip6tables 规则（未实机验证），或者干脆用办法一。
