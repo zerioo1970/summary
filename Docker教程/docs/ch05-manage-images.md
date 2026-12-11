@@ -169,6 +169,8 @@ ubuntu        26.04         a8417def3fc3   160MB
 
 这里用 `--format` 输出成旧版 Docker 的表格样式。注意 `my-nginx:stable` 和 `nginx:1.28` 的 IMAGE ID 都是 `146adea4768b`：**`docker tag` 不复制镜像，只是多加一个名字**，所以不占额外空间。第 13 章做自己的镜像时，会用它给镜像加版本号。
 
+![docker tag 只是多加一个名字，两个名字指向同一个镜像 ID](images/ch05-tag.png)
+
 删掉这个别名：
 
 ```bash
@@ -359,6 +361,8 @@ Deleted: sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
 
 对比 5.2 节删除 `my-nginx:stable` 时只有 `Untagged` 没有 `Deleted`：那时还有 `nginx:1.28` 指向同一个镜像，所以文件没删。
 
+![docker rmi 先去掉名字，没有其他名字和容器引用时才真正删除文件](images/ch05-rmi.png)
+
 ### 看看镜像一共占了多少空间
 
 ```bash
@@ -428,6 +432,8 @@ nginx:1.30-alpine   f0727776f940        101MB         29.4MB
 （实测时为了演示，是在同一台机器上先删掉镜像再导入的；那时 nginx 只剩这两个标签。你本机如果还有 1.28、latest 等，列表里会多几行。）
 
 `Loaded image:` 后面就是导入的镜像名和标签，和原来一模一样，ID 也相同，直接就能 `docker run`。
+
+![在能上网的机器上 docker save，拷到内网服务器上 docker load](images/ch05-save-load.png)
 
 ### 想让文件小一点
 

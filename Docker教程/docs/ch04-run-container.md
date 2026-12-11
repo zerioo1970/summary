@@ -76,6 +76,8 @@ CONTAINER ID   IMAGE         COMMAND    CREATED        STATUS                   
 
 `/hello` 打印完那段话就结束了，所以容器也就停了。它没有被删除，还占着一条记录。
 
+![docker ps 只列出运行中的容器，docker ps -a 连已停止的也列出](images/ch04-ps-a.png)
+
 > 退出码（exit code）：程序结束时交给系统的一个数字。0 表示正常结束，非 0 表示出了问题。后面排查“容器为什么停了”时，第一眼就看这个数字。
 
 ## 4.3 前台运行：进到容器里操作
@@ -313,6 +315,8 @@ real	0m11.045s
 2. 等 10 秒；
 3. 还没退出，就强制结束（SIGKILL）。
 
+![docker stop 先发退出信号，等 10 秒，还没退出就发 SIGKILL](images/ch04-stop-steps.png)
+
 nginx、MySQL 收到第 1 步的信号会正常退出，所以停得很快。`sleep` 作为容器的主程序时不理会这个信号，只能等满 10 秒被强制结束。以后你自己的程序如果每次 stop 都要等 10 秒，说明它没有处理退出信号。
 
 等待时间可以改，比如 `docker stop -t 30 容器名` 等 30 秒，给数据库更多时间收尾。
@@ -350,6 +354,8 @@ docker: Error response from daemon: Conflict. The container name "/web" is alrea
 | 不会冲突 | 重复会报 Conflict |
 
 建议：**一直运行的服务都起名字**，临时用一下的容器配合 `--rm`。
+
+![--name 适合长期运行的服务，--rm 适合临时容器](images/ch04-name-rm.png)
 
 ### 用完自动删除：--rm
 

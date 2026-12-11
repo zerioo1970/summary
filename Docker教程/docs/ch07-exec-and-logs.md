@@ -130,6 +130,8 @@ docker logs web 2>&1 | grep ' 404 '
 
 为什么要 `2>&1`：程序的输出分两个通道，标准输出（stdout，编号 1）和标准错误（stderr，编号 2），`docker logs` 也原样分两个通道输出，而 `|` 只把 stdout 交给 `grep`。nginx 的启动信息和错误日志走的是 stderr，不加 `2>&1` 就 grep 不到它们。`2>&1` 的意思是“把 2 号通道合并到 1 号”。实测这个容器的日志里，stdout 有 11 行、stderr 有 15 行。
 
+![docker logs 分 stdout 和 stderr 两个通道输出，管道只传 stdout，2>&1 把两者合并](images/ch07-stdout-stderr.png)
+
 ### 日志存在哪里
 
 ```bash
@@ -211,6 +213,8 @@ server {
 这就是 nginx 在容器里的配置：在 80 端口等待访问（第 6 章映射的就是它），网页从 `/usr/share/nginx/html` 目录取。第 16 章会自己写这个文件。
 
 > `|` 后面的 `grep` 是在**宿主机**上运行的，`docker exec` 只负责运行 `cat`。
+
+![docker exec 在容器里执行命令，输出传回主机，管道后面的命令在主机上运行](images/ch07-exec-pipe.png)
 
 ### 💻 动手：进到容器里操作
 
@@ -370,6 +374,8 @@ curl http://localhost:8080/hello.html
 | `docker cp 主机路径 容器名:容器里的路径` | 主机 → 容器 |
 
 谁在冒号的哪一边，就是从哪里到哪里。容器里的路径建议写从 `/` 开始的完整路径，不容易出错。`docker cp` 对停止的容器也能用，这是它比 exec 方便的地方：容器起不来时，可以把里面的配置文件拷出来看。
+
+![docker cp 冒号前写容器名的一边就是容器](images/ch07-cp.png)
 
 ### 改坏一处试试
 

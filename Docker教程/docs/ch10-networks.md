@@ -149,6 +149,8 @@ options ndots:0
 
 `/etc/resolv.conf` 是 Linux 里“遇到名字该去问谁”的配置。自定义网络里的容器，Docker 让它们去问 `127.0.0.11`，这是 Docker 内置的名字服务（DNS，把名字翻译成 IP 的服务）。每个接入这个网络的容器，容器名都会自动登记进去；问不到的名字（比如 `www.baidu.com`），它再转给宿主机的 DNS。
 
+![自定义网络里的容器向 127.0.0.11 询问名字，Docker 内置 DNS 返回容器 IP](images/ch10-dns.png)
+
 几个细节：
 
 | 写法 | 能否访问 | 说明 |
@@ -193,6 +195,8 @@ wget: bad address 'api'
 ```bash
 docker run -d --name api --network price-net nginx:1.30
 ```
+
+![看到 bad address 先检查对方是否在运行，再检查是否在同一个网络](images/ch10-bad-address.png)
 
 ### 三件套
 
@@ -279,6 +283,8 @@ price-net 172.18.0.4
 ```
 
 tool 现在有两个 IP，两个网络里的容器它都能访问。断开：
+
+![tool 容器同时接在 bridge 和 price-net 两个网络上，各有一个 IP](images/ch10-multi-net.png)
 
 ```bash
 docker network disconnect price-net tool

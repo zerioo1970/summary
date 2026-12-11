@@ -64,6 +64,8 @@ docker run --rm alpine:3.24 sh -c 'echo 当前价格等级：$PRICE_LEVEL'
 | `sh -c '...'` | 在容器里用 sh 执行引号里的命令 |
 | 单引号 `'...'` | 让 `$PRICE_LEVEL` 原样传进容器，由**容器里的** sh 来取值。用双引号的话，`$PRICE_LEVEL` 会先被你主机上的 bash 取值（主机上没有这个变量，就成了空的） |
 
+![双引号时 $变量 在主机上被替换，单引号时由容器里的 sh 取值](images/ch09-quotes.png)
+
 不传时变量不存在，取到的是空字符串，程序不会报错。所以**变量名拼错了也不会有任何提示**，只是不起作用。
 
 传多个就写多个 `-e`。看看容器里一共有哪些环境变量：
@@ -250,6 +252,8 @@ docker run --rm -e PRICE_LEVEL="零售价" alpine:3.24 sh -c 'echo [$PRICE_LEVEL
 ```
 
 命令行里的引号是给 bash 看的，bash 处理完才交给 Docker，所以没问题。**命令行里可以加引号，env 文件里不要加**。
+
+![命令行里的引号被 bash 去掉，env 文件里的引号会成为值的一部分](images/ch09-envfile-quotes.png)
 
 **改法 2：`=` 两边加了空格。**
 
@@ -443,6 +447,8 @@ web
 这是 批发价查询站
 web
 ```
+
+![环境变量在创建容器时确定，restart 不会读新值，要删掉重建](images/ch09-restart.png)
 
 ### 三件套
 

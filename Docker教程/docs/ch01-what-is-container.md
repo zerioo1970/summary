@@ -106,6 +106,8 @@ ubuntu-pc
 | `--uts` | 给新进程一个独立的主机名 |
 | `bash` | 在隔离环境里要运行的程序 |
 
+![unshare 的几个参数分别隔离了什么，组合起来就是一个简易容器](images/ch01-unshare-params.png)
+
 ### 改坏一处试试
 
 **改法 1：去掉 `--mount-proc`。**
@@ -309,6 +311,8 @@ unshare: failed to execute /bin/sh: Exec format error
 ```
 
 文件包能下载、能解开，但里面的程序是给 ARM CPU 编译的，你的 x86_64 CPU 执行不了。容器共用宿主机的内核和 CPU，所以**镜像的架构必须和宿主机一致**。以后在 Docker Hub 上看到同一个镜像分 `amd64`、`arm64` 好几个版本，就是这个原因。
+
+![容器共用宿主机的 CPU 和内核：x86_64 的文件包能运行，aarch64 的报 Exec format error](images/ch01-arch.png)
 
 ### 三件套
 

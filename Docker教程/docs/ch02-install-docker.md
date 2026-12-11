@@ -97,6 +97,8 @@ sudo apt remove docker.io docker-compose docker-compose-v2 docker-doc podman-doc
 
 官方安装分两大步：先把官方软件源加进 apt，再用 apt 安装。每条命令下面都写了它在做什么、执行后应该看到什么。
 
+![官方源安装的 7 步：装工具、下载钥匙、写软件源、apt update、安装、查版本、跑 hello-world](images/ch02-install-steps.png)
+
 ### 第 1 步：更新软件列表，安装两个工具
 
 ```bash
@@ -372,6 +374,8 @@ srw-rw---- 1 root docker 0 Dec 11 07:31 /var/run/docker.sock
 
 所以只有两种人能用它：root（加 `sudo` 就是以 root 身份运行），以及 **docker 组里的用户**。
 
+![docker 客户端通过 docker.sock 指挥 dockerd，只有 root 和 docker 组能读写这个文件](images/ch02-sock.png)
+
 ## 2.5 把自己加进 docker 用户组
 
 ### 💻 动手
@@ -411,6 +415,8 @@ uid=1001(zhang) gid=1001(zhang) groups=1001(zhang),27(sudo),994(docker)
 `groups=` 里出现了 `994(docker)`，说明已经加进去了。你看到的 uid 和组号可能不同，只要有 `(docker)` 就对。
 
 **但是现在马上敲 `docker ps` 还是会报 permission denied**。原因是：一个用户属于哪些组，是在登录那一刻确定的，已经打开的终端不会自动更新。让它生效有两种办法：
+
+![usermod 加组后，已打开的终端不会更新，要重新登录或 newgrp](images/ch02-relogin.png)
 
 | 办法 | 做法 | 效果范围 |
 |---|---|---|

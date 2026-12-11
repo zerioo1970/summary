@@ -52,6 +52,8 @@ docker.io/library/nginx:1.30
 
 ## 3.2 配置加速地址
 
+![配置加速地址的五步：准备地址、编辑 daemon.json、检查、重启、确认](images/ch03-config-flow.png)
+
 ### 第 1 步：准备一个加速地址
 
 国内能用的加速地址变化很快。近几年，好几家知名的公共加速地址已经停止服务（比如 `registry.docker-cn.com`、`hub-mirror.c.163.com`），新的地址也可能随时变化。所以本章不保证某个地址一定可用，你需要自己准备：
@@ -254,6 +256,8 @@ real	0m6.709s
 | 有 `Registry Mirrors`，日志里有 `trying next host` | 加速地址连不上，退回了 Docker Hub，换一个地址 |
 | 有 `Registry Mirrors`，日志里没有 `trying next host`，下载很快 | 加速生效了 |
 
+![判断加速是否生效：先看 docker info，再看下载时间和日志](images/ch03-mirror-check.png)
+
 ## 3.4 dockerd 的代理
 
 如果你有能访问外网的代理（公司的出口代理，或者你自己电脑上的代理软件），可以让 dockerd 通过代理直接访问 Docker Hub。这样不依赖加速地址，而且 `mcr.microsoft.com` 等其他仓库也能用。
@@ -344,6 +348,8 @@ CONNECT registry-1.docker.io:443 HTTP/1.1
 ```
 
 可以看到下载一个镜像要访问三个地址：`auth.docker.io`（登录认证）、`registry-1.docker.io`（查镜像信息）、Amazon 的存储服务器（下载镜像文件本体）。它们都走了代理。这也解释了为什么有时“能打开 Docker Hub 网页但下载不了镜像”：下载要访问的不止一个地址。
+
+![dockerd 通过代理访问 auth.docker.io、registry-1.docker.io 和 Amazon S3 三个地址](images/ch03-proxy-hosts.png)
 
 ### 改坏一处试试
 

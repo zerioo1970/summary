@@ -136,6 +136,8 @@ e84f83ac0001b6fd00af8552c3c42571341c87a3453759b612398a51ea1f4620
 
 `-v` 的格式是 **`-v 卷名:容器里的路径`**。冒号左边是名字（不以 `/` 或 `./` 开头），Docker 就知道这是数据卷。卷不存在时，`docker run` 会自动建一个，所以 `docker volume create` 这一步可以省略。
 
+![删掉容器，数据卷还在，新容器挂上同一个卷就能看到原来的数据](images/ch08-volume-survive.png)
+
 ```bash
 docker rm -f web-new
 ```
@@ -273,6 +275,8 @@ local     price-site
 ```
 
 没有报错，但显示的是 nginx 欢迎页，不是你的价格表。`price-site` 不以 `./` 或 `/` 开头，Docker 把它当成了**数据卷的名字**，新建了一个叫 `price-site` 的空卷。这是最常见的错误之一，而且不报错。
+
+![-v 左边以 / 或 ./ 开头是目录挂载，否则是数据卷名](images/ch08-v-left.png)
 
 ```bash
 docker rm -f web
@@ -450,6 +454,8 @@ DRIVER    VOLUME NAME
 ```
 
 **建议：需要保留的数据，一律用有名字的卷**。第 11 章的 MySQL 镜像就声明了数据目录，忘了写 `-v` 会留下匿名卷。
+
+![只写容器路径或镜像声明了 VOLUME 时产生匿名卷，docker rm -v 才会一起删除](images/ch08-anon.png)
 
 ---
 
