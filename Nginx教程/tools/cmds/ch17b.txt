@@ -1,0 +1,15 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; source /opt/lib.sh; start_api; cp /etc/nginx/sites-available/api /root/api.ok; nginx
+cp /home/ubuntu/ch17/api-wrong.conf /etc/nginx/sites-available/api
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products/1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+#sed -i 's|        proxy_set_header X-Request-Id $request_id;   # 只想多加一个头|        include proxy_params;\n        proxy_set_header X-Request-Id $request_id;|' /etc/nginx/sites-available/api; nginx -s reload; sleep 1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+sed -i 's|    include snippets/security-headers.conf;|    include snippets/security-header.conf;|' /etc/nginx/sites-available/web
+nginx -t
+#cp /home/ubuntu/ch17/web.conf /etc/nginx/sites-available/web
+printf 'server_name x.price.test;\n' > /etc/nginx/snippets/bad.conf
+sed -i 's|        try_files $uri =404;|        try_files $uri =404;\n        include snippets/bad.conf;|' /etc/nginx/sites-available/web
+nginx -t
+#cp /home/ubuntu/ch17/web.conf /etc/nginx/sites-available/web; rm /etc/nginx/snippets/bad.conf; cp /root/api.ok /etc/nginx/sites-available/api

@@ -1,0 +1,14 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; nginx
+#H(){ curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "https://www.price.test$1" | grep -iE '^(HTTP|x-frame|x-content|referrer|cache-control)'; }
+cp /home/ubuntu/ch17/web-wrong.conf /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+H /
+H /assets/index-M61W-sng.css
+H /api/products
+cp /home/ubuntu/ch17/snippets/security-headers.conf /etc/nginx/snippets/
+cp /home/ubuntu/ch17/web.conf /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+H /
+H /assets/index-M61W-sng.css
