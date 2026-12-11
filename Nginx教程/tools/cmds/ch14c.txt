@@ -1,0 +1,6 @@
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq certbot python3-certbot-nginx > /tmp/c.log 2>&1; echo rc=$?
+certbot --version
+certbot plugins 2>/dev/null | grep -E "^\* |Description"
+cat /usr/lib/systemd/system/certbot.timer
+grep -E "ExecStart" /usr/lib/systemd/system/certbot.service
+certbot --help | grep -E "^\s+--nginx|certonly|renew  "

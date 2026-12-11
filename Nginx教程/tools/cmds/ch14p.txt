@@ -1,0 +1,10 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; nginx
+openssl s_client -connect 192.168.1.50:443 -servername www.price.test </dev/null 2>/dev/null | openssl x509 -noout -dates
+openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout /etc/ssl/private/docs.price.test.key -out /etc/ssl/certs/docs.price.test.crt -subj "/CN=docs.price.test" -addext "subjectAltName=DNS:docs.price.test" 2>/dev/null
+cp /home/ubuntu/ch14/price-https.conf /etc/nginx/sites-available/price
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+curl -sI --resolve docs.price.test:80:192.168.1.50 http://docs.price.test/about | grep Location
+curl -s --cacert /etc/ssl/certs/docs.price.test.crt --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/health
+curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | grep title
+#cp /home/ubuntu/ch10/price.conf /etc/nginx/sites-available/price
