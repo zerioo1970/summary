@@ -1,7 +1,5 @@
-cd /opt/priceapi && ASPNETCORE_URLS=http://127.0.0.1:5080 runuser -u www-data -- dotnet PriceApi.dll > /tmp/api.log 2>&1 &
-#sleep 3
-pgrep -af PriceApi.dll
-pkill -INT -f PriceApi.dll; echo rc=$?
-#sleep 2
-pgrep -af PriceApi.dll
-tail -3 /tmp/api.log
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /home/ubuntu/ch19/debugmap.conf /etc/nginx/sites-available/web; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+W -D - -o /dev/null "https://www.price.test/index.html?debug=1" | grep -iE "^HTTP|x-debug|x-frame"
+W -D - -o /dev/null "https://www.price.test/about?debug=1" | grep -iE "^HTTP|x-debug|x-frame"
+#cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web

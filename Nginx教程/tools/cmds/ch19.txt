@@ -1,0 +1,19 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; rm -rf /var/www/errors; cp /home/ubuntu/ch17/snippets/security-headers.conf /etc/nginx/snippets/; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+mkdir -p /var/www/errors
+cp /home/ubuntu/ch19/errors/*.html /var/www/errors/
+ls /var/www/errors
+cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/
+W -w '%{http_code}\n' https://www.price.test/assets/nothing.js | grep -E '<h1>|^[0-9]'
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/404.html
+touch /var/www/errors/maintenance.on
+W -D - https://www.price.test/products/2 | grep -iE '^HTTP|retry-after|<h1>'
+W -s -o /dev/null -w '%{http_code}\n' https://www.price.test/api/products
+rm /var/www/errors/maintenance.on
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/products/2
+#stop_api
+W -D - https://www.price.test/api/products | grep -iE '^HTTP|content-type|error'
+tail -1 /var/log/nginx/error.log

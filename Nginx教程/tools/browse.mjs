@@ -6,7 +6,7 @@ const browser = await chromium.launch({
   executablePath: '/inner_container/opt/playwright/chromium_headless_shell-1232/chrome-headless-shell-linux64/chrome-headless-shell',
   args: ['--host-resolver-rules=MAP *.price.test 127.0.0.1'],
 });
-const page = await browser.newPage({ viewport: { width: +w, height: +h } });
+const page = await browser.newPage({ ignoreHTTPSErrors: true, viewport: { width: +w, height: +h } });
 page.on('console', (m) => console.log(`[console.${m.type()}] ${m.text()}`));
 page.on('response', (r) => console.log(`[response] ${r.status()} ${r.url()}`));
 await page.goto(url);

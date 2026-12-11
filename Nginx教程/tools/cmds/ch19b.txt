@@ -1,0 +1,14 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+cp /home/ubuntu/ch19/web-wrong.conf /etc/nginx/sites-available/web
+#nginx -s reload; sleep 1; touch /var/www/errors/maintenance.on; : > /var/log/nginx/error.log
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/products/2
+cat /var/log/nginx/error.log
+#rm /var/www/errors/maintenance.on; cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web
+#sed -i 's|        try_files $uri $uri/ /index.html;|        if ($arg_debug) {\n            add_header X-Debug on;\n        }\n        try_files $uri $uri/ /index.html;|' /etc/nginx/sites-available/web
+grep -n -B1 -A4 'arg_debug' /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/about
+W -D - -o /dev/null "https://www.price.test/about?debug=1" | grep -iE '^HTTP|x-debug'
+#cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web
