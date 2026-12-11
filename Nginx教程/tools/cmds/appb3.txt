@@ -1,0 +1,8 @@
+#ip link set lo up; source /opt/lib.sh; start_api; cp /etc/nginx/sites-available/price-web /root/pw.ok; nginx
+#U=https://www.price.test/api/whoami; W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:127.0.0.1 "$@"; }
+sed -i 's|    index index.html;|    index index.html;\n    upstream x { server 127.0.0.1:5080; }|' /etc/nginx/sites-available/price-web
+nginx -t
+cp /root/pw.ok /etc/nginx/sites-available/price-web; sed -i 's|proxy_pass http://priceapi;  |proxy_pass http://priceapi/; |' /etc/nginx/sites-available/price-web
+#nginx -s reload; sleep 1
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/api/products
+#cp /root/pw.ok /etc/nginx/sites-available/price-web

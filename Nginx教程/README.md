@@ -6,7 +6,9 @@
 > |---|---|
 > | 服务器系统 | Ubuntu Server 26.04.1 LTS |
 > | nginx | 1.28.3（Ubuntu 26.04 软件源自带，软件包版本 `1.28.3-2ubuntu1.14`） |
-> | 后端示例（第 11 章起） | .NET 10 + C# 14 + ASP.NET Core Minimal API（具体补丁版本在第 11 章写作时核实） |
+> | 后端示例（第 11 章起） | .NET 10 + C# 14 + ASP.NET Core Minimal API；服务器上装 Ubuntu 软件源的 `aspnetcore-runtime-10.0`（实测 10.0.16） |
+> | 前端示例（第 9、13 章） | React 19.3.1 + TypeScript 7.0.2 + Vite 8.4.0 + React Router 8.5.4 |
+> | 其他 | certbot 4.0.0、OpenSSL 3.5.5（Ubuntu 26.04 软件源） |
 > | 你的电脑 | Windows 10 / 11，命令都在 **PowerShell** 里执行；使用 Windows 自带的 OpenSSH 客户端（`ssh`、`scp`、`ssh-keygen`）和 `curl.exe` |
 
 ## 这本教程写给谁
@@ -48,23 +50,23 @@
 | 05 | 配置的语法：指令、块、上下文和继承 | ✅ |
 | 06 | 安全地修改配置：备份、检查、重新加载、回滚 | ✅ |
 | 07 | server 块：建自己的第一个站点 | ✅ |
-| **08** | **location：按网址把请求分开处理** | ✅ |
-| 09 | 托管静态网站和 React 页面 | 📝 |
-| 10 | 一台服务器跑多个网站 | 📝 |
-| 11 | 把 .NET 10 程序部署到 Ubuntu | 📝 |
-| 12 | 反向代理到 .NET 程序 | 📝 |
-| 13 | 前端和后端放在同一个域名下 | 📝 |
-| 14 | 配置 HTTPS | 📝 |
-| 15 | 变量和 map | 📝 |
-| 16 | 跳转和改写网址 | 📝 |
-| 17 | 继承的陷阱和配置复用 | 📝 |
-| 18 | 访问控制和限流 | 📝 |
-| 19 | 自定义错误页和维护页 | 📝 |
-| 20 | 看日志和排错 | 📝 |
-| 21 | 常用设置：上传大小、超时、压缩、缓存 | 📝 |
-| 22 | 综合实战：从零部署一个完整站点 | 📝 |
-| 附录 A | 命令和配置速查 | 📝 |
-| 附录 B | 负载均衡（选读） | 📝 |
+| 08 | location：按网址把请求分开处理 | ✅ |
+| 09 | 托管静态网站和 React 页面 | ✅ |
+| 10 | 一台服务器跑多个网站 | ✅ |
+| 11 | 把 .NET 10 程序部署到 Ubuntu | ✅ |
+| 12 | 反向代理到 .NET 程序 | ✅ |
+| 13 | 前端和后端放在同一个域名下 | ✅ |
+| 14 | 配置 HTTPS | ✅ |
+| 15 | 变量和 map | ✅ |
+| 16 | 跳转和改写网址 | ✅ |
+| 17 | 继承的陷阱和配置复用 | ✅ |
+| 18 | 访问控制和限流 | ✅ |
+| 19 | 自定义错误页和维护页 | ✅ |
+| 20 | 看日志和排错 | ✅ |
+| 21 | 常用设置：上传大小、超时、压缩、缓存 | ✅ |
+| 22 | 综合实战：从零部署一个完整站点 | ✅ |
+| 附录 A | 命令和配置速查 | ✅ |
+| 附录 B | 负载均衡（选读） | ✅ |
 
 ## 目录
 
@@ -90,47 +92,47 @@
 
 | 章 | 一句话说明 |
 |---|---|
-| 第 9 章 托管静态网站和 React 页面 | 上传 `dist`；`try_files` 解决刷新后 404；`root` 和 `alias`；权限导致的 403 |
-| 第 10 章 一台服务器跑多个网站 | `server_name` 按域名区分网站；改 Windows 的 hosts 文件在没有域名时练习 |
+| [第 9 章 托管静态网站和 React 页面](docs/ch09-react-site.md) | 上传 `dist`；`try_files` 解决刷新后 404；`root` 和 `alias`；权限导致的 403 |
+| [第 10 章 一台服务器跑多个网站](docs/ch10-multiple-sites.md) | `server_name` 按域名区分网站；改 Windows 的 hosts 文件在没有域名时练习 |
 
 ### 第四部分 后端
 
 | 章 | 一句话说明 |
 |---|---|
-| 第 11 章 把 .NET 10 程序部署到 Ubuntu | `dotnet publish`，写 systemd 服务让程序开机自启、关掉 ssh 也不停 |
-| 第 12 章 反向代理到 .NET 程序 | `proxy_pass`、`proxy_set_header`，.NET 端 `UseForwardedHeaders`；亲手对照正向代理和反向代理 |
-| 第 13 章 前端和后端放在同一个域名下 | `/api` 转发给 .NET，页面由 nginx 直接给，不再需要 CORS；`proxy_pass` 末尾带不带 `/` 的区别 |
+| [第 11 章 把 .NET 10 程序部署到 Ubuntu](docs/ch11-deploy-dotnet.md) | `dotnet publish`，写 systemd 服务让程序开机自启、关掉 ssh 也不停 |
+| [第 12 章 反向代理到 .NET 程序](docs/ch12-reverse-proxy.md) | `proxy_pass`、`proxy_set_header`，.NET 端 `UseForwardedHeaders`；亲手对照正向代理和反向代理 |
+| [第 13 章 前端和后端放在同一个域名下](docs/ch13-same-origin.md) | `/api` 转发给 .NET，页面由 nginx 直接给，不再需要 CORS；`proxy_pass` 末尾带不带 `/` 的区别 |
 
 ### 第五部分 HTTPS
 
 | 章 | 一句话说明 |
 |---|---|
-| 第 14 章 配置 HTTPS | 先用自签证书练习，再用 certbot 申请正式证书，HTTP 自动跳转 HTTPS |
+| [第 14 章 配置 HTTPS](docs/ch14-https.md) | 先用自签证书练习，再用 certbot 申请正式证书，HTTP 自动跳转 HTTPS |
 
 ### 第六部分 配置高级
 
 | 章 | 一句话说明 |
 |---|---|
-| 第 15 章 变量和 map | 常用内置变量，把变量值打到响应头里直接看；用 `map` 按条件取值 |
-| 第 16 章 跳转和改写网址 | `return` 和 `rewrite`；301 和 302；旧网址迁移；`www` 统一 |
-| 第 17 章 继承的陷阱和配置复用 | 子块写一条 `add_header`，父块的同类设置全部失效；`snippets` + `include` |
-| 第 18 章 访问控制和限流 | `allow`/`deny`；用户名密码保护后台；`limit_req`、`limit_conn` |
-| 第 19 章 自定义错误页和维护页 | `error_page`、`internal`；发布时显示"系统维护中"；`if` 的正确用法 |
+| [第 15 章 变量和 map](docs/ch15-variables-map.md) | 常用内置变量，把变量值打到响应头里直接看；用 `map` 按条件取值 |
+| [第 16 章 跳转和改写网址](docs/ch16-redirect-rewrite.md) | `return` 和 `rewrite`；301 和 302；旧网址迁移；`www` 统一 |
+| [第 17 章 继承的陷阱和配置复用](docs/ch17-inheritance-snippets.md) | 子块写一条 `add_header`，父块的同类设置全部失效；`snippets` + `include` |
+| [第 18 章 访问控制和限流](docs/ch18-access-control.md) | `allow`/`deny`；用户名密码保护后台；`limit_req`、`limit_conn` |
+| [第 19 章 自定义错误页和维护页](docs/ch19-error-pages.md) | `error_page`、`internal`；发布时显示"系统维护中"；`if` 的正确用法 |
 
 ### 第七部分 运维
 
 | 章 | 一句话说明 |
 |---|---|
-| 第 20 章 看日志和排错 | `log_format`；403、404、413、502、504 的原因和排查顺序 |
-| 第 21 章 常用设置 | `client_max_body_size`、超时、gzip、静态文件缓存、隐藏版本号 |
-| 第 22 章 综合实战 | 从一台空的 Ubuntu 开始完整部署一遍，附上线检查清单 |
+| [第 20 章 看日志和排错](docs/ch20-logs-troubleshooting.md) | `log_format`；403、404、413、502、504 的原因和排查顺序 |
+| [第 21 章 常用设置](docs/ch21-common-settings.md) | `client_max_body_size`、超时、gzip、静态文件缓存、隐藏版本号 |
+| [第 22 章 综合实战](docs/ch22-full-deployment.md) | 从一台空的 Ubuntu 开始完整部署一遍，附上线检查清单 |
 
 ### 附录
 
 | 附录 | 一句话说明 |
 |---|---|
-| 附录 A 命令和配置速查 | 常用命令、配置片段，以及"指令 → 能写在哪层 → 默认值"总表 |
-| 附录 B 负载均衡（选读） | `upstream`，一个后端停了请求自动转给另一个 |
+| [附录 A 命令和配置速查](docs/appendix-a-cheatsheet.md) | 常用命令、配置片段，以及"指令 → 能写在哪层 → 默认值"总表 |
+| [附录 B 负载均衡（选读）](docs/appendix-b-load-balancing.md) | `upstream`，一个后端停了请求自动转给另一个 |
 
 ## 关于实测
 
