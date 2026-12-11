@@ -1,0 +1,11 @@
+# /etc/systemd/system/server-backup.timer
+[Unit]
+Description=每天凌晨 2:30 备份
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target
