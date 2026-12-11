@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>日志从哪来，存到哪里，用什么看</h3>
+<div class=col style="width:860px">
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:1"><b>内核</b><div class=small>磁盘错误、OOM、网卡</div></div>
+ <div class="box gray" style="flex:1"><b>systemd 管的服务</b><div class=small>nginx、ssh 启停和输出</div></div>
+ <div class="box gray" style="flex:1"><b>其他程序</b><div class=small>sudo、cron、<span class=mono>logger</span> 命令</div></div>
+</div>
+<div class=arrow>↓　全部先交给</div>
+<div class="box blue"><b>systemd-journald</b>（日志总管）→ 存成二进制文件 <span class=mono>/var/log/journal/</span><br><span class=small>只能用 <span class=mono>journalctl</span> 看；能按服务、时间、级别、第几次开机筛选；大小上限在 <span class=mono>journald.conf</span></span></div>
+<div class=arrow>↓　再转一份给（标准安装才有）</div>
+<div class="box orange"><b>rsyslog</b> → 写成文本文件 <span class=mono>/var/log/syslog</span>、<span class=mono>auth.log</span>、<span class=mono>kern.log</span><br><span class=small>用 <span class=mono>tail</span>、<span class=mono>grep</span>、<span class=mono>less</span> 看；由 logrotate 每周切割</span></div>
+<div class=arrow>另外：有的程序自己写文件，不经过上面两个</div>
+<div class="box green"><b>nginx 访问日志、错误日志</b> → <span class=mono>/var/log/nginx/access.log</span>、<span class=mono>error.log</span><br><span class=small>用 <span class=mono>tail</span>、<span class=mono>grep</span> 看；由 logrotate 每天切割，保留 14 份</span></div>
+</div>
+<div class=note>同一条 sudo 记录，journalctl -t sudo 能看到，/var/log/auth.log 里也有一份。服务起不来，先看 journalctl -u 服务名；网站访问问题，看 nginx 自己的日志。</div></div></body></html>
