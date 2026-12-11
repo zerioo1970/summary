@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>kill 不是"杀"，是给进程发一个信号；进程怎么反应取决于信号</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>15 TERM</b>（kill 默认）<div class=small>"请你结束"。程序可以先收尾：写完日志、删掉临时文件、关闭连接，再退出。程序也可以选择忽略</div></div>
+ <div class="box red" style="flex:1"><b>9 KILL</b>（kill -9）<div class=small>内核直接结束进程，程序收不到、拦不住、来不及收尾：临时文件留下、写了一半的数据可能坏</div></div>
+ <div class="box blue" style="flex:1"><b>1 HUP</b>（kill -HUP）<div class=small>原意"终端断开"；很多服务约定收到它就重新读配置，例如 nginx</div></div>
+</div>
+<div class=arrow>↓　正确的顺序</div>
+<div class="box">① <span class=mono>kill PID</span>（TERM）→ ② 等几秒，<span class=mono>ps -p PID</span> 还在？→ ③ 再 <span class=mono>kill -9 PID</span>　　服务就用 <span class=mono>systemctl stop</span>，它也是先 TERM 再 KILL</div>
+</div>
+<div class=note>STOP / CONT（19 / 18）是暂停和继续，进程不结束；Ctrl+C 发的是 INT（2），Ctrl+Z 发的是 TSTP（暂停到后台）。</div></div></body></html>

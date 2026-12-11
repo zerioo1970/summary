@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>为什么 ssh 一断，正在跑的命令也停了；nohup 和 tmux 怎么解决</h3>
+<div class=col style="width:900px">
+<div class="box gray">你的 ssh 连接 → 服务器上的 <b>bash</b> → bash 里启动的命令（例如 一个要跑 1 小时的备份）</div>
+<div class=arrow>↓　网断了、窗口关了</div>
+<div class="box red">sshd 发现连接没了 → 给 bash 发 <b>HUP</b>（挂断）→ bash 再把 HUP 转给它的子进程 → 备份被结束</div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>nohup 命令 &amp;</b><div class=small>让命令忽略 HUP，输出写进 nohup.out；适合"跑完就行、不用再看"的任务</div></div>
+ <div class="box blue" style="flex:1"><b>tmux</b><div class=small>命令运行在 tmux 服务里，和 ssh 连接无关；断线后重新 ssh，<span class=mono>tmux attach</span> 回到原来的屏幕，接着看接着操作</div></div>
+</div>
+</div>
+<div class=note>长期运行的程序（网站后台）不要用 nohup 或 tmux，做成 systemd 服务（第 4-2 章）：开机自启、崩溃重启、日志统一。</div></div></body></html>

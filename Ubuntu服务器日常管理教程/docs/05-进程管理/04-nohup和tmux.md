@@ -131,6 +131,8 @@ ubuntu@web01:~$ ls -R /usr > ~/logs/ls.txt &
 
 ## 5-4.2 为什么 ssh 断开后程序会停
 
+![断线和 HUP，nohup 与 tmux](image/5-4-01-断线和HUP.png)
+
 ```mermaid
 graph TB
     A["网络断开<br/>或关掉 ssh 窗口"] --> B["系统给你的 shell<br/>发 HUP 信号"]
