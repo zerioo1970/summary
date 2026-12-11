@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>磁盘读写出错时，系统为什么把分区变成只读</h3>
+<div class=col style="width:780px">
+<div class="box gray">① 程序写文件 → 内核往磁盘写 → <b>磁盘返回错误</b>（坏道、虚拟磁盘所在的存储出问题、线缆松动）</div>
+<div class=arrow>↓</div>
+<div class="box red">② 内核日志：<span class=mono>Buffer I/O error on dev …</span>、<span class=mono>EXT4-fs error …</span><br><span class=small>程序这边看到：<span class=mono>Input/output error</span></span></div>
+<div class=arrow>↓　挂载选项 errors=remount-ro</div>
+<div class="box orange">③ <span class=mono>EXT4-fs (…): Remounting filesystem read-only</span><br><span class=small>不再写入，避免把文件系统写得更乱。之后所有写操作：<span class=mono>Read-only file system</span></span></div>
+<div class=arrow>↓　你要做的</div>
+<div class="box green">④ 先抢救数据（复制到别处）→ 查原因（日志、SMART）→ 卸载后 fsck 修复 → 换盘</div>
+</div>
+<div class=note>只读是保护，不是故障本身。不要急着 remount 成可写，先弄清楚为什么。</div></div></body></html>
