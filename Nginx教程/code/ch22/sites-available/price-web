@@ -1,0 +1,81 @@
+# /etc/nginx/sites-available/price-web：产品价格系统，页面 + 接口 + HTTPS（第 22 章，全书配置汇总）
+
+# ---------- 80：只负责跳转到 https ----------
+server {
+    listen 80;
+    listen [::]:80;
+    server_name www.price.test;
+    return 301 https://$host$request_uri;                       # 第 14 章
+}
+
+# ---------- 443：真正干活 ----------
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name www.price.test;
+
+    ssl_certificate     /etc/ssl/certs/price.test.crt;          # 正式上线换成 certbot 申请的证书（第 14 章 14.4 节）
+    ssl_certificate_key /etc/ssl/private/price.test.key;
+
+    root /var/www/web;                                          # 指向当前版本的软链接（22.4 节）
+    index index.html;
+
+    access_log /var/log/nginx/www.access.log detail;            # 第 20 章
+
+    # 维护开关：touch 这个文件进入维护，rm 退出（第 19 章）
+    if (-f /var/www/errors/maintenance.on) {
+        return 503;
+    }
+    error_page 503 @maintenance;
+    error_page 404 /404.html;
+
+    location @maintenance {
+        root /var/www/errors;
+        rewrite ^ /maintenance.html break;
+        add_header Retry-After 1800 always;
+    }
+    location = /404.html {
+        root /var/www/errors;
+        internal;
+    }
+
+    include snippets/security-headers.conf;                     # 第 17 章
+
+    # ---------- 接口 ----------
+    location /api/ {
+        limit_req zone=api_rate burst=20 nodelay;               # 第 18 章
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:5080;                       # 第 12、13 章，末尾不加 /
+        include proxy_params;
+        error_page 502 504 = @api_down;                         # 第 19 章
+    }
+
+    location = /api/upload {
+        client_max_body_size 50m;                               # 第 21 章
+        proxy_pass http://127.0.0.1:5080;
+        include proxy_params;
+    }
+
+    location @api_down {
+        default_type application/json;
+        return 502 '{"error":"服务暂时不可用，请稍后再试"}';
+    }
+
+    # ---------- React 页面 ----------
+    location / {
+        try_files $uri $uri/ /index.html;                       # 第 9 章：路由回退
+        add_header Cache-Control "no-cache";                    # 第 21 章
+        include snippets/security-headers.conf;
+    }
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        include snippets/security-headers.conf;
+    }
+
+    location ~ /\. {
+        deny all;                                               # 第 8 章
+    }
+}

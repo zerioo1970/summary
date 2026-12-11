@@ -1,0 +1,26 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh
+mkdir -p /opt/priceapi
+cp -r /home/ubuntu/publish/. /opt/priceapi/
+cp /home/ubuntu/deploy/priceapi.service /etc/systemd/system/
+#start_api
+curl -s http://127.0.0.1:5080/api/products/1; echo
+mkdir -p /var/www/web-releases/20261211-1
+cp -r /home/ubuntu/dist/. /var/www/web-releases/20261211-1/
+ln -sfn /var/www/web-releases/20261211-1 /var/www/web
+ls -l /var/www
+mkdir -p /var/www/errors
+cp /home/ubuntu/deploy/errors/*.html /var/www/errors/
+openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout /etc/ssl/private/price.test.key -out /etc/ssl/certs/price.test.crt -subj "/CN=www.price.test" -addext "subjectAltName=DNS:www.price.test" 2>/dev/null
+cp /home/ubuntu/deploy/conf.d/*.conf /etc/nginx/conf.d/
+cp /home/ubuntu/deploy/snippets/security-headers.conf /etc/nginx/snippets/
+cp /home/ubuntu/deploy/sites-available/* /etc/nginx/sites-available/
+sed -i 's|^\tserver_tokens build;|\tserver_tokens off;|' /etc/nginx/nginx.conf
+rm /etc/nginx/sites-enabled/default
+ln -s /etc/nginx/sites-available/00-default /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/price-web /etc/nginx/sites-enabled/
+ls /etc/nginx/sites-enabled /etc/nginx/conf.d
+nginx -t
+nginx
+#sleep 1
+cp /home/ubuntu/deploy/check.sh /home/ubuntu/check.sh
+bash /home/ubuntu/check.sh
