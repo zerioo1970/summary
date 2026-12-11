@@ -1,0 +1,7 @@
+cd /opt/priceapi && ASPNETCORE_URLS=http://127.0.0.1:5080 runuser -u www-data -- dotnet PriceApi.dll > /tmp/api.log 2>&1 &
+#sleep 3
+pgrep -af PriceApi.dll
+pkill -INT -f PriceApi.dll; echo rc=$?
+#sleep 2
+pgrep -af PriceApi.dll
+tail -3 /tmp/api.log

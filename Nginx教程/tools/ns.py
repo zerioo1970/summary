@@ -11,7 +11,7 @@ args = sys.argv[1:]
 hostnet = "--net" in args[:args.index("--")]
 cmd = args[args.index("--") + 1:]
 libc = ctypes.CDLL(None, use_errno=True)
-NEWNS, NEWUTS, NEWUSER, NEWNET = 0x20000, 0x4000000, 0x10000000, 0x40000000
+NEWNS, NEWUTS, NEWUSER, NEWNET, NEWPID = 0x20000, 0x4000000, 0x10000000, 0x40000000, 0x20000000
 MS_BIND, MS_REC, MS_PRIVATE = 4096, 16384, 1 << 18
 def mount(src, dst, fs, flags, data=None):
     if libc.mount(src.encode(), dst.encode(), fs.encode() if fs else None, flags, data.encode() if data else None) != 0:
@@ -20,13 +20,21 @@ r, w = os.pipe(); r2, w2 = os.pipe()
 pid = os.fork()
 if pid == 0:
     os.close(w); os.close(r2)
-    flags = NEWUSER | NEWNS | NEWUTS | (0 if hostnet else NEWNET)
+    flags = NEWUSER | NEWNS | NEWUTS | NEWPID | (0 if hostnet else NEWNET)
     if libc.unshare(flags) != 0: raise OSError(ctypes.get_errno(), "unshare")
     os.write(w2, b"1"); os.read(r, 1)          # 等父进程写好 uid/gid 映射
     os.setgid(0); os.setuid(0); os.setgroups([0])
+    # 新的 PID 命名空间：下一个 fork 出来的进程是其中的 1 号进程；它退出时，里面所有后台进程（nginx、dotnet）一起结束
+    inner = os.fork()
+    if inner:
+        _, st = os.waitpid(inner, 0); os._exit(os.waitstatus_to_exitcode(st))
     mount("none", "/", None, MS_REC | MS_PRIVATE)
     mount(R, R, None, MS_BIND | MS_REC)
-    mount("/proc", R + "/proc", None, MS_BIND | MS_REC)
+    try:
+        mount("proc", R + "/proc", "proc", 0)         # 自己的 /proc：ps、pkill 只看到命名空间里的进程
+    except OSError as e:
+        pass  # 当前沙箱不允许挂新的 /proc（Operation not permitted），改绑宿主机的；ps/pkill 看到的是宿主机进程号，脚本里用 $! 记录进程号再 kill
+        mount("/proc", R + "/proc", None, MS_BIND | MS_REC)
     mount("/dev", R + "/dev", None, MS_BIND | MS_REC)
     mount("/sys", R + "/sys", None, MS_BIND | MS_REC)
     for d in ("/tmp", "/run"): mount("tmpfs", R + d, "tmpfs", 0, "mode=1777" if d == "/tmp" else "mode=755")

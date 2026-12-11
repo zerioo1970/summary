@@ -1,0 +1,5 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; nginx; sleep 0.5
+ls /etc/nginx/sites-enabled
+curl -sS -x http://192.168.1.50:80 http://nginx.org/
+curl -s -H "Host: api.price.test" http://192.168.1.50/api/products
+tail -1 /var/log/nginx/access.log
