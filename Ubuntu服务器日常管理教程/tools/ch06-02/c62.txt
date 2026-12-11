@@ -1,0 +1,21 @@
+#nginx; sleep 0.5
+#cd /opt/shopapp && (set -a; . /etc/shopapp.env; set +a; setsid python3 app.py >/dev/null 2>&1 &) ; sleep 1; cd /home/ubuntu
+#mkdir -p /run/sshd; /usr/sbin/sshd
+!pgrep -a 'nginx|python3|sshd' | head
+ss -tlnp
+!ss -tln
+!ss -tlnp
+ss -tnp
+!curl -I http://localhost/
+!curl -I http://192.168.1.50/
+!curl http://127.0.0.1:8081/
+!curl http://192.168.1.50:8081/
+!curl -m 3 http://192.168.1.60/
+!curl http://localhost:9999/
+!nc -zv 127.0.0.1 80
+!nc -zv 192.168.1.50 8081
+!nc -zv -w 3 192.168.1.60 80
+!ping -c 3 192.168.1.50
+!ping -c 3 -W 1 192.168.1.60
+lsof -i :80 -sTCP:LISTEN
+!curl -s -o /dev/null -w 'code=%{http_code} connect=%{time_connect}s total=%{time_total}s\n' http://localhost/

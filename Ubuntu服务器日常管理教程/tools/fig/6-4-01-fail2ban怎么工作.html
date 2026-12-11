@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>fail2ban 怎么封掉暴力破解的地址</h3>
+<div class=col style="width:760px">
+<div class="box gray"><b>① 日志</b>　sshd 每次登录失败都记一行<br><span class=mono>Failed password for invalid user admin from 203.0.113.5 port 51201 ssh2</span></div>
+<div class=arrow>↓　过滤器（filter.d/sshd.conf）用正则表达式找出"失败"行和其中的 IP</div>
+<div class="box blue"><b>② 计数</b>　同一个 IP 在 <b>findtime</b>（10 分钟）内失败了几次？<br><span class=small>203.0.113.5：1、2、3、4、<b>5 次 = maxretry</b></span>　　<span class=small>192.168.1.10 在 ignoreip 白名单里：不计数</span></div>
+<div class=arrow>↓　达到 maxretry</div>
+<div class="box red"><b>③ 封禁（Ban）</b>　动作（banaction = nftables）在防火墙里加一条：拒绝这个 IP 访问 22 端口</div>
+<div class=arrow>↓　过了 bantime（1 小时）</div>
+<div class="box green"><b>④ 自动解封（Unban）</b>　也可以手动 <span class=mono>fail2ban-client set sshd unbanip 地址</span></div>
+</div>
+<div class=note>fail2ban 只看日志、改防火墙，不改 ssh 本身。日志里看不到失败记录，它就什么也不会做。</div></div></body></html>

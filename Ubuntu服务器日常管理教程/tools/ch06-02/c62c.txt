@@ -1,0 +1,2 @@
+!tracepath -n -m 6 223.5.5.5
+!curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://cn.archive.ubuntu.com/ubuntu/

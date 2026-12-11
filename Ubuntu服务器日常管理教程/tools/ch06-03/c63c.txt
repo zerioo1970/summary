@@ -1,0 +1,10 @@
+#echo y | ufw reset >/dev/null 2>&1
+ufw allow OpenSSH
+ufw limit OpenSSH
+ufw allow 'Nginx Full'
+ufw allow from 192.168.1.0/24 to any port 3306 proto tcp
+!echo y | sudo ufw enable
+ufw status verbose
+ufw insert 1 deny from 192.168.1.66
+ufw delete deny from 192.168.1.66
+ufw status numbered

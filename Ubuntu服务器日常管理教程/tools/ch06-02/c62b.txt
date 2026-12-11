@@ -1,0 +1,6 @@
+#nginx; sleep 0.5
+#mkdir -p /run/sshd; /usr/sbin/sshd
+#(sleep 5 | nc 127.0.0.1 22 >/dev/null &) ; (sleep 5 | nc 192.168.1.50 80 >/dev/null &) ; sleep 1
+ss -tnp state established
+!ss -tn state established '( sport = :22 )'
+!ss -s | head -4
