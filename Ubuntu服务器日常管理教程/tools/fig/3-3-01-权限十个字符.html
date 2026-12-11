@@ -1,0 +1,19 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>ls -l 开头的 10 个字符：1 位类型 + 3 组权限</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:0.7;text-align:center"><span class=mono style="font-size:22px">-</span><div class=small>类型<br>- 文件　d 目录　l 链接</div></div>
+ <div class="box blue" style="flex:1;text-align:center"><span class=mono style="font-size:22px">rw-</span><div class=small>所有者（ubuntu）<br>读 写 —</div></div>
+ <div class="box green" style="flex:1;text-align:center"><span class=mono style="font-size:22px">r--</span><div class=small>所属组（ubuntu 组）的人<br>读 — —</div></div>
+ <div class="box orange" style="flex:1;text-align:center"><span class=mono style="font-size:22px">r--</span><div class=small>其他所有人<br>读 — —</div></div>
+</div>
+<div class=arrow>↓　换成数字：每组 r=4、w=2、x=1 相加</div>
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:0.7;text-align:center">　</div>
+ <div class="box blue" style="flex:1;text-align:center"><b>6</b> = 4+2+0</div>
+ <div class="box green" style="flex:1;text-align:center"><b>4</b> = 4+0+0</div>
+ <div class="box orange" style="flex:1;text-align:center"><b>4</b> = 4+0+0</div>
+</div>
+<div class=arrow>↓　常用的几种</div>
+<div class="box"><span class=mono>644</span> 普通文件　<span class=mono>600</span> 只有自己能读写（密钥、密码文件）　<span class=mono>755</span> 目录或程序　<span class=mono>750</span> 其他人进不来　<span class=mono>2775</span> 组可写的共享目录（2 = setgid）</div>
+</div>
+<div class=note>系统检查时只看一组：你是所有者就只看第一组；不是所有者但在组里，只看第二组；都不是，看第三组。root 不受限制。</div></div></body></html>

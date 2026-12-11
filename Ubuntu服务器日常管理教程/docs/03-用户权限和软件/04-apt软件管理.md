@@ -283,6 +283,8 @@ tree:
 
 ## 3-4.5 卸载：remove、purge、autoremove
 
+![remove、purge、autoremove 各删什么](image/3-4-01-卸载三种.png)
+
 用 `sysstat`（性能统计工具，第 5 部分会用）演示，它带配置文件，能看出两种卸载的区别。
 
 ### 步骤 1：安装

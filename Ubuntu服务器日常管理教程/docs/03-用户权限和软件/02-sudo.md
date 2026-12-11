@@ -133,6 +133,8 @@ zhangsan ALL=(root)              /usr/bin/systemctl restart nginx, /usr/bin/syst
 | `(以谁的身份)` | `(root)` | 以 root 身份执行；`(ALL:ALL)` 表示可以以任何用户、任何组执行 |
 | 命令 | `/usr/bin/systemctl restart nginx, …` | **必须写完整路径**；多条用逗号分开；带参数时，参数必须一字不差 |
 
+![一条 sudo 规则怎么读](image/3-2-01-sudoers规则.png)
+
 命令的完整路径用 `which` 查：
 
 ```bash
