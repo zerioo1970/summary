@@ -1,0 +1,24 @@
+<html><head><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+#fig{background:#1e1e1e;padding:0;border-radius:6px;overflow:hidden}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+pre{margin:0;padding:12px 16px;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6}
+</style></head><body><div id=fig><div class=bar>VMware 控制台：fstab 写错后开机进入紧急模式</div><pre>[ TIME ] Timed out waiting for device dev-d…111111-2222-3333-4444-555555555555.
+[DEPEND] Dependency failed for backup2.mount - /backup2.
+……
+[  OK  ] Started emergency.service - Emergency Shell.
+[  OK  ] Reached target emergency.target - Emergency Mode.
+……
+You are in emergency mode. After logging in, type &quot;journalctl -xb&quot; to view
+system logs, &quot;systemctl reboot&quot; to reboot, or &quot;exit&quot;
+to continue bootup.
+Press Enter for system maintenance
+(or press Control-D to continue):
+root@web01:~# tail -2 /etc/fstab
+/swapfile  none  swap  sw  0  0
+UUID=11111111-2222-3333-4444-555555555555 /backup2 ext4 defaults 0 2
+root@web01:~# sed -i &#x27;s|^UUID=11111111|#UUID=11111111|&#x27; /etc/fstab
+root@web01:~# findmnt --verify
+……
+0 parse errors, 0 errors, 2 warnings
+root@web01:~# systemctl daemon-reload
+root@web01:~# systemctl reboot</pre></div></body></html>

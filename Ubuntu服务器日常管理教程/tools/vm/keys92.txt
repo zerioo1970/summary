@@ -1,0 +1,8 @@
+122 
+6 
+3 findmnt / -o TARGET,OPTIONS
+3 tail -2 /etc/fstab
+3 sed -i 's|^UUID=11111111|#UUID=11111111|' /etc/fstab
+3 tail -1 /etc/fstab
+3 findmnt --verify; echo done-verify
+3 systemctl daemon-reload; echo reloaded
