@@ -1,0 +1,15 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; ip addr add 10.0.0.5/24 dev lo
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/vars.conf
+curl -s --path-as-is "http://localhost:8080/a/../b//c.html" | sed -n 2,3p
+curl -s "http://localhost:8080/?id=1&id=2" | grep arg_id
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/vars.conf -s stop; sleep 0.5
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/map.conf
+curl -s --interface 192.168.1.20 http://192.168.1.50:8080/
+curl -s --interface 10.0.0.5 -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" http://192.168.1.50:8080/
+curl -sI --interface 10.0.0.5 -A "Mozilla/5.0 (Linux; Android 15)" http://192.168.1.50:8080/ | grep X-Client
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/map.conf -s stop; sleep 0.5
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad1.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/bad2.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/bad3.conf
+curl -s --interface 10.0.0.5 http://192.168.1.50:8080/
+curl -sI --interface 10.0.0.5 http://192.168.1.50:8080/ | grep -c X-Client
