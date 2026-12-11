@@ -339,6 +339,8 @@ nginx: configuration file /etc/nginx/nginx.conf test failed
 
 **"现在是否在运行"和"开机时是否自动启动"是两个独立的设置**：
 
+![start 和 enable 是两个开关](image/4-1-02-start和enable.png)
+
 | | 现在运行 | 现在没运行 |
 |---|---|---|
 | **开机自启**（enabled） | 正常状态 | 现在停着，重启服务器后会自己起来 |
@@ -469,6 +471,8 @@ Dec 11 18:07:49 web01 systemd[1]: Started nginx.service - A high performance web
 ```
 
 （实测，补测时的输出，测试机是 4 核，所以有 4 个 worker。）按 `q` 退出（输出较长时会进入 `less`）。
+
+![systemctl status 怎么看](image/4-1-01-status怎么看.png)
 
 | 行 | 看什么 |
 |---|---|

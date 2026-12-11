@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>"现在运行不运行"和"开机启不启动"是两个开关</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>start / stop / restart</b><div class=small>管<b>现在</b>：马上启动或停止进程<br>重启服务器后就不算数了</div></div>
+ <div class="box green" style="flex:1"><b>enable / disable</b><div class=small>管<b>开机</b>：只建或删一个软链接，不启动也不停止<br><span class=mono>/etc/systemd/system/multi-user.target.wants/nginx.service</span><br><span class=mono>→ /usr/lib/systemd/system/nginx.service</span></div></div>
+</div>
+<div class=arrow>↓　开机时</div>
+<div class="box">systemd 走到 <b>multi-user.target</b>（"系统准备好了，可以提供服务"）这一步，把 <span class=mono>multi-user.target.wants/</span> 里链接的服务全部启动</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1"><span class=mono>enable --now</span> = enable + start</div>
+ <div class="box" style="flex:1"><span class=mono>disable --now</span> = disable + stop</div>
+ <div class="box red" style="flex:1"><span class=mono>mask</span>：链接到 /dev/null，谁都启动不了</div>
+</div>
+</div>
+<div class=note>新装的服务最常见的事故：只 start 没 enable，服务器重启后服务没起来。上线前用 systemctl is-enabled 确认一遍。</div></div></body></html>

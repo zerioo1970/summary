@@ -1,0 +1,10 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>为什么"手动能跑，cron 里不行"：cron 给的环境比你登录时少得多</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0"><div class="box gray" style="width:150px"><b></b></div><div class="box blue" style="flex:1"><b>你 ssh 登录后手动执行</b></div><div class="box orange" style="flex:1"><b>cron 执行</b></div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:150px">PATH</div><div class="box" style="flex:1">很长，含 /usr/local/bin、~/bin</div><div class="box" style="flex:1">只有 <span class=mono>/usr/bin:/bin</span> → 找不到命令</div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:150px">当前目录</div><div class="box" style="flex:1">你 cd 到的地方</div><div class="box" style="flex:1">家目录 → 相对路径找错文件</div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:150px">.bashrc、别名</div><div class="box" style="flex:1">都读了</div><div class="box" style="flex:1">不读</div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:150px">输出</div><div class="box" style="flex:1">显示在屏幕上</div><div class="box" style="flex:1">没有屏幕，不重定向就丢了</div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:150px">%</div><div class="box" style="flex:1">普通字符</div><div class="box" style="flex:1">表示换行，要写 \%</div></div>
+</div>
+<div class=note>所以 cron 里的命令：写完整路径、cd 到需要的目录、加 &gt;&gt; 日志 2&gt;&amp;1，复杂的放进脚本。systemd 定时器的输出自动进 journalctl，少一个坑。</div></div></body></html>

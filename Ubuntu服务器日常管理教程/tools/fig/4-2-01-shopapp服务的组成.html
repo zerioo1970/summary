@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>把一个程序做成服务：unit 文件把这几样东西组合起来</h3>
+<div class=col style="width:900px">
+<div class="box gray"><b>/etc/systemd/system/shopapp.service</b>（你写的 unit 文件）</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>谁来运行</b><br><span class=mono>User=shopapp</span><div class=small>专用的系统账号，不能登录，只能读自己的东西；程序被攻破也拿不到 root</div></div>
+ <div class="box blue" style="flex:1"><b>运行什么、在哪运行</b><br><span class=mono>ExecStart=/usr/bin/python3 /opt/shopapp/app.py</span><br><span class=mono>WorkingDirectory=/opt/shopapp</span></div>
+ <div class="box blue" style="flex:1"><b>配置和密码</b><br><span class=mono>EnvironmentFile=/etc/shopapp.env</span><div class=small>权限 640，只有 root 和 shopapp 组能读</div></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>崩溃了怎么办</b><br><span class=mono>Restart=on-failure</span>、<span class=mono>RestartSec=5</span></div>
+ <div class="box green" style="flex:1"><b>输出去哪</b><br>print 和报错 → journald → <span class=mono>journalctl -u shopapp</span></div>
+ <div class="box green" style="flex:1"><b>开机启动</b><br><span class=mono>WantedBy=multi-user.target</span> + <span class=mono>enable</span></div>
+</div>
+</div>
+<div class=note>改了 unit 文件：daemon-reload + restart；只改了 shopapp.env 或程序：restart。</div></div></body></html>
