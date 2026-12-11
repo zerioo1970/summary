@@ -1,0 +1,12 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; source /opt/lib.sh; start_api; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+head -c 2000000 /dev/zero > /tmp/2mb.bin; ls -l /tmp/2mb.bin
+W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
+tail -1 /var/log/nginx/error.log
+#sed -i 's|        error_page 502 504 = @api_down;|        proxy_read_timeout 3s;\n        error_page 502 504 = @api_down;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+W --interface 192.168.1.20 -o /dev/null -w '%{http_code} %{time_total}\n' "https://www.price.test/api/slow?seconds=5"
+tail -1 /var/log/nginx/error.log
+tail -1 /var/log/nginx/www.access.log
+grep -o ' rt=[0-9.]*' /var/log/nginx/www.access.log | cut -d= -f2 | sort -rn | head -2
+awk '{print $1}' /var/log/nginx/www.access.log | sort | uniq -c | sort -rn | head -3
+#cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web
