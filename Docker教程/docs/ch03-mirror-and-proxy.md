@@ -54,7 +54,7 @@ docker.io/library/nginx:1.30
 
 ### 第 1 步：准备一个加速地址
 
-国内能用的加速地址变化很快。2023 年以后，好几家知名的公共加速地址已经停止服务（比如 `registry.docker-cn.com`、`hub-mirror.c.163.com`），新的地址也可能随时变化。所以本章不保证某个地址一定可用，你需要自己准备：
+国内能用的加速地址变化很快。近几年，好几家知名的公共加速地址已经停止服务（比如 `registry.docker-cn.com`、`hub-mirror.c.163.com`），新的地址也可能随时变化。所以本章不保证某个地址一定可用，你需要自己准备：
 
 | 来源 | 说明 |
 |---|---|
@@ -121,7 +121,7 @@ daemon.json 是 dockerd 启动时读的，改完必须重启（⚠️ 本段未�
 sudo systemctl restart docker
 ```
 
-没有输出就是成功。重启 Docker 会让正在运行的容器停一下，所以在正式服务器上要挑合适的时间做。
+没有输出就是成功。重启 Docker 会停掉所有正在运行的容器；没设重启策略的容器不会自己恢复，要手工 `docker start`（第 21 章讲怎么让它们自动回来）。所以在正式服务器上要挑合适的时间做。
 
 ### 第 5 步：确认配置被读进去了
 
@@ -205,6 +205,8 @@ configuration OK
 docker rmi alpine:3.24
 time docker pull alpine:3.24
 ```
+
+（如果你本机还没下载过 alpine:3.24，第一条会报 `No such image`，忽略即可。）
 
 实测（加速地址 `docker.m.daocloud.io` 在实测机器上连不上）：
 
@@ -314,13 +316,20 @@ configuration OK
  No Proxy: localhost,127.0.0.1,192.168.0.0/16
 ```
 
-然后下载一个镜像：
+然后删掉本地的 alpine，再下载一次（本地已有的镜像不会重新下载，也就看不出有没有走代理）：
 
 ```bash
+docker rmi alpine:3.24
 docker pull alpine:3.24
 ```
 
 ```text
+Untagged: alpine:3.24
+Deleted: sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+3.24: Pulling from library/alpine
+881fc932939e: Pull complete
+Digest: sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+Status: Downloaded newer image for alpine:3.24
 docker.io/library/alpine:3.24
 ```
 
@@ -577,4 +586,4 @@ docker run --rm hello-world
 
 前两条 `grep` 没有任何输出，`hello-world` 正常输出 `Hello from Docker!`。
 
-> 如果 `~/.docker/config.json` 里除了 `proxies` 还有别的内容（比如第 5 章 `docker login` 以后会保存登录信息），不要删整个文件，只删掉 `"proxies": {...}` 那一段。
+> 如果 `~/.docker/config.json` 里除了 `proxies` 还有别的内容（比如执行过 `docker login` 登录镜像仓库后，这里会保存登录信息），不要删整个文件，只删掉 `"proxies": {...}` 那一段。

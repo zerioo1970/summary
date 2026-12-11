@@ -364,7 +364,7 @@ docker compose exec -T sqlserver /opt/mssql-tools18/bin/sqlcmd -C -S localhost -
   -Q "BACKUP DATABASE PriceDemo TO DISK = N'/var/opt/mssql/data/backup.bak' WITH INIT, COMPRESSION"
 docker compose cp sqlserver:/var/opt/mssql/data/backup.bak $BK/$NAME
 docker compose exec -T sqlserver rm /var/opt/mssql/data/backup.bak
-ls -1t $BK/PriceDemo-*.bak | tail -n +8 | xargs -r rm --
+ls -1t $BK/PriceDemo-*-*.bak | tail -n +8 | xargs -r rm --
 echo "备份完成：$BK/$NAME"
 ```
 
@@ -372,9 +372,9 @@ echo "备份完成：$BK/$NAME"
 |---|---|
 | `set -e` | 任何一条命令失败就立即停止，不会在备份失败后继续删旧备份 |
 | `. ./.env` | 读取 .env 里的变量，密码不用写在脚本里 |
-| `exec -T` | 不分配终端。脚本和定时任务里没有终端，不加 `-T` 会报错（第 7 章踩坑） |
+| `exec -T` | 不分配终端。脚本和定时任务里没有终端，不加 `-T` 会报错（第 7 章踩坑：脚本里没有终端） |
 | `-b` | SQL 出错时 sqlcmd 返回非 0，配合 `set -e` 让脚本停下 |
-| `ls -1t ... \| tail -n +8 \| xargs -r rm --` | 按时间从新到旧列出备份，从第 8 个开始的（也就是第 7 个以后的）都删掉 |
+| `ls -1t ... \| tail -n +8 \| xargs -r rm --` | 按时间从新到旧列出备份，从第 8 个开始的（也就是第 7 个以后的）都删掉。`PriceDemo-*-*.bak` 只匹配脚本生成的“日期-时间”文件名，23.3 节手工做的 `PriceDemo-20261211.bak` 只有一个 `-`，不会被误删 |
 
 ```bash
 chmod +x ~/backup.sh
@@ -393,14 +393,14 @@ BACKUP DATABASE successfully processed 473 pages in 0.057 seconds (64.718 MB/sec
 实测连续执行 9 次后：
 
 ```bash
-ls -1 ~/backup/PriceDemo-*.bak | wc -l
+ls -1 ~/backup/PriceDemo-*-*.bak | wc -l
 ```
 
 ```text
 7
 ```
 
-只留下最新的 7 份。
+只留下最新的 7 份。23.3 节手工做的 `PriceDemo-20261211.bak` 还在，练习 2 要用它。
 
 ### 交给 cron 每天执行（⚠️ 本段未实机验证）
 

@@ -12,7 +12,7 @@
 ## 开始之前
 
 - 第 10 章：同一个自定义网络里的容器用容器名访问，后端不需要 `-p`。
-- 第 14 章：`price-api:1.3` 镜像，接口 `/api/health`、`/api/products`、`/api/products/{code}`，在容器里监听 8080。
+- 第 14 章：`price-api:1.3` 镜像（**第 14 章练习 1 构建的**，加了 `/api/products/{code}` 接口；没做练习的话，先按第 14 章参考答案构建它），接口 `/api/health`、`/api/products`、`/api/products/{code}`，在容器里监听 8080。
 - 第 16 章：前端项目 `~/price-web`，nginx 配置文件 `nginx/default.conf`，`nginx -t`。
 - 本章修改 `~/price-web`（仓库里是 `code/ch17/price-web/`，在第 16 章的基础上改了 `src/App.tsx`、`src/index.css`、`nginx/default.conf`）。
 
@@ -182,7 +182,7 @@ docker network create price-net
 docker run -d --name web --network price-net -p 8080:80 price-web:2.0
 ```
 
-（第 11、12 章已经建过 price-net 的话，第二条会报“已存在”，忽略。）
+（第 10、11 章已经建过 price-net 的话，第二条会报“已存在”，忽略。）
 
 ```bash
 docker ps -a --filter name=web --format '{{.Status}}'
@@ -214,7 +214,7 @@ web         0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
 price-api   8080/tcp
 ```
 
-`price-api` 没有 `->`，外面访问不到它；只有 web 对外开放。第 19 章的 Compose 会用 `depends_on` 自动处理启动顺序。
+`price-api` 没有 `->`，外面访问不到它；只有 web 对外开放。第 18 章的 Compose 会用 `depends_on` 自动处理启动顺序。
 
 ### 访问
 
@@ -349,7 +349,7 @@ docker rm -f filler
 | 后端只是 `stop` / `start` 或 `restart` | 一般还是原来的 IP，等十几秒后恢复正常 |
 | 后端被删除重建（升级镜像版本时就是这样） | IP 可能变化，nginx 一直 502，直到 nginx 重新加载或重启 |
 
-**所以更新后端以后，顺手执行一次 `docker exec web nginx -s reload`**（或者 `docker restart web`）。第 19 章的 Compose 和第 25 章的升级流程会再提到这一点。
+**所以更新后端以后，顺手执行一次 `docker exec web nginx -s reload`**（或者 `docker restart web`）。第 18 章的 Compose 和第 25 章的升级流程会再提到这一点。
 
 ### 三件套
 

@@ -13,6 +13,7 @@
 - 本章的文件放在主目录下的 `price-site` 目录里（仓库里是 `code/ch13/price-site/`），命令都在这个目录里执行：
 
 ```bash
+rm -f ~/price-site/index.html      # 第 8 章在这个目录放过一个 index.html，本章用不到，先删掉
 mkdir -p ~/price-site/site
 cd ~/price-site
 ```
@@ -173,7 +174,7 @@ docker build -t price-site:1.0 .
 | `#6 [2/2] COPY ...` | 第 2 步：复制文件 |
 | `#7 naming to docker.io/library/price-site:1.0` | 镜像做好了，名字是 `price-site:1.0`（完整写法前面带 `docker.io/library/`） |
 
-`[1/2]`、`[2/2]` 是会产生文件层的步骤编号。`EXPOSE` 只改配置、不产生文件，所以不算在里面。
+`[1/2]`、`[2/2]` 是要执行的构建步骤编号（FROM 是拿基础镜像，COPY 是加一层文件）。`EXPOSE` 只改镜像的配置，不需要执行什么，所以不算一步。
 
 ```bash
 docker images price-site
@@ -181,7 +182,7 @@ docker images price-site
 
 ```text
 IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
-price-site:1.0   c0c9fde7ba2e        248MB         66.6MB
+price-site:1.0   4a710daeffea        248MB         66.6MB
 ```
 
 248 MB 几乎都是 nginx 镜像本身。看看你加的那一层：

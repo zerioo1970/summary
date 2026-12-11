@@ -137,7 +137,7 @@ th { background: #e3f2fd; }
 td.num { text-align: right; }
 ```
 
-再做两处小改动：`index.html` 里把 `lang="en"` 改成 `lang="zh-CN"`、`<title>` 改成 `价格查询`；`tsconfig.app.json` 的 `compilerOptions` 里加一行 `"strict": true,`（打开 TypeScript 的严格检查）。`src/main.tsx` 用模板自带的，不用改。
+再做两处小改动：`index.html` 里把 `lang="en"` 改成 `lang="zh-CN"`、`<title>` 改成 `价格查询`；打开 `tsconfig.app.json`，确认 `compilerOptions` 里有 `"strict": true,`（TypeScript 的严格检查，模板默认已经打开，不用再加）。`src/main.tsx` 用模板自带的，不用改。
 
 这个页面没有用路由库，而是直接读 `window.location.pathname`：地址是 `/about` 就显示“关于”。这是最简单的“前端自己决定显示哪一页”的写法，用 React Router 等路由库时原理一样，16.4 节的刷新问题也一样会出现。
 
@@ -179,7 +179,7 @@ nginx 配置由**指令**组成，每条指令以分号结尾；`server { }`、`
 |---|---|---|
 | `server { }` | 一个网站 | IIS 里的一个网站 |
 | `listen 80;` | 在哪个端口等待访问 | 网站绑定的端口 |
-| `server_name _;` | 网站的域名，`_` 表示不限，任何域名都接收 | 绑定里的主机名 |
+| `server_name _;` | 网站的域名。`_` 只是一个占位名，不匹配任何真实域名；这里只有这一个网站，所以无论用什么域名访问都由它处理 | 绑定里的主机名 |
 | `root /usr/share/nginx/html;` | 网页文件的根目录 | 网站的物理路径 |
 | `index index.html;` | 访问目录时默认返回的文件 | 默认文档 |
 | `location / { }` | 对某一类地址的处理规则，`/` 匹配所有地址 | 类似 URL 重写规则的匹配条件 |
@@ -357,13 +357,19 @@ curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://localhost:8080/a
 
 ### 改坏一处试试：去掉 try_files
 
-把 `try_files` 那一行注释掉，重新构建、运行：
+把 `try_files` 那一行注释掉，用一个新标签重新构建、替换容器：
 
 ```nginx
     location / {
         # 先找同名文件，再找同名目录，都没有就返回 index.html，交给 React 处理
         # try_files 先去掉，看看会怎样
     }
+```
+
+```bash
+docker build -t price-web:bad1 .
+docker rm -f web
+docker run -d --name web -p 8080:80 price-web:bad1
 ```
 
 首页还是正常的（`/` 是目录，nginx 按 `index` 返回 index.html）。但打开 `/about`：
@@ -395,8 +401,11 @@ nginx 老老实实去找 `/usr/share/nginx/html/about` 这个文件，没找到�
 
 nginx 配置写错一个字符，nginx 就起不来。比如 `index index.html` 后面漏了分号：
 
+先把 try_files 改回来，再删掉 `index index.html;` 末尾的分号，构建并替换容器：
+
 ```bash
 docker build -t price-web:bad2 .
+docker rm -f web
 docker run -d --name web -p 8080:80 price-web:bad2
 docker ps -a --filter name=web --format '{{.Status}}'
 docker logs web 2>&1 | tail -2
@@ -408,7 +417,7 @@ Exited (1) 2 seconds ago
 nginx: [emerg] directive "index" is not terminated by ";" in /etc/nginx/conf.d/default.conf:10
 ```
 
-容器启动后马上退出。`[emerg]` 是 nginx 最严重的错误级别，后面写清了原因（指令没有用分号结束）、文件和行号（第 10 行）。实际上漏分号的是第 9 行，nginx 读到第 10 行才发现上一条指令没结束，所以**报错行号经常是出错位置的下一行**。
+容器启动后马上退出。`[emerg]` 是 nginx 最严重的错误级别，后面写清了原因（指令没有用分号结束）、文件和行号（第 10 行）。实际上漏分号的是第 8 行 `index index.html`，nginx 一直读到第 10 行的 `location` 才发现上一条指令没结束（中间第 9 行是空行），所以**报错行号经常在出错位置的后面几行**，要往上找。
 
 不用等构建完镜像，在构建之前就能检查。用 nginx 镜像临时起一个容器，把配置文件挂进去，运行 `nginx -t`（test，检查配置）：
 
@@ -483,7 +492,7 @@ docker rm -f web
 
 **练习 2：让真正不存在的静态文件返回 404**
 
-现在访问 `http://localhost:8080/logo.png`（不存在的图片）也会返回 200 和 index.html，这会让排查图片丢失变困难。修改 nginx 配置：对 `/assets/` 开头的地址，找不到文件就返回 404，不回退到 index.html。
+现在访问 `http://localhost:8080/assets/logo.png`（不存在的图片）也会返回 200 和 index.html，这会让排查图片丢失变困难。修改 nginx 配置：对 `/assets/` 开头的地址，找不到文件就返回 404，不回退到 index.html。
 
 验收标准：
 

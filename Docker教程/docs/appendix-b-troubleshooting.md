@@ -37,7 +37,7 @@
 | `proxyconnect tcp: dial tcp 127.0.0.1:7890: connect: connection refused` | 代理程序没运行或地址写错 | 检查代理；不用了就删掉 `proxies` 并重启 | 3 |
 | `mcr.microsoft.com/...` 下载很慢 | 微软仓库不走 Docker Hub 加速 | 配 dockerd 代理，或别处 `docker save` 后 `docker load` | 12、14 |
 | `pull access denied for ngnix, repository does not exist` | 镜像名拼错，或是私有镜像 | 检查拼写 | 5 |
-| `... not found`（如 `mysql:8.4.12: not found`） | 这个标签不存在 | 去镜像页面查标签列表 | 5、25 |
+| `... not found`（如 `nginx:1.99: not found`） | 这个标签不存在 | 去镜像页面查标签列表 | 5 |
 | Compose `up` 时出现 `pull access denied for price-api` | 自己构建的镜像名在 Docker Hub 上不存在，Compose 先试下载 | 正常，会接着构建；可加 `pull_policy: build` | 18 |
 | 镜像运行时报 `exec format error` | 镜像的 CPU 架构和服务器不同 | 下载对应架构（`--platform`） | 5 |
 
@@ -67,6 +67,8 @@
 | `failed to bind host port 0.0.0.0:9000/tcp: address already in use` | 主机端口被 Docker 以外的程序占用 | `sudo ss -ltnp` 查是谁 | 6 |
 | 本机能打开，局域网打不开 | 绑定了 `127.0.0.1`，或云服务器安全组没放行 | 需要对外就去掉 `127.0.0.1:` | 6 |
 | `ufw deny` 了端口，局域网照样能访问 | Docker 端口走 FORWARD 链，绕过 UFW | 绑定 `127.0.0.1`，或写 DOCKER-USER 规则 | 26 |
+| 加了 DOCKER-USER 规则后，容器访问外部同端口的服务超时 | 回程数据包也被规则匹配 | 规则加 `--ctdir ORIGINAL` | 26 |
+| `ufw default ...` 报 `UnicodeEncodeError: 'ascii' codec can't encode characters` | `/etc/ufw/after.rules` 里有中文注释 | 注释改成英文 | 26 |
 | `wget: bad address 'api'` / 无法解析主机名 | 两个容器不在同一个自定义网络，或对方没运行 | 加 `--network`；`docker ps` 确认对方 Up | 10 |
 | `Connection refused`，报错里有对方的 IP | 用了 `-p` 左边的主机端口 | 容器之间用容器端口 | 10 |
 | 连接串写 `localhost` 连不上另一个容器 | 容器里的 localhost 是它自己 | 写对方的容器名 / 服务名 | 10 |

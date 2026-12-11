@@ -9,7 +9,7 @@
 ## 开始之前
 
 - 上一章你已经会用 `-p` 映射端口，能用 `curl http://localhost:8080` 访问容器里的 nginx。
-- 本章在主目录（`~`）执行，7.4 节会在这里生成和读取文件。
+- 本章在主目录（`~`）执行，7.3 节会在这里生成和读取文件。
 
 本章有 3 个新概念：**容器日志（docker logs）**、**在容器里执行命令（docker exec）**、**复制文件（docker cp）**。
 
@@ -122,8 +122,11 @@ docker logs web 2>&1 | grep ' 404 '
 ```
 
 ```text
+172.17.0.1 - - [11/Dec/2026:07:47:24 +0000] "GET /price.html HTTP/1.1" 404 153 "-" "curl/8.21.0" "-"
 172.17.0.1 - - [11/Dec/2026:09:12:44 +0000] "GET /abc HTTP/1.1" 404 153 "-" "curl/8.21.0" "-"
 ```
+
+前面访问过的两个不存在的地址都找出来了。
 
 为什么要 `2>&1`：程序的输出分两个通道，标准输出（stdout，编号 1）和标准错误（stderr，编号 2），`docker logs` 也原样分两个通道输出，而 `|` 只把 stdout 交给 `grep`。nginx 的启动信息和错误日志走的是 stderr，不加 `2>&1` 就 grep 不到它们。`2>&1` 的意思是“把 2 号通道合并到 1 号”。实测这个容器的日志里，stdout 有 11 行、stderr 有 15 行。
 
@@ -366,7 +369,7 @@ curl http://localhost:8080/hello.html
 | `docker cp 容器名:容器里的路径 主机路径` | 容器 → 主机 |
 | `docker cp 主机路径 容器名:容器里的路径` | 主机 → 容器 |
 
-谁在冒号的哪一边，就是从哪里到哪里。容器里的路径必须是从 `/` 开始的完整路径。`docker cp` 对停止的容器也能用，这是它比 exec 方便的地方：容器起不来时，可以把里面的配置文件拷出来看。
+谁在冒号的哪一边，就是从哪里到哪里。容器里的路径建议写从 `/` 开始的完整路径，不容易出错。`docker cp` 对停止的容器也能用，这是它比 exec 方便的地方：容器起不来时，可以把里面的配置文件拷出来看。
 
 ### 改坏一处试试
 
@@ -394,7 +397,7 @@ rm -f default.conf hello.html
 | 项 | 内容 |
 |---|---|
 | 白话定义 | `docker cp` 在主机和容器之间复制文件或目录，格式和 `scp` 相似，冒号前面写容器名 |
-| 业务场景 | 想看看官方镜像里默认的 nginx 配置是怎么写的，`docker cp` 拷出来当作自己写配置的起点（第 16 章就这样做） |
+| 业务场景 | 想看看官方镜像里默认的 nginx 配置是怎么写的，`docker cp` 拷出来当作自己写配置的起点（第 8 章练习 2 就这样做） |
 | 反例：什么时候不该用 | 不要用 cp 往容器里放需要长期保留的文件，和 exec 改文件一样，容器重建就没了 |
 
 ---
@@ -412,7 +415,7 @@ rm -f default.conf hello.html
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
-| `docker logs web | grep xxx` 找不到明明有的内容 | 那行日志在 stderr，`|` 只传 stdout | 写成 `docker logs web 2>&1 | grep xxx` |
+| `docker logs web \| grep xxx` 找不到明明有的内容 | 那行日志在 stderr，`\|` 只传 stdout | 写成 `docker logs web 2>&1 \| grep xxx` |
 | `docker logs -f` 一直不结束 | `-f` 本来就是持续跟踪 | 按 `Ctrl + C` 退出 |
 | `docker exec web cat /var/log/nginx/access.log` 一直不结束，没有输出 | 官方 nginx 镜像里这个文件是指向 `/dev/stdout` 的链接，不是普通文件 | nginx 的访问日志直接用 `docker logs` 看；用 `docker exec web ls -l /var/log/nginx` 可以看到链接关系 |
 | `exec: "bash": executable file not found in $PATH` | 镜像里没有 bash（比如 Alpine） | 改用 `sh` |

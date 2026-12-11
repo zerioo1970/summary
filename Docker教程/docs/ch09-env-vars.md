@@ -473,7 +473,7 @@ web
 | `variable 'TAX_RATE ' contains whitespaces` | env 文件里 `=` 两边有空格 | 写成 `TAX_RATE=0.13` |
 | `invalid reference format` | 命令行里值带空格没加引号，后半截被当成了镜像名 | 整个用引号：`-e 'NAME=a b'` |
 | `exec: "-e": executable file not found` | `-e` 写在了镜像名后面 | `docker run` 的参数都放在镜像名前面 |
-| `-e TZ=Asia/Shanghai` 了，时间还是 UTC | 镜像里没有时区数据（alpine、ubuntu 等精简镜像） | 换带时区数据的镜像；或者挂载主机的时区文件 `-v /etc/localtime:/etc/localtime:ro`（⚠️ 未实机验证） |
+| `-e TZ=Asia/Shanghai` 了，时间还是 UTC | 镜像里没有时区数据（alpine、ubuntu 等精简镜像） | 换带时区数据的镜像；或者把主机的时区数据挂进去 `-v /usr/share/zoneinfo:/usr/share/zoneinfo:ro`，TZ 照样设（⚠️ 未实机验证） |
 | 改了 env 文件，`docker restart` 后没生效 | 环境变量在创建容器时就定了 | 删掉容器，重新 `docker run`（第 18 章的 Compose 会让这件事简单很多） |
 | `sh -c "echo $X"` 输出空 | 用了双引号，`$X` 在主机上就被取值了 | 改成单引号 `sh -c 'echo $X'` |
 

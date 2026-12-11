@@ -3,9 +3,9 @@
 FROM gradle:8.14-jdk21 AS build
 WORKDIR /src
 
-# 先只复制构建脚本，下载依赖：build.gradle 不变时，这一层用缓存，不再重新下载
+# 先只复制构建脚本，下载依赖（downloadDependencies 是 build.gradle 里自己加的任务）：build.gradle 不变时，这一层用缓存，不再重新下载
 COPY settings.gradle build.gradle ./
-RUN gradle dependencies --no-daemon -q > /dev/null
+RUN gradle downloadDependencies --no-daemon -q
 
 # 再复制源代码并打包成可执行 jar
 COPY src ./src

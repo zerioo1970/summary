@@ -333,7 +333,10 @@ csproj 没变，`restore` 用了缓存；源代码变了，`publish` 重新执�
 ENTRYPOINT ["dotnet", "priceapi.dll"]
 ```
 
+改完后用一个专门的标签构建并运行：
+
 ```bash
+docker build -t price-api:bad .
 docker run --rm price-api:bad
 ```
 
@@ -345,7 +348,7 @@ The command could not be loaded, possibly because:
       No .NET SDKs were found.
 ```
 
-构建能成功，运行时才报错。`The application 'priceapi.dll' does not exist`：Linux 上 `priceapi.dll` 和 `PriceApi.dll` 是两个不同的文件。在 Windows 上开发时养成的“大小写无所谓”的习惯，到了容器里要改掉。
+构建能成功，运行时才报错（试完记得把 Dockerfile 改回 `PriceApi.dll`）。`The application 'priceapi.dll' does not exist`：Linux 上 `priceapi.dll` 和 `PriceApi.dll` 是两个不同的文件。在 Windows 上开发时养成的“大小写无所谓”的习惯，到了容器里要改掉。
 
 **改法 2：csproj 文件名写错**（`PriceApi.csprj`）：
 
@@ -560,7 +563,7 @@ rm Dockerfile.single
 | 每次改一行代码，构建都要重新下载 NuGet 包 | 先 `COPY . .` 再 restore，任何文件变化都让 restore 失效 | 先单独 COPY csproj 并 restore，再 COPY 其余代码 |
 | 镜像 1 GB 以上 | 最终阶段用了 sdk 镜像 | 最后一个 FROM 用 `mcr.microsoft.com/dotnet/aspnet:10.0` |
 | 程序在容器里以 root 运行 | 官方镜像默认用户是 root | Dockerfile 里加 `USER $APP_UID` |
-| 在 Windows 上编译过的项目目录拷到 Ubuntu 构建，镜像里混进了 bin、obj | `COPY . .` 把所有文件都复制了 | 第 15 章的 `.dockerignore` |
+| 在 Windows 上编译过的项目目录拷到 Ubuntu 构建，构建很慢或 restore 出怪错 | `COPY . .` 把 bin、obj 也复制进了构建阶段（最终镜像里没有，但上下文变大、缓存失效，Windows 生成的 obj 还会干扰 restore） | 第 15 章的 `.dockerignore` |
 | 下载 `mcr.microsoft.com/dotnet/...` 很慢 | 不在 Docker Hub，加速地址不管用 | 配 dockerd 代理（第 3 章） |
 
 ## 🎯 动手练习

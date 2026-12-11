@@ -27,6 +27,7 @@ docker images
 
 ```text
 IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:3.24          f59abe656b69       25.9MB         8.22MB
 hello-world:latest   8c1bdbe92e92       21.8kB         9.49kB
 nginx:1.28           146adea4768b        237MB         65.8MB
 nginx:1.28-alpine    a8b39bd9cf0f       91.9MB         26.9MB
@@ -47,7 +48,7 @@ ubuntu:26.04         a8417def3fc3        160MB         45.9MB
 | CONTENT SIZE | 下载时的大小（压缩后）。下载要多久看这一列 |
 | EXTRA | 附加信息，比如这个镜像是否正在被容器使用 |
 
-> 旧版 Docker（28 及以前）的 `docker images` 是另一种表格，列名是 `REPOSITORY  TAG  IMAGE ID  CREATED  SIZE`。网上很多资料还是旧格式，看到不一样不用奇怪。想要旧格式可以加 `--format`，5.3 节有例子。
+> 旧版 Docker（28 及以前）的 `docker images` 是另一种表格，列名是 `REPOSITORY  TAG  IMAGE ID  CREATED  SIZE`。网上很多资料还是旧格式，看到不一样不用奇怪。想要旧格式可以加 `--format`，5.2 节有例子。
 
 ## 5.2 标签：同一个镜像名下的不同版本
 
@@ -130,7 +131,7 @@ nginx version: nginx/1.30.9
 nginx version: nginx/1.31.11
 ```
 
-`docker run 镜像 命令` 的意思是：用这个镜像启动容器，但不运行默认的主程序，改为运行你给的命令。这里运行 `nginx -v` 查版本，查完容器就结束了，`--rm` 让它自动删除。
+`docker run 镜像 命令` 的意思是：用这个镜像启动容器，但不运行默认的主程序，改为运行你给的命令（镜像自带的启动脚本仍会先执行，再由它去运行你的命令）。这里运行 `nginx -v` 查版本，查完容器就结束了，`--rm` 让它自动删除。
 
 ### 🖼 图解：为什么不要用 latest
 
@@ -161,6 +162,7 @@ nginx         1.29          1881968aff6f   237MB
 my-nginx      stable        146adea4768b   237MB
 nginx         1.28          146adea4768b   237MB
 nginx         1.28-alpine   a8b39bd9cf0f   91.9MB
+alpine        3.24          f59abe656b69   25.9MB
 hello-world   latest        8c1bdbe92e92   21.8kB
 ubuntu        26.04         a8417def3fc3   160MB
 ```
@@ -301,7 +303,7 @@ Status: Image is up to date for alpine:3.24
 exec /bin/uname: exec format error
 ```
 
-和第 1 章一样的 `exec format error`：ARM 的程序在 x86_64 的 CPU 上跑不起来。不加 `--platform` 就会用本机架构的版本：
+前两行的 `Unable to find image ... locally` 不是说本机没有 alpine:3.24，而是**没有它的 ARM 版本**，所以 Docker 去下载了 ARM 版的那一层（`b90627b8f429`）。最后的 `exec format error` 和第 1 章一样：ARM 的程序在 x86_64 的 CPU 上跑不起来。不加 `--platform` 就会用本机架构的版本：
 
 ```bash
 docker run --rm alpine:3.24 uname -m
@@ -371,6 +373,8 @@ Local Volumes   0         0         0B        0B
 Build Cache     0         0         0B        0B
 ```
 
+（实测时这台机器上只剩 6 个镜像、没有容器。你照着做到这里，镜像会多一两个，第 4 章的 web 容器也还在，数字会不同，看懂各列的意思就行。）
+
 | 列 | 含义 |
 |---|---|
 | TOTAL | 一共几个 |
@@ -421,7 +425,7 @@ nginx:1.30          088bc2f2861b        251MB         69.5MB
 nginx:1.30-alpine   f0727776f940        101MB         29.4MB
 ```
 
-（实测时为了演示，是在同一台机器上先删掉镜像再导入的。）
+（实测时为了演示，是在同一台机器上先删掉镜像再导入的；那时 nginx 只剩这两个标签。你本机如果还有 1.28、latest 等，列表里会多几行。）
 
 `Loaded image:` 后面就是导入的镜像名和标签，和原来一模一样，ID 也相同，直接就能 `docker run`。
 
@@ -440,7 +444,7 @@ ls -lh nginx-1.30-alpine.tar.gz
 
 ### 改坏一处试试
 
-在 x86_64 的电脑上导出，拷到一台 ARM 服务器（比如华为鲲鹏、树莓派）上导入，`docker load` 能成功，但 `docker run` 会报和 5.3 节一样的 `exec format error`。导出前要用 `--platform` 下载目标服务器架构的版本，比如 `docker pull --platform linux/arm64 nginx:1.30-alpine`，再导出。（⚠️ 跨机器拷贝和 ARM 服务器上的运行未实机验证，`exec format error` 本身已在 5.3 节实测。）
+在 x86_64 的电脑上导出，拷到一台 ARM 服务器（比如华为鲲鹏、树莓派）上导入，`docker load` 能成功，但 `docker run` 会报和 5.3 节一样的 `exec format error`。导出前要用 `--platform` 下载目标服务器架构的版本，导出时也写上同样的 `--platform`：`docker pull --platform linux/arm64 nginx:1.30-alpine`，再 `docker save --platform linux/arm64 -o nginx-arm64.tar nginx:1.30-alpine`。（⚠️ 跨机器拷贝和 ARM 服务器上的运行未实机验证，`exec format error` 本身已在 5.3 节实测。）
 
 ### 三件套
 

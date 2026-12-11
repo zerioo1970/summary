@@ -8,9 +8,9 @@
 
 | 做什么 | 命令 | 章 |
 |---|---|---|
-| 看客户端和服务端版本 | `docker version` | 2 |
+| 看 Docker 版本 | `docker --version` | 2 |
 | 看整体信息（存储、加速地址、代理、日志驱动） | `docker info` | 2、3 |
-| 只看某一项 | `docker info --format '{{.RegistryConfig.Mirrors}}'` | 3 |
+| 只看加速地址 / 代理 | `docker info \| grep -A2 'Registry Mirrors'`、`docker info \| grep -E 'HTTP Proxy\|HTTPS Proxy'` | 3 |
 | 检查 daemon.json 写得对不对 | `sudo dockerd --validate --config-file /etc/docker/daemon.json` | 3 |
 | 重启 Docker（改完 daemon.json 后） | `sudo systemctl restart docker` | 3 |
 | Docker 开机自启 | `sudo systemctl enable docker` | 21 |
@@ -87,7 +87,7 @@
 | 在服务里执行命令 | `docker compose exec sqlserver bash`；脚本里加 `-T` | 19、23 |
 | 检查并展开配置 | `docker compose config` | 18 |
 | 构建 / 拉取镜像 | `docker compose build api` / `docker compose pull sqlserver` | 25 |
-| 看各服务用的镜像 | `docker compose images` | 25 |
+| 看各服务用的镜像 | `docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}'` | 25 |
 | 主机和服务之间复制文件 | `docker compose cp 文件 sqlserver:/路径` | 23 |
 
 ## 7. 数据库容器

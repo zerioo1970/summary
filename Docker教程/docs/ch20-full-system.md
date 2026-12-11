@@ -688,7 +688,7 @@ curl http://localhost:8080/api/health
 |---|---|---|
 | 新服务器上 `dependency failed to start: container ...-sqlserver-1 exited (255)` | 没有 .env，密码是空的 | `cp .env.example .env`，改密码后再 up |
 | `.env` 被提交到了 Git，密码泄露 | 没写 `.gitignore` | 写 `.gitignore`；已经提交的要改掉密码（Git 历史里还能看到旧的） |
-| 接口全部 502，nginx 日志 `host not found in upstream "price-api"` | 服务名改成了 `api`，nginx 配置还写着旧名字 | proxy_pass 里的名字必须和 compose.yaml 的服务名一致 |
+| web 容器一启动就 `Exited (1)`，页面打不开，日志 `host not found in upstream "price-api"` | 服务名改成了 `api`，nginx 配置还写着旧名字 | proxy_pass 里的名字必须和 compose.yaml 的服务名一致 |
 | 改了 App.tsx，`up -d` 后页面没变 | 镜像已经存在，没重新构建 | `docker compose up -d --build` |
 | 浏览器还是旧页面，但镜像确实是新的 | 浏览器缓存了旧的 index.html | 强制刷新（Ctrl + F5）；JS/CSS 文件名带内容指纹，不会用错旧文件 |
 | 打包出来的文件几十 MB | 把 `web/node_modules` 或 `api/bin`、`api/obj` 也打进去了 | tar 时 `--exclude`，或者用 Git 管理源码 |
@@ -834,11 +834,11 @@ web/src/App.tsx 里：
         </label>
 ```
 
-   onSubmit 里加 `setSortQuery(byPrice)`。
+   onSubmit 里加 `setSortQuery(byPrice)`。`index.css` 里的 `input { width: 240px; }` 也会把复选框撑宽，改成 `input[type="text"] { ... }` 只作用在查询框上。
 
 ```bash
 docker compose up -d --build
-curl -s 'http://localhost:8080/api/products?sort=price' | head -c 60
+curl -s 'http://localhost:8080/api/products?sort=price' | head -c 64
 ```
 
 ```text

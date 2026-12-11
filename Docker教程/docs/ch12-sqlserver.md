@@ -49,6 +49,8 @@ mcr.microsoft.com/mssql/server:2022-latest   aa8b3d8c1fcf       2.19GB          
 
 ![SQL Server 容器的四个不同点：微软仓库、同意许可、密码复杂度、以 uid 10001 运行](images/ch12-mssql-parts.png)
 
+上图是 SQL Server 容器和 MySQL 容器不一样的四个地方：微软仓库在 12.1 节讲过，uid 10001 在 12.6 节讲。这一节先讲启动时必须过的三道门槛：许可、密码、内存。
+
 ### 门槛 1：同意许可协议
 
 ```bash
@@ -104,7 +106,7 @@ sa 密码规则（SQL Server 的密码策略）：
 |---|---|
 | 至少 8 个字符 | `123456` 不行 |
 | 大写字母、小写字母、数字、符号，四类里至少有三类 | `Sa#Price2026` 有大写、小写、符号、数字，可以 |
-| 不能包含用户名 `sa` 之外的明显信息 | 实际中别用 `Password1` 这类常见密码 |
+| 不能包含登录名（登录名至少 3 个字符时才检查，`sa` 只有 2 个字符，所以 `Sa#Price2026` 没问题） | 另外别用 `Password1` 这类常见密码，容易被猜中 |
 
 ```bash
 docker rm -f sql2022
@@ -177,7 +179,7 @@ docker logs sql2022 2>&1 | grep -E 'ready for client connections|Recovery is com
 时间是 `17:26`（北京时间），因为设了 `TZ`。启动日志的版本行：
 
 ```text
-2026-12-11 15:58:32.24 Server      Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64)
+2026-12-11 17:26:09.84 Server      Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64)
 ```
 
 ### 🔍 看结果：它以谁的身份运行
@@ -327,8 +329,8 @@ docker exec sql2022 ls -l /var/opt/mssql/data | grep -i price
 ```
 
 ```text
--rw-r----- 1 mssql mssql  8388608 Dec 11 16:22 PriceDemo.mdf
--rw-r----- 1 mssql mssql  8388608 Dec 11 16:22 PriceDemo_log.ldf
+-rw-r----- 1 mssql mssql  8388608 Dec 11 17:27 PriceDemo.mdf
+-rw-r----- 1 mssql mssql  8388608 Dec 11 17:27 PriceDemo_log.ldf
 ```
 
 熟悉的 `.mdf` 和 `.ldf`，属于 mssql 用户。
@@ -451,7 +453,7 @@ ls -ld mssql-bind
 ```
 
 ```text
-drwxr-xr-x 2 10001 root 6 Dec 11 09:26 mssql-bind
+drwxr-xr-x 2 10001 zhang 4096 Dec 11 09:26 mssql-bind
 ```
 
 主机上没有编号为 10001 的用户，所以属主直接显示数字。再启动：

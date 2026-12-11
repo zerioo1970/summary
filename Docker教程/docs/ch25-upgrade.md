@@ -17,6 +17,7 @@
 - 第 18、20 章：`~/price-system`，`docker compose build`、`up -d`。
 - 第 23 章：备份数据库。
 - 25.2 节在 `~/u25` 目录执行，25.3、25.4 节在 `~/price-system` 执行。
+- 如果你照着第 24 章把镜像清理光了，本章用到的 nginx:1.28、nginx:1.30 会重新下载，价格系统的 api、web 镜像要先 `docker compose up -d --build` 重新构建；你看到的镜像 ID、下载过程会和书里不同。
 
 本章有 3 个新概念：**固定版本的标签**、**滚动替换容器（改标签 → up -d）**、**数据库的升级和降级**。
 
@@ -111,7 +112,7 @@ Status: Image is up to date for nginx:1.30
 docker.io/library/nginx:1.30
 ```
 
-（本机前面各章已经下载过，所以显示 `Image is up to date`，是最新的。）
+（实测机器上前面各章已经下载过，所以显示 `Image is up to date`，是最新的；第 24 章清理过的话，这里会重新下载。）
 
 第二步，删掉旧容器，用**同样的参数**、新的标签建一个新容器：
 
@@ -142,6 +143,7 @@ curl -sI http://localhost:8081 | grep -i server
 
 ```text
 site
+6a0f3d9e1c84b27a5e9d0c3f1b8a6e2d7c4f9b0a3e5d1c8b2f7a4e6d9c0b3a5e
 Server: nginx/1.28.3
 ```
 
@@ -349,7 +351,7 @@ HTTP/1.1 502 Bad Gateway
 web-1  | 2026/12/11 10:58:11 [error] 31#31: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 172.18.0.1, server: _, request: "GET /api/health HTTP/1.1", upstream: "http://172.18.0.3:8080/api/health", host: "localhost:8080"
 ```
 
-nginx 日志里写着 `upstream: "http://172.18.0.3:8080"`：它还在连旧 IP。原因是第 17 章的 `proxy_pass http://api:8080;` 里的 `api` 这个名字，nginx 只在启动时解析一次，之后一直用解析到的 IP。重启 nginx 让它重新解析：
+nginx 日志里写着 `upstream: "http://172.18.0.3:8080"`：它还在连旧 IP。原因是第 20 章的 `proxy_pass http://api:8080;` 里的 `api` 这个名字（第 17 章讲过同样的现象），nginx 只在启动时解析一次，之后一直用解析到的 IP。重启 nginx 让它重新解析：
 
 ```bash
 docker compose restart web
@@ -407,7 +409,7 @@ ls -l backup
 
 ```text
 total 4
--rw-r--r--. 1 root root 2261 Dec 11 10:49 pricedemo-8.4.11.sql
+-rw-r--r-- 1 zhang zhang 2261 Dec 11 10:49 pricedemo-8.4.11.sql
 ```
 
 `--databases pricedemo` 会在备份文件里带上 `CREATE DATABASE` 语句，恢复时不用先建库。
@@ -643,7 +645,7 @@ web         price-system-web:1.0                                         Up 11 s
 | 留着旧镜像 | 旧机器先别扔，新机器出问题马上换回来 |
 | 数据库大版本升级 | 把文件存成新版 Office 格式，旧版 Office 打不开了，只能找升级前的备份 |
 
-## ⚠ 踩坑警告
+## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|

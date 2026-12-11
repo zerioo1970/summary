@@ -154,7 +154,7 @@ ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run
 等十几秒，看日志里的关键行：
 
 ```bash
-docker logs mysql84 2>&1 | grep -E 'Entrypoint|ready for connections'
+docker logs mysql84 2>&1 | grep -E 'Entrypoint|mysqld: ready for connections'
 ```
 
 ```text
@@ -191,13 +191,15 @@ docker logs mysql84 2>&1 | grep -E 'Entrypoint|ready for connections'
 
 所以判断“能不能用了”，看**最后一行带 `port: 3306` 的 `ready for connections`**。前面那条 `port: 0` 的是临时服务器，还不能用。
 
-`+08:00` 是 `TZ=Asia/Shanghai` 的效果。不过 MySQL 自己的 `[System]` 日志（带 `Z` 结尾的时间）固定用 UTC，这是 MySQL 的行为，和时区设置无关。
+`+08:00` 是 `TZ=Asia/Shanghai` 的效果。不过 MySQL 自己的 `[System]` 日志（带 `Z` 结尾的时间）默认用 UTC，这由 MySQL 的 `log_timestamps` 设置控制，和容器的 TZ 无关。
+
+grep 里写 `mysqld: ready for connections` 而不是只写 `ready for connections`，是因为 MySQL 8.4 还会打印一行 `X Plugin ready for connections`（另一个端口 33060 的插件），那一行不代表数据库能用。
 
 初始化脚本的规则：
 
 | 规则 | 说明 |
 |---|---|
-| 支持的文件 | `.sql`、`.sql.gz`（压缩的 SQL）、`.sh`（shell 脚本） |
+| 支持的文件 | 常用的有 `.sql`、`.sql.gz`（压缩的 SQL）、`.sh`（shell 脚本）；`.sql.bz2`、`.sql.xz`、`.sql.zst` 也可以 |
 | 执行顺序 | 按文件名的字母顺序，所以文件名前面加 `01-`、`02-` 控制先后 |
 | 在哪个库执行 | 设了 `MYSQL_DATABASE` 就在那个库里执行 |
 | 什么时候执行 | **只在数据目录是空的时候**，见 11.3 节 |
@@ -318,7 +320,7 @@ docker run -d --name mysql84 --network price-net \
 等几秒：
 
 ```bash
-docker logs mysql84 2>&1 | grep -E 'Entrypoint|initdb|ready for connections'
+docker logs mysql84 2>&1 | grep -E 'Initializing|mysqld: ready for connections'
 docker exec mysql84 mysql -uprice -p'Price#2026' pricedb -e 'SELECT code, name FROM products'
 ```
 
@@ -406,6 +408,7 @@ docker exec mysql84 mysql -uprice -pWrong pricedb -e 'select 1'
 ```
 
 ```text
+mysql: [Warning] Using a password on the command line interface can be insecure.
 ERROR 1045 (28000): Access denied for user 'price'@'localhost' (using password: YES)
 ```
 
@@ -421,7 +424,7 @@ docker run -d --name mysql-b -e MYSQL_ROOT_PASSWORD=x -p 3306:3306 mysql:8.4
 docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint mysql-b (0a4eba96eb8a3d92405f09d6a4fde9a30b506dc00e8369a5681f30a18865dcc9): Bind for 0.0.0.0:3306 failed: port is already allocated
 ```
 
-和第 6 章一样。第二个 MySQL 改成 `-p 127.0.0.1:3307:3306`，容器里还是 3306，宿主机用 3307。这就是 11.1 开头说的“两个版本同时跑”：比如再起一个 `mysql:5.7` 映射到 3307，两个互不干扰。
+和第 6 章一样。第二个 MySQL 改成 `-p 127.0.0.1:3307:3306`，容器里还是 3306，宿主机用 3307。这就是本章开头说的“两个版本同时跑”：比如再起一个 `mysql:5.7` 映射到 3307，两个互不干扰。
 
 ```bash
 docker rm -f mysql-b
@@ -463,7 +466,7 @@ ls -lh pricedb.sql
 
 ```text
 mysqldump: [Warning] Using a password on the command line interface can be insecure.
--rw-r--r-- 1 zhang zhang 2.4K Dec 11 07:51 pricedb.sql
+-rw-r--r-- 1 zhang zhang 2.4K Dec 11 09:22 pricedb.sql
 ```
 
 `mysqldump` 在容器里运行，`>` 在宿主机上执行，所以导出的文件直接落在宿主机的当前目录。
@@ -488,9 +491,9 @@ mysqldump: [Warning] Using a password on the command line interface can be insec
 |---|---|---|
 | 容器马上 Exited (1)，日志 `Database is uninitialized and password option is not specified` | 没设 `MYSQL_ROOT_PASSWORD` | 加 `-e MYSQL_ROOT_PASSWORD='...'` |
 | `ERROR 2002 (HY000): Can't connect to local MySQL server through socket` | MySQL 还在初始化，没准备好 | 看日志，等到最后一行 `ready for connections ... port: 3306` |
-| 改了 `MYSQL_ROOT_PASSWORD` 重建容器，新密码登录不上 | 数据卷里已有数据，环境变量不再起作用，root 还是旧密码 | 用旧密码登录后 `ALTER USER 'root'@'%' IDENTIFIED BY '新密码';` |
+| 改了 `MYSQL_ROOT_PASSWORD` 重建容器，新密码登录不上 | 数据卷里已有数据，环境变量不再起作用，root 还是旧密码 | 用旧密码登录后把两个 root 账号都改掉：`ALTER USER 'root'@'localhost' IDENTIFIED BY '新密码'; ALTER USER 'root'@'%' IDENTIFIED BY '新密码';`（镜像建了这两个 root，`docker exec` 里连的是 localhost 那个） |
 | init 目录里的脚本没执行，表不存在 | 数据卷不是空的（之前初始化过），或者脚本扩展名不是 `.sql`/`.sql.gz`/`.sh` | 确认是全新的卷；学习环境可以删卷重来 |
-| 初始化脚本报错，容器反复退出 | 脚本里 SQL 有语法错误，初始化中断 | `docker logs` 看错误行，改好脚本后**删掉数据卷**再启动（初始化失败的卷是半成品） |
+| 初始化脚本报错，容器退出 | 脚本里 SQL 有语法错误，初始化中断 | `docker logs` 看错误行，改好脚本后**删掉数据卷**再启动（初始化失败的卷是半成品） |
 | `docker volume ls` 里多了一个长编号的卷 | 某次启动 MySQL 没写 `-v`，产生了匿名卷 | 每次都写 `-v mysql-data:/var/lib/mysql`；没用的匿名卷删掉 |
 | `Bind for 0.0.0.0:3306 failed: port is already allocated` | 宿主机 3306 已被另一个容器映射 | 换宿主机端口，如 `-p 127.0.0.1:3307:3306` |
 | 密码里有 `#`、`$`、`!` 等符号，登录总是失败 | 没加引号，bash 把这些符号当成了特殊字符 | 密码用单引号括起来：`-e MYSQL_ROOT_PASSWORD='Root#2026'` |

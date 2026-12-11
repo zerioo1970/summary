@@ -10,5 +10,5 @@ docker compose exec -T sqlserver /opt/mssql-tools18/bin/sqlcmd -C -S localhost -
   -Q "BACKUP DATABASE PriceDemo TO DISK = N'/var/opt/mssql/data/backup.bak' WITH INIT, COMPRESSION"
 docker compose cp sqlserver:/var/opt/mssql/data/backup.bak $BK/$NAME
 docker compose exec -T sqlserver rm /var/opt/mssql/data/backup.bak
-ls -1t $BK/PriceDemo-*.bak | tail -n +8 | xargs -r rm --
+ls -1t $BK/PriceDemo-*-*.bak | tail -n +8 | xargs -r rm --
 echo "备份完成：$BK/$NAME"

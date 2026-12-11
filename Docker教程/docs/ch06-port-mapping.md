@@ -4,7 +4,7 @@
 
 第 4 章启动的 nginx 容器明明是 `Up` 状态，`docker ps` 也显示 `80/tcp`，可是在浏览器里打开 `http://localhost` 什么都没有。
 
-原因是容器有自己独立的网络（第 1 章说的隔离），容器里的 80 端口只在容器里面有效。要让外面的浏览器访问到它，得在你的 Ubuntu 上开一个端口，把访问转给容器。这件事叫端口映射。本章讲清楚映射的写法、两边的端口号各是什么意思、端口冲突了怎么办，以及怎样只让本机访问。
+原因是容器有自己独立的网络（和第 1 章隔离进程列表、主机名是同一个原理），容器里的 80 端口只在容器里面有效。要让外面的浏览器访问到它，得在你的 Ubuntu 上开一个端口，把访问转给容器。这件事叫端口映射。本章讲清楚映射的写法、两边的端口号各是什么意思、端口冲突了怎么办，以及怎样只让本机访问。
 
 ## 开始之前
 
@@ -171,7 +171,7 @@ docker rm -f web3
 
 ### 💻 动手
 
-8080 已经映射给 web 了（如果刚才删掉了，先重新启动它），再启动一个也用 8080：
+上一节已经删掉了 web。先重新启动它，让它占用 8080，再启动一个也用 8080 的 web2：
 
 ```bash
 docker run -d --name web -p 8080:80 nginx:1.30
@@ -179,6 +179,7 @@ docker run -d --name web2 -p 8080:80 nginx:1.30
 ```
 
 ```text
+5d0e8c1f3a7b29e6c4f80d1b7a2e9c3f6b5d4a8e0c7f1b2d3e9a6c4f8b0d7e12
 docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web2 (33aa035fbeceb2edfd73f367a9ec1a0efb00dbaceff52e23d6f46984e1083210): Bind for :::8080 failed: port is already allocated
 ```
 
@@ -259,22 +260,25 @@ docker rm -f web web2 rnd
 
 ### 💻 动手
 
-默认的 `-p 8080:80` 监听在 `0.0.0.0`，也就是这台机器的所有网卡，局域网里谁都能访问。实测时从另一个网络地址访问它：
+默认的 `-p 8080:80` 监听在 `0.0.0.0`，也就是这台机器的所有网卡，局域网里谁都能访问。先启动一个默认写法的 web，从另一个网络地址访问它：
 
 ```bash
+docker run -d --name web -p 8080:80 nginx:1.30
 curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.50:8080
 ```
 
 ```text
+e41f7b9c02d5a8361f4be7c9d0a2583e6c1b7f40d9e2a5c836b1f0e7d4a92c58
 200
 ```
+
+第一行是 `docker run -d` 打印的容器 ID，第二行是 curl 拿到的状态码。
 
 （实测环境的服务器地址不是 192.168.1.50，命令里换成了示例地址，结果 200 是实测的。）
 
 有些服务只该给本机用，比如数据库只给同一台机器上的程序连。这时在端口前面加上 `127.0.0.1:`：
 
 ```bash
-docker run -d --name web -p 8080:80 nginx:1.30
 docker run -d --name local -p 127.0.0.1:8082:80 nginx:1.30
 docker ps --format 'table {{.Names}}\t{{.Ports}}'
 ```

@@ -138,7 +138,7 @@ SQL Server 容器的内存要求和 SA 密码规则，从另一台 Windows 电�
 容器日志默认不限大小，这一章给日志设上限。
 
 **[第 23 章 备份和恢复数据卷](docs/ch23-backup.md)**
-用一个临时容器把数据卷打包成文件，再恢复到新数据卷。
+用一个临时容器把数据卷打包成文件，再恢复到新数据卷；用 BACKUP DATABASE 备份、恢复 SQL Server，并用 cron 每天自动备份。
 
 **[第 24 章 磁盘满了：查看和清理](docs/ch24-disk-cleanup.md)**
 用 `docker system df` 看空间用在哪，用 `prune` 安全地清理。
@@ -147,7 +147,7 @@ SQL Server 容器的内存要求和 SA 密码规则，从另一台 Windows 电�
 固定版本号，按步骤升级数据库和程序镜像。
 
 **[第 26 章 端口安全：为什么防火墙（UFW）挡不住 Docker 端口](docs/ch26-port-security.md)**
-Docker 发布的端口会绕过 UFW 规则；只给本机用的端口要绑定到 127.0.0.1。
+Docker 发布的端口会绕过 UFW 规则；只给本机用的端口要绑定到 127.0.0.1，必须对外的端口用 DOCKER-USER 链限制来源 IP。
 
 ### 附录
 

@@ -31,7 +31,7 @@ Docker Engine 不是一个程序，而是几个程序配合工作：
 |---|---|---|
 | `docker` | 客户端（client）。你在终端里敲的就是它，它只负责把你的请求发给 dockerd | 你敲命令时运行，命令结束就退出 |
 | `dockerd` | 守护进程（daemon，指在后台一直运行、等待请求的服务程序）。镜像下载、容器启停、网络、数据卷都归它管 | 开机后由 systemd 启动，一直在后台 |
-| `containerd` | 管理容器的生命周期 | 由 dockerd 带起来，一直在后台 |
+| `containerd` | 管理容器的生命周期，dockerd 通过 `/run/containerd/containerd.sock` 指挥它 | 开机后由 systemd 作为独立的服务 `containerd.service` 启动，一直在后台 |
 | `runc` | 真正创建容器的程序，做的事就是第 1 章的 `unshare`：隔离进程、换根目录 | 每次启动容器时运行一下 |
 
 这种“前台一个小命令，后台一个服务”的结构叫客户端/服务器（client/server）结构。你用过的 SQL Server 就是这样：SSMS 是客户端，真正干活的是后台的 SQL Server 服务。
@@ -47,7 +47,7 @@ Docker Engine 不是一个程序，而是几个程序配合工作：
 
 ![Ubuntu 自己的软件源提供 docker.io，Docker 官方软件源提供 docker-ce；官方源需要钥匙文件和地址文件](images/ch02-apt-repo.png)
 
-Ubuntu 26.04 自己的软件源里就有 Docker，包名叫 `docker.io`。下面是实测时两个源里的版本：
+Ubuntu 26.04 自己的软件源里就有 Docker，包名叫 `docker.io`。先看 Ubuntu 源里的版本（实测）：
 
 ```bash
 apt policy docker.io
@@ -361,7 +361,7 @@ ls -l /var/run/docker.sock
 ```
 
 ```text
-srw-rw---- 1 root docker 0 Dec 11 07:29 /var/run/docker.sock
+srw-rw---- 1 root docker 0 Dec 11 07:31 /var/run/docker.sock
 ```
 
 | 部分 | 含义 |
@@ -405,7 +405,7 @@ id zhang
 ```
 
 ```text
-uid=1001(zhang) gid=1001(zhang) groups=1001(zhang),994(docker)
+uid=1001(zhang) gid=1001(zhang) groups=1001(zhang),27(sudo),994(docker)
 ```
 
 `groups=` 里出现了 `994(docker)`，说明已经加进去了。你看到的 uid 和组号可能不同，只要有 `(docker)` 就对。

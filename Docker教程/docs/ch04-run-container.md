@@ -66,7 +66,7 @@ CONTAINER ID   IMAGE         COMMAND    CREATED        STATUS                   
 
 | 列 | 这一行的值 | 含义 |
 |---|---|---|
-| CONTAINER ID | `47fbffefd8b4` | 容器的编号，完整的有 64 位，这里只显示前 12 位。操作容器时用前几位就够，只要不和别的容器重复 |
+| CONTAINER ID | `47fbffefd8b4` | 容器的编号，完整的有 64 个字符，这里只显示前 12 个。操作容器时用前几位就够，只要不和别的容器重复 |
 | IMAGE | `hello-world` | 用哪个镜像创建的 |
 | COMMAND | `"/hello"` | 主程序。hello-world 镜像的主程序就是一个叫 `/hello` 的小程序 |
 | CREATED | `1 second ago` | 什么时候创建的 |
@@ -133,7 +133,7 @@ cb67c95298d5   ubuntu:26.04   "bash"     1 second ago    Exited (0) Less than a 
 | 现象 | 说明 |
 |---|---|
 | 容器的主机名是 `cb67c95298d5` | Docker 默认用容器 ID 的前 12 位作主机名，和第 1 章 `--uts` 隔离主机名是同一件事 |
-| 提示符是 `root@` | 容器里默认是 root 用户。这个 root 只在容器里有效，不等于你 Ubuntu 的 root（但也不是完全无害，第 8 章会说） |
+| 提示符是 `root@` | 容器里默认是 root 用户。它在宿主机上也是 root（UID 0），只是 Docker 限制了它能做的事，而且它只看得到容器自己的文件，所以不能随便动你的 Ubuntu（但也不是完全无害，第 8 章会说） |
 | `exit` 后容器变成 `Exited (0)` | 你退出的 bash 就是主程序，主程序结束，容器就停止了 |
 | NAMES 是 `u1` | 你用 `--name` 起的名字，以后操作这个容器可以直接写 u1 |
 
@@ -235,7 +235,7 @@ Unable to find image 'nginx:1.30' locally
 31179dd366203abe84ae745cf08875a25fe3ddfb872b285a76c390c13aca5888
 ```
 
-`-d` 是 detach（分离），容器在后台运行，终端只打印出完整的 64 位容器 ID，马上回到提示符。
+`-d` 是 detach（分离），容器在后台运行，终端只打印出完整的容器 ID（64 个字符），马上回到提示符。
 
 ```bash
 docker ps
@@ -309,7 +309,7 @@ real	0m11.045s
 
 `docker stop` 的过程是：
 
-1. 先给主程序发一个“请你退出”的信号（SIGTERM），让它有机会把数据写完、正常退出；
+1. 先给主程序发一个“请你退出”的信号（默认是 SIGTERM；镜像也可以另外指定，比如 nginx 镜像用的是 SIGQUIT），让它有机会把数据写完、正常退出；
 2. 等 10 秒；
 3. 还没退出，就强制结束（SIGKILL）。
 
@@ -335,8 +335,8 @@ docker run -d --name web nginx:1.30
 ```
 
 ```text
-31179dd366203abe84ae745cf08875a25fe3ddfb872b285a76c390c13aca5888
-docker: Error response from daemon: Conflict. The container name "/web" is already in use by container "31179dd366203abe84ae745cf08875a25fe3ddfb872b285a76c390c13aca5888". You have to remove (or rename) that container to be able to reuse that name.
+9b2e51c07d4a3f86e1d0c5a7b94f2e63d18a0c7f5b2e94d61a3c8f07e5d2b194
+docker: Error response from daemon: Conflict. The container name "/web" is already in use by container "9b2e51c07d4a3f86e1d0c5a7b94f2e63d18a0c7f5b2e94d61a3c8f07e5d2b194". You have to remove (or rename) that container to be able to reuse that name.
 ```
 
 ### 🔍 看结果
@@ -355,16 +355,14 @@ docker: Error response from daemon: Conflict. The container name "/web" is alrea
 
 ```bash
 docker run --rm ubuntu:26.04 echo 用完就删
-docker ps -a
+docker ps -a | grep 用完就删
 ```
 
 ```text
 用完就删
-CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS     NAMES
-47fbffefd8b4   hello-world   "/hello"   18 seconds ago   Exited (0) 17 seconds ago             determined_elgamal
 ```
 
-用 `--rm` 启动的容器，主程序结束后自动删除，`docker ps -a` 里看不到它。列表里剩下的只有前面那个 hello-world 容器。
+第一行是容器输出的。第二条命令在所有容器（包括停止的）里找命令是 `echo 用完就删` 的那个，结果什么都没找到：用 `--rm` 启动的容器，主程序结束后自动删除了。
 
 ### 一次清理所有已停止的容器
 
@@ -376,13 +374,14 @@ docker container prune -f
 
 ```text
 Deleted Containers:
+6c81e432582258de23201d6d241f4ea4fb4d7fa91c86c1061e2d3e5a06215424
 200cc3d048365c9e8a2a908c386fdf8a10290c9a776810804b99d78d86e47899
 47fbffefd8b40c21051b67032ff3656455b4793bc95e02e44a939e2ec2ea8b53
 
 Total reclaimed space: 0B
 ```
 
-`prune` 意思是修剪，删除所有已停止的容器。`-f` 表示不再询问确认。运行中的容器不受影响。
+`prune` 意思是修剪，删除所有已停止的容器：这里删掉的是计时用的 sleep 容器（`6c81...`）、没加 `-it` 的 ubuntu 容器（`modest_heisenberg`）和最早的 hello-world 容器（`47fb...`）。正在运行的 web 不受影响。`-f` 表示不再询问确认。
 
 > ⚠️ 正式服务器上要小心：有些容器是你故意停着的（比如暂时不用、以后还要启动），`prune` 会把它们一起删掉。
 

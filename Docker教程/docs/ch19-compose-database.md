@@ -320,7 +320,7 @@ docker compose config | grep -E 'MSSQL_SA_PASSWORD|ConnectionStrings|TZ'
       TZ: Asia/Shanghai
       MSSQL_SA_PASSWORD: Sa#Price2026
       TZ: Asia/Shanghai
-        - /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD"
+        - /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q 'SELECT 1' -b -o /dev/null
 ```
 
 `${...}` 都换成了 .env 里的值；健康检查里的 `$$MSSQL_SA_PASSWORD` 原样保留，留给容器里的 shell。

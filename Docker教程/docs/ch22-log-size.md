@@ -127,7 +127,7 @@ sudo ls -lh $(dirname $(docker inspect --format '{{.LogPath}}' chatty)) | grep j
 | 现象 | 说明 |
 |---|---|
 | 三个文件：`.log`、`.log.1`、`.log.2` | `.log` 是正在写的；写满 1 MB 后改名成 `.log.1`，原来的 `.log.1` 变成 `.log.2`，原来的 `.log.2` 被删除 |
-| 总共不到 2 MB，不会再变大 | 无论容器运行多久，日志最多占 3 MB |
+| 现在一共不到 2 MB | 正在写的 `.log` 会继续涨到 1 MB 再轮换；无论容器运行多久，日志最多占 3 MB |
 
 代价是旧日志被删掉了：
 
@@ -244,9 +244,10 @@ Docker 还提供一个叫 `local` 的日志驱动：
 | 存储格式 | 文本 JSON，能直接用 `cat`、`grep` 看 | 压缩过的二进制，只能用 `docker logs` 看 |
 | `docker logs` | 能用 | 能用 |
 
-实测用 local 驱动的容器：
+实测：把 daemon.json 换成上面的内容，检查并重启 Docker 后，新建一个容器 `loc`：
 
 ```bash
+docker run -d --name loc alpine:3.24 sh -c 'echo 第一行; sleep 1000'
 docker inspect loc --format '{{.HostConfig.LogConfig}}'
 docker logs loc
 sudo ls -l /var/lib/docker/containers/$(docker inspect --format '{{.Id}}' loc)/local-logs/
@@ -446,7 +447,7 @@ cd ~/price-system
 nano compose.yaml
 docker compose up -d
 for s in sqlserver api web; do docker inspect price-system-$s-1 --format "$s {{.HostConfig.LogConfig}}"; done
-curl -s http://localhost:8080/api/products | head -c 60
+curl -s http://localhost:8080/api/products | head -c 68
 ```
 
 ```text

@@ -17,7 +17,7 @@
 
 本章有 3 个新概念：**`docker system df`（空间统计）**、**可回收（RECLAIMABLE）**、**prune（批量清理）**。
 
-> 💡 本章输出都是实测的（Docker 29.10.2）。实测时用的是 root，所以命令里没有出现 `sudo`；你在自己的服务器上执行 `du` 时要加 `sudo`。
+> 💡 本章输出都是实测的（Docker 29.10.2）。实测时用的是 root；正文里需要 root 权限的命令（`du` 查看 `/var/lib/docker`）已经写上了 `sudo`。
 
 ---
 
@@ -61,12 +61,15 @@ Build Cache     171       0         2.716GB   1.209GB
 用 `du` 核对一下整个目录的大小：
 
 ```bash
-sudo du -sh /var/lib/docker
+sudo du -sh /var/lib/docker /var/lib/docker/containerd
 ```
 
 ```text
 9.5G	/var/lib/docker
+9.4G	/var/lib/docker/containerd
 ```
+
+第二行是镜像实际存放的目录（24.4 节会讲为什么是 containerd），几乎占满了整个 Docker 目录。
 
 ### 🔍 看结果
 
@@ -174,7 +177,7 @@ Local Volumes   3         1         158.9MB   0B (0%)
 Build Cache     178       0         2.72GB    1.209GB
 ```
 
-（数量比 24.1 节多，是因为实测时在这两步之间先做了后面几节的准备：几个停止的测试容器（24.3 节）、演示镜像 demo:1.0（24.4 节）、两个卷（24.3、24.6 节）。照着本章顺序做，你看到的数字会略有不同。）
+（数量比 24.1 节多，是因为实测时在这两步之间先做了后面几节的准备：几个停止的测试容器（24.3 节）、演示镜像 demo:1.0（24.4 节）、两个卷（24.3 节 MySQL 留下的匿名卷、24.6 节的 old-data）。照着本章顺序做，你看到的数字会略有不同。）
 
 ### 🔍 看结果
 
@@ -413,7 +416,7 @@ Build Cache     178       0         2.72GB    2.545GB
 
 ### 改坏一处试试：系统停着的时候 prune -a
 
-如果价格系统是停着的（`docker compose down` 之后没有容器），`docker image prune -a` 会把 SQL Server、api、web 的镜像也删掉。下次 `docker compose up -d`，Compose 要重新下载 2 GB 的 SQL Server 镜像、重新构建 api 和 web；如果服务器这时不能上网，系统就起不来了。24.6 节最后会实测：系统停着时清理，镜像全部被删。
+如果价格系统是停着的（`docker compose down` 之后没有容器），`docker image prune -a` 会把 SQL Server、api、web 的镜像也删掉。下次 `docker compose up -d`，Compose 要重新下载 2 GB 的 SQL Server 镜像、重新构建 api 和 web；如果服务器这时不能上网，系统就起不来了。24.7 节会实测：系统停着时清理，镜像全部被删。
 
 所以 `image prune -a` 的规矩是：**要留的系统必须是运行状态**；或者不用 `-a`，改用 `docker rmi` 逐个删。
 
@@ -444,7 +447,7 @@ Reclaimable:	2.72GB
 Total:		2.72GB
 ```
 
-不加 `-a`，只删“可以删”的那部分：
+不加 `-a`，只删没有被任何镜像引用的缓存（上面的 `Private`）：
 
 ```bash
 docker builder prune -f | tail -2
@@ -618,7 +621,7 @@ Build Cache     0         0         0B        0B
 | `docker volume prune` | ✅ | ❌ |
 | `docker volume prune -a` | ✅ | ✅（只要没有容器挂着） |
 
-Compose 建的数据库卷（`price-system_mssql-data`）、第 11、12 章 `-v mysql-data:...` 建的卷，都是有名字的卷。所以：
+Compose 建的数据库卷（`price-system_mssql-data`）、第 11 章的 `mysql-data`、第 12 章的 `mssql-data`，都是有名字的卷。所以：
 
 - `docker volume prune`（不加 `-a`）可以放心用，Docker 23 版以后它只删匿名卷；
 - **永远不要用 `docker volume prune -a`**。要删有名字的卷，先 `docker volume ls` 看清楚，必要时先按第 23 章备份，再 `docker volume rm 卷名` 一个一个删。
@@ -768,7 +771,7 @@ IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
 | RECLAIMABLE | “这三个月没人碰过”，不等于“可以扔” |
 | `volume prune -a` | 把档案室里所有“今天没人在翻”的柜子都清空 |
 
-## ⚠ 踩坑警告
+## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
@@ -781,6 +784,8 @@ IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
 
 ## 🎯 动手练习
 
+> 练习 1 要用到 24.4 节清理之前的镜像。如果你已经照着正文清理完了，练习 1 换成任何一个本机有好几个版本的镜像来做；练习 2 先在 `~/price-system` 里 `docker compose up -d --build` 把价格系统建起来再做。
+
 **练习 1：只留 price-web 的两个新版本**
 
 `docker images price-web` 有 1.0、1.1、1.2、2.0、2.1 五个版本。删掉 1.0～1.2，只留 2.0 和 2.1，并说说腾出了多少空间、为什么。
@@ -792,7 +797,7 @@ IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
 
 **练习 2：写一个每周清理脚本**
 
-写一个 `~/docker-clean.sh`：清理停止超过 24 小时的容器、没有容器在用的镜像、构建缓存，清理前后各打印一次 `docker system df`。**不能删任何数据卷。**
+写一个 `~/docker-clean.sh`：清理创建超过 24 小时的已停止容器、没有容器在用的镜像、构建缓存，清理前后各打印一次 `docker system df`。**不能删任何数据卷。**
 
 验收标准：
 
@@ -889,7 +894,7 @@ cat > ~/docker-clean.sh <<'EOF'
 #!/bin/bash
 # docker-clean.sh：每周清理一次 Docker 占用的磁盘（不删任何数据卷）
 echo "== 清理前"; docker system df
-docker container prune -f --filter "until=24h"   # 停止超过 24 小时的容器
+docker container prune -f --filter "until=24h"   # 创建超过 24 小时的已停止容器
 docker image prune -a -f                          # 没有容器在用的镜像
 docker builder prune -f                           # 构建缓存
 echo "== 清理后"; docker system df
@@ -919,7 +924,7 @@ Local Volumes   1         1         160MB     0B (0%)
 Build Cache     17        0         175.5MB   0B
 ```
 
-Containers 还是 4 个：db-init 刚退出不到 24 小时，`--filter "until=24h"` 不删它。
+Containers 还是 4 个：db-init 是不到 24 小时前创建的，`--filter "until=24h"` 不删它。
 
 ```bash
 docker volume ls

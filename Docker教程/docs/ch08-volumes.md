@@ -270,7 +270,6 @@ ce7efb19699f0d76d4255501ea6bc0094d94582438f53d9e0f6f7878f31bdfab
 <title>Welcome to nginx!</title>
 DRIVER    VOLUME NAME
 local     price-site
-local     site-data
 ```
 
 没有报错，但显示的是 nginx 欢迎页，不是你的价格表。`price-site` 不以 `./` 或 `/` 开头，Docker 把它当成了**数据卷的名字**，新建了一个叫 `price-site` 的空卷。这是最常见的错误之一，而且不报错。
@@ -403,7 +402,7 @@ ls -l site2
 
 ```text
 total 8
--rw-rw-rw- 1 root root 3 Dec 11 09:14 fromc.txt
+-rw-r--r-- 1 root root 3 Dec 11 09:14 fromc.txt
 -rw-r--r-- 1 root root 4 Dec 11 09:14 keep.txt
 ```
 
@@ -425,7 +424,7 @@ sudo rm -rf site2
 
 ## 8.5 匿名卷：没起名字的数据卷
 
-有些镜像在制作时就声明了“这个目录要放数据”（第 13 章的 `VOLUME` 指令），或者你只写了 `-v /data`（只有容器里的路径），Docker 会自动建一个用一长串编号当名字的卷，叫匿名卷：
+有些镜像在制作时就声明了“这个目录要放数据”（在制作镜像的 Dockerfile 里写 `VOLUME /var/lib/mysql` 这样一行，第 11 章的 MySQL 镜像就是这样），或者你只写了 `-v /data`（只有容器里的路径），Docker 会自动建一个用一长串编号当名字的卷，叫匿名卷：
 
 ```bash
 docker run -d --name anon -v /data alpine:3.24 sleep 100

@@ -19,8 +19,8 @@ cd ~/price-boot
 
 本章有 3 个新概念：**按变化频率安排构建步骤（依赖层缓存）**、**.dockerignore**、**用 RUN 在镜像里建普通用户**。
 
-> 💡 本章输出是实测的：Spring Boot 3.5.16，Gradle 8.14.9，Java 21.0.13。
-> 构建用的 `gradle:8.14-jdk21` 镜像约 1.25 GB，运行用的 `eclipse-temurin:21-jre` 约 458 MB，都在 Docker Hub 上。Gradle 依赖从 Maven 中央仓库下载，国内慢的话参考第 3 章 3.5 节配置容器里的代理。
+> 💡 本章输出是实测的：Spring Boot 3.5.16，Gradle 8.14.9，Java 21.0.13.1。
+> 构建用的 `gradle:8.14-jdk21` 镜像约 1.25 GB，运行用的 `eclipse-temurin:21-jre` 约 458 MB，都在 Docker Hub 上。Gradle 依赖从 Maven 中央仓库下载，国内慢的话可以换国内的 Maven 镜像仓库（见本章踩坑警告）。
 
 ---
 
@@ -70,9 +70,22 @@ dependencies {
 tasks.named('jar') {
     enabled = false
 }
+
+// 只下载依赖、不编译：Dockerfile 里先单独执行它，让“下载依赖”成为可以缓存的一层
+tasks.register('downloadDependencies') {
+    def compile = configurations.compileClasspath
+    def runtime = configurations.runtimeClasspath
+    doLast {
+        // 读取 .files 时 Gradle 才会真正下载这些 jar
+        compile.files
+        runtime.files
+    }
+}
 ```
 
-最后那段关掉了普通 jar 任务。Spring Boot 的 Gradle 插件默认会生成两个 jar：可执行的 `price-boot-1.0.0.jar` 和不能直接运行的 `price-boot-1.0.0-plain.jar`。关掉后者，`build/libs` 下只有一个 jar，Dockerfile 里用 `*.jar` 复制时不会拿错。
+倒数第二段关掉了普通 jar 任务。Spring Boot 的 Gradle 插件默认会生成两个 jar：可执行的 `price-boot-1.0.0.jar` 和不能直接运行的 `price-boot-1.0.0-plain.jar`。关掉后者，`build/libs` 下只有一个 jar，Dockerfile 里用 `*.jar` 复制时不会拿错。
+
+最后一段自己定义了一个任务 `downloadDependencies`：只把编译和运行要用的 jar 下载下来，不编译。15.2 节的 Dockerfile 会先单独执行它，为什么要专门写这个任务，15.2 节的“改坏一处试试”有实测对比。
 
 ```bash
 nano src/main/resources/application.properties
@@ -154,9 +167,9 @@ nano Dockerfile
 FROM gradle:8.14-jdk21 AS build
 WORKDIR /src
 
-# 先只复制构建脚本，下载依赖：build.gradle 不变时，这一层用缓存，不再重新下载
+# 先只复制构建脚本，下载依赖（downloadDependencies 是 build.gradle 里自己加的任务）：build.gradle 不变时，这一层用缓存，不再重新下载
 COPY settings.gradle build.gradle ./
-RUN gradle dependencies --no-daemon -q > /dev/null
+RUN gradle downloadDependencies --no-daemon -q
 
 # 再复制源代码并打包成可执行 jar
 COPY src ./src
@@ -180,11 +193,11 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 |---|---|
 | `FROM gradle:8.14-jdk21 AS build` | Gradle 官方镜像，里面有 Gradle 8.14 和 JDK 21。用它就不需要项目里的 gradlew |
 | `COPY settings.gradle build.gradle ./` | 多个源文件时，目标写成目录（以 `/` 结尾，`./` 就是当前目录 `/src/`） |
-| `RUN gradle dependencies --no-daemon -q > /dev/null` | 让 Gradle 解析并下载所有依赖。`dependencies` 任务本来是打印依赖树的，这里借用它“会把依赖都下载下来”的效果，输出扔掉。`--no-daemon` 不启动后台守护进程（构建完就结束，容器里不需要它） |
+| `RUN gradle downloadDependencies --no-daemon -q` | 执行 build.gradle 里自己加的任务，把依赖的 jar 全部下载下来。`-q` 只输出错误；`--no-daemon` 不启动后台守护进程（构建完就结束，容器里不需要它） |
 | `COPY src ./src` | 只复制源代码目录，不复制项目里的其他东西 |
 | `RUN gradle bootJar --no-daemon` | 打成可执行 jar，放在 `build/libs/` |
 | `FROM eclipse-temurin:21-jre` | Eclipse Temurin 是常用的 OpenJDK 发行版，`-jre` 版本只有运行环境，没有编译器 |
-| `RUN groupadd ... && useradd ...` | eclipse-temurin 镜像没有现成的普通用户（不像 .NET 镜像有 app），自己建一个叫 spring 的系统用户 |
+| `RUN groupadd ... && useradd ...` | eclipse-temurin 镜像没有专门给程序准备的用户（不像 .NET 镜像有 app；它自带的 `ubuntu` 用户也能用，但名字看不出用途），自己建一个叫 spring 的系统用户 |
 | `COPY --from=build /src/build/libs/*.jar app.jar` | 把 jar 复制成固定的名字 `app.jar`，这样 ENTRYPOINT 不用跟着版本号改 |
 | `USER spring` | 之后以 spring 用户运行 |
 | `ENTRYPOINT ["java", "-jar", "app.jar"]` | 启动命令，和你在命令行里 `java -jar` 一样 |
@@ -203,30 +216,30 @@ time docker build -t price-boot:1.0 .
 #11 [stage-1 3/4] RUN groupadd --system spring && useradd --system --gid spring spring
 #11 DONE 0.7s
 
-#12 [build 4/6] RUN gradle dependencies --no-daemon -q > /dev/null
-#12 DONE 13.2s
+#12 [build 4/6] RUN gradle downloadDependencies --no-daemon -q
+#12 DONE 14.6s
 
 #13 [build 5/6] COPY src ./src
 #13 DONE 0.2s
 
 #14 [build 6/6] RUN gradle bootJar --no-daemon
 #14 1.372 To honour the JVM settings for this build a single-use Daemon process will be forked. ……
-#14 10.97 > Task :compileJava
-#14 10.97 > Task :processResources
-#14 10.97 > Task :classes
-#14 11.67 > Task :bootJar
-#14 11.67
-#14 11.67 BUILD SUCCESSFUL in 10s
-#14 11.67 4 actionable tasks: 4 executed
-#14 DONE 12.0s
+#14 11.08 > Task :compileJava
+#14 11.08 > Task :processResources
+#14 11.08 > Task :classes
+#14 11.08 > Task :resolveMainClassName
+#14 11.78 > Task :bootJar
+#14 11.78
+#14 11.78 BUILD SUCCESSFUL in 11s
+#14 DONE 12.1s
 
 #15 [stage-1 4/4] COPY --from=build /src/build/libs/*.jar app.jar
 #15 DONE 0.1s
 ……
-real	0m27.377s
+real	0m29.107s
 ```
 
-（实测时两个基础镜像已经下载好，Maven 中央仓库访问很快，依赖下载只用了 13 秒。国内网络下这一步常常要几分钟。）
+（实测时两个基础镜像已经下载好，Maven 中央仓库访问很快，依赖下载只用了 15 秒。国内网络下这一步常常要几分钟。）
 
 `To honour the JVM settings ... a single-use Daemon process will be forked` 是 Gradle 的提示：虽然要求不用守护进程，它还是会临时起一个专用进程来编译，构建结束就停掉，可以忽略。
 
@@ -242,18 +255,29 @@ time docker build -t price-boot:1.1 .
 ```text
 #9 [build 3/6] COPY settings.gradle build.gradle ./
 #9 CACHED
-#10 [build 4/6] RUN gradle dependencies --no-daemon -q > /dev/null
+#10 [build 4/6] RUN gradle downloadDependencies --no-daemon -q
 #10 CACHED
 #11 [build 5/6] COPY src ./src
-#11 DONE 0.0s
+#11 DONE 0.1s
 #12 [build 6/6] RUN gradle bootJar --no-daemon
-#12 11.80 BUILD SUCCESSFUL in 11s
-#12 DONE 12.0s
+#12 12.08 BUILD SUCCESSFUL in 11s
+#12 DONE 12.3s
 ……
-real	0m13.667s
+real	0m14.293s
 ```
 
-下载依赖那一步 `CACHED`，只重新编译，27 秒变成了 14 秒。依赖下载越慢，省下的越多。
+下载依赖那一步 `CACHED`，只重新编译，29 秒变成了 14 秒。依赖下载越慢，省下的越多。
+
+### 改坏一处试试：用 gradle dependencies 代替自己写的任务
+
+网上很多文章在这一步写的是 `RUN gradle dependencies`。`dependencies` 是 Gradle 自带的“打印依赖树”的任务，看起来也会去下载依赖。实测在这一步之后数一下 Gradle 缓存里有多少个 jar：
+
+| 这一步执行的任务 | 缓存里的 jar | 缓存里的 pom（依赖说明文件） |
+|---|---|---|
+| `gradle dependencies` | 23 个，都是 Gradle 插件（Spring Boot 插件、依赖管理插件）自己要用的，没有 spring-web、tomcat | 143 个 |
+| `gradle downloadDependencies` | 51 个，多出来的 28 个就是程序真正要用的库 | 143 个 |
+
+`dependencies` 只需要知道“依赖了谁”，所以只下载 pom，不下载 jar。用它的话，程序的 jar 要到后面 `gradle bootJar` 那一步才下载，而这一步每次改代码都会重新执行，依赖层就白分了。实测机器访问 Maven 中央仓库很快，两种写法改代码后的构建时间都是 12 秒左右，看不出差别；在下载慢的网络里，用 `dependencies` 每次改代码都要重新下载那 28 个 jar。
 
 ### 🔍 看结果
 
@@ -443,11 +467,11 @@ README.md 是新文件，`COPY . .` 和编译都重新执行了。把 `README.md
 |---|---|---|
 | 编译用的镜像 | `mcr.microsoft.com/dotnet/sdk:10.0`（1.3 GB） | `gradle:8.14-jdk21`（1.25 GB） |
 | 运行用的镜像 | `mcr.microsoft.com/dotnet/aspnet:10.0`（348 MB） | `eclipse-temurin:21-jre`（458 MB） |
-| 依赖缓存的写法 | `COPY *.csproj` + `dotnet restore` | `COPY build.gradle settings.gradle` + `gradle dependencies` |
+| 依赖缓存的写法 | `COPY PriceApi.csproj .` + `dotnet restore` | `COPY settings.gradle build.gradle ./` + `gradle downloadDependencies` |
 | 编译结果 | 一个目录（dll + 配置文件） | 一个 jar |
 | 默认端口 | 8080（镜像的 `ASPNETCORE_HTTP_PORTS`） | 8080（application.properties 的 `server.port`） |
 | 普通用户 | 镜像自带 `app`，`USER $APP_UID` | 自己 `useradd` 建一个，`USER spring` |
-| 改配置的环境变量 | `ConnectionStrings__Default=...` | `SPRING_DATASOURCE_URL=...`（Spring Boot 把环境变量名转成属性名：大写、点换成下划线） |
+| 改配置的环境变量 | `ConnectionStrings__Default=...` | `SPRING_DATASOURCE_URL=...`（属性名写成环境变量的规则：全部大写，点换成下划线，去掉 `-`） |
 
 两者的思路完全一样，记住这个套路，其他语言（Node.js、Python、Go）的程序也照样能打包。
 
@@ -466,12 +490,12 @@ README.md 是新文件，`COPY . .` 和编译都重新执行了。把 `README.md
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
-| 每改一行代码，构建都要重新下载依赖几分钟 | 先 `COPY . .` 再编译，任何文件变化都让下载依赖的步骤失效 | 先 COPY 构建脚本并 `gradle dependencies`，再 COPY src |
+| 每改一行代码，构建都要重新下载依赖几分钟 | 先 `COPY . .` 再编译，任何文件变化都让下载依赖的步骤失效 | 先 COPY 构建脚本并执行 `gradle downloadDependencies`，再 COPY src |
 | `"/src/build/libs/price-boot.jar": not found` | jar 的实际文件名带版本号 | 用 `*.jar`，并在 build.gradle 里关掉 plain jar |
 | 镜像里跑起来的是旧代码 | `COPY . .` 把开发机上旧的 build 目录也复制进去了，或者复制 jar 时通配符匹配到了多个 jar | 写 `.dockerignore` 排除 `build/`；关掉 plain jar |
 | `transferring context` 几百 MB，构建开始前要等很久 | 项目目录里的大文件都被发送给 dockerd | 写 `.dockerignore` |
 | `.dockerignore` 写了但不起作用 | 文件名不对（`.dockerignore.txt`），或者不在构建上下文的根目录 | 文件名必须是 `.dockerignore`，放在 `docker build` 最后那个目录下 |
-| `gradle dependencies` 那一步很慢或超时 | 容器里访问 Maven 中央仓库慢 | 配置容器代理（第 3 章 3.5 节），或在 build.gradle 的 repositories 里加国内的 Maven 镜像仓库 |
+| `gradle downloadDependencies` 那一步很慢或超时 | 容器里访问 Maven 中央仓库慢 | 在 build.gradle 的 repositories 里把国内的 Maven 镜像仓库写在 `mavenCentral()` 前面；第 3 章 3.5 节的 `HTTP_PROXY` 环境变量对 Gradle（Java 程序）不起作用，要用代理得在 `gradle.properties` 里写 `systemProp.https.proxyHost` 和 `systemProp.https.proxyPort`（⚠ 未实机验证） |
 | 程序以 root 运行 | temurin 镜像默认用户是 root | `RUN useradd` 建用户，`USER` 切换 |
 
 ## 🎯 动手练习
@@ -498,7 +522,7 @@ docker run --rm -v ./:/src -w /src mcr.microsoft.com/dotnet/sdk:10.0 dotnet buil
 
 验收标准：
 
-- 构建输出里 `gradle dependencies` 那一步是 `CACHED`；
+- 构建输出里 `gradle downloadDependencies` 那一步是 `CACHED`；
 - `curl http://localhost:8081/api/version` 输出 `1.2`。
 
 卡住了看文末参考答案。
@@ -549,7 +573,7 @@ docker run --rm -v ./:/src -w /src mcr.microsoft.com/dotnet/sdk:10.0 dotnet buil
 
 ### 练习 1
 
-思路：.NET 项目在开发机上编译后会有 `bin/`、`obj/`；第 14 章的 Dockerfile 用了 `COPY . .`，它们会被发送并复制进构建阶段。排除掉即可，容器里的 `dotnet publish` 会自己重新生成。
+思路（完整文件见仓库 `code/ch15/answer1/.dockerignore`）：.NET 项目在开发机上编译后会有 `bin/`、`obj/`；第 14 章的 Dockerfile 用了 `COPY . .`，它们会被发送并复制进构建阶段。排除掉即可，容器里的 `dotnet publish` 会自己重新生成。
 
 ```bash
 cd ~/PriceApi
@@ -613,7 +637,7 @@ PriceApi.dll
 ```
 
 ```bash
-docker build -t price-boot:1.2 . 2>&1 | grep -A1 'gradle dependencies'
+docker build -t price-boot:1.2 . 2>&1 | grep -A1 'gradle downloadDependencies'
 docker rm -f boot
 docker run -d --name boot -p 8081:8080 price-boot:1.2
 sleep 5
@@ -621,7 +645,7 @@ curl http://localhost:8081/api/version
 ```
 
 ```text
-#10 [build 4/6] RUN gradle dependencies --no-daemon -q > /dev/null
+#10 [build 4/6] RUN gradle downloadDependencies --no-daemon -q
 #10 CACHED
 1.2
 ```

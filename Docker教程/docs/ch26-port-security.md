@@ -25,7 +25,7 @@ sudo ufw enable
 
 本章有 3 个新概念：**UFW**、**iptables 的 INPUT 链和 FORWARD 链**、**DOCKER-USER 链**。
 
-> 💡 本章输出是实测的：UFW 0.36.2、iptables 1.8.11 来自 Ubuntu 26.04 的软件包，Docker 29.10.2。实测时是 root，所以命令里没有 `sudo`。局域网里的“另外两台电脑”是用网络命名空间模拟的（下面说明），访问效果和真实局域网相同。
+> 💡 本章输出是实测的：UFW 0.36.2、iptables 1.8.11 来自 Ubuntu 26.04 的软件包，Docker 29.10.2。实测时是 root，所以输出过程里的命令没有 `sudo`；你在自己的服务器上执行 `ufw`、`iptables` 都要加 `sudo`。局域网里的“另外两台电脑”是用 Linux 的网络命名空间（network namespace，和第 1 章 `unshare` 隔离进程是同一类机制）模拟的独立网络环境，各有自己的 IP，访问效果和真实局域网相同。
 
 ---
 
@@ -412,14 +412,14 @@ docker run -d --name site -p 8081:80 nginx:1.30
 加一条规则：从 ens33 进来、原来要访问 8081、来源不是 192.168.1.20 的，丢弃。
 
 ```bash
-iptables -I DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 ! -s 192.168.1.20 -j DROP
+iptables -I DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL ! -s 192.168.1.20 -j DROP
 iptables -L DOCKER-USER -n -v
 ```
 
 ```text
 Chain DOCKER-USER (1 references)
  pkts bytes target     prot opt in     out     source               destination         
-    0     0 DROP       tcp  --  ens33  *      !192.168.1.20         0.0.0.0/0            ctorigdstport 8081
+    0     0 DROP       tcp  --  ens33  *      !192.168.1.20         0.0.0.0/0            ctorigdstport 8081 ctdir ORIGINAL
 ```
 
 | 部分 | 意思 |
@@ -428,6 +428,7 @@ Chain DOCKER-USER (1 references)
 | `-i ens33` | 只管从 ens33 网卡进来的（局域网来的），不影响容器之间、本机的访问 |
 | `-p tcp` | TCP 协议 |
 | `-m conntrack --ctorigdstport 8081` | **原来的**目标端口是 8081 |
+| `--ctdir ORIGINAL` | 只看“别人连进来”这个方向的数据包（下面的“改坏一处试试”解释为什么要加） |
 | `! -s 192.168.1.20` | 来源不是 192.168.1.20（`!` 表示“不是”） |
 | `-j DROP` | 丢弃 |
 | `-v` | 列出时显示命中次数（pkts）和网卡（in） |
@@ -453,10 +454,25 @@ iptables -L DOCKER-USER -n -v
 ```text
 Chain DOCKER-USER (1 references)
  pkts bytes target     prot opt in     out     source               destination         
-    2   120 DROP       tcp  --  ens33  *      !192.168.1.20         0.0.0.0/0            ctorigdstport 8081
+    2   120 DROP       tcp  --  ens33  *      !192.168.1.20         0.0.0.0/0            ctorigdstport 8081 ctdir ORIGINAL
 ```
 
 管理员电脑能访问，其他电脑连不上。命中次数 `2`：192.168.1.30 的 curl 在 3 秒里发了两次连接请求，都被丢弃了。
+
+### 改坏一处试试：不加 --ctdir ORIGINAL
+
+去掉 `--ctdir ORIGINAL`，外面来的访问照样能挡住，但会误伤一种情况：**容器自己去访问别的机器的 8081 端口**。实测让局域网里的 192.168.1.40 开一个 8081 端口的网页服务，在服务器上用容器去访问它：
+
+```bash
+docker run --rm alpine:3.24 sh -c 'wget -q -T 4 -O /dev/null http://192.168.1.40:8081/ && echo 成功 || echo 失败'
+```
+
+| DOCKER-USER 里的规则 | 容器访问 192.168.1.40:8081 | 192.168.1.20 访问本机 8081 | 192.168.1.30 访问本机 8081 |
+|---|---|---|---|
+| 不加 `--ctdir ORIGINAL` | `wget: download timed out`，失败 | 200 | 000 |
+| 加 `--ctdir ORIGINAL` | 成功 | 200 | 000 |
+
+原因：192.168.1.40 回给容器的数据包也是从 ens33 进来、要转发给容器的，它所属连接的“原来的目标端口”也是 8081，来源又不是 192.168.1.20，于是被丢掉了。`--ctdir ORIGINAL` 只匹配连接发起方向（别人连进来）的数据包，回程的包不受影响。
 
 ### 改坏一处试试：重启服务器后规则没了
 
@@ -479,10 +495,10 @@ sudo nano /etc/ufw/after.rules
 在**文件最末尾**加上：
 
 ```text
-# ---- Docker 端口的访问控制（DOCKER-USER 链）----
+# ---- Docker published ports: only 192.168.1.20 may access 8081 ----
 *filter
 :DOCKER-USER - [0:0]
--A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 ! -s 192.168.1.20 -j DROP
+-A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL ! -s 192.168.1.20 -j DROP
 COMMIT
 ```
 
@@ -494,6 +510,14 @@ COMMIT
 | `COMMIT` | 这一段结束，提交 |
 
 文件里原来已经有一段 `*filter ... COMMIT`，新加的这一段要放在原来的 `COMMIT` **后面**，自成一段。
+
+**注释只能写英文。** `ufw default ...` 命令会重写这个文件，重写时只认 ASCII 字符。实测注释里写了中文，之后执行 `sudo ufw default deny incoming` 就报错，默认策略也没改成：
+
+```text
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 14-21: ordinal not in range(128)
+```
+
+（`ufw reload` 不受影响，所以写完马上 reload 看不出问题，以后改默认策略时才会出错。）
 
 重新加载 UFW：
 
@@ -509,7 +533,7 @@ Firewall reloaded
 ```text
 Chain DOCKER-USER (1 references)
  pkts bytes target     prot opt in     out     source               destination         
-    0     0 DROP       tcp  --  ens33  *      !192.168.1.20         0.0.0.0/0            ctorigdstport 8081
+    0     0 DROP       tcp  --  ens33  *      !192.168.1.20         0.0.0.0/0            ctorigdstport 8081 ctdir ORIGINAL
 ```
 
 ```bash
@@ -549,13 +573,15 @@ curl -s -m 3 -o /dev/null -w '%{http_code}\n' http://192.168.1.10:8081      # �
 | 绑定 127.0.0.1 | 这个办公室根本不接外面的传送带，只有楼里的人能进 |
 | DOCKER-USER 链 | 在传送带入口装一个检查员，只放行名单上的人的快递 |
 
-## ⚠ 踩坑警告
+## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
 | `ufw status` 显示 `8081/tcp DENY`，局域网仍能访问 | Docker 端口走 FORWARD 链，UFW 规则在 INPUT 链 | 绑定 127.0.0.1，或用 DOCKER-USER 链 |
 | 开了 UFW 后 SSH 断了，再也连不上 | `ufw enable` 之前没有 `ufw allow 22/tcp` | 先放行 22 再 enable；已经断了只能去机房或用云服务器的控制台 |
 | DOCKER-USER 里写了 `--dport 8081`，没效果 | 到 FORWARD 时端口已经被 DNAT 改成容器端口 | 用 `-m conntrack --ctorigdstport 8081` |
+| 加了 DOCKER-USER 规则后，容器访问外面某台机器的同一个端口超时 | 回程的数据包也匹配上了 `--ctorigdstport` | 规则里加 `--ctdir ORIGINAL` |
+| `ufw default ...` 报 `UnicodeEncodeError: 'ascii' codec can't encode characters` | `/etc/ufw/after.rules` 里写了中文注释 | 注释改成英文 |
 | 服务器重启后 DOCKER-USER 规则没了 | 用 iptables 命令加的规则只在内存里 | 写进 `/etc/ufw/after.rules`，`ufw reload` |
 | `ufw reload` 报错，防火墙规则全乱了 | after.rules 写错，比如少了 `COMMIT` 或放进了原来那一段的中间 | 新内容放在文件最末尾、自成 `*filter ... COMMIT` 一段 |
 
@@ -663,13 +689,12 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:9090; docker port admi
 `/etc/ufw/after.rules` 末尾那一段改成：
 
 ```text
-# ---- Docker 端口的访问控制（DOCKER-USER 链）----
-# 8081 端口只允许 192.168.1.20 和 192.168.1.21 访问
+# ---- Docker published ports: only 192.168.1.20/21 may access 8081 ----
 *filter
 :DOCKER-USER - [0:0]
--A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 -s 192.168.1.20 -j RETURN
--A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 -s 192.168.1.21 -j RETURN
--A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 -j DROP
+-A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL -s 192.168.1.20 -j RETURN
+-A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL -s 192.168.1.21 -j RETURN
+-A DOCKER-USER -i ens33 -p tcp -m conntrack --ctorigdstport 8081 --ctdir ORIGINAL -j DROP
 COMMIT
 ```
 
@@ -685,9 +710,9 @@ Firewall reloaded
 ```text
 Chain DOCKER-USER (1 references)
 target     prot opt source               destination         
-RETURN     tcp  --  192.168.1.20         0.0.0.0/0            ctorigdstport 8081
-RETURN     tcp  --  192.168.1.21         0.0.0.0/0            ctorigdstport 8081
-DROP       tcp  --  0.0.0.0/0            0.0.0.0/0            ctorigdstport 8081
+RETURN     tcp  --  192.168.1.20         0.0.0.0/0            ctorigdstport 8081 ctdir ORIGINAL
+RETURN     tcp  --  192.168.1.21         0.0.0.0/0            ctorigdstport 8081 ctdir ORIGINAL
+DROP       tcp  --  0.0.0.0/0            0.0.0.0/0            ctorigdstport 8081 ctdir ORIGINAL
 ```
 
 分别在三台电脑上访问 `http://192.168.1.10:8081`：

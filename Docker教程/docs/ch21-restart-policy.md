@@ -10,7 +10,7 @@
 
 - 第 4 章：容器的状态、退出码、`docker stop`。
 - 第 18、20 章：compose.yaml 的写法、`~/price-system` 项目。
-- 本章前半部分在任意目录执行，21.4 节在 `~/price-system` 里执行。
+- 本章前半部分在任意目录执行，21.3 节在 `~/price-system` 里执行。
 
 本章有 3 个新概念：**重启策略（--restart）**、**Docker 服务的开机自启**、**手工停止对重启策略的影响**。
 
@@ -86,7 +86,7 @@ docker logs crash-of
 
 **重启不会清空容器**：日志、容器里写的文件都还在，只是主程序重新运行了一次。
 
-`always` 每次重启之间的等待时间会越来越长（从 100 毫秒开始翻倍，最长 1 分钟），避免一个起不来的程序把 CPU 占满。
+自动重启时（`always`、`on-failure`、`unless-stopped` 都一样），每次重启之间的等待时间会越来越长（从 100 毫秒开始翻倍，最长 1 分钟），避免一个起不来的程序把 CPU 占满。
 
 `on-failure` 只管“失败”，退出码是 0 的正常结束不会重启：
 
@@ -220,35 +220,39 @@ unless-stopped
 
 ### 改坏一处试试：docker kill 也算手工停止
 
-从宿主机直接杀掉容器里的进程（模拟程序崩溃、或者被系统因为内存不够强制结束）：
+从宿主机直接杀掉容器里的进程（模拟程序崩溃、或者被系统因为内存不够强制结束）。先新建两个正在运行的容器，一个不设重启策略，一个设 `always`：
 
 ```bash
-kill -9 $(docker inspect --format '{{.State.Pid}}' web-always)
-kill -9 $(docker inspect --format '{{.State.Pid}}' web-no)
+docker run -d --name k-no nginx:1.30
+docker run -d --name k-always --restart always nginx:1.30
+sudo kill -9 $(docker inspect --format '{{.State.Pid}}' k-always)
+sudo kill -9 $(docker inspect --format '{{.State.Pid}}' k-no)
 sleep 3
-docker ps -a --format 'table {{.Names}}\t{{.Status}}'
-docker inspect web-always --format 'RestartCount={{.RestartCount}}'
+docker ps -a --filter name=k- --format 'table {{.Names}}\t{{.Status}}'
+docker inspect k-always --format 'RestartCount={{.RestartCount}}'
 ```
 
 ```text
-NAMES        STATUS
-web-no       Exited (137) 2 seconds ago
-web-always   Up 2 seconds
+NAMES      STATUS
+k-always   Up 2 seconds
+k-no       Exited (137) 2 seconds ago
 RestartCount=1
 ```
 
-（实测时这两个容器是新建的。`kill` 宿主机上的进程需要 root 权限，你那里要加 `sudo`。）`docker inspect --format '{{.State.Pid}}'` 查出容器主程序在宿主机上的进程号。被杀掉的 web-always 自动回来了，RestartCount 变成 1；web-no 停在 `Exited (137)`（137 = 128 + 9，表示被信号 9，也就是 SIGKILL 杀掉）。
+（前两行 `docker run` 打印的容器 ID 省略了。）`docker inspect --format '{{.State.Pid}}'` 查出容器主程序在宿主机上的进程号，杀宿主机上的进程要 `sudo`。被杀掉的 k-always 自动回来了，RestartCount 变成 1；k-no 停在 `Exited (137)`（137 = 128 + 9，表示被信号 9，也就是 SIGKILL 杀掉）。
+
+> ⚠ 容器没在运行时，`.State.Pid` 是 `0`。`sudo kill -9 0` 会杀掉你当前终端里的所有进程。执行前先用 `docker ps` 确认容器是 Up 状态。
 
 但如果用 `docker kill`：
 
 ```bash
-docker kill web-always
+docker kill k-always
 sleep 3
-docker ps -a --filter name=web-always --format '{{.Status}}'
+docker ps -a --filter name=k-always --format '{{.Status}}'
 ```
 
 ```text
-web-always
+k-always
 Exited (137) 3 seconds ago
 ```
 
@@ -257,7 +261,7 @@ Exited (137) 3 seconds ago
 > 在容器**里面**执行 `kill -9 1` 是杀不掉主程序的：Linux 不允许同一个隔离环境里的进程用 SIGKILL 杀它的 1 号进程。所以要模拟崩溃，得像上面这样从宿主机上杀。
 
 ```bash
-docker rm -f web-no web-always web-unless web-unless2
+docker rm -f web-no web-always web-unless web-unless2 k-no k-always
 ```
 
 ### 三件套
@@ -265,7 +269,7 @@ docker rm -f web-no web-always web-unless web-unless2
 | 项 | 内容 |
 |---|---|
 | 白话定义 | `unless-stopped`：崩溃了自动重启，服务器重启后自动启动，但你手工停掉的就一直停着 |
-| 业务场景 | 机房停电恢复后，价格系统的四个容器自己回来，不用人去机房；而你为了维护手工停掉的测试容器不会跟着冒出来 |
+| 业务场景 | 机房停电恢复后，价格系统的三个服务（sqlserver、api、web）自己回来，不用人去机房；而你为了维护手工停掉的测试容器不会跟着冒出来 |
 | 反例：什么时候不该用 | 不要以为有了重启策略就不需要关注服务状态：程序如果每次都崩，它会一直在 Restarting 里循环，网站照样打不开。要定期看 `docker ps`，或者配监控 |
 
 ## 21.3 Compose 里的写法
@@ -381,8 +385,8 @@ curl http://localhost:8080/api/health
 验收标准：
 
 - 用一条命令列出所有容器的名字和重启策略；
-- 修改后，再执行一遍这条命令，正在运行的容器都是 `unless-stopped`；
-- 容器的 ID 没有变（说明没有重建）。
+- 修改后，再执行一遍这条命令：原来策略是 `no` 的运行中容器变成 `unless-stopped`，其他容器的策略不变；
+- 没有删除、重建任何容器。
 
 **练习 2：让程序崩溃后自动恢复，但不要无限重试**
 
@@ -442,26 +446,31 @@ curl http://localhost:8080/api/health
 
 ### 练习 1
 
-思路：`docker inspect` 的 `HostConfig.RestartPolicy.Name` 就是重启策略；`docker ps -q` 列出正在运行的容器 ID；`docker update` 可以一次改多个容器。
+思路：`docker inspect` 的 `HostConfig.RestartPolicy.Name` 就是重启策略；`docker ps -q` 列出正在运行的容器 ID；对每个容器判断策略是不是 `no`，是就 `docker update`。
 
 ```bash
-docker inspect --format '{{.Name}} {{printf "%.12s" .Id}} {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
-docker update --restart unless-stopped $(docker ps -q)
-docker inspect --format '{{.Name}} {{printf "%.12s" .Id}} {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
+docker inspect --format '{{.Name}} {{.State.Status}} {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
+for c in $(docker ps -q); do
+  if [ "$(docker inspect --format '{{.HostConfig.RestartPolicy.Name}}' $c)" = "no" ]; then
+    docker update --restart unless-stopped $c
+  fi
+done
+docker inspect --format '{{.Name}} {{.State.Status}} {{.HostConfig.RestartPolicy.Name}}' $(docker ps -aq)
 ```
 
-实测（两个演示容器 a1、a2）：
+实测（三个演示容器：a1 运行中、策略 no；a2 运行中、策略 always；a3 已停止）：
 
 ```text
-/a2 8433c70c7a28 always
-/a1 094cb01e427b no
-8433c70c7a28
-094cb01e427b
-/a2 8433c70c7a28 unless-stopped
-/a1 094cb01e427b unless-stopped
+/a3 exited no
+/a2 running always
+/a1 running no
+2bee07645f42
+/a3 exited no
+/a2 running always
+/a1 running unless-stopped
 ```
 
-`$(docker ps -aq)` 把所有容器的 ID 作为参数交给 `docker inspect`；`printf "%.12s" .Id` 只取 ID 的前 12 位。两次输出的 ID 相同，说明容器没有重建。注意 `docker update` 用的是 `docker ps -q`（只有正在运行的），停止的容器保持不变。
+`$(docker ps -aq)` 把所有容器的 ID 作为参数交给 `docker inspect`。`for` 循环只处理正在运行的容器，`docker update` 打印出它改了的那个（a1 的 ID）。a2 原来就是 always，没有动；a3 已停止，也没有动。`docker update` 不重建容器，所以容器的 ID 不变。
 
 ### 练习 2
 

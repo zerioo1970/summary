@@ -26,3 +26,14 @@ dependencies {
 tasks.named('jar') {
     enabled = false
 }
+
+// 只下载依赖、不编译：Dockerfile 里先单独执行它，让“下载依赖”成为可以缓存的一层
+tasks.register('downloadDependencies') {
+    def compile = configurations.compileClasspath
+    def runtime = configurations.runtimeClasspath
+    doLast {
+        // 读取 .files 时 Gradle 才会真正下载这些 jar
+        compile.files
+        runtime.files
+    }
+}

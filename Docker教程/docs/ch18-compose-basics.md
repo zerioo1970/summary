@@ -166,7 +166,7 @@ docker compose up -d
  Container price-stack-web-1 Started
 ```
 
-（实测时第 14、17 章构建过的同名镜像已经删掉了。如果你本机已经有 `price-api:1.2` 和 `price-web:2.0`，Compose 会直接用它们，不会构建，见 18.4 节。）
+（实测时第 14、17 章构建过的同名镜像已经删掉了。如果你本机已经有 `price-api:1.2` 和 `price-web:2.0`，Compose 会直接用它们，不会构建，见 18.4 节。注意 `~/PriceApi` 里现在是第 14 章练习加过接口的代码（第 17 章用的 1.3），这里构建出来的镜像名却是 1.2，名字和内容对不上；本章只是为了演示 Compose，不影响结果。第 25 章会讲为什么每个版本都要用新的标签。）
 
 ### 🔍 看结果
 
@@ -223,7 +223,7 @@ nginx 配置里写的是 `proxy_pass http://price-api:8080`，容器名虽然是
 
 ### 改坏一处试试：去掉 depends_on
 
-把 compose.yaml 里 web 的 `depends_on` 两行删掉，执行 `docker compose up -d`，等 2 秒：
+先 `docker compose down` 把整套服务拆掉（服务都在运行时，nginx 能找到后端，看不出问题），再把 compose.yaml 里 web 的 `depends_on` 两行删掉，执行 `docker compose up -d`，等 2 秒：
 
 ```bash
 docker compose ps -a --format '{{.Service}} {{.Status}}'
@@ -442,7 +442,7 @@ validating /home/zhang/price-stack/compose.yaml: services.price-api.environment 
       - TZ=Asia/Shanghai
 ```
 
-“改坏”的那种是在写法一的格式里塞了写法二的内容，Compose 不认。报错的行号和字段名都很准，照着去看就行。
+“改坏”的那种是在写法一的格式里塞了写法二的内容，Compose 不认。报错会写明是哪个服务的哪个字段（`services.xxx.environment`），照着去看就行。
 
 ---
 
@@ -462,7 +462,7 @@ validating /home/zhang/price-stack/compose.yaml: services.price-api.environment 
 |---|---|---|
 | `no configuration file provided: not found` | 不在 compose.yaml 所在目录 | `cd` 到那个目录，或者用 `docker compose -f 路径/compose.yaml ...` |
 | `up` 时出现 `pull access denied for price-api` | 自己的镜像名在 Docker Hub 上不存在，Compose 先试下载 | 正常现象，后面会接着构建；不想看到可以在服务里加 `pull_policy: build` |
-| web 反复 `Exited (1)`，日志 `host not found in upstream` | 没写 depends_on，nginx 比后端先启动 | 给 web 加 `depends_on: [price-api]` |
+| web `Exited (1)`，日志 `host not found in upstream` | 没写 depends_on，nginx 比后端先启动 | 给 web 加 `depends_on: [price-api]` |
 | 改了代码，`up -d` 后还是旧版本 | 镜像已经存在，Compose 不会自动重新构建 | `docker compose up -d --build` |
 | `yaml: line N: did not find expected key` | 缩进没对齐，或者用了 Tab | 用空格缩进，同一层严格对齐；用 `docker compose config` 检查 |
 | `services.xxx.environment must be a mapping` | environment 的两种写法混用了 | 统一用 `名字: 值` |
@@ -541,7 +541,7 @@ compose.yaml 写清服务、端口和依赖，`up -d` 建起来、`down` 拆掉�
 思路：多一个服务就多一段；web 的 depends_on 是列表，写两项。
 
 ```yaml
-# compose.yaml：.NET + Spring Boot + nginx
+# compose.yaml：.NET + Spring Boot + nginx（第 18 章练习 1）
 services:
   price-api:
     build: ../PriceApi
