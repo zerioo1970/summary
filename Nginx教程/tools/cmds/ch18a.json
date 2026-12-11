@@ -1,0 +1,4 @@
+{"setup": "cd /root; rm -f /etc/nginx/htpasswd-admin; export PS1='ubuntu@web01:~$ '",
+ "steps": [["\\$ ", "htpasswd -c /etc/nginx/htpasswd-admin zhang\n"], ["password: ", "Abc12345\n"], ["password: ", "Abc12345\n"],
+  ["\\$ ", "htpasswd /etc/nginx/htpasswd-admin li\n"], ["password: ", "Li123456\n"], ["password: ", "Li12345\n"],
+  ["\\$ ", "cat /etc/nginx/htpasswd-admin; ls -l /etc/nginx/htpasswd-admin\n"], ["\\$ ", "exit\n"]]}
