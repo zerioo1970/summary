@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+.scr{background:#1e1e1e;border-radius:6px;overflow:hidden;display:inline-block;vertical-align:top}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+table{border-collapse:collapse}
+pre{margin:0;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6;white-space:pre}
+td{padding:0 12px;vertical-align:middle}
+td.hl{background:#3d5a80}
+td.nt{background:#fff;color:#c0392b;font-size:14px;font-weight:bold;white-space:nowrap;padding-left:10px}
+.wrap td:first-child{background:#1e1e1e}
+</style></head><body><div id=fig><h3>按 Ctrl+X 退出时，nano 问要不要保存（实测）</h3>
+<table class=wrap><tr><td><pre>  GNU nano 8.7.1                       app.conf *</pre></td><td></td></tr><tr><td><pre># app.conf - practice config for the demo site</pre></td><td></td></tr><tr><td><pre># lines starting with # are comments</pre></td><td></td></tr><tr><td><pre> </pre></td><td></td></tr><tr><td><pre>server_name = web01</pre></td><td></td></tr><tr><td><pre>listen_port = 9090</pre></td><td></td></tr><tr><td><pre>log_dir = /home/ubuntu/practice/site/logs</pre></td><td></td></tr><tr><td><pre>max_upload_mb = 10</pre></td><td></td></tr><tr><td><pre>debug = false</pre></td><td></td></tr><tr><td><pre> </pre></td><td></td></tr><tr><td><pre> </pre></td><td></td></tr><tr><td><pre> </pre></td><td></td></tr><tr><td><pre> </pre></td><td></td></tr><tr><td class=hl><pre>Save modified buffer?</pre></td><td class=nt>◀ 有改动没保存，问你：保存吗？</td></tr><tr><td class=hl><pre> Y Yes</pre></td><td class=nt>◀ 按 Y：保存，接着让你确认文件名，回车</td></tr><tr><td class=hl><pre> N No           ^C Cancel</pre></td><td class=nt>◀ 按 N：不保存直接退出；Ctrl+C：取消，回到编辑</td></tr></table></div></body></html>

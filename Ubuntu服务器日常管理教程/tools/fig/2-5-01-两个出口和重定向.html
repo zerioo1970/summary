@@ -1,0 +1,16 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>命令的输出有两个出口，重定向就是改变出口通到哪里</h3>
+<div class=col style="width:880px">
+<div class="box gray"><b>一条命令</b>　例如 <span class=mono>ls /etc/hostname /nosuch</span></div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>1 号出口：标准输出</b><div class=small>正常结果：<span class=mono>/etc/hostname</span></div></div>
+ <div class="box red" style="flex:1"><b>2 号出口：标准错误</b><div class=small>报错：<span class=mono>ls: cannot access '/nosuch'…</span></div></div>
+</div>
+<div class=arrow>↓　默认两个出口都通到屏幕，所以你分不出来</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1"><span class=mono>&gt; out.txt</span>　1 号进文件（覆盖）<br><span class=mono>&gt;&gt; out.txt</span>　1 号追加到文件末尾</div>
+ <div class="box" style="flex:1"><span class=mono>2&gt; err.txt</span>　2 号进文件<br><span class=mono>&gt; all.txt 2&gt;&amp;1</span>　2 号跟着 1 号走，都进文件<br><span class=mono>2&gt;/dev/null</span>　报错扔掉</div>
+</div>
+<div class=arrow>↓　管道</div>
+<div class="box blue"><span class=mono>命令A | 命令B</span>　A 的 1 号出口直接接到 B 的输入，不经过屏幕也不存文件；A 的报错照样显示在屏幕上</div>
+</div>
+<div class=note>所以 &gt; 只存住了正常结果，报错还会出现在屏幕上；cron 里没有屏幕，两个出口都要重定向（第 4-3 章）。</div></div></body></html>

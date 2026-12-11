@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>./hello.sh 回车之后发生了什么</h3>
+<div class=col style="width:860px">
+<div class="box gray">① 检查权限：文件有没有 x（执行）权限？没有 → <span class=mono>Permission denied</span>（先 <span class=mono>chmod +x</span>）</div>
+<div class=arrow>↓</div>
+<div class="box blue">② 读第一行 <span class=mono>#!/bin/bash</span>：用 /bin/bash 来解释这个文件<div class=small>Windows 上编辑过的文件，行尾多一个看不见的 \r，变成找 /bin/bash\r，就会报 <span class=mono>bad interpreter</span></div></div>
+<div class=arrow>↓</div>
+<div class="box green">③ 从上往下一行一行执行，和你在命令行里一条一条敲一样<div class=small>每条命令结束都有退出码；加了 <span class=mono>set -e</span>，遇到非 0 就停在那一行</div></div>
+<div class=arrow>↓</div>
+<div class="box">④ 脚本结束，退出码 = 最后一条命令的退出码（或 <span class=mono>exit N</span> 指定的）</div>
+</div>
+<div class=note>脚本在一个新的 bash 里运行：脚本里 cd、定义变量，不会影响你当前的窗口。</div></div></body></html>

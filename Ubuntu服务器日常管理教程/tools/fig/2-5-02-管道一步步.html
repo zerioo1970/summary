@@ -1,0 +1,13 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>一步步拼出"访问最多的 IP"：每一段只做一件事</h3>
+<div class=col style="width:880px">
+<div class="box gray"><span class=mono>access.log</span>　每行一次访问，第 1 列是 IP</div>
+<div class=arrow>↓　<span class=mono>awk '{print $1}'</span>　只留第 1 列</div>
+<div class="box"><span class=mono>192.168.1.10 / 192.168.1.23 / 192.168.1.10 / 10.0.0.5 / 192.168.1.10 …</span></div>
+<div class=arrow>↓　<span class=mono>sort</span>　排序，让相同的 IP 挨在一起</div>
+<div class="box"><span class=mono>10.0.0.5 / 192.168.1.10 / 192.168.1.10 / 192.168.1.10 / 192.168.1.23 …</span></div>
+<div class=arrow>↓　<span class=mono>uniq -c</span>　把挨着的相同行合成一行，前面写上次数（不排序的话，不挨着的不会合并）</div>
+<div class="box"><span class=mono>1 10.0.0.5 / 3 192.168.1.10 / 1 192.168.1.23</span></div>
+<div class=arrow>↓　<span class=mono>sort -rn</span>　按数字从大到小　→　<span class=mono>head -5</span>　只看前 5</div>
+<div class="box green"><span class=mono>3 192.168.1.10</span>　← 访问最多</div>
+</div>
+<div class=note>拼管道的方法：先只跑第一段看输出，对了再加下一段，每加一段看一次。</div></div></body></html>

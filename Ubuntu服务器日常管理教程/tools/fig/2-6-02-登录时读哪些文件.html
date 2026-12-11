@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>每次 ssh 登录，bash 依次读这些文件；改了它们，下次登录才生效</h3>
+<div class=col style="width:860px">
+<div class="box gray"><span class=mono>/etc/environment</span>　所有用户的环境变量（只能写 名字=值）</div>
+<div class=arrow>↓</div>
+<div class="box gray"><span class=mono>/etc/profile</span>、<span class=mono>/etc/profile.d/*.sh</span>　所有用户的登录设置（系统自带，一般不改）</div>
+<div class=arrow>↓</div>
+<div class="box blue"><span class=mono>~/.profile</span>　你自己的登录设置；它会接着读 <span class=mono>~/.bashrc</span>，还会把 <span class=mono>~/bin</span> 加进 PATH</div>
+<div class=arrow>↓</div>
+<div class="box green"><span class=mono>~/.bashrc</span>　<b>你自己的别名、变量写在这里</b>　（每开一个新的 bash 都会读）</div>
+</div>
+<div class=note>改完 ~/.bashrc 想马上生效：source ~/.bashrc；改坏了导致登录异常，先 cp ~/.bashrc.bak ~/.bashrc 恢复。</div></div></body></html>

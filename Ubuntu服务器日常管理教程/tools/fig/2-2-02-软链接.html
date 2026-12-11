@@ -1,0 +1,13 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>软链接：一个指向别处的"快捷方式"</h3>
+<div class=col style="width:860px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><span class=mono>/etc/nginx/sites-enabled/default</span><div class=small>软链接，本身只存一个路径<br><span class=mono>ls -l</span> 显示 <span class=mono>default -> /etc/nginx/sites-available/default</span></div></div>
+ <div class="box gray" style="flex:0.25;text-align:center">→</div>
+ <div class="box green" style="flex:1"><span class=mono>/etc/nginx/sites-available/default</span><div class=small>真正的文件，内容在这里</div></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1">读、改链接 = 读、改真正的文件<br>删掉链接，真正的文件不受影响</div>
+ <div class="box red" style="flex:1">删掉或移走真正的文件，链接就"断了"<br>（<span class=mono>No such file or directory</span>）</div>
+</div>
+</div>
+<div class=note>和 Windows 桌面快捷方式一样，区别是所有程序都把它当成真文件来用，所以 nginx 用它"启用"网站，部署时用它在新旧版本之间切换。</div></div></body></html>

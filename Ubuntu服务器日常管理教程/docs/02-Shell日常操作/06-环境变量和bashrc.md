@@ -177,6 +177,8 @@ ubuntu@web01:~$ echo $LOGDIR
 
 你敲 `ls` 时，bash 并不知道 `ls` 在哪。它按顺序去 `PATH` 变量里列出的目录一个个找，第一个找到的就执行。实测：
 
+![bash 按 PATH 找命令](image/2-6-01-PATH找命令.png)
+
 ```bash
 ubuntu@web01:~$ echo $PATH
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
@@ -482,6 +484,8 @@ ubuntu@web01:~$ cp ~/.bashrc.bak ~/.bashrc
 **做完后保留你的设置**：本章练习的 `SITE`、`cdsite`、`taillog` 留在 `.bashrc` 里，后面几章会用到。如果你刚才用备份恢复了，把第 2 步再做一遍。
 
 ### 每个文件管什么
+
+![登录时 bash 读哪些文件](image/2-6-02-登录时读哪些文件.png)
 
 | 文件 | 什么时候执行 | 放什么 |
 |---|---|---|
