@@ -1,0 +1,20 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch21/gzip.conf /etc/nginx/conf.d/; nginx
+#E(){ curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@" | grep -iE '^(HTTP|cache-control|etag|last-modified|server|x-frame)'; }
+cp /home/ubuntu/ch21/web.conf /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+E https://www.price.test/
+E https://www.price.test/assets/index-CPfE80ey.js
+E -H 'If-None-Match: "6b1ba22f-190"' https://www.price.test/
+E https://www.price.test/products/2
+grep -n 'server_tokens' /etc/nginx/nginx.conf
+E https://www.price.test/assets/nothing.js
+curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 -X DELETE https://www.price.test/ | grep center
+sed -i 's|^\tserver_tokens build;|\tserver_tokens off;|' /etc/nginx/nginx.conf
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+E https://www.price.test/assets/nothing.js
+curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 -X DELETE https://www.price.test/ | grep center
+cp /home/ubuntu/ch21/server-tokens.conf /etc/nginx/conf.d/
+nginx -t
+#sed -i 's|^\tserver_tokens off;|\tserver_tokens build;|' /etc/nginx/nginx.conf; rm /etc/nginx/conf.d/server-tokens.conf

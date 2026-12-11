@@ -1,0 +1,5 @@
+#export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1; ip link set lo up; source /opt/lib.sh
+cd /root/PriceApi21 && dotnet publish -c Release -o /root/publish21 2>&1 | grep -E 'error|->' | tail -1
+#rm -rf /opt/p21; cp -r /root/publish21 /opt/p21; head -c 40000000 /dev/zero > /tmp/40mb.bin; cd /opt/p21; ASPNETCORE_URLS=http://127.0.0.1:5080 setpriv --reuid=www-data --regid=www-data --init-groups dotnet PriceApi.dll > /tmp/p21.log 2>&1 & P=$!; sleep 4; cd /root
+curl -s -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin http://127.0.0.1:5080/api/upload
+#kill $P
