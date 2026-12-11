@@ -1,0 +1,9 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>挂载：把一个分区"接"到目录树上</h3>
+<div class=mono style="font-size:15px;line-height:1.75">
+<span class="box green" style="padding:2px 8px">/</span>　　　　　　　　　　← /dev/mapper/ubuntu--vg-ubuntu--lv（根分区）<br>
+├── etc/　home/　var/　srv/　…　<span class=small>都在根分区上</span><br>
+├── <span class="box orange" style="padding:2px 8px">boot/</span>　　　　　← /dev/sda2 挂在这里<br>
+│　　└── <span class="box orange" style="padding:2px 8px">efi/</span>　　　← /dev/sda1 挂在这里<br>
+└── <span class="box blue" style="padding:2px 8px">data/</span>　　　　　← 第 7-3 章新加的数据盘 /dev/sdb1 挂在这里
+</div>
+<div class=note>访问 /data/www/index.html 时，系统知道 /data 挂的是 sdb1，就去那块盘上读文件。没挂载时，/data 只是根分区上的一个空目录。</div></div></body></html>

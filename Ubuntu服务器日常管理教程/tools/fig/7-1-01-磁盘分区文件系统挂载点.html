@@ -1,0 +1,18 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>四层：磁盘 → 分区 → 文件系统 → 挂载点</h3>
+<div class=row>
+<div class=col style="width:430px">
+<div class="box gray"><b>Windows</b></div>
+<div class="box blue">磁盘 0（40 GB）</div>
+<div class=row style="margin:0"><div class="box orange" style="flex:1">分区 1<br><span class=small>NTFS</span></div><div class="box orange" style="flex:1">分区 2<br><span class=small>NTFS</span></div></div>
+<div class=row style="margin:0"><div class="box green" style="flex:1"><b>C:</b></div><div class="box green" style="flex:1"><b>D:</b></div></div>
+<div class=small>每个分区一个盘符，各自独立的一棵目录树。</div>
+</div>
+<div class=col style="width:520px">
+<div class="box gray"><b>Ubuntu</b></div>
+<div class="box blue">磁盘 <span class=mono>/dev/sda</span>（40 GB）</div>
+<div class=row style="margin:0"><div class="box orange" style="flex:1"><span class=mono>sda1</span><br><span class=small>vfat</span></div><div class="box orange" style="flex:1"><span class=mono>sda2</span><br><span class=small>ext4</span></div><div class="box orange" style="flex:2"><span class=mono>sda3</span> → LVM → <span class=mono>ubuntu-lv</span><br><span class=small>ext4</span></div></div>
+<div class=row style="margin:0"><div class="box green" style="flex:1"><span class=mono>/boot/efi</span></div><div class="box green" style="flex:1"><span class=mono>/boot</span></div><div class="box green" style="flex:2"><span class=mono>/</span>（根目录）</div></div>
+<div class=small>只有一棵目录树，从 / 开始；每个分区"挂"在树上的某个目录下。</div>
+</div>
+</div>
+<div class=note>磁盘是硬件；分区把磁盘切成几块；文件系统（ext4、NTFS）是每一块里存放文件的格式；挂载点（Windows 是盘符）是从哪里访问它。</div></div></body></html>
