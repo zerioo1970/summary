@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>服务器的时间从哪来，时区又改了什么</h3>
+<div class=col style="width:860px">
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:1"><b>互联网上的时间服务器</b><div class=small>1.ntp.ubuntu.com 等<br>用原子钟校准过</div></div>
+ <div class="box gray" style="flex:1"><b>主板硬件时钟（RTC）</b><div class=small>关机时也在走，但会慢慢走偏<br>虚拟机里由 VMware 模拟</div></div>
+</div>
+<div class=arrow>↓　chrony 每隔一段时间对一次（NTS 加密，防伪造），开机时先读 RTC</div>
+<div class="box blue"><b>系统时钟</b>　内核里只记一个数：从 1970-01-01 0 点（UTC）到现在过了多少秒。<b>它没有时区</b></div>
+<div class=arrow>↓　显示时按时区换算（<span class=mono>/etc/localtime</span> 指向的时区文件）</div>
+<div class=row style="margin:0">
+ <div class="box orange" style="flex:1"><b>时区 Etc/UTC</b><div class=small>显示 12:19 UTC</div></div>
+ <div class="box green" style="flex:1"><b>时区 Asia/Shanghai</b><div class=small>显示 20:19 CST（+8 小时）</div></div>
+</div>
+</div>
+<div class=note>所以改时区不会让时间变准或变错，只是换一种显示方式；时间准不准由 chrony 负责。日志、定时任务都按显示的时间（时区）来。</div></div></body></html>

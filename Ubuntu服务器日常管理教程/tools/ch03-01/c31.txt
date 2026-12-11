@@ -1,0 +1,59 @@
+passwd -S wangwu
+deluser --remove-home wangwu
+id zhangsan
+groups zhangsan
+!grep zhangsan /etc/passwd
+!grep zhangsan /etc/group
+!ls -ld /home/zhangsan
+ls -la /home/zhangsan
+!grep zhangsan /etc/shadow
+grep zhangsan /etc/shadow | cut -c1-40
+# lisi no password
+adduser --disabled-password --comment 'Li Si' lisi
+passwd -S lisi
+# groups
+addgroup webadmin
+usermod -aG webadmin zhangsan
+usermod -aG webadmin lisi
+!id zhangsan
+!getent group webadmin
+# trap -G
+usermod -G adm lisi
+!id lisi
+usermod -aG webadmin lisi
+!id lisi
+gpasswd -d lisi adm
+!id lisi
+# passwd status
+echo 'zhangsan:Zs@2027pass' | chpasswd
+passwd -S zhangsan
+chage -l zhangsan
+passwd -e zhangsan
+chage -l zhangsan | head -2
+# lock
+usermod -L zhangsan
+passwd -S zhangsan
+grep zhangsan /etc/shadow | cut -c1-12
+usermod -U zhangsan
+passwd -S zhangsan
+usermod -e 1 zhangsan
+chage -l zhangsan | grep 'Account expires'
+usermod -e '' zhangsan
+chage -l zhangsan | grep 'Account expires'
+usermod -s /usr/sbin/nologin lisi
+!grep lisi /etc/passwd
+su - lisi
+usermod -s /bin/bash lisi
+# delete
+!ls /home
+deluser lisi
+!ls /home
+tar -czf /root/lisi-home-20261130.tar.gz -C /home lisi
+rm -rf /home/lisi
+!ls /home
+id lisi
+!getent group webadmin
+!awk -F: '$3>=1000 && $3<65534 {print $1, $3, $6, $7}' /etc/passwd
+!who
+!last -n 5
+!w

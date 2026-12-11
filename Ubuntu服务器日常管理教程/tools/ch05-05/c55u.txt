@@ -1,0 +1,20 @@
+nice
+nice -n 10 sleep 300 &
+ps -o pid,ni,pri,cmd -C sleep
+renice -n 15 -p $(pgrep -x sleep)
+ps -o pid,ni,cmd -C sleep
+renice -n 5 -p $(pgrep -x sleep)
+nice -n -5 sleep 1
+pkill -x sleep
+ionice
+ionice -c 3 sleep 300 &
+ionice -p $!
+kill %1
+ulimit -n
+ulimit -Hn
+ulimit -a | head -20
+python3 -c "fs=[open('/etc/hostname') for i in range(2000)]"
+ulimit -n 100; python3 -c "fs=[open('/etc/hostname') for i in range(200)]"
+ulimit -n 2000
+prlimit -n -p $(pgrep -u shopapp python3)
+ls /proc/$(pgrep -u shopapp python3)/fd | wc -l

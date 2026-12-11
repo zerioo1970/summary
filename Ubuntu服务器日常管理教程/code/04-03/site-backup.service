@@ -1,0 +1,6 @@
+[Unit]
+Description=Backup /srv/www/shop to /var/backups/site
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/site-backup.sh

@@ -1,0 +1,11 @@
+cp /opt/t/app/shopapp-test.service /etc/systemd/system/shopapp-test.service
+!systemd-analyze verify /etc/systemd/system/shopapp-test.service 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+!cd /opt/shopapp && (APP_ENV=test APP_PORT=8090 timeout 3 runuser -u shopapp -- python3 app.py &) ; sleep 1; curl -s http://127.0.0.1:8090/; sleep 3
+rm /etc/systemd/system/shopapp-test.service
+cp /opt/t/app/broken.service /etc/systemd/system/broken.service
+!systemd-analyze verify /etc/systemd/system/broken.service 2>&1 | grep -v xfs_scrub
+!ls /usr/bin/python3*
+sed -i -e 's#/usr/bin/python3.9#/usr/bin/python3#' -e 's#Restart=on-fail$#Restart=on-failure#' /etc/systemd/system/broken.service
+!systemd-analyze verify /etc/systemd/system/broken.service 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+rm /etc/systemd/system/broken.service
+!ls /etc/systemd/system/ | grep -E 'shop|nginx'

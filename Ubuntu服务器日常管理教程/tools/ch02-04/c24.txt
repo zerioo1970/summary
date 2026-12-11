@@ -1,0 +1,9 @@
+cd ~/practice/site
+cat app.conf
+diff app.conf.bak app.conf
+diff -u app.conf.bak app.conf
+cp app.conf.bak app.conf
+diff app.conf.bak app.conf
+echo $?
+cp app.conf.bak app.conf.bak.20261129
+ls

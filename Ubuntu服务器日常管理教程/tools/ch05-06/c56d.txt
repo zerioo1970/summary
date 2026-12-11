@@ -1,0 +1,7 @@
+!ls /sys/block | head
+!dd if=/dev/zero of=/root/big.img bs=1M count=3000 oflag=direct 2>/dev/null & sleep 3
+!iostat -dx 1 2 | tail -6
+!pidstat -d 1 1 | tail -4
+!iotop --version 2>&1 | head -1
+!pkill -x dd; sleep 1; rm -f /root/big.img
+!iostat -h -dx 1 1 | head -8

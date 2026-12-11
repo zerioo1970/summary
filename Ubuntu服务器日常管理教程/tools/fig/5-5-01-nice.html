@@ -1,0 +1,19 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>nice 值：-20 到 19，数字越大越"谦让"，越晚分到 CPU</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box red" style="flex:1;text-align:center"><b>-20</b><div class=small>最优先<br>只有 root 能设负数</div></div>
+ <div class="box orange" style="flex:1;text-align:center"><b>-5</b></div>
+ <div class="box green" style="flex:1;text-align:center"><b>0</b><div class=small>默认</div></div>
+ <div class="box blue" style="flex:1;text-align:center"><b>10</b></div>
+ <div class="box gray" style="flex:1;text-align:center"><b>19</b><div class=small>最谦让<br>备份、压缩用这个</div></div>
+</div>
+<div class=arrow>↓　什么时候起作用</div>
+<div class="box">CPU 闲着时：nice 19 的备份也能用满 CPU，不受影响。CPU 忙时：内核按 nice 值分时间，网站（0）分得多，备份（19）分得少，网站不会被拖慢。</div>
+<div class=arrow>↓　三种"限制"的区别</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1"><b>nice / ionice</b><div class=small>排队时的先后，不限量</div></div>
+ <div class="box" style="flex:1"><b>ulimit</b><div class=small>单个进程能打开多少文件等，超了报错</div></div>
+ <div class="box" style="flex:1"><b>MemoryMax / CPUQuota</b><div class=small>一个服务最多用多少内存、CPU，超了被限住或被 OOM 结束</div></div>
+</div>
+</div>
+<div class=note>内存不够时谁被结束由 OOM killer 决定：一般挑占内存最多的，oom_score_adj 可以调整。</div></div></body></html>

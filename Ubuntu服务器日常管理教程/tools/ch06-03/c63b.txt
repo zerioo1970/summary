@@ -1,0 +1,16 @@
+#yes | ufw --force reset >/dev/null; ufw allow OpenSSH >/dev/null
+!echo n | sudo ufw enable
+!echo y | sudo ufw enable
+ufw allow 80/tcp
+ufw deny 8081
+ufw status numbered
+!echo y | sudo ufw delete 3
+ufw status numbered
+ufw allow from 192.168.1.0/24 to any port 3306 proto tcp
+ufw insert 1 deny from 192.168.1.66
+ufw status numbered
+ufw allow 80
+ufw allow 80/tcp
+ufw delete allow 3306
+!echo y | sudo ufw reset
+ufw status

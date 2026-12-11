@@ -1,0 +1,6 @@
+cd ~/practice
+grep -n -e '" 404 ' -e '" 500 ' site/logs/access.log
+grep -c -e '" 404 ' -e '" 500 ' site/logs/access.log
+grep -rls PermitRootLogin /etc/ssh
+find ~/practice -type f -name '*.html' -empty
+find ~/practice -type f -name '*.html' -mtime +7

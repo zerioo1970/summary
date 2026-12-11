@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>&& 和 ||：看上一条命令的退出码决定下一步</h3>
+<div class=col style="width:860px">
+<div class="box gray"><span class=mono>mkdir -p ~/backup <b>&amp;&amp;</b> cp app.conf ~/backup/ <b>||</b> echo "备份失败"</span></div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>A &amp;&amp; B</b><div class=small>A 成功（退出码 0）才执行 B<br>"做完这个，再做那个"</div></div>
+ <div class="box orange" style="flex:1"><b>A || B</b><div class=small>A 失败（非 0）才执行 B<br>"这个不行，就做那个"</div></div>
+</div>
+<div class=arrow>↓　if 是同一个道理，写得更清楚</div>
+<div class="box blue"><span class=mono>if 命令; then … else … fi</span>　"命令"成功走 then，失败走 else；<span class=mono>[ -f 文件 ]</span> 也是一条命令，文件存在就成功</div>
+</div>
+<div class=note>[ 和 ] 两边都要有空格，因为 [ 本身是一个命令名，后面跟的都是它的参数。</div></div></body></html>

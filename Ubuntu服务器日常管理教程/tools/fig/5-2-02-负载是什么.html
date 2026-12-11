@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>load average（负载）是什么：排队等 CPU 和等磁盘的进程有多少</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>负载 &lt; CPU 核数</b><div class=small>4 核服务器负载 2：两个核在忙，两个闲着，没人排队</div></div>
+ <div class="box orange" style="flex:1"><b>负载 ≈ CPU 核数</b><div class=small>4 核负载 4：刚好忙满</div></div>
+ <div class="box red" style="flex:1"><b>负载 &gt; CPU 核数</b><div class=small>4 核负载 8：平均有 4 个在排队，响应变慢</div></div>
+</div>
+<div class=arrow>↓　三个数字</div>
+<div class="box"><span class=mono>load average: 5.16, 1.43, 0.49</span>　最近 <b>1</b> 分钟、<b>5</b> 分钟、<b>15</b> 分钟的平均<br><span class=small>1 分钟的比 15 分钟的大很多：负载正在上升（刚出问题）；反过来：正在回落</span></div>
+</div>
+<div class=note>CPU 核数用 nproc 看。负载高不一定是 CPU 不够：等磁盘（top 里 wa 高、vmstat 的 b 列）的进程也算在负载里，第 5-6 章按顺序区分。</div></div></body></html>

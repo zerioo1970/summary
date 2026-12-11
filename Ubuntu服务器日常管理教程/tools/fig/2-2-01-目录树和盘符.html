@@ -1,0 +1,13 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>Windows 有好几个盘，Linux 只有一棵树：所有东西都挂在 / 下面</h3>
+<div class=col style="width:880px">
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:1"><b>Windows</b><br><span class=mono>C:\Windows</span>　系统<br><span class=mono>C:\Users\zhang</span>　用户<br><span class=mono>C:\inetpub\wwwroot</span>　网站<br><span class=mono>D:\data</span>　另一块盘<div class=small>每块盘一个盘符，各是一棵树</div></div>
+ <div class="box green" style="flex:1"><b>Linux</b><br><span class=mono>/</span>　根目录，唯一的起点<br><span class=mono>├ /etc</span>　配置<br><span class=mono>├ /home/ubuntu</span>　用户（~）<br><span class=mono>├ /srv/www</span>　网站<br><span class=mono>├ /var/log</span>　日志<br><span class=mono>└ /data</span>　另一块盘"挂"在这里（第 7 部分）</div>
+</div>
+<div class=arrow>↓　路径的两种写法</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>绝对路径</b>：从 / 开始<br><span class=mono>/home/ubuntu/practice/site</span><div class=small>在哪里执行都指同一个地方</div></div>
+ <div class="box orange" style="flex:1"><b>相对路径</b>：从当前目录开始<br><span class=mono>practice/site</span>、<span class=mono>../logs</span><div class=small>. 是当前目录，.. 是上一级，结果取决于你现在在哪</div></div>
+</div>
+</div>
+<div class=note>分隔符是 / 不是 \；文件名区分大小写；没有扩展名也照样是文件。</div></div></body></html>

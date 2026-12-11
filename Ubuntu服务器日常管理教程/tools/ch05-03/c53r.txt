@@ -1,0 +1,14 @@
+!bash -c 'trap "" TERM; while true; do sleep 1; done' &
+!sleep 1; P=$(pgrep -f 'trap'); echo $P; kill $P; sleep 2; ps -o pid,stat,cmd -p $P
+!P=$(pgrep -f 'trap'); kill -9 $P; sleep 0.5; ps -o pid,cmd -p $P; echo "退出码 $?"
+!pgrep -a nginx | head -3
+kill -HUP $(cat /run/nginx.pid)
+!sleep 1; pgrep -a nginx | head -3
+!tail -3 /var/log/nginx/error.log
+kill $(cat /run/nginx.pid)
+!sleep 1; pgrep -a nginx; echo "退出码 $?"
+!curl -sS -o /dev/null http://localhost/; echo "退出码 $?"
+nginx
+!pgrep -a -u shopapp
+kill $(pgrep -u shopapp python3)
+!sleep 0.5; pgrep -a -u shopapp; echo "退出码 $?"

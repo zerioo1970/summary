@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>磁盘调大以后，每一层都要各自扩一次</h3>
+<div class=col style="width:840px">
+<div class=row style="margin:0"><div class="box gray" style="width:170px"><b>① 虚拟磁盘</b><div class=small>VMware 设置里调大</div></div>
+<div class="box blue" style="flex:1"><div style="display:flex"><div style="flex:40;background:#cfe0f5;padding:4px">原来的 40G</div><div style="flex:10;background:#fff;border:1px dashed #2463b0;padding:4px">新增 10G</div></div></div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:170px"><b>② 分区</b><div class=small>sudo growpart /dev/sda 3</div></div>
+<div class="box orange" style="flex:1"><div style="display:flex"><div style="flex:3;padding:4px">sda1+2</div><div style="flex:37;padding:4px;background:#f9dcbc">sda3 37G</div><div style="flex:10;padding:4px;border:1px dashed #d9731a">分区扩到这里</div></div></div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:170px"><b>③ 物理卷 PV</b><div class=small>sudo pvresize /dev/sda3</div></div>
+<div class="box orange" style="flex:1">PV 变成 47G，卷组 <span class=mono>VFree</span> 多出 10G</div></div>
+<div class=row style="margin:0"><div class="box gray" style="width:170px"><b>④ 逻辑卷 + 文件系统</b><div class=small>sudo lvextend -r -l +100%FREE …</div></div>
+<div class="box green" style="flex:1"><span class=mono>df -h /</span> 终于变大</div></div>
+</div>
+<div class=note>没有 LVM 的普通分区：① → ② growpart → ④ 直接 <span class=mono>resize2fs /dev/sdb1</span>，没有第 ③ 步。</div></div></body></html>

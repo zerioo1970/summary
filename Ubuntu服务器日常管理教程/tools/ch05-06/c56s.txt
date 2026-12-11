@@ -1,0 +1,5 @@
+!sar -u -s 17:56:20 -e 17:56:30
+!sar -q -f /var/log/sysstat/sa01 | tail -3
+!date +%d
+!ls -l /var/log/sysstat/
+!nproc

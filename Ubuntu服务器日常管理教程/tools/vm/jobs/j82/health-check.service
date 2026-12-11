@@ -1,0 +1,7 @@
+# /etc/systemd/system/health-check.service
+[Unit]
+Description=服务器健康检查
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/health-check.sh

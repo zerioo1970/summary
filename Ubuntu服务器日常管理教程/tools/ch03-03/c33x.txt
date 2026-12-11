@@ -1,0 +1,26 @@
+mkdir -p /srv/www/blog/html
+chown root:webadmin /srv/www/blog/html
+chmod 2775 /srv/www/blog/html
+su - zhangsan -c 'echo "<h1>Blog</h1>" > /srv/www/blog/html/index.html'
+chmod 666 /srv/www/blog/html/index.html
+chmod 777 /srv/www/shop/html/css
+!ls -ld /srv/www/shop/html/css
+find /srv/www -perm -o+w
+chmod o-w /srv/www/blog/html/index.html /srv/www/shop/html/css
+find /srv/www -perm -o+w
+!ls -ld /srv/www/shop/html/css
+chmod 775 /srv/www/shop/html/css
+!ls -ld /srv/www/shop/html/css
+# chmod -R trap
+cp -a /srv/www/blog /srv/www/blog2
+chmod -R 664 /srv/www/blog2/html
+!ls -ld /srv/www/blog2/html
+su -s /bin/bash www-data -c 'cat /srv/www/blog2/html/index.html'
+su - zhangsan -c 'ls /srv/www/blog2/html'
+find /srv/www/blog2/html -type f -exec chmod 664 {} +
+find /srv/www/blog2/html -type d -exec chmod 2775 {} +
+!ls -ld /srv/www/blog2/html
+!ls -l /srv/www/blog2/html
+su -s /bin/bash www-data -c 'cat /srv/www/blog2/html/index.html'
+rm -rf /srv/www/blog /srv/www/blog2
+!chmod --version | head -1

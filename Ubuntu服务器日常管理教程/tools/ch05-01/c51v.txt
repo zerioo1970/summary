@@ -1,0 +1,15 @@
+pgrep -f app.py
+pgrep -af app.py
+pgrep -u shopapp python3
+ps aux | grep '[n]ginx: master'
+ps aux | grep nginx | grep -v grep | wc -l
+ps -fp $(pgrep -u shopapp python3)
+ps -o pid,lstart,etime,cmd -p $(pgrep -u shopapp python3)
+ps -u www-data | head -3
+ps -p 99999; echo "退出码 $?"
+pgrep nosuchprog; echo "退出码 $?"
+P=$(pgrep -u shopapp python3); grep -E '^(Name|State|PPid|Uid|VmRSS|Threads)' /proc/$P/status
+P=$(pgrep -u shopapp python3); tr '\0' ' ' < /proc/$P/cmdline; echo
+P=$(pgrep -u shopapp python3); ls -l /proc/$P/cwd
+cat /proc/$(pgrep -x cron)/status | grep -E '^(Name|PPid)'
+ps -eo user= | sort | uniq -c | sort -rn

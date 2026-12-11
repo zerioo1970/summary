@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+.scr{background:#1e1e1e;border-radius:6px;overflow:hidden;display:inline-block;vertical-align:top}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+table{border-collapse:collapse}
+pre{margin:0;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6;white-space:pre}
+td{padding:0 12px;vertical-align:middle}
+td.hl{background:#2f5d9a;box-shadow:inset 4px 0 0 #f1c40f}
+td{border:0}
+td.nt{background:#fff;color:#c0392b;font-size:14px;font-weight:bold;white-space:nowrap;padding-left:10px}
+.wrap td:first-child{background:#1e1e1e}
+</style></head><body><div id=fig><h3>less 打开 200 行的日志，搜索 /line 150 之后（实测）</h3>
+<table class=wrap><tr><td class=hl><pre>192.168.1.10 - - GET /index.html 200 line 150</pre></td><td class=nt>◀ 搜到的那一行跳到屏幕最上面</td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 151</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 152</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 153</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 154</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 155</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 156</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 157</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 158</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 159</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 160</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 161</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 162</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 163</pre></td><td></td></tr><tr><td><pre>192.168.1.10 - - GET /index.html 200 line 164</pre></td><td></td></tr><tr><td class=hl><pre>:</pre></td><td class=nt>◀ 最下面的 : 表示在等你按键：空格翻页，b 往回，/ 搜索，q 退出</td></tr></table></div></body></html>

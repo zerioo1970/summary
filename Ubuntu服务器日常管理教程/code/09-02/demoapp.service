@@ -1,0 +1,10 @@
+# /etc/systemd/system/demoapp.service
+[Unit]
+Description=Demo app
+
+[Service]
+ExecStart=/usr/local/bin/demoapp.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

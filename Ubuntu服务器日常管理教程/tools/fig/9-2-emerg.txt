@@ -1,0 +1,20 @@
+[ TIME ] Timed out waiting for device dev-d…111111-2222-3333-4444-555555555555.
+[DEPEND] Dependency failed for backup2.mount - /backup2.
+……
+[  OK  ] Started emergency.service - Emergency Shell.
+[  OK  ] Reached target emergency.target - Emergency Mode.
+……
+You are in emergency mode. After logging in, type "journalctl -xb" to view
+system logs, "systemctl reboot" to reboot, or "exit"
+to continue bootup.
+Press Enter for system maintenance
+(or press Control-D to continue):
+root@web01:~# tail -2 /etc/fstab
+/swapfile  none  swap  sw  0  0
+UUID=11111111-2222-3333-4444-555555555555 /backup2 ext4 defaults 0 2
+root@web01:~# sed -i 's|^UUID=11111111|#UUID=11111111|' /etc/fstab
+root@web01:~# findmnt --verify
+……
+0 parse errors, 0 errors, 2 warnings
+root@web01:~# systemctl daemon-reload
+root@web01:~# systemctl reboot

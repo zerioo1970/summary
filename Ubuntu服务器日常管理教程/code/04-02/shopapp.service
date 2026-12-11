@@ -1,0 +1,16 @@
+[Unit]
+Description=Shop backend demo (Python)
+After=network.target
+
+[Service]
+Type=simple
+User=shopapp
+Group=shopapp
+WorkingDirectory=/opt/shopapp
+EnvironmentFile=/etc/shopapp.env
+ExecStart=/usr/bin/python3 /opt/shopapp/app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

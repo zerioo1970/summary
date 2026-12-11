@@ -1,0 +1,9 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>apt 打补丁的两步：先更新清单，再按清单升级</h3>
+<div class=col style="width:860px">
+<div class="box gray"><b>Ubuntu 的软件仓库（镜像源）</b>　存着所有软件包的最新版本，和一份"清单"：每个包叫什么、最新是几号版本</div>
+<div class=arrow>↓　① <span class=mono>sudo apt update</span>：只下载清单（几 MB），什么都不装</div>
+<div class="box blue"><b>本机的清单</b> <span class=mono>/var/lib/apt/lists/</span>　拿来和已安装的版本比较 → 得出"有 N 个可以升级"</div>
+<div class=arrow>↓　② <span class=mono>sudo apt upgrade</span>：按清单下载新版本的包，安装，必要时重启相关服务</div>
+<div class="box green"><b>已安装的软件</b>　升级到新版本；装了新内核的话，要重启服务器才用上（<span class=mono>/var/run/reboot-required</span>）</div>
+</div>
+<div class=note>只做 ②：本机清单还是旧的，apt 以为没有新版本。只做 ①：知道有新版本，但一个都没装。</div></div></body></html>

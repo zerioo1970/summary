@@ -1,0 +1,8 @@
+apt install -y htop ubuntu-server
+!apt-cache rdepends --installed htop
+!apt show ubuntu-server 2>/dev/null | grep -E '^(Depends|Recommends)' | tr ',' '\n' | grep -c .
+apt install -y ncdu
+!dpkg -S /usr/bin/ncdu
+!ncdu --version
+apt remove -y ncdu
+!dpkg -l ncdu | tail -1

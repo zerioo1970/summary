@@ -1,0 +1,31 @@
+<html><head><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+#fig{background:#1e1e1e;padding:0;border-radius:6px;overflow:hidden}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+pre{margin:0;padding:12px 16px;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6}
+</style></head><body><div id=fig><div class=bar>上线检查清单的输出</div><pre>ubuntu@web01:~$ sudo golive-check.sh company.local
+== 系统 ==
+✅ 主机名不是默认的 ubuntu
+✅ 时区是 Asia/Shanghai
+✅ 时间已同步
+❌ 没有待安装的安全更新
+✅ 自动安全更新已开启
+== 登录和安全 ==
+✅ ssh 禁止密码登录
+✅ ssh 禁止 root 登录
+✅ 防火墙已开启
+✅ 防火墙放行了 SSH
+✅ fail2ban 在保护 ssh
+== 网站 ==
+✅ nginx 配置检查通过
+✅ nginx 在运行且开机自启
+✅ 首页返回 200
+✅ 首页是自己的网站，不是 nginx 默认页
+✅ 不存在的页面返回 404
+== 磁盘、监控和备份 ==
+✅ 所有分区使用率低于 80%
+✅ fstab 没有错误
+✅ 健康检查定时器已启用
+✅ 备份定时器已启用
+✅ 最近一次备份没有失败
+✅ 24 小时内有过成功的备份
+== 结果：通过 20 项，未通过 1 项 ==</pre></div></body></html>

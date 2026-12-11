@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>为什么删了文件空间没回来：文件名删了，文件还被程序开着</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>目录里的名字</b><br><span class=mono>big.log</span><div class=small>rm 删掉的只是这个名字</div></div>
+ <div class="box gray" style="flex:0.25;text-align:center">→</div>
+ <div class="box orange" style="flex:1.3"><b>磁盘上的数据</b>（inode + 数据块）<div class=small>还有程序打开着它 → 内核不释放，df 仍然显示占着</div></div>
+ <div class="box gray" style="flex:0.25;text-align:center">←</div>
+ <div class="box green" style="flex:1"><b>正在写日志的进程</b><div class=small>手里拿着"打开的文件"，继续往里写</div></div>
+</div>
+<div class=arrow>↓　处理</div>
+<div class="box"><span class=mono>sudo lsof +L1</span> 找出是谁开着（显示 <span class=mono>(deleted)</span>）→ 重启那个服务，或者以后用 <span class=mono>: &gt; big.log</span> 清空而不是 rm</div>
+<div class=arrow>↓　另一种"写不进去"：inode 用完了</div>
+<div class="box red">每个文件占一个 inode（文件的"户口"），数量在格式化时就定了。几百万个小文件能把 inode 用光：<span class=mono>df -h</span> 还有空间，<span class=mono>df -i</span> 是 100%，新文件建不了</div>
+</div>
+<div class=note>Windows 上被打开的文件一般删不掉（"文件正在使用"）；Linux 允许删名字，所以才会出现这种情况。</div></div></body></html>

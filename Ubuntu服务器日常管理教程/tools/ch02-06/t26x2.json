@@ -1,0 +1,1 @@
+[{"k": "clear\r", "w": 0.8}, {"k": "echo $BACKUP_DIR\r", "w": 0.8}, {"k": "cdlog\r", "w": 0.8}, {"k": "cd\r", "w": 0.8}, {"k": "bash -c 'echo $BACKUP_DIR'\r", "w": 0.8}, {"k": "cd /etc\r", "w": 0.8}, {"k": "type today\r", "w": 0.8}, {"k": "today\r", "w": 0.8}, {"k": "type today\r", "w": 0.8, "shot": "p2"}, {"k": "exit\r", "w": 0.8}]

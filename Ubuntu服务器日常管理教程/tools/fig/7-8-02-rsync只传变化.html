@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>rsync 为什么第二次几乎什么都不传：先比对，再只传有变化的</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>源</b> <span class=mono>/srv/www/shop/</span><div class=small>index.html（改过）<br>logo.png<br>new.html（新加）</div></div>
+ <div class="box gray" style="flex:1.2"><b>① 对清单</b><div class=small>两边每个文件比<b>大小和修改时间</b>（-a 保留了时间，所以第二次能对上）</div></div>
+ <div class="box green" style="flex:1"><b>目标</b> <span class=mono>备份目录/</span><div class=small>index.html（旧）<br>logo.png（一样）<br>old.html（源里已删）</div></div>
+</div>
+<div class=arrow>↓　② 只处理不一样的</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1">logo.png 一样 → <b>跳过</b></div>
+ <div class="box orange" style="flex:1">index.html 变了 → 重新传（传到另一台机器时只传文件里变化的部分）<br>new.html 没有 → 整个传过去</div>
+ <div class="box red" style="flex:1">old.html 源里没有 → <b>默认留着</b>；加 --delete 才删</div>
+</div>
+</div>
+<div class=note>scp 每次都整个重传；rsync 适合反复同步同一个目录。--delete 之前先 --dry-run 看 deleting 列出的文件。</div></div></body></html>

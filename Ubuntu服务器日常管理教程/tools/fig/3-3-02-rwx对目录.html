@@ -1,0 +1,8 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>同样的 r、w、x，对文件和对目录意思不同</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0"><div class="box gray" style="width:90px"><b>权限</b></div><div class="box gray" style="flex:1"><b>对文件</b></div><div class="box gray" style="flex:1"><b>对目录</b>（目录就是一张"名字 → 文件"的清单）</div></div>
+<div class=row style="margin:0"><div class="box blue" style="width:90px;text-align:center"><b>r</b></div><div class="box" style="flex:1">能看内容（cat）</div><div class="box" style="flex:1">能列出清单里的名字（ls）</div></div>
+<div class=row style="margin:0"><div class="box green" style="width:90px;text-align:center"><b>w</b></div><div class="box" style="flex:1">能改内容</div><div class="box" style="flex:1">能在清单里加、删、改名字：<b>新建、删除、改名文件靠的是目录的 w</b></div></div>
+<div class=row style="margin:0"><div class="box orange" style="width:90px;text-align:center"><b>x</b></div><div class="box" style="flex:1">能当程序运行</div><div class="box" style="flex:1">能"进入"、能通过它访问里面的文件：<b>路径上每一层目录都要有 x</b></div></div>
+</div>
+<div class=note>nginx 读 /srv/www/shop/html/index.html：/、/srv、/srv/www、/srv/www/shop、/srv/www/shop/html 每一层都要给 www-data 留 x，文件本身要有 r。少一层就是 403，用 namei -l 一次看清。</div></div></body></html>

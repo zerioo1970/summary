@@ -1,0 +1,9 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>虚拟机快照、本机备份、异地备份：能防住什么</h3>
+<div class=col style="width:840px">
+<div class=row style="margin:0"><div class="box gray" style="width:220px"><b>出了什么事</b></div><div class="box gray" style="flex:1"><b>VMware 快照</b></div><div class="box gray" style="flex:1"><b>本机备份</b><div class=small>/var/backups/server</div></div><div class="box gray" style="flex:1"><b>另一台机器上的备份</b><div class=small>backup01</div></div></div>
+<div class=row style="margin:0"><div class="box" style="width:220px">改坏了一个配置文件</div><div class="box green" style="flex:1">能，但整台机器回到拍快照的时刻</div><div class="box green" style="flex:1">能，只取回那一个文件</div><div class="box green" style="flex:1">能</div></div>
+<div class=row style="margin:0"><div class="box" style="width:220px">误删了网站目录</div><div class="box green" style="flex:1">能，快照之后的新数据也没了</div><div class="box green" style="flex:1">能</div><div class="box green" style="flex:1">能</div></div>
+<div class=row style="margin:0"><div class="box" style="width:220px">硬盘坏了、存储坏了</div><div class="box red" style="flex:1">不能：快照和虚拟磁盘在同一个存储上</div><div class="box red" style="flex:1">不能：和网站在同一块盘上</div><div class="box green" style="flex:1">能</div></div>
+<div class=row style="margin:0"><div class="box" style="width:220px">一个月前就被改坏了，现在才发现</div><div class="box orange" style="flex:1">看有没有那么老的快照</div><div class="box red" style="flex:1">不能：只有 7 天</div><div class="box green" style="flex:1">能：有 30 天</div></div>
+</div>
+<div class=note>快照适合"马上要做一个有风险的操作"（升级、扩容，第 7-5 章），做完确认没问题就删掉；它不能代替备份。</div></div></body></html>

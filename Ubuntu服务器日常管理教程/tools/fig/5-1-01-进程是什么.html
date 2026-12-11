@@ -1,0 +1,17 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>程序和进程：一个程序文件，可以同时跑出好几个进程</h3>
+<div class=col style="width:900px">
+<div class="box gray"><b>程序</b>：磁盘上的文件，例如 <span class=mono>/usr/sbin/nginx</span>、<span class=mono>/usr/bin/python3</span>，不运行就只是文件</div>
+<div class=arrow>↓　运行一次就产生一个<b>进程</b>：内核给它一个进程号（PID），分配内存，记下是谁启动的、以谁的身份运行</div>
+<div class="box blue"><b>systemd</b>　PID 1，开机第一个进程，所有进程的"祖先"</div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>nginx master</b>　root<div class=small>父进程：读配置、监听 80 端口</div></div>
+ <div class="box green" style="flex:1"><b>sshd</b>　root<div class=small>等你 ssh 进来</div></div>
+ <div class="box green" style="flex:1"><b>python3 app.py</b>　shopapp<div class=small>第 4-2 章的服务</div></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1"><b>nginx worker × 4</b>　www-data<div class=small>子进程（PPID = master 的 PID），真正处理请求</div></div>
+ <div class="box" style="flex:1"><b>bash</b>　ubuntu<div class=small>你登录后的 shell</div></div>
+ <div class="box" style="flex:1"><b>ps aux</b>　ubuntu<div class=small>你在 bash 里敲的命令，也是它的子进程，执行完就消失</div></div>
+</div>
+</div>
+<div class=note>ps 看的是"这一刻有哪些进程"；PID 是临时编号，进程重启就换一个。父进程结束时，子进程一般也会被结束或交给 systemd 收养。</div></div></body></html>

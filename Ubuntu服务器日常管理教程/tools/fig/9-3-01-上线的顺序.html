@@ -1,0 +1,13 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>一台新服务器从装好到上线：按这个顺序做</h3>
+<div class=col style="width:860px">
+<div class="box gray"><b>① 装系统、基础设置</b>　安装（1-1）→ 主机名、时区、更新（1-2、3-4）→ 固定 IP（6-1）</div>
+<div class=arrow>↓</div>
+<div class="box blue"><b>② 登录安全</b>　密钥登录、关密码登录（1-3）→ 禁止 root 登录（本章）→ 防火墙先放行 SSH 再开启（6-3）→ fail2ban（6-4）</div>
+<div class=arrow>↓</div>
+<div class="box green"><b>③ 部署网站</b>　数据盘挂到 /data（7-3）→ 网站目录和权限（3-3）→ nginx 站点配置（本章）→ 防火墙放行 80/443 → 用 rsync 发布（本章）</div>
+<div class=arrow>↓</div>
+<div class="box orange"><b>④ 运维保障</b>　日志切割（8-1）→ 健康检查和告警（8-2）→ 每天备份 + 恢复演练（9-1）</div>
+<div class=arrow>↓</div>
+<div class="box red"><b>⑤ 上线检查清单</b>　<span class=mono>sudo golive-check.sh company.local</span>：21 项全部 ✅ 才上线；拍一个快照留作"上线时的状态"</div>
+</div>
+<div class=note>顺序有讲究：先把门锁好（②）再开店（③），先有监控和备份（④）再对外公布网址（⑤）。</div></div></body></html>

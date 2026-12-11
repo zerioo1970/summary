@@ -1,0 +1,11 @@
+mkdir -p /etc/systemd/system/shopapp.service.d
+!printf '[Service]\nMemoryMax=200M\nCPUQuota=50%%\nLimitNOFILE=4096\n' | sudo tee /etc/systemd/system/shopapp.service.d/limits.conf
+!systemd-analyze verify /etc/systemd/system/shopapp.service 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+!systemd-analyze cat-config systemd/system/shopapp.service.d/limits.conf | tail -4
+!printf '[Service]\nMemoryMax=200MB\nCPUQuota=50\nLimitNOFILE=4096\n' | sudo tee /etc/systemd/system/shopapp.service.d/limits.conf >/dev/null
+!systemd-analyze verify /etc/systemd/system/shopapp.service 2>&1 | grep -v xfs_scrub; echo rc=${PIPESTATUS[0]}
+!printf '[Service]\nMemoryMax=200M\nCPUQuota=50%%\nLimitNOFILE=4096\n' | sudo tee /etc/systemd/system/shopapp.service.d/limits.conf >/dev/null
+!cat /etc/systemd/system/shopapp.service.d/limits.conf
+!prlimit -n -p $(pgrep -u shopapp python3)
+!grep -E 'Max open files' /proc/$(pgrep -u shopapp python3)/limits
+!grep -n -i 'nofile' /etc/security/limits.conf | head -5

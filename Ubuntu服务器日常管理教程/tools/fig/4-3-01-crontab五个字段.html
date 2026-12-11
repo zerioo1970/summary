@@ -1,0 +1,19 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>crontab 一行：前 5 个字段是时间，后面是命令</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1;text-align:center"><span class=mono style="font-size:20px">30</span><div class=small>分<br>0–59</div></div>
+ <div class="box blue" style="flex:1;text-align:center"><span class=mono style="font-size:20px">2</span><div class=small>时<br>0–23</div></div>
+ <div class="box green" style="flex:1;text-align:center"><span class=mono style="font-size:20px">*</span><div class=small>日<br>1–31</div></div>
+ <div class="box green" style="flex:1;text-align:center"><span class=mono style="font-size:20px">*</span><div class=small>月<br>1–12</div></div>
+ <div class="box green" style="flex:1;text-align:center"><span class=mono style="font-size:20px">*</span><div class=small>星期<br>0–7（0、7 是周日）</div></div>
+ <div class="box orange" style="flex:3"><span class=mono>/home/ubuntu/scripts/backup-conf.sh … &gt;&gt; ~/logs/backup.log 2&gt;&amp;1</span><div class=small>命令：写完整路径，输出要重定向</div></div>
+</div>
+<div class=arrow>↓　cron 每分钟醒来一次，看哪些行的 5 个字段和现在的时间全部对得上，就执行那一行</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1"><span class=mono>30 2 * * *</span>　每天 2:30</div>
+ <div class="box" style="flex:1"><span class=mono>*/5 * * * *</span>　每 5 分钟</div>
+ <div class="box" style="flex:1"><span class=mono>0 18 * * 1-5</span>　工作日 18:00</div>
+ <div class="box red" style="flex:1"><span class=mono>* 2 * * *</span>　2 点那一小时<b>每分钟</b>一次！</div>
+</div>
+</div>
+<div class=note>先写分，再写时。拿不准就用 systemd-analyze calendar 或在线工具核对。</div></div></body></html>

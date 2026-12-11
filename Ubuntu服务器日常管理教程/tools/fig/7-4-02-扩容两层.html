@@ -1,0 +1,17 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>lvextend 加不加 -r：逻辑卷变大了，文件系统也要跟着变大</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box gray" style="width:170px"><b>扩之前</b></div>
+ <div class="box orange" style="flex:18.5">逻辑卷 18.5G</div>
+ <div class="box" style="flex:5;border-style:dashed">卷组空闲</div>
+</div>
+<div class=row style="margin:0">
+ <div class="box gray" style="width:170px"><span class=mono>lvextend -L +5G</span></div>
+ <div class="box orange" style="flex:23.5">逻辑卷 23.5G（lvs 看到变大了）<br><span class=small>但里面的 ext4 文件系统还是 18.5G，df -h 没变</span></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box gray" style="width:170px"><span class=mono>lvextend -r</span><br>或补一条 <span class=mono>resize2fs</span></div>
+ <div class="box green" style="flex:23.5">逻辑卷 23.5G，文件系统也扩到 23.5G，df -h 才变</div>
+</div>
+</div>
+<div class=note>就像把房子扩建了，屋里的地板还没铺：-r（--resizefs）就是"顺便把地板铺上"。ext4 可以在挂载着、网站运行时直接扩，不用停机。</div></div></body></html>

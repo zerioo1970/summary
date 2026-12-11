@@ -1,0 +1,18 @@
+netplan generate
+!echo $?
+!ls /run/systemd/network/
+!cat /run/systemd/network/10-netplan-ens33.network
+chmod 644 /etc/netplan/50-cloud-init.yaml
+netplan generate
+chmod 600 /etc/netplan/50-cloud-init.yaml
+!sed -i 's/      addresses:/     addresses:/' /etc/netplan/50-cloud-init.yaml; sudo netplan generate
+!sed -i 's/     addresses:/      addresses:/' /etc/netplan/50-cloud-init.yaml
+!sed -i 's#192.168.1.50/24#192.168.1.50#' /etc/netplan/50-cloud-init.yaml; sudo netplan generate
+!sed -i 's#- 192.168.1.50$#- 192.168.1.50/24#' /etc/netplan/50-cloud-init.yaml
+!sed -i 's/^      dhcp4: false/\tdhcp4: false/' /etc/netplan/50-cloud-init.yaml; sudo netplan generate
+!sed -i 's/^\tdhcp4: false/      dhcp4: false/' /etc/netplan/50-cloud-init.yaml
+!sed -i 's/gateway4: 192.168.1.1//' /etc/netplan/50-cloud-init.yaml
+!sed -i 's/      dhcp4: false/      dhcp4: false\n      gateway4: 192.168.1.1/' /etc/netplan/50-cloud-init.yaml; sudo netplan generate; sudo sed -i '/gateway4/d' /etc/netplan/50-cloud-init.yaml
+netplan generate
+!echo $?
+netplan try --timeout 5

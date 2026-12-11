@@ -1,0 +1,24 @@
+cp /opt/t/app/shopapp.service /etc/systemd/system/shopapp.service
+!ls -l /etc/systemd/system/shopapp.service
+systemd-analyze verify /etc/systemd/system/shopapp.service
+!echo $?
+systemctl enable shopapp
+!systemctl is-enabled shopapp
+sed -i 's/Restart=on-failure/Restart=on-falure/' /etc/systemd/system/shopapp.service
+systemd-analyze verify /etc/systemd/system/shopapp.service
+sed -i 's/Restart=on-falure/Restart=on-failure/' /etc/systemd/system/shopapp.service
+sed -i 's#ExecStart=/usr/bin/python3#ExecStart=/usr/bin/python#' /etc/systemd/system/shopapp.service
+systemd-analyze verify /etc/systemd/system/shopapp.service
+sed -i 's#ExecStart=/usr/bin/python #ExecStart=/usr/bin/python3 #' /etc/systemd/system/shopapp.service
+sed -i 's#EnvironmentFile=/etc/shopapp.env#EnvironmentFile=/etc/shopap.env#' /etc/systemd/system/shopapp.service
+systemd-analyze verify /etc/systemd/system/shopapp.service
+sed -i 's#EnvironmentFile=/etc/shopap.env#EnvironmentFile=/etc/shopapp.env#' /etc/systemd/system/shopapp.service
+sed -i 's#^Group=shopapp#Group=shopapp\nUser=shopap#' /etc/systemd/system/shopapp.service
+systemd-analyze verify /etc/systemd/system/shopapp.service
+sed -i '/^User=shopap$/d' /etc/systemd/system/shopapp.service
+!grep -c . /etc/systemd/system/shopapp.service
+!diff /opt/t/app/shopapp.service /etc/systemd/system/shopapp.service && echo same
+mkdir -p /etc/systemd/system/nginx.service.d
+!printf '[Service]\nRestart=on-failure\nRestartSec=5\n' | sudo tee /etc/systemd/system/nginx.service.d/override.conf
+systemd-analyze cat-config systemd/system/nginx.service.d/override.conf
+!systemd-analyze verify /etc/systemd/system/shopapp.service 2>&1 | grep -v xfs; echo done

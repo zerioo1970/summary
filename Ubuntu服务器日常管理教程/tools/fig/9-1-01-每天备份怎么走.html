@@ -1,0 +1,14 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>每天凌晨的备份：先存本机，再复制到另一台机器</h3>
+<div class=col style="width:840px">
+<div class="box gray"><b>server-backup.timer</b>　每天 2:30（随机推迟 0～10 分钟）→ <b>server-backup.service</b> → <span class=mono>/usr/local/bin/server-backup.sh</span></div>
+<div class=arrow>↓　打包</div>
+<div class="box blue"><b>web01 本机</b>　<span class=mono>/var/backups/server/20261211-023512/</span><br>
+<span class=mono>www.tar.gz</span>（网站）　<span class=mono>etc.tar.gz</span>（全部配置）　<span class=mono>packages.txt</span>（软件清单）　<span class=mono>SHA256SUMS</span>（校验值）<br>
+<span class=small>保留最近 7 份：误删一个文件、改坏配置时，从这里拿最快</span></div>
+<div class=arrow>↓　rsync 通过 ssh（专用密钥 backup_ed25519），不加 --delete</div>
+<div class="box green"><b>backup01 备份服务器</b>　<span class=mono>/backup/web01/20261211-023512/</span><br>
+<span class=small>保留最近 30 份：web01 的磁盘坏了、整台机器没了，还能从这里恢复</span></div>
+<div class=arrow>↓　每次都记日志</div>
+<div class="box orange"><span class=mono>logger -t server-backup</span>：开始、完成、大小；任何一步出错脚本就停（set -e），服务变成 failed<br><span class=small>第 8-2 章的健康检查发现 failed 就告警（本章练习 2）</span></div>
+</div>
+<div class=note>只放在本机的备份不算备份：磁盘坏了，网站和备份一起没了。至少要有一份在另一台机器上。</div></div></body></html>

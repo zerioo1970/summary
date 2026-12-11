@@ -1,0 +1,6 @@
+!sudo ls -l /proc/$(pgrep -u shopapp python3)/fd
+renice -n -5 -p $(pgrep -u shopapp python3)
+!ps -o pid,ni,cmd -p $(pgrep -u shopapp python3)
+!cat /proc/$(pgrep -u shopapp python3)/oom_score /proc/$(pgrep -u shopapp python3)/oom_score_adj
+!dmesg 2>&1 | head -2
+!grep -c . /var/log/kern.log 2>/dev/null; ls /var/log/kern.log

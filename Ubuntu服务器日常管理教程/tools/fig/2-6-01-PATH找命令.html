@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>敲一个命令名，bash 怎么找到它：按 PATH 里的目录依次找</h3>
+<div class=col style="width:880px">
+<div class="box gray">你输入 <span class=mono>today</span>（没写路径）</div>
+<div class=arrow>↓　先看是不是别名、bash 内部命令（type 能看出来）</div>
+<div class="box blue">再按 <span class=mono>$PATH</span> 从左到右一个目录一个目录找：<br><span class=mono>/home/ubuntu/bin</span> → <span class=mono>/usr/local/sbin</span> → <span class=mono>/usr/local/bin</span> → <span class=mono>/usr/sbin</span> → <span class=mono>/usr/bin</span> → <span class=mono>/sbin</span> → <span class=mono>/bin</span> …</div>
+<div class=row style="margin:0">
+ <div class="box green" style="flex:1"><b>在某个目录里找到了</b><div class=small>执行第一个找到的，后面的不再看（which 显示的就是它）</div></div>
+ <div class="box red" style="flex:1"><b>都没有</b><div class=small><span class=mono>today: command not found</span><br>程序其实在当前目录？要写 <span class=mono>./today</span></div></div>
+</div>
+</div>
+<div class=note>当前目录不在 PATH 里（这是故意的，防止别人放个假 ls 让你误执行）。cron 里的 PATH 只有 /usr/bin:/bin，所以脚本里要写完整路径（第 4-3 章）。</div></div></body></html>

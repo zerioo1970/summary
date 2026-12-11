@@ -1,0 +1,2 @@
+!P=$(pgrep -u shopapp python3); sudo ls -l /proc/$P/cwd
+!P=$(pgrep -u shopapp python3); sudo tr '\0' '\n' < /proc/$P/environ | grep APP_

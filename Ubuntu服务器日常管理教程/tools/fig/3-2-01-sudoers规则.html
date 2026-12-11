@@ -1,0 +1,13 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>一条 sudo 规则怎么读</h3>
+<div class=col style="width:900px">
+<div class="box gray mono" style="text-align:center;font-size:16px">zhangsan&nbsp;&nbsp;ALL=(root)&nbsp;&nbsp;/usr/bin/systemctl restart nginx</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>谁</b><br><span class=mono>zhangsan</span><div class=small>写 %webadmin 表示 webadmin 组的所有人</div></div>
+ <div class="box gray" style="flex:1"><b>在哪台主机</b><br><span class=mono>ALL</span><div class=small>单台服务器一律写 ALL</div></div>
+ <div class="box green" style="flex:1"><b>以谁的身份</b><br><span class=mono>(root)</span><div class=small>(ALL:ALL) 是任何用户、任何组</div></div>
+ <div class="box orange" style="flex:1"><b>能执行什么</b><br><span class=mono>/usr/bin/systemctl restart nginx</span><div class=small>完整路径，参数一字不差</div></div>
+</div>
+<div class=arrow>↓　张三执行 sudo 时，sudo 按顺序检查</div>
+<div class="box">① 有没有一条规则写着张三（或他所在的组）→ ② 命令和参数对得上吗 → ③ 要他输入<b>他自己的</b>密码（不是 root 的）→ ④ 以 root 身份执行，记一条日志</div>
+</div>
+<div class=note>sudo restart nginx 能执行，sudo stop nginx 就会被拒绝：规则只放行了写明的那一条。</div></div></body></html>

@@ -1,0 +1,13 @@
+@font-face{font-family:SC;src:url(file:///projects/sandbox/.tools/fonts/noto/NotoSansSC.ttf)}
+@font-face{font-family:M;src:url(file:///projects/sandbox/.tools/fonts/dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf)}
+body{margin:0;background:#fff;font-family:SC,sans-serif;color:#222}
+#fig{display:inline-block;padding:24px 28px;background:#fff}
+h3{margin:0 0 14px;font-size:20px}
+.row{display:flex;gap:14px;align-items:stretch;margin:8px 0}
+.box{border:2px solid #555;border-radius:8px;padding:10px 14px;font-size:15px;background:#f7f7f7}
+.blue{border-color:#2463b0;background:#eaf2fc}.orange{border-color:#d9731a;background:#fdf1e4}
+.green{border-color:#2f8a3e;background:#eaf6ec}.red{border-color:#c0392b;background:#fbeaea}.gray{border-color:#999;background:#f2f2f2}
+.small{font-size:13px;color:#555}.mono{font-family:M,SC;font-size:14px}
+.arrow{align-self:center;font-size:22px;color:#666}
+.col{display:flex;flex-direction:column;gap:8px}
+.note{font-size:13px;color:#666;margin-top:12px}

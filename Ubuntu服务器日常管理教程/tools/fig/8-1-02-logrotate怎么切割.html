@@ -1,0 +1,19 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>logrotate 每切割一次，文件怎么变（nginx 的配置：daily、rotate 14、compress、delaycompress）</h3>
+<div class=col style="width:860px">
+<div class=row style="margin:0">
+ <div class="box gray" style="width:120px"><b>切割前</b></div>
+ <div class="box green" style="flex:1"><span class=mono>access.log</span><div class=small>正在写</div></div>
+ <div class="box blue" style="flex:1"><span class=mono>access.log.1</span><div class=small>昨天的，没压缩</div></div>
+ <div class="box blue" style="flex:1"><span class=mono>access.log.2.gz</span><div class=small>前天的</div></div>
+ <div class="box blue" style="flex:1"><span class=mono>… .14.gz</span><div class=small>最老的</div></div>
+</div>
+<div class=arrow>↓　每天一次（logrotate.timer 触发）</div>
+<div class=row style="margin:0">
+ <div class="box gray" style="width:120px"><b>切割后</b></div>
+ <div class="box green" style="flex:1"><span class=mono>access.log</span><div class=small>新建的空文件</div></div>
+ <div class="box blue" style="flex:1"><span class=mono>access.log.1</span><div class=small>原 access.log 改名</div></div>
+ <div class="box blue" style="flex:1"><span class=mono>access.log.2.gz</span><div class=small>原来的 .1 压缩</div></div>
+ <div class="box orange" style="flex:1"><span class=mono>.14.gz → 删除</span><div class=small>超过 14 份</div></div>
+</div>
+</div>
+<div class=note>delaycompress：最近一份 .1 先不压缩，方便直接 tail/grep；切完后 postrotate 通知 nginx 重新打开日志文件，否则 nginx 还往改了名的旧文件里写。</div></div></body></html>

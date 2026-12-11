@@ -1,0 +1,6 @@
+!printf 'Unattended-Upgrade::Automatic-Reboot "true";\nUnattended-Upgrade::Automatic-Reboot-Time "04:00";\n' | sudo tee /etc/apt/apt.conf.d/52unattended-upgrades-local
+!apt-config dump | grep Automatic-Reboot
+rm /etc/apt/apt.conf.d/52unattended-upgrades-local
+unattended-upgrade --dry-run
+!grep 'Packages that will be upgraded' /var/log/unattended-upgrades/unattended-upgrades.log | tail -1
+!grep -rn "No packages found that can be upgraded" /usr/bin/unattended-upgrade | head -3

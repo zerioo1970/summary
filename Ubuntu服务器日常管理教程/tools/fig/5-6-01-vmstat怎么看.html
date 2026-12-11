@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"><style>
+.scr{background:#1e1e1e;border-radius:6px;overflow:hidden;display:inline-block;vertical-align:top}
+.bar{background:#3a3a3a;color:#ddd;font-size:13px;padding:6px 12px}
+table{border-collapse:collapse}
+pre{margin:0;font-family:M,SC;font-size:14px;line-height:1.35;color:#e6e6e6;white-space:pre}
+td{padding:0 12px;vertical-align:middle}
+td.hl{background:#2f5d9a;box-shadow:inset 4px 0 0 #f1c40f}
+td{border:0}
+td.nt{background:#fff;color:#c0392b;font-size:14px;font-weight:bold;white-space:nowrap;padding-left:10px}
+.wrap td:first-child{background:#1e1e1e}
+</style></head><body><div id=fig><h3>vmstat 1 4 怎么看（实测）</h3>
+<table class=wrap><tr><td><pre>ubuntu@web01:~$ vmstat 1 4</pre></td><td></td></tr><tr><td class=hl><pre>procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------</pre></td><td class=nt>◀ 分组：procs 进程、memory 内存、swap、io 磁盘、cpu</td></tr><tr><td class=hl><pre> r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu</pre></td><td class=nt>◀ r 等着用 CPU 的进程数，b 等磁盘的；si/so 不为 0 说明在用 swap；wa 高说明磁盘慢</td></tr><tr><td class=hl><pre> 1  0      0 1503676  15476 304620    0    0  6099   199 3765    4 32 36 32  0  0  0</pre></td><td class=nt>◀ 第 1 行是开机以来的平均值，从第 2 行起才是每秒的实际情况</td></tr><tr><td><pre> 1  0      0 1503564  15476 304756    0    0     0     0 1200   80  1 25 75  0  0  0</pre></td><td></td></tr><tr><td><pre> 2  0      0 1503564  15476 304756    0    0     0     0 1229  102  1 25 75  0  0  0</pre></td><td></td></tr><tr><td><pre> 1  0      0 1503564  15476 304756    0    0     0     0 1194   78  1 25 75  0  0  0</pre></td><td></td></tr></table></div></body></html>

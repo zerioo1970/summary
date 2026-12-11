@@ -1,0 +1,11 @@
+cd ~/scripts
+cat nosete.sh
+./nosete.sh
+cat sete.sh
+./sete.sh
+bash nosetu.sh
+bash setu.sh
+bash -n backup-conf.sh && echo 语法没问题
+bash -n bad.sh
+rm -f nosete.sh sete.sh setu.sh nosetu.sh bad.sh
+ls

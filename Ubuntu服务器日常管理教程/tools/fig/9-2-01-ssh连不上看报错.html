@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>ssh 连不上：先看报错停在哪一步</h3>
+<div class=col style="width:860px">
+<div class=row style="margin:0"><div class="box gray" style="width:330px"><b>你看到的报错</b></div><div class="box gray" style="flex:1"><b>卡在哪一步、最常见的原因</b></div></div>
+<div class=row style="margin:0"><div class="box red" style="width:330px"><span class=mono>Connection timed out</span></div><div class="box" style="flex:1">① 网络不通：IP 写错、服务器关机、<b>防火墙/安全组把 22 端口丢弃了</b></div></div>
+<div class=row style="margin:0"><div class="box red" style="width:330px"><span class=mono>No route to host</span></div><div class="box" style="flex:1">① 网络不通：这个 IP 上根本没有机器、不在同一网段</div></div>
+<div class=row style="margin:0"><div class="box orange" style="width:330px"><span class=mono>Connection refused</span></div><div class="box" style="flex:1">② 机器在，但 22 端口没人听：<b>ssh 服务没运行</b>（配置写错后重启失败）、端口改过</div></div>
+<div class=row style="margin:0"><div class="box orange" style="width:330px"><span class=mono>Connection reset by peer</span></div><div class="box" style="flex:1">② 端口有人听，但刚连上就断：sshd 读配置失败、正在反复重启</div></div>
+<div class=row style="margin:0"><div class="box blue" style="width:330px"><span class=mono>Permission denied (publickey)</span></div><div class="box" style="flex:1">③ 连上了，认证没通过：公钥没放对、<b>家目录或 .ssh 权限太宽</b>、用户名写错</div></div>
+<div class=row style="margin:0"><div class="box blue" style="width:330px"><span class=mono>Host key verification failed</span></div><div class="box" style="flex:1">③ 没记过这台服务器的"指纹"（脚本里不能回答 yes），或者指纹变了：重装过系统，或被冒充</div></div>
+</div>
+<div class=note>① 查网络和防火墙（第 6-2、6-3 章）；② 要从 VMware 控制台登录，看 systemctl status ssh；③ 看服务器上的 journalctl -u ssh，原因写得最清楚。</div></div></body></html>

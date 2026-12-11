@@ -1,0 +1,24 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>一个连接请求进来，ufw 怎么决定放不放</h3>
+<div class=row>
+<div class="col" style="width:330px">
+ <div class="box blue"><b>来了一个连接</b><br><span class=mono>192.168.1.66 → 本机:22</span></div>
+ <div class=arrow>↓　从第 1 条规则往下比</div>
+ <div class="box red"><span class=mono>[1] DENY IN from 192.168.1.66</span><br><span class=small>来源对上了 → <b>拒绝，停止比较</b></span></div>
+ <div class="box gray" style="opacity:.55"><span class=mono>[2] OpenSSH ALLOW IN Anywhere</span><br><span class=small>轮不到它</span></div>
+</div>
+<div class="col" style="width:330px">
+ <div class="box blue"><b>来了一个连接</b><br><span class=mono>192.168.1.10 → 本机:3306</span></div>
+ <div class=arrow>↓</div>
+ <div class="box gray"><span class=mono>[1] DENY IN from 192.168.1.66</span><br><span class=small>来源不对，看下一条</span></div>
+ <div class="box gray"><span class=mono>[2] OpenSSH ALLOW IN</span>　<span class=small>端口不对</span></div>
+ <div class="box green"><span class=mono>[4] 3306/tcp ALLOW IN 192.168.1.0/24</span><br><span class=small>都对上了 → <b>放行</b></span></div>
+</div>
+<div class="col" style="width:250px">
+ <div class="box blue"><b>来了一个连接</b><br><span class=mono>任何地址 → 本机:8080</span></div>
+ <div class=arrow>↓</div>
+ <div class="box gray"><span class=small>所有规则都对不上</span></div>
+ <div class=arrow>↓</div>
+ <div class="box red"><b>默认策略：deny (incoming)</b><br><span class=small>丢弃，对方看到"超时"</span></div>
+</div>
+</div>
+<div class=note>规则按编号从上往下比，第一条对上的生效；都对不上，按默认策略处理（进来的拒绝，出去的放行）。</div></div></body></html>

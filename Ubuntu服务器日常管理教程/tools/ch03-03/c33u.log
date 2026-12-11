@@ -1,0 +1,104 @@
+ubuntu@web01:~$ cd ~/practice
+[rc=0]
+ubuntu@web01:~/practice$ ls -l site/app.conf
+-rw-r--r-- 1 ubuntu ubuntu 199 Nov 29 12:54 site/app.conf
+[rc=0]
+ubuntu@web01:~/practice$ ls -ld site
+drwxrwxr-x+ 4 ubuntu ubuntu 66 Nov 30 19:21 site
+[rc=0]
+ubuntu@web01:~/practice$ umask
+0002
+[rc=0]
+ubuntu@web01:~/practice$ touch perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ mkdir permdir
+[rc=0]
+ubuntu@web01:~/practice$ ls -ld perm.txt permdir
+-rw-rw-r-- 1 ubuntu ubuntu 0 Nov 30 20:28 perm.txt
+drwxrwxr-x+ 2 ubuntu ubuntu 6 Nov 30 20:28 permdir
+[rc=0]
+ubuntu@web01:~/practice$ chmod 600 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l perm.txt
+-rw------- 1 ubuntu ubuntu 0 Nov 30 20:28 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ chmod 644 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l perm.txt
+-rw-r--r-- 1 ubuntu ubuntu 0 Nov 30 20:28 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ chmod u+x perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l perm.txt
+-rwxr--r-- 1 ubuntu ubuntu 0 Nov 30 20:28 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ chmod go-r perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l perm.txt
+-rwx------ 1 ubuntu ubuntu 0 Nov 30 20:28 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ chmod a=r perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l perm.txt
+-r--r--r-- 1 ubuntu ubuntu 0 Nov 30 20:28 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ echo hi > perm.txt
+/opt/t/sess.sh: line 10: perm.txt: Permission denied
+[rc=1]
+ubuntu@web01:~/practice$ chmod u+w perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ echo hi > perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ cat perm.txt
+hi
+[rc=0]
+ubuntu@web01:~/practice$ chmod 000 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ cat perm.txt
+cat: perm.txt: Permission denied
+[rc=1]
+ubuntu@web01:~/practice$ chmod 644 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ touch permdir/a.txt
+[rc=0]
+ubuntu@web01:~/practice$ chmod 644 permdir
+[rc=0]
+ubuntu@web01:~/practice$ ls permdir
+a.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l permdir
+total 0
+-????????? ? ? ? ?            ? a.txt
+[rc=0]
+ubuntu@web01:~/practice$ cd permdir
+/opt/t/sess.sh: line 10: cd: permdir: Permission denied
+[rc=1]
+ubuntu@web01:~/practice$ cat permdir/a.txt
+cat: permdir/a.txt: Permission denied
+[rc=1]
+ubuntu@web01:~/practice$ chmod 755 permdir
+[rc=0]
+ubuntu@web01:~/practice$ chmod 711 permdir
+[rc=0]
+ubuntu@web01:~/practice$ ls permdir
+a.txt
+[rc=0]
+ubuntu@web01:~/practice$ cat permdir/a.txt
+[rc=0]
+ubuntu@web01:~/practice$ chmod 755 permdir
+[rc=0]
+ubuntu@web01:~/practice$ chmod 755 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ ls -l perm.txt
+-rwxr-xr-x 1 ubuntu ubuntu 3 Nov 30 20:28 perm.txt
+[rc=0]
+ubuntu@web01:~/practice$ stat -c '%a %A %U:%G %n' perm.txt permdir site/app.conf
+755 -rwxr-xr-x ubuntu:ubuntu perm.txt
+755 drwxr-xr-x ubuntu:ubuntu permdir
+644 -rw-r--r-- ubuntu:ubuntu site/app.conf
+[rc=0]
+ubuntu@web01:~/practice$ chown root perm.txt
+chown: changing ownership of 'perm.txt': Operation not permitted (os error 1)
+[rc=1]
+ubuntu@web01:~/practice$ rm -r perm.txt permdir
+[rc=0]

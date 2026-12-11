@@ -1,0 +1,13 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>remove、purge、autoremove 各删什么</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box gray" style="width:200px"><b>装 sysstat 时装进来的</b></div>
+ <div class="box blue" style="flex:1">程序文件<div class=small>/usr/bin/sar …</div></div>
+ <div class="box green" style="flex:1">配置文件<div class=small>/etc/default/sysstat …</div></div>
+ <div class="box orange" style="flex:1">自动带进来的依赖包<div class=small>别的包都不用它了</div></div>
+</div>
+<div class=row style="margin:0"><div class="box" style="width:200px"><span class=mono>apt remove</span></div><div class="box red" style="flex:1">删</div><div class="box" style="flex:1">留着（dpkg -l 显示 rc）</div><div class="box" style="flex:1">留着</div></div>
+<div class=row style="margin:0"><div class="box" style="width:200px"><span class=mono>apt purge</span></div><div class="box red" style="flex:1">删</div><div class="box red" style="flex:1">删</div><div class="box" style="flex:1">留着</div></div>
+<div class=row style="margin:0"><div class="box" style="width:200px"><span class=mono>apt autoremove</span></div><div class="box" style="flex:1">—</div><div class="box" style="flex:1">—</div><div class="box red" style="flex:1">删</div></div>
+</div>
+<div class=note>想以后重装还用原来的配置：remove；彻底不要了：purge；最后 autoremove 清理。autoremove 前看一眼它列出的包，别把还要用的删了。</div></div></body></html>

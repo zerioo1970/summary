@@ -1,0 +1,11 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>sshd 读配置的顺序：同一个设置项，先读到的算数</h3>
+<div class=col style="width:860px">
+<div class="box gray"><span class=mono>/etc/ssh/sshd_config</span> 第一行：<span class=mono>Include /etc/ssh/sshd_config.d/*.conf</span>　→ 先去读目录里的文件，按文件名排序</div>
+<div class=arrow>↓</div>
+<div class="box green">① <span class=mono>sshd_config.d/01-no-password.conf</span>：<span class=mono>PasswordAuthentication no</span>　<b>← 先读到，生效</b></div>
+<div class=arrow>↓</div>
+<div class="box orange">② <span class=mono>sshd_config.d/50-cloud-init.conf</span>：<span class=mono>PasswordAuthentication yes</span>　← 已经有值了，忽略</div>
+<div class=arrow>↓　再回来读 sshd_config 剩下的内容</div>
+<div class="box orange">③ <span class=mono>sshd_config</span> 里你改的 <span class=mono>PasswordAuthentication no</span>　← 也被忽略</div>
+</div>
+<div class=note>所以只改主文件不生效（③ 排在 ② 后面）；自己的设置放在文件名排得最靠前的 .conf 里。最终结果用 sudo sshd -T 看。nginx、systemd 是"后面的覆盖前面的"，正好相反。</div></div></body></html>

@@ -1,0 +1,18 @@
+adduser --system --group --no-create-home shopapp
+!id shopapp
+!grep shopapp /etc/passwd
+mkdir -p /opt/shopapp
+cp /opt/t/app/app.py /opt/shopapp/app.py
+chown -R root:shopapp /opt/shopapp
+chmod 750 /opt/shopapp
+chmod 640 /opt/shopapp/app.py
+!ls -ld /opt/shopapp /opt/shopapp/app.py
+!cd /opt/shopapp && timeout 3 python3 app.py; echo rc=$?
+!(cd /opt/shopapp && timeout 4 runuser -u shopapp -- python3 app.py &) ; sleep 1; curl -s http://127.0.0.1:8080/; sleep 3
+!printf 'APP_ENV=production\nAPP_PORT=8081\nDB_PASSWORD=Shop2026pass\n' | sudo tee /etc/shopapp.env
+chown root:shopapp /etc/shopapp.env
+chmod 640 /etc/shopapp.env
+!ls -l /etc/shopapp.env
+!cat /etc/shopapp.env
+!su - ubuntu -c 'cat /etc/shopapp.env'
+!(cd /opt/shopapp && set -a && . /etc/shopapp.env && set +a && timeout 4 runuser -u shopapp -- python3 app.py &) ; sleep 1; curl -s http://127.0.0.1:8081/; sleep 3

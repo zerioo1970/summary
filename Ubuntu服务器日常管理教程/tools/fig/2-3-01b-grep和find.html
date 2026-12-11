@@ -1,0 +1,10 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>grep 在文件里面找文字，find 按条件找文件</h3>
+<div class=col style="width:880px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>grep "404" access.log</b><div class=small>打开文件，一行一行看，含有 404 的那一行就打印出来</div>
+ <span class=mono class=small>… GET / 200 …　　　　✗<br>… GET /a.html 404 …　✓ 打印<br>… GET /b.css 200 …　 ✗<br>… GET /c.jpg 404 …　 ✓ 打印</span></div>
+ <div class="box green" style="flex:1"><b>find /var/log -name "*.log" -size +10M</b><div class=small>从 /var/log 开始，把每一层子目录都走一遍，同时满足所有条件的文件才列出来</div>
+ <span class=mono class=small>名字像 *.log？　且<br>大于 10M？　　　→ 都是 → 列出路径</span></div>
+</div>
+</div>
+<div class=note>找"哪一行写了什么"用 grep；找"哪个文件在哪、有多大、什么时候改的"用 find。grep -r 能在整个目录的所有文件里找文字。</div></div></body></html>

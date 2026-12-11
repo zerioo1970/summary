@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>密钥登录：钥匙留在身边，锁装到每台服务器上</h3>
+<div class=col style="width:860px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>你的 Windows</b><br><span class=mono>C:\Users\zhang\.ssh\</span><br>
+ <span class=mono>id_ed25519</span>　<b>私钥 = 钥匙</b><div class=small>只在这台电脑上，不给任何人</div>
+ <span class=mono>id_ed25519.pub</span>　<b>公钥 = 锁</b><div class=small>可以复制很多份</div></div>
+ <div class="box green" style="flex:1"><b>每台服务器</b><br><span class=mono>~/.ssh/authorized_keys</span><div class=small>一行一把"锁"（公钥），谁的公钥在这里，谁就能登录这个用户<br>web01、backup01……都装上同一把锁即可</div></div>
+</div>
+<div class=arrow>↓　登录时</div>
+<div class="box">服务器：随机出一道题 → Windows：用私钥算出答案（签名）发回去 → 服务器：用公钥验算，对上了就放行</div>
+</div>
+<div class=note>网络上传的只有"题"和"答案"，每次都不一样，偷听了也没用；私钥从不离开你的电脑。电脑丢了，就到每台服务器的 authorized_keys 里删掉那一行。</div></div></body></html>

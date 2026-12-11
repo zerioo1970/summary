@@ -1,0 +1,7 @@
+!printf '[DEFAULT]\nbantime = 1d\nfindtime = 30m\nmaxretry = 3\nignoreip = 127.0.0.1/8 ::1 192.168.1.10\n\n[sshd]\nenabled = true\n' | sudo tee /etc/fail2ban/jail.local >/dev/null
+fail2ban-client -t
+#rm -f /var/log/auth.log; touch /var/log/auth.log; mkdir -p /run/fail2ban; fail2ban-server -b >/dev/null 2>&1; sleep 3
+fail2ban-client get sshd bantime
+fail2ban-client get sshd maxretry
+fail2ban-client get sshd findtime
+#fail2ban-client stop

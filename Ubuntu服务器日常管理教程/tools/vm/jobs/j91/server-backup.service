@@ -1,0 +1,9 @@
+# /etc/systemd/system/server-backup.service
+[Unit]
+Description=每天备份网站和配置文件
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/server-backup.sh

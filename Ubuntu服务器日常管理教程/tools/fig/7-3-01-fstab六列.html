@@ -1,0 +1,10 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>/etc/fstab 一行六列</h3>
+<div class=row style="gap:6px">
+<div class="box blue" style="width:300px"><span class=mono>UUID=9ee5b3fe-…-9352c57bfd70</span><div class=small>① 用什么找到这个分区<br>用 UUID，不用 /dev/sdb1</div></div>
+<div class="box green" style="width:90px"><span class=mono>/data</span><div class=small>② 挂到哪个目录<br>目录要先建好</div></div>
+<div class="box orange" style="width:80px"><span class=mono>ext4</span><div class=small>③ 文件系统</div></div>
+<div class="box red" style="width:170px"><span class=mono>defaults,nofail</span><div class=small>④ 挂载选项<br><b>nofail</b>：挂不上也照常开机</div></div>
+<div class="box gray" style="width:70px"><span class=mono>0</span><div class=small>⑤ dump 备份<br>一律写 0</div></div>
+<div class="box gray" style="width:130px"><span class=mono>2</span><div class=small>⑥ 开机检查顺序<br>根分区 1，其他 2，不检查 0</div></div>
+</div>
+<div class=note>列之间用空格或 Tab 分开，个数不限。改完先 <span class=mono>sudo findmnt --verify</span>，再 <span class=mono>sudo mount -a</span>，都没问题才算完成。</div></div></body></html>

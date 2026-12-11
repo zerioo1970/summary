@@ -1,0 +1,45 @@
+#cloud-config
+hostname: web01
+preserve_hostname: false
+timezone: Asia/Shanghai
+growpart:
+  mode: 'off'
+resize_rootfs: false
+users:
+  - name: ubuntu
+    groups: [sudo, adm]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: false
+    plain_text_passwd: Abc12345
+write_files:
+  - path: /usr/local/sbin/kiro-job
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      # 测试用：开机后若有 LABEL=JOB 的磁盘，执行其中的 job.sh，结果写回该盘，然后关机
+      dev=$(blkid -L JOB) || exit 0
+      mkdir -p /mnt/job && mount "$dev" /mnt/job || exit 0
+      echo "=== JOB START $(date '+%F %T') ===" > /dev/ttyS0
+      cd /root && bash /mnt/job/job.sh > /mnt/job/out.txt 2>&1
+      echo "=== JOB END rc=$? ===" >> /mnt/job/out.txt
+      cat /mnt/job/out.txt > /dev/ttyS0
+      sync; umount /mnt/job
+      [ -e /mnt/nopoweroff ] || systemctl poweroff
+  - path: /etc/systemd/system/kiro-job.service
+    content: |
+      [Unit]
+      Description=Kiro test job
+      After=multi-user.target network-online.target
+      Wants=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/kiro-job
+      StandardOutput=journal+console
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [growpart, /dev/sda, "1"]
+  - [resize2fs, /dev/sda1]
+  - [systemctl, enable, kiro-job.service]
+  - [sh, -c, "echo FIRSTBOOT-DONE > /dev/ttyS0"]

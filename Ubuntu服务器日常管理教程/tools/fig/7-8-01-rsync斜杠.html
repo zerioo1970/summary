@@ -1,0 +1,14 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>rsync 源路径末尾有没有 /，结果不一样</h3>
+<div class=row>
+<div class=col style="width:420px">
+<div class="box green"><span class=mono>rsync -av /srv/www/shop/html<b style="color:#c0392b">/</b> ~/mirror/</span></div>
+<div class=small>"把 html <b>里面的东西</b>复制到 mirror"</div>
+<div class="box gray mono" style="line-height:1.6">~/mirror/<br>├── index.html<br>├── page1.html<br>├── css/<br>└── img/</div>
+</div>
+<div class=col style="width:420px">
+<div class="box orange"><span class=mono>rsync -av /srv/www/shop/html ~/mirror2/</span></div>
+<div class=small>"把 html <b>这个目录本身</b>复制到 mirror2"</div>
+<div class="box gray mono" style="line-height:1.6">~/mirror2/<br>└── html/<br>　　├── index.html<br>　　├── page1.html<br>　　└── …</div>
+</div>
+</div>
+<div class=note>目标路径末尾的 / 无所谓；源路径末尾的 / 决定多不多一层目录。配合 --delete 时写错，可能删掉一大片。</div></div></body></html>

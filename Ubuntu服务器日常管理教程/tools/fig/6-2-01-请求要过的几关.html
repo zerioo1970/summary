@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>从浏览器到网站程序，一次访问要过的几关</h3>
+<div class=col style="width:720px">
+<div class="box blue"><b>① 你的 Windows 电脑</b>　浏览器访问 <span class=mono>http://192.168.1.50:80</span></div>
+<div class=arrow>↓　<span class=small>网络通不通？ ping 192.168.1.50</span></div>
+<div class="box gray"><b>② 局域网 / VMware 桥接</b>　<span class=small>虚拟机和电脑在同一个网段</span></div>
+<div class=arrow>↓　<span class=small>防火墙放没放行？ sudo ufw status（第 6-3 章）</span></div>
+<div class="box red"><b>③ 服务器的防火墙 ufw</b>　<span class=small>没放行的端口，包在这里被丢掉 → 超时</span></div>
+<div class=arrow>↓　<span class=small>有没有程序在监听这个端口、监听在哪个地址？ sudo ss -tlnp</span></div>
+<div class="box orange"><b>④ 监听地址和端口</b><br>
+<span class=mono>0.0.0.0:80</span>　<span class=small>所有网卡都接受，外面能访问</span><br>
+<span class=mono>127.0.0.1:8081</span>　<span class=small>只接受本机访问，外面连接会被拒绝</span></div>
+<div class=arrow>↓</div>
+<div class="box green"><b>⑤ 程序本身</b>　nginx / shopapp　<span class=small>本机 curl 能不能拿到正确结果？</span></div>
+</div>
+<div class=note>排查时从下往上：先在服务器上 curl 本机，再看监听地址，再看防火墙，最后看网络。</div></div></body></html>

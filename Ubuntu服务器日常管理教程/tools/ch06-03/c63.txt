@@ -1,0 +1,36 @@
+#mkdir -p /run/sshd; /usr/sbin/sshd; nginx; sleep 0.5
+!nc -zv 127.0.0.1 22
+!nc -zv 127.0.0.1 3306
+ufw status
+ufw app list
+ufw app info OpenSSH
+ufw app info 'Nginx Full'
+!grep -E '^DEFAULT_(INPUT|OUTPUT|FORWARD)_POLICY|^IPV6' /etc/default/ufw
+ufw allow OpenSSH
+ufw show added
+!yes | sudo ufw enable
+ufw status
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw status verbose
+ufw allow from 192.168.1.10 to any port 3306 proto tcp
+ufw deny 8081
+ufw status numbered
+ufw delete 5
+ufw status numbered
+ufw delete allow 443/tcp
+ufw allow 'Nginx Full'
+ufw status
+ufw delete allow 80/tcp
+ufw status numbered
+ufw allow 22
+ufw limit OpenSSH
+ufw status
+iptables -S ufw-user-input
+ufw reload
+ufw logging on
+!grep -n -i 'ufw' /etc/ufw/ufw.conf | head
+ufw disable
+ufw status
+ufw enable
+ufw status

@@ -1,0 +1,10 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>drop-in：不改软件包的文件，只追加几行</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:1"><b>软件包自带（不要改）</b><br><span class=mono>/usr/lib/systemd/system/nginx.service</span><div class=small>升级 nginx 时会被新版本覆盖</div></div>
+ <div class="box green" style="flex:1"><b>你加的</b><br><span class=mono>/etc/systemd/system/nginx.service.d/override.conf</span><br><span class=mono>[Service]<br>Restart=on-failure<br>RestartSec=5</span></div>
+</div>
+<div class=arrow>↓　daemon-reload 时 systemd 把两个合在一起，同一项以 drop-in 为准</div>
+<div class="box blue">nginx 实际使用的设置 = 原文件 + override.conf　（<span class=mono>systemctl cat nginx</span> 能看到两部分；<span class=mono>systemctl status</span> 多一行 <span class=mono>Drop-In:</span>）</div>
+</div>
+<div class=note>升级 nginx 只会换掉原文件，你的 override.conf 还在。目录名要和服务名一字不差，文件必须以 .conf 结尾。</div></div></body></html>

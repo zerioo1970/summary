@@ -1,0 +1,20 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>读懂一行命令：提示符告诉你"我是谁、在哪"，后面是你敲的命令</h3>
+<div class=col style="width:880px">
+<div class=row style="margin:0">
+ <div class="box gray" style="flex:1"><span class=mono>ubuntu</span><div class=small>当前用户</div></div>
+ <div class="box gray" style="flex:0.4"><span class=mono>@</span></div>
+ <div class="box gray" style="flex:1"><span class=mono>web01</span><div class=small>主机名：在哪台服务器上</div></div>
+ <div class="box gray" style="flex:0.4"><span class=mono>:</span></div>
+ <div class="box gray" style="flex:1"><span class=mono>~</span><div class=small>当前目录，~ 是家目录 /home/ubuntu</div></div>
+ <div class="box gray" style="flex:0.8"><span class=mono>$</span><div class=small>普通用户；root 是 #</div></div>
+</div>
+<div class=arrow>↓　提示符后面是你输入的命令，用空格分成几段</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><span class=mono>ls</span><div class=small><b>命令</b>：要做什么</div></div>
+ <div class="box green" style="flex:1"><span class=mono>-l -a</span>（或 <span class=mono>-la</span>）<div class=small><b>选项</b>：怎么做，以 - 开头</div></div>
+ <div class="box orange" style="flex:1"><span class=mono>/etc</span><div class=small><b>参数</b>：对谁做</div></div>
+</div>
+<div class=arrow>↓　回车后命令执行，结束时留下一个退出码</div>
+<div class="box">屏幕上的输出 + 退出码 <span class=mono>echo $?</span>：<b>0 = 成功</b>，非 0 = 出错（脚本靠它判断，第 2-7 章）</div>
+</div>
+<div class=note>Linux 区分大小写，空格是分隔符：ls 和 LS 是两回事，-la 和 - la 也是两回事。</div></div></body></html>

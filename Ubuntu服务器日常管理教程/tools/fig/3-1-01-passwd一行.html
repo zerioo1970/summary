@@ -1,0 +1,22 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>/etc/passwd 的一行：用冒号分成 7 段</h3>
+<div class=col style="width:900px">
+<div class="box gray mono" style="text-align:center;font-size:17px">zhangsan : x : 1001 : 1001 : Zhang San,,, : /home/zhangsan : /bin/bash</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>① 用户名</b><div class=small>登录时输入的名字</div></div>
+ <div class="box gray" style="flex:1"><b>② x</b><div class=small>密码不在这里，在 /etc/shadow（只有 root 能读）</div></div>
+ <div class="box green" style="flex:1"><b>③ UID 1001</b><div class=small>系统认的是这个号码；普通用户从 1000 开始</div></div>
+ <div class="box green" style="flex:1"><b>④ GID 1001</b><div class=small>主组的号码（同名组 zhangsan）</div></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1"><b>⑤ 说明</b><div class=small>全名、电话等，adduser 时填的</div></div>
+ <div class="box orange" style="flex:1"><b>⑥ 家目录</b><div class=small>登录后的 ~</div></div>
+ <div class="box orange" style="flex:1"><b>⑦ 登录 shell</b><div class=small>/bin/bash 能登录；/usr/sbin/nologin 不能登录</div></div>
+</div>
+<div class=arrow>↓　三个文件的分工</div>
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><span class=mono>/etc/passwd</span><div class=small>有哪些用户（谁都能读）</div></div>
+ <div class="box blue" style="flex:1"><span class=mono>/etc/group</span><div class=small>有哪些组、组里有谁</div></div>
+ <div class="box red" style="flex:1"><span class=mono>/etc/shadow</span><div class=small>密码的哈希、过期时间（只有 root 能读）</div></div>
+</div>
+</div>
+<div class=note>文件的所有者在磁盘上记的也是 UID 号码，ls -l 显示名字时才去 /etc/passwd 里查。删了用户，他的文件就只剩一个号码。</div></div></body></html>

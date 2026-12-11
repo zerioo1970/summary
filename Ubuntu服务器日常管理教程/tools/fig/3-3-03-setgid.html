@@ -1,0 +1,8 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>setgid：让目录里新建的文件自动属于目录的组</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box red" style="flex:1"><b>没有 setgid</b>（<span class=mono>chmod 775</span>）<br>张三在 html 里新建 <span class=mono>a.html</span><br>→ 所属组是 <b>zhangsan</b>（张三的主组）<div class=small>李四在 webadmin 组里，却改不了 a.html</div></div>
+ <div class="box green" style="flex:1"><b>有 setgid</b>（<span class=mono>chmod 2775</span>，ls 显示 <span class=mono>drwxrwsr-x</span>）<br>张三在 html 里新建 <span class=mono>a.html</span><br>→ 所属组是 <b>webadmin</b>（目录的组）<div class=small>同组的人都能改，这才是"共享目录"</div></div>
+</div>
+</div>
+<div class=note>ls -ld 看到组权限的 x 位置变成 s，就是设了 setgid。第 9-3 章发布网站时也靠它让新传上去的文件归 webadmin 组。</div></div></body></html>
