@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily backup of /srv/www/shop
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target
