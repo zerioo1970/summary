@@ -12,7 +12,7 @@
 - 需要的环境：`ssh web01` 登录服务器；你自己的 Windows 电脑上有浏览器。
 - 本章的新概念有三个：**服务和 unit 文件**（systemd 怎么知道如何启动一个程序）、**"现在是否运行"和"开机是否启动"是两回事**（`start` 和 `enable`）、**`restart` 和 `reload` 的区别**。
 
-> **关于本章的实测**：测试环境里 systemd 不能作为系统管理器运行，所以 `systemctl start/stop/restart/reload/status` 和 `journalctl` 的输出**未实机验证**，正文里会逐处标出。下面这些是实测的：安装 nginx、`systemctl enable/disable/mask/is-enabled/list-unit-files`（这几个命令只改文件，不需要 systemd 在运行）、nginx 本身的行为（直接运行 nginx 实测：监听 80 端口、返回网页、`nginx -t` 检查和报错、端口被占用的报错），以及练习里的 sudo 规则。
+> **关于本章的实测**：写这一章时测试环境里 systemd 不能运行；后来（第 7 部分起）换成了运行真实 systemd 的测试虚拟机，`systemctl start/stop/restart/reload/status`、`--now`、`--failed` 和 `journalctl` 的输出都已补测，正文里标为实测。下面这些是实测的：安装 nginx、`systemctl enable/disable/mask/is-enabled/list-unit-files`（这几个命令只改文件，不需要 systemd 在运行）、nginx 本身的行为（直接运行 nginx 实测：监听 80 端口、返回网页、`nginx -t` 检查和报错、端口被占用的报错），以及练习里的 sudo 规则。
 
 ---
 
@@ -183,8 +183,6 @@ WantedBy=multi-user.target
 
 ## 4-1.4 启动、停止、重启、重新加载
 
-> ⚠ 本节 `systemctl` 命令的执行效果未实机验证，用法和说明按 systemd 官方文档和 nginx 的 unit 文件写成。
-
 | 命令 | 做什么 | 网站会断吗 |
 |---|---|---|
 | `sudo systemctl stop nginx` | 停止 | 停了就打不开 |
@@ -192,7 +190,36 @@ WantedBy=multi-user.target
 | `sudo systemctl restart nginx` | 先停再启动 | **会断一下**，正在下载的连接会中断 |
 | `sudo systemctl reload nginx` | 让 nginx 重新读配置文件，不停进程 | **不断**，正在处理的请求照常完成 |
 
-这些命令成功时**没有任何输出**。做完要自己确认状态（4-1.6）或 `curl` 一下。
+这些命令成功时**没有任何输出**。做完要自己确认状态（4-1.6）或 `curl` 一下：
+
+```bash
+ubuntu@web01:~$ sudo systemctl stop nginx
+ubuntu@web01:~$ curl -I http://localhost
+curl: (7) Failed to connect to localhost port 80 after 5 ms: Could not connect to server
+ubuntu@web01:~$ sudo systemctl start nginx
+ubuntu@web01:~$ curl -sI http://localhost | head -1
+HTTP/1.1 200 OK
+```
+
+（实测，第 4 部分以后补测的，curl 显示的进度表头省略了。）停了以后 curl 连不上，启动后返回 200。
+
+restart 和 reload 的区别，看进程号就明白：
+
+```bash
+ubuntu@web01:~$ pgrep -a nginx | head -2
+850 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+851 nginx: worker process
+ubuntu@web01:~$ sudo systemctl restart nginx
+ubuntu@web01:~$ pgrep -a nginx | head -2
+868 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+869 nginx: worker process
+ubuntu@web01:~$ sudo systemctl reload nginx
+ubuntu@web01:~$ pgrep -a nginx | head -2
+868 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+879 nginx: worker process
+```
+
+（实测。）restart 后 master 的进程号从 850 变成 868：整个 nginx 停掉又重新启动了。reload 后 master 还是 868，只有 worker 换成了新的（879）：master 读了新配置，启动新的 worker，旧 worker 把手头的请求处理完再退出，所以不断网。
 
 ### restart 和 reload 怎么选
 
@@ -276,7 +303,23 @@ nginx: configuration file /etc/nginx/nginx.conf test failed
 
    文件名是 `sites-enabled/default`，你改的却是 `sites-available/default`：前者是指向后者的软链接（第 2-2 章），是同一个文件。第 5 部分会讲这两个目录。
 
-4. 这时如果执行 `sudo systemctl reload nginx`，reload 会失败，**但正在运行的 nginx 继续用旧配置工作，网站不会断**（⚠ 未实机验证）。如果执行的是 `restart`，nginx 停了却启动不起来，网站就断了。这就是"先 `nginx -t`，再 reload"的原因。
+4. 这时如果执行 `sudo systemctl reload nginx`，reload 会失败，**但正在运行的 nginx 继续用旧配置工作，网站不会断**；如果执行的是 `restart`，nginx 停了却启动不起来，网站就断了。实测（测试机当时的网站配置文件叫 `company`，所以报错里的文件名和行号与你的不同）：
+
+   ```bash
+   ubuntu@web01:~$ sudo systemctl reload nginx
+   Job for nginx.service failed.
+   See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+   ubuntu@web01:~$ systemctl is-active nginx; curl -sI http://localhost | head -1
+   active
+   HTTP/1.1 200 OK
+   ubuntu@web01:~$ sudo systemctl restart nginx
+   Job for nginx.service failed because the control process exited with error code.
+   See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+   ubuntu@web01:~$ systemctl is-active nginx
+   failed
+   ```
+
+   reload 失败后 nginx 仍是 `active`，网页照常返回 200；restart 失败后变成了 `failed`，网站断了。这就是"先 `nginx -t`，再 reload"的原因。
 
 5. 改回来，检查，重新加载：
 
@@ -288,7 +331,7 @@ nginx: configuration file /etc/nginx/nginx.conf test failed
    ubuntu@web01:~$ sudo systemctl reload nginx
    ```
 
-   （前两条实测。）
+   （实测。）
 
 ---
 
@@ -333,7 +376,24 @@ enabled
 | `sudo systemctl enable --now nginx` | 设为开机自启，并且现在启动 |
 | `sudo systemctl disable --now nginx` | 取消开机自启，并且现在停止 |
 
-> ⚠ `--now` 的启动、停止效果未实机验证。
+实测：
+
+```bash
+ubuntu@web01:~$ sudo systemctl disable --now nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install disable nginx
+Removed '/etc/systemd/system/multi-user.target.wants/nginx.service'.
+ubuntu@web01:~$ systemctl is-active nginx; systemctl is-enabled nginx
+inactive
+disabled
+ubuntu@web01:~$ sudo systemctl enable --now nginx
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Created symlink '/etc/systemd/system/multi-user.target.wants/nginx.service' → '/usr/lib/systemd/system/nginx.service'.
+ubuntu@web01:~$ systemctl is-active nginx; systemctl is-enabled nginx
+active
+enabled
+```
 
 ### mask：彻底禁止启动
 
@@ -384,37 +444,38 @@ ssh.socket                                   enabled  enabled
 
 ## 4-1.6 看状态：systemctl status
 
-> ⚠ 本节 `systemctl status` 的输出未实机验证，下面是 systemd 的标准格式，进程号、时间、内存会不同。
-
 ```bash
 ubuntu@web01:~$ systemctl status nginx
-```
-
-正常时大致是这样：
-
-```text
 ● nginx.service - A high performance web server and a reverse proxy server
      Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
-     Active: active (running) since Mon 2026-11-30 20:57:50 CST; 5min ago
+     Active: active (running) since Fri 2026-12-11 18:07:49 CST; 292ms ago
+ Invocation: 51e091694561454680589d885dc95d26
        Docs: man:nginx(8)
-   Main PID: 1234 (nginx)
-      Tasks: 3
-     Memory: 3.2M
+    Process: 1179 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 1181 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 1182 (nginx)
+      Tasks: 5 (limit: 1801)
+     Memory: 4.5M (peak: 4.7M)
+        CPU: 324ms
      CGroup: /system.slice/nginx.service
-             ├─1234 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
-             └─1235 "nginx: worker process"
+             ├─1182 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─1183 "nginx: worker process"
+             ├─1184 "nginx: worker process"
+             ├─1185 "nginx: worker process"
+             └─1186 "nginx: worker process"
 
-Nov 30 20:57:50 web01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
-Nov 30 20:57:50 web01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 11 18:07:49 web01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 11 18:07:49 web01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
 ```
 
-按 `q` 退出（输出较长时会进入 `less`）。
+（实测，补测时的输出，测试机是 4 核，所以有 4 个 worker。）按 `q` 退出（输出较长时会进入 `less`）。
 
 | 行 | 看什么 |
 |---|---|
 | 开头的 `●` | 绿色表示正常运行，红色表示失败，白色表示没运行 |
 | `Loaded:` | unit 文件在哪；分号后的 `enabled` 是开机自启设置 |
 | `Active:` | **最重要的一行**：`active (running)` 正在运行；`inactive (dead)` 已停止；`failed` 启动失败 |
+| `Process: … ExecStartPre=… nginx -t` | 启动前 systemd 先替你执行了一次 `nginx -t`，`status=0/SUCCESS` 是检查通过 |
 | `Main PID:` | 主进程的进程号（第 5 部分讲进程） |
 | `CGroup:` | 这个服务的所有进程 |
 | 最后几行 | 这个服务最近的日志 |
@@ -438,7 +499,7 @@ ubuntu@web01:~$ systemctl is-active nginx
 active
 ```
 
-> ⚠ 未实机验证。停止时输出 `inactive`，失败时输出 `failed`。
+（实测。）停止时输出 `inactive`，失败时输出 `failed`（实测，见上面 4-1.4 和下面 4-1.7）。
 
 ---
 
@@ -457,7 +518,7 @@ nginx: [emerg] still could not bind()
 
 `bind() to 0.0.0.0:80 failed (98: Address already in use)`："绑定 80 端口失败，地址已被使用"。nginx 会重试 5 次，最后放弃。
 
-用 systemd 启动时，你看到的是这样的（⚠ 未实机验证）：
+用 systemd 启动时，你看到的是这样的（实测：先停掉 nginx，用 `python3 -m http.server 80` 占住 80 端口，再启动 nginx）：
 
 ```bash
 ubuntu@web01:~$ sudo systemctl start nginx
@@ -475,7 +536,28 @@ systemd 不会把 nginx 的报错直接显示给你，只告诉你"失败了，�
    ubuntu@web01:~$ systemctl status nginx
    ```
 
-   `Active:` 是 `failed`，最后几行日志里能看到上面那种 `bind() … failed` 的原因（⚠ 未实机验证）。
+   ```text
+   × nginx.service - A high performance web server and a reverse proxy server
+        Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+        Active: failed (Result: exit-code) since Fri 2026-12-11 18:07:55 CST; 131ms ago
+      Duration: 406ms
+    Invocation: 417c5a52e04a458ab9cdb532b3ce1e0c
+          Docs: man:nginx(8)
+       Process: 1197 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+       Process: 1199 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=1/FAILURE)
+      Mem peak: 1.8M
+           CPU: 271ms
+
+   Dec 11 18:07:53 web01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+   Dec 11 18:07:53 web01 nginx[1199]: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)
+   ……（同样的一行共 5 次）
+   Dec 11 18:07:55 web01 nginx[1199]: nginx: [emerg] still could not bind()
+   Dec 11 18:07:55 web01 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+   Dec 11 18:07:55 web01 systemd[1]: nginx.service: Failed with result 'exit-code'.
+   Dec 11 18:07:55 web01 systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.
+   ```
+
+   （实测。）开头变成红色的 `×`，`Active:` 是 `failed`。`ExecStartPre`（`nginx -t`）是 `SUCCESS`，说明配置没错；`ExecStart` 是 `FAILURE`，日志里写着原因 `bind() … Address already in use`。
 
 2. **看完整日志**（日志第 8-1 章详细讲）：
 
@@ -489,7 +571,7 @@ systemd 不会把 nginx 的报错直接显示给你，只告诉你"失败了，�
    | `-n 30` | 最后 30 行 |
    | `--no-pager` | 直接输出，不进入 `less` |
 
-   要一边操作一边看新日志，用 `journalctl -u nginx -f`，`Ctrl+C` 退出（和第 2-3 章的 `tail -f` 一样）。（⚠ journalctl 输出未实机验证。）
+   输出和上面 status 最后几行一样，只是行数更多（实测）。要一边操作一边看新日志，用 `journalctl -u nginx -f`，`Ctrl+C` 退出（和第 2-3 章的 `tail -f` 一样，第 8-1 章有实测）。
 
 3. **按报错处理**：
 
@@ -507,7 +589,14 @@ systemd 不会把 nginx 的报错直接显示给你，只告诉你"失败了，�
    LISTEN       0            511                         [::]:80                        [::]:*          users:(("nginx",pid=27,fd=6),("nginx",pid=26,fd=6),…
    ```
 
-   （实测，行尾很长，这里截断了。）`users:((…))` 里是占用这个端口的程序名。看到不是 nginx 的程序，就知道是谁抢了端口。
+   （实测，行尾很长，这里截断了。）`users:((…))` 里是占用这个端口的程序名。上面制造故障时查到的是：
+
+   ```bash
+   ubuntu@web01:~$ sudo ss -tlnp | grep ':80 '
+   LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:(("python3",pid=1194,fd=3))
+   ```
+
+   （实测。）不是 nginx，是一个 `python3` 程序抢了端口。
 
 4. **改好后再启动**，然后确认：
 
@@ -523,9 +612,26 @@ systemd 不会把 nginx 的报错直接显示给你，只告诉你"失败了，�
 
 ```bash
 ubuntu@web01:~$ systemctl --failed
+  UNIT          LOAD   ACTIVE SUB    DESCRIPTION
+● nginx.service loaded failed failed A high performance web server and a reverse proxy server
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
 ```
 
-> ⚠ 未实机验证。没有失败的服务时显示 `0 loaded units listed.`。每天巡检时看一眼（第 8-2 章）。
+（实测，这是上面 80 端口被占时的结果。）停掉占端口的程序、启动 nginx 之后再看：
+
+```bash
+ubuntu@web01:~$ systemctl --failed
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
+```
+
+（实测。）每天巡检时看一眼（附录 C）。
 
 ---
 
