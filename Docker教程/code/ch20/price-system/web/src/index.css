@@ -1,0 +1,12 @@
+/* src/index.css */
+body { font-family: sans-serif; margin: 40px; color: #222; }
+h1 { color: #1565c0; }
+nav a { margin-right: 16px; }
+table { border-collapse: collapse; margin-top: 16px; }
+th, td { border: 1px solid #bbb; padding: 6px 16px; }
+th { background: #e3f2fd; }
+td.num { text-align: right; }
+.error { color: #c62828; }
+.ver { color: #888; margin-top: 24px; }
+input { padding: 6px 10px; width: 240px; margin-right: 8px; }
+button { padding: 6px 16px; }

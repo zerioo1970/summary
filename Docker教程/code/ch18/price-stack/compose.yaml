@@ -1,0 +1,17 @@
+# compose.yaml：价格系统 = 后端（.NET）+ 前端（nginx）
+# 在 ~/price-stack 目录里执行 docker compose up -d
+services:
+  # 服务名 price-api 就是其他容器访问它时用的名字（nginx 配置里写的就是它）
+  price-api:
+    build: ../PriceApi          # 用 ../PriceApi 目录里的 Dockerfile 构建
+    image: price-api:1.2        # 构建出来的镜像叫这个名字
+    environment:
+      TZ: Asia/Shanghai
+
+  web:
+    build: ../price-web
+    image: price-web:2.0
+    ports:
+      - "8080:80"               # 等同于 docker run -p 8080:80
+    depends_on:
+      - price-api               # 先启动 price-api，再启动 web

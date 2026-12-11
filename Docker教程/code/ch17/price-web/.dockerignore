@@ -1,0 +1,6 @@
+# .dockerignore（前端项目）
+node_modules/
+dist/
+.vscode/
+Dockerfile
+.dockerignore

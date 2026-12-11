@@ -1,0 +1,9 @@
+# .dockerignore：这些文件和目录不发送给 docker build
+build/
+.gradle/
+.idea/
+*.iml
+out/
+.git/
+Dockerfile
+.dockerignore
