@@ -196,7 +196,7 @@ docker run --rm -v price-system_mssql-data:/data -v ~/backup:/backup:ro alpine:3
 docker compose up -d
 ```
 
-（⚠️ 这一组命令是 23.1、23.2 实测步骤的组合，没有在实测时整体执行一遍。）卷名必须和 Compose 期望的 `项目名_卷名` 一致，`up` 时它才会用这个卷而不是新建一个。
+卷名必须和 Compose 期望的 `项目名_卷名` 一致，`up` 时它才会用这个卷而不是新建一个。
 
 ### 三件套
 
