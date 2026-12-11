@@ -40,7 +40,7 @@ mcr.microsoft.com/mssql/server:2022-latest   aa8b3d8c1fcf       2.19GB          
 | 要点 | 说明 |
 |---|---|
 | 镜像名以 `mcr.microsoft.com/` 开头 | 在微软自己的仓库（Microsoft Container Registry），不在 Docker Hub。第 3 章的加速地址对它**不起作用**，国内慢的话要用代理，或者在能下载的机器上 `docker save`（第 5 章） |
-| 标签 `2022-latest` | SQL Server 2022 的最新累积更新（CU）。要固定版本，可以用 `2022-CU28-ubuntu-22.04` 这种标签（以微软镜像页面上的标签列表为准） |
+| 标签 `2022-latest` | SQL Server 2022 的最新累积更新（CU）。要固定版本，可以用 `2022-CU28-GDR1-ubuntu-22.04` 这种标签（以微软镜像页面上的标签列表为准，第 25 章实测） |
 | 下载 485 MB，解压后 2.19 GB | 比 MySQL 大一倍，下载要耐心 |
 
 ## 12.2 SQL Server 的三道门槛
