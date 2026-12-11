@@ -464,7 +464,7 @@ error_page 换上自己的错误页，维护开关用 if 加命名 location，lo
 # 内网访问时绕过维护（第 19 章练习 1）
 map $remote_addr $maint_bypass {
     default          "";
-    ~^192\.168\.1\.  1;
+    ~^192\.168\.1\.  office;          # 不要用 1，原因见下面的表
 }
 ```
 
