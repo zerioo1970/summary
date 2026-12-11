@@ -250,6 +250,8 @@ Filesystem                         Size  Used Avail Use% Mounted on
 
 ---
 
+![lvextend 加不加 -r](image/7-4-02-扩容两层.png)
+
 ## 7-4.5 加一块新盘，并入卷组再扩容
 
 卷组的空闲空间用完了，根目录还要更大：加一块盘。

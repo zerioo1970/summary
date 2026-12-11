@@ -1,0 +1,12 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>内存耗尽时，内核的 OOM killer 挑一个进程结束</h3>
+<div class=col style="width:900px">
+<div class="box gray">程序还在不停申请内存 → 空闲内存、能让出来的缓存、swap 都用完了</div>
+<div class=arrow>↓　再分不出内存，整个系统都会卡死，内核只能"丢车保帅"</div>
+<div class="box red"><b>OOM killer</b>：给每个进程打分（主要看占了多少内存，再加上 <span class=mono>oom_score_adj</span>），分最高的被 KILL<br><span class=mono class=small>Out of memory: Killed process 768 (python3) … anon-rss:1781892kB …</span></div>
+<div class=arrow>↓</div>
+<div class=row style="margin:0">
+ <div class="box orange" style="flex:1"><b>没有设上限</b><div class=small>整台机器的内存被一个程序吃光，被结束的可能是它，也可能是数据库等别的重要服务</div></div>
+ <div class="box green" style="flex:1"><b>服务设了 MemoryMax=</b><div class=small>只在这个服务内部挑进程结束（Memory cgroup out of memory），别的服务不受影响；systemctl status 显示 oom-kill</div></div>
+</div>
+</div>
+<div class=note>事后用 journalctl -k | grep -i "out of memory" 查；被结束的服务如果设了 Restart=on-failure，会被自动拉起来。</div></div></body></html>

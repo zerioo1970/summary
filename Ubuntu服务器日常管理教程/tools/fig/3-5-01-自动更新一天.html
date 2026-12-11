@@ -1,0 +1,15 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>自动安全更新的一天：两个定时器各做一件事</h3>
+<div class=col style="width:900px">
+<div class=row style="margin:0">
+ <div class="box blue" style="flex:1"><b>apt-daily.timer</b><div class=small>每天 6:00、18:00 + 随机推迟最多 12 小时</div>→ 相当于 <span class=mono>apt update</span>：下载最新清单</div>
+ <div class="box green" style="flex:1"><b>apt-daily-upgrade.timer</b><div class=small>每天 6:00 + 随机推迟最多 60 分钟</div>→ 运行 <span class=mono>unattended-upgrade</span>：只装<b>安全更新</b></div>
+</div>
+<div class=arrow>↓　装什么、装完做什么，由 apt.conf.d 里的文件决定（按文件名顺序读，后读的覆盖先读的）</div>
+<div class="box">20auto-upgrades（开关：每天做不做）→ 50unattended-upgrades（默认规则：只装 -security）→ 52unattended-upgrades-local（你的修改：要不要自动重启、几点重启）</div>
+<div class=arrow>↓　结果</div>
+<div class=row style="margin:0">
+ <div class="box" style="flex:1">日志：<span class=mono>/var/log/unattended-upgrades/</span></div>
+ <div class="box orange" style="flex:1">装了新内核等：生成 <span class=mono>/var/run/reboot-required</span>，等你（或自动）重启</div>
+</div>
+</div>
+<div class=note>随机推迟是为了不让全世界的服务器同一秒去下载。它只装安全更新，普通的功能更新仍要你自己 apt upgrade。</div></div></body></html>
