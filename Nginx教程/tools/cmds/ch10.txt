@@ -1,0 +1,24 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -f /etc/nginx/sites-enabled/* /etc/nginx/sites-available/00-default; nginx
+cp /home/ubuntu/ch10/web.conf /etc/nginx/sites-available/web
+cp /home/ubuntu/ch10/price.conf /etc/nginx/sites-available/price
+ln -s /etc/nginx/sites-available/web /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/price /etc/nginx/sites-enabled/
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s -H "Host: www.price.test" http://192.168.1.50/ | grep title
+curl -s -H "Host: docs.price.test" http://192.168.1.50/ | grep title
+curl -s --resolve docs.price.test:80:192.168.1.50 http://docs.price.test/health
+curl -s http://192.168.1.50/ | grep title
+curl -s -H "Host: shop.price.test" http://192.168.1.50/ | grep title
+ls /etc/nginx/sites-enabled
+cp /home/ubuntu/ch10/00-default.conf /etc/nginx/sites-available/00-default
+ln -s /etc/nginx/sites-available/00-default /etc/nginx/sites-enabled/
+ls /etc/nginx/sites-enabled
+nginx -t
+nginx -s reload
+#sleep 1
+curl -sS http://192.168.1.50/
+curl -s -H "Host: www.price.test" http://192.168.1.50/ | grep title
+curl -s -H "Host: WWW.Price.Test" http://192.168.1.50/ | grep title
+tail -2 /var/log/nginx/access.log

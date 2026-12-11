@@ -7,10 +7,8 @@
 import json, os, pty, select, sys, time, pyte
 R = os.environ.get("UROOT", "/projects/sandbox/.tools/u2604")
 spec = json.load(open(sys.argv[1], encoding="utf-8"))
-cmd = ["bwrap", "--unshare-net", "--clearenv", "--unshare-pid", "--die-with-parent", "--unshare-uts", "--hostname", "web01",
-       "--bind", R, "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/run", "--tmpfs", "/tmp",
-       "--setenv", "HOME", "/root", "--setenv", "TERM", "xterm", "--setenv", "LANG", "C.UTF-8",
-       "--setenv", "PATH", "/usr/sbin:/usr/bin:/sbin:/bin", "/bin/bash", "-c", spec["setup"] + "\nexec " + spec["cmd"]]
+INNER = spec["setup"] + "\nexec " + spec["cmd"]
+cmd = ["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ns.py"), "--", "/usr/bin/bash", "-c", INNER]
 KEYS = {"{C-o}": "\x0f", "{C-x}": "\x18", "{C-w}": "\x17", "{C-f}": "\x06", "{C-_}": "\x1f", "{ENTER}": "\r",
         "{DOWN}": "\x1b[B", "{UP}": "\x1b[A", "{END}": "\x1b[F", "{BS}": "\x7f", "{ESC}": "\x1b"}
 screen = pyte.Screen(80, 24); stream = pyte.ByteStream(screen)

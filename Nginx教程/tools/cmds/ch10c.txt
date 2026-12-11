@@ -1,0 +1,13 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /home/ubuntu/ch10/price.conf /etc/nginx/sites-available/price; nginx
+cp /home/ubuntu/ch10/manual.conf /etc/nginx/sites-available/manual
+ln -s /etc/nginx/sites-available/manual /etc/nginx/sites-enabled/
+nginx -t
+#nginx -s reload; sleep 1
+curl -s -H "Host: manual.price.test" http://192.168.1.50/
+#cp /home/ubuntu/ch10/00-default-404.conf /etc/nginx/sites-available/00-default; nginx -s reload; sleep 1
+curl -s -w ' %{http_code}\n' http://192.168.1.50/
+#cp /home/ubuntu/ch10/00-default.conf /etc/nginx/sites-available/00-default; rm /etc/nginx/sites-enabled/manual
+printf 'server_names_hash_bucket_size 128;\n' > /etc/nginx/conf.d/server-names.conf
+sed 's/server_name docs.price.test;/server_name docs-and-manuals-for-the-ultrasound-product-price-system.example-company.test;/' /etc/nginx/sites-available/price > /etc/nginx/sites-enabled/zz-long
+nginx -t
+#rm /etc/nginx/sites-enabled/zz-long /etc/nginx/conf.d/server-names.conf

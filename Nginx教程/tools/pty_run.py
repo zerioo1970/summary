@@ -7,12 +7,8 @@
 import json, os, pty, re, select, sys, time
 R = os.environ.get("UROOT", "/projects/sandbox/.tools/u2604")
 spec = json.load(open(sys.argv[1], encoding="utf-8"))
-inner = spec["setup"] + "\nexec " + spec.get("shell", "bash --norc -i")
-cmd = ["bwrap", "--unshare-net", "--clearenv", "--unshare-pid", "--die-with-parent", "--unshare-uts",
-       "--hostname", "web01", "--bind", R, "/", "--dev", "/dev", "--proc", "/proc", "--ro-bind", "/sys", "/sys",
-       "--tmpfs", "/run", "--tmpfs", "/tmp", "--setenv", "HOME", "/root", "--setenv", "TERM", "xterm",
-       "--setenv", "LANG", "C.UTF-8", "--setenv", "PATH", "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-       "/bin/bash", "-c", inner]
+INNER = spec["setup"] + "\nexec " + spec.get("shell", "bash --norc -i")
+cmd = ["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ns.py"), "--", "/usr/bin/bash", "-c", INNER]
 pid, fd = pty.fork()
 if pid == 0:
     os.execvp(cmd[0], cmd)
