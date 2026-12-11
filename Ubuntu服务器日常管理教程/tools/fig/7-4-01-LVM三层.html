@@ -1,0 +1,18 @@
+<html><head><meta charset=utf-8><link rel=stylesheet href="file:///projects/sandbox/.tools/fig/common.css"></head><body><div id=fig><h3>LVM 的三层：物理卷 → 卷组 → 逻辑卷</h3>
+<div class=col style="width:820px">
+<div class=row style="margin:0">
+ <div class="box gray" style="width:90px"><b>逻辑卷 LV</b><div class=small>像分区一样用</div></div>
+ <div class="box green" style="flex:5"><span class=mono>ubuntu-lv</span> 18.5G → 格式化 ext4，挂到 <span class=mono>/</span></div>
+ <div class="box" style="flex:5;border-style:dashed;background:#fff"><span class=small>还没分出去的空间（VFree 18.5G）<br>随时可以扩给 ubuntu-lv，或者新建 data-lv</span></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box gray" style="width:90px"><b>卷组 VG</b><div class=small>一个大池子</div></div>
+ <div class="box orange" style="flex:1"><span class=mono>ubuntu-vg</span>　总共 37G <span class=small>（加盘后变成 42G）</span></div>
+</div>
+<div class=row style="margin:0">
+ <div class="box gray" style="width:90px"><b>物理卷 PV</b><div class=small>真实的分区或磁盘</div></div>
+ <div class="box blue" style="flex:37"><span class=mono>/dev/sda3</span> 37G</div>
+ <div class="box blue" style="flex:12;border-style:dashed"><span class=mono>/dev/sdd</span> 5G<div class=small>以后加的新盘</div></div>
+</div>
+</div>
+<div class=note>普通分区的大小是死的；LVM 把一块或几块盘合成一个池子，逻辑卷从池子里按需划分，以后不够了，从池子里再划一点，或者往池子里加新盘。</div></div></body></html>
