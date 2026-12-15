@@ -62,8 +62,8 @@
 | 第 32 章 localStorage 和 sessionStorage | ✅ |
 | 第 33 章 存对象 | ✅ |
 | 第 34 章 cookie | ✅ |
-| **第 35 章 location** | **📝 当前** |
-| 第 36 章 history | 📝 |
+| 第 35 章 location | ✅ |
+| **第 36 章 history** | **📝 当前** |
 | 第 37 章 【组合】把查询条件放进网址 | 📝 |
 | 第 38 章 查询和列表 | 📝 |
 | 第 39 章 新增、修改、删除 | 📝 |
@@ -142,7 +142,7 @@
 
 | 章 | 标题 | 讲什么 |
 |---|---|---|
-| 35 | location | 读取网址各部分、`assign` 和 `replace` 的区别、`reload` |
+| 35 | [location](docs/ch35-location.md) | 读取网址各部分、`assign` 和 `replace` 的区别、`reload` |
 | 36 | history | `pushState`、`replaceState`、`popstate` 事件；单页应用的路由是怎么实现的 |
 | 37 | 【组合】把查询条件放进网址 | 刷新页面、复制链接后还能看到同样的查询结果，后退按钮也能正常用 |
 
