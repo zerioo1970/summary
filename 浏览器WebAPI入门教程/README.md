@@ -35,8 +35,8 @@
 | 第 5 章 找到一组元素 | ✅ |
 | 第 6 章 找不到元素怎么办 | ✅ |
 | 第 7 章 修改文字 | ✅ |
-| **第 8 章 修改样式** | **📝 当前** |
-| 第 9 章 属性 | 📝 |
+| 第 8 章 修改样式 | ✅ |
+| **第 9 章 属性** | **📝 当前** |
 | 第 10 章 创建和删除元素 | 📝 |
 | 第 11 章 在元素之间查找 | 📝 |
 | 第 12 章 【组合】按数据生成表格 | 📝 |
@@ -90,7 +90,7 @@
 | 5 | [找到一组元素](docs/ch05-query-selector-all.md) | `querySelectorAll`，NodeList 和数组的区别，用 `forEach` 遍历 |
 | 6 | [找不到元素怎么办](docs/ch06-null-element.md) | 返回 `null` 的情况、`Cannot read properties of null` 报错、先判断再使用、可选链 `?.` |
 | 7 | [修改文字](docs/ch07-text-content-inner-html.md) | `textContent` 和 `innerHTML` 的区别，`innerHTML` 拼用户输入会造成脚本注入（XSS），实际演示 |
-| 8 | 修改样式 | `classList` 的 add / remove / toggle，`style` 行内样式；什么时候用 class，什么时候用 style |
+| 8 | [修改样式](docs/ch08-class-style.md) | `classList` 的 add / remove / toggle，`style` 行内样式；什么时候用 class，什么时候用 style |
 | 9 | 属性 | HTML 属性（attribute）和 DOM 属性（property）的区别、`value` 的两个值、`dataset` |
 | 10 | 创建和删除元素 | `createElement`、`append`、`remove`、`replaceChildren` |
 | 11 | 在元素之间查找 | `closest`、`parentElement`、`children`，从按钮找到它所在的行 |
