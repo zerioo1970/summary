@@ -30,8 +30,8 @@
 |---|---|
 | 第 1 章 HTML、DOM、Web API 各管什么 | ✅ |
 | 第 2 章 准备环境和开发者工具 | ✅ |
-| **第 3 章 脚本什么时候运行** | **📝 当前** |
-| 第 4 章 找到一个元素 | 📝 |
+| 第 3 章 脚本什么时候运行 | ✅ |
+| **第 4 章 找到一个元素** | **📝 当前** |
 | 第 5 章 找到一组元素 | 📝 |
 | 第 6 章 找不到元素怎么办 | 📝 |
 | 第 7 章 修改文字 | 📝 |
@@ -80,7 +80,7 @@
 |---|---|---|
 | 1 | [HTML、DOM、Web API 各管什么](docs/ch01-html-dom-webapi.md) | 浏览器把 HTML 解析成 DOM 树，JS 通过 Web API 修改 DOM；JS 语言和 Web API 的区别；`window` 全局对象 |
 | 2 | [准备环境和开发者工具](docs/ch02-setup-devtools.md) | 用 VS 2026 建 .NET 10 空网站放练习页面（`wwwroot`）；Console、Elements 面板；`console.log` / `table` / `error` |
-| 3 | 脚本什么时候运行 | `<script>` 的位置、`defer`、`type="module"`、`DOMContentLoaded`；为什么脚本有时找不到元素 |
+| 3 | [脚本什么时候运行](docs/ch03-script-timing.md) | `<script>` 的位置、`defer`、`type="module"`、`DOMContentLoaded`；为什么脚本有时找不到元素 |
 
 ### 第一部分 DOM：读取和修改页面
 
