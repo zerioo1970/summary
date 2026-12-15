@@ -4,7 +4,7 @@
 >
 > - 前端：原生 HTML + **纯 JavaScript** + 浏览器自带的 Web API（不用 TypeScript、npm、打包工具和框架）
 > - 浏览器：Microsoft Edge 或 Google Chrome 最新稳定版（Chromium 内核）；教程实测用 Chromium 151
-> - 后端（第 2 章起放页面，第 23 章起提供接口）：.NET 10 + C# 14 + Visual Studio 2026 + ASP.NET Core Minimal API，数据放内存 `List`，不用数据库；页面放在后端项目的 `wwwroot` 里，前后端同一个网站
+> - 后端（第 2 章起放页面，第 23 章起提供接口）：.NET 10（实测 SDK 10.0.405）+ C# 14 + Visual Studio 2026 + ASP.NET Core Minimal API，数据放内存 `List`，不用数据库；页面放在后端项目的 `wwwroot` 里，前后端同一个网站
 > - 编辑器：第 1 章用记事本，第 2 章起用 Visual Studio 2026
 > - 规范例外：本教程已登记为《教程编写规范》6.1 的独立教程（2026-12-15）——前端允许纯 JavaScript；内容完整优先，单章可超过 400 行；每章新概念不超过 3 个
 
@@ -68,9 +68,9 @@
 | 第 38 章 查询和列表 | ✅ |
 | 第 39 章 新增、修改、删除 | ✅ |
 | 第 40 章 记住用户设置 | ✅ |
-| 附录 A 用时再查的 Web API | 📝 |
-| 附录 B 常用 API 速查表 | 📝 |
-| 附录 C 常见报错对照 | 📝 |
+| 附录 A 用时再查的 Web API | ✅ |
+| 附录 B 常用 API 速查表 | ✅ |
+| 附录 C 常见报错对照 | ✅ |
 
 ## 目录
 
@@ -158,9 +158,9 @@
 
 | 附录 | 内容 |
 |---|---|
-| A 用时再查的 Web API | 每个 API 简单介绍：能做什么、典型场景、最小示例、浏览器支持情况、MDN 链接。包括观察器（Intersection / Resize / Mutation）、Canvas、WebGL / WebGPU、音视频与摄像头、WebRTC、WebSocket、SSE、IndexedDB、Cache API、Service Worker、Push、Notifications、Web Workers、BroadcastChannel、Clipboard、拖放、File System Access、Geolocation、Web Share、Fullscreen、Wake Lock、Web Crypto、WebAuthn、Performance、`sendBeacon` |
-| B 常用 API 速查表 | 第 1–37 章的 API 按功能列成表，一行一个，带一句用法 |
-| C 常见报错对照 | `Cannot read properties of null`、`Unexpected token <`、CORS 报错、`Failed to fetch` 等，写明原因和改法 |
+| A [用时再查的 Web API](docs/appendix-a-more-apis.md) | 每个 API 简单介绍：能做什么、典型场景、最小示例、浏览器支持情况、MDN 链接。包括观察器（Intersection / Resize / Mutation）、Canvas、WebGL / WebGPU、音视频与摄像头、WebRTC、WebSocket、SSE、IndexedDB、Cache API、Service Worker、Push、Notifications、Web Workers、BroadcastChannel、Clipboard、拖放、File System Access、Geolocation、Web Share、Fullscreen、Wake Lock、Web Crypto、WebAuthn、Performance、`sendBeacon` |
+| B [常用 API 速查表](docs/appendix-b-cheatsheet.md) | 第 1–37 章的 API 按功能列成表，一行一个，带一句用法 |
+| C [常见报错对照](docs/appendix-c-errors.md) | `Cannot read properties of null`、`Unexpected token <`、CORS 报错、`Failed to fetch` 等，写明原因和改法 |
 
 ## 文件组织
 
@@ -168,8 +168,20 @@
 浏览器WebAPI入门教程/
 ├── README.md
 ├── docs/
-│   ├── ch01-html-dom-webapi.md
-│   └── images/          # 截图和示意图，文件名 chNN-序号-中文名.png
-└── code/
-    └── ch01/            # 每章的页面；answers/ 放练习参考答案
+│   ├── ch01-html-dom-webapi.md … ch40-project-paging.md   # 40 章正文
+│   ├── appendix-a-more-apis.md                            # 附录 A
+│   ├── appendix-b-cheatsheet.md                           # 附录 B
+│   ├── appendix-c-errors.md                               # 附录 C
+│   └── images/                                            # 截图和示意图，chNN-序号-中文名.png
+├── code/
+│   ├── ch01/                     # 第 1 章：双击打开的单个 HTML
+│   └── chNN/                     # 第 2 章起：按 WebApiStudy 项目的目录结构存放本章新增或修改的文件
+│       ├── Program.cs            # 本章改了后端时才有，是完整文件
+│       ├── Properties/           # 第 2、30 章改了 launchSettings.json
+│       └── wwwroot/
+│           ├── chNN/             # 本章页面；answers/ 是练习参考答案
+│           └── js/               # 第 31、33 章的共用模块 api.js、storage.js
+└── tools/                        # 实测用的脚本（见 tools/README.md）
 ```
+
+读者的项目只有一个：`D:\webapi-study\WebApiStudy`（第 2 章创建）。每章把 `code\chNN\` 下的文件放到项目里对应的位置即可；`Program.cs` 以最近一章给出的完整文件为准（第 2、23、25、26、27、28、29、30、34、36、40 章有改动）。
