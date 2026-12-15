@@ -60,8 +60,8 @@
 | 第 30 章 跨域（CORS） | ✅ |
 | 第 31 章 【组合】封装 api() 函数 | ✅ |
 | 第 32 章 localStorage 和 sessionStorage | ✅ |
-| **第 33 章 存对象** | **📝 当前** |
-| 第 34 章 cookie | 📝 |
+| 第 33 章 存对象 | ✅ |
+| **第 34 章 cookie** | **📝 当前** |
 | 第 35 章 location | 📝 |
 | 第 36 章 history | 📝 |
 | 第 37 章 【组合】把查询条件放进网址 | 📝 |
@@ -135,7 +135,7 @@
 | 章 | 标题 | 讲什么 |
 |---|---|---|
 | 32 | [localStorage 和 sessionStorage](docs/ch32-local-storage.md) | 保存时间的区别、按网站隔离、容量限制、只能存字符串 |
-| 33 | 存对象 | `JSON.stringify` / `JSON.parse`，读到损坏或旧格式数据时怎么处理 |
+| 33 | [存对象](docs/ch33-store-objects.md) | `JSON.stringify` / `JSON.parse`，读到损坏或旧格式数据时怎么处理 |
 | 34 | cookie | 每次请求自动带给服务器，`HttpOnly` 让 JS 读不到，为什么登录凭证一般由后端放在 cookie 里 |
 
 ### 第六部分 网址和导航
