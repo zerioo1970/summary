@@ -5,8 +5,7 @@
 | 文件 | 作用 |
 |---|---|
 | `env.sh` | .NET 10 SDK 路径（`.tools/dotnet10`）和 HOME 等环境变量 |
-| `run.sh NN t/chNN.mjs` | （环境变量 `URLS` 可指定多个监听地址，第 30 章起用 `http://localhost:5080;http://localhost:5081`；`NOCOPY=1` 时不复制 code/chNN，用于测试改坏的 Program.cs） |
-| `run.sh` 说明 | 把 `code/chNN` 复制进工作项目 `w/WebApiStudy`，编译、在 5080 端口启动、运行测试脚本、停止 |
+| `run.sh NN t/chNN.mjs` | 把 `code/chNN` 复制进工作项目 `w/WebApiStudy`，编译、启动网站、运行测试脚本、停止。环境变量 `URLS` 指定监听地址（第 30 章起用 `http://localhost:5080;http://localhost:5081`）；`NOCOPY=1` 时不复制，用于测试改坏的 Program.cs。各章依次运行（工作项目会累积前面各章的文件） |
 | `vprog.sh 某Program.cs 路径...` | 用指定的 Program.cs 启动网站，打印每个路径的状态码 |
 | `lib.mjs` | Playwright（无头 Chromium）公共函数：打开页面并收集 console / 报错 / 对话框，截图 |
 | `check.py NN` | 核对 `docs/chNN-*.md` 中带路径注释的代码块与 `code/chNN/` 文件逐字一致，图片存在 |
