@@ -32,8 +32,8 @@
 | 第 2 章 准备环境和开发者工具 | ✅ |
 | 第 3 章 脚本什么时候运行 | ✅ |
 | 第 4 章 找到一个元素 | ✅ |
-| **第 5 章 找到一组元素** | **📝 当前** |
-| 第 6 章 找不到元素怎么办 | 📝 |
+| 第 5 章 找到一组元素 | ✅ |
+| **第 6 章 找不到元素怎么办** | **📝 当前** |
 | 第 7 章 修改文字 | 📝 |
 | 第 8 章 修改样式 | 📝 |
 | 第 9 章 属性 | 📝 |
@@ -87,7 +87,7 @@
 | 章 | 标题 | 讲什么 |
 |---|---|---|
 | 4 | [找到一个元素](docs/ch04-query-selector.md) | `querySelector` 和 CSS 选择器写法、`getElementById` |
-| 5 | 找到一组元素 | `querySelectorAll`，NodeList 和数组的区别，用 `forEach` 遍历 |
+| 5 | [找到一组元素](docs/ch05-query-selector-all.md) | `querySelectorAll`，NodeList 和数组的区别，用 `forEach` 遍历 |
 | 6 | 找不到元素怎么办 | 返回 `null` 的情况、`Cannot read properties of null` 报错、先判断再使用、可选链 `?.` |
 | 7 | 修改文字 | `textContent` 和 `innerHTML` 的区别，`innerHTML` 拼用户输入会造成脚本注入（XSS），实际演示 |
 | 8 | 修改样式 | `classList` 的 add / remove / toggle，`style` 行内样式；什么时候用 class，什么时候用 style |
