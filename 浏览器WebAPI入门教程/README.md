@@ -1,0 +1,135 @@
+# 浏览器 Web API 入门教程
+
+> **版本基线**
+>
+> - 前端：原生 HTML + **纯 JavaScript** + 浏览器自带的 Web API（不用 TypeScript、npm、打包工具和框架）
+> - 浏览器：Microsoft Edge 或 Google Chrome 最新稳定版（Chromium 内核）；教程实测用 Chromium 151
+> - 后端（第 2 章起放页面，第 23 章起提供接口）：.NET 10 + C# 14 + Visual Studio 2026 + ASP.NET Core Minimal API，数据放内存 `List`，不用数据库；页面放在后端项目的 `wwwroot` 里，前后端同一个网站
+> - 编辑器：第 1 章用记事本，第 2 章起用 Visual Studio 2026
+> - 规范例外：本教程已登记为《教程编写规范》6.1 的独立教程（2026-12-15）——前端允许纯 JavaScript；内容完整优先，单章可超过 400 行；每章新概念不超过 3 个
+
+## 这本教程写给谁
+
+- 有多年后端开发经验，会写 HTML 表单，但没有系统学过浏览器编程的人。
+- 学完能不靠任何框架写出一个带查询、增删改、记住用户设置的页面。之后学 React、Vue，能看懂框架底层调用的是哪些浏览器功能。
+
+讲法：每章先给能运行的最小例子，再讲原理，然后故意改错一处，看会出什么问题。示例统一用「产品价格查询」的场景。
+
+**内容范围**：正文只讲日常开发几乎每天要用的 Web API，并且讲全、讲透；不常用的 API 放在附录 A，每个只做简单介绍，用到时再查 MDN。
+
+## 学习路径
+
+| 路径 | 章节 | 时间 | 学完能做什么 |
+|---|---|---|---|
+| 最短路径 | 第 1–19 章 + 第 23–27 章 + 第 32 章 | 约 25 章，30 小时 | 做出带查询、新增、修改、删除的页面 |
+| 完整路径 | 第 1–40 章 + 附录 | 40 章，约 50 小时；每天 2 小时约 5–6 周 | 再加上上传文件、取消请求、跨域、存储、网址同步和综合实战 |
+
+## 进度表
+
+| 章 | 状态 |
+|---|---|
+| **第 1 章 HTML、DOM、Web API 各管什么** | **✅** |
+| 第 2–40 章 | 📝 |
+| 附录 A、B、C | 📝 |
+
+## 目录
+
+### 准备篇：浏览器怎么运行你的代码
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 1 | [HTML、DOM、Web API 各管什么](docs/ch01-html-dom-webapi.md) | 浏览器把 HTML 解析成 DOM 树，JS 通过 Web API 修改 DOM；JS 语言和 Web API 的区别；`window` 全局对象 |
+| 2 | 准备环境和开发者工具 | 用 VS 2026 建 .NET 10 空网站放练习页面（`wwwroot`）；Console、Elements 面板；`console.log` / `table` / `error` |
+| 3 | 脚本什么时候运行 | `<script>` 的位置、`defer`、`type="module"`、`DOMContentLoaded`；为什么脚本有时找不到元素 |
+
+### 第一部分 DOM：读取和修改页面
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 4 | 找到一个元素 | `querySelector` 和 CSS 选择器写法、`getElementById` |
+| 5 | 找到一组元素 | `querySelectorAll`，NodeList 和数组的区别，用 `forEach` 遍历 |
+| 6 | 找不到元素怎么办 | 返回 `null` 的情况、`Cannot read properties of null` 报错、先判断再使用、可选链 `?.` |
+| 7 | 修改文字 | `textContent` 和 `innerHTML` 的区别，`innerHTML` 拼用户输入会造成脚本注入（XSS），实际演示 |
+| 8 | 修改样式 | `classList` 的 add / remove / toggle，`style` 行内样式；什么时候用 class，什么时候用 style |
+| 9 | 属性 | HTML 属性（attribute）和 DOM 属性（property）的区别、`value` 的两个值、`dataset` |
+| 10 | 创建和删除元素 | `createElement`、`append`、`remove`、`replaceChildren` |
+| 11 | 在元素之间查找 | `closest`、`parentElement`、`children`，从按钮找到它所在的行 |
+| 12 | 【组合】按数据生成表格 | 把产品数组渲染成表格，数据变了就整块重新渲染 |
+
+### 第二部分 事件：响应用户操作
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 13 | 监听事件 | `addEventListener`、事件对象、`removeEventListener` |
+| 14 | 常用事件 | `click`、`input` 和 `change` 的区别、`keydown`（回车查询）、`focus` / `blur` |
+| 15 | 事件冒泡 | 事件从里往外传递，`target` 和 `currentTarget` 的区别 |
+| 16 | 事件委托 | 在表格上挂一个监听，处理每一行的按钮；新加的行也能响应 |
+| 17 | 阻止默认行为 | `preventDefault`，表单提交会刷新页面的原因，`stopPropagation` 和它的副作用 |
+| 18 | 读取表单 | `form.elements`、`new FormData(form)`、浏览器自带的校验（`required`、`checkValidity`） |
+| 19 | 断点调试 | Sources 面板、断点、`debugger`、单步执行和查看变量 |
+
+### 第三部分 定时器和异步
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 20 | 定时器 | `setTimeout`、`setInterval` 和对应的 clear 方法；用事件循环解释为什么设成 0 毫秒也不会立刻执行 |
+| 21 | Promise 和 async/await | 为学 fetch 做准备：异步结果怎么拿到、`await` 等的是什么、`try/catch` 捕获错误 |
+| 22 | 【组合】搜索框防抖 | 用户停止输入 300 毫秒后再查询 |
+
+### 第四部分 网络请求
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 23 | HTTP 请求和响应 | 用 Minimal API 写第一个接口；方法、网址、请求头、请求体、状态码；用 Network 面板逐项查看 |
+| 24 | 用 fetch 读取数据 | GET 请求、`response.ok`、`response.json()`；为什么要 `await` 两次 |
+| 25 | 两类错误 | 网络失败会抛异常，404 / 500 不会抛异常；两类错误都要处理 |
+| 26 | 拼接查询条件 | `URL`、`URLSearchParams`，中文和特殊字符的编码 |
+| 27 | 提交数据 | POST / PUT / DELETE，`Content-Type`、`JSON.stringify`，读取后端返回的校验错误 |
+| 28 | 上传文件 | `<input type="file">`、`File` 对象、`FormData`，为什么上传时不要手动设 `Content-Type` |
+| 29 | 取消请求和超时 | `AbortController`、`AbortSignal.timeout`；连续查询时旧结果覆盖新结果的问题 |
+| 30 | 跨域（CORS） | 同源是什么、浏览器为什么拦截、预检请求；用两个端口实测，为什么必须由后端来解决 |
+| 31 | 【组合】封装 api() 函数 | 统一处理网址、JSON、错误和超时，前面各章的代码改为调用它 |
+
+### 第五部分 浏览器存储
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 32 | localStorage 和 sessionStorage | 保存时间的区别、按网站隔离、容量限制、只能存字符串 |
+| 33 | 存对象 | `JSON.stringify` / `JSON.parse`，读到损坏或旧格式数据时怎么处理 |
+| 34 | cookie | 每次请求自动带给服务器，`HttpOnly` 让 JS 读不到，为什么登录凭证一般由后端放在 cookie 里 |
+
+### 第六部分 网址和导航
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 35 | location | 读取网址各部分、`assign` 和 `replace` 的区别、`reload` |
+| 36 | history | `pushState`、`replaceState`、`popstate` 事件；单页应用的路由是怎么实现的 |
+| 37 | 【组合】把查询条件放进网址 | 刷新页面、复制链接后还能看到同样的查询结果，后退按钮也能正常用 |
+
+### 第七部分 综合实战：产品价格管理页
+
+| 章 | 标题 | 讲什么 |
+|---|---|---|
+| 38 | 查询和列表 | 查询条件 + 防抖 + 网址同步 + 加载中和错误提示 |
+| 39 | 新增、修改、删除 | 表单校验、确认删除、保存后刷新列表 |
+| 40 | 记住用户设置 | 每页条数、上次的查询条件存入 localStorage |
+
+### 附录
+
+| 附录 | 内容 |
+|---|---|
+| A 用时再查的 Web API | 每个 API 简单介绍：能做什么、典型场景、最小示例、浏览器支持情况、MDN 链接。包括观察器（Intersection / Resize / Mutation）、Canvas、WebGL / WebGPU、音视频与摄像头、WebRTC、WebSocket、SSE、IndexedDB、Cache API、Service Worker、Push、Notifications、Web Workers、BroadcastChannel、Clipboard、拖放、File System Access、Geolocation、Web Share、Fullscreen、Wake Lock、Web Crypto、WebAuthn、Performance、`sendBeacon` |
+| B 常用 API 速查表 | 第 1–37 章的 API 按功能列成表，一行一个，带一句用法 |
+| C 常见报错对照 | `Cannot read properties of null`、`Unexpected token <`、CORS 报错、`Failed to fetch` 等，写明原因和改法 |
+
+## 文件组织
+
+```text
+浏览器WebAPI入门教程/
+├── README.md
+├── docs/
+│   ├── ch01-html-dom-webapi.md
+│   └── images/          # 截图和示意图，文件名 chNN-序号-中文名.png
+└── code/
+    └── ch01/            # 每章的页面；answers/ 放练习参考答案
+```
