@@ -335,6 +335,32 @@ form.addEventListener('submit', async (event) => {
 
 把 File 放进 FormData（`new FormData(form)` 会自动包含文件控件；也可以 `data.append('file', 文件)`），作为 fetch 的 `body`。**不要写 `Content-Type` 请求头**，浏览器会自动设置成 `multipart/form-data; boundary=...`。
 
+### 请求体里到底是什么
+
+用一个只负责「把收到的请求原样打印出来」的小测试服务，从浏览器用 FormData 上传了一个字段 `id=1` 和一个文本文件 `a.txt`（内容「探头 A 的说明」），服务器收到的原文（实测）：
+
+```text
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryCuVGZrMXMmonz70N
+
+------WebKitFormBoundaryCuVGZrMXMmonz70N
+Content-Disposition: form-data; name="id"
+
+1
+------WebKitFormBoundaryCuVGZrMXMmonz70N
+Content-Disposition: form-data; name="file"; filename="a.txt"
+Content-Type: text/plain
+
+探头 A 的说明
+------WebKitFormBoundaryCuVGZrMXMmonz70N--
+```
+
+![multipart 请求体的结构](images/ch28-02-multipart请求体.png)
+
+后端（ASP.NET Core）按请求头里的 boundary 把请求体切成一段段，按每段的 `name` 找到对应的参数：`name="file"` 的那一段就是 `IFormFile file`。所以：
+
+- 请求头里没有 boundary，后端不知道怎么切（28.3 的「手动写 Content-Type」）。
+- 字段名和参数名不一致，后端找不到这一段（28.3 的「字段名对不上」）。
+
 ### 🖼 图解
 
 ```mermaid

@@ -212,6 +212,10 @@ graph TB
 
 > 对话框文字和 404 消息已实测；对话框的外观未实机验证。
 
+下图对比两种写法拿到同一段文字以后，浏览器分别做了什么：
+
+![textContent 和 innerHTML 对同一段文字的处理](images/ch07-04-两种写法的解析.png)
+
 ### 改坏一处试试：script 标签不会运行
 
 把输入框换成 `<script>alert('script 标签')</script>`，点「用 innerHTML 显示」。实测**不弹框**：用 `innerHTML` 插入的 `<script>` 标签浏览器规定不运行。但这挡不住攻击，`onerror`、`onclick` 等事件属性照样会运行，所以「过滤掉 script 标签」不是有效的防御。

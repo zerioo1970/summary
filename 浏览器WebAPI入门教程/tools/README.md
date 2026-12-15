@@ -13,7 +13,9 @@
 | `mmcheck.mjs` | 用 mermaid.parse 校验 docs 下全部 Mermaid 图（需要先下载 mermaid.min.js 到 .tools） |
 | `tpl/` | 第 27–40 章正文的模板 |
 | `readme.py` | 按 docs 下已有章节更新 README 进度表和目录链接 |
-| `t/chNN.mjs` | 各章测试脚本 |
+| `t/chNN.mjs` | 各章测试脚本；`t/principles.mjs`（微任务顺序、模块只运行一次、async、布局计算、UTF-8）、`t/multipart.mjs`（抓 multipart 请求体原文）、`t/ch34s.mjs`（SameSite 对照，`MODE=Lax/None`）是补充原理时用的 |
+| `fig/` | 示意图：`src/*.html` 用 `common.css` 画，`node figshot.mjs [文件名前缀]` 截成 `docs/images/*.png` |
+| `patch1.py` / `patch2.py` | 补充原理时对第 3–26 章正文、第 28–36 章模板做的修改（记录用，已执行过，不要重复运行） |
 
 重建步骤：
 

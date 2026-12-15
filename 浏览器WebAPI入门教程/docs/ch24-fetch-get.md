@@ -142,6 +142,8 @@ HTTP 响应分两段到达：先是**状态码和响应头**，再是**响应体
 | `await fetch(地址)` | Response | 响应头 |
 | `await response.json()` | 解析后的数据 | 响应体下载完并解析 |
 
+![fetch 的两次 await](images/ch24-02-fetch两步.png)
+
 `response.json()` 也返回 Promise（实测 `String(response.json())` 是 `'[object Promise]'`）。读响应体的其他方法：
 
 | 方法 | 结果 |

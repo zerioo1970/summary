@@ -17,7 +17,9 @@ var app = builder.Build();
 // 在网站的控制台窗口里打印每个收到的请求，用来证明“请求确实到了后端”
 app.Use(async (context, next) =>
 {
-    Console.WriteLine($"收到请求：{context.Request.Method} {context.Request.Path}  Origin={context.Request.Headers.Origin}");
+    // 第 34 章起多打印一项：这个请求有没有带上登录用的 session cookie
+    var hasSession = context.Request.Cookies.ContainsKey("session") ? "带了 session" : "没带 session";
+    Console.WriteLine($"收到请求：{context.Request.Method} {context.Request.Path}  Origin={context.Request.Headers.Origin}  {hasSession}");
     await next();
 });
 
@@ -213,9 +215,10 @@ app.MapGet("/api/me", (HttpContext context) =>
 app.MapPost("/api/logout", (HttpContext context) =>
 {
     var token = context.Request.Cookies["session"];
-    if (token is not null)
+    // 没带有效的 session（没登录，或者是别的网站发来的请求）就什么都不做
+    if (token is null || !sessions.Remove(token))
     {
-        sessions.Remove(token);
+        return Results.Unauthorized();
     }
     context.Response.Cookies.Delete("session");
     return Results.NoContent();

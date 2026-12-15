@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>「探头 A」是怎样变成 %E6%8E%A2%E5%A4%B4%20A 的（实测）</h3>
+<div class="row">
+ <div class="box blue" style="flex:1"><div class="title">① 字符</div><div class="mono">探
+头
+空格
+A</div></div>
+ <div class="arrow">UTF-8<br>→</div>
+ <div class="box orange" style="flex:1.3"><div class="title">② 字节（十六进制）</div><div class="mono">E6 8E A2   （中文 3 个字节）
+E5 A4 B4
+20         （1 个字节）
+41</div></div>
+ <div class="arrow">每个字节<br>写成 %XX<br>→</div>
+ <div class="box green" style="flex:1.3"><div class="title">③ 网址里的写法</div><div class="mono">%E6%8E%A2
+%E5%A4%B4
+%20（查询字符串里也写成 +）
+A（字母数字不用编码）</div></div>
+</div>
+<div class="note">网址里只能出现少数安全字符。其他字符先转成 UTF-8 字节，每个字节写成 % 加两位十六进制数，这叫百分号编码。# &amp; = ? 这些有特殊含义的字符也要这样编码：# 是 %23，&amp; 是 %26。后端收到后自动解码。</div>
+</body></html>

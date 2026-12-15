@@ -288,6 +288,40 @@ Failed to load resource: net::ERR_FAILED
 
 ---
 
+---
+
+## 3.4 async：下载完就运行，顺序不固定
+
+### 白话定义
+
+`<script src="..." async>` 也是**在后台下载、不暂停建 DOM**，和 defer 的区别是：**下载完就立刻运行**，不等 DOM 建好，也不按书写顺序。
+
+下图把四种写法放在同一条时间线上对比：
+
+![四种脚本写法的时间线](images/ch03-02-脚本加载时间线.png)
+
+### 🔍 实测：同一个页面打开三次
+
+测试页面在 head 里放一个 `async` 脚本，body 里有 2 万行文字，脚本运行时打印 `document.readyState`（`loading` 表示还在建 DOM，`interactive` 表示 DOM 已经建好）。同一个页面打开三次，实测：
+
+| 第几次 | Console 的顺序 | 脚本运行时的 readyState |
+|---|---|---|
+| 1 | async 脚本运行 → DOMContentLoaded | `loading`（DOM 还没建完） |
+| 2 | DOMContentLoaded → async 脚本运行 | `interactive` |
+| 3 | DOMContentLoaded → async 脚本运行 | `interactive` |
+
+**同一个页面，每次的顺序都可能不同**，取决于脚本下载得快还是慢。
+
+| 写法 | 运行时机 | 多个脚本之间的顺序 |
+|---|---|---|
+| 普通 | 读到就运行，暂停建 DOM | 按书写顺序 |
+| defer / module | DOM 建好后 | 按书写顺序 |
+| async | 下载完立刻 | 谁先下完谁先运行 |
+
+### 什么时候用 async
+
+只适合**和页面元素、和其他脚本都没有关系**的独立脚本，例如网站访问统计。要操作页面元素、或者依赖别的脚本的，用 module 或 defer。读别人的代码时看到 async，要知道它运行时 DOM 可能还没建好。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |

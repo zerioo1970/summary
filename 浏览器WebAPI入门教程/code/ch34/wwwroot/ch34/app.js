@@ -41,8 +41,12 @@ document.querySelector('#me').addEventListener('click', async () => {
 });
 
 document.querySelector('#logout').addEventListener('click', async () => {
-  await api('/api/logout', { method: 'POST' });
-  message.textContent = '已退出';
+  try {
+    await api('/api/logout', { method: 'POST' });
+    message.textContent = '已退出';
+  } catch {
+    message.textContent = '本来就没有登录';
+  }
   showCookie();
 });
 

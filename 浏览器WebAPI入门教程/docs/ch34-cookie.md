@@ -115,8 +115,12 @@ document.querySelector('#me').addEventListener('click', async () => {
 });
 
 document.querySelector('#logout').addEventListener('click', async () => {
-  await api('/api/logout', { method: 'POST' });
-  message.textContent = '已退出';
+  try {
+    await api('/api/logout', { method: 'POST' });
+    message.textContent = '已退出';
+  } catch {
+    message.textContent = '本来就没有登录';
+  }
   showCookie();
 });
 
@@ -151,7 +155,7 @@ showCookie();
 
 ### 💻 后端：登录、查询当前用户、退出
 
-在第 30 章 Program.cs 的基础上，`app.Run();` 之前加三个接口，文件末尾加一个 `LoginInput` 类型。完整文件：
+在第 30 章 Program.cs 的基础上：`app.Run();` 之前加三个接口；文件末尾加一个 `LoginInput` 类型；打印请求的中间件多打印一项「这个请求有没有带 session cookie」（34.4 要用）。完整文件：
 
 ```csharp
 // D:\webapi-study\WebApiStudy\Program.cs
@@ -173,7 +177,9 @@ var app = builder.Build();
 // 在网站的控制台窗口里打印每个收到的请求，用来证明“请求确实到了后端”
 app.Use(async (context, next) =>
 {
-    Console.WriteLine($"收到请求：{context.Request.Method} {context.Request.Path}  Origin={context.Request.Headers.Origin}");
+    // 第 34 章起多打印一项：这个请求有没有带上登录用的 session cookie
+    var hasSession = context.Request.Cookies.ContainsKey("session") ? "带了 session" : "没带 session";
+    Console.WriteLine($"收到请求：{context.Request.Method} {context.Request.Path}  Origin={context.Request.Headers.Origin}  {hasSession}");
     await next();
 });
 
@@ -345,9 +351,10 @@ app.MapGet("/api/me", (HttpContext context) =>
 app.MapPost("/api/logout", (HttpContext context) =>
 {
     var token = context.Request.Cookies["session"];
-    if (token is not null)
+    // 没带有效的 session（没登录，或者是别的网站发来的请求）就什么都不做
+    if (token is null || !sessions.Remove(token))
     {
-        sessions.Remove(token);
+        return Results.Unauthorized();
     }
     context.Response.Cookies.Delete("session");
     return Results.NoContent();
@@ -394,6 +401,7 @@ record Product(int Id, string Code, string Name, string Category, decimal Price)
 | `context.Request.Cookies["session"]` | 读请求里带来的 cookie |
 | `Results.Unauthorized()` | 401：没登录 |
 | `context.Response.Cookies.Delete("session")` | 让浏览器删掉这个 cookie |
+| 退出接口里的 `sessions.Remove(token)` | 没带有效的 session 时返回 401，什么都不做 |
 
 > 本章的登录只为演示 cookie：密码写死为 `123456`，会话放在内存里。正式系统要用框架提供的身份验证组件。
 
@@ -481,6 +489,84 @@ document.cookie = 'session=fake; path=/'
 |---|---|
 | 存较大的数据 | cookie 每个请求都要带上，数据越大每个请求越慢 |
 | 只有前端用的设置 | 用 localStorage，不要让它跟着每个请求跑 |
+
+---
+
+## 34.4 SameSite：防止别的网站冒用你的登录
+
+### 白话定义
+
+cookie 会自动随请求发出去，这带来一个风险：你登录了价格系统，又打开了一个恶意网站，恶意页面里放一个表单，`action` 指向价格系统的接口。你一点按钮，**浏览器替你发出了这个请求，并自动带上了价格系统的 cookie**，后端以为是你本人在操作。这叫**跨站请求伪造**（CSRF，Cross-Site Request Forgery）。
+
+恶意页面看不到响应（第 30 章：跨域读不到响应），但它不需要看，请求本身已经把事情做了（退出登录、提交申请、删数据）。
+
+cookie 的 **SameSite** 属性决定「别的网站发起的请求，要不要带上这个 cookie」：
+
+| 值 | 别的网站发起的请求 |
+|---|---|
+| `Strict` | 一律不带 |
+| `Lax`（本章用的；没写时 Chrome 也按它处理） | 不带；只有用户点链接**跳转过来**（GET 导航）时才带 |
+| `None` | 都带（必须同时设置 `Secure`） |
+
+**同站**看的是网站的域名部分：`localhost:5080` 和 `localhost:5081` 算同站，`localhost` 和 `127.0.0.1` 不同站。这和第 30 章的**同源**不一样，同源还要比较端口。
+
+### 💻 最小可运行代码：一个“恶意页面”
+
+```html
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch34\evil.html -->
+<!-- 用 http://127.0.0.1:5081/ch34/evil.html 打开，模拟“另一个网站”上的恶意页面 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>恭喜中奖</title>
+</head>
+<body>
+  <h1>恭喜你中奖了！</h1>
+  <!-- 看起来是领奖按钮，实际是向价格系统提交“退出登录” -->
+  <form method="post" action="http://localhost:5080/api/logout">
+    <button>点击领奖</button>
+  </form>
+  <!-- 普通链接：点一下跳到价格系统的 /api/me -->
+  <p><a href="http://localhost:5080/api/me">查看我的价格系统账号</a></p>
+</body>
+</html>
+```
+
+用 `http://127.0.0.1:5081/ch34/evil.html` 打开它，对 `localhost:5080` 来说就是「别的网站」。
+
+### 🔍 拆解运行结果
+
+先在 `http://localhost:5080/ch34/` 登录，再打开恶意页面。实测网站控制台窗口里的日志和结果：
+
+| 操作 | 后端日志 | 结果 |
+|---|---|---|
+| 点「点击领奖」（跨站 POST 到 /api/logout） | `收到请求：POST /api/logout  Origin=http://127.0.0.1:5081  没带 session` | 后端返回 401；回到价格系统点「我是谁」，**仍然登录着** |
+| 点「查看我的价格系统账号」（跨站链接，GET 跳转） | `收到请求：GET /api/me  Origin=  带了 session` | 页面跳到 /api/me，显示自己的账号信息 |
+
+作为对照，把 Program.cs 里的 `SameSite = SameSiteMode.Lax` 临时改成 `SameSite = SameSiteMode.None, Secure = true,` 重启再试，实测：
+
+| 操作 | 后端日志 | 结果 |
+|---|---|---|
+| 点「点击领奖」 | `收到请求：POST /api/logout  Origin=http://127.0.0.1:5081  带了 session` | **被退出了登录**：回到价格系统点「我是谁」显示 `未登录（状态码 401）` |
+
+> `Secure` 本来要求只在 https 下发送，浏览器对 localhost 例外，所以本机能做这个对照。实验完记得改回 Lax。
+
+![SameSite 对跨站请求的影响](images/ch34-02-SameSite.png)
+
+```mermaid
+graph TB
+  A["恶意页面诱导用户点按钮<br/>表单 POST 到价格系统"] --> B["浏览器准备发请求<br/>要不要带价格系统的 cookie？"]
+  B --> C["SameSite=Lax：跨站 POST 不带<br/>后端认为没登录，什么都不做"]
+  B --> D["SameSite=None：带上<br/>后端以为是本人，执行了操作"]
+```
+
+### 什么时候不能只靠 SameSite
+
+| 场景 | 原因 | 应该怎么做 |
+|---|---|---|
+| 用 GET 接口修改数据（例如 `GET /api/delete?id=2`） | Lax 允许跨站的 GET 跳转带 cookie，别人发一个链接就能删数据 | 修改数据一律用 POST / PUT / DELETE |
+| 子域名不可信（`a.example.com` 和 `b.example.com` 算同站） | SameSite 拦不住同站的页面 | 再加上框架提供的防伪令牌（antiforgery），也就是第 28 章临时关掉的那个功能 |
 
 ---
 

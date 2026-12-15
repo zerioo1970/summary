@@ -298,6 +298,83 @@ load();
 
 ---
 
+## 31.5 模块只运行一次
+
+### 白话定义
+
+一个页面里，同一个模块文件**不管被 import 多少次，都只下载、运行一次**。浏览器按模块的完整地址记住它，第二次 import 时直接拿已经运行好的那一份。所以 api.js 被十个脚本 import，也只有一份，里面定义的变量也只有一份。
+
+### 💻 最小可运行代码
+
+在 `wwwroot\ch31` 下建一个 `once` 文件夹，放四个文件：
+
+```js
+// D:\webapi-study\WebApiStudy\wwwroot\ch31\once\counter.js
+// 被 a.js 和 b.js 同时 import。看这一行打印几次，就知道这个文件运行了几次
+console.log('counter.js 运行了');
+
+export let count = 0;
+export function add() {
+  count = count + 1;
+}
+```
+
+```js
+// D:\webapi-study\WebApiStudy\wwwroot\ch31\once\a.js
+import { count, add } from './counter.js';
+add();
+console.log('a.js 看到 count =', count);
+```
+
+```js
+// D:\webapi-study\WebApiStudy\wwwroot\ch31\once\b.js
+import { count, add } from './counter.js';
+add();
+console.log('b.js 看到 count =', count);
+```
+
+```html
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch31\once\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 31 章 模块只运行一次</title>
+  <script type="module" src="a.js"></script>
+  <script type="module" src="b.js"></script>
+</head>
+<body>
+  <p>按 F12 看 Console</p>
+</body>
+</html>
+```
+
+### 🔍 拆解运行结果
+
+打开 `http://localhost:5080/ch31/once/`，实测 Console：
+
+```text
+counter.js 运行了
+a.js 看到 count = 1
+b.js 看到 count = 2
+```
+
+![同一个模块只运行一次](images/ch31-02-模块只运行一次.png)
+
+| 现象 | 说明 |
+|---|---|
+| 「counter.js 运行了」只打印一次 | a.js 和 b.js 都 import 了它，但只运行了一次 |
+| b.js 看到的是 2 | 两个文件拿到的是**同一个** count，a.js 加过的 1 次 b.js 也看得到 |
+| a.js、b.js 都没有直接给 count 赋值 | import 进来的变量是**只读的连接**：原变量变了这里跟着变，但不能在导入的地方写 `count = 5`（实测报 `TypeError: Assignment to constant variable.`）；要改就调用模块提供的函数，比如 add() |
+
+第 22 章 app.js 里的注释「callCount 是从模块里 import 进来的，模块里的值变了，这里读到的也跟着变」，就是这个原因。
+
+### 什么时候要注意
+
+把「每个页面各自一份」的数据（例如当前页面的产品列表）写成模块里的全局变量是可以的，因为每次打开页面都重新加载；但同一个页面里多个脚本共用它时，任何一个改了，其他的都会看到，这是好处也是坑。
+
+---
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |

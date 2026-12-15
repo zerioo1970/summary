@@ -192,7 +192,7 @@ console.log(t.children.length, t.textContent);
 
 ### 什么时候不该在循环里逐个 append
 
-一次要加几百上千行时，每 append 一次页面就可能更新一次。先把所有行建好，再一次性放进去：`tbody.append(...rows)` 或下一节的 `tbody.replaceChildren(...rows)`。`...rows` 是展开写法，把数组里的元素逐个当作参数传进去（第 12 章会用到）。
+一次要加几百上千行时，建议先把所有行建好，再一次性放进去，代码更清楚，也不会在中途读尺寸时触发反复排版（原理见 10.4）：`tbody.append(...rows)` 或下一节的 `tbody.replaceChildren(...rows)`。`...rows` 是展开写法，把数组里的元素逐个当作参数传进去（第 12 章会用到）。
 
 ---
 
@@ -271,6 +271,81 @@ for (const e of t.querySelectorAll('.old')) {
 | 删除需要保存到后端的数据 | 只删页面上的行，刷新后又回来了 | 先调后端删除接口，成功后再删页面上的行（第 27 章） |
 
 ---
+
+---
+
+## 10.4 改了 DOM，浏览器什么时候重新排版
+
+### 白话定义
+
+改了 DOM 以后，浏览器要做两件事才能让你看到变化：
+
+1. **排版**（layout，也叫重排）：计算每个元素的位置和大小。
+2. **绘制**（paint）：把结果画到屏幕上。
+
+浏览器不会每改一次就做一遍，而是把修改**攒起来**，等当前这段 JS 运行完（第 20 章的事件循环），再统一排版、绘制一次。但有一个例外：代码里**读取元素的尺寸或位置**（`offsetHeight`、`offsetWidth`、`getBoundingClientRect()` 等）时，浏览器必须马上排版，才能给出正确的数字。
+
+### 💻 最小可运行代码
+
+```html
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch10\layout.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 10 章 布局计算</title>
+  <script type="module">
+    const tbody = document.querySelector('#rows');
+
+    // 往表格里加 2000 行，返回用了多少毫秒；readLayout 为 true 时，每加一行就读一次表格的高度
+    function addRows(readLayout) {
+      tbody.replaceChildren();
+      const start = performance.now();
+      for (let i = 0; i < 2000; i++) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.textContent = '第 ' + i + ' 行';
+        tr.append(td);
+        tbody.append(tr);
+        if (readLayout) {
+          // 读尺寸：浏览器必须先把刚才的修改排版好，才能回答高度是多少
+          tbody.offsetHeight;
+        }
+      }
+      return Math.round(performance.now() - start);
+    }
+
+    console.log('只 append：', addRows(false), '毫秒');
+    console.log('每次 append 后读高度：', addRows(true), '毫秒');
+  </script>
+</head>
+<body>
+  <table><tbody id="rows"></tbody></table>
+</body>
+</html>
+```
+
+### 🔍 拆解运行结果
+
+打开 `http://localhost:5080/ch10/layout.html`，实测 Console：
+
+```text
+只 append： 2 毫秒
+每次 append 后读高度： 1675 毫秒
+```
+
+> 毫秒数和电脑快慢有关，两次实测分别是 2 / 1675 和 10 / 1705 毫秒左右，差距都在几百倍。
+
+![只 append 和每次 append 后读高度的对比](images/ch10-02-改DOM与重新排版.png)
+
+| 写法 | 排版次数 | 为什么 |
+|---|---|---|
+| 循环里只 append | 1 次 | 修改攒起来，代码运行完才排版 |
+| 每次 append 后读 `offsetHeight` | 2000 次 | 每读一次，浏览器都要先把刚才的修改排好版才能回答 |
+
+### 什么时候要注意
+
+日常操作几十行数据时，两种写法感觉不出差别，不需要刻意优化。要注意的是：**不要在同一个循环里交替「改 DOM」和「读尺寸」**。需要读尺寸时，先把要读的全部读完，再统一修改。
 
 ## ⚠️ 踩坑警告
 

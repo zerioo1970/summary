@@ -262,6 +262,92 @@ C 虽然是 0 毫秒，但写在 B 前面也排在 B 后面。
 
 ---
 
+---
+
+## 20.4 任务和微任务
+
+### 白话定义
+
+20.3 说「浏览器有一个任务队列」，其实还有第二个队列：**微任务队列**（microtask queue）。
+
+| 队列 | 放进去的是什么 | 什么时候运行 |
+|---|---|---|
+| 任务队列（task） | 定时器回调、用户的点击和输入、网络请求完成后的处理 | 事件循环**每轮取一个** |
+| 微任务队列（microtask） | Promise 的 `then` / `catch` 回调、`await` 之后的代码（第 21 章） | 当前这段代码一运行完就**全部清空**，然后才轮到下一个任务和页面绘制 |
+
+所以同样是「等一会儿再运行」，Promise 的回调总是比 `setTimeout(…, 0)` 先运行。
+
+### 🖼 图解
+
+![事件循环：任务队列和微任务队列](images/ch20-02-事件循环.png)
+
+```mermaid
+graph TB
+  A["运行一个任务<br/>（一段脚本、一次点击）"] --> B["运行完"]
+  B --> C["清空微任务队列<br/>then 回调、await 之后的代码"]
+  C --> D["需要的话，排版、绘制页面"]
+  D --> E["从任务队列取下一个<br/>例如到时间的 setTimeout"]
+```
+
+### 💻 最小可运行代码
+
+```html
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch20\order.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 20 章 任务和微任务</title>
+  <script type="module">
+    console.log('1 同步代码开始');
+
+    // 任务：排进任务队列，要等当前代码和所有微任务都运行完
+    setTimeout(() => console.log('5 setTimeout 0'), 0);
+
+    // 微任务：排进微任务队列，当前代码一结束就运行
+    Promise.resolve().then(() => console.log('3 then 的回调'));
+
+    async function demo() {
+      console.log('2 async 函数里，await 之前');
+      await null;                                  // 在这里让出，后面的代码作为微任务继续
+      console.log('4 async 函数里，await 之后');
+    }
+    demo();
+
+    console.log('2.5 同步代码结束');
+  </script>
+</head>
+<body>
+  <p>按 F12 看 Console 里的输出顺序</p>
+</body>
+</html>
+```
+
+`async`、`await`、`Promise.resolve().then(...)` 第 21 章才正式讲，这里先看它们和 setTimeout 的先后。
+
+### 🔍 拆解运行结果
+
+打开 `http://localhost:5080/ch20/order.html`，实测 Console：
+
+```text
+1 同步代码开始
+2 async 函数里，await 之前
+2.5 同步代码结束
+3 then 的回调
+4 async 函数里，await 之后
+5 setTimeout 0
+```
+
+| 输出 | 为什么排在这里 |
+|---|---|
+| 1、2、2.5 | 同步代码，从上往下运行；调用 `demo()` 时，`await` 之前的部分也是同步运行的 |
+| 3、4 | 同步代码结束后，立刻清空微任务队列 |
+| 5 | 下一个任务，等微任务全部运行完才轮到它 |
+
+### 什么时候要知道这个顺序
+
+日常写代码只要记住一句话：**`await` 之后的代码不是马上运行的，要等当前这段代码运行完**。微任务的细节一般在排查「为什么这两行的输出顺序和我想的不一样」时才用得上。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |

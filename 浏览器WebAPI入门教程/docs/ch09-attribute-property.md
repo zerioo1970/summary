@@ -32,6 +32,10 @@ graph TB
   D --> E["DOM 属性 value = '4200'<br/>HTML 属性仍是 '3800'"]
 ```
 
+用输入框的 value 举例，两份属性的关系：
+
+![HTML 属性和 DOM 属性](images/ch09-02-两份属性.png)
+
 ### 💻 最小可运行代码
 
 ```html

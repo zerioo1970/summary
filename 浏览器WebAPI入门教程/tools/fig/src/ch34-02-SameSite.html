@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>SameSite：别的网站诱导你的浏览器发请求时，带不带 cookie（实测）</h3>
+<div class="row">
+ <div class="box red" style="flex:1"><div class="title">恶意页面：http://127.0.0.1:5081/ch34/evil.html</div><div class="small">「点击领奖」其实是一个表单：<br>POST http://localhost:5080/api/logout</div></div>
+ <div class="arrow">用户一点<br>→</div>
+ <div class="box orange" style="flex:1"><div class="title">浏览器</div><div class="small">请求发往 localhost:5080。<br>localhost 有 session cookie，要不要带上？<br>看这个 cookie 的 SameSite</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="box green" style="flex:1"><div class="title">SameSite=Lax（本章用的）</div><div class="small">跨站 POST：<b>没带 session</b>，后端返回 401，仍然登录着<br>跨站点链接跳过去（GET）：带了 session</div></div>
+ <div class="box red" style="flex:1"><div class="title">SameSite=None（对照）</div><div class="small">跨站 POST：<b>带了 session</b>，后端以为是你本人，把你退出了登录<br>这就是跨站请求伪造（CSRF）</div></div>
+</div>
+<div class="note">“同站”看的是网站的域名（localhost 和 127.0.0.1 不同站；localhost:5080 和 localhost:5081 算同站），和第 30 章的“同源”不一样：同源还要比端口。</div>
+</body></html>

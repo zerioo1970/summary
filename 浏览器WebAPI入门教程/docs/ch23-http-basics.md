@@ -119,6 +119,8 @@ record Product(int Id, string Code, string Name, string Category, decimal Price)
 | **请求头**（headers） | 附加信息，每行一个「名称: 值」 | `Accept: */*`（我能接受什么格式） |
 | **请求体**（body） | 要发给后端的数据，GET 没有 | 新增产品时的 JSON（第 27 章） |
 
+![HTTP 请求和响应的原文](images/ch23-02-请求和响应.png)
+
 ### 💻 用命令行看原始请求
 
 Windows 自带 `curl.exe` 命令。在 PowerShell 里（任意目录）运行：
