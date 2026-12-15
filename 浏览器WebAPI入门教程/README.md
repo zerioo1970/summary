@@ -51,8 +51,8 @@
 | 第 21 章 Promise 和 async/await | ✅ |
 | 第 22 章 【组合】搜索框防抖 | ✅ |
 | 第 23 章 HTTP 请求和响应 | ✅ |
-| **第 24 章 用 fetch 读取数据** | **📝 当前** |
-| 第 25 章 两类错误 | 📝 |
+| 第 24 章 用 fetch 读取数据 | ✅ |
+| **第 25 章 两类错误** | **📝 当前** |
 | 第 26 章 拼接查询条件 | 📝 |
 | 第 27 章 提交数据 | 📝 |
 | 第 28 章 上传文件 | 📝 |
@@ -121,7 +121,7 @@
 | 章 | 标题 | 讲什么 |
 |---|---|---|
 | 23 | [HTTP 请求和响应](docs/ch23-http-basics.md) | 用 Minimal API 写第一个接口；方法、网址、请求头、请求体、状态码；用 Network 面板逐项查看 |
-| 24 | 用 fetch 读取数据 | GET 请求、`response.ok`、`response.json()`；为什么要 `await` 两次 |
+| 24 | [用 fetch 读取数据](docs/ch24-fetch-get.md) | GET 请求、`response.ok`、`response.json()`；为什么要 `await` 两次 |
 | 25 | 两类错误 | 网络失败会抛异常，404 / 500 不会抛异常；两类错误都要处理 |
 | 26 | 拼接查询条件 | `URL`、`URLSearchParams`，中文和特殊字符的编码 |
 | 27 | 提交数据 | POST / PUT / DELETE，`Content-Type`、`JSON.stringify`，读取后端返回的校验错误 |
