@@ -45,8 +45,8 @@
 | 第 15 章 事件冒泡 | ✅ |
 | 第 16 章 事件委托 | ✅ |
 | 第 17 章 阻止默认行为 | ✅ |
-| **第 18 章 读取表单** | **📝 当前** |
-| 第 19 章 断点调试 | 📝 |
+| 第 18 章 读取表单 | ✅ |
+| **第 19 章 断点调试** | **📝 当前** |
 | 第 20 章 定时器 | 📝 |
 | 第 21 章 Promise 和 async/await | 📝 |
 | 第 22 章 【组合】搜索框防抖 | 📝 |
@@ -105,7 +105,7 @@
 | 15 | [事件冒泡](docs/ch15-bubbling.md) | 事件从里往外传递，`target` 和 `currentTarget` 的区别 |
 | 16 | [事件委托](docs/ch16-delegation.md) | 在表格上挂一个监听，处理每一行的按钮；新加的行也能响应 |
 | 17 | [阻止默认行为](docs/ch17-prevent-default.md) | `preventDefault`，表单提交会刷新页面的原因，`stopPropagation` 和它的副作用 |
-| 18 | 读取表单 | `form.elements`、`new FormData(form)`、浏览器自带的校验（`required`、`checkValidity`） |
+| 18 | [读取表单](docs/ch18-read-form.md) | `form.elements`、`new FormData(form)`、浏览器自带的校验（`required`、`checkValidity`） |
 | 19 | 断点调试 | Sources 面板、断点、`debugger`、单步执行和查看变量 |
 
 ### 第三部分 定时器和异步
