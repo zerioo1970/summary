@@ -1,0 +1,28 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch09\answers\discount.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 9 章 练习：价格显示和锁定</title>
+  <script type="module" src="discount.js"></script>
+</head>
+<body>
+  <h1>产品价格</h1>
+  <p>
+    <button id="discount">全部打 9 折</button>
+  </p>
+  <table>
+    <tbody>
+      <!-- 显示用带逗号的格式，原始数字放在 data-price 里 -->
+      <tr><td>探头 A</td><td class="price" data-price="3800">3,800</td></tr>
+      <tr><td>主机 B</td><td class="price" data-price="52000">52,000</td></tr>
+      <tr><td>彩超 D</td><td class="price" data-price="1260000">1,260,000</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    备注：<input id="remark" value="含税价">
+    <button id="lock">锁定</button>
+  </p>
+</body>
+</html>
