@@ -327,6 +327,8 @@ Access to fetch at 'http://localhost:5080/api/products' from origin 'http://loca
 Failed to load resource: net::ERR_FAILED
 ```
 
+![没有 CORS 时，5081 的页面调用失败](images/ch30-01-没有CORS被拦截.png)
+
 第一段的意思：「从来源 5081 请求 5080 被 CORS 策略拦截：请求的资源上没有 `Access-Control-Allow-Origin` 响应头」。
 
 再看网站控制台窗口里打印的请求（实测，只列 /api/ 的）：
@@ -417,7 +419,7 @@ builder.Services.AddCors(options =>
 
 这次 OPTIONS 预检通过了，后面跟着真正的 POST。
 
-![加上 CORS 后，5081 的页面调用成功](images/ch30-cors.png)
+![加上 CORS 后，5081 的页面调用成功](images/ch30-02-加上CORS后成功.png)
 
 ### 改坏一处试试：漏了 AllowAnyHeader
 
