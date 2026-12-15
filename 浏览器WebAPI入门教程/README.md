@@ -37,8 +37,8 @@
 | 第 7 章 修改文字 | ✅ |
 | 第 8 章 修改样式 | ✅ |
 | 第 9 章 属性 | ✅ |
-| **第 10 章 创建和删除元素** | **📝 当前** |
-| 第 11 章 在元素之间查找 | 📝 |
+| 第 10 章 创建和删除元素 | ✅ |
+| **第 11 章 在元素之间查找** | **📝 当前** |
 | 第 12 章 【组合】按数据生成表格 | 📝 |
 | 第 13 章 监听事件 | 📝 |
 | 第 14 章 常用事件 | 📝 |
@@ -92,7 +92,7 @@
 | 7 | [修改文字](docs/ch07-text-content-inner-html.md) | `textContent` 和 `innerHTML` 的区别，`innerHTML` 拼用户输入会造成脚本注入（XSS），实际演示 |
 | 8 | [修改样式](docs/ch08-class-style.md) | `classList` 的 add / remove / toggle，`style` 行内样式；什么时候用 class，什么时候用 style |
 | 9 | [属性](docs/ch09-attribute-property.md) | HTML 属性（attribute）和 DOM 属性（property）的区别、`value` 的两个值、`dataset` |
-| 10 | 创建和删除元素 | `createElement`、`append`、`remove`、`replaceChildren` |
+| 10 | [创建和删除元素](docs/ch10-create-remove.md) | `createElement`、`append`、`remove`、`replaceChildren` |
 | 11 | 在元素之间查找 | `closest`、`parentElement`、`children`，从按钮找到它所在的行 |
 | 12 | 【组合】按数据生成表格 | 把产品数组渲染成表格，数据变了就整块重新渲染 |
 
