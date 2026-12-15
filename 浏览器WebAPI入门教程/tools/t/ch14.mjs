@@ -1,0 +1,35 @@
+import { launch, open, show, shot, sleep } from '../lib.mjs';
+const b = await launch();
+const V = { viewport: { width: 640, height: 480 } };
+let p = await open(b, '/ch14/', V); await sleep(200);
+const log = () => p.evaluate(() => { const r = Array.from(document.querySelectorAll('#log li')).map((l) => l.textContent); document.querySelector('#log').replaceChildren(); return r; });
+await p.click('#keyword'); await p.keyboard.type('探头', { delay: 30 }); show('type 探头', await log());
+await p.keyboard.press('Enter'); show('enter', await log());
+await p.keyboard.press('Tab'); show('tab away', await log());
+await p.selectOption('#category', '主机'); show('select', await log());
+await p.click('#onSale'); show('checkbox', await log());
+await p.click('#keyword'); await p.keyboard.press('Escape'); show('esc', await log());
+await p.keyboard.press('Tab'); show('tab after esc', await log());
+// 代码改 value 不触发
+await p.evaluate(() => { document.querySelector('#keyword').value = '代码改的'; }); show('code set', await log());
+await p.click('#price'); show('focus class', await p.evaluate(() => document.querySelector('#price').className));
+await p.keyboard.type('-5'); await shot(p, 'ch14-01-事件记录');
+await p.click('h1'); show('blur', [await p.evaluate(() => [document.querySelector('#price').className, priceError.textContent])]);
+await p.click('#price'); show('refocus', await p.evaluate(() => priceError.textContent));
+await p.fill('#price', '3800'); await p.click('h1'); show('blur ok', await p.evaluate(() => priceError.textContent));
+await p.click('#keyword'); await p.fill('#keyword', 'X'); show('fill', await log());
+// keydown key 名
+show('keys', await p.evaluate(() => { const r = []; const k = document.querySelector('#keyword'); const h = (e) => r.push(e.key); k.addEventListener('keydown', h); return new Promise((res) => setTimeout(() => res(r), 0)); }));
+await p.click('#keyword'); for (const k of ['a', 'A', 'Shift+A', 'Enter', 'Escape', 'Backspace', 'ArrowDown', 'Tab']) await p.keyboard.press(k);
+show('keylog', await p.evaluate(() => 0));
+await b.close();
+const b2 = await launch(); const q = await open(b2, '/ch14/');
+await q.evaluate(() => { window.keys = []; document.querySelector('#keyword').addEventListener('keydown', (e) => window.keys.push(e.key)); });
+await q.click('#keyword'); for (const k of ['a', 'Shift+A', 'Enter', 'Escape', 'Backspace', 'ArrowDown', 'Space', 'Tab']) await q.keyboard.press(k);
+show('event.key', await q.evaluate(() => window.keys));
+const r = await open(b2, '/ch14/answers/todo.html');
+await r.click('#remark'); await r.keyboard.type('请尽快发货', { delay: 10 }); show('remain', await r.textContent('#remain'));
+await r.fill('#remark', 'x'.repeat(60)); show('maxlength fill', [await r.evaluate(() => remark.value.length), await r.textContent('#remain')]);
+await r.click('#todo'); await r.keyboard.type('核对报价'); await r.keyboard.press('Enter'); await r.keyboard.type('   '); await r.keyboard.press('Enter'); await r.keyboard.type('联系医院'); await r.keyboard.press('Enter');
+show('todos', await r.evaluate(() => [Array.from(document.querySelectorAll('#todos li')).map((l) => l.textContent), todo.value]));
+await b2.close();

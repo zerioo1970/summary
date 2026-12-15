@@ -1,0 +1,31 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch14\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 14 章 常用事件</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品查询</h1>
+
+  <p>
+    名称：<input id="keyword" placeholder="输入后按回车查询">
+    分类：
+    <select id="category">
+      <option value="">全部</option>
+      <option value="探头">探头</option>
+      <option value="主机">主机</option>
+    </select>
+    <label><input id="onSale" type="checkbox"> 只看在售</label>
+  </p>
+  <p>
+    报价：<input id="price" type="number" placeholder="大于 0">
+    <span id="priceError" class="error"></span>
+  </p>
+
+  <h2>事件记录</h2>
+  <ol id="log"></ol>
+</body>
+</html>
