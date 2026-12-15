@@ -1,0 +1,40 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch17\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 17 章 阻止默认行为</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品查询</h1>
+
+  <form id="search">
+    名称：<input id="keyword" name="keyword">
+    分类：
+    <select id="category" name="category">
+      <option value="">全部</option>
+      <option value="探头">探头</option>
+      <option value="主机">主机</option>
+    </select>
+    <button>查询</button>
+    <button type="button" id="clear">清空条件</button>
+  </form>
+  <p id="result">（还没有查询）</p>
+  <p><a id="help" href="help.html">查询说明</a></p>
+
+  <p>
+    <button id="more">更多操作 ▾</button>
+    <span id="menu" class="menu" hidden>导出 Excel ｜ 打印</span>
+  </p>
+
+  <table>
+    <tbody id="rows">
+      <tr data-name="探头 A"><td>探头 A</td><td>3800</td><td><button class="delete">删除</button></td></tr>
+      <tr data-name="主机 B"><td>主机 B</td><td>52000</td><td><button class="delete">删除</button></td></tr>
+    </tbody>
+  </table>
+  <p id="detail"></p>
+</body>
+</html>
