@@ -54,8 +54,8 @@
 | 第 24 章 用 fetch 读取数据 | ✅ |
 | 第 25 章 两类错误 | ✅ |
 | 第 26 章 拼接查询条件 | ✅ |
-| **第 27 章 提交数据** | **📝 当前** |
-| 第 28 章 上传文件 | 📝 |
+| 第 27 章 提交数据 | ✅ |
+| **第 28 章 上传文件** | **📝 当前** |
 | 第 29 章 取消请求和超时 | 📝 |
 | 第 30 章 跨域（CORS） | 📝 |
 | 第 31 章 【组合】封装 api() 函数 | 📝 |
@@ -124,7 +124,7 @@
 | 24 | [用 fetch 读取数据](docs/ch24-fetch-get.md) | GET 请求、`response.ok`、`response.json()`；为什么要 `await` 两次 |
 | 25 | [两类错误](docs/ch25-fetch-errors.md) | 网络失败会抛异常，404 / 500 不会抛异常；两类错误都要处理 |
 | 26 | [拼接查询条件](docs/ch26-url-search-params.md) | `URL`、`URLSearchParams`，中文和特殊字符的编码 |
-| 27 | 提交数据 | POST / PUT / DELETE，`Content-Type`、`JSON.stringify`，读取后端返回的校验错误 |
+| 27 | [提交数据](docs/ch27-post-put-delete.md) | POST / PUT / DELETE，`Content-Type`、`JSON.stringify`，读取后端返回的校验错误 |
 | 28 | 上传文件 | `<input type="file">`、`File` 对象、`FormData`，为什么上传时不要手动设 `Content-Type` |
 | 29 | 取消请求和超时 | `AbortController`、`AbortSignal.timeout`；连续查询时旧结果覆盖新结果的问题 |
 | 30 | 跨域（CORS） | 同源是什么、浏览器为什么拦截、预检请求；用两个端口实测，为什么必须由后端来解决 |
