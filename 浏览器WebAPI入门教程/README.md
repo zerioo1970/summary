@@ -42,8 +42,8 @@
 | 第 12 章 【组合】按数据生成表格 | ✅ |
 | 第 13 章 监听事件 | ✅ |
 | 第 14 章 常用事件 | ✅ |
-| **第 15 章 事件冒泡** | **📝 当前** |
-| 第 16 章 事件委托 | 📝 |
+| 第 15 章 事件冒泡 | ✅ |
+| **第 16 章 事件委托** | **📝 当前** |
 | 第 17 章 阻止默认行为 | 📝 |
 | 第 18 章 读取表单 | 📝 |
 | 第 19 章 断点调试 | 📝 |
@@ -102,7 +102,7 @@
 |---|---|---|
 | 13 | [监听事件](docs/ch13-add-event-listener.md) | `addEventListener`、事件对象、`removeEventListener` |
 | 14 | [常用事件](docs/ch14-common-events.md) | `click`、`input` 和 `change` 的区别、`keydown`（回车查询）、`focus` / `blur` |
-| 15 | 事件冒泡 | 事件从里往外传递，`target` 和 `currentTarget` 的区别 |
+| 15 | [事件冒泡](docs/ch15-bubbling.md) | 事件从里往外传递，`target` 和 `currentTarget` 的区别 |
 | 16 | 事件委托 | 在表格上挂一个监听，处理每一行的按钮；新加的行也能响应 |
 | 17 | 阻止默认行为 | `preventDefault`，表单提交会刷新页面的原因，`stopPropagation` 和它的副作用 |
 | 18 | 读取表单 | `form.elements`、`new FormData(form)`、浏览器自带的校验（`required`、`checkValidity`） |
