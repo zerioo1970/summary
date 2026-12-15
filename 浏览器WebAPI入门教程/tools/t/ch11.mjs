@@ -1,0 +1,32 @@
+import { launch, open, show, shot, sleep } from '../lib.mjs';
+const b = await launch();
+const V = { viewport: { width: 560, height: 260 } };
+let p = await open(b, '/ch11/', V); await sleep(200);
+const order = () => p.textContent('#order');
+show('init', await order());
+await p.click('#rows tr:nth-child(3) .up'); show('王总上移', await order());
+await p.click('#rows tr:nth-child(1) .up'); show('第一行上移', await order());
+await p.click('#rows tr:nth-child(1) .down'); show('第一行下移', await order());
+await shot(p, 'ch11-01-调整顺序后');
+// 点在 span 上
+await p.click('#rows tr:nth-child(3) .up .icon'); show('点图标上移', await order());
+show('exprs', await p.evaluate(() => {
+  const r = {}; const tb = document.querySelector('#rows'); const btn = document.querySelector('.up'); const icon = btn.querySelector('.icon');
+  r.childNodes = [tb.childNodes.length, tb.children.length, Array.from(tb.childNodes).map((n) => n.nodeName).join(',')];
+  r.firstChild = [tb.firstChild.nodeName, JSON.stringify(tb.firstChild.textContent), tb.firstElementChild.nodeName];
+  r.parent1 = btn.parentElement.tagName; r.parent2 = btn.parentElement.parentElement.tagName;
+  r.closestTr = btn.closest('tr').querySelector('.name').textContent;
+  r.closestFromIcon = icon.closest('tr') === btn.closest('tr');
+  r.closestSelf = btn.closest('button') === btn;
+  r.closestNone = String(btn.closest('.none'));
+  r.iconParent = icon.parentElement.className;
+  const row1 = tb.firstElementChild; r.prev = String(row1.previousElementSibling); r.nextSibling = row1.nextSibling.nodeName; r.nextEl = row1.nextElementSibling.tagName;
+  r.lastEl = tb.lastElementChild.querySelector('.name').textContent;
+  r.childrenTd = row1.children.length;
+  return r;
+}));
+p = await open(b, '/ch11/answers/view.html'); await sleep(100);
+await p.click('#rows tr:nth-child(2) .view'); show('view', await p.textContent('#info'));
+await p.click('#rows tr:nth-child(1) .delete span'); show('del1', await p.evaluate(() => rows.textContent.replace(/\s+/g, ' ').trim()));
+await p.click('#rows tr:nth-child(1) .delete'); show('del2', await p.evaluate(() => rows.innerHTML));
+await b.close();

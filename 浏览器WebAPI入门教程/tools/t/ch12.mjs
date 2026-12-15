@@ -1,0 +1,18 @@
+import { launch, open, show, shot, sleep } from '../lib.mjs';
+const b = await launch();
+const V = { viewport: { width: 700, height: 330 } };
+let p = await open(b, '/ch12/', V); await sleep(200);
+const rows = () => p.evaluate(() => Array.from(document.querySelectorAll('#rows tr')).map((r) => r.dataset.id + ':' + Array.from(r.children).slice(0, 4).map((c) => c.textContent).join('|')).concat(document.querySelector('#summary').textContent));
+show('init', await rows()); await shot(p, 'ch12-01-打开页面');
+await p.click('#add'); show('add', await rows());
+await p.click('#rows tr[data-id="2"] button'); show('del2', await rows());
+await p.click('#raise'); show('raise', await rows());
+await p.click('#sort'); show('sort', await rows()); await shot(p, 'ch12-02-新增删除涨价排序后');
+show('exprs', await p.evaluate(() => [String(7).padStart(3, '0'), [3, 1, 2].findIndex((x) => x === 9), (() => { const a = [10, 9, 100]; a.sort(); return a.join(','); })(), (() => { const a = [10, 9, 100]; a.sort((x, y) => x - y); return a.join(','); })()]));
+p = await open(b, '/ch12/answers/filter.html');
+const r2 = () => p.evaluate(() => Array.from(document.querySelectorAll('#rows tr')).map((r) => Array.from(r.children).slice(0, 3).map((c) => c.textContent).join('|')).concat(document.querySelector('#summary').textContent));
+show('f init', await r2());
+await p.click('#onlyProbe'); show('f probe', await r2());
+await p.click('#rows tr:nth-child(2) button'); show('f raise', await r2());
+await p.click('#showAll'); show('f all', await r2());
+await b.close();
