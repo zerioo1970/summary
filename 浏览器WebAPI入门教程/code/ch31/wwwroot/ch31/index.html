@@ -1,0 +1,26 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch31\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 31 章 封装 api() 函数</title>
+  <link rel="stylesheet" href="../ch27/style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品维护（使用 api 函数）</h1>
+
+  <form id="edit" novalidate>
+    <p>编码：<input name="code"> <span class="error" data-for="code"></span></p>
+    <p>名称：<input name="name"> <span class="error" data-for="name"></span></p>
+    <p>分类：<input name="category"> <span class="error" data-for="category"></span></p>
+    <p>价格：<input name="price" type="number"> <span class="error" data-for="price"></span></p>
+    <p><button>新增</button></p>
+  </form>
+  <p id="message"></p>
+
+  <table>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>
