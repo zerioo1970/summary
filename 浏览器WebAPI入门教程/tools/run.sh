@@ -8,7 +8,7 @@ NN=$1; TEST=$2
 R=/projects/sandbox/summary/浏览器WebAPI入门教程
 W=$T/w/WebApiStudy
 mkdir -p $W
-[ -z "$NOCOPY" ] && cp -r $R/code/ch$NN/. $W/
+[ -z "${NOCOPY:-}" ] && cp -r $R/code/ch$NN/. $W/
 cd $W
 if ! dotnet build -nologo -v q -clp:ErrorsOnly > $T/build.log 2>&1; then cat $T/build.log | tail -20; exit 1; fi
 ASPNETCORE_ENVIRONMENT=Development dotnet bin/Debug/net10.0/WebApiStudy.dll --urls "${URLS:-http://localhost:5080}" > $T/server.log 2>&1 &

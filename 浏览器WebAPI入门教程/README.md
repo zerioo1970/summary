@@ -56,8 +56,8 @@
 | 第 26 章 拼接查询条件 | ✅ |
 | 第 27 章 提交数据 | ✅ |
 | 第 28 章 上传文件 | ✅ |
-| **第 29 章 取消请求和超时** | **📝 当前** |
-| 第 30 章 跨域（CORS） | 📝 |
+| 第 29 章 取消请求和超时 | ✅ |
+| **第 30 章 跨域（CORS）** | **📝 当前** |
 | 第 31 章 【组合】封装 api() 函数 | 📝 |
 | 第 32 章 localStorage 和 sessionStorage | 📝 |
 | 第 33 章 存对象 | 📝 |
@@ -126,7 +126,7 @@
 | 26 | [拼接查询条件](docs/ch26-url-search-params.md) | `URL`、`URLSearchParams`，中文和特殊字符的编码 |
 | 27 | [提交数据](docs/ch27-post-put-delete.md) | POST / PUT / DELETE，`Content-Type`、`JSON.stringify`，读取后端返回的校验错误 |
 | 28 | [上传文件](docs/ch28-upload-file.md) | `<input type="file">`、`File` 对象、`FormData`，为什么上传时不要手动设 `Content-Type` |
-| 29 | 取消请求和超时 | `AbortController`、`AbortSignal.timeout`；连续查询时旧结果覆盖新结果的问题 |
+| 29 | [取消请求和超时](docs/ch29-abort-timeout.md) | `AbortController`、`AbortSignal.timeout`；连续查询时旧结果覆盖新结果的问题 |
 | 30 | 跨域（CORS） | 同源是什么、浏览器为什么拦截、预检请求；用两个端口实测，为什么必须由后端来解决 |
 | 31 | 【组合】封装 api() 函数 | 统一处理网址、JSON、错误和超时，前面各章的代码改为调用它 |
 
