@@ -1,30 +1,35 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
 <style>
-.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; margin-top: 6px; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; margin-top: 6px; word-break: break-all; }
 .map { display: flex; gap: 10px; margin-top: 8px; }
 .ch { flex: 1; text-align: center; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 6px; font-size: 14px; }
 .ch b { font-size: 20px; display: block; }
 .mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; color: #2563eb; }
+.small { font-size: 13.5px; margin-top: 6px; }
 </style></head><body>
 <div class="fig">
-  <div class="title">请求体里的中文：发出去是 \uXXXX，读回来还是中文</div>
-  <div class="box req">
-    <h3>① 默认设置发出去的请求体（模拟接口收到的原文）</h3>
-    <div class="code">{"name":"\u6D4B\u8BD5\u7FA4","userlist":["zhangsan","lisi"]}</div>
+  <div class="title">请求体里的中文：默认转成 \uXXXX，本书改成原样发出</div>
+  <div class="box">
+    <h3>① 默认设置（PostAsJsonAsync 不传第三个参数）</h3>
+    <div class="code">{"name":"2026\u5E74\u8D85\u58F0\u9879\u76EE\u7FA4",…}</div>
     <div class="map">
-      <div class="ch"><b>测</b><span class="mono2">\u6D4B</span></div>
-      <div class="ch"><b>试</b><span class="mono2">\u8BD5</span></div>
-      <div class="ch"><b>群</b><span class="mono2">\u7FA4</span></div>
+      <div class="ch"><b>年</b><span class="mono2">\u5E74</span></div>
+      <div class="ch"><b>超</b><span class="mono2">\u8D85</span></div>
+      <div class="ch"><b>声</b><span class="mono2">\u58F0</span></div>
+      <div class="ch"><b>&lt;</b><span class="mono2">\u003C</span></div>
+      <div class="ch"><b>&amp;</b><span class="mono2">\u0026</span></div>
     </div>
-    <div style="font-size:13.5px;margin-top:6px">\u 后面是这个字的 Unicode 编号。按 JSON 标准，两种写法表示同一个字符串</div>
+    <div class="small">\u 后面 4 位是这个字符的 Unicode 编号。按 JSON 标准，两种写法是同一个字符串</div>
   </div>
-  <div class="arrow">↓ <span style="font-size:15px">模拟接口解析 JSON，存下群名</span></div>
-  <div class="box resp">
-    <h3>② 用 appchat/get 读回来，按字段取：<span style="font-weight:400">群名 = 测试群</span></h3>
+  <div class="arrow">↓ <span style="font-size:15px">第三个参数传 json 设置</span></div>
+  <div class="box req">
+    <h3>② json 设置（本书所有 POST 程序都这样发）</h3>
+    <div class="code">{"name":"2026年超声项目群","owner":"zhangsan",…}</div>
+    <div class="small mono">new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }</div>
   </div>
   <div style="display:flex;gap:14px;margin-top:14px">
-    <div class="box warn" style="flex:1;font-size:14px"><h3>只想给人看中文</h3>序列化时换成 UnsafeRelaxedJsonEscaping 编码器，或者按字段取值再打印</div>
-    <div class="box warn" style="flex:1;font-size:14px"><h3>还没核实的一点</h3>真实服务器认不认 \uXXXX 未实测。官方错误码表里有 40033「不能包含 \uxxxx 格式的字符」</div>
+    <div class="box warn" style="flex:1;font-size:14px"><h3>为什么不用默认设置</h3>官方错误码表有 40033「不合法的请求字符，不能包含\uxxxx格式的字符」。真实服务器收到转义写法会怎样 ⚠ 未实测，原样发出没有这个风险</div>
+    <div class="box resp" style="flex:1;font-size:14px"><h3>顺带的好处</h3>请求日志、模拟接口的记录里直接是中文，<br>不用再对着 \uXXXX 猜内容</div>
   </div>
 </div>
 </body></html>

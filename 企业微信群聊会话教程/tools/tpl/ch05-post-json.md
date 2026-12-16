@@ -4,7 +4,7 @@
 
 第 4 章的 `gettoken` 是 GET 请求，参数都写在地址里。群聊会话的 4 个接口里，建群 `create`、改群 `update`、发消息 `send` 都是 POST：access_token 写在地址里，群名、成员这些业务数据写成 JSON 放在**请求体**里。
 
-这一章讲三件事：用匿名对象写请求体，它序列化成的 JSON 长什么样；用 `PostAsJsonAsync` 发出去、用 `ReadFromJsonAsync` 读返回；请求体里的中文为什么会变成 `\uXXXX`。演示用的接口是 `appchat/create`，接口本身第 7 章细讲。
+这一章讲三件事：用匿名对象写请求体，它序列化成的 JSON 长什么样；用 `PostAsJsonAsync` 发出去、用 `ReadFromJsonAsync` 读返回；请求体里的中文默认会变成 `\uXXXX`，本书为什么改成原样发出。演示用的接口是 `appchat/create`，接口本身第 7 章细讲。
 
 ## 开始之前
 
@@ -75,7 +75,7 @@
 
 **看到什么算对**：字段名是 `name`、`owner`、`userlist`，和文档一致；`userlist` 后面是方括号的数组。
 
-群名里的中文变成了 `\u5E74` 这样的写法，这是正常的，5.4 节讲。
+群名里的中文变成了 `\u5E74` 这样的写法。这是默认设置的行为，不是乱码；5.4 节讲它是什么，以及本书为什么改成原样发出。
 
 ### 拆解
 
@@ -135,7 +135,7 @@ GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E8%87%AA%E5%BB%BA%E5
 POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2026\u5E74\u8D85\u58F0\u9879\u76EE\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
 ```
 
-请求体和第 1 步打印的一字不差。
+请求体和第 1 步打印的一字不差，中文同样是 `\uXXXX`。5.4 节把它改成原样的中文。
 
 不改代码连**真实服务器**（✅ 真实服务器），停在取 token 那一步：
 
@@ -170,15 +170,38 @@ graph TB
 
 `PostAsJsonAsync` 和 `ReadFromJsonAsync` 都在 `System.Net.Http.Json` 命名空间里，所以文件开头的 `using System.Net.Http.Json;` 不能少。
 
-## 5.4 拆解：中文会不会乱码
+## 5.4 第 3 步：请求体里的中文原样发出
 
-第 1 步看到，群名「2026年超声项目群」发出去变成了 `2026\u5E74\u8D85…`。这是 `System.Text.Json` 的默认行为：为了安全，它把非英文字符转义成 `\uXXXX`。
+### 默认设置会把中文转成 \uXXXX
 
-![请求体里的中文：发出去是 \uXXXX，读回来还是中文](images/ch05-03-中文变成转义.png)
+前两步的实测结果里，群名「2026年超声项目群」发出去变成了 `2026\u5E74\u8D85…`：第 1 步打印出来是这样，第 2 步模拟接口收到的请求体也是这样。这是 `System.Text.Json` 的默认行为：为了让 JSON 可以直接嵌进网页，它把所有非英文字符，以及 `<`、`>`、`&` 这些在 HTML 里有特殊意思的符号，都写成 `\uXXXX`。
 
-`\u` 后面的 4 位十六进制数是这个字的 Unicode 编号，`\u6D4B` 就是「测」。按 JSON 标准，`"测试群"` 和 `"\u6D4B\u8BD5\u7FA4"` 是同一个字符串，接收方解析 JSON 后得到的都是「测试群」。
+![请求体里的中文：默认转成 \uXXXX，本书改成原样发出](images/ch05-03-中文变成转义.png)
 
-下面的程序验证这一点，并演示两种「给人看中文」的办法。`Program.cs` 整个替换成：
+`\uXXXX` 是 JSON 的转义写法（escape，用别的字符代替一个字符）：`\u` 后面的 4 位十六进制数是这个字符的 Unicode 编号，`\u5E74` 就是「年」，`\u003C` 就是 `<`。按 JSON 标准，`"年"` 和 `"\u5E74"` 是同一个字符串，按标准解析 JSON 的一方得到的都是「年」。所以这不是乱码。
+
+### 企业微信的错误码表里有一条 40033
+
+官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313) 里有一条（内容已转述）：
+
+| 错误码 | 说明 | 排查建议 |
+|---|---|---|
+| 40033 | 不合法的请求字符 | 不能包含 `\uxxxx` 格式的字符 |
+
+文档没有写哪些接口会这样检查。真实服务器收到 `\uXXXX` 写法的群名会正常解析，还是返回 40033，要用真实企业带有效 token 才能试出来：带假 token 时服务器先检查 token，直接返回 40014，看不到请求体这一步（✅ 真实服务器，curl 实测）。本书没有真实企业，⚠ 未实测。
+
+所以本书选择**请求体一律不转义，原样发出中文**：
+
+| | 默认设置（转义） | 原样发出 |
+|---|---|---|
+| 符合 JSON 标准吗 | 符合 | 符合 |
+| 会不会碰上 40033 | ⚠ 未实测，有这个可能 | 请求体里没有 `\uxxxx`，不会因为这一条出错 |
+| 日志、模拟接口记录里看到的 | `\u5E74\u8D85…`，要换算才知道是什么字 | 直接是中文 |
+| 要多写什么 | 不用 | 开头多一行设置，每次发送多传一个参数 |
+
+### 第 3 步：加上 json 设置
+
+`Program.cs` 整个替换成：
 
 ```csharp
 {{code/ch05/Step3-SeeChinese/Program.cs}}
@@ -187,47 +210,61 @@ graph TB
 ### 运行结果（模拟接口实测）
 
 ```
-① 默认：{"name":"\u6D4B\u8BD5\u7FA4","userlist":["zhangsan","lisi"]}
-② 给人看：{"name":"测试群","userlist":["zhangsan","lisi"]}
-③ ToJsonString()：{"chatid":"wrMockChat000001","name":"\u6D4B\u8BD5\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi"],"chat_type":0}
-④ 按字段取：群名 = 测试群
-⑤ 不转义中文再建一个群：{"errcode":0,"errmsg":"ok","chatid":"wrMockChat000002"}
+① 默认设置：{"name":"2026\u5E74\u8D85\u58F0\u9879\u76EE\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
+② json 设置：{"name":"2026年超声项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
+③ 符号：{"content":"\u003C@lisi\u003E A\u0026B"} 和 {"content":"<@lisi> A&B"}
+④ 解析后群名相同：True
+⑤ 建群成功，chatid：wrMockChat000001
+⑥ ToJsonString()：{"chatid":"wrMockChat000001","name":"2026\u5E74\u8D85\u58F0\u9879\u76EE\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"],"chat_type":0}
+⑦ ToJsonString(json)：{"chatid":"wrMockChat000001","name":"2026年超声项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"],"chat_type":0}
+⑧ 按字段取：群名 = 2026年超声项目群
 ```
 
-模拟接口收到的两次建群请求（`SHOWMOCK=1` 实测）：
+模拟接口收到的建群请求（`SHOWMOCK=1` 实测），和第 2 步的记录比，群名是原样的中文：
 
 ```
-POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"\u6D4B\u8BD5\u7FA4","userlist":["zhangsan","lisi"]}
-POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"测试群","userlist":["zhangsan","lisi"]}
+POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2026年超声项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
 ```
 
-### 拆解
+⚠ 真实企业的成功输出未实机验证。
+
+### 拆解：json 设置这一行
+
+```csharp
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+```
+
+| 部分 | 说明 |
+|---|---|
+| `JsonSerializerOptions` | 序列化设置（serializer options，控制 C# 对象怎样写成 JSON）。在 `System.Text.Json` 命名空间 |
+| `new JsonSerializerOptions(JsonSerializerOptions.Web)` | 以 Web 设置为底复制一份。`PostAsJsonAsync` 不传第三个参数时用的就是 Web 设置，所以原来的规则全部保留，包括 5.2 节说的「属性名首字母转小写」 |
+| `{ Encoder = … }` | 只换掉其中一项：编码器（encoder，决定哪些字符要写成 `\uXXXX`） |
+| `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` | 在 `System.Text.Encodings.Web` 命名空间。它只转义 JSON 必须转义的字符（双引号、反斜杠、换行这些控制字符），中文和 `<`、`>`、`&` 原样写出 |
+| 名字里的 `Unsafe` | 指这样的 JSON **直接嵌进 HTML 页面**（比如写进 `<script>` 标签）时可能被利用。发给企业微信服务器的请求体不嵌进网页，没有这个问题 |
+| 变量名 `json` | 本书统一叫 `json`，在程序开头定义一次，之后每个 `PostAsJsonAsync` 都传它 |
+
+程序里每一行输出说明什么：
 
 | 行 | 说明 |
 |---|---|
-| ① | 默认设置，中文被转义。`PostAsJsonAsync` 实际发出去的就是这样 |
-| ② | `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` 不转义中文。名字里的 Unsafe 指的是：这样的 JSON 直接嵌进 HTML 页面时可能有安全问题。发给企业微信不涉及网页，没有这个问题 |
-| ③ | 读回来的 `JsonNode` 再用 `ToJsonString()` 打印，又被转义了。这只是打印方式的问题 |
-| ④ | 按字段取出来是正常的中文：模拟接口把 `\uXXXX` 正确解析成了「测试群」 |
-| ⑤ | `PostAsJsonAsync` 的第三个参数可以传序列化设置，传 ② 的设置，请求体里就是原样的中文 |
+| ①② | 同一个对象，默认设置转义中文，json 设置原样写出。其他字段、字段名完全一样 |
+| ③ | 默认设置连 `<`、`>`、`&` 也转义。第 20 章 `<@lisi>`、第 21 章 `<font>`、第 22 章链接里的 `&` 都会遇到，用了 json 设置就是原样 |
+| ④ | 两种写法各自解析回来，群名相同：按 JSON 标准它们等价 |
+| ⑤ | `PostAsJsonAsync(地址, body, json)`：第三个参数传 json 设置，发出去的就是 ② |
+| ⑥⑦ | 读回来的 `JsonNode` 用 `ToJsonString()` 打印，又被转义了，这只是打印方式。要打印含中文的 JSON 时，写 `ToJsonString(json)` |
+| ⑧ | 按字段取值插进字符串，本来就是正常中文 |
 
-结论和用法：
+结论：
 
 | 想做什么 | 怎么做 |
 |---|---|
-| 给服务器发请求 | 用默认设置就行，本书的程序都这样写 |
-| 打印请求体给人看 | 用 ② 的写法（练习 1） |
-| 打印返回里的中文 | 按字段取值打印（④），或者 `await resp.Content.ReadAsStringAsync()` 打印服务器回的原文 |
-
-⚠ **还没核实的一点**：真实的企业微信服务器能不能正确解析 `\uXXXX`，需要真实企业建一个中文名的群才能确认，本书未实测（用假 token 时服务器先报 40014，看不到这一步）。官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313) 里有一条 40033「不合法的请求字符，不能包含\uxxxx格式的字符」，开发者社区里见到的例子是微信公众号的菜单接口，群聊接口会不会这样，未核实。如果你建群时遇到 40033，或者群名在手机上显示成了 `\u6D4B…`，就把设置传给第三个参数：
-
-```csharp
-var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", body, forHuman);
-```
+| 给服务器发请求 | 程序开头加 json 设置那一行，`PostAsJsonAsync(地址, 对象, json)`。本书第 6 章起的程序都这样写 |
+| 打印请求体给人看 | `JsonSerializer.Serialize(body, json)`（练习 1、练习 2） |
+| 打印返回里的中文 | 按字段取值（⑧），或者 `ToJsonString(json)`（⑦） |
 
 ## 5.5 改坏一处试试
 
-下面几处都改在第 2 步的程序上。
+下面几处都改在第 3 步的程序上。
 
 ### 改坏 1：字段名写成 userList
 
@@ -240,12 +277,16 @@ C# 程序员习惯小驼峰，把 `userlist` 写成 `userList`：
 运行结果（模拟接口实测）：
 
 ```
+① 默认设置：{"name":"2026\u5E74\u8D85\u58F0\u9879\u76EE\u7FA4","owner":"zhangsan","userList":["zhangsan","lisi","wangwu"]}
+② json 设置：{"name":"2026年超声项目群","owner":"zhangsan","userList":["zhangsan","lisi","wangwu"]}
+③ 符号：{"content":"\u003C@lisi\u003E A\u0026B"} 和 {"content":"<@lisi> A&B"}
+④ 解析后群名相同：True
 {"errcode":86204,"errmsg":"userlist required, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=86204"}
 ```
 
-模拟接口收到的请求体是 `{…,"userList":["zhangsan","lisi","wangwu"]}`。接口只认 `userlist`，`userList` 被当成一个不认识的字段，等于没传成员。86204 在官方全局错误码里是「参数 需要群成员」。
+②行就是发出去的请求体，模拟接口收到的也是 `"userList":[…]`。接口只认 `userlist`，`userList` 被当成一个不认识的字段，等于没传成员。86204 在官方全局错误码里是「参数 需要群成员」。
 
-实测写成 `UserList`（首字母大写）结果一样：Web 设置只把首字母变小写，发出去还是 `userList`。写成 `Userlist` 倒是能成功，因为首字母变小写后正好是 `userlist`。别依赖这种巧合。
+json 设置是以 Web 设置为底复制的，属性名的规则没变。实测写成 `UserList`（首字母大写）结果一样：首字母变小写后发出去还是 `userList`，同样返回 86204。写成 `Userlist` 倒是能建群成功，因为首字母变小写后正好是 `userlist`。别依赖这种巧合。
 
 ⚠ 真实服务器缺少 userlist 时返回哪个错误码未实测，模拟接口按全局错误码选了 86204。用假 token 调真实服务器时（✅ 真实服务器，curl 实测），请求体写成 `{"userList":"zhangsan,lisi"}` 返回的是 40014：服务器先检查 token，看不到请求体这一步。
 
@@ -257,13 +298,14 @@ C# 程序员习惯小驼峰，把 `userlist` 写成 `userList`：
     userlist = "zhangsan,lisi,wangwu",
 ```
 
-运行结果（模拟接口实测）：
+运行结果（模拟接口实测，前面 ①③④ 三行和第 3 步相同，省略）：
 
 ```
+② json 设置：{"name":"2026年超声项目群","owner":"zhangsan","userlist":"zhangsan,lisi,wangwu"}
 {"errcode":86204,"errmsg":"userlist required, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=86204"}
 ```
 
-模拟接口收到的是 `"userlist":"zhangsan,lisi,wangwu"`：一个字符串，不是数组。文档要求的是数组，字符串不算。官方 40035 的帮助里也专门提醒过发消息接口的 userlist：要写成 `["user1","user2"]` 的数组格式，不是字符串（内容已转述）。⚠ 真实服务器对 `appchat/create` 返回哪个错误码未实测。
+发出去的是 `"userlist":"zhangsan,lisi,wangwu"`：一个字符串，不是数组。文档要求的是数组，字符串不算。官方 40035 的帮助里也专门提醒过发消息接口的 userlist：要写成 `["user1","user2"]` 的数组格式，不是字符串（内容已转述）。⚠ 真实服务器对 `appchat/create` 返回哪个错误码未实测。
 
 从数据库读出逗号分隔的字符串时，先 `Split(',')` 变成数组再放进匿名对象。
 
@@ -290,9 +332,10 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "{\
 | 86204（模拟接口） | 字段名大小写不对（`userList`），或数组写成了字符串 | 字段名照抄文档；数组用 `new[] { … }` | 模拟接口；⚠ 真实服务器未实测 |
 | 41001 access_token missing | access_token 没放在地址里 | 地址写成 `appchat/create?access_token={token}` | ✅ 真实服务器 |
 | 40014 invalid access_token | token 不对 | 先确认取 token 那一步 errcode 是 0 | ✅ 真实服务器 |
-| 40033（官方：不能包含 \uxxxx 格式的字符） | 服务器不接受转义的中文（⚠ 群聊接口会不会这样未核实） | `PostAsJsonAsync` 第三个参数传不转义中文的设置（5.4 节） | ⚠ 未实测 |
+| 40033（官方：不合法的请求字符，不能包含 \uxxxx 格式的字符） | 请求体里有 `\uXXXX` 写法（⚠ 群聊接口会不会这样检查未核实） | 检查 `PostAsJsonAsync` 有没有传第三个参数 json（5.4 节） | ⚠ 未实测 |
 | 编译报 `'HttpClient' does not contain a definition for 'PostAsJsonAsync'` | 少了 `using System.Net.Http.Json;` | 加上 | ✅ 编译实测（第 4 章同类错误） |
-| 打印出来的中文是 `\u6D4B…` | `ToJsonString()` 默认转义 | 按字段取值再打印 | ✅ 模拟接口 |
+| 编译报 `The name 'JavaScriptEncoder' does not exist in the current context` | 少了 `using System.Text.Encodings.Web;` | 加上 | ✅ 编译实测 |
+| 请求体或打印出来的中文是 `\u6D4B…` | 发送时没传 json；或打印用了不带参数的 `ToJsonString()` | 发送传 json；打印用 `ToJsonString(json)` 或按字段取值 | ✅ 模拟接口 |
 
 ---
 
@@ -318,23 +361,24 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "{\
 |---|---|---|
 | 明明传了成员，接口说缺少成员 | 属性名写成了 `UserList` 或 `userList`，发出去是 `userList` | 属性名照抄文档：`userlist` |
 | 成员列表从数据库读出来直接传，接口报错 | 数据库里是 `"zhangsan,lisi"`，传成了字符串 | `Split(',')` 成数组再传 |
-| 日志里的请求体中文全是 `\u…`，以为乱码了 | 默认序列化会转义中文，这不是乱码 | 打印时用不转义的设置（练习 1） |
-| 按教程运行后，企业里多了一个测试群 | 第 2 步连真实服务器时真的建了群 | 学习时先连模拟接口；建错的群接口不能解散，要群主在手机上解散（第 18 章） |
+| 日志里的请求体中文全是 `\u…` | `PostAsJsonAsync` 忘了传第三个参数 json，用了默认设置 | 程序开头定义 json 设置，每次发送都传它（5.4 节） |
+| 按教程运行后，企业里多了一个测试群 | 第 2、3 步连真实服务器时真的建了群 | 学习时先连模拟接口；建错的群接口不能解散，要群主在手机上解散（第 18 章） |
 | 41001，地址里明明写了 `access_token=` | token 变量是空的：取 token 那一步失败了没发现 | 取 token 后检查 errcode（第 6 章） |
 
 ## 🎯 动手练习
 
 ### 练习 1：打印出发送的请求体
 
-改第 2 步的程序：发请求之前，先把请求体以**分行缩进、中文不转义**的格式打印出来，再发送，最后打印返回。
+改第 3 步的程序：发请求之前，先把请求体以**分行缩进、中文不转义**的格式打印出来，再发送，最后打印返回。
 
 **验收标准**：
 
 - 打印出的请求体里，群名是正常的中文，每个字段一行；
 - 打印的和发出去的是同一个对象（不要写两遍匿名对象）；
+- 发送时仍然传 json 设置，模拟接口收到的请求体是一行、中文原样；
 - 模拟接口返回 errcode 0。
 
-提示：`JsonSerializerOptions` 有 `WriteIndented` 属性。
+提示：`JsonSerializerOptions` 有 `WriteIndented` 属性；`new JsonSerializerOptions(json)` 可以复制一份已有的设置。
 
 ### 练习 2：写出 appchat/update 的请求体
 
@@ -350,7 +394,7 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "{\
 
 ## 📌 一句话总结
 
-POST 用匿名对象写请求体，属性名照抄文档，token 放在地址里。
+POST 用匿名对象加 json 设置发请求体，字段名照抄文档，token 放在地址里。
 
 ## 下一章
 
@@ -397,7 +441,7 @@ POST 用匿名对象写请求体，属性名照抄文档，token 放在地址里
 
 ### 练习 1 参考答案
 
-思路：把匿名对象先放进变量 `body`，打印和发送都用它。打印用一个单独的 `JsonSerializerOptions`：基于 Web 设置，换编码器、打开缩进。发送时不传这个设置，照默认方式发。
+思路：把匿名对象先放进变量 `body`，打印和发送都用它。打印用一个单独的设置：`new JsonSerializerOptions(json)` 复制 json 设置（中文同样不转义），再打开缩进。发送时传 json，请求体是一行。
 
 ```csharp
 {{code/ch05/Answer1-PrintBody/Program.cs}}
@@ -419,11 +463,11 @@ POST 用匿名对象写请求体，属性名照抄文档，token 放在地址里
 返回：{"errcode":0,"errmsg":"ok","chatid":"wrMockChat000001"}
 ```
 
-模拟接口收到的请求体是一行、中文转义的：`{"name":"2026\u5E74\u8D85…","owner":"zhangsan","userlist":[…]}`。打印的格式和发送的格式不同，内容相同。连真实服务器时（✅ 真实服务器）打印 40013 后结束。
+模拟接口收到的请求体（`SHOWMOCK=1` 实测）是一行、中文原样：`{"name":"2026年超声项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}`。打印的格式和发送的格式不同，内容相同。连真实服务器时（✅ 真实服务器）打印 40013 后结束。
 
 ### 练习 2 参考答案
 
-思路：只写要改的字段。匿名对象里没有的属性，序列化后就没有这个字段，服务器就不改它。字段名带下划线的照抄。
+思路：只写要改的字段。匿名对象里没有的属性，序列化后就没有这个字段，服务器就不改它。字段名带下划线的照抄。打印和发送用同一个 json 设置，打印出来的就是发出去的（模拟接口收到的请求体和「请求体：」后面那段一字不差，`SHOWMOCK=1` 实测）。
 
 ```csharp
 {{code/ch05/Answer2-UpdateBody/Program.cs}}
