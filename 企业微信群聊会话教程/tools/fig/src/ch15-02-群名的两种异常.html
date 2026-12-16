@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.keep { background: #bbf7d0; padding: 2px 0; }
+.cut { background: #fecaca; color: #991b1b; text-decoration: line-through; padding: 2px 0; }
+.line { font-size: 15px; line-height: 2; margin-top: 6px; }
+.box { margin-bottom: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">群名的两种异常：都返回 errcode 0，不报错</div>
+  <div class="box warn">
+    <h3>超过 50 个字：多出的部分被截掉（官方文档写明）</h3>
+    <div class="line"><span class="keep">华东区2026年第一季度超声诊断设备推广项目联合工作群（销售部、华东区、市场部、技术支持部、售后服务</span><span class="cut">部、财务部共同参与）</span></div>
+    <div style="font-size:14px;margin-top:6px">共 60 个字。绿色的前 50 个字保留，红色的 10 个字被丢掉。截在哪里由字数决定，不管意思通不通。</div>
+  </div>
+  <div class="box warn">
+    <h3>传空字符串 ""：模拟接口把群名清空</h3>
+    <div class="line">改名前：2026年超声项目群　→　改名后：<span style="border:1px dashed #94a3b8;padding:0 30px">&nbsp;</span>（空）</div>
+    <div style="font-size:14px;margin-top:6px">真实服务器是清空、忽略还是报错，未实测。文档的意思是「不改就不要传 name」。</div>
+  </div>
+  <div class="box resp">
+    <h3>程序的对策（第 2 步）</h3>
+    <div style="font-size:14.5px;line-height:1.7">发之前：空的不发，超过 50 个字先提示。<br/>发之后：用 appchat/get 读回实际群名，写进数据库的是读回来的值。</div>
+  </div>
+</div>
+</body></html>
