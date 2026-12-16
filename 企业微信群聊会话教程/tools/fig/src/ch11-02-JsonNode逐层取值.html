@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 860px; }
+.lv { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
+.node { width: 330px; flex: none; border: 2px solid #2563eb; background: #eff6ff; border-radius: 10px; padding: 8px 12px; font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
+.node.arr { border-color: #059669; background: #ecfdf5; }
+.node.val { border-color: #94a3b8; background: #f8fafc; }
+.cs { flex: 1; font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #1f2937; color: #f9fafb; border-radius: 8px; padding: 8px 10px; }
+.cs .c { color: #9ca3af; }
+.dn { margin: 0 0 6px 150px; color: #64748b; font-size: 20px; }
+.items { display: flex; gap: 8px; }
+.items div { border: 2px solid #94a3b8; background: #fff; border-radius: 8px; padding: 4px 10px; font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">从返回里一层一层取到每个成员</div>
+  <div class="lv"><div class="node">result<br/><span style="font-size:12.5px">整个返回：errcode、errmsg、chat_info</span></div>
+    <div class="cs">var result = await http.GetFromJsonAsync&lt;JsonNode&gt;(…);</div></div>
+  <div class="dn">↓ ["chat_info"]</div>
+  <div class="lv"><div class="node">chat<br/><span style="font-size:12.5px">chatid、name、owner、userlist、chat_type</span></div>
+    <div class="cs">var chat = result["chat_info"]!;<br/><span class="c">// 少了这一层，chat["name"] 就是 null</span></div></div>
+  <div class="dn">↓ ["userlist"]</div>
+  <div class="lv"><div class="node arr">users（JsonArray）<br/><span style="font-size:12.5px">["zhangsan", "lisi", "wangwu"]</span></div>
+    <div class="cs">var users = chat["userlist"]!.AsArray();<br/><span class="c">// users.Count 是人数</span></div></div>
+  <div class="dn">↓ foreach</div>
+  <div class="lv"><div class="node val" style="padding:8px 10px"><div class="items"><div>"zhangsan"</div><div>"lisi"</div><div>"wangwu"</div></div></div>
+    <div class="cs">foreach (var u in users)<br/>&nbsp;&nbsp;string userId = (string)u!;</div></div>
+  <div class="note">JsonArray 的每一项还是 JsonNode，要用 (string) 转成 C# 字符串，才能和 owner 比较、放进 List&lt;string&gt;。</div>
+</div>
+</body></html>

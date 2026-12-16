@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 800px; }
+.step { display: flex; align-items: stretch; gap: 14px; margin-bottom: 8px; }
+.q { flex: 1; border: 2px solid #2563eb; background: #eff6ff; border-radius: 10px; padding: 9px 12px; font-size: 15px; }
+.no { width: 300px; border: 2px solid #d97706; background: #fffbeb; border-radius: 10px; padding: 9px 12px; font-size: 14.5px; }
+.no b { font-family: "DejaVu Sans Mono", monospace; }
+.down { font-size: 14px; color: #64748b; margin: -2px 0 6px 20px; }
+.okb { border: 2px solid #059669; background: #ecfdf5; border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">建群请求要过的几道检查</div>
+  <div class="sub">左边是检查的内容，任何一道不合格，服务器就返回右边的错误码，群不会建出来。</div>
+  <div class="step"><div class="q">地址里的 access_token 对不对</div><div class="no"><b>41001</b> 没带　<b>40014</b> 不对</div></div>
+  <div class="down">↓ 对</div>
+  <div class="step"><div class="q">userlist 是不是 2 到 2000 人</div><div class="no"><b>86006</b> 群成员数过多或过少</div></div>
+  <div class="down">↓ 是</div>
+  <div class="step"><div class="q">userlist 里的账号都在通讯录里吗</div><div class="no"><b>86007</b> 不合法的群成员</div></div>
+  <div class="down">↓ 都在</div>
+  <div class="step"><div class="q">写了 owner 的话，owner 在 userlist 里吗</div><div class="no"><b>86207</b> 群主不在群成员列表</div></div>
+  <div class="down">↓ 在，或者没写 owner</div>
+  <div class="okb">建群成功：<span class="mono">{"errcode":0, "errmsg":"ok", "chatid":"…"}</span></div>
+  <div class="note">41001、40014 用真实服务器实测过；86xxx 的含义取自官方全局错误码，按模拟接口实测。<br/>真实服务器先检查哪一项、同时有几处错误时报哪一个，未实测。</div>
+</div>
+</body></html>

@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 860px; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.9; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; }
+.f1 { background: #fde68a; padding: 1px 4px; border-radius: 4px; }
+.f2 { background: #bfdbfe; padding: 1px 4px; border-radius: 4px; }
+.f3 { background: #bbf7d0; padding: 1px 4px; border-radius: 4px; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 18px; background: #f1f5f9; }
+.bar { text-align: center; font-size: 15px; font-weight: 700; padding: 6px 0 10px; border-bottom: 1px solid #cbd5e1; margin-bottom: 10px; }
+.av { display: inline-block; width: 70px; text-align: center; font-size: 13px; margin: 4px 0; vertical-align: top; }
+.av .pic { width: 44px; height: 44px; border-radius: 8px; background: #94a3b8; color: #fff; font-size: 18px; line-height: 44px; margin: 0 auto 4px; }
+.av.own .pic { background: #2563eb; }
+.item { background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 14px; margin-top: 8px; display: flex; justify-content: space-between; }
+.legend td { padding: 4px 8px; font-size: 14px; vertical-align: top; }
+</style></head><body>
+<div class="fig">
+  <div class="title">请求里的三个字段，对应建好的群的三样东西</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>你的程序发出的请求体</h3>
+        <div class="code">{<br/>
+&nbsp;&nbsp;<span class="f1">"name": "2026年超声项目群"</span>,<br/>
+&nbsp;&nbsp;<span class="f2">"owner": "zhangsan"</span>,<br/>
+&nbsp;&nbsp;<span class="f3">"userlist": ["zhangsan",<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"lisi", "wangwu"]</span><br/>
+}</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="box resp">
+        <h3>服务器的返回</h3>
+        <div class="code">{"errcode":0, "errmsg":"ok",<br/>&nbsp;"chatid":"wrMockChat000001"}</div>
+        <div class="note" style="margin-top:6px">没写 chatid 时由服务器生成。<br/>返回里只有 chatid，没有群名和成员。</div>
+      </div>
+      <table class="legend" style="margin-top:10px">
+        <tr><td><span class="f1">name</span></td><td>群名，最多 50 个字，超过会被截断</td></tr>
+        <tr><td><span class="f2">owner</span></td><td>群主，必须在 userlist 里；不写时服务器选一个</td></tr>
+        <tr><td><span class="f3">userlist</span></td><td>成员账号（userid），至少 2 人，最多 2000 人</td></tr>
+      </table>
+    </div>
+    <div style="width:320px">
+      <div class="phone">
+        <div class="bar"><span class="f1">2026年超声项目群</span>（3）</div>
+        <div class="f3" style="display:block; padding:6px 4px; border-radius:8px">
+          <div class="av own"><div class="pic">张</div>张三</div>
+          <div class="av"><div class="pic">李</div>李四</div>
+          <div class="av"><div class="pic">王</div>王五</div>
+        </div>
+        <div class="item"><span>群聊名称</span><span class="f1">2026年超声项目群</span></div>
+        <div class="item"><span>群主</span><span class="f2">张三</span></div>
+        <div class="item"><span>群公告</span><span style="color:#94a3b8">未设置</span></div>
+      </div>
+      <div class="note" style="text-align:center">示意图，实际界面以企业微信为准</div>
+    </div>
+  </div>
+  <div class="note">手机上显示的是姓名（张三），请求里写的是账号（zhangsan）。账号在管理后台的「通讯录」里点开成员详情能看到。</div>
+</div>
+</body></html>
