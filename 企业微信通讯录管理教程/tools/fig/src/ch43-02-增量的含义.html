@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.c3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.c3 .box { min-height: 170px; }
+.c3 p { font-size:14px; margin-top:6px; color:#374151; }
+.big { font-size:18px; font-weight:700; margin-bottom:6px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">增量导入：文件里有的新增或更新，文件里没有的不动</div>
+  <div class="c3">
+    <div class="box req">
+      <h3>只在文件里</h3>
+      <div class="big">→ 新增</div>
+      <span class="person a">周八 zhouba</span><span class="person a">吴九 wujiu</span>
+      <p>账号在企业里不存在，按文件内容建人（和 user/create 一样，新人是未激活）。</p>
+    </div>
+    <div class="box resp">
+      <h3>文件里有，企业里也有</h3>
+      <div class="big">→ 更新文件里写了的列</div>
+      <span class="person b">李四 lisi</span>
+      <p>职位改成「销售主管」。文件里没有的列（邮箱、性别……）保持原样。</p>
+    </div>
+    <div class="box">
+      <h3>只在企业里</h3>
+      <div class="big">→ 不动</div>
+      <span class="person">张三</span><span class="person">王五</span><span class="person">赵六</span><span class="person">孙七</span>
+      <p>不删除、不禁用、不修改。要删掉这些人是第 44 章「全量覆盖」。</p>
+    </div>
+  </div>
+  <div class="note">按「账号（userid）」对上号。规则依据官方文档「增量更新成员」（内容已转述）。图中的人是本章第 3 步的例子；郑十那一行因为手机号和张三重复，这一行失败，其他行照常导入。</div>
+</div>
+</body></html>
