@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; word-break: break-all; }
+.k .eq { background:#fde68a; font-weight:700; padding: 0 3px; }
+.bytes { display:flex; margin-top: 6px; }
+.seg { text-align:center; padding: 10px 0; font-size: 14px; border: 2px solid #475569; }
+.seg.a { flex: 1; background:#bfdbfe; border-right: none; border-radius: 8px 0 0 8px; }
+.seg.b { flex: 1; background:#e2e8f0; border-radius: 0 8px 8px 0; }
+.brace { display:flex; font-size: 14px; color:#334155; margin-top: 6px; }
+.brace div { text-align:center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一个 encoding_aeskey，变出密钥和 IV</div>
+  <div class="box req">
+    <h3>① encoding_aeskey：43 个字符，只用 a-z、A-Z、0-9</h3>
+    <div class="k">IJUiXNpvGbODwKEBSEsAeOAPAhkqHqNCF6g19t9wfg2<span class="eq">=</span></div>
+    <div class="note" style="margin-top:6px">后面补一个「=」凑成 44 个字符，这是 Base64 编码 32 个字节的标准长度。上面是官方文档里的示例值。</div>
+  </div>
+  <div class="arrow">↓</div><div style="text-align:center;font-size:15px;color:#334155;margin-bottom:6px">Base64 解码：<span class="mono">Convert.FromBase64String(encoding_aeskey + "=")</span></div>
+  <div class="box resp">
+    <h3>② AESKey：32 个字节 = 256 位，所以叫 AES-256</h3>
+    <div class="bytes"><div class="seg a">第 1–16 字节</div><div class="seg b">第 17–32 字节</div></div>
+    <div class="brace"><div style="flex:1">↓ 前 16 个字节就是 IV</div><div style="flex:1"></div></div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="row">
+    <div class="col box"><h3>密钥（Key）</h3><p style="font-size:14px">完整的 32 个字节，aes.Key = key</p></div>
+    <div class="col box"><h3>初始向量（IV）</h3><p style="font-size:14px">key 的前 16 个字节，key[..16]</p></div>
+  </div>
+  <div class="note">IV 不用单独传，企业微信和你都按同一个规则从密钥里取。加密方式按官方文档「导出成员」的说明绘制。</div>
+</div>
+</body></html>
