@@ -276,6 +276,7 @@ Console.WriteLine($"enable={(int)after!["enable"]!}");
 ```
 禁用前：张三  status=1（已激活）
 {"errcode":0,"errmsg":"updated"}
+禁用后：张三  status=2（已禁用）  部门=[1,2]  手机=13800000001
 Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.
    at System.Text.Json.Nodes.JsonNode.op_Explicit(JsonNode value)
    ……（后面几行堆栈省略）
