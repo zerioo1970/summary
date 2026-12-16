@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 6px; line-height: 1.6; white-space: pre; }
+.row { gap: 12px; }
+.mid { width: 262px; }
+.side { width: 178px; }
+.side .box { min-height: 200px; }
+.person { white-space: nowrap; font-size: 14px; }
+.gone { background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+.big { font-size: 28px; color: #64748b; align-self: center; }
+.owner { font-size: 12px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+.cnt { font-size: 14px; color: #4b5563; margin-top: 10px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">把人移出群：proj2026 移出李四</div>
+  <div class="row">
+    <div class="side">
+      <div class="box">
+        <h3>移出前</h3>
+        <div class="person">张三 zhangsan<span class="owner">群主</span></div><br/>
+        <div class="person b">李四 lisi</div><br/>
+        <div class="person">王五 wangwu</div>
+        <div class="cnt">共 3 人</div>
+      </div>
+    </div>
+    <div class="big">→</div>
+    <div class="mid">
+      <div class="box req">
+        <h3>POST appchat/update</h3>
+        <div class="k">{
+  "chatid": "proj2026",
+  "del_user_list":["lisi"]
+}</div>
+        <div style="font-size:13.5px;margin-top:8px">和第 13 章是同一个接口，<br/>字段换成 del_user_list</div>
+      </div>
+    </div>
+    <div class="big">→</div>
+    <div class="side">
+      <div class="box resp">
+        <h3>移出后</h3>
+        <div class="person">张三 zhangsan<span class="owner">群主</span></div><br/>
+        <div class="person gone">李四 lisi</div><br/>
+        <div class="person">王五 wangwu</div>
+        <div class="cnt">共 2 人</div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="box warn col">
+      <h3>要移出的是群主</h3>
+      <div style="font-size:14.5px;line-height:1.6">必须同时用 owner 指定新群主（第 16 章）。</div>
+    </div>
+    <div class="box warn col">
+      <h3>移出后少于 2 人</h3>
+      <div style="font-size:14.5px;line-height:1.6">文档没写会怎样，程序要自己先检查（练习 2）。</div>
+    </div>
+  </div>
+</div>
+</body></html>

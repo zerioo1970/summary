@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.steps { display: flex; flex-direction: column; gap: 0; }
+.st { display: flex; gap: 14px; align-items: stretch; }
+.st .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+.num { width: 34px; height: 34px; border-radius: 17px; background: #2563eb; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 8px; }
+.console { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #1f2937; color: #e5e7eb; border-radius: 6px; padding: 8px 10px; margin-top: 6px; white-space: pre; line-height: 1.5; }
+.split { display: flex; gap: 12px; margin-left: 48px; }
+.split .box { flex: 1; font-size: 14.5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">移出之前先让人看一眼：第 2 步程序的流程</div>
+  <div class="steps">
+    <div class="st"><div class="num">1</div><div class="box">appchat/get 查出群名和现有成员</div></div>
+    <div class="arrow">↓</div>
+    <div class="st"><div class="num">2</div><div class="box">在屏幕上列出群名和要移出的人，不在群里的人标出来
+      <div class="console">群：2026年超声项目群（proj2026），现有 3 人
+将要移出：
+  lisi
+  sunqi（不在群里）
+确认移出吗？输入 y 回车执行，直接回车取消：</div></div></div>
+    <div class="arrow">↓</div>
+  </div>
+  <div class="split">
+    <div class="box resp"><b>输入 y</b><br/>调 appchat/update，再 get 一次输出结果</div>
+    <div class="box"><b>输入其他内容或直接回车</b><br/>输出「已取消」，不调用 update</div>
+  </div>
+  <div class="note">和 SQL 对照：先跑 SELECT 看 WHERE 选中了哪些行，确认无误再换成 DELETE。</div>
+</div>
+</body></html>
