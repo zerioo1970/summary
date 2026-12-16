@@ -79,16 +79,16 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 
 格式依据官方文档 [获取access_token](https://developer.work.weixin.qq.com/document/path/91039)（内容已转述）。
 
-## 4.2 第 1 步：在 VS 2026 建控制台项目
+## 4.2 准备：在 VS 2026 建控制台项目
 
 ### 在 VS 2026 里建
 
 1. 打开 VS 2026，在启动窗口点「创建新项目」。已经打开了 VS 的话，用菜单「文件」→「新建」→「项目」。
 2. 搜索框输入「控制台」，选标着 **C#** 的「控制台应用」（不要选「控制台应用 (.NET Framework)」），点「下一步」。
-3. 项目名称填 `Ch04Demo`，位置选 `D:\wecom-chat`，点「下一步」。
+3. 项目名称填 `Ch04Demo`，位置选 `D:\wecom-chat`，勾选「将解决方案和项目放在同一目录中」，点「下一步」。不勾的话，项目会建在 `D:\wecom-chat\Ch04Demo\Ch04Demo` 里，多一层文件夹，后面命令行里的目录就对不上了。
 4. 框架选「.NET 10.0」，「不使用顶级语句」**不要勾**，点「创建」。
 
-**看到什么算对**：右边的解决方案资源管理器里有 `Ch04Demo` 项目，`Program.cs` 只有一行 `Console.WriteLine("Hello, World!");`。按 `Ctrl+F5` 能看到一个黑窗口输出 `Hello, World!`。
+**看到什么算对**：右边的解决方案资源管理器里有 `Ch04Demo` 项目，`Program.cs` 只有一行 `Console.WriteLine("Hello, World!");`（上面可能还有一行 `// See https://aka.ms/new-console-template …` 注释）。按 `Ctrl+F5` 能看到一个黑窗口输出 `Hello, World!`。
 
 ⚠ 以上 VS 界面操作未实机验证（沙箱里没有 VS），菜单和选项的文字以你看到的为准。
 
@@ -113,7 +113,7 @@ PS D:\wecom-chat> cd Ch04Demo
 | `ImplicitUsings` 是 `enable` | 自动加上常用的 `using`（`System`、`System.Net.Http` 等），所以代码里不用写 `using System;` |
 | `Nullable` 是 `enable` | 打开可空检查，编译器会提醒「这里可能是 null」。代码里的 `!` 和它有关（4.4 节） |
 
-## 4.3 第 2 步：取 token 并打印
+## 4.3 第 1 步：取 token 并打印
 
 把 `Program.cs` 的内容整个替换成下面的代码，再把前两行换成你的企业 ID 和 Secret：
 
@@ -149,7 +149,7 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 
 示例企业 ID 是编的，服务器回 40013。errcode 不是 0，程序打印完第一行就结束了，没有往下取 access_token。看到 40013，说明你还没把第一行换成自己的企业 ID。
 
-模拟接口收到的请求（`SHOWMOCK=1` 实测）。中文 Secret 在地址里被自动编码成了 `%E8%87%AA…`：
+模拟接口会把它收到的每个请求记下来（`SHOWMOCK=1` 实测，下面是记录的一行）。中文 Secret 在地址里被自动编码成了 `%E8%87%AA…`，这和 WebForm 里 `HttpUtility.UrlEncode` 的结果一样。真实的 Secret 一般是英文字母和数字，不会被编码（⚠ Secret 的字符范围官方没有写明）：
 
 ```
 GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E8%87%AA%E5%BB%BA%E5%BA%94%E7%94%A8%E7%9A%84Secret
@@ -175,7 +175,7 @@ GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E8%87%AA%E5%BB%BA%E5
 
 和你在 .NET Framework 里可能用过的写法对照：以前要 `HttpWebRequest` 发请求、`StreamReader` 读文本、再用 Newtonsoft.Json 的 `JObject.Parse` 解析，至少十行。现在一行，而且不用装第三方包。
 
-## 4.4 拆解：JsonNode 怎么取值
+## 4.4 第 2 步：JsonNode 怎么取值
 
 `JsonNode` 像一个字典，按字段名取值；取出来的还是 JSON 节点，要转换一下才是 C# 的 `int`、`string`：
 
