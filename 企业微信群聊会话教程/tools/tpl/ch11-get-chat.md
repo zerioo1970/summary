@@ -59,7 +59,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/appchat/get?access_token=ACCESS_TOKEN&ch
 | access_token | 地址 | 是 | 调用凭证 |
 | chatid | 地址 | 是 | 要查的群 |
 
-这是本书第一个**业务参数也放在地址里**的接口：查询只是「取数据」，不提交数据，所以用 GET，没有请求体。两个参数之间用 `&` 隔开（第 1 章 1.6 的练习 2 用 curl 试过）。
+这是本书第一个**业务参数也放在地址里**的接口：查询只是「取数据」，不提交数据，所以用 GET，没有请求体。两个参数之间用 `&` 隔开（第 1 章的练习 2 用 curl 试过）。
 
 ### 权限
 
@@ -136,7 +136,7 @@ GET /cgi-bin/appchat/get?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef&ch
 | `&chatid={chatId}` | chatid 拼在地址里。本书的 chatid 只有字母数字，不用编码；如果拼的值里可能有 `&`、空格、中文，要先用 `Uri.EscapeDataString()` |
 | `var chat = result["chat_info"]!;` | 群信息在 `chat_info` 这一层里面。先取出这一层放进变量，后面 `chat["name"]` 比每次都写 `result["chat_info"]!["name"]` 短 |
 | `chat["name"]` 直接放进 `$"…"` | 字符串字段插进字符串里，输出的就是正常中文，不会变成 `\uXXXX`。整个 `result.ToJsonString()` 才会转义中文（第 5 章 5.4） |
-| `chat["userlist"]!.ToJsonString()` | 数组没法直接插进字符串（会输出 JSON 文本），这里正好用 `ToJsonString()` 看一眼整个数组。账号都是英文，不会被转义 |
+| `chat["userlist"]!.ToJsonString()` | 数组直接插进 `$"…"` 会输出带缩进、分成 5 行的 JSON（实测）；`ToJsonString()` 把整个数组打成一行，正好看一眼。账号都是英文，不会被转义。要一个个处理成员，看 11.4 节 |
 | `chat["chat_type"]` | 数字字段插进字符串就是数字本身 |
 
 ## 11.4 第 2 步：遍历成员数组
