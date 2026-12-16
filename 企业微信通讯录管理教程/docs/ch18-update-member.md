@@ -7,7 +7,7 @@
 ## 开始之前
 
 - 前面几章你已经会了：
-  - 第 14 章：用 `user/get` 读一个人的详细信息（本章每一步都用它做「修改前、修改后」的对比）；
+  - 第 14 章：用 `user/get` 读一个人的详细信息（本章每一步都用它做「修改前、修改后」的对比）。读详情要用自建应用的 Secret，改成员只能用通讯录同步的 Secret，所以本章的程序开头取两个 access_token：`token` 用来改，`appToken` 用来读；
   - 第 17 章：用 `user/create` 新增成员，知道 `userid`、`department`、`mobile` 这些字段的含义；
   - 第 8 章：用 `JsonObject` 按条件组装请求体（练习 2 用到）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
@@ -140,17 +140,21 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret，应用的 Secret 不能改通讯录
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 修改前先读一次（第 14 章的 user/get），留作对比
-var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=lisi");
+var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=lisi");
 if ((int)before!["errcode"]! != 0) { Console.WriteLine(before.ToJsonString()); return; }
 Console.WriteLine($"修改前：{before["name"]}  职务={before["position"]}  手机={before["mobile"]}  部门={before["department"]!.ToJsonString()}");
 
@@ -161,7 +165,7 @@ Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
 // ④ 再读一次，看哪些变了、哪些没变
-var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=lisi");
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=lisi");
 Console.WriteLine($"修改后：{after!["name"]}  职务={after["position"]}  手机={after["mobile"]}  部门={after["department"]!.ToJsonString()}");
 ```
 
@@ -185,6 +189,7 @@ PS D:\wecom-study\Ch18Demo> dotnet run
 
 | 代码 | 作用 |
 |---|---|
+| `token`、`appToken` | 两个 Secret 各换一个 token。`user/update` 用通讯录同步的 `token`，`user/get` 用自建应用的 `appToken`（第 14 章 14.2）。连模拟接口时两个 Secret 都能用 |
 | `new { userid = "lisi", position = "销售主管" }` | 请求体只有两个字段。`userid` 找人，`position` 是要改的值 |
 | `before["department"]!.ToJsonString()` | `department` 是 JSON 数组，直接输出成 `[2]` 这样的文本，方便对比 |
 | `result!.ToJsonString()` | 成功时是 `{"errcode":0,"errmsg":"updated"}`。注意是 `updated` |
@@ -208,17 +213,21 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 修改前：张三在部门 1、2，是部门 2 的负责人
-var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=zhangsan");
 if ((int)before!["errcode"]! != 0) { Console.WriteLine(before.ToJsonString()); return; }
 Console.WriteLine($"修改前：部门={before["department"]!.ToJsonString()}  负责人={before["is_leader_in_dept"]!.ToJsonString()}");
 
@@ -230,7 +239,7 @@ Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
 // ④ 修改后：部门 2 没了，部门 2 负责人的身份也跟着没了
-var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=zhangsan");
 Console.WriteLine($"修改后：部门={after!["department"]!.ToJsonString()}  负责人={after["is_leader_in_dept"]!.ToJsonString()}");
 ```
 
@@ -258,7 +267,7 @@ graph TB
     B -- 是 --> C[不用改]
     B -- 否 --> D["三个数组末尾<br/>各加一项"]
     D --> E["三个数组一起<br/>传给 user/update"]
-    E --> F[user/get 再读一次核对]
+    E --> F["user/get 再读一次核对"]
 ```
 
 三个数组按位置一一对应：`department[i]` 是部门，`order[i]` 是它在这个部门的排序，`is_leader_in_dept[i]` 是它在这个部门是不是负责人。只加 `department` 不加另外两个，个数就对不上了。这就是本章练习 1。
@@ -275,14 +284,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 两个人各换一个新手机号：李四未激活，张三已激活
 var changes = new Dictionary<string, string>
@@ -293,14 +306,14 @@ var changes = new Dictionary<string, string>
 
 foreach (var (userId, newMobile) in changes)
 {
-    var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+    var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
     if ((int)before!["errcode"]! != 0) { Console.WriteLine(before.ToJsonString()); continue; }
 
     var resp = await http.PostAsJsonAsync($"user/update?access_token={token}", new { userid = userId, mobile = newMobile });
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 
     // ③ 返回 updated 不代表手机号真的改了，要再读一次核对
-    var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+    var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
     string afterMobile = (string)after!["mobile"]!;
     Console.WriteLine($"{before["name"]}（status={before["status"]}）：{before["mobile"]} → 要改成 {newMobile}，接口返回 {result!["errmsg"]}，实际是 {afterMobile}"
         + (afterMobile == newMobile ? "" : "  ← 没改成"));
@@ -514,17 +527,21 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 先读出现在的三个数组，它们一一对应：第 i 个部门、它的排序值、是不是负责人
-var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=zhangsan");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
 var departments = user["department"]!.AsArray().Select(x => (int)x!).ToList();
 var orders = user["order"]!.AsArray().Select(x => (long)x!).ToList();
@@ -545,7 +562,7 @@ var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
-var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=zhangsan");
 Console.WriteLine($"修改后：部门={after!["department"]!.ToJsonString()}  负责人={after["is_leader_in_dept"]!.ToJsonString()}");
 ```
 
@@ -569,14 +586,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 假设这是从人事系统读出来的一行：空字符串表示「这一项不改」
 string userId = "lisi";
@@ -596,7 +617,7 @@ var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
-var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 Console.WriteLine($"修改后：{after!["name"]}  职务={after["position"]}  座机=\"{after["telephone"]}\"");
 ```
 

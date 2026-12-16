@@ -7,7 +7,7 @@
 ## 开始之前
 
 - 前面几章你已经会了：
-  - 第 14 章：用 `user/get` 读一个人的详细信息（本章每一步都用它做「修改前、修改后」的对比）；
+  - 第 14 章：用 `user/get` 读一个人的详细信息（本章每一步都用它做「修改前、修改后」的对比）。读详情要用自建应用的 Secret，改成员只能用通讯录同步的 Secret，所以本章的程序开头取两个 access_token：`token` 用来改，`appToken` 用来读；
   - 第 17 章：用 `user/create` 新增成员，知道 `userid`、`department`、`mobile` 这些字段的含义；
   - 第 8 章：用 `JsonObject` 按条件组装请求体（练习 2 用到）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
@@ -158,6 +158,7 @@ PS D:\wecom-study\Ch18Demo> dotnet run
 
 | 代码 | 作用 |
 |---|---|
+| `token`、`appToken` | 两个 Secret 各换一个 token。`user/update` 用通讯录同步的 `token`，`user/get` 用自建应用的 `appToken`（第 14 章 14.2）。连模拟接口时两个 Secret 都能用 |
 | `new { userid = "lisi", position = "销售主管" }` | 请求体只有两个字段。`userid` 找人，`position` 是要改的值 |
 | `before["department"]!.ToJsonString()` | `department` 是 JSON 数组，直接输出成 `[2]` 这样的文本，方便对比 |
 | `result!.ToJsonString()` | 成功时是 `{"errcode":0,"errmsg":"updated"}`。注意是 `updated` |
@@ -203,7 +204,7 @@ graph TB
     B -- 是 --> C[不用改]
     B -- 否 --> D["三个数组末尾<br/>各加一项"]
     D --> E["三个数组一起<br/>传给 user/update"]
-    E --> F[user/get 再读一次核对]
+    E --> F["user/get 再读一次核对"]
 ```
 
 三个数组按位置一一对应：`department[i]` 是部门，`order[i]` 是它在这个部门的排序，`is_leader_in_dept[i]` 是它在这个部门是不是负责人。只加 `department` 不加另外两个，个数就对不上了。这就是本章练习 1。

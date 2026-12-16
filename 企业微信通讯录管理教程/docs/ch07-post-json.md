@@ -296,10 +296,10 @@ var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", ne
 模拟接口收到的请求体是 `{"mobileNo":"13800000001"}`，实测返回：
 
 ```
-{"errcode":40066,"errmsg":"missing mobile, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=40066"}
+{"errcode":60103,"errmsg":"invalid mobile, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=60103"}
 ```
 
-接口只认 `mobile`，`mobileNo` 被当作没有，等于没传手机号。⚠️ 未核实：真实服务器缺少 `mobile` 时返回哪个错误码，官方文档没有写；用假 token 实测时，真实服务器先检查 token，返回 40014，到不了检查 `mobile` 这一步。模拟接口返回的 40066 在官方全局错误码里的说明是「不合法的部门列表」，和这里的情况对不上，以你在真实企业看到的为准。不管是哪个错误码，处理办法都是对照文档检查请求体的字段名。
+接口只认 `mobile`，`mobileNo` 被当作没有，等于没传手机号，手机号是空的，当然不合法。⚠️ 未核实：真实服务器缺少 `mobile` 时返回哪个错误码，官方文档没有写；用假 token 实测时，真实服务器先检查 token，返回 40014，到不了检查 `mobile` 这一步。模拟接口借用了官方全局错误码里的 60103（手机号码不合法），以你在真实企业看到的为准。不管是哪个错误码，处理办法都是对照文档检查请求体的字段名。
 
 ### 改坏 2：去掉 using System.Net.Http.Json
 
@@ -352,7 +352,7 @@ Program.cs(17,1): warning CS4014: Because this call is not awaited, execution of
 | 40014 invalid access_token | access_token 不对 | 重新调 `gettoken` | ✅ 真实服务器（curl 带假 token） |
 | 41001 access_token missing | 网址里没有 `access_token` | 检查网址拼写 | ✅ 真实服务器（curl 不带 token） |
 | 46004 | 官方全局错误码说明是「指定的用户不存在」，这个手机号在通讯录里查不到 | 确认手机号；见第 15 章 | ⚠️ 未实测（模拟接口返回 46004） |
-| 缺少 mobile 时的错误码 | 请求体字段名不对 | 对照文档检查字段名 | ⚠️ 未核实（模拟接口返回 40066） |
+| 缺少 mobile 时的错误码 | 请求体字段名不对 | 对照文档检查字段名 | ⚠️ 未核实（模拟接口返回 60103） |
 
 ---
 
@@ -364,7 +364,7 @@ Program.cs(17,1): warning CS4014: Because this call is not awaited, execution of
 |---|---|
 | 网址 `user/getuserid` | 存储过程名 `usp_GetUserIdByMobile` |
 | `new { mobile = "13800000001" }` | `cmd.Parameters.AddWithValue("@mobile", "13800000001")` |
-| 属性名必须和接口字段名一致 | 参数名必须和存储过程的参数名一致 |
+| 发出去的字段名（Web 设置会把属性名转成小驼峰）必须和接口字段名一致 | 参数名必须和存储过程的参数名一致 |
 | `PostAsJsonAsync` 发请求 | `cmd.ExecuteReader()` 执行 |
 | `ReadFromJsonAsync` 读返回 | `reader.Read()` 读结果 |
 
@@ -529,4 +529,4 @@ Console.WriteLine($"邮箱 zhangsan@example.com 的账号是：{(string)result["
 邮箱 zhangsan@example.com 的账号是：zhangsan
 ```
 
-模拟接口收到的请求体是 `{"email":"zhangsan@example.com","email_type":2}`。注意：模拟接口不区分 `email_type`，企业邮箱和个人邮箱都能查到；真实服务器按 `email_type` 区分（⚠️ 未实机验证），细节见第 16 章。
+模拟接口收到的请求体是 `{"email":"zhangsan@example.com","email_type":2}`。模拟接口和官方文档一样按 `email_type` 区分：2 查个人邮箱，不传或填 1 查企业邮箱。示例企业里张三只有个人邮箱，所以去掉 `email_type = 2` 会查不到（模拟接口返回 46004），细节见第 16 章。⚠️ 真实服务器未实机验证。

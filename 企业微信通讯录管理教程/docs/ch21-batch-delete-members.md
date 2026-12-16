@@ -10,6 +10,7 @@
   - 第 13 章：用 `user/list_id` 取全部账号并去重（第 3 步用它挑出要删的人）；
   - 第 20 章：删除不可逆，删除前显示名单、输入 y 才删；
   - 第 19 章：拿不准要不要删的，先禁用。
+  - 第 14 章：用 `user/get` 读成员。第 2 步和练习 1 用它核对谁还在，它要用自建应用的 Secret，所以这两个程序取两个 access_token（和第 18–20 章一样）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：50 分钟。
 
@@ -152,14 +153,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② nobody 不存在，夹在两个真实账号中间；lisi 排在它前面
 string[] userIds = { "lisi", "nobody", "sunqi" };
@@ -170,7 +175,7 @@ Console.WriteLine(result!.ToJsonString());
 // ③ 不管成功失败，逐个读一遍，看谁还在
 foreach (var userId in userIds)
 {
-    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
     int errcode = (int)u!["errcode"]!;
     Console.WriteLine(errcode == 0 ? $"{userId}：还在（{u["name"]}）" : $"{userId}：不存在，errcode={errcode}");
 }
@@ -230,7 +235,7 @@ graph TB
     F -- 是 --> G{"还有下一批？"}
     F -- 否 --> H["记下失败的这一批<br/>（练习 2：停下来）"]
     G -- 是 --> E
-    G -- 否 --> I[user/list_id 再查一次核对]
+    G -- 否 --> I["user/list_id 再查一次核对"]
 ```
 
 ## 21.6 第 3 步：删除全部测试账号
@@ -511,14 +516,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 别人交给你的名单，里面可能有写错的
 string[] userIds = { "lisi", "nobody", "sunqi" };
@@ -528,7 +537,7 @@ var valid = new List<string>();
 Console.WriteLine("将被删除：");
 foreach (var userId in userIds)
 {
-    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
     if ((int)u!["errcode"]! == 0)
     {
         Console.WriteLine($"  {u["name"]}（{userId}）  部门={u["department"]!.ToJsonString()}");

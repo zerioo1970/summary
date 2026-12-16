@@ -3,17 +3,21 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ② 先读出现在的三个数组，它们一一对应：第 i 个部门、它的排序值、是不是负责人
-var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=zhangsan");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
 var departments = user["department"]!.AsArray().Select(x => (int)x!).ToList();
 var orders = user["order"]!.AsArray().Select(x => (long)x!).ToList();
@@ -34,5 +38,5 @@ var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
-var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid=zhangsan");
 Console.WriteLine($"修改后：部门={after!["department"]!.ToJsonString()}  负责人={after["is_leader_in_dept"]!.ToJsonString()}");

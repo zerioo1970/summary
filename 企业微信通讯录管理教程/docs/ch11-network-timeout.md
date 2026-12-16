@@ -94,7 +94,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
@@ -172,7 +172,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 // 默认超时是 100 秒。这里改成 2 秒，方便演示；正式程序用 30 秒左右
 var http = new HttpClient

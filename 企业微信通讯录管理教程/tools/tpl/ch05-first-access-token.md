@@ -34,7 +34,7 @@
 |---|---|
 | 程序里每调一个接口都先调一次 `gettoken` | 一个程序开头取一次，后面一直用同一个 token。官方文档说频繁调用 `gettoken` 会被拦截 |
 | 想把 access_token 交给网页前端，让浏览器直接调接口 | 官方文档要求 access_token 只保存在服务器后台，不能返回给前端 |
-| 用某个自建应用的 Secret 取 token，再去调通讯录接口 | 换来的 token 只能给那个应用用。读写通讯录要用「通讯录同步」的 Secret（第 3 章） |
+| 用某个自建应用的 Secret 取 token，再去新增、修改、删除成员 | 换来的 token 只有那个应用的权限，自建应用只能读通讯录。写通讯录要用「通讯录同步」的 Secret（第 3 章）；读成员详情反过来要用自建应用的 Secret（第 14 章） |
 
 ## 5.2 原理：一问一答，换一张有时效的通行证
 
@@ -78,7 +78,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 
 注意参数名是 `corpsecret`，不是 `secret`。
 
-**权限**：每个应用有自己的 Secret，换来的 access_token 只能给这个应用用。用通讯录同步的 Secret 换来的 token，才能调第 13 章以后的通讯录接口。
+**权限**：每个应用有自己的 Secret，换来的 access_token 只有这个应用的权限。用通讯录同步的 Secret 换来的 token 能读 ID 列表、能写通讯录；读成员和部门详情要用自建应用的 Secret（第 2 章 2.4、第 14 章）。哪一章用哪个 Secret，见第 3 章 3.4 的表。
 
 ### 返回
 
@@ -289,7 +289,7 @@ access_token 很像 SQL Server 的**登录会话**：
 |---|---|---|
 | 返回 41004，但 Secret 明明复制对了 | 参数名写成了 `secret` 或拼错了，真实服务器先检查参数齐不齐 | 参数名是 `corpsecret`（改坏 2） |
 | 程序崩溃，提示 403 (Forbidden) | 地址里少了 `cgi-bin/`，请求没到接口 | BaseAddress 写 `https://qyapi.weixin.qq.com/cgi-bin/`（改坏 3） |
-| token 能取到，调通讯录接口却报 48002 无权限 | 用的是自建应用的 Secret | 换成「通讯录同步」的 Secret |
+| token 能取到，调新增、修改成员等写接口却报 48002 无权限 | 用的是自建应用的 Secret，它只能读 | 写操作换成「通讯录同步」的 Secret |
 | 把代码发给同事或传到代码仓库后，Secret 泄露了 | Secret 直接写在 `Program.cs` 里 | 到后台重新生成 Secret；以后从环境变量读（练习 2） |
 
 ## 🎯 动手练习

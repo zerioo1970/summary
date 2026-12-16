@@ -3,13 +3,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 本教程统一用「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/list_id、batch/invite 用它
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ① 第 13 章：取出全部账号并去重
 var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
@@ -21,7 +25,7 @@ var userIds = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Di
 var inactive = new List<string>();
 foreach (var id in userIds)
 {
-    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={id}");
     if ((int)u!["errcode"]! != 0) { Console.WriteLine($"读取 {id} 失败：{u.ToJsonString()}"); continue; }
     if ((int)u["status"]! == 4)
     {

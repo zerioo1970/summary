@@ -2,14 +2,14 @@
 
 ## 这一章解决什么问题
 
-你用程序把新员工加进了通讯录（第 17 章），但这些人在企业微信里一直显示「未激活」：他们没登录过，收不到消息，也用不了审批、打卡。挨个打电话让人去下载企业微信太慢。这一章用 `batch/invite` 接口，让企业微信替你给这些人发邀请通知。
+你用程序把新员工加进了通讯录（第 17 章，新增时写了 `to_invite = false`，当时没发邀请），但这些人在企业微信里一直显示「未激活」：他们没登录过，收不到消息，也用不了审批、打卡。挨个打电话让人去下载企业微信太慢。这一章用 `batch/invite` 接口，让企业微信替你给这些人发邀请通知。
 
 ## 开始之前
 
 - 前面几章你已经会了：
   - 第 13 章：用 `user/list_id` 取出全部账号并去重；
   - 第 14 章：用 `user/get` 读一个人的详情，其中 `status` 字段是激活状态；
-  - 第 17 章：用 `user/create` 新增成员，新增的人默认是「未激活」；
+  - 第 17 章：用 `user/create` 新增成员，新增的人是「未激活」。`to_invite` 不传时默认 true，企业微信新增时就会自动发邀请；第 17 章的代码为了不给测试手机号发短信，写的是 `to_invite = false`，这些人还没收到邀请，正好用本章补发；
   - 第 21 章：用 `user/batchdelete` 一次处理一批账号，传的是账号数组。本章的 `batch/invite` 也是传数组，但处理方式不同：有无效账号时不会整批失败（22.4）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
@@ -26,7 +26,7 @@
 
 | 场景 | 做法 |
 |---|---|
-| 用程序批量新增了一批新员工 | 新增完马上调一次本接口，新员工就会收到通知 |
+| 用程序批量新增了一批新员工，新增时写了 `to_invite = false` | 确认名单无误后调一次本接口，新员工就会收到通知。新增时没写 `to_invite`（默认 true）的人已经自动收到过邀请，不用再调 |
 | 每周检查一次还有谁没激活，再催一次 | 先找出 `status` 是 4 的人（本章练习），再邀请 |
 | 新成立的部门，全部门的人都要用企业微信 | 按部门 ID 邀请，不用一个个列账号 |
 
@@ -302,7 +302,7 @@ var resp = await http.PostAsJsonAsync($"batch/invite?access_token={token}", new 
 {"errcode":40031,"errmsg":"invalid user list, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=40031"}
 ```
 
-企业微信不认识 `users` 这个字段，相当于 `user`、`party`、`tag` 三个都没传。文档只说三者不能同时为空，**没写**这时返回哪个错误码；40031 是模拟接口自定的（⚠️ 真实服务器的错误码未核实）。匿名对象的属性名就是 JSON 字段名，C# 编译器不会帮你检查拼写。
+企业微信不认识 `users` 这个字段，相当于 `user`、`party`、`tag` 三个都没传。文档只说三者不能同时为空，**没写**这时返回哪个错误码；40031 是模拟接口自定的（⚠️ 真实服务器的错误码未核实）。匿名对象的属性名（首字母转成小写后，第 7 章）就是 JSON 字段名，C# 编译器不会帮你检查拼写。
 
 ### 改坏 2：账号拼错
 
@@ -440,7 +440,7 @@ Program.cs(28,16): warning CS8602: Dereference of a possibly null reference.
 思路：
 
 1. 用第 13 章的 `user/list_id` 取出全部账号，`Distinct()` 去重；
-2. 用第 14 章的 `user/get` 逐个读详情，`status` 是 4 的放进列表；
+2. 用第 14 章的 `user/get` 逐个读详情，`status` 是 4 的放进列表。`user/get` 要用自建应用的 Secret，所以程序开头取两个 access_token；
 3. 列表为空就结束；不为空就用 `Chunk(1000)` 切成每份最多 1000 个，每份调一次 `batch/invite`。
 
 ```csharp
@@ -449,13 +449,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 本教程统一用「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/list_id、batch/invite 用它
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ① 第 13 章：取出全部账号并去重
 var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
@@ -467,7 +471,7 @@ var userIds = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Di
 var inactive = new List<string>();
 foreach (var id in userIds)
 {
-    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={id}");
     if ((int)u!["errcode"]! != 0) { Console.WriteLine($"读取 {id} 失败：{u.ToJsonString()}"); continue; }
     if ((int)u["status"]! == 4)
     {
@@ -496,7 +500,7 @@ foreach (var batch in inactive.Chunk(1000))
 已提交邀请 1 人，无效 0 人
 ```
 
-模拟接口收到的请求依次是：1 次 `gettoken`、1 次 `user/list_id`、5 次 `user/get`（zhangsan、lisi、wangwu、zhaoliu、sunqi）、1 次 `batch/invite`，请求体是 `{"user":["lisi"]}`。
+模拟接口收到的请求依次是：2 次 `gettoken`（两个 Secret 各一次）、1 次 `user/list_id`、5 次 `user/get`（zhangsan、lisi、wangwu、zhaoliu、sunqi）、1 次 `batch/invite`，请求体是 `{"user":["lisi"]}`。
 
 | 代码 | 作用 |
 |---|---|

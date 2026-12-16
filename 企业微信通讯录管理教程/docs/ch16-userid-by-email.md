@@ -192,7 +192,7 @@ C# 习惯用驼峰命名，顺手写成 `new { email, emailType = 2 }`。运行�
 企业微信里没有个人邮箱是 zhangsan@example.com 的人
 ```
 
-模拟接口收到的是 `{"email":"zhangsan@example.com","emailType":2}`，不认识 `emailType`，当成没传，按默认值 1 查。匿名对象的属性名会**原样**变成 JSON 字段名，必须和文档一模一样。⚠️ 真实服务器遇到不认识的字段是忽略还是报错，未核实；不管哪种，结果都不是你想要的。
+模拟接口收到的是 `{"email":"zhangsan@example.com","emailType":2}`，不认识 `emailType`，当成没传，按默认值 1 查。第 7 章说过，`PostAsJsonAsync` 只会把属性名的首字母改成小写（`EmailType` 也会变成 `emailType`），不会加下划线。所以发出去的字段名要和文档一模一样，属性名就照文档写 `email_type`。⚠️ 真实服务器遇到不认识的字段是忽略还是报错，未核实；不管哪种，结果都不是你想要的。
 
 ### 改坏 3：access_token 拼错
 
