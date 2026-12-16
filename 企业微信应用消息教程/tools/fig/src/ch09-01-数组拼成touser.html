@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 14px; line-height: 1.7; }
+.code .s { color: #fde68a; }
+.lines td { font-size: 15px; vertical-align: middle; }
+.ok { color: #059669; font-weight: 700; } .bad { color: #dc2626; font-weight: 700; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 14.5px; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">名单数组怎样变成 touser</div>
+  <div class="code">string[] users = { <span class="s">"zhangsan"</span>, <span class="s">"lisi"</span>, <span class="s">"wangwu"</span> };<br/>
+  string touser = string.Join(<span class="s">"|"</span>, users);</div>
+  <div class="arrow" style="font-size:16px;margin:10px 0">↓ 序列化后，请求体里是</div>
+  <div class="code">"touser": <span class="s">"zhangsan|lisi|wangwu"</span>&nbsp;&nbsp;&nbsp;<span style="color:#94a3b8">← 一个字符串，竖线隔开</span></div>
+  <div style="height:18px"></div>
+  <table class="rec lines">
+    <tr><th style="width:290px">请求体里写成</th><th style="width:140px">结果</th><th>模拟接口实测</th></tr>
+    <tr><td class="mono2">"zhangsan|lisi|wangwu"</td><td class="ok">√ 3 人</td><td>三个人都收到</td></tr>
+    <tr><td class="mono2">"zhangsan,lisi,wangwu"</td><td class="bad">× 81013</td><td>整串被当成一个账号，这个账号不存在</td></tr>
+    <tr><td class="mono2">["zhangsan","lisi","wangwu"]</td><td class="bad">× 别这样写</td><td>官方要求字符串；touser 写成 JSON 数组的结果 ⚠ 未实测</td></tr>
+    <tr><td class="mono2">"zhangsan|lisi|zhangsan"</td><td class="ok">√ 2 人</td><td>张三只收到一条（⚠ 模拟接口的规则）</td></tr>
+    <tr><td class="mono2">"zhangsan||lisi"</td><td class="ok">√ 2 人</td><td>空的一段被跳过（⚠ 模拟接口的规则）</td></tr>
+    <tr><td class="mono2">""</td><td class="bad">× 82001</td><td>一个接收人都没写</td></tr>
+  </table>
+  <div class="note">最多 1000 个账号；超过 1000 个返回 40032，要分批（9.5 节）。</div>
+</div>
+</body></html>
