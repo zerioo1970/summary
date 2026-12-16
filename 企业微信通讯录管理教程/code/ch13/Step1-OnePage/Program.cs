@@ -1,4 +1,4 @@
-// Ch13Demo\Program.cs（第 1 步：只取第一页）
+// Ch13Demo\Program.cs（第 1 步：先看看返回了什么）
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
@@ -12,7 +12,7 @@ var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
 
-// ② 调用 user/list_id：POST，请求体里写每页要多少条
+// ② 调用 user/list_id：POST，请求体里写一次最多要多少条
 var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
 var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
 

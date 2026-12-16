@@ -12,9 +12,9 @@
   - 第 6、7 章：用 `GetFromJsonAsync`、`PostAsJsonAsync` 发请求，用 `JsonNode` 按字段名取值；
   - 第 9 章：判断 `errcode` 是不是 0。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
-- 本章预计用时：60 分钟。
+- 本章预计用时：45 分钟。
 
-本章的新概念有两个：**游标分页**、**去重**。
+本章的新概念只有一个：**去重**。
 
 ---
 
@@ -56,7 +56,6 @@ POST https://qyapi.weixin.qq.com/cgi-bin/user/list_id?access_token=ACCESS_TOKEN
 
 ```json
 {
-  "cursor": "",
   "limit": 10000
 }
 ```
@@ -64,8 +63,8 @@ POST https://qyapi.weixin.qq.com/cgi-bin/user/list_id?access_token=ACCESS_TOKEN
 | 参数 | 位置 | 必填 | 说明 |
 |---|---|---|---|
 | access_token | 网址 | 是 | 第 5 章取得的调用凭证 |
-| cursor | 请求体 | 否 | 游标，字符串。第一次不填（或填空字符串），之后填上一次返回的 `next_cursor` |
-| limit | 请求体 | 否 | 每页最多返回多少条，取值 1 ~ 10000 |
+| limit | 请求体 | 否 | 一次最多返回多少条记录，取值 1 ~ 10000。本教程固定填 10000 |
+| cursor | 请求体 | 否 | 分页游标，取第二页以后才用。记录不超过 10000 条时用不到，本教程不用 |
 
 **权限**：只能用「通讯录同步」的 Secret 换来的 access_token 调用。用某个自建应用的 Secret 不行。
 
@@ -75,7 +74,7 @@ POST https://qyapi.weixin.qq.com/cgi-bin/user/list_id?access_token=ACCESS_TOKEN
 {
   "errcode": 0,
   "errmsg": "ok",
-  "next_cursor": "aaaaaaaaa",
+  "next_cursor": "",
   "dept_user": [
     { "userid": "zhangsan", "department": 1 },
     { "userid": "zhangsan", "department": 2 },
@@ -88,24 +87,45 @@ POST https://qyapi.weixin.qq.com/cgi-bin/user/list_id?access_token=ACCESS_TOKEN
 |---|---|---|
 | errcode | 数字 | 0 表示成功，其他值表示出错（第 9 章） |
 | errmsg | 字符串 | 错误说明，成功时是 `ok` |
-| next_cursor | 字符串 | 下一页的游标。**为空表示没有下一页了** |
+| next_cursor | 字符串 | 为空表示记录已经全部返回；不为空表示还有记录没返回 |
 | dept_user | 数组 | 「成员-部门」关系列表，每一项有两个字段 |
 | dept_user[].userid | 字符串 | 成员账号 |
 | dept_user[].department | 数字 | 这个成员所在的一个部门的 ID |
 
 格式依据官方文档 [获取成员ID列表](https://developer.work.weixin.qq.com/document/path/96067)。
 
-## 13.4 原理一：返回的是「人-部门」关系，不是人
+### 为什么一次就能取完
 
-注意返回示例里 `zhangsan` 出现了两次。`dept_user` 的每一项不是「一个人」，而是「**一个人在一个部门**」。一个人同时属于两个部门，就有两条记录。
+`limit` 限制的是**记录条数**，不是人数。一个人在几个部门就有几条记录（见 13.4）。按 2000 人估算：
+
+| 每人平均在几个部门 | 记录条数 | 一次能不能取完 |
+|---|---|---|
+| 1 个 | 2000 条 | 能 |
+| 2 个 | 4000 条 | 能 |
+| 5 个 | 10000 条 | 刚好能 |
+
+所以 2000 人以内的企业，`limit` 填 10000，一次请求就能把全部记录取回来，不需要分页。为了防止将来企业变大后悄悄少取人，第 2 步的代码会检查 `next_cursor`，不为空就给出提示。
+
+## 13.4 原理：返回的是「人-部门」关系，不是人
+
+注意返回示例里 `zhangsan` 出现了两次。`dept_user` 的每一项不是「一个人」，而是「**一个人在一个部门**」。企业微信允许一个人同时属于几个部门，比如某人既在销售部，又兼做华东区的工作，这个人就有两条记录。
 
 ![一个人在几个部门，dept_user 里就有几条记录](images/ch13-01-一个人多个部门.png)
 
-所以想知道「有哪些人」，取出所有 userid 以后要**去重**（deduplicate，把重复的值只留一个）。图里 7 条记录去重后是 5 个人。
+所以想知道「有哪些人」，取出所有 userid 以后要**去重**（deduplicate，相同的值只留一个）。图里 7 条记录去重后是 5 个人。
 
-## 13.5 第 1 步：只取第一页，看看返回了什么
+不去重会有两个后果：
 
-先写最简单的版本：取一页，把原始 JSON 打印出来。
+| 后果 | 例子 |
+|---|---|
+| 人数算错 | 图里 5 个人算成 7 个 |
+| 同一个人被处理两次 | 拿这个列表逐个读详情、加标签、发通知时，张三、赵六各被处理两次 |
+
+如果你们公司每个人都只在一个部门，就不会有重复，去重也不会改变结果。但程序不能假设一定是这样，去重只需要一个 `Distinct()`。
+
+## 13.5 第 1 步：先看看返回了什么
+
+先写最简单的版本：调一次接口，把原始 JSON 打印出来。
 
 ### 建项目
 
@@ -164,56 +184,21 @@ sunqi	部门 1
 | `page["dept_user"]!.AsArray()` | `dept_user` 是 JSON 数组，`AsArray()` 把它变成可以 `foreach` 的集合 |
 | `item!["userid"]` | 按字段名取值。放在 `$"..."` 里直接输出，不用转成 string |
 
-运行结果的第一行里 `next_cursor` 是 `""`，表示一页就取完了。7 条记录不到 `limit` 设的 10000 条，所以只有一页。
+从输出可以看到两点：`next_cursor` 是 `""`，说明记录已经全部返回；`zhangsan` 和 `zhaoliu` 各出现了两次，这就是下一步要去重的原因。
 
-## 13.6 原理二：游标分页
+## 13.6 第 2 步：取出全部账号并去重
 
-`limit` 最大只能设 10000。如果企业的「人-部门」记录超过 10000 条，一次取不完，就要分好几次取。`user/list_id` 用的分页方式叫**游标分页**（cursor-based pagination）：每次返回的结果里带一个 `next_cursor`，下一次请求把它原样传回去，企业微信就知道该从哪里接着给。
-
-下图用 7 条记录、每页 2 条演示，要请求 4 次：
-
-![游标分页：每次请求带上一页给的 next_cursor](images/ch13-02-分页和游标.png)
-
-程序的流程是一个循环：
-
-```mermaid
-graph TB
-    A["取 access_token"] --> B["cursor = 空字符串"]
-    B --> C["POST user/list_id<br/>带上 cursor 和 limit"]
-    C --> D{"errcode 是 0 吗"}
-    D -- 不是 --> E["打印错误，结束"]
-    D -- 是 --> F["这一页的 userid<br/>加进列表"]
-    F --> G["cursor = next_cursor"]
-    G --> H{"cursor 是空的吗"}
-    H -- 不是 --> C
-    H -- 是 --> I["去重，输出"]
-```
-
-游标和你熟悉的「第几页」分页有两点不同：
-
-| | 按页码分页 | 游标分页 |
-|---|---|---|
-| 下一页怎么要 | 自己算：第 2 页、第 3 页 | 用服务器给的 `next_cursor` |
-| 怎么知道结束了 | 要先知道总条数，或者某页返回不足一页 | `next_cursor` 为空就结束 |
-| 能不能直接跳到第 5 页 | 能 | 不能，只能一页接一页往下取 |
-
-## 13.7 第 2 步：取全部页并去重
-
-把第 1 步改成循环。为了在只有几个人的企业里也能看到分页效果，先把 `limit` 设成 2。
+在第 1 步的基础上，把账号放进一个列表，去重后输出；同时检查 `next_cursor`。
 
 `Program.cs` 整个替换成：
 
 ```csharp
-{{code/ch13/Step2-AllPages/Program.cs}}
+{{code/ch13/Step2-Distinct/Program.cs}}
 ```
 
 ### 运行结果（模拟接口实测）
 
 ```
-第 1 页：2 条，next_cursor = "287739ab343be172"
-第 2 页：2 条，next_cursor = "9a03d08f6acd582c"
-第 3 页：2 条，next_cursor = "4fcbd31fe2e2d3cd"
-第 4 页：1 条，next_cursor = ""
 记录共 7 条
 去重后共 5 人：
 zhangsan
@@ -223,57 +208,43 @@ zhaoliu
 sunqi
 ```
 
-模拟接口收到的 4 次请求体如下，可以看到每次的 `cursor` 都是上一次返回的 `next_cursor`：
-
-```
-{"cursor":"","limit":2}
-{"cursor":"287739ab343be172","limit":2}
-{"cursor":"9a03d08f6acd582c","limit":2}
-{"cursor":"4fcbd31fe2e2d3cd","limit":2}
-```
-
-真实服务器返回的游标是另一串字符，每次运行也可能不同，你不用关心它的内容。
-
 ### 拆解
 
 | 代码 | 作用 |
 |---|---|
-| `string cursor = "";` | 第一次请求从头开始，传空字符串 |
-| `new { cursor, limit }` | 匿名对象的简写，等于 `new { cursor = cursor, limit = limit }`，生成 `{"cursor":"…","limit":2}` |
-| `do { … } while (cursor != "");` | 先请求一次再判断，所以至少请求一次。用 `while` 先判断的话，`cursor` 一开始就是空，一次都不会请求 |
-| `(string?)page["next_cursor"] ?? ""` | 文档说没有下一页时 `next_cursor` 为空。这样写不管它返回空字符串还是干脆不返回这个字段，`cursor` 都会变成 `""`，循环都能正确结束 |
-| `userIds.Distinct().ToList()` | `Distinct()` 去掉重复的账号（实测保留了第一次出现的顺序）。7 条记录变成 5 个人 |
+| `(string?)page["next_cursor"] ?? ""` | 取 `next_cursor`。不管它是空字符串还是干脆没有这个字段，结果都是 `""` |
+| `if (nextCursor != "")` | 不为空说明记录超过了 10000 条，还有没取到的。本教程不处理这种情况，只打印提示，让你知道结果不完整 |
+| `userIds.Add((string)item!["userid"]!)` | `item["userid"]` 是 JSON 节点，`(string)` 把它转成 C# 字符串，才能放进 `List<string>` |
+| `userIds.Distinct().ToList()` | `Distinct()` 去掉重复的账号（实测保留了第一次出现的顺序），`ToList()` 把结果变回列表。7 条记录变成 5 个人 |
 
-确认分页没问题后，把 `limit` 改成 10000。几千人的企业通常一次就取完，请求次数最少。
+## 13.7 改坏一处试试
 
-## 13.8 改坏一处试试
+### 改坏 1：把 limit 改小
 
-### 改坏 1：忘了更新游标
-
-把循环里这一行注释掉：
+把 `limit = 10000` 改成 `limit = 3`，模拟「记录比 limit 多」的情况：
 
 ```csharp
-    // cursor = (string?)page["next_cursor"] ?? "";
+var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 3 });
 ```
 
 运行结果（模拟接口实测）：
 
 ```
-第 1 页：2 条，next_cursor = "287739ab343be172"
-记录共 2 条
+注意：还有记录没有取到，本程序只适用于记录不超过 10000 条的企业
+记录共 3 条
 去重后共 2 人：
 zhangsan
 lisi
 ```
 
-**程序没有报错，但只取到了第一页。** 原因是 `cursor` 一直是 `""`，第一圈结束时 `while (cursor != "")` 不成立，循环就退出了。`limit` 设 10000 时，人少的企业根本看不出这个错误，等企业的记录超过 10000 条，就会悄悄少掉后面的人。这也是本章先把 `limit` 设成 2 来测试的原因。
+企业微信只返回了前 3 条记录，`next_cursor` 不为空，程序打印了提示。如果没有第 ③ 步的检查，你只会看到「共 2 人」，不会知道少了 3 个人。试完把 `limit` 改回 10000。
 
 ### 改坏 2：网址里的 access_token 拼错
 
 把 `access_token=` 写成 `acess_token=`：
 
 ```csharp
-    var resp = await http.PostAsJsonAsync($"user/list_id?acess_token={token}", new { cursor, limit });
+var resp = await http.PostAsJsonAsync($"user/list_id?acess_token={token}", new { limit = 10000 });
 ```
 
 真实服务器的返回（用 curl 实测）：
@@ -282,10 +253,9 @@ lisi
 {"errcode":41001,"errmsg":"access_token missing, hint: [1797433998137621659841643], from ip: 44.201.86.56, more info at https://open.work.weixin.qq.com/devtool/query?e=41001","dept_user":[]}
 ```
 
-企业微信没找到 `access_token` 参数，返回 41001。注意返回里**同时带了一个空的 `dept_user`**。如果你的代码没有判断 `errcode`，程序会照常往下走，输出：
+企业微信没找到 `access_token` 参数，返回 41001。注意返回里**同时带了一个空的 `dept_user`**。如果再把判断 `errcode` 的那一行删掉，程序会照常往下走，输出（模拟接口实测）：
 
 ```
-第 1 页：0 条，next_cursor = ""
 记录共 0 条
 去重后共 0 人：
 ```
@@ -307,9 +277,9 @@ zhaoliu
 sunqi
 ```
 
-张三、赵六各出现两次，人数多算了 2 个。后面如果拿这个列表逐个读详情，同一个人会被读两遍。
+张三、赵六各出现两次，人数多算了 2 个。
 
-## 13.9 出错了怎么办
+## 13.8 出错了怎么办
 
 | errcode | errmsg（开头部分） | 原因 | 处理办法 | 实测 |
 |---|---|---|---|---|
@@ -337,15 +307,15 @@ sunqi
 | 去重得到人员名单 | `SELECT DISTINCT UserId FROM EmployeeDept` |
 | 练习 1 的按部门数人数 | `SELECT DeptId, COUNT(*) FROM EmployeeDept GROUP BY DeptId` |
 
-游标分页则像 SQL Server 里按主键接着往下取的写法：`SELECT TOP (2) … WHERE Id > @上一页最后的Id ORDER BY Id`。区别是企业微信不告诉你「上一页最后的 Id」是什么，只给一个看不懂的 `next_cursor`，你原样传回去就行。
+C# 的 `Distinct()` 做的事和 SQL 的 `DISTINCT` 一样，只是在程序的内存里做。
 
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
-| 人多的企业少了一批人，程序却没报错 | 循环里没有把 `next_cursor` 赋给 `cursor`，只取了第一页（13.8 改坏 1） | 每一圈结束前写 `cursor = (string?)page["next_cursor"] ?? "";`，测试时把 `limit` 设小一点确认能翻页 |
-| 输出「共 0 人」 | 调用出错了，但代码没判断 `errcode`，出错的返回里也带了空的 `dept_user`（13.8 改坏 2） | 取数据前先判断 `errcode` 是不是 0，不是 0 就打印整个返回 |
 | 人数比后台显示的多 | 同一个人在多个部门有多条记录，没去重 | 用 `Distinct()` 去重 |
+| 输出「共 0 人」 | 调用出错了，但代码没判断 `errcode`，出错的返回里也带了空的 `dept_user`（13.7 改坏 2） | 取数据前先判断 `errcode` 是不是 0，不是 0 就打印整个返回 |
+| 企业变大以后少了一批人，程序却没报错 | 记录超过 10000 条，一次没取完 | 检查 `next_cursor`，不为空就提示（13.7 改坏 1） |
 | 改用 `user/list` 一次取详情，返回错误 | 2022 年 8 月 15 日以后新增的可信 IP 不能调 `user/list` | 用本章的 `user/list_id` 取账号，再用第 14 章的 `user/get` 读详情 |
 
 ## 🎯 动手练习
@@ -369,14 +339,13 @@ sunqi
 **验收标准**：
 
 - 程序输出 `已保存 N 个账号到 ……\userids.txt`，N 等于第 2 步「去重后共 N 人」；
-- 用记事本打开文件，行数等于 N，没有重复的账号；
-- 把 `limit` 改成 2 再运行一次，文件内容和 `limit = 10000` 时完全相同。
+- 用记事本打开文件，行数等于 N，没有重复的账号。
 
 卡住了看文末参考答案。
 
 ## 📌 一句话总结
 
-`user/list_id` 按游标一页页取「人-部门」记录，去重后才是人员名单。
+`user/list_id` 返回的是「人-部门」记录，去重后才是人员名单。
 
 ## 下一章
 
@@ -442,7 +411,7 @@ sunqi
 
 ### 练习 2 参考答案
 
-思路：和第 2 步一样取全部页、去重，最后用 `File.WriteAllLines` 一次写入，每个元素一行。
+思路：和第 2 步一样取出账号、去重，最后用 `File.WriteAllLines` 一次写入，每个元素一行。
 
 ```csharp
 {{code/ch13/Answer2-SaveToFile/Program.cs}}
@@ -451,7 +420,7 @@ sunqi
 模拟接口实测输出（沙箱是 Linux，所以路径是 `/tmp/…` 的形式）：
 
 ```
-已保存 5 个账号到 /tmp/wecomrun.Gopm/userids.txt
+已保存 5 个账号到 /tmp/wecomrun.Avwp/userids.txt
 ```
 
 文件内容：

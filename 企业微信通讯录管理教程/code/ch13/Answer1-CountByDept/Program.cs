@@ -11,20 +11,14 @@ var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
 
+var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
+if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
+
 // 这次要的是「部门 → 人数」，所以每条记录的部门号都要留下，不去重
 var deptIds = new List<int>();
-string cursor = "";
-do
-{
-    var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { cursor, limit = 10000 });
-    var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
-    if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
-
-    foreach (var item in page["dept_user"]!.AsArray())
-        deptIds.Add((int)item!["department"]!);
-
-    cursor = (string?)page["next_cursor"] ?? "";
-} while (cursor != "");
+foreach (var item in page["dept_user"]!.AsArray())
+    deptIds.Add((int)item!["department"]!);
 
 // 一条记录就是「一个人在一个部门」，按部门分组数条数就是这个部门的人数
 foreach (var g in deptIds.GroupBy(id => id).OrderBy(g => g.Key))
