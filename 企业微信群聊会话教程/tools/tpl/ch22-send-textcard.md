@@ -95,13 +95,13 @@ POST https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=ACCESS_TOKEN
 
 「自动截断」意味着接口不会告诉你超了，卡片上的字就少了一截。description 被截断时可能正好切在一个 `<div>` 标签中间，显示成什么样 ⚠ 未实机验证。所以发之前最好自己检查长度（练习 2 的验收标准里有）。
 
-格式依据官方文档 [应用推送消息](https://developer.work.weixin.qq.com/document/path/90248)，内容已转述。官方文档没有写 url 的长度上限和是否必须以 `https://` 开头（⚠ 未核实；「发送应用消息」90236 里的任务卡片写了 url 最长 2048 字节、要带协议头，文本卡片是否相同未核实）。
+格式依据官方文档 [应用推送消息](https://developer.work.weixin.qq.com/document/path/90248)，内容已转述。90248 没有写 url 的长度上限和是否必须以 `https://` 开头。「发送应用消息」90236 里发给个人的文本卡片写了 url 最长 2048 字节、要带协议头（http/https），群里的文本卡片是否相同 ⚠ 未核实。稳妥的做法是照 90236 来：地址写完整，带 `https://`。
 
 ## 22.3 第 1 步：审批结果卡片
 
 ### 代码
 
-新建项目 `Ch22Demo`，`Program.cs` 整个替换成：
+在 `D:\wecom-chat` 里新建项目 `Ch22Demo`（`dotnet new console -n Ch22Demo`，再 `cd Ch22Demo`），`Program.cs` 整个替换成：
 
 ```csharp
 {{code/ch22/Step1-ApprovalCard/Program.cs}}
@@ -155,13 +155,13 @@ PS D:\wecom-chat\Ch22Demo> dotnet run
 | 颜色名 | gray、normal、highlight | info、comment、warning |
 | 换行 | div 自动分行；`<br>` | `\n` |
 
-用 SQL 对照：这像一张报表的三种单元格样式，样式名是报表模板里预先定义好的，你只能选，不能自己发明 `red`。写了不认识的 class 会显示成什么颜色，⚠ 未实机验证。
+用你熟悉的 WebForm 对照：这像站点 CSS 里预先写好的三个 class，样式名是事先定义好的，你只能选，不能自己发明 `red`。写了不认识的 class 会显示成什么颜色，⚠ 未实机验证。
 
 ## 22.5 改坏一处试试
 
 ### 改坏 1：缺 url
 
-把 `url = …` 那一行删掉：
+把 `textcard` 里 `url = "https://…",` 那一行整行删掉，再运行。
 
 运行结果（模拟接口实测）：
 
