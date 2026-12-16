@@ -42,14 +42,14 @@
 
 官方文档对读标签列表的权限写的是：自建应用或通讯录同步都能获取**所有**标签；第三方应用只能获取自己建的（来源：[获取标签列表](https://developer.work.weixin.qq.com/document/path/90216)，内容已转述）。`tag/list` 也不在 2022 年通讯录同步停用的接口名单里（来源：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)，内容已转述），所以用通讯录同步的 Secret，从新加的可信 IP 也能调。
 
-可是第 33 章讲过，改、删只能操作自己建的标签（通讯录同步还能操作后台建的）。两边一对比：
+可是第 33 章讲过，改、删只能操作自己建的标签（通讯录同步还能操作超级管理组在后台建的）。两边一对比：
 
 ![tag/list 看得到，不等于改得了](images/ch35-02-谁能看到哪些标签.png)
 
 | 你拿到的 tagid | 能不能直接去改、删、加人 |
 |---|---|
 | 用通讯录同步的 Secret 建的（第 32 章） | 能 |
-| 管理员在后台建的 | 用通讯录同步的 Secret 能 |
+| 超级管理组在后台建的 | 按全局错误码 81011 的说明，用通讯录同步的 Secret 能（⚠️ 未实机验证） |
 | 某个自建应用建的 | 不能，会报无权限（第 33 章 33.8，⚠️ 具体错误码未实测） |
 
 `tag/list` 的返回里不标注创建者，所以「列表里有」只说明标签存在，不说明你有权限改它。⚠️ 两种 Secret 返回的范围相同，依据是官方文档，没有在真实企业里对比过。
@@ -239,7 +239,7 @@ foreach (var t in taglist)
 Unhandled exception. System.InvalidOperationException: An element of type 'Number' cannot be converted to a 'System.String'.
 ```
 
-tagid 在 JSON 里是数字 `1`，不是字符串 `"1"`。`JsonNode` 不会自动把数字转成字符串。要字符串就先 `(int)` 取出来再 `.ToString()`，或者像第 1 步那样直接放进 `$"..."` 里输出。
+tagid 在 JSON 里是数字 `1`，不是字符串 `"1"`。`JsonNode` 不会自动把数字转成字符串。要字符串就先 `(int)` 取出来再 `.ToString()`，或者直接把 `t!["tagid"]` 放进 `$"..."` 里输出（第 32 章第 2 步就是这样写的）。
 
 ### 改坏 3：字段名写错
 
@@ -286,7 +286,7 @@ Unhandled exception. System.NullReferenceException: Object reference not set to 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
 | 输出「共 0 个标签」 | 调用出错了，出错的返回里带了空的 `taglist`（35.6 改坏 1） | 先判断 `errcode` |
-| 列表里有这个标签，改名、删除却报无权限 | 标签不是你这个 Secret 建的（35.2） | 用建它的 Secret；后台建的用通讯录同步的 Secret |
+| 列表里有这个标签，改名、删除却报无权限 | 标签不是你这个 Secret 建的（35.2） | 用建它的 Secret；超级管理组在后台建的用通讯录同步的 Secret |
 | 按名称找不到，名称明明一样 | 输入的名称带前后空格，或者全角半角不同 | `Trim()`；全角半角要人工核对 |
 | 用 1 到 N 循环调 `tag/get`，中间报 40068 | tagid 不连续，删除过的标签留下空号 | 先用 `tag/list` 拿到真实的 tagid |
 | 想从列表里看出标签有几个人 | `tag/list` 不返回成员 | 第 36 章 `tag/get` |
