@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: flex-start; }
+.json { width: 440px; font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.95; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; }
+.n { display: inline-block; width: 20px; height: 20px; border-radius: 10px; color: #fff; text-align: center; font-size: 12.5px; line-height: 20px; font-family: "Noto Sans SC", sans-serif; margin-right: 5px; vertical-align: 1px; }
+.n1 { background: #2563eb; } .n2 { background: #d97706; } .n3 { background: #059669; } .n4 { background: #7c3aed; }
+.phone { width: 330px; border: 3px solid #334155; border-radius: 24px; background: #ededed; overflow: hidden; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 14px; font-weight: 700; padding: 9px 4px; }
+.who { font-size: 12px; color: #6b7280; margin: 10px 14px 4px; }
+.card { background: #fff; border-radius: 8px; margin: 0 14px 10px; overflow: hidden; }
+.card .t { font-size: 15.5px; font-weight: 700; padding: 10px 12px 6px; }
+.img { height: 118px; margin: 0 12px; border-radius: 4px; background: linear-gradient(135deg, #93c5fd, #a7f3d0); display: flex; align-items: center; justify-content: center; color: #1e3a8a; font-size: 13px; }
+.card .d { font-size: 13px; color: #6b7280; line-height: 1.6; padding: 8px 12px 12px; }
+.legend { font-size: 14px; line-height: 1.9; margin-top: 12px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">一条图文的四个字段，对应消息的哪里</div>
+  <div class="lane">
+    <div>
+      <div class="json">
+        <span class="k">"msgtype"</span>: <span class="s">"news"</span>,<br/>
+        <span class="k">"news"</span>: {<br/>
+        &nbsp;&nbsp;<span class="k">"articles"</span>: [ {<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="n n1">1</span><span class="k">"title"</span>: <span class="s">"超声项目一期顺利验收"</span>,<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="n n2">2</span><span class="k">"description"</span>: <span class="s">"客户对设备…"</span>,<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="n n3">3</span><span class="k">"url"</span>: <span class="s">"https://…"</span>,<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="n n4">4</span><span class="k">"picurl"</span>: <span class="s">"https://….png"</span><br/>
+        &nbsp;&nbsp;} ]<br/>
+        }
+      </div>
+      <div class="legend">
+        <span class="n n1">1</span>标题：必填，不超过 128 字节<br/>
+        <span class="n n2">2</span>描述：可不填，不超过 512 字节，纯文字<br/>
+        <span class="n n3">3</span>链接：必填，点这条图文后打开<br/>
+        <span class="n n4">4</span>图片网址：可不填，JPG 或 PNG，<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;建议大图 1068×455、小图 150×150
+      </div>
+    </div>
+    <div class="phone">
+      <div class="pbar">2026年超声项目群(3)</div>
+      <div class="who">群通知助手</div>
+      <div class="card">
+        <div class="t"><span class="n n1">1</span>超声项目一期顺利验收</div>
+        <div class="img"><span class="n n4">4</span>picurl 指向的图片</div>
+        <div class="d"><span class="n n2">2</span>客户对设备性能给予了高度评价。</div>
+      </div>
+      <div style="font-size:12.5px;color:#4b5563;margin:0 14px 14px"><span class="n n3">3</span>点这条图文，打开 url 指向的网页</div>
+    </div>
+  </div>
+  <div class="note">字段说明取自官方文档 90248，内容已转述。手机界面是示意图，按官方文档的说明绘制，标题、图片、描述的实际排列以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: center; }
+.arr { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 2.1; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; width: 380px; }
+.arr .s { color: #fde68a; } .arr .k { color: #93c5fd; }
+.idx { display: inline-block; min-width: 28px; color: #94a3b8; }
+.phone { width: 350px; border: 3px solid #334155; border-radius: 24px; background: #ededed; overflow: hidden; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 14px; font-weight: 700; padding: 9px 4px; }
+.who { font-size: 12px; color: #6b7280; margin: 10px 14px 4px; }
+.card { background: #fff; border-radius: 8px; margin: 0 14px 14px; overflow: hidden; }
+.big { position: relative; height: 130px; background: linear-gradient(135deg, #93c5fd, #a7f3d0); }
+.big .t { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.6); color: #fff; font-size: 14.5px; font-weight: 700; padding: 6px 10px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 10px; border-top: 1px solid #e5e7eb; font-size: 14px; }
+.thumb { width: 44px; height: 44px; border-radius: 4px; background: linear-gradient(135deg, #fde68a, #fca5a5); flex: none; }
+.tag { display: inline-block; font-size: 12px; color: #fff; border-radius: 4px; padding: 0 5px; margin-right: 4px; font-family: "Noto Sans SC", sans-serif; }
+.a { background: #2563eb; } .b { background: #059669; } .c { background: #d97706; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">articles 数组里放 3 个对象，就是 3 条图文</div>
+  <div class="lane">
+    <div>
+      <div class="arr">
+        <span class="k">"articles"</span>: [<br/>
+        &nbsp;&nbsp;<span class="tag a">[0]</span>{ <span class="s">"title": "超声项目一期顺利验收"</span>, … },<br/>
+        &nbsp;&nbsp;<span class="tag b">[1]</span>{ <span class="s">"title": "华东区 12 月销售额…"</span>, … },<br/>
+        &nbsp;&nbsp;<span class="tag c">[2]</span>{ <span class="s">"title": "2027 年春节放假安排"</span>, … }<br/>
+        ]
+      </div>
+      <div class="note" style="max-width:400px">数组的顺序就是显示的顺序。一次最少 1 条、最多 8 条。每一条都有自己的 url，点哪一条就打开哪一条的网页。</div>
+    </div>
+    <div class="phone">
+      <div class="pbar">2026年超声项目群(3)</div>
+      <div class="who">群通知助手</div>
+      <div class="card">
+        <div class="big"><div class="t"><span class="tag a">[0]</span>超声项目一期顺利验收</div></div>
+        <div class="row"><span><span class="tag b">[1]</span>华东区 12 月销售额创新高</span><div class="thumb"></div></div>
+        <div class="row"><span><span class="tag c">[2]</span>2027 年春节放假安排</span><div class="thumb"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">右侧是示意图，按常见的多图文排版和官方的大图、小图建议尺寸绘制，实际界面以企业微信为准（⚠ 未实机验证）。多条时各条的描述是否显示也未实机验证。</div>
+</div>
+</body></html>
