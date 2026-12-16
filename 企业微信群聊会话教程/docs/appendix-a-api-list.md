@@ -42,7 +42,7 @@
 
 地址都是 `appchat/send`，方法都是 POST。请求体外层都有 `chatid`、`msgtype`，再加一个和 msgtype **同名**的对象。返回只有 errcode 和 errmsg，没有消息 ID。
 
-公共限制（[90248](https://developer.work.weixin.qq.com/document/path/90248)，内容已转述）：只允许自建应用、可见范围是根部门；chatid 必须是本应用建的群；每个企业每分钟最多 2 万人次（100 人的群发一条算 100 人次）；每个成员每分钟最多收同一应用 200 条、每天 1 万条，超出的消息被丢弃，接口**不报错**（[第 29 章](ch29-send-limits.md)）。
+公共限制（[90248](https://developer.work.weixin.qq.com/document/path/90248)，内容已转述）：只允许自建应用、可见范围是根部门；chatid 必须是本应用建的群；每个企业每分钟最多 2 万人次（100 人的群发一条算 100 人次），每小时另有上限；每个成员每分钟最多收同一应用 200 条、每天 1 万条，超出的消息被丢弃，接口**不报错**（[第 29 章](ch29-send-limits.md)）。
 
 | msgtype | 用途 | 关键参数 | 限制 | 章节 |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@
 | `file` | 文件、保密文件 | `file.media_id`；`safe`（和 `file` 同级） | 先以 `type=file` 上传；群里显示的文件名由上传时的 filename 决定；`safe = 1` 只支持 14 种格式 | [第 26 章](ch26-send-file.md) |
 | `voice` | 语音 | `voice.media_id` | 先以 `type=voice` 上传 AMR；官方示例里没有 `safe` | [第 27 章](ch27-send-voice-video.md) |
 | `video` | 视频 | `video.media_id`、`title`、`description`；`safe` | 先以 `type=video` 上传 MP4；title 128 字节、description 512 字节截断 | [第 27 章](ch27-send-voice-video.md) |
-| `mpnews` | 图文（正文存在企业微信里） | `mpnews.articles[]`：`title`、`thumb_media_id`、`content` 必填，`author`、`content_source_url`、`digest` 可选；`safe` | 1～8 篇；content 不超过 666K 字节；author 64 字节（超了报 45032）；title 128、digest 512 字节截断；封面要先上传 | [第 28 章](ch28-send-mpnews.md) |
+| `mpnews` | 图文（正文存在企业微信里） | `mpnews.articles[]`：`title`、`thumb_media_id`、`content` 必填，`author`、`content_source_url`、`digest` 可选；`safe` | 1～8 篇；content 不超过 666K 字节；author 64 字节（全局错误码里超长是 45032，⚠ 未实测）；title 128、digest 512 字节截断；封面要先上传 | [第 28 章](ch28-send-mpnews.md) |
 
 表里 `text` 占两行，是因为第 19、20 章分别讲；msgtype 一共 9 种：text、image、voice、video、file、textcard、news、mpnews、markdown。
 
@@ -63,7 +63,7 @@
 
 | 地址 | 方法 | 用途 | 关键参数 | 限制 | 章节 | 官方文档 |
 |---|---|---|---|---|---|---|
-| `media/upload` | POST（multipart/form-data） | 上传临时素材，换 media_id | 地址上的 `type`：image、voice、video、file；请求体里文件那一部分的名字必须是 `media`，头里带 `filename` | 文件必须大于 5 字节；image 10MB（JPG、PNG），voice 2MB（AMR，不超过 60 秒），video 10MB（MP4），file 20MB；media_id 3 天有效；成功时 errmsg 是空字符串；全局错误码 45001 写的图片上限是 5M，和上传文档的 10MB 不一致（第 24 章） | [第 24 章](ch24-upload-media.md)；图片 [第 25 章](ch25-send-image.md)，中文文件名 [第 26 章](ch26-send-file.md)，语音视频 [第 27 章](ch27-send-voice-video.md)，mpnews 封面 [第 28 章](ch28-send-mpnews.md) | [90253](https://developer.work.weixin.qq.com/document/path/90253) |
+| `media/upload` | POST（multipart/form-data） | 上传临时素材，换 media_id | 地址上的 `type`：image、voice、video、file；请求体里文件那一部分的名字必须是 `media`，头里带 `filename` | 文件必须大于 5 字节；image 10MB（JPG、PNG），voice 2MB（AMR，不超过 60 秒），video 10MB（MP4），file 20MB；media_id 3 天有效；成功时 errmsg 是空字符串；全局错误码 45001 写的是图片、音频不可超过 5M，和上传文档的 10MB、2MB 不一致（第 24、27 章） | [第 24 章](ch24-upload-media.md)；图片 [第 25 章](ch25-send-image.md)，中文文件名 [第 26 章](ch26-send-file.md)，语音视频 [第 27 章](ch27-send-voice-video.md)，mpnews 封面 [第 28 章](ch28-send-mpnews.md) | [90253](https://developer.work.weixin.qq.com/document/path/90253) |
 
 ## A.7 我要做 X，看第几章
 

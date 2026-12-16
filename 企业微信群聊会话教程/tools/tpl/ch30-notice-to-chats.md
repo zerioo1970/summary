@@ -94,9 +94,13 @@
 {{code/ch30/sql/01-create-tables.sql}}
 ```
 
+执行成功时，SSMS 下方的「消息」页显示「命令已成功完成」（⚠ 原文未实机验证）。
+
 `dbo.WeComAppChat` 用 `IF OBJECT_ID(...) IS NULL` 包住：做过第 9 章的人库里已经有这张表，不会重建，里面的数据也不会动。另外两张表每次执行都删掉重建，方便从头再来。
 
 ### 测试数据
+
+在同一个查询窗口里，把内容换成下面的脚本，再按一次 F5：
 
 ```sql
 {{code/ch30/sql/02-test-data.sql}}
@@ -120,7 +124,7 @@ other001 在模拟接口里是「别的应用建的群」，本应用往里发�
 ```mermaid
 graph TB
     A["读出 Status = pending 的通知"] --> B{"按 Purpose 找到<br/>IsActive = 1 的群了吗"}
-    B -- 没找到 --> E["记失败<br/>ErrCode = -1"]
+    B -- 没找到 --> E["记失败<br/>没找到群时 ErrCode 记 -1"]
     B -- 找到 --> C["appchat/send"]
     C --> D{"errcode = 0 吗"}
     D -- 是 --> F["写发送记录<br/>Status 改成 sent"]
@@ -179,7 +183,13 @@ PS D:\wecom-chat\Ch30Demo> dotnet run
   通知 6【消防演练】text，用途「行政通知」 → other001
 ```
 
-这是在沙箱的 SQL Server 2022 上实测的输出。通知 7 已经是 `sent`，没有读出来；通知 3 的群 proj2025 已停用，被 `IsActive = 1` 挡掉了。这一步不改任何数据，运行后查 `dbo.Notice`，状态都没变：
+这是在沙箱的 SQL Server 2022 上实测的输出。通知 7 已经是 `sent`，没有读出来；通知 3 的群 proj2025 已停用，被 `IsActive = 1` 挡掉了。这一步不改任何数据，运行后在 SSMS 里执行下面的查询，状态都没变：
+
+```sql
+SELECT NoticeId, Purpose, Status, RetryCount, SendTime FROM dbo.Notice;
+```
+
+本章的查询结果是沙箱里用命令行工具 sqlcmd 输出的，列之间用 `|` 分隔；在 SSMS 里看到的是表格，内容一样。
 
 ```
 NoticeId|Purpose|Status|RetryCount|SendTime
@@ -294,7 +304,9 @@ LogId|NoticeId|ChatId|ErrCode|ErrMsg
 
 ### 运行结果：连续运行 3 次（模拟接口实测）
 
-每次运行之间什么都不改，就是第 31 章定时运行时的样子：
+运行之前，先在 SSMS 里重新执行 `01-create-tables.sql` 和 `02-test-data.sql`，把数据恢复成初始状态。第 2 步已经把通知 3–6 改成了 `failed`，不恢复的话第 3 步读不出这几条。后面的「遇到 45009」和 30.7 的改坏 2、3 也都从初始数据开始。
+
+然后在 `D:\wecom-chat\Ch30Demo` 里执行 3 次 `dotnet run`，每次运行之间什么都不改，就是第 31 章定时运行时的样子：
 
 ```
 === 第 1 次运行
@@ -379,7 +391,7 @@ NoticeId|Status|RetryCount
 
 | 代码 | 作用 |
 |---|---|
-| `int maxRetry = 3;` | 重试上限。定时程序每 5 分钟一次，3 次大约是 15 分钟 |
+| `int maxRetry = 3;` | 重试上限。定时程序每 5 分钟一次，第 1 次失败后再过两次运行（约 10 分钟）就到 3 次 |
 | `RetryCount = RetryCount + 1, Status = CASE WHEN RetryCount + 1 >= @MaxRetry ...` | 一条 `UPDATE` 同时加次数、判断上限。`SET` 里右边的 `RetryCount` 都是更新前的值，所以 `CASE` 里也要写 `+ 1` |
 | `catch (HttpRequestException ex)` | 连不上服务器、连接被重置时 `HttpClient` 抛这个异常。记成 -1，ErrMsg 写异常信息 |
 | `bool stop` + `break` | 网络断了、额度用完了，后面的通知一定也失败，不处理它们，状态保持不变 |
@@ -426,7 +438,7 @@ LogId|NoticeId|ChatId|ErrCode|ErrMsg
 1|1|NULL|-1|没有可用的群（用途：销售部通知）
 ```
 
-通知 1 没有发到已停用的群，记了一次失败。这是预期的行为：群停用了，「销售部通知」这个用途暂时没有群可发。正确的处理是建好新群，在群表里登记用途「销售部通知」；15 分钟（3 次重试）内登记好，通知 1 会自动发出，超过了就按 30.6 节把状态改回 pending。
+通知 1 没有发到已停用的群，记了一次失败。这是预期的行为：群停用了，「销售部通知」这个用途暂时没有群可发。正确的处理是建好新群，在群表里登记用途「销售部通知」；在后面两次运行之前（每 5 分钟一次，约 10 分钟内）登记好，通知 1 会自动发出；第 3 次也失败就变成 failed，要按 30.6 节把状态改回 pending。
 
 ### 改坏 2：找群时忘了 `IsActive = 1`
 
