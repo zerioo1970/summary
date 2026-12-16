@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td { vertical-align: top; }
+.c1 { width: 150px; }
+.c3 { width: 90px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一个 appchat/update，四种改法</div>
+  <div class="sub">请求体里必须有 chatid，其余四个字段都可以不写。写了哪个就改哪个，可以同时写几个。</div>
+  <table class="rec">
+    <tr><th class="c1">字段</th><th>写了会怎样</th><th>不写会怎样</th><th class="c3">本书章节</th></tr>
+    <tr class="hl"><td class="mono">add_user_list</td><td>把数组里的人加进群</td><td>不加人</td><td>第 13 章</td></tr>
+    <tr><td class="mono">del_user_list</td><td>把数组里的人移出群</td><td>不移人</td><td>第 14 章</td></tr>
+    <tr><td class="mono">name</td><td>改成新的群名（最多 50 个字，超过截断）</td><td>群名不变</td><td>第 15 章</td></tr>
+    <tr><td class="mono">owner</td><td>换成新的群主</td><td>群主不变</td><td>第 16 章</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px">
+    <div class="box req col">
+      <h3>和 SQL 对照</h3>
+      <div style="font-size:14.5px;line-height:1.7">像一条只 SET 部分列的 UPDATE 语句：<br/><span class="mono">SET 群名 = N'新群名'</span><br/>SET 里没写的列不动。</div>
+    </div>
+    <div class="box warn col">
+      <h3>限制（官方文档）</h3>
+      <div style="font-size:14.5px;line-height:1.7">只能改本应用建的群；<br/>群成员不能超过 2000 人；<br/>每个企业每小时最多改 1000 次。</div>
+    </div>
+  </div>
+</div>
+</body></html>

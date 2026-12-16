@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.st { display: flex; gap: 14px; align-items: stretch; }
+.st .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+.num { width: 34px; height: 34px; border-radius: 17px; background: #059669; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 8px; }
+.num.o { background: #d97706; }
+.unk { border: 2px dashed #d97706; background: #fffbeb; border-radius: 10px; padding: 10px 14px; font-size: 14px; line-height: 1.6; margin-top: 16px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">员工离职：先处理群，再删通讯录</div>
+  <div class="sub">建议的顺序。每一步用到的接口都有官方文档，所以每一步的结果都能确认。</div>
+  <div class="st"><div class="num">1</div><div class="box resp"><b>从数据库查出他在哪些群</b><br/>dbo.WeComAppChat 里的群逐个 appchat/get，找出成员里有他的群（第 12 章）</div></div>
+  <div class="arrow">↓</div>
+  <div class="st"><div class="num">2</div><div class="box resp"><b>他是群主的群：先换群主</b><br/>del_user_list 写他，owner 写新群主，一次调用完成（第 16 章）</div></div>
+  <div class="arrow">↓</div>
+  <div class="st"><div class="num">3</div><div class="box resp"><b>其他群：把他移出</b><br/>del_user_list 写他（本章）</div></div>
+  <div class="arrow">↓</div>
+  <div class="st"><div class="num o">4</div><div class="box warn"><b>最后在通讯录里删除或禁用这个账号</b><br/>管理后台操作，或通讯录同步的 user/delete（不在本书范围）</div></div>
+  <div class="unk"><b>未核实：反过来先删通讯录会怎样</b><br/>他会不会自动离开这些群；appchat/get 的 userlist 里还有没有他；用 del_user_list 移出一个已删除的账号会不会报错；群主被删后群主变成谁。官方文档没有写，需要真实企业验证。</div>
+</div>
+</body></html>
