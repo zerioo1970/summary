@@ -162,7 +162,7 @@ PS D:\wecom-study> dotnet new console -n Ch03Demo
 
 ### 代码
 
-`Program.cs` 整个替换成下面的代码，把前两行换成你在后台复制的企业 ID 和 Secret：
+`Program.cs` 整个替换成下面的代码，把 `corpId`、`secret` 这两行换成你在后台复制的企业 ID 和 Secret：
 
 ```csharp
 {{code/ch03/Step1-CheckSecret/Program.cs}}
@@ -185,7 +185,7 @@ Secret 正确：换到了 access_token（39 个字符），有效期 7200 秒
 {"errcode":40013,"errmsg":"invalid corpid, hint: [1797436886448150171149282], from ip: 44.201.86.56, more info at https://open.work.weixin.qq.com/devtool/query?e=40013"}
 ```
 
-看到 40013，说明你还没把第一行换成自己的企业 ID。
+看到 40013，说明你还没把 `corpId` 那一行换成自己的企业 ID。
 
 ### 拆解
 
@@ -257,7 +257,7 @@ string corpId = "ww1234567890abcde";
 | 41004 | corpsecret missing | Secret 是空的 | 检查是不是忘了粘贴 | ✅ 真实服务器 |
 | 40091 | （官方说明：secret 不合法，可能用了别的企业的 secret） | 企业 ID 和 Secret 不是同一个企业的 | 确认两者都来自同一个企业的后台 | ⚠️ 未实测 |
 | 60020 | not allow to access from your ip | 电脑的公网 IP 不在企业可信IP里 | 第 4 章 | ⚠️ 未实测 |
-| 48002 或 60011 | api forbidden / no privilege… | 用只读权限或自建应用 Secret 调了写接口 | 后台权限改成「API 编辑通讯录」，写操作用通讯录同步 Secret | ⚠️ 未实测，具体是哪个错误码未核实 |
+| 48002 | api forbidden（⚠️ 原文未实测） | 用自建应用 Secret 调了写接口；或者通讯录同步的权限是只读 | 写操作用通讯录同步 Secret，后台权限改成「API 编辑通讯录」 | ⚠️ 未实测。全局错误码对 48002 的说明写明：写通讯录的接口只能用通讯录同步助手的 access_token 调用，且通讯录同步要开启（内容已转述）；只读权限下调写接口返回的是不是 48002，未核实 |
 
 ---
 
