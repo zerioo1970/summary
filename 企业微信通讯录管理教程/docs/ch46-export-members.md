@@ -737,7 +737,7 @@ GET  下载地址（data_list 里的 url）
 
 ## 下一章
 
-成员导出了，部门名称还没有。第 47 章用 `export/department` 导出全部部门，流程和解密代码都沿用本章。
+成员导出了，部门名称还没有。第 47 章讲 [导出全部部门](ch47-export-departments.md)：用 `export/department` 导出，流程和解密代码都沿用本章。
 
 ---
 
