@@ -1,0 +1,26 @@
+// Ch11Demo\Program.cs（第 1 步：连不上时捕获 HttpRequestException）
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+
+string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
+string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+
+var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+
+try
+{
+    // ① 取 access_token
+    var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+    if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+    string token = (string)tokenJson["access_token"]!;
+
+    // ② 读一个成员
+    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+    if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
+    Console.WriteLine($"{user["userid"]}  {user["name"]}");
+}
+catch (HttpRequestException ex)
+{
+    // ③ 没收到企业微信的回答：网络不通、域名解析失败、地址写错导致 404 等
+    Console.WriteLine($"请求失败：{ex.Message}");
+}

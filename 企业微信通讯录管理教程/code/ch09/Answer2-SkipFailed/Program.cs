@@ -1,0 +1,22 @@
+// Ch09Demo\Program.cs（练习 2 参考答案：读几个账号，某个出错时跳过它继续读下一个）
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+
+string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
+string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+
+var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+
+// token 都取不到，后面一个也读不了，所以这里仍然是 return
+var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+string token = (string)tokenJson["access_token"]!;
+
+string[] userIds = ["zhangsan", "wangxiaoming", "lisi"];
+foreach (var id in userIds)
+{
+    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    // 一个人读不到，不影响其他人：打印出错的账号和返回，continue 跳到下一个
+    if ((int)user!["errcode"]! != 0) { Console.WriteLine($"{id} 读取失败：{user.ToJsonString()}"); continue; }
+    Console.WriteLine($"{user["userid"]}  {user["name"]}");
+}
