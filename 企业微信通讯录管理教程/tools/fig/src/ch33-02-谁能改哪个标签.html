@@ -6,12 +6,12 @@ table.rec th.c { text-align: center; }
 </style></head><body>
 <div class="fig">
   <div class="title">谁能改、删哪个标签：看标签是谁建的</div>
-  <div class="sub">tag/update、tag/delete 的权限说明：调用的应用必须是这个标签的创建者。通讯录同步多一项：还能操作超级管理员在后台建的标签。</div>
+  <div class="sub">tag/update、tag/delete 的权限说明：调用的应用必须是这个标签的创建者。通讯录同步多一项：还能操作超级管理组在后台建的标签。</div>
   <table class="rec">
     <tr><th>标签是谁建的</th><th class="c">用通讯录同步的 Secret</th><th class="c">用自建应用 A 的 Secret</th></tr>
     <tr><td>通讯录同步（用它的 Secret 调 tag/create）</td><td class="y">能改、能删</td><td class="n">不能</td></tr>
     <tr><td>自建应用 A（用 A 的 Secret 调 tag/create）</td><td class="n">不能</td><td class="y">能改、能删</td></tr>
-    <tr><td>超级管理员在管理后台手工建的</td><td class="y">能改、能删</td><td class="n">不能</td></tr>
+    <tr><td>超级管理组在管理后台手工建的</td><td class="y">能改、能删</td><td class="n">不能</td></tr>
     <tr><td>别的应用、分级管理员建的</td><td class="n">不能</td><td class="n">不能</td></tr>
     <tr class="hl2"><td>tag/list 读标签列表</td><td class="y">全部标签</td><td class="y">全部标签</td></tr>
   </table>
