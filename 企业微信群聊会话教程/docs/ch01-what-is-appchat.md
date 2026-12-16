@@ -20,7 +20,7 @@
 
 「用程序建群」听起来简单，但企业微信里有好几种「群」：手机上手动拉的群、有客户的客户群、群里的机器人、程序建的群。它们能用的接口完全不同，选错了，写到一半才发现做不到。
 
-这一章先不写 C# 代码，只把三件事弄清楚：群聊会话是什么、它和其他几种群差在哪、程序和企业微信之间是怎样一问一答的。最后用 curl.exe 向真实的企业微信服务器发一次请求。
+这一章先不写 C# 代码，只把三件事弄清楚：群聊会话是什么、它和其他几种群差在哪、程序和企业微信之间是怎样一问一答的。最后用 curl.exe（Windows 自带的命令行小工具，能在命令行里发 HTTP 请求）向真实的企业微信服务器发一次请求。
 
 ## 开始之前
 
@@ -77,7 +77,7 @@
 
 ## 1.2 原理：程序和服务器一问一答
 
-程序和企业微信服务器之间的每一次交互，都是同一个模式：**你的程序发一个请求，服务器回一段 JSON**。
+程序和企业微信服务器之间的每一次交互，都是同一个模式：**你的程序发一个请求，服务器回一段 JSON**。JSON（JavaScript Object Notation）是一种纯文本的数据格式，长这样：`{"errcode":0,"errmsg":"ok"}`，花括号里是一对对「字段名:值」，作用和 XML 差不多，比 XML 短。
 
 | 名词 | 英文 | 意思 |
 |---|---|---|
@@ -103,7 +103,7 @@ graph TB
 | 要点 | 说明 |
 |---|---|
 | 服务器不会主动找你 | 一定是程序先问，服务器才答。群里有人回复消息，服务器也不会通知你的程序（本书不涉及接收消息） |
-| 每次都是独立的 | 服务器不记得你上一次问过什么。所以每次调用都要带上凭证 access_token（第 2、4 章），就像每次进门都要刷卡 |
+| 每次都是独立的 | 服务器不记得你上一次问过什么。所以每次调用都要带上凭证 access_token（访问令牌：用企业 ID 和应用的 Secret 向服务器换来的一串字符，一般 2 小时有效；第 2 章拿 Secret，第 4 章换 access_token），就像每次进门都要刷卡 |
 
 ## 1.3 chatid：群的编号
 
@@ -135,8 +135,10 @@ chatid 有两个来源：
 | 程序能拿到群 ID 吗 | 能，建群时返回 chatid | 不能 | 能，用接口列出，ID 叫 chat_id | 不需要，用机器人的地址发消息 |
 | 程序能加人、踢人吗 | 能 | 不能 | 不能 | 不能 |
 | 程序能往群里发消息吗 | 能，直接发 | 不能用接口直接发 | 不能直接发，只能建「群发任务」，由群主在手机上确认后发出 | 能，只能发到机器人所在的那个群 |
-| 群里能有谁 | 只能是本企业员工 | 员工，也可以有客户 | 员工和客户 | 看那个群 |
+| 群里能有谁 | 只能是本企业员工 | 员工（拉进了外部客户的群算 ③ 客户群） | 员工和客户 | 看那个群 |
 | 接口 | `appchat/create`、`update`、`get`、`send` | 无 | `externalcontact/groupchat/*` 等 | `webhook/send?key=…` |
+
+④ 群机器人在官方文档里现在叫「消息推送（原“群机器人”）」，查文档时按这个名字找。
 
 还有一种不是群的方式也常被拿来比较：**应用消息**。它把消息直接发到员工个人的企业微信上（在「工作台」的应用里或会话列表里显示），不需要建群。
 
@@ -161,7 +163,7 @@ graph TB
 | `appchat/create` | POST | 建群，返回 chatid | 第 7–10 章 | [创建群聊会话](https://developer.work.weixin.qq.com/document/path/90245) |
 | `appchat/get` | GET | 按 chatid 查群名、群主、成员 | 第 11–12 章 | [获取群聊会话](https://developer.work.weixin.qq.com/document/path/98914) |
 | `appchat/update` | POST | 改群名、换群主、加人、踢人 | 第 13–18 章 | [修改群聊会话](https://developer.work.weixin.qq.com/document/path/98913) |
-| `appchat/send` | POST | 往群里发消息（文本、图片、语音、视频、文件、文本卡片、图文、markdown） | 第 19–29 章 | [应用推送消息](https://developer.work.weixin.qq.com/document/path/90248) |
+| `appchat/send` | POST | 往群里发消息（文本、图片、语音、视频、文件、文本卡片、图文、mpnews 图文、markdown，共 9 种） | 第 19–29 章 | [应用推送消息](https://developer.work.weixin.qq.com/document/path/90248) |
 
 完整地址都是 `https://qyapi.weixin.qq.com/cgi-bin/` 加上表里的接口名，比如 `https://qyapi.weixin.qq.com/cgi-bin/appchat/create`。
 
@@ -187,7 +189,9 @@ Windows 10（1803 版以后）和 Windows 11 自带 `curl.exe`。在 PowerShell 
 
 ### 第 1 步：准备请求体
 
-在 `D:\wecom-chat` 文件夹里新建一个文本文件 `body.json`（用记事本，保存时编码选 UTF-8），内容是：
+先在 D 盘建一个文件夹 `D:\wecom-chat`，全书的文件和项目都放在这里。
+
+在这个文件夹里用记事本新建一个文本文件 `body.json`。保存时注意三处：「保存类型」选「所有文件」，否则会存成 `body.json.txt`；「编码」选「UTF-8」，不要选「带有 BOM 的 UTF-8」；文件名写 `body.json`。内容是：
 
 ```json
 {"name":"测试群","owner":"zhangsan","userlist":["zhangsan","lisi"]}
@@ -196,6 +200,8 @@ Windows 10（1803 版以后）和 Windows 11 自带 `curl.exe`。在 PowerShell 
 这就是建群要提交的数据：群名「测试群」，群主 zhangsan，成员 zhangsan 和 lisi。每个字段的意思第 7 章细讲。
 
 ### 第 2 步：发请求
+
+从开始菜单搜索「PowerShell」打开，先输入 `cd D:\wecom-chat` 回车，进到这个文件夹。然后输入下面这条命令。本书命令行里开头的 `PS D:\wecom-chat>` 是 PowerShell 的提示符，表示「在 D:\wecom-chat 里执行」，不用输入，从 `curl.exe` 开始输。
 
 ```
 PS D:\wecom-chat> curl.exe -s -i -X POST -H "Content-Type: application/json" -d "@body.json" "https://qyapi.weixin.qq.com/cgi-bin/appchat/create?access_token=abc123"
@@ -315,7 +321,7 @@ PS D:\wecom-chat> curl.exe -s -i "http://qyapi.weixin.qq.com/cgi-bin/appchat/get
 HTTP/1.1 301 Moved Permanently
 ```
 
-服务器回 301，让你改用 https 地址。C# 的 `HttpClient` 默认会自动跟着跳过去，所以程序表面上照常工作。但第一次请求是用不加密的 http 发出去的，**access_token 已经明文走过一遍网络**。地址一律写 `https://`。
+服务器回 301，让你改用 https 地址。C# 的 `HttpClient` 默认会自动跟着跳过去：GET 请求表面上照常工作；POST 请求跳过去以后会变成**不带请求体的 GET**（✅ .NET 10 实测，`resp.RequestMessage.Method` 变成了 GET），建群、发消息的数据就丢了（⚠ 带真实 token 时服务器报什么错未实测）。而且第一次请求是用不加密的 http 发出去的，**access_token 已经明文走过一遍网络**。地址一律写 `https://`。
 
 ## 1.8 出错了怎么办
 
@@ -325,7 +331,7 @@ HTTP/1.1 301 Moved Permanently
 | errcode 41001，`access_token missing` | 地址里没有 access_token | 检查 `?access_token=` 有没有拼上 | ✅ 真实服务器 |
 | 状态码 301 | 地址写成了 http | 改成 https | ✅ 真实服务器 |
 | PowerShell 输出一张属性表，不是 JSON | 写的是 `curl`，不是 `curl.exe` | 写成 `curl.exe` | ⚠ 未实机验证 |
-| curl 报错 `Failed to open/read local data from file`（⚠ 原文未实机验证） | 当前目录下没有 `body.json` | 先 `cd D:\wecom-chat`，或者写完整路径 `-d "@D:\wecom-chat\body.json"` | ⚠ 未实机验证 |
+| curl 报错 `option -d: error encountered when reading a file`（较老的 curl 显示 `Couldn't read data from file`） | 当前目录下没有 `body.json`，或者文件被存成了 `body.json.txt` | 先 `cd D:\wecom-chat`，用 `dir` 看文件名对不对；或者写完整路径 `-d "@D:\wecom-chat\body.json"` | ✅ Linux 上 curl 8.21 实测；Windows 上 ⚠ 未实机验证 |
 | 提示无法连接、找不到主机 | 电脑上不了网，或公司防火墙拦了 `qyapi.weixin.qq.com` | 浏览器打开 `https://qyapi.weixin.qq.com/cgi-bin/gettoken`，能看到一段 JSON 就说明网络通 | ⚠ 未实测 |
 
 完整的错误码列表见官方文档 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)。也可以直接打开 errmsg 末尾 `more info at` 后面的链接。
