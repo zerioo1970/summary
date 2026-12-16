@@ -239,7 +239,7 @@ Program.cs(29,67): error CS1503: Argument 1: cannot convert from 'int[]' to 'Sys
 | error CS1503: cannot convert from 'int[]' to 'System.Text.Json.Nodes.JsonNodeOptions?' | `new JsonArray(int数组)` | 同上 | ✅ 编译实测 |
 | 40014 invalid access_token | access_token 不对 | 重新调 `gettoken` | ✅ 真实服务器（curl 带假 token 调 `user/update`） |
 | 60111 | 账号不存在（官方全局错误码「UserID不存在」） | 确认 `userid`，第 18 章 | ⚠️ 未实测（模拟接口返回 60111） |
-| 60003 | 部门不存在（官方全局错误码「部门ID不存在」） | 确认部门 ID，第 18 章 | ⚠️ 未实测（模拟接口返回 60003） |
+| 60003 或 60123 | 部门不存在。官方全局错误码里两个码都表示部门不存在：60003「部门ID不存在」，60123「无效的部门id，部门不存在通讯录中」 | 确认部门 ID，第 18 章 | ⚠️ 未实测，`user/update` 真实返回哪一个未核实（模拟接口返回 60003） |
 
 `user/update` 本身的错误码在第 18 章整理。
 
