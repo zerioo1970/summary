@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.8; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-top: 6px; }
+.k { color: #7c3aed; font-weight: 700; }
+.res { font-size: 14px; margin-top: 8px; }
+table.rec td, table.rec th { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">C# 的 Except 和 SQL 的 EXCEPT：同一件事的两种写法</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>C#（本章程序里用的）</h3>
+        <div class="code">var toAdd = dbList<br/>&nbsp;&nbsp;.<span class="k">Except</span>(groupList)<br/>&nbsp;&nbsp;.ToList();</div>
+        <div class="res">结果：zhaoliu</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>SQL（沙箱 SQL Server 实测）</h3>
+        <div class="code">SELECT UserId FROM dbo.ProjectMember<br/>WHERE ProjectNo = '2026'<br/><span class="k">EXCEPT</span><br/>SELECT UserId FROM #GroupMember;</div>
+        <div class="res">结果：zhaoliu</div>
+      </div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th style="width:150px"></th><th>C# Except</th><th>SQL EXCEPT</th></tr>
+    <tr><td>重复值</td><td>去重</td><td>去重</td></tr>
+    <tr><td>大小写</td><td>默认区分：LiSi 和 lisi 不同</td><td>看排序规则，中文版默认通常不区分</td></tr>
+    <tr><td>两个名单在哪</td><td>都在内存里</td><td>都要在数据库里，群成员得先写进临时表</td></tr>
+    <tr><td>本章为什么用它</td><td>群成员名单本来就在内存里</td><td>适合两个名单都在库里的时候</td></tr>
+  </table>
+</div>
+</body></html>

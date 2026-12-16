@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+table.rec td, table.rec th { font-size: 14.5px; padding: 6px 10px; }
+.ok { color: #059669; font-weight: 700; }
+.bad { color: #b91c1c; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">「停用」只记在你的表里，企业微信不知道</div>
+  <div class="sub">往停用的群发消息，appchat/send 照样返回 0。能拦住它的只有发送前查一下 IsActive。</div>
+  <table class="rec">
+    <tr><th>要发的群</th><th>表里的 IsActive</th><th>查了 IsActive（第 2 步）</th><th>没查（改坏 2）</th></tr>
+    <tr><td class="mono">notice01</td><td>1</td><td class="ok">√ 发送</td><td class="ok">√ 发送</td></tr>
+    <tr class="hl"><td class="mono">proj2026</td><td>0</td><td class="ok">√ 不发</td><td class="bad">× 发出去了，errcode 0</td></tr>
+    <tr><td class="mono">proj2099</td><td>（表里没有）</td><td class="ok">√ 不发</td><td class="ok">√ 不发</td></tr>
+  </table>
+  <div class="note">更省事的做法：发消息的程序只从 SELECT … WHERE IsActive = 1 里取 chatid（第 30 章会这样做），停用的群根本不会出现在名单里。</div>
+</div>
+</body></html>

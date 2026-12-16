@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.col .box { margin-bottom: 10px; font-size: 14.5px; line-height: 1.65; }
+.step { font-weight: 700; }
+.ok { color: #059669; font-weight: 700; }
+.bad { color: #b91c1c; font-weight: 700; }
+.case { border: 1px dashed #94a3b8; border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 14px; line-height: 1.6; background: #fff; }
+</style></head><body>
+<div class="fig">
+  <div class="title">为什么是「先建群，后写库」</div>
+  <div class="sub">两步中间总有一步可能失败。比较两种顺序失败以后留下的局面。</div>
+  <div class="row">
+    <div class="col">
+      <div class="box resp">
+        <div class="step">本书的顺序：① 建群 → ② 写库</div>
+        <div class="case"><b>① 建群失败</b>：errcode 不是 0，程序结束。<br/>企业微信没有群，表里也没有行。<span class="ok">√ 两边一致</span></div>
+        <div class="case"><b>② 写库失败</b>：群已经建好，表里没有这一行。<br/>chatid 写库前已打印到屏幕，照着补一条 INSERT 就行。<span class="ok">√ 能补救</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box warn">
+        <div class="step">反过来：① 写库 → ② 建群</div>
+        <div class="case"><b>① 写库失败</b>：程序结束，两边都没有。<span class="ok">√</span></div>
+        <div class="case"><b>② 建群失败</b>：表里多了一个不存在的群。以后往它发消息、查它，都返回 86003。<span class="bad">× 要记得回头删</span></div>
+        <div class="case"><b>不指定 chatid 时</b>：chatid 由服务器生成，建群之前根本不知道，没法先写库。<span class="bad">× 做不到</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">企业微信的操作撤销不了（没有解散群的接口，第 18 章），数据库的操作补得上。所以把撤销不了的那一步放前面，成功后马上做补得上的那一步。</div>
+</div>
+</body></html>

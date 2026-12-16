@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 960px; }
+table.rec td, table.rec th { font-size: 14px; padding: 6px 8px; white-space: nowrap; }
+.ok { color: #059669; font-weight: 700; }
+.bad { color: #b91c1c; font-weight: 700; }
+.chg { background: #fde68a; padding: 1px 4px; border-radius: 4px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">本章测试数据：表里 4 行，appchat/get 的结果各不相同</div>
+  <table class="rec">
+    <tr><th colspan="2" style="background:#dbeafe">dbo.WeComAppChat 里存的</th><th colspan="2" style="background:#d1fae5">appchat/get 查到的</th><th>程序怎样处理</th></tr>
+    <tr><th>ChatId</th><th>ChatName</th><th>结果</th><th>群名</th><th></th></tr>
+    <tr><td class="mono">proj2026</td><td>2026年超声项目群</td><td class="ok">√ 0</td><td>2026年超声项目群</td><td>一致，不用改</td></tr>
+    <tr><td class="mono">notice01</td><td><span class="chg">销售部群</span></td><td class="ok">√ 0</td><td><span class="chg">销售部通知群</span></td><td>群名被人改过，写回库里</td></tr>
+    <tr><td class="mono">other001</td><td>别的应用建的群</td><td class="bad">× 86008</td><td>（不返回）</td><td>不是本应用建的，跳过</td></tr>
+    <tr><td class="mono">proj2099</td><td>2099年测试项目群</td><td class="bad">× 86003</td><td>（不返回）</td><td>群不存在，跳过</td></tr>
+  </table>
+  <div class="note">86008：群存在，只是归别的应用管，只读也不行。86003：企业微信里根本没有这个 chatid，多半是录错了。两种都不能让程序停下，记下来接着查下一个（练习 2 把它们停用）。</div>
+</div>
+</body></html>
