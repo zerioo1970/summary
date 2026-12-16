@@ -40,10 +40,10 @@
 
 ### 不能靠「试一下」来确认
 
-用假 token 调一个不存在的接口名，真实服务器返回的仍然是 40014（✅ 真实服务器）：
+用假 token 调一个不存在的接口名（`appchat/dismiss`，dismiss 是英文「解散」），真实服务器返回的仍然是 40014（✅ 真实服务器）。`body.json` 的内容写成 `{"chatid":"proj2026"}`，建文件的方法见第 1 章 1.6 节：
 
 ```
-curl -s -X POST -d '{"chatid":"proj2026"}' "https://qyapi.weixin.qq.com/cgi-bin/appchat/dismiss?access_token=abc123"
+PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@body.json" "https://qyapi.weixin.qq.com/cgi-bin/appchat/dismiss?access_token=abc123"
 {"errcode":40014,"errmsg":"invalid access_token, hint: [1797460760448151859210143], from ip: 3.93.4.231, more info at https://open.work.weixin.qq.com/devtool/query?e=40014"}
 ```
 
@@ -91,13 +91,22 @@ curl -s -X POST -d '{"chatid":"proj2026"}' "https://qyapi.weixin.qq.com/cgi-bin/
 
 ![停用一个群：先企业微信，后数据库](images/ch18-02-停用的三步顺序.png)
 
-本章的测试数据（先执行第 9 章的 `01-create-table.sql`）：
+本章的测试数据。在 SSMS 里选 `WeComDemo` 库，先执行第 9 章的 `01-create-table.sql`，再执行下面的脚本（做法见第 9 章 9.2 节；如果表里已经有第 9–12 章留下的同名行，会因为主键重复报 2627，先 `DELETE FROM dbo.WeComAppChat;` 清空再执行）：
 
 ```sql
 {{code/ch18/sql/01-test-data.sql}}
 ```
 
-建项目 `Ch18Demo`，装好两个 NuGet 包，`Program.cs` 整个替换成：
+在 `D:\wecom-chat` 下建项目 `Ch18Demo`，装好两个 NuGet 包（命令和第 9 章 9.3 节一样）：
+
+```
+PS D:\wecom-chat> dotnet new console -n Ch18Demo
+PS D:\wecom-chat> cd Ch18Demo
+PS D:\wecom-chat\Ch18Demo> dotnet add package Microsoft.Data.SqlClient --version 7.1.1
+PS D:\wecom-chat\Ch18Demo> dotnet add package System.Security.Cryptography.Pkcs --version 10.0.16
+```
+
+`Program.cs` 整个替换成：
 
 ```csharp
 {{code/ch18/Step1-Retire/Program.cs}}
@@ -115,7 +124,7 @@ PS D:\wecom-chat\Ch18Demo> dotnet run
 proj2026 已停用（dbo.WeComAppChat.IsActive = 0）
 ```
 
-运行后查表（实测）：
+运行后在 SSMS 里查表（实测，查询是 `SELECT ChatId, ChatName, IsActive FROM dbo.WeComAppChat ORDER BY CreateTime`）：
 
 ```
 ChatId|ChatName|IsActive
@@ -336,6 +345,8 @@ proj2026 已经停用过了
 - 运行后表里只有 proj2026 的 IsActive 变成 0，群名带「【已停用】」；
 - 「超过一年」在 SQL 里判断，不把全表读进程序再筛。
 
+注意：结果取决于你运行那天的日期。比如 2027-03-01 以后运行，notice01 也满一年了，会一起被选中。想得到和上面一样的结果，把测试数据里的 `CreateTime` 改成相对今天的日期，例如 `DATEADD(MONTH, -13, SYSDATETIME())`。
+
 ### 练习 2：停用前把群成员名单存档
 
 停用 proj2026 之前，把它当时的成员和群主存进一张存档表 `dbo.WeComAppChatMemberArchive`：
@@ -453,9 +464,9 @@ proj2026 已停用，存档了 3 个成员（群主 zhangsan）
 ```
 ChatId|UserId|IsOwner
 ------|------|-------
-proj2026|zhangsan|1
 proj2026|lisi|0
 proj2026|wangwu|0
+proj2026|zhangsan|1
 
 ChatId|ChatName|IsActive
 ------|--------|--------
