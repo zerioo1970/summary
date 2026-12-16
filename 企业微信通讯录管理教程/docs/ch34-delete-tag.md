@@ -385,7 +385,7 @@ if (answer?.Trim().ToLower() == "n")
 
 ## 下一章
 
-要删、要改的标签，tagid 从哪里来？第 35 章讲 `tag/list`：一次列出企业的全部标签。
+要删、要改的标签，tagid 从哪里来？第 35 章讲 [列出全部标签](ch35-list-tags.md)：`tag/list` 一次列出企业的全部标签。
 
 ---
 

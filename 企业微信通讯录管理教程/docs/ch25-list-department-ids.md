@@ -377,7 +377,7 @@ CREATE TABLE Dept (Id INT PRIMARY KEY, ParentId INT, SortOrder BIGINT, Name NVAR
 
 ## 下一章
 
-拿到部门 ID 以后，怎样读出部门名称和负责人？第 26 章讲 `department/get`。
+拿到部门 ID 以后，怎样读出部门名称和负责人？第 26 章讲 [读取一个部门的详细信息](ch26-get-department.md)：`department/get`。
 
 ---
 
