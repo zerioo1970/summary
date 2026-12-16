@@ -161,7 +161,7 @@ PS D:\wecom-study\Ch20Demo> dotnet run
 | 代码 | 作用 |
 |---|---|
 | `GetFromJsonAsync<JsonNode>($"user/delete?…&userid={userId}")` | 删除用 GET，和读成员的写法一模一样，只是路径不同。正因为长得像「读」，更要小心 |
-| `errmsg":"deleted"` | 删除成功 |
+| `"errmsg":"deleted"` | 删除成功 |
 | 再调 `user/get` 得到 60111 | 60111 是「UserID 不存在」，说明人已经删掉了 |
 
 ## 20.5 第 2 步：删除前先确认
@@ -464,7 +464,7 @@ var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&c
 if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
 string appToken = (string)appJson["access_token"]!;
 
-// ③ 先读出这个人；参数来自键盘，用 Uri.EscapeDataString 防止里面有 & 之类的字符把网址拼坏
+// ③ 先读出这个人；参数来自命令行，用 Uri.EscapeDataString 防止里面有 & 之类的字符把网址拼坏
 string id = Uri.EscapeDataString(userId);
 var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={id}");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine($"找不到账号 {userId}：{user.ToJsonString()}"); return; }

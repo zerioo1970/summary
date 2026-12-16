@@ -24,7 +24,7 @@ var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&c
 if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
 string appToken = (string)appJson["access_token"]!;
 
-// ③ 先读出这个人；参数来自键盘，用 Uri.EscapeDataString 防止里面有 & 之类的字符把网址拼坏
+// ③ 先读出这个人；参数来自命令行，用 Uri.EscapeDataString 防止里面有 & 之类的字符把网址拼坏
 string id = Uri.EscapeDataString(userId);
 var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={id}");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine($"找不到账号 {userId}：{user.ToJsonString()}"); return; }

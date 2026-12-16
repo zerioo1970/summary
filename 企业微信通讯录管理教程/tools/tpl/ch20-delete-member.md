@@ -134,7 +134,7 @@ PS D:\wecom-study\Ch20Demo> dotnet run
 | 代码 | 作用 |
 |---|---|
 | `GetFromJsonAsync<JsonNode>($"user/delete?…&userid={userId}")` | 删除用 GET，和读成员的写法一模一样，只是路径不同。正因为长得像「读」，更要小心 |
-| `errmsg":"deleted"` | 删除成功 |
+| `"errmsg":"deleted"` | 删除成功 |
 | 再调 `user/get` 得到 60111 | 60111 是「UserID 不存在」，说明人已经删掉了 |
 
 ## 20.5 第 2 步：删除前先确认
