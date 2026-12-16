@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; }
+.col { flex: 1; }
+.json { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.8; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; } .json .h { background: #be123c; color: #fff; border-radius: 3px; padding: 0 3px; }
+.phone { border: 3px solid #334155; border-radius: 20px; background: #ededed; overflow: hidden; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 13.5px; font-weight: 700; padding: 8px 4px; }
+.msg { display: flex; gap: 8px; padding: 10px; }
+.av { width: 34px; height: 34px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 12px; text-align: center; line-height: 34px; flex: none; }
+.who { font-size: 12px; color: #6b7280; margin-bottom: 3px; }
+.bub { background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 14px; line-height: 1.6; }
+.at { color: #2563eb; font-weight: 700; }
+.q { color: #9ca3af; font-size: 12.5px; }
+.lab { font-size: 13.5px; color: #374151; line-height: 1.7; margin-top: 10px; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">在文本消息里 @ 人的两种写法</div>
+  <div class="lane">
+    <div class="col box req">
+      <h3>写法一：mentioned_list 字段</h3>
+      <div class="json">"text": {<br/>&nbsp;&nbsp;<span class="k">"content"</span>: <span class="s">"请今天下班前把客户<br/>&nbsp;&nbsp;&nbsp;&nbsp;报价单发到群里。"</span>,<br/>&nbsp;&nbsp;<span class="k">"mentioned_list"</span>: [<span class="h">"lisi"</span>]<br/>}</div>
+      <div class="phone">
+        <div class="pbar">2026年超声项目群(3)</div>
+        <div class="msg"><div class="av">群通</div><div><div class="who">群通知助手</div>
+          <div class="bub">请今天下班前把客户报价单发到群里。<br/><span class="at">@李四</span> <span class="q">（位置未知）</span></div></div></div>
+      </div>
+      <div class="lab">正文里不用写名字。官方文档没写 @ 显示在消息的什么位置（⚠ 未实机验证）</div>
+    </div>
+    <div class="col box resp">
+      <h3>写法二：正文里写 &lt;@userid&gt;</h3>
+      <div class="json">"text": {<br/>&nbsp;&nbsp;<span class="k">"content"</span>: <span class="s">"<span class="h">&lt;@lisi&gt;</span> 请今天下班前<br/>&nbsp;&nbsp;&nbsp;&nbsp;把客户报价单发到群里。"</span><br/>}<br/>&nbsp;</div>
+      <div class="phone">
+        <div class="pbar">2026年超声项目群(3)</div>
+        <div class="msg"><div class="av">群通</div><div><div class="who">群通知助手</div>
+          <div class="bub"><span class="at">@李四</span> 请今天下班前把客户报价单发到群里。<br/>&nbsp;</div></div></div>
+      </div>
+      <div class="lab">写在哪里，@ 就显示在哪里。官方文档注明企业微信 5.0.6 及以上版本支持</div>
+    </div>
+  </div>
+  <div class="note">两种写法里填的都是账号（userid）lisi，群里显示的是姓名李四。mentioned_list 里写 "@all" 表示提醒所有人。手机界面是示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>
