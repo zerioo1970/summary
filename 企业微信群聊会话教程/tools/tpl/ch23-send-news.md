@@ -112,7 +112,7 @@ POST https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=ACCESS_TOKEN
 
 ### 代码
 
-新建项目 `Ch23Demo`，`Program.cs` 整个替换成：
+在 `D:\wecom-chat` 里新建项目 `Ch23Demo`（`dotnet new console -n Ch23Demo`，再 `cd Ch23Demo`），`Program.cs` 整个替换成：
 
 ```csharp
 {{code/ch23/Step1-OneArticle/Program.cs}}
@@ -166,7 +166,7 @@ PS D:\wecom-chat\Ch23Demo> dotnet run
 
 | 代码 | 作用 |
 |---|---|
-| `var articles = new[] { new {…}, new {…}, new {…} };` | 三个匿名对象的**字段名、顺序、类型完全一样**，C# 才认为它们是同一个匿名类型，才能放进一个数组。有一个少写了 description，编译就报错（CS0826，找不到最佳类型） |
+| `var articles = new[] { new {…}, new {…}, new {…} };` | 三个匿名对象的**字段名、顺序、类型完全一样**，C# 才认为它们是同一个匿名类型，才能放进一个数组。有一个少写了 description，编译就报错（CS0826，找不到最佳类型；沙箱编译实测） |
 | `if (articles.Length < 1 \|\| articles.Length > 8)` | 发之前自己检查条数，原因见 23.5 改坏 1 |
 | `news = new { articles }` | 属性名取变量名，等于 `articles = articles` |
 | `string pic = …` | 三条用同一张示例图片，只为少写几遍长地址。实际每条用各自的图片 |
@@ -177,7 +177,7 @@ PS D:\wecom-chat\Ch23Demo> dotnet run
 
 ### 改坏 1：9 条
 
-在第 ③ 步前面插一行，把数组变成 9 条：
+在第 2 步代码 `// ③ 官方限制 1 到 8 条` 那行注释的前面插一行，把数组变成 9 条（把第 1 条重复 9 次）：
 
 ```csharp
 articles = Enumerable.Repeat(articles[0], 9).ToArray();
