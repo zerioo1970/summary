@@ -319,7 +319,7 @@ Unhandled exception. System.InvalidOperationException: The node must be of type 
 | 有的部门读得到，有的报错 | 报错的部门不在自建应用的可见范围里 | 可见范围设成根部门 |
 | 取名称时报 `NullReferenceException` | 直接从最外层取 `json["name"]`，字段其实在 `department` 里面 | `json["department"]!["name"]` |
 | 报 `The node must be of type 'JsonValue'` | 把负责人数组当字符串取 | `AsArray()` |
-| 用名称当字典的键，程序报 `An item with the same key has already been added`（第 28 章 28.7 改坏 3 实测） | 不同上级下可以有同名部门 | 键用部门 ID |
+| 用名称当字典的键，程序报 `An item with the same key has already been added`（第 28 章 28.5 改坏 3 实测） | 不同上级下可以有同名部门 | 键用部门 ID |
 
 ## 🎯 动手练习
 
@@ -352,7 +352,7 @@ Unhandled exception. System.InvalidOperationException: The node must be of type 
 
 ## 下一章
 
-有了「部门 ID → 名称」字典，加上第 13、14 章的成员接口，第 27 章把它们串起来，输出全部员工的账号、姓名、部门名称、手机号。
+有了「部门 ID → 名称」字典，加上第 13、14 章的成员接口，[第 27 章](ch27-member-info-table.md)把它们串起来，输出全部员工的账号、姓名、部门名称、手机号。
 
 ---
 
