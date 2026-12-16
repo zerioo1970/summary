@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: flex-start; }
+.json { width: 430px; font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.95; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; }
+.n { display: inline-block; width: 20px; height: 20px; border-radius: 10px; color: #fff; text-align: center; font-size: 12.5px; line-height: 20px; font-family: "Noto Sans SC", sans-serif; margin-right: 5px; vertical-align: 1px; }
+.n1 { background: #2563eb; } .n2 { background: #d97706; } .n3 { background: #059669; } .n4 { background: #7c3aed; }
+.phone { width: 340px; border: 3px solid #334155; border-radius: 24px; background: #ededed; overflow: hidden; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 14px; font-weight: 700; padding: 9px 4px; }
+.who { font-size: 12px; color: #6b7280; margin: 10px 14px 4px; }
+.card { background: #fff; border-radius: 8px; margin: 0 14px 16px; }
+.card .t { font-size: 16px; font-weight: 700; padding: 12px 14px 4px; }
+.card .d { font-size: 13.5px; line-height: 1.7; padding: 2px 14px 12px; }
+.gray { color: #9ca3af; } .hl { color: #2563eb; }
+.card .b { border-top: 1px solid #e5e7eb; padding: 9px 14px; font-size: 13.5px; display: flex; justify-content: space-between; }
+.legend { font-size: 14px; line-height: 1.9; margin-top: 12px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">textcard 的四个字段，对应卡片的哪里</div>
+  <div class="lane">
+    <div>
+      <div class="json">
+        <span class="k">"msgtype"</span>: <span class="s">"textcard"</span>,<br/>
+        <span class="k">"textcard"</span>: {<br/>
+        &nbsp;&nbsp;<span class="n n1">1</span><span class="k">"title"</span>: <span class="s">"报价单审批通过"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n2">2</span><span class="k">"description"</span>: <span class="s">"&lt;div class=\"gray\"&gt;…</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">…&lt;/div&gt;"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n3">3</span><span class="k">"url"</span>: <span class="s">"https://erp.example.com/…"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n4">4</span><span class="k">"btntxt"</span>: <span class="s">"查看"</span><br/>
+        }
+      </div>
+      <div class="legend">
+        <span class="n n1">1</span>标题：必填，不超过 128 字节，超过自动截断<br/>
+        <span class="n n2">2</span>描述：必填，不超过 512 字节，可用 div 分色、br 换行<br/>
+        <span class="n n3">3</span>链接：必填，点卡片后打开，卡片上不显示<br/>
+        <span class="n n4">4</span>按钮文字：可不填，默认「详情」，最多 4 个字
+      </div>
+    </div>
+    <div class="phone">
+      <div class="pbar">2026年超声项目群(3)</div>
+      <div class="who">群通知助手</div>
+      <div class="card">
+        <div class="t"><span class="n n1">1</span>报价单审批通过</div>
+        <div class="d"><span class="n n2">2</span><span class="gray">2026年12月16日</span><br/>报价单 BJ2026120 已由王五审批通过，金额 128000 元。<br/><span class="hl">请在 3 天内把报价单发给客户。</span></div>
+        <div class="b"><span><span class="n n4">4</span>查看</span><span class="gray">&gt;</span></div>
+      </div>
+      <div style="font-size:12.5px;color:#4b5563;margin:0 14px 14px"><span class="n n3">3</span>点卡片，打开 url 指向的网页</div>
+    </div>
+  </div>
+  <div class="note">字段限制取自官方文档 90248，内容已转述。手机界面是示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。highlight 实际是什么颜色未实机验证，图里用蓝色表示。</div>
+</div>
+</body></html>

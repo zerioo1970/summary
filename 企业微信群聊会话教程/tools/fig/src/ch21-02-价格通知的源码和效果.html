@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 20px; align-items: flex-start; }
+.src { width: 430px; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 12px 14px; font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 2.05; }
+.src .m { color: #fda4af; } .src .t { color: #fde68a; }
+.n { display: inline-block; width: 20px; height: 20px; border-radius: 10px; color: #fff; text-align: center; font-size: 12.5px; line-height: 20px; font-family: "Noto Sans SC", sans-serif; margin-right: 6px; vertical-align: 1px; }
+.n1 { background: #2563eb; } .n2 { background: #7c3aed; } .n3 { background: #0891b2; } .n4 { background: #ea580c; } .n5 { background: #64748b; } .n6 { background: #059669; }
+.phone { width: 350px; border: 3px solid #334155; border-radius: 24px; background: #ededed; overflow: hidden; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 14px; font-weight: 700; padding: 9px 4px; }
+.who { font-size: 12px; color: #6b7280; margin: 10px 12px 4px; }
+.bub { background: #fff; border-radius: 6px; padding: 10px 12px; margin: 0 12px 14px; font-size: 14px; line-height: 1.75; }
+.h2 { font-size: 18px; font-weight: 700; }
+.quote { border-left: 4px solid #cbd5e1; padding-left: 8px; color: #4b5563; }
+.warning { color: #ea580c; } .comment { color: #9ca3af; } .link { color: #2563eb; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">markdown 源码和群里的显示效果</div>
+  <div class="lane">
+    <div class="src">
+      <span class="n n1">1</span><span class="m">## </span>价格调整通知<br/>
+      <span class="n n2">2</span><span class="m">**</span>自 2027 年 1 月 1 日起执行<span class="m">**</span><br/>
+      <span class="n n3">3</span><span class="m">&gt; </span>产品：超声探头 L12-5<br/>
+      <span class="n n3">3</span><span class="m">&gt; </span>原价：12800 元<br/>
+      <span class="n n4">4</span><span class="m">&gt; </span>新价：<span class="m">&lt;font color="warning"&gt;</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13500 元<span class="m">&lt;/font&gt;</span><br/>
+      <span class="n n5">5</span><span class="m">&gt; </span>原因：<span class="m">&lt;font color="comment"&gt;</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;原材料涨价<span class="m">&lt;/font&gt;</span><br/>
+      <span class="n n6">6</span>已签合同按原价执行，详见<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="m">[</span>价格政策说明<span class="m">](https://…)</span>
+    </div>
+    <div class="phone">
+      <div class="pbar">2026年超声项目群(3)</div>
+      <div class="who">群通知助手</div>
+      <div class="bub">
+        <div class="h2"><span class="n n1">1</span>价格调整通知</div>
+        <div><span class="n n2">2</span><b>自 2027 年 1 月 1 日起执行</b></div>
+        <div class="quote"><span class="n n3">3</span>产品：超声探头 L12-5<br/>原价：12800 元<br/><span class="n n4">4</span>新价：<span class="warning">13500 元</span><br/><span class="n n5">5</span>原因：<span class="comment">原材料涨价</span></div>
+        <div><span class="n n6">6</span>已签合同按原价执行，详见 <span class="link">价格政策说明</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">左侧粉色部分是 markdown 标记，发出去以后不显示，只改变样子。左侧为了排版把长行折成了两行，程序里每一项都是一行。右侧是示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

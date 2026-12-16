@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.chars { display: flex; gap: 12px; margin-bottom: 18px; }
+.ch { flex: 1; border: 2px solid #94a3b8; border-radius: 10px; text-align: center; padding: 10px 4px; background: #f8fafc; }
+.ch .g { font-size: 26px; font-weight: 700; height: 40px; line-height: 40px; }
+.ch .b { display: flex; justify-content: center; gap: 3px; margin: 6px 0; }
+.ch .b span { display: inline-block; width: 26px; height: 20px; border-radius: 3px; background: #2563eb; }
+.ch .t { font-size: 14px; color: #374151; }
+.ch.cn .b span { background: #d97706; }
+.ch.em .b span { background: #7c3aed; }
+.bar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; border: 2px solid #334155; margin: 6px 0 4px; }
+.bar div { display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; }
+</style></head><body>
+<div class="fig" style="width:800px">
+  <div class="title">2048 是字节数，不是字数</div>
+  <div class="sub">企业微信按 UTF-8 编码数字节。一个色块代表 1 个字节：</div>
+  <div class="chars">
+    <div class="ch"><div class="g">A</div><div class="b"><span></span></div><div class="t">英文字母 1 字节</div></div>
+    <div class="ch"><div class="g">3</div><div class="b"><span></span></div><div class="t">数字 1 字节</div></div>
+    <div class="ch"><div class="g mono" style="font-size:22px">\n</div><div class="b"><span></span></div><div class="t">换行 1 字节</div></div>
+    <div class="ch cn"><div class="g">好</div><div class="b"><span></span><span></span><span></span></div><div class="t">常用汉字 3 字节</div></div>
+    <div class="ch cn"><div class="g">，</div><div class="b"><span></span><span></span><span></span></div><div class="t">中文标点 3 字节</div></div>
+    <div class="ch em"><div class="g" style="font-size:16px">表情符号</div><div class="b"><span></span><span></span><span></span><span></span></div><div class="t">多数 4 字节</div></div>
+  </div>
+  <div class="sub" style="margin-bottom:6px">同样是 2048 字节的上限，能放多少字：</div>
+  <div class="bar"><div style="flex:1;background:#2563eb">全是英文字母：2048 个</div></div>
+  <div class="bar"><div style="flex:1;background:#d97706">全是汉字：682 个（682 × 3 = 2046）</div></div>
+  <div class="note">C# 的 <span class="mono">string.Length</span> 数的是字符个数（「好」算 1），<span class="mono">Encoding.UTF8.GetByteCount</span> 数的才是字节（「好」算 3）。空格也算 1 个字节。检查长度要用 GetByteCount。</div>
+</div>
+</body></html>
