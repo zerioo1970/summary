@@ -115,7 +115,7 @@ PS D:\wecom-chat> cd Ch04Demo
 
 ## 4.3 第 1 步：取 token 并打印
 
-把 `Program.cs` 的内容整个替换成下面的代码，再把前两行换成你的企业 ID 和 Secret：
+把 `Program.cs` 的内容整个替换成下面的代码，再把 `corpId`、`secret` 两行等号右边的值换成你的企业 ID 和 Secret：
 
 ```csharp
 {{code/ch04/Step1-GetToken/Program.cs}}
@@ -326,8 +326,8 @@ null 不能转成 `int`，抛 `NullReferenceException`。堆栈里的 `JsonNode.
 | 41002 | corpid missing | 地址里没有 corpid | 检查 `corpid=` 的拼写 | ✅ 真实服务器（第 2 章 curl） |
 | 40001 | invalid credential | Secret 不对，或应用已停用 | 回应用详情页重新复制 Secret；确认应用是启用状态 | 模拟接口；⚠ 真实服务器未实测 |
 | 45009 | （官方说明：接口调用超过限制） | Secret 错误多次，IP 被禁用一小时 | 等一小时，先把 Secret 弄对 | ⚠ 未实测 |
-| token 是空的，没报错 | | 字段名写错，取到 null | 对照文档检查 `access_token` 的拼写 | ✅ 模拟接口 |
-| `NullReferenceException`，堆栈里有 `JsonNode.op_Explicit` | | 数字字段名写错，null 转 int | 检查字段名 | ✅ 模拟接口 |
+| token 是空的，没报错 | | 字段名写错，取到 null | 对照文档检查 `access_token` 的拼写 | 模拟接口实测 |
+| `NullReferenceException`，堆栈里有 `JsonNode.op_Explicit` | | 数字字段名写错，null 转 int | 检查字段名 | 模拟接口实测 |
 
 错误码含义依据官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)（内容已转述）。
 
@@ -353,7 +353,7 @@ access_token 很像 SQL Server 的**登录会话**：
 | token 打印出来是空的，程序没报错 | 字段名写成了 `accessToken`（改坏 3） | 照抄文档：`access_token` |
 | 后面调群聊接口报 41001，地址明明写了 `access_token=` | 取 token 那一步出错了，没发现，token 是 null | 取 token 后先判断 errcode（第 6 章） |
 | 换了正确的 Secret 还是不行，一小时后又好了 | 之前用错误的 Secret 试了很多次，IP 被禁用一小时 | Secret 错了不要循环重试 |
-| 编译报 `'HttpClient' does not contain a definition for 'GetFromJsonAsync'` | 少了 `using System.Net.Http.Json;` | 加上这一行（✅ 编译实测，错误号 CS1061；⚠ 中文版 VS 的错误文字未实机验证） |
+| 编译报 `'HttpClient' does not contain a definition for 'GetFromJsonAsync'` | 少了 `using System.Net.Http.Json;` | 加上这一行（编译实测，错误号 CS1061；⚠ 中文版 VS 的错误文字未实机验证） |
 | 把代码发给同事后 Secret 泄露了 | Secret 直接写在 `Program.cs` 里 | 到后台重置 Secret；以后从环境变量读（练习 2） |
 
 ## 🎯 动手练习

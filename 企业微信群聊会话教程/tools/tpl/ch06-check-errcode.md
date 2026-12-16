@@ -274,10 +274,10 @@ POST 请求遇到 `The input does not contain any JSON tokens`，先在 `ReadFro
 |---|---|---|---|
 | 打印出一行 errcode 不是 0 的 JSON | 业务错误 | 查 6.4 节的表；没有的查官方全局错误码页 | ✅ 真实服务器（40013、41001） |
 | 41001，但地址里明明写了 `access_token=` | 取 token 那一步失败了没发现 | 取 token 后也要检查 errcode | ✅ 真实服务器 |
-| 「成功」了，但 chatid 是空的 | 没检查 errcode 就取值 | 每次调用后都检查 | ✅ 模拟接口 |
+| 「成功」了，但 chatid 是空的 | 没检查 errcode 就取值 | 每次调用后都检查 | 模拟接口实测 |
 | `JsonException: The input does not contain any JSON tokens` | POST 的地址拼错，服务器回 404 空正文 | 打印 `resp.StatusCode`，对照文档检查地址 | ✅ 真实服务器 |
 | `HttpRequestException: Response status code does not indicate success: 404 (Not Found).` | GET 的地址拼错 | 对照文档检查地址 | ✅ 真实服务器（把 `gettoken` 拼成 `gettokenn` 实测） |
-| warning CS8602 | 编译器提醒这里可能是 null | 多半是少了一次 errcode 检查 | ✅ 编译实测 |
+| warning CS8602 | 编译器提醒这里可能是 null | 多半是少了一次 errcode 检查 | 编译实测 |
 
 ---
 

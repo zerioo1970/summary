@@ -399,7 +399,7 @@ curl -s "https://qyapi.weixin.qq.com/cgi-bin/appchat/get?chatid=proj2026"
 
 ### 练习 1 参考答案
 
-思路：把两个 chatid 放进数组循环查。成员数组先用 LINQ 的 `Select` 转成 `List<string>`，再用 `Contains` 判断。某个群出错时用 `continue`，不影响下一个。
+思路：把两个 chatid 放进数组循环查。成员数组先用 LINQ 的 `Select` 转成 `List<string>`，再用 `Contains` 判断。`Select(u => (string)u!)` 的意思是「把数组里的每一项取出来转成字符串」，和 SQL 的 `SELECT 列 FROM 表` 一样是逐行取值；`u => …` 叫 lambda，读作「对每个 u，算出 …」。某个群出错时用 `continue`，不影响下一个。
 
 ```csharp
 // Ch11Demo\Program.cs（练习 1 参考答案：群主是否在成员列表里）

@@ -160,7 +160,7 @@
 | 同一条通知在群里出现两次 | 消息发出去了，返回时网络断了，程序记成失败后重发 | 少见 | 第 30 章 30.6 节说明 | [30](ch30-notice-to-chats.md) | ⚠ 未实测 |
 | PowerShell 里 curl 输出一张属性表，不是 JSON | `curl` 是 PowerShell 的别名 | 写的是 `curl`，不是 `curl.exe` | 写成 `curl.exe` | [1](ch01-what-is-appchat.md) | ⚠ 未实机验证 |
 | curl 报 `Failed to open/read local data from file` | 找不到请求体文件 | 当前目录下没有 `body.json` | 先 `cd D:\wecom-chat`，或写完整路径 `-d "@D:\wecom-chat\body.json"` | [1](ch01-what-is-appchat.md) | ⚠ 未实机验证 |
-| token 是空的，没报错；或 `NullReferenceException`（堆栈里有 `JsonNode.op_Explicit`） | 按字段名取到了 null | 字段名写错（`accessToken`、少了 `chat_info` 这一层）；没检查 errcode 就取值 | 字段名照抄文档；先检查 errcode | [4](ch04-access-token.md)、[6](ch06-check-errcode.md)、[11](ch11-get-chat.md) | ✅ 模拟接口 |
+| token 是空的，没报错；或 `NullReferenceException`（堆栈里有 `JsonNode.op_Explicit`） | 按字段名取到了 null | 字段名写错（`accessToken`、少了 `chat_info` 这一层）；没检查 errcode 就取值 | 字段名照抄文档；先检查 errcode | [4](ch04-access-token.md)、[6](ch06-check-errcode.md)、[11](ch11-get-chat.md) | 模拟接口实测 |
 
 ## B.9 数据库
 
@@ -168,33 +168,33 @@ SQL Server 的错误号全世界统一，中文版 Windows 上消息文字是中
 
 | 错误 | 含义 | 常见原因 | 处理办法 | 章节 | 实测状态 |
 |---|---|---|---|---|---|
-| SqlException 18456 | 登录失败 | SQL 登录的用户名或密码错；Windows 账号在 SQL Server 里没有登录名；放进任务计划程序后换了运行账号（报「用户 'NT AUTHORITY\…' 登录失败」） | 核对连接串；给运行程序的账号建登录名并映射到 WeComDemo；或改用 SQL 登录 | [9](ch09-save-chatid.md)、[12](ch12-list-all-chats.md)、[31](ch31-scheduled-task.md) | ✅ 沙箱 SQL Server（SQL 登录）；任务计划程序里的情况 ⚠ 未实机验证 |
-| SqlException 4060 | 无法打开数据库 | `Database=` 写错，或库没建 | 核对库名；按第 9 章 9.2 节建库 | [9](ch09-save-chatid.md)、[12](ch12-list-all-chats.md) | ✅ 沙箱 SQL Server |
-| SqlException 2627 | 违反主键约束 | 同一个 chatid 写了两次 | 不用重复写；先查已有的行对不对 | [9](ch09-save-chatid.md) | ✅ 沙箱 SQL Server |
+| SqlException 18456 | 登录失败 | SQL 登录的用户名或密码错；Windows 账号在 SQL Server 里没有登录名；放进任务计划程序后换了运行账号（报「用户 'NT AUTHORITY\…' 登录失败」） | 核对连接串；给运行程序的账号建登录名并映射到 WeComDemo；或改用 SQL 登录 | [9](ch09-save-chatid.md)、[12](ch12-list-all-chats.md)、[31](ch31-scheduled-task.md) | 沙箱 SQL Server 实测（SQL 登录）；任务计划程序里的情况 ⚠ 未实机验证 |
+| SqlException 4060 | 无法打开数据库 | `Database=` 写错，或库没建 | 核对库名；按第 9 章 9.2 节建库 | [9](ch09-save-chatid.md)、[12](ch12-list-all-chats.md) | 沙箱 SQL Server 实测 |
+| SqlException 2627 | 违反主键约束 | 同一个 chatid 写了两次 | 不用重复写；先查已有的行对不对 | [9](ch09-save-chatid.md) | 沙箱 SQL Server 实测 |
 | SqlException 208 `Invalid object name 'dbo.WeComAppChat'` | 表不存在 | 建表脚本执行到了 master 库 | 脚本前加 `USE WeComDemo;`，在 WeComDemo 里重新执行 | [9](ch09-save-chatid.md) | ⚠ 未实测 |
-| pre-login handshake / `Certificate failed chain validation` | 证书验证不过 | 新驱动默认加密并验证证书，连接串里没有 `TrustServerCertificate=True` | 内网加上它；或给服务器配正式证书 | [9](ch09-save-chatid.md) | ✅ 沙箱 SQL Server |
+| pre-login handshake / `Certificate failed chain validation` | 证书验证不过 | 新驱动默认加密并验证证书，连接串里没有 `TrustServerCertificate=True` | 内网加上它；或给服务器配正式证书 | [9](ch09-save-chatid.md) | 沙箱 SQL Server 实测 |
 | 等十几秒后报 error 40 / error 26 | 找不到服务器 | `Server=` 写错；Express 版没写 `\SQLEXPRESS`；服务没启动 | 用 SSMS 能连上的服务器名，原样抄进连接串 | [9](ch09-save-chatid.md) | ⚠ 未实测 |
-| `InvalidOperationException: There is already an open DataReader…` | 同一个连接上 reader 还开着 | 在 `while (reader.Read())` 里执行了别的命令 | 先读进 List 或 `DataTable`，再循环 | [12](ch12-list-all-chats.md)、[30](ch30-notice-to-chats.md) | ✅ 沙箱 SQL Server |
+| `InvalidOperationException: There is already an open DataReader…` | 同一个连接上 reader 还开着 | 在 `while (reader.Read())` 里执行了别的命令 | 先读进 List 或 `DataTable`，再循环 | [12](ch12-list-all-chats.md)、[30](ch30-notice-to-chats.md) | 沙箱 SQL Server 实测 |
 | `InvalidCastException`（读可为空的列） | 列值是 NULL（`DBNull`） | 直接 `(string)` 转换 `Purpose` 这类可为空的列 | 先判断 `is DBNull`，或 SQL 里写 `ISNULL(Purpose, N'')` | [12](ch12-list-all-chats.md) | ⚠ 未实测 |
 | 发送记录的 ChatId 写成了 `"null"` 或报错 | ADO.NET 参数不认 C# 的 `null` | 参数值直接传了 `null` | `(object?)chatId ?? DBNull.Value` | [30](ch30-notice-to-chats.md) | 第 30 章踩坑警告，未标实测 |
 | 群名里有单引号，INSERT 报语法错误 | SQL 被拼坏了 | 用字符串拼 SQL | 一律参数化查询 | [9](ch09-save-chatid.md) | 第 9 章踩坑警告，未标实测 |
-| 编译警告 NU1902、NU1903 | 间接依赖有已知漏洞 | `Microsoft.Data.SqlClient` 7.1.1 间接引用了 Pkcs 9.0.18 | 再装 `System.Security.Cryptography.Pkcs` 10.0.16 | [9](ch09-save-chatid.md) | ✅ 沙箱实测 |
+| 编译警告 NU1902、NU1903 | 间接依赖有已知漏洞 | `Microsoft.Data.SqlClient` 7.1.1 间接引用了 Pkcs 9.0.18 | 再装 `System.Security.Cryptography.Pkcs` 10.0.16 | [9](ch09-save-chatid.md) | 沙箱实测 |
 
 ## B.10 编译和运行
 
 | 错误 | 原因 | 处理办法 | 章节 | 实测状态 |
 |---|---|---|---|---|
-| CS1061 `'HttpClient' does not contain a definition for 'GetFromJsonAsync'`（或 `PostAsJsonAsync`） | 少了 `using System.Net.Http.Json;` | 加上这一行 | [4](ch04-access-token.md)、[5](ch05-post-json.md) | ✅ 编译实测；中文版 VS 的文字 ⚠ 未实机验证 |
-| `The name 'JavaScriptEncoder' does not exist in the current context` | 少了 `using System.Text.Encodings.Web;` | 加上 | [5](ch05-post-json.md) | ✅ 编译实测 |
-| warning CS8602 | 编译器提醒这里可能是 null | 多半是少了一次 errcode 检查 | [6](ch06-check-errcode.md) | ✅ 编译实测 |
-| CS0826 | 数组里几个匿名对象的字段不一样 | 字段写成一样，或改用 `JsonArray` + `JsonObject` | [23](ch23-send-news.md) | ✅ 沙箱编译实测 |
-| CS0126 | 顶级语句里有了 `return 1;`，其他 `return;` 也必须带值 | 所有 `return` 都写数字 | [31](ch31-scheduled-task.md) | ✅ 实测（英文原文）；中文译文 ⚠ 未实机验证 |
+| CS1061 `'HttpClient' does not contain a definition for 'GetFromJsonAsync'`（或 `PostAsJsonAsync`） | 少了 `using System.Net.Http.Json;` | 加上这一行 | [4](ch04-access-token.md)、[5](ch05-post-json.md) | 编译实测；中文版 VS 的文字 ⚠ 未实机验证 |
+| `The name 'JavaScriptEncoder' does not exist in the current context` | 少了 `using System.Text.Encodings.Web;` | 加上 | [5](ch05-post-json.md) | 编译实测 |
+| warning CS8602 | 编译器提醒这里可能是 null | 多半是少了一次 errcode 检查 | [6](ch06-check-errcode.md) | 编译实测 |
+| CS0826 | 数组里几个匿名对象的字段不一样 | 字段写成一样，或改用 `JsonArray` + `JsonObject` | [23](ch23-send-news.md) | 沙箱实测编译实测 |
+| CS0126 | 顶级语句里有了 `return 1;`，其他 `return;` 也必须带值 | 所有 `return` 都写数字 | [31](ch31-scheduled-task.md) | 实测（英文原文）；中文译文 ⚠ 未实机验证 |
 | `FileNotFoundException`（VS 里按 F5） | 调试时当前目录是 `bin\Debug\net10.0` | 文件设成「如果较新则复制」，或写完整路径 | [24](ch24-upload-media.md) | ⚠ 未实机验证 |
 | 任务「上次运行结果」0x1 | 第 31 章约定：有通知发送失败 | 看日志里的 errmsg，或查 `dbo.NoticeSendLog` | [31](ch31-scheduled-task.md) | 模拟接口 |
 | 任务「上次运行结果」0x2 | 第 31 章约定：取不到 access_token（日志里 40013、40001、60020 等） | 按 B.2 处理 | [31](ch31-scheduled-task.md) | ✅ 真实服务器（40013，退出码 2） |
 | 0xE0434352，日志里只有「开始运行」 | 程序中途出了未处理的异常 | 把整个程序包进 `try/catch` 写日志（第 31 章练习 2） | [31](ch31-scheduled-task.md) | ⚠ 未实机验证 |
-| 不是 0x0，也没有日志文件 | 没填「起始于」，找不到 appsettings.json | 填「起始于」，或用 `AppContext.BaseDirectory` | [31](ch31-scheduled-task.md) | ✅ 沙箱实测（换当前目录运行）；任务计划程序 ⚠ 未实机验证 |
-| ffmpeg 报 `Only 8000Hz sample rate supported` | AMR-NB 只支持 8000Hz | 加 `-ar 8000 -ac 1` | [27](ch27-send-voice-video.md) | ✅ 沙箱实测 ffmpeg |
+| 不是 0x0，也没有日志文件 | 没填「起始于」，找不到 appsettings.json | 填「起始于」，或用 `AppContext.BaseDirectory` | [31](ch31-scheduled-task.md) | 沙箱实测（换当前目录运行）；任务计划程序 ⚠ 未实机验证 |
+| ffmpeg 报 `Only 8000Hz sample rate supported` | AMR-NB 只支持 8000Hz | 加 `-ar 8000 -ac 1` | [27](ch27-send-voice-video.md) | 沙箱实测 ffmpeg |
 
 ## B.11 本附录收录了多少
 

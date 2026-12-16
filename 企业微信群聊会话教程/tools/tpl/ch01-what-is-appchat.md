@@ -140,7 +140,7 @@ chatid 有两个来源：
 
 ④ 群机器人在官方文档里现在叫「消息推送（原“群机器人”）」，查文档时按这个名字找。
 
-还有一种不是群的方式也常被拿来比较：**应用消息**。它把消息直接发到员工个人的企业微信上（在「工作台」的应用里或会话列表里显示），不需要建群。
+还有一种不是群的方式也常被拿来比较：**应用消息**（接口 `message/send`，本书不讲）。它把消息直接发到员工个人的企业微信上（在「工作台」的应用里或会话列表里显示），不需要建群。
 
 怎样选：
 
@@ -321,7 +321,7 @@ PS D:\wecom-chat> curl.exe -s -i "http://qyapi.weixin.qq.com/cgi-bin/appchat/get
 HTTP/1.1 301 Moved Permanently
 ```
 
-服务器回 301，让你改用 https 地址。C# 的 `HttpClient` 默认会自动跟着跳过去：GET 请求表面上照常工作；POST 请求跳过去以后会变成**不带请求体的 GET**（✅ .NET 10 实测，`resp.RequestMessage.Method` 变成了 GET），建群、发消息的数据就丢了（⚠ 带真实 token 时服务器报什么错未实测）。而且第一次请求是用不加密的 http 发出去的，**access_token 已经明文走过一遍网络**。地址一律写 `https://`。
+服务器回 301，让你改用 https 地址。C# 的 `HttpClient` 默认会自动跟着跳过去：GET 请求表面上照常工作；POST 请求跳过去以后会变成**不带请求体的 GET**（.NET 10 实测，`resp.RequestMessage.Method` 变成了 GET），建群、发消息的数据就丢了（⚠ 带真实 token 时服务器报什么错未实测）。而且第一次请求是用不加密的 http 发出去的，**access_token 已经明文走过一遍网络**。地址一律写 `https://`。
 
 ## 1.8 出错了怎么办
 

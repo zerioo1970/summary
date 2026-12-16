@@ -482,13 +482,13 @@ proj2027001|2027年彩超新品项目群|zhangsan|NULL|2026-12-16 22:01:01.12735
 
 | 错误 | 含义 | 常见原因 | 处理办法 | 实测 |
 |---|---|---|---|---|
-| SqlException 18456 | 登录失败 | SQL 登录的用户名或密码错；Windows 账号在 SQL Server 里没有登录名 | 核对连接串；在 SSMS 里建登录名并映射到 WeComDemo | ✅ 沙箱 SQL Server（SQL 登录） |
-| SqlException 4060 | 无法打开数据库 | 库名写错，或者库没建 | 核对 `Database=`；按 9.2 节建库 | ✅ 沙箱 SQL Server |
-| pre-login handshake / Certificate failed chain validation | 证书验证不过 | 连接串里没有 `TrustServerCertificate=True` | 加上它（内网）；或者给服务器配正式证书 | ✅ 沙箱 SQL Server |
-| SqlException 2627 | 违反主键约束 | 同一个 chatid 写了两次 | 不用重复写；先查已有的行是否正确 | ✅ 沙箱 SQL Server |
+| SqlException 18456 | 登录失败 | SQL 登录的用户名或密码错；Windows 账号在 SQL Server 里没有登录名 | 核对连接串；在 SSMS 里建登录名并映射到 WeComDemo | 沙箱 SQL Server 实测（SQL 登录） |
+| SqlException 4060 | 无法打开数据库 | 库名写错，或者库没建 | 核对 `Database=`；按 9.2 节建库 | 沙箱 SQL Server 实测 |
+| pre-login handshake / Certificate failed chain validation | 证书验证不过 | 连接串里没有 `TrustServerCertificate=True` | 加上它（内网）；或者给服务器配正式证书 | 沙箱 SQL Server 实测 |
+| SqlException 2627 | 违反主键约束 | 同一个 chatid 写了两次 | 不用重复写；先查已有的行是否正确 | 沙箱 SQL Server 实测 |
 | SqlException 208 `Invalid object name 'dbo.WeComAppChat'` | 表不存在 | 建表脚本执行到了 master 库（9.2 节第 4 步） | 在 WeComDemo 里重新执行脚本 | ⚠ 未实测 |
 | 等十几秒后报 error 40 / error 26，找不到服务器 | 连不上 SQL Server | `Server=` 写错；Express 版没写 `\SQLEXPRESS`；SQL Server 服务没启动 | 用 SSMS 能连上的服务器名，原样抄进连接串 | ⚠ 未实测 |
-| 编译警告 NU1902、NU1903 | 间接依赖的 Pkcs 9.0.18 有已知漏洞 | 只装了 SqlClient | 再装 `System.Security.Cryptography.Pkcs` 10.0.16 | ✅ 沙箱实测 |
+| 编译警告 NU1902、NU1903 | 间接依赖的 Pkcs 9.0.18 有已知漏洞 | 只装了 SqlClient | 再装 `System.Security.Cryptography.Pkcs` 10.0.16 | 沙箱实测 |
 | errcode 86215 | 会话ID已经存在 | 这个 chatid 建过群了 | 第 8 章练习 2；表里没有就补录 | 模拟接口；真实服务器 ⚠ 未实测 |
 | errcode 40013 | 不合法的企业 ID | 企业 ID 写错 | 到管理后台「我的企业」复制 | ✅ 真实服务器 |
 

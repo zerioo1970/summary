@@ -101,7 +101,7 @@ PS D:\wecom-chat> curl.exe -s "https://qyapi.weixin.qq.com/cgi-bin/gettoken"
 
 **看到什么算对**：errmsg 里有 `from ip:`，后面是四段数字，而且**不是** `10.`、`172.16`～`172.31`、`192.168.` 开头。
 
-**办法二：IP 查询网站**。实测和企业微信看到的一致（✅ 实测）：
+**办法二：IP 查询网站**。实测和企业微信看到的一致（实测）：
 
 ```
 PS D:\wecom-chat> curl.exe -s https://myip.ipip.net

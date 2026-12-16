@@ -239,7 +239,7 @@ var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = Java
 | `JsonSerializerOptions` | 序列化设置（serializer options，控制 C# 对象怎样写成 JSON）。在 `System.Text.Json` 命名空间 |
 | `new JsonSerializerOptions(JsonSerializerOptions.Web)` | 以 Web 设置为底复制一份。`PostAsJsonAsync` 不传第三个参数时用的就是 Web 设置，所以原来的规则全部保留，包括 5.2 节说的「属性名首字母转小写」 |
 | `{ Encoder = … }` | 只换掉其中一项：编码器（encoder，决定哪些字符要写成 `\uXXXX`） |
-| `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` | 在 `System.Text.Encodings.Web` 命名空间。它只转义 JSON 必须转义的字符（双引号、反斜杠、换行这些控制字符），中文和 `<`、`>`、`&` 原样写出。例外：表情符号（emoji）和少数特殊字符仍会写成 `\uXXXX`（✅ .NET 10 实测：`👍` 变成 `\uD83D\uDC4D`） |
+| `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` | 在 `System.Text.Encodings.Web` 命名空间。它只转义 JSON 必须转义的字符（双引号、反斜杠、换行这些控制字符），中文和 `<`、`>`、`&` 原样写出。例外：表情符号（emoji）和少数特殊字符仍会写成 `\uXXXX`（.NET 10 实测：`👍` 变成 `\uD83D\uDC4D`） |
 | 名字里的 `Unsafe` | 指这样的 JSON **直接嵌进 HTML 页面**（比如写进 `<script>` 标签）时可能被利用。发给企业微信服务器的请求体不嵌进网页，没有这个问题 |
 | 变量名 `json` | 本书统一叫 `json`，在程序开头定义一次，之后每个 `PostAsJsonAsync` 都传它 |
 
@@ -333,9 +333,9 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "{\
 | 41001 access_token missing | access_token 没放在地址里 | 地址写成 `appchat/create?access_token={token}` | ✅ 真实服务器 |
 | 40014 invalid access_token | token 不对 | 先确认取 token 那一步 errcode 是 0 | ✅ 真实服务器 |
 | 40033（官方：不合法的请求字符，不能包含 \uxxxx 格式的字符） | 请求体里有 `\uXXXX` 写法（⚠ 群聊接口会不会这样检查未核实） | 检查 `PostAsJsonAsync` 有没有传第三个参数 json（5.4 节） | ⚠ 未实测 |
-| 编译报 `'HttpClient' does not contain a definition for 'PostAsJsonAsync'` | 少了 `using System.Net.Http.Json;` | 加上 | ✅ 编译实测（第 4 章同类错误） |
-| 编译报 `The name 'JavaScriptEncoder' does not exist in the current context` | 少了 `using System.Text.Encodings.Web;` | 加上 | ✅ 编译实测 |
-| 请求体或打印出来的中文是 `\u6D4B…` | 发送时没传 json；或打印用了不带参数的 `ToJsonString()` | 发送传 json；打印用 `ToJsonString(json)` 或按字段取值 | ✅ 模拟接口 |
+| 编译报 `'HttpClient' does not contain a definition for 'PostAsJsonAsync'` | 少了 `using System.Net.Http.Json;` | 加上 | 编译实测（第 4 章同类错误） |
+| 编译报 `The name 'JavaScriptEncoder' does not exist in the current context` | 少了 `using System.Text.Encodings.Web;` | 加上 | 编译实测 |
+| 请求体或打印出来的中文是 `\u6D4B…` | 发送时没传 json；或打印用了不带参数的 `ToJsonString()` | 发送传 json；打印用 `ToJsonString(json)` 或按字段取值 | 模拟接口实测 |
 
 ---
 

@@ -284,9 +284,9 @@ Unhandled exception. System.InvalidOperationException: There is already an open 
 | errcode 86008 | 非法操作非自己创建的群 | 群是别的应用建的；Secret 用错了应用 | 先查 Secret；确实不是本应用的群就停用 | 模拟接口；真实服务器 ⚠ 未实测 |
 | errcode 45009 | 接口调用超过限制 | 群很多，短时间内调用太多次 | 过一会儿再跑；循环里加等待（第 29 章） | 模拟接口（练习 2）；真实服务器 ⚠ 未实测 |
 | errcode 40013 | 不合法的企业 ID | 企业 ID 写错 | 到管理后台「我的企业」复制 | ✅ 真实服务器 |
-| `InvalidOperationException: There is already an open DataReader…` | 同一个连接上 reader 还开着 | 在 `while (reader.Read())` 里执行了别的命令 | 先读进 List 再处理 | ✅ 沙箱 SQL Server |
+| `InvalidOperationException: There is already an open DataReader…` | 同一个连接上 reader 还开着 | 在 `while (reader.Read())` 里执行了别的命令 | 先读进 List 再处理 | 沙箱 SQL Server 实测 |
 | `InvalidCastException`，读 Purpose 时 | 列值是 NULL（`DBNull`） | 可以为空的列直接 `(string)` 转换 | 先判断 `is DBNull`，或者 SQL 里写 `ISNULL(Purpose, N'')` | ⚠ 未实测 |
-| SqlException 4060、18456 等 | 连不上库 | 连接串的问题 | 见第 9 章 9.7 节 | ✅ 沙箱 SQL Server（第 9 章） |
+| SqlException 4060、18456 等 | 连不上库 | 连接串的问题 | 见第 9 章 9.7 节 | 沙箱 SQL Server 实测（第 9 章） |
 
 ---
 

@@ -402,8 +402,8 @@ $ curl -s -X POST -H "Content-Type: application/json" -d '{"chatid":"proj2026","
 
 | errcode / 现象 | 原因 | 处理办法 | 实测 |
 |---|---|---|---|
-| 程序输出「不是 AMR 文件」 | 文件不是 AMR，或者是改了扩展名的 MP3 | 按 27.2 节用 ffmpeg 转换 | ✅ 模拟接口 |
-| ffmpeg 报 `Only 8000Hz sample rate supported` | 没写 `-ar 8000` | 加上 `-ar 8000 -ac 1` | ✅ 沙箱实测 ffmpeg |
+| 程序输出「不是 AMR 文件」 | 文件不是 AMR，或者是改了扩展名的 MP3 | 按 27.2 节用 ffmpeg 转换 | 模拟接口实测 |
+| ffmpeg 报 `Only 8000Hz sample rate supported` | 没写 `-ar 8000` | 加上 `-ar 8000 -ac 1` | 沙箱实测 ffmpeg |
 | ffmpeg 报 `Unknown encoder 'libopencore_amrnb'`（⚠ 原文未实测） | 下载的 ffmpeg 版本不带 AMR 编码器 | 换 gyan.dev 的 essentials 或 full 版 | ⚠ 未实测 |
 | 40004 不合法的媒体文件类型 | 语音不是 AMR、视频不是 MP4 | 转换格式 | 模拟接口（`MOCK_MEDIA_CHECK=1`）；⚠ 真实服务器未实测 |
 | 45001 多媒体文件大小超过限制 | 视频超过 10MB、语音超过 2MB | 压缩视频；语音一般不会超 | 模拟接口；⚠ 真实服务器未实测 |
