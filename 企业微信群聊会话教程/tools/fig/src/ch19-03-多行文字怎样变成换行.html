@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 12px; align-items: stretch; }
+.lane > .box { flex: 1; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; line-height: 1.7; white-space: pre; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+.code .s { color: #fde68a; } .code .c { color: #94a3b8; }
+.mid { display: flex; align-items: center; font-size: 26px; color: #64748b; }
+.phone { width: 220px; border: 3px solid #334155; border-radius: 22px; background: #ededed; overflow: hidden; flex: none; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 13.5px; font-weight: 700; padding: 9px 4px; }
+.bub { background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 13.5px; line-height: 1.6; margin: 10px; }
+.who { font-size: 12px; color: #6b7280; margin: 10px 10px -6px; }
+.esc { background: #fde68a; color: #92400e; border-radius: 3px; padding: 0 2px; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">源代码里的换行，怎样变成群里的换行</div>
+  <div class="lane">
+    <div class="box">
+      <h3>① C# 源代码</h3>
+<div class="code"><span class="s">string content = """
+    【项目例会通知】
+    时间：周五下午 3 点
+    地点：3 楼会议室
+    """;</span>
+content = content
+  .ReplaceLineEndings(<span class="s">"\n"</span>);</div>
+      <div class="note" style="margin-top:8px">原始字符串里直接回车换行。Windows 的源文件换行是 \r\n，换成 \n</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="box req">
+      <h3>② 发出去的 JSON</h3>
+<div class="code" style="white-space:normal">{"chatid":"proj2026",<br/>"msgtype":"text",<br/>"text":{"content":<br/><span class="s">"【项目例会通知】<span class="esc">\n</span>时间：周五下午 3 点<span class="esc">\n</span>地点：3 楼会议室"</span>}}</div>
+      <div class="note" style="margin-top:8px">JSON 字符串里不能有真的换行，序列化时自动写成两个字符 <span class="mono">\n</span>（官方文档说的「转义过的 \n」）</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="phone">
+      <div class="pbar">2026年超声项目群(3)</div>
+      <div class="who">群通知助手</div>
+      <div class="bub">【项目例会通知】<br/>时间：周五下午 3 点<br/>地点：3 楼会议室</div>
+      <div style="font-size:12px;color:#6b7280;margin:0 10px 10px">③ 每个 \n 显示成一次换行</div>
+    </div>
+  </div>
+  <div class="note">右侧是示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。没换成 \n 时，内容里是 \r\n，手机上会怎样显示未实机验证。</div>
+</div>
+</body></html>
