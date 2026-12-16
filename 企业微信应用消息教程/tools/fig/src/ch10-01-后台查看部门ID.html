@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.win { border: 2px solid #94a3b8; border-radius: 10px; overflow: hidden; }
+.top { background: #1e3a8a; color: #fff; display: flex; gap: 26px; padding: 10px 18px; font-size: 15px; }
+.top .on { border-bottom: 3px solid #fde68a; padding-bottom: 2px; font-weight: 700; }
+.body { display: flex; min-height: 300px; }
+.tree { width: 300px; background: #f8fafc; border-right: 1px solid #cbd5e1; padding: 14px 12px; font-size: 15px; line-height: 2.1; position: relative; }
+.tree .d1 { padding-left: 0; } .tree .d2 { padding-left: 20px; } .tree .d3 { padding-left: 40px; }
+.tree .sel { background: #dbeafe; border-radius: 6px; padding-right: 6px; }
+.dots { float: right; color: #2563eb; font-weight: 700; }
+.menu { position: absolute; left: 210px; top: 92px; width: 190px; background: #fff; border: 1px solid #94a3b8; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.15); font-size: 14px; line-height: 2.1; padding: 4px 0; }
+.menu div { padding: 0 14px; }
+.menu .id { border-top: 1px solid #e5e7eb; background: #fef3c7; font-weight: 700; color: #92400e; }
+.main { flex: 1; padding: 14px 18px 14px 120px; font-size: 14.5px; }
+.n { display: inline-block; width: 22px; height: 22px; border-radius: 11px; color: #fff; text-align: center; font-size: 13px; line-height: 22px; background: #d97706; margin-right: 4px; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">管理后台：在通讯录的部门树里查部门 ID</div>
+  <div class="win">
+    <div class="top"><span>首页</span><span class="on"><span class="n">1</span>通讯录</span><span>应用管理</span><span>客户与上下游</span><span>我的企业</span></div>
+    <div class="body">
+      <div class="tree">
+        <div class="d1">示例科技有限公司</div>
+        <div class="d2 sel">销售部 <span class="dots"><span class="n">2</span>⋯</span></div>
+        <div class="d3">华东区</div>
+        <div class="menu">
+          <div>添加子部门</div><div>修改名称</div><div>删除</div><div>移动</div>
+          <div class="id"><span class="n">3</span>部门 ID：2</div>
+        </div>
+      </div>
+      <div class="main">
+        <table class="rec">
+          <tr><th>姓名</th><th>账号</th><th>部门</th></tr>
+          <tr><td>张三</td><td>zhangsan</td><td>销售部</td></tr>
+          <tr><td>李四</td><td>lisi</td><td>销售部</td></tr>
+        </table>
+        <div class="note">右边列出的是销售部的成员</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准（⚠ 未实机验证）。步骤：<span class="n">1</span>进入「通讯录」；<span class="n">2</span>在左边部门树里，把鼠标移到部门名称右边，点「⋯」；<span class="n">3</span>弹出的菜单里能看到部门 ID。不同版本的后台菜单位置可能不同。</div>
+</div>
+</body></html>
