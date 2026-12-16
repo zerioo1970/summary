@@ -13,15 +13,15 @@ def tag_of(v):
 def tag_create(q, body, req):
     b = body or {}
     name = str(b.get("tagname", "")).strip()
-    if not name:
-        return err(40070, "missing tagname")
-    if len(name) > 32:
-        return err(40071, "invalid tagname")
+    # 全局错误码 90313：40072 标签名为空或超过 32 个字，40071 标签名已存在
+    if not name or len(name) > 32:
+        return err(40072, "invalid tagname length")
     if any(t["tagname"] == name for t in STATE["tags"].values()):
         return err(40071, "tagname existed")
     tid = b.get("tagid") or (max(STATE["tags"] or [0]) + 1)
     if tid in STATE["tags"]:
-        return err(40072, "tagid existed")
+        # 指定的 tagid 已被占用时真实服务器返回什么，文档没写（未核实），这里借用 40068
+        return err(40068, "invalid tagid")
     STATE["tags"][tid] = {"tagid": tid, "tagname": name, "userlist": [], "partylist": []}
     return {"errcode": 0, "errmsg": "created", "tagid": tid}
 
