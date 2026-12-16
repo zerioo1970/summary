@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+ul { padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.url { font-size: 13px; word-break: break-all; background: #fff; border: 1px dashed #2563eb; border-radius: 6px; padding: 6px 8px; }
+.url b { color: #dc2626; }
+.tagbox { border: 2px dashed #d97706; border-radius: 10px; padding: 8px 10px; margin: 6px 0; background: #fffbeb; font-size: 15px; }
+.gone { border-color: #cbd5e1; background: #f1f5f9; color: #94a3b8; text-decoration: line-through; }
+.line { font-size: 14px; color: #475569; margin: 4px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">tag/delete：删掉的是标签，人和部门都还在</div>
+  <div class="box req">
+    <h3>请求：GET，tagid 放在网址里，没有请求体</h3>
+    <div class="url mono">https://qyapi.weixin.qq.com/cgi-bin/tag/delete?access_token=ACCESS_TOKEN&amp;<b>tagid=2</b></div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col">
+      <div class="box">
+        <h3>删除前</h3>
+        <div class="tagbox">标签 2「华东区项目组」</div>
+        <div class="line">成员 <span class="person">zhaoliu 赵六</span></div>
+        <div class="line">部门 <span class="person">3 华东区</span></div>
+        <div class="line" style="margin-top:10px">通讯录：赵六在部门 3、4；部门 3 下有王五、赵六</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>删除后</h3>
+        <div class="tagbox gone">标签 2「华东区项目组」</div>
+        <div class="line">赵六：<b>还在</b>，部门、职务、手机都不变，只是不再属于这个标签</div>
+        <div class="line">部门 3：<b>还在</b>，里面的人也都在</div>
+        <div class="line">tag/get、tag/delete 再用 tagid=2：返回 40068</div>
+        <div class="line">user/list_id：5 个人一个不少</div>
+      </div>
+    </div>
+  </div>
+  <div class="box warn" style="margin-top:14px">
+    <h3>要另外检查：哪些地方还在用这个标签</h3>
+    <ul>
+      <li>发应用消息时 totag 填了这个 tagid：标签没了，按全局错误码 81013 的说明会发送失败</li>
+      <li>应用可见范围、通讯录查看权限里选了这个标签：这部分人可能失去对应的权限</li>
+      <li>标签里有多少人，删之前记下来；删了以后接口里查不到了</li>
+    </ul>
+  </div>
+  <div class="note">来源：官方文档「删除标签」、全局错误码 81013，内容已转述。官方文档没有直接写删除对成员的影响；「人还在」是模拟接口的实测结果，真实企业未实机验证。黄框里前两条未实机验证。</div>
+</div>
+</body></html>

@@ -1,5 +1,5 @@
 """第 32–38 章：标签相关接口。"""
-from core import route, ok, err, STATE
+from core import route, ok, err, STATE, check_token
 
 
 def tag_of(v):
@@ -33,8 +33,9 @@ def tag_update(q, body, req):
     if t is None:
         return err(40068, "invalid tagid")
     name = str(b.get("tagname", "")).strip()
-    if not name:
-        return err(40070, "missing tagname")
+    # 全局错误码 90313：40072「不合法的标签名字长度：不允许为空，最大长度限制为32个字」
+    if not name or len(name) > 32:
+        return err(40072, "invalid tagname length")
     if any(x["tagname"] == name and x["tagid"] != t["tagid"] for x in STATE["tags"].values()):
         return err(40071, "tagname existed")
     t["tagname"] = name
@@ -50,8 +51,14 @@ def tag_delete(q, body, req):
     return {"errcode": 0, "errmsg": "deleted"}
 
 
-@route("GET", "tag/list")
+@route("GET", "tag/list", need_token=False)
 def tag_list(q, body, req):
+    # 真实服务器实测：不带 access_token（41001）时返回里带一个空的 taglist；token 不对（40014）时不带
+    e = check_token(q)
+    if e:
+        if e["errcode"] == 41001:
+            e["taglist"] = []
+        return e
     return ok(taglist=[{"tagid": t["tagid"], "tagname": t["tagname"]} for t in STATE["tags"].values()])
 
 
