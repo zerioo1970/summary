@@ -295,7 +295,7 @@ var match = Regex.Match(errmsg, @"from ip: ([0-9]+)");
 | 60020 | not allow to access from your ip | 请求的公网 IP 不在企业可信IP里 | 看 errmsg 里的 from ip，把它加进可信 IP | ⚠️ 未实测 |
 | 60020 | 同上，而且你确信 IP 已经加了 | 加的是内网 IP；或加到了自建应用的可信 IP，而程序用的是通讯录同步 Secret；或公网 IP 已经变了 | 对照 from ip 检查；确认配在「通讯录同步」页面 | ⚠️ 未实测 |
 | 41004 | corpsecret missing | 4.7 的程序故意触发的，正常 | 不用处理 | ✅ 真实服务器 |
-| 程序输出「errmsg 里没有 from ip」 | | 这次的报错不带 IP（4.8 改坏 1、2） | 用不带参数的 `gettoken` 查 | ✅ 真实服务器 |
+| 程序输出「errmsg 里没有 from ip」 | | 这次的回答不带 IP：调用成功了（4.8 改坏 1），或者是不带 IP 的报错（4.8 改坏 2） | 用不带参数的 `gettoken` 查 | 改坏 1 模拟接口实测；改坏 2 ✅ 真实服务器 |
 
 ---
 
