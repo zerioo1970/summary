@@ -179,7 +179,7 @@ sunqi	部门 1
 
 | 代码 | 作用 |
 |---|---|
-| `new { limit = 10000 }` | 匿名对象变成请求体 `{"limit":10000}`。属性名会变成 JSON 字段名（`PostAsJsonAsync` 会把首字母转成小写，第 7 章讲过），所以写成和接口字段名一样的小写最清楚 |
+| `new { limit = 10000 }` | 匿名对象变成请求体 `{"limit":10000}`。属性名会变成 JSON 字段名（`PostAsJsonAsync` 会把属性名转成小驼峰，例如 `Mobile` 变成 `mobile`，第 7 章讲过），所以写成和接口字段名一样的小写最清楚 |
 | `page!.ToJsonString()` | 把整个返回原样打印出来。第一次调一个接口时先看原始 JSON，比直接取字段更容易发现问题 |
 | `page["dept_user"]!.AsArray()` | `dept_user` 是 JSON 数组，`AsArray()` 把它变成可以 `foreach` 的集合 |
 | `item!["userid"]` | 按字段名取值。放在 `$"..."` 里直接输出，不用转成 string |
@@ -293,7 +293,7 @@ sunqi
 
 真实服务器返回的 `errmsg` 里有一个 `more info at https://open.work.weixin.qq.com/devtool/query?e=错误码` 链接，在浏览器打开能看到官方对这个错误码的解释。
 
-真实服务器的报错是用假企业 ID、假 access_token 实测的。最后三行需要真实企业才能触发，错误码按企业微信的全局错误码整理，没有实测。
+真实服务器的报错是用假企业 ID、假 access_token 实测的。标 ⚠️ 的四行需要真实企业才能触发，错误码按企业微信的全局错误码整理，没有实测。
 
 ---
 
