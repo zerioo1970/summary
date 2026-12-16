@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .code { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.8; white-space: pre; }
+  .bad { background: #fecaca; }
+  .good { background: #bbf7d0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">修改成员：只填了职务，手机号没填</div>
+  <div class="row">
+    <div class="col"><div class="box warn">
+      <h3>匿名对象：字段在编译时定死</h3>
+<div class="code">new {
+  userid = "lisi",
+  position = "销售主管",
+  mobile = newMobile   // null
+}</div>
+      <div class="arrow">↓</div>
+<div class="code">{"userid":"lisi",
+ "position":"销售主管",
+ <span class="bad">"mobile":null</span>}</div>
+      <p class="note">mobile 字段还在，值是 null。服务器收到的是「把手机号改成 null」。</p>
+    </div></div>
+    <div class="col"><div class="box resp">
+      <h3>JsonObject：运行时按条件加字段</h3>
+<div class="code">var body = new JsonObject
+  { ["userid"] = "lisi" };
+if (newPosition != "")
+  body["position"] = newPosition;
+if (newMobile != "")
+  body["mobile"] = newMobile;</div>
+      <div class="arrow">↓</div>
+<div class="code">{"userid":"lisi",
+ "position":"销售主管"}
+ <span class="good">（没有 mobile 字段）</span></div>
+      <p class="note">没填的字段根本不出现，服务器不会动它（第 18 章）。</p>
+    </div></div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>请求体里</th><th>意思</th><th>user/update 怎样处理</th></tr>
+    <tr><td class="mono">没有 mobile</td><td>不改手机号</td><td>保持原值（模拟接口实测，真实服务器第 18 章再说）</td></tr>
+    <tr><td class="mono">"mobile":null</td><td>把手机号改成「空」？</td><td>官方文档没有说明，不要这样发</td></tr>
+    <tr><td class="mono">"mobile":""</td><td>把手机号改成空字符串？</td><td>官方文档没有说明，不要这样发</td></tr>
+  </table>
+  <div class="note">图里为了好读把中文写成原样；实际发出的 JSON 里中文被转义成 \u9500\u552E\u4E3B\u7BA1，意思相同。</div>
+</div>
+</body></html>

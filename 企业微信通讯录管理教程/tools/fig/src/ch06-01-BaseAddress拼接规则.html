@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  table.rec td { font-size: 14px; }
+  .ok { color: #047857; font-weight: 700; }
+  .bad { color: #b91c1c; font-weight: 700; }
+  .cut { background: #fecaca; text-decoration: line-through; }
+</style></head><body>
+<div class="fig">
+  <div class="title">BaseAddress + 相对地址：只有一种写法能拼出正确地址</div>
+  <table class="rec">
+    <tr><th>BaseAddress</th><th>相对地址</th><th>拼出的完整地址</th><th></th></tr>
+    <tr><td class="mono">…/cgi-bin<b>/</b></td><td class="mono">gettoken?…</td><td class="mono">https://qyapi.weixin.qq.com/cgi-bin/gettoken?…</td><td class="ok">对</td></tr>
+    <tr><td class="mono">…/cgi-bin<b>/</b></td><td class="mono"><b>/</b>gettoken?…</td><td class="mono">https://qyapi.weixin.qq.com/<span class="cut">cgi-bin/</span>gettoken?…</td><td class="bad">错</td></tr>
+    <tr><td class="mono">…/cgi-bin</td><td class="mono">gettoken?…</td><td class="mono">https://qyapi.weixin.qq.com/<span class="cut">cgi-bin</span>gettoken?…</td><td class="bad">错</td></tr>
+    <tr><td class="mono">…/cgi-bin</td><td class="mono"><b>/</b>gettoken?…</td><td class="mono">https://qyapi.weixin.qq.com/<span class="cut">cgi-bin/</span>gettoken?…</td><td class="bad">错</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px">
+    <div class="col"><div class="box warn">
+      <h3>规则 1：相对地址以 / 开头</h3>
+      <p>表示「从网站根目录开始」，BaseAddress 里的路径整段被扔掉，只留下 https://qyapi.weixin.qq.com</p>
+    </div></div>
+    <div class="col"><div class="box warn">
+      <h3>规则 2：BaseAddress 末尾没有 /</h3>
+      <p>最后一段 cgi-bin 被当成「文件名」，换成相对地址，和浏览器里点相对链接一样</p>
+    </div></div>
+  </div>
+  <div class="note">本教程统一写法：BaseAddress 末尾带 /，相对地址开头不带 /。错的三种都会请求到 https://qyapi.weixin.qq.com/gettoken，真实服务器返回 HTTP 403。</div>
+</div>
+</body></html>
