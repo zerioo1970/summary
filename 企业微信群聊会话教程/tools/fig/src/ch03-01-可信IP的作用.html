@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lane .box { font-size: 14px; line-height: 1.5; }
+.who { width: 220px; flex: none; }
+.gate { width: 150px; flex: none; text-align: center; border: 2px solid #475569; border-radius: 10px; padding: 8px; background: #f1f5f9; font-size: 14px; }
+.res { flex: 1; }
+.ok { border-color: #059669; background: #ecfdf5; }
+.no { border-color: #dc2626; background: #fef2f2; }
+.ar { font-size: 22px; color: #64748b; flex: none; }
+.mono { font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">企业可信IP：Secret 泄露了，别人也用不了</div>
+  <div class="sub">「群通知助手」的可信 IP 里只登记了公司服务器 203.0.113.10</div>
+  <div class="lane">
+    <div class="box who req"><b>公司服务器</b><br/>公网 IP <span class="mono">203.0.113.10</span><br/>带着正确的 token</div>
+    <div class="ar">→</div>
+    <div class="gate"><b>企业微信</b><br/>IP 在名单里吗</div>
+    <div class="ar">→</div>
+    <div class="box res ok"><b>√ 在</b><br/>接着检查 token，执行接口</div>
+  </div>
+  <div class="lane">
+    <div class="box who warn"><b>拿到泄露 Secret 的人</b><br/>公网 IP <span class="mono">198.51.100.7</span><br/>也换到了正确的 token</div>
+    <div class="ar">→</div>
+    <div class="gate"><b>企业微信</b><br/>IP 在名单里吗</div>
+    <div class="ar">→</div>
+    <div class="box res no"><b>× 不在</b><br/>返回 60020<br/><span class="mono">not allow to access from your ip</span></div>
+  </div>
+  <div class="note">IP 用的是文档专用的示例地址。哪些接口检查 IP（例如 gettoken 本身查不查）、IP 和 token 谁先检查，官方没有写明，图里按 60020 的含义画。</div>
+</div>
+</body></html>
