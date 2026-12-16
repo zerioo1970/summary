@@ -16,7 +16,7 @@ string[] raw = { "138 0000 0003", "138-0000-0004", "+86 13800000005", "861380000
 
 foreach (var m in raw)
 {
-    // ① 只留数字；11 位以上且以 86 开头的，去掉 86
+    // ① 只留数字；13 位且以 86 开头的，去掉 86
     string digits = new string(m.Where(char.IsDigit).ToArray());
     if (digits.Length == 13 && digits.StartsWith("86"))
         digits = digits[2..];

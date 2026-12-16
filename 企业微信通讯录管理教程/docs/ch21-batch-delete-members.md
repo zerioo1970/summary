@@ -9,7 +9,7 @@
 - 前面几章你已经会了：
   - 第 13 章：用 `user/list_id` 取全部账号并去重（第 3 步用它挑出要删的人）；
   - 第 20 章：删除不可逆，删除前显示名单、输入 y 才删；
-  - 第 19 章：拿不准要不要删的，先禁用。
+  - 第 19 章：拿不准要不要删的，先禁用；
   - 第 14 章：用 `user/get` 读成员。第 2 步和练习 1 用它核对谁还在，它要用自建应用的 Secret，所以这两个程序取两个 access_token（和第 18–20 章一样）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：50 分钟。
@@ -399,7 +399,7 @@ foreach (var batch in toDelete.Chunk(250))
 | 41001 | 缺少 access_token | 网址里 `access_token=` 拼错 | 检查网址 | ✅ 真实服务器 |
 | 40032 | 不合法的UserID列表长度 | 一批超过 200 个 | 用 `Chunk(200)` 分批 | 模拟接口；⚠️ 真实服务器未实测 |
 | 60111 或 40031（未核实） | 名单里有无效账号 | 账号写错、已被删除、已退出企业 | 先逐个 `user/get` 核对（练习 1） | 模拟接口返回 60111；⚠️ 真实服务器返回哪个未核实 |
-| 41009 | 缺少 userid 参数 | `useridlist` 为空或没传 | 名单为空时不要调用 | 模拟接口；⚠️ 真实服务器未实测 |
+| 41009（模拟接口用的码） | 缺少 userid 参数 | `useridlist` 为空或没传 | 名单为空时不要调用 | 模拟接口用的是 41009，文档没写这种情况返回什么，⚠️ 真实错误码未核实 |
 | 301005 | 不允许删除创建者 | 名单里有企业创建人 | 从名单里去掉 | ⚠️ 未实测；会不会像无效账号一样让整批失败，未核实 |
 | 48002 | api forbidden | 用了自建应用的 Secret | 换通讯录同步的 Secret | ⚠️ 未实测 |
 | 60020 | 不安全的访问 IP | 公网 IP 不在企业可信IP里 | 第 4 章 | ⚠️ 未实测 |
@@ -604,7 +604,7 @@ toDelete.Insert(249, "nobody");
 Console.Write($"将删除 {toDelete.Count} 个账号，输入 y 确认：");
 if (Console.ReadLine()?.Trim().ToLower() != "y") { Console.WriteLine("已取消，没有删除任何人。"); return; }
 
-// ③ 逐批删除；失败就 break，后面的批次不再提交
+// ③ 逐批删除；失败就 return，后面的批次不再提交
 var batches = toDelete.Chunk(200).ToList();
 int deleted = 0;
 for (int i = 0; i < batches.Count; i++)

@@ -38,7 +38,7 @@
 | 只想知道企业里有哪些账号 | 第 13 章的 `user/list_id`，一次取完，不用逐个读 |
 | 手上只有手机号或邮箱，没有账号 | 先用第 15、16 章查出账号，再读 |
 | 想要部门**名称** | `user/get` 只给部门 ID，名称要用第 26 章的 `department/get` 查 |
-| 只想数一数有多少人激活了 | 第 24 章的 `user/get_active_stat` 直接给数字 |
+| 想知道某一天有多少人用过企业微信（活跃） | 第 24 章的 `user/get_active_stat` 直接给数字（这个接口已不在现行官方文档里，见第 24 章开头）。注意「活跃」不是「激活」，数激活人数仍要逐个读 `status`（本章练习 2） |
 
 ## 14.2 原理：用哪个 Secret 读，结果不一样
 
@@ -404,9 +404,9 @@ JSON 里 `"gender":"1"` 带引号，是字符串。`JsonNode` 不会帮你把字
 | 60111 | userid not found | 账号不存在、已退出或被删除，或者不在应用的可见范围里 | 核对账号；检查自建应用的可见范围 | 模拟接口；真实服务器 ⚠️ 未实测 |
 | 41009 | missing userid | 网址里没有 `userid` 参数 | 检查 `&userid=` | 模拟接口；真实服务器 ⚠️ 未实测 |
 | 60020 | not allow to access from your ip | 电脑的公网 IP 不在自建应用的企业可信IP里 | 在自建应用详情页添加可信 IP | ⚠️ 未实测 |
-| 48009（未核实） | | 用通讯录同步的 Secret，从新加的可信 IP 调用 | 改用自建应用的 Secret（14.2） | ⚠️ 未实测。全局错误码里 48009 的说明是「不再允许通讯录同步助手从新增 IP 读取通讯录详情」，`user/get` 是不是返回它未核实 |
+| 48009 | ⚠️ 未核实 | 用通讯录同步的 Secret，从新加的可信 IP 调用 | 改用自建应用的 Secret（14.2） | ⚠️ 未实测，错误码来自官方全局错误码 |
 
-最后一行：「读取成员」文档写的是这个接口对新 IP「停用」，没有写返回哪个错误码；全局错误码里有 48009 专门说这件事（第 26 章的错误码表也列了它）。「通讯录同步接口调整」另一处又写「不再返回 ID 以外的信息」，所以也可能是调用成功但只有账号和部门。遇到这种情况先看原始 JSON。
+最后一行：「读取成员」文档写的是这个接口对新 IP「停用」，没有写返回哪个错误码。官方全局错误码里 48009 的说明是「API 接口无权限调用，为保障企业数据安全，不再允许通讯录同步助手从新增 IP 读取通讯录详情」，说的就是这种情况，所以表里按 48009 写（第 26、27 章的错误码表也是这样写的）。真实服务器返回的 errmsg 原文未实测。
 
 真实服务器的报错是用假企业 ID、假 access_token 用 curl 实测的；带 ⚠️ 的需要真实企业才能触发。
 
@@ -608,7 +608,7 @@ var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
 var userIds = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct().ToList();
 
-// 状态值 → 中文，和 14.4 的表一致
+// 状态值 → 中文，和 14.3 的表一致
 var names = new Dictionary<int, string> { [1] = "已激活", [2] = "已禁用", [4] = "未激活", [5] = "退出企业" };
 var count = new Dictionary<int, int>();
 var notActive = new List<string>();

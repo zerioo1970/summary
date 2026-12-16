@@ -124,7 +124,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 通讯录同步或自建应用的 Secret 都可以，见 15.3
+string secret = "通讯录同步的Secret";     // 这个接口不在通讯录同步的停用名单里，新 IP 能否调用未实机验证，见 15.3
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
@@ -418,7 +418,7 @@ string[] raw = { "138 0000 0003", "138-0000-0004", "+86 13800000005", "861380000
 
 foreach (var m in raw)
 {
-    // ① 只留数字；11 位以上且以 86 开头的，去掉 86
+    // ① 只留数字；13 位且以 86 开头的，去掉 86
     string digits = new string(m.Where(char.IsDigit).ToArray());
     if (digits.Length == 13 && digits.StartsWith("86"))
         digits = digits[2..];

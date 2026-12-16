@@ -23,7 +23,7 @@ toDelete.Insert(249, "nobody");
 Console.Write($"将删除 {toDelete.Count} 个账号，输入 y 确认：");
 if (Console.ReadLine()?.Trim().ToLower() != "y") { Console.WriteLine("已取消，没有删除任何人。"); return; }
 
-// ③ 逐批删除；失败就 break，后面的批次不再提交
+// ③ 逐批删除；失败就 return，后面的批次不再提交
 var batches = toDelete.Chunk(200).ToList();
 int deleted = 0;
 for (int i = 0; i < batches.Count; i++)
