@@ -442,13 +442,37 @@ if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); r
 Console.WriteLine($"消息已发出，提醒了 {ownerId}");
 ```
 
-实测情况：
+还没做第 9 章、库里没有 `dbo.WeComAppChat` 的话，先在 SSMS 里对 `WeComDemo` 库执行下面的脚本（⚠ SSMS 界面操作未实机验证）：
 
-| 部分 | 怎样实测 | 结果 |
-|---|---|---|
-| 编译 | 沙箱里 `dotnet build` | 通过 |
-| 读数据库 | ⚠ 沙箱里没有 SQL Server，未实机验证 | 连不上时程序等待一段时间后抛出 `SqlException` 退出（沙箱实测） |
-| 发消息 | 用 sed 把查库那几行换成 `ownerId = "zhangsan"`，连模拟接口 | 输出 `消息已发出，提醒了 zhangsan`，请求体里是 `"mentioned_list":["zhangsan"]` |
+```sql
+-- 第 9 章的群表和本书示例企业的两个群（已经按第 9 章建过表、存过数据的，不用执行）
+CREATE TABLE dbo.WeComAppChat (
+    ChatId     VARCHAR(32)   NOT NULL PRIMARY KEY,
+    ChatName   NVARCHAR(50)  NOT NULL,
+    OwnerId    VARCHAR(64)   NOT NULL,
+    Purpose    NVARCHAR(100) NULL,
+    CreateTime DATETIME2     NOT NULL DEFAULT SYSDATETIME(),
+    IsActive   BIT           NOT NULL DEFAULT 1
+);
+
+INSERT INTO dbo.WeComAppChat (ChatId, ChatName, OwnerId, Purpose) VALUES
+('proj2026', N'2026年超声项目群', 'zhangsan', N'超声项目通知'),
+('notice01', N'销售部通知群', 'wangwu', N'销售部日常通知');
+```
+
+运行结果（沙箱里的 SQL Server 2022 + 模拟接口实测，执行了上面的脚本）：
+
+```
+消息已发出，提醒了 zhangsan
+```
+
+模拟接口收到的请求体（`SHOWMOCK=1` 实测），从库里读出的 `zhangsan` 进了 `mentioned_list`：
+
+```
+{"chatid":"proj2026","msgtype":"text","text":{"content":"本周项目周报还没有提交，请负责人今天处理。","mentioned_list":["zhangsan"]}}
+```
+
+⚠ 真实企业的成功输出未实机验证。
 
 本书的示例数据里，第 9 章建群时 proj2026 的群主是 zhangsan。如果第 16 章换过群主，记得数据库里的 OwnerId 也要同步改，否则 @ 的就是原来的群主。
 

@@ -337,19 +337,7 @@ news 的 articles 数组放 1–8 条图文，图片只传网址，要公网能�
 建表脚本（在 SSMS 里对 `WeComDemo` 库执行）：
 
 ```sql
-CREATE TABLE dbo.CompanyNews (
-    NewsId      INT IDENTITY(1,1) PRIMARY KEY,
-    Title       NVARCHAR(40)   NOT NULL,   -- 40 个汉字约 120 字节，不超过 128 字节
-    Summary     NVARCHAR(150)  NOT NULL,   -- 150 个汉字约 450 字节，不超过 512 字节
-    Url         NVARCHAR(500)  NOT NULL,
-    PicUrl      NVARCHAR(500)  NOT NULL,
-    PublishTime DATETIME2      NOT NULL DEFAULT SYSDATETIME()
-);
-
-INSERT INTO dbo.CompanyNews (Title, Summary, Url, PicUrl, PublishTime) VALUES
-(N'超声项目一期顺利验收', N'客户对设备性能和培训服务给予了高度评价。', N'https://work.weixin.qq.com/', N'https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png', '2026-12-14'),
-(N'华东区 12 月销售额创新高', N'同比增长 35%，感谢各位同事。', N'https://work.weixin.qq.com/', N'https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png', '2026-12-15'),
-(N'2027 年春节放假安排', N'1 月 28 日至 2 月 4 日放假，共 8 天。', N'https://work.weixin.qq.com/', N'https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png', '2026-12-16');
+{{code/ch23/sql/01-company-news.sql}}
 ```
 
 项目要先装两个 NuGet 包（第 9 章 9.3 节讲过）：
@@ -363,15 +351,19 @@ PS D:\wecom-chat\Ch23Demo> dotnet add package System.Security.Cryptography.Pkcs 
 {{code/ch23/Answer1-LatestNews/Program.cs}}
 ```
 
-实测情况：
+运行结果（沙箱里的 SQL Server 2022 + 模拟接口实测，先执行了上面的建表脚本）：
 
-| 部分 | 怎样实测 | 结果 |
-|---|---|---|
-| 编译 | 沙箱里编译 | 通过 |
-| 建表和读数据库 | ⚠ 沙箱里没有 SQL Server，未实机验证 | |
-| 发消息 | 用 sed 把读库换成手工加一条 JsonObject，连模拟接口 | 输出 `图文消息已发出，共 1 条`，请求体里 articles 是 `[{"title":…,"description":…,"url":…,"picurl":…}]` |
+```
+图文消息已发出，共 3 条
+```
 
-按上面的 3 行数据，在真实环境里应输出「共 3 条」，顺序是 12 月 16 日、15 日、14 日（⚠ 未实机验证）。表里 `Title` 定成 `NVARCHAR(40)`，是在数据库这一层就防住标题超过 128 字节被截断。
+模拟接口收到的请求体（`SHOWMOCK=1` 实测）。`JsonArray` 放进匿名对象后同样按 json 设置序列化，中文原样；顺序是 12 月 16 日、15 日、14 日，最新的在最前面：
+
+```
+{"chatid":"proj2026","msgtype":"news","news":{"articles":[{"title":"2027 年春节放假安排","description":"1 月 28 日至 2 月 4 日放假，共 8 天。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"},{"title":"华东区 12 月销售额创新高","description":"同比增长 35%，感谢各位同事。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"},{"title":"超声项目一期顺利验收","description":"客户对设备性能和培训服务给予了高度评价。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"}]}}
+```
+
+⚠ 真实企业的成功输出和手机上的显示效果未实机验证。表里 `Title` 定成 `NVARCHAR(40)`，是在数据库这一层就防住标题超过 128 字节被截断。
 
 ### 练习 2 参考答案
 

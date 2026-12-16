@@ -492,15 +492,19 @@ if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); r
 Console.WriteLine($"图文消息已发出，共 {articles.Count} 条");
 ```
 
-实测情况：
+运行结果（沙箱里的 SQL Server 2022 + 模拟接口实测，先执行了上面的建表脚本）：
 
-| 部分 | 怎样实测 | 结果 |
-|---|---|---|
-| 编译 | 沙箱里编译 | 通过 |
-| 建表和读数据库 | ⚠ 沙箱里没有 SQL Server，未实机验证 | |
-| 发消息 | 用 sed 把读库换成手工加一条 JsonObject，连模拟接口 | 输出 `图文消息已发出，共 1 条`，请求体里 articles 是 `[{"title":…,"description":…,"url":…,"picurl":…}]` |
+```
+图文消息已发出，共 3 条
+```
 
-按上面的 3 行数据，在真实环境里应输出「共 3 条」，顺序是 12 月 16 日、15 日、14 日（⚠ 未实机验证）。表里 `Title` 定成 `NVARCHAR(40)`，是在数据库这一层就防住标题超过 128 字节被截断。
+模拟接口收到的请求体（`SHOWMOCK=1` 实测）。`JsonArray` 放进匿名对象后同样按 json 设置序列化，中文原样；顺序是 12 月 16 日、15 日、14 日，最新的在最前面：
+
+```
+{"chatid":"proj2026","msgtype":"news","news":{"articles":[{"title":"2027 年春节放假安排","description":"1 月 28 日至 2 月 4 日放假，共 8 天。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"},{"title":"华东区 12 月销售额创新高","description":"同比增长 35%，感谢各位同事。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"},{"title":"超声项目一期顺利验收","description":"客户对设备性能和培训服务给予了高度评价。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"}]}}
+```
+
+⚠ 真实企业的成功输出和手机上的显示效果未实机验证。表里 `Title` 定成 `NVARCHAR(40)`，是在数据库这一层就防住标题超过 128 字节被截断。
 
 ### 练习 2 参考答案
 
