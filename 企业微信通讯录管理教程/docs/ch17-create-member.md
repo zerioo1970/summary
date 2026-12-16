@@ -364,6 +364,7 @@ zhouba 在 1 个部门里：部门 99
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
+| 返回 40033「不合法的请求字符」 | .NET 默认把中文写成 `\uXXXX`（第 8 章），全局错误码说 40033 是请求里含有 `\uxxxx` 格式的字符（⚠️ 本书没有在真实企业实测到） | 发送时传序列化选项，让中文原样发出：`await http.PostAsJsonAsync(url, body, new JsonSerializerOptions(JsonSerializerDefaults.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping })`，文件开头加 `using System.Text.Encodings.Web;` 和 `using System.Text.Json;`（已实测这样发出的是 `{"name":"李四"}`） |
 | 后台多了一个莫名其妙的部门 | 新增成员时部门 ID 写错，企业微信自动新建了部门（17.6 改坏 3） | 部门 ID 从接口取；检查返回里的 `created_department_list` |
 | 新成员在「其他（待设置部门）」里 | 请求体里没写 `department` | 一定写 `department` |
 | 测试成员收到了邀请短信 | `to_invite` 默认是 true | 测试时写 `to_invite = false` |
