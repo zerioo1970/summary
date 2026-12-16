@@ -20,7 +20,7 @@
 Content-Type: multipart/form-data;
     boundary=----WeComBoundary8df5bb770e772a6
 Content-Length: 775</div>
-    <div class="ex"><b>请求头</b>：告诉服务器「请求体分成几部分，用这条分隔线隔开」。<br/>type 在地址上，不在请求体里。<br/>C#：<span class="mono">new MultipartFormDataContent(boundary)</span></div>
+    <div class="ex"><b>请求头</b>：告诉服务器「请求体是 multipart 格式，各部分用这条分隔线隔开」。<br/>type 在地址上，不在请求体里。<br/>C#：<span class="mono">new MultipartFormDataContent(boundary)</span></div>
 
     <div class="raw b">------WeComBoundary8df5bb770e772a6</div>
     <div class="ex"><b>分隔线</b>：两个减号 + boundary，表示一部分开始</div>

@@ -54,7 +54,7 @@ markdown 消息可以有标题、加粗、引用、链接，还能把字标成�
 |---|---|
 | 一两句话的提醒 | 文本消息（第 19 章）就够了 |
 | 内容是一张单据，整条消息都要能点 | 文本卡片（第 22 章），整张卡片可以点 |
-| 要放表格、图片 | markdown 子集不支持。图片用第 25 章，表格可以放在 mpnews 正文里（第 28 章） |
+| 要放表格、图片 | markdown 子集不支持。图片用第 25 章，表格可以试着放在 mpnews 的 HTML 正文里（第 28 章，⚠ 显示效果未实机验证） |
 | 有员工用微信插件接收消息 | 官方说微信插件不支持展示 markdown，改用文本消息或文本卡片 |
 
 ## 21.2 接口原始格式
@@ -99,7 +99,7 @@ POST https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=ACCESS_TOKEN
 
 ### 代码
 
-新建项目 `Ch21Demo`，`Program.cs` 整个替换成：
+在 `D:\wecom-chat` 里新建项目 `Ch21Demo`（`dotnet new console -n Ch21Demo`，再 `cd Ch21Demo`），`Program.cs` 整个替换成：
 
 ```csharp
 // Ch21Demo\Program.cs（第 1 步：发一条价格调整通知）
@@ -175,7 +175,7 @@ markdown 消息已发出
 
 ### 为什么用原始字符串字面量
 
-markdown 里双引号很多（每个 `<font color="…">` 有两个）。三种写法对比：
+markdown 里双引号很多（每个 `<font color="…">` 有两个）。下图是同一个 font 标签在 C# 普通字符串、C# 原始字符串和最后发出去的 JSON 里的样子；图下的表再加上你在 WebForm 里常用的逐字字符串 `@"..."` 一起对比：
 
 ![同一个 font 标签，在三个地方的样子](images/ch21-03-双引号的三种样子.png)
 
@@ -211,7 +211,7 @@ string content = $"""
 | `<font color="warning">13500 元</font>` | 橙红色。颜色只能是 `info`、`comment`、`warning` 三个词之一 |
 | `[价格政策说明](https://work.weixin.qq.com/)` | 链接。示例用的是官方文档里的地址，换成你自己的页面 |
 | `ReplaceLineEndings("\n")` | 和第 19 章一样，把 Windows 的 `\r\n` 换成 `\n` |
-| `GetByteCount(content)` | 303 字节。正文只有约 70 个汉字，标记符号占了不少 |
+| `GetByteCount(content)` | 303 字节。其中汉字和中文标点 54 个，占 162 字节；其余 141 字节是数字、空格、换行和标记符号 |
 | `msgtype = "markdown"` + `markdown = new { content }` | 两处都要改。只改一处的后果见 21.5 改坏 3 |
 
 ### 三种颜色怎样选
@@ -285,7 +285,7 @@ content = new string('好', 700) + content.ReplaceLineEndings("\n");
 {"errcode":40035,"errmsg":"invalid parameter, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=40035"}
 ```
 
-服务器按 msgtype 去找 `markdown` 字段，没找到。从第 19 章的代码复制过来改时，最容易漏改这一处。模拟接口返回 40035（不合法的参数）；⚠ 真实服务器返回哪个错误码未实测。
+模拟接口按 msgtype 去找 `markdown` 字段，没找到，就报参数错误。从第 19 章的代码复制过来改时，最容易漏改这一处。模拟接口返回 40035（不合法的参数）；⚠ 真实服务器返回哪个错误码未实测。
 
 ## 21.6 出错了怎么办
 

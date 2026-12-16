@@ -110,7 +110,7 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@m
 
 ### 代码
 
-新建项目 `Ch20Demo`（`dotnet new console -n Ch20Demo`），`Program.cs` 整个替换成：
+在 `D:\wecom-chat` 里新建项目 `Ch20Demo`（`dotnet new console -n Ch20Demo`，再 `cd Ch20Demo`，和第 19 章 19.4 节一样），`Program.cs` 整个替换成：
 
 ```csharp
 // Ch20Demo\Program.cs（第 1 步：@ 一个人）
@@ -179,7 +179,7 @@ PS D:\wecom-chat\Ch20Demo> dotnet run
         content = "<@lisi> 请今天下班前把客户报价单发到群里。",
 ```
 
-运行结果（模拟接口实测）和上面一样是「消息已发出」。模拟接口收到的 content 是：
+运行结果（模拟接口实测）仍是「消息已发出，提醒了 lisi」，因为最后一行的提示文字是写死的。模拟接口收到的 content 是：
 
 ```
 "content":"<@lisi> 请今天下班前把客户报价单发到群里。"
@@ -310,7 +310,7 @@ C# 照样编译通过，JSON 变成 `"mentioned_list":"lisi"`。模拟接口返�
 | 邮件 | 群消息 |
 |---|---|
 | 邮件发到一个邮件组，组里每个人都收到 | 消息发到群里，群成员都看到 |
-| 正文里写「@李四」，只是几个字，Outlook 不会特别提醒他 | 正文里只写「李四」两个字，不会触发提醒 |
+| 正文里只打「李四」两个字，Outlook 不会特别提醒他 | 正文里只写「李四」两个字，不会触发提醒 |
 | 把李四放进收件人，他的收件箱会标出来 | 把 `lisi` 放进 `mentioned_list`，他的会话列表有 @ 提示 |
 | 收件人要填邮箱地址，不是姓名 | `mentioned_list` 要填账号，不是姓名 |
 
