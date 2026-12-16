@@ -122,6 +122,8 @@ MOCK_VISIBLE=party=1 tools/run.sh code/ch03/...           # 换可见范围
 REAL=1 tools/run.sh code/ch08/Step1-SendToOne             # 连真实服务器（会在 gettoken 报 40013）
 ```
 
+**`/tmp` 在两次工具调用之间不保留**：要留到下一步的文件放在你的工作目录或 `/projects/sandbox/.tools/work/` 下。
+
 同时有几个人在跑时，用 `PORT=180NN`（NN 用你负责的第一个章号）避免端口冲突。
 
 - 成功路径用模拟接口实测，正文写「模拟接口实测」，并注明「⚠ 真实企业的成功输出未实机验证」。
