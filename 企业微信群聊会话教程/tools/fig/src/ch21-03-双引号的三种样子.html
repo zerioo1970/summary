@@ -21,9 +21,9 @@
     </div>
   </div>
   <div class="box req">
-    <h3>C. PostAsJsonAsync 发出去的 JSON（模拟接口实测收到的原文）</h3>
-    <div class="c">\u65B0\u4EF7\uFF1A<span class="e">\u003C</span>font color=<span class="e">\u0022</span>warning<span class="e">\u0022</span><span class="e">\u003E</span>13500 \u5143<span class="e">\u003C</span>/font<span class="e">\u003E</span></div>
-    <div class="lab">System.Text.Json 默认把中文和 &lt; &gt; " 都写成 \uXXXX。按 JSON 标准，服务器解析后得到的还是 B 里的文字（第 5 章 5.4 节）。你不用处理它，只在看日志时知道是怎么回事。</div>
+    <h3>C. PostAsJsonAsync 用 json 设置发出去的 JSON（模拟接口实测收到的原文）</h3>
+    <div class="c">"新价：&lt;font color=<span class="e">\"</span>warning<span class="e">\"</span>&gt;13500 元&lt;/font&gt;"</div>
+    <div class="lab">中文和 &lt; &gt; 原样发出（第 5 章 5.4 节的 json 设置）。双引号在 JSON 字符串里必须写成 \"，这是 JSON 的规则，序列化时自动加，服务器解析后得到的就是 B 里的文字。</div>
   </div>
 </div>
 </body></html>

@@ -124,7 +124,7 @@ PS D:\wecom-chat\Ch08Demo> dotnet run
 模拟接口收到的请求体：
 
 ```
-{"name":"2027\u5E74\u5F69\u8D85\u65B0\u54C1\u9879\u76EE\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"],"chatid":"proj2027001"}
+{"name":"2027年彩超新品项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"],"chatid":"proj2027001"}
 ```
 
 ⚠ 真实企业的成功输出未实机验证。

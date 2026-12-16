@@ -173,10 +173,10 @@ PS D:\wecom-chat\Ch07Demo> dotnet run
 模拟接口收到的请求（用 `SHOWMOCK=1` 看到的）：
 
 ```
-POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2026\u5E74\u8D85\u58F0\u9879\u76EE\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
+POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2026年超声项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
 ```
 
-群名变成了 `\uXXXX`，这是 .NET 默认的写法，服务器能正确识别，第 5 章 5.4 讲过。
+群名是原样的中文：`PostAsJsonAsync` 传了第三个参数 `json`，不转成 `\uXXXX`（第 5 章 5.4 节）。
 
 ⚠ `wrMockChat000001` 是模拟接口生成的。真实服务器生成的 chatid 长什么样，未实机验证；真实企业的成功输出也未实机验证。
 
@@ -184,6 +184,7 @@ POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 
 | 代码 | 作用 |
 |---|---|
+| `var json = …` 和 `PostAsJsonAsync(…, json)` | 请求体里的中文原样发出，不转成 `\uXXXX`，第 5 章 5.4 节讲过。本书每个发请求体的程序都带这一行 |
 | `$"appchat/create?access_token={token}"` | access_token 放在地址里，和第 5 章一样。`BaseAddress` 已经有 `https://qyapi.weixin.qq.com/cgi-bin/`，这里只写后半段 |
 | `new { name = …, owner = …, userlist = … }` | 匿名对象，属性名就是 JSON 字段名，要和文档**完全一样**（全小写）。写成 `userList` 服务器会当成没传（第 5 章 5.5） |
 | `userlist = new[] { "zhangsan", … }` | C# 数组序列化成 JSON 数组 `["zhangsan",…]`。不能写成一个逗号分隔的字符串 |

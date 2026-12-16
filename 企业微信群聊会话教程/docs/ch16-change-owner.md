@@ -574,10 +574,10 @@ Console.WriteLine("通知已发到群里");
 
 ```
 POST /cgi-bin/appchat/update?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"chatid":"proj2026","owner":"wangwu"}
-POST /cgi-bin/appchat/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"chatid":"proj2026","msgtype":"text","text":{"content":"\u672C\u7FA4\u7FA4\u4E3B\u5DF2\u53D8\u66F4\u4E3A\u738B\u4E94\uFF0C\u7FA4\u7BA1\u7406\u4E8B\u5B9C\u8BF7\u8054\u7CFB\u738B\u4E94\u3002"}}
+POST /cgi-bin/appchat/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"chatid":"proj2026","msgtype":"text","text":{"content":"本群群主已变更为王五，群管理事宜请联系王五。"}}
 ```
 
-消息内容的中文被转成了 `\uXXXX`，服务器能正确识别（第 5 章 5.4 节）。⚠ 群里实际显示效果未实机验证。
+消息内容是原样的中文（程序用了 json 设置，第 5 章 5.4 节）。⚠ 群里实际显示效果未实机验证。
 
 把 `msgtype = "text"` 故意写成 `"txt"`，看发送失败时的输出（模拟接口实测，errmsg 后半截略）：
 

@@ -258,10 +258,10 @@ PS D:\wecom-chat\Ch27Demo> dotnet run
 ② 视频已发到 proj2026（2026年超声项目群）
 ```
 
-模拟接口收到的发送请求体（中文被转成了 `\uXXXX`，原因见第 5 章 5.4 节，服务器能正确识别）：
+模拟接口收到的发送请求体（`SHOWMOCK=1` 实测，中文原样发出，第 5 章 5.4 节）：
 
 ```
-{"chatid":"proj2026","msgtype":"video","video":{"media_id":"MOCK_MEDIA_0001_3a8asd892asd8asd","title":"US-2026 \u8D85\u58F0\u63A2\u5934\u64CD\u4F5C\u6F14\u793A","description":"\u65B0\u54C1\u57F9\u8BAD\u7B2C 1 \u8BB2\uFF0C\u8BF7\u5728\u5468\u4E94\u524D\u770B\u5B8C"}}
+{"chatid":"proj2026","msgtype":"video","video":{"media_id":"MOCK_MEDIA_0001_3a8asd892asd8asd","title":"US-2026 超声探头操作演示","description":"新品培训第 1 讲，请在周五前看完"}}
 ```
 
 ⚠ 真实企业的成功输出未实机验证，media_id 是一长串随机字符。

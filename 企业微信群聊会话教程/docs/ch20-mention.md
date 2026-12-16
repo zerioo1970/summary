@@ -145,7 +145,7 @@ PS D:\wecom-chat\Ch20Demo> dotnet run
 消息已发出，提醒了 lisi
 ```
 
-模拟接口收到的请求体（中文换回来了，原因见第 5 章 5.4 节）：
+模拟接口收到的请求体（`SHOWMOCK=1` 实测，中文原样发出，第 5 章 5.4 节）：
 
 ```json
 {"chatid":"proj2026","msgtype":"text","text":{"content":"请今天下班前把客户报价单发到群里。","mentioned_list":["lisi"]}}
@@ -172,10 +172,10 @@ PS D:\wecom-chat\Ch20Demo> dotnet run
 运行结果（模拟接口实测）和上面一样是「消息已发出」。模拟接口收到的 content 是：
 
 ```
-"content":"\u003C@lisi\u003E \u8BF7\u4ECA\u5929…"
+"content":"<@lisi> 请今天下班前把客户报价单发到群里。"
 ```
 
-`<` 和 `>` 被写成了 `\u003C` 和 `\u003E`。这是 `System.Text.Json` 的默认做法：为了防止 JSON 被嵌进网页时出问题，它把 `<`、`>`、`&`、`'` 这些字符也转成 `\uXXXX`。按 JSON 标准，`\u003C` 和 `<` 是同一个字符，服务器解析后得到的仍然是 `<@lisi>`（和第 5 章 5.4 节说的中文 `\uXXXX` 是同一回事）。⚠ 真实服务器对它的处理未实机验证。
+`<@lisi>` 原样发了出去。`System.Text.Json` 的默认设置会把 `<`、`>` 写成 `\u003C`、`\u003E`，本书的程序传了 json 设置，所以不会（第 5 章 5.4 节）。⚠ 真实服务器对 `<@userid>` 的处理未实机验证。
 
 两种写法同时用（正文里写 `<@lisi>`，`mentioned_list` 里也放 `lisi`）会不会 @ 两次，⚠ 未实机验证。本书建议一条消息只用一种写法。
 
@@ -312,7 +312,7 @@ C# 照样编译通过，JSON 变成 `"mentioned_list":"lisi"`。模拟接口返�
 | @ 了没反应，接口返回 0 | 对方不在这个群里 | 发前用 `appchat/get` 检查 |
 | 正文显示 `<@lisi>` 原文 | 对方客户端版本低于 5.0.6（⚠ 未实机验证） | 用 `mentioned_list` |
 | 每条都 @all，大家不看了 | 提醒太多 | @all 只用于全员必须知道的事 |
-| 请求体里看到 `\u003C` | `System.Text.Json` 默认把 `<` `>` 转义 | 不用处理，JSON 里两种写法等价 |
+| 请求体里看到 `\u003C@lisi\u003E` | `PostAsJsonAsync` 没传 json 设置，默认设置把 `<` `>` 转义了 | 传第三个参数 json（第 5 章 5.4 节） |
 
 ## 🎯 动手练习
 

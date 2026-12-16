@@ -113,7 +113,7 @@ PS D:\wecom-chat\Ch21Demo> dotnet run
 markdown 消息已发出
 ```
 
-模拟接口收到的请求体（中文、`<`、`>`、`"` 换回原样，方便阅读）：
+模拟接口收到的请求体（`SHOWMOCK=1` 实测）。中文、`<`、`>` 都是原样的（json 设置，第 5 章 5.4 节）；双引号在 JSON 字符串里必须写成 `\"`，这是 JSON 本身的规则：
 
 ```json
 {"chatid":"proj2026","msgtype":"markdown","markdown":{"content":"## 价格调整通知\n**自 2027 年 1 月 1 日起执行**\n> 产品：超声探头 L12-5\n> 原价：12800 元\n> 新价：<font color=\"warning\">13500 元</font>\n> 原因：<font color=\"comment\">原材料涨价</font>\n已签合同按原价执行，详见 [价格政策说明](https://work.weixin.qq.com/)"}}

@@ -137,8 +137,8 @@ PS D:\wecom-chat\Ch10Demo> dotnet run
 
 ```
 GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E8%87%AA%E5%BB%BA%E5%BA%94%E7%94%A8%E7%9A%84Secret 
-POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2027\u5E74\u5F69\u8D85\u65B0\u54C1\u9879\u76EE\u7FA4","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"],"chatid":"proj2027001"}
-POST /cgi-bin/appchat/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"chatid":"proj2027001","msgtype":"text","text":{"content":"\u5927\u5BB6\u597D\uFF0C\u300C2027\u5E74\u5F69\u8D85\u65B0\u54C1\u9879\u76EE\u7FA4\u300D\u5DF2\u5EFA\u597D\uFF0C\u9879\u76EE\u901A\u77E5\u4F1A\u53D1\u5728\u8FD9\u91CC\u3002"}}
+POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2027年彩超新品项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"],"chatid":"proj2027001"}
+POST /cgi-bin/appchat/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"chatid":"proj2027001","msgtype":"text","text":{"content":"大家好，「2027年彩超新品项目群」已建好，项目通知会发在这里。"}}
 ```
 
 同一个 access_token 用了两次。token 有效期 7200 秒（第 4 章），一个程序里的几次调用共用一个就行，不用每次重新取。

@@ -172,10 +172,10 @@ PS D:\wecom-chat\Ch28Demo> dotnet run
 ② mpnews 图文已发到 proj2026（2026年超声项目群）
 ```
 
-模拟接口收到的发送请求体（节选，中间省略）：
+模拟接口收到的发送请求体（`SHOWMOCK=1` 实测，节选，中间省略）：
 
 ```
-{"chatid":"proj2026","msgtype":"mpnews","mpnews":{"articles":[{"title":"\u8D85\u58F0...","thumb_media_id":"MOCK_MEDIA_0001_3a8asd892asd8asd","author":"\u9879\u76EE...","content":"\u003Cp\u003E\u5404\u4F4D\u540C\u4E8B\uFF1A\u003C/p\u003E\n\u003Cp\u003E2026 ...","digest":"..."}]}}
+{"chatid":"proj2026","msgtype":"mpnews","mpnews":{"articles":[{"title":"超声项目一期顺利验收","thumb_media_id":"MOCK_MEDIA_0001_3a8asd892asd8asd","author":"项目办公室","content":"<p>各位同事：</p>\n<p>2026 年超声项目一期已于 4 月 10 日通过客户验收，……</p>\n……<p>项目办公室</p>","digest":"一期验收通过，4 月 20 日二期启动"}]}}
 ```
 
 ⚠ 真实企业的成功输出未实机验证。
@@ -195,7 +195,7 @@ PS D:\wecom-chat\Ch28Demo> dotnet run
 | `string content = """ … """;` | C# 11 起的原始字符串字面量（raw string literal）。里面的双引号、换行都原样保留，不用写 `\"`、`\n`。结尾 `"""` 前面的缩进会从每一行去掉 |
 | `content,` | 等于 `content = content,`，匿名对象用变量名当属性名 |
 | `articles = new[] { new { … } }` | 数组里只有一个匿名对象，就是一篇文章。要发几篇，就在 `new[] { }` 里写几个 `new { … }`，字段必须一样（第 23 章讲过） |
-| 请求体里的 `\u003Cp\u003E` | `<p>` 被转成了 `\u003C`、`\u003E`。.NET 的 JSON 默认把 `<`、`>`、`"`、`&` 这些在网页里有特殊意思的字符也转成 `\uXXXX`，和中文一样（第 5 章 5.4 节）。JSON 解析后还是 `<p>`，服务器收到的正文不变 |
+| 请求体里的 `<p>` 和换行 | 用了 json 设置，`<p>` 原样发出（默认设置会写成 `\u003Cp\u003E`，第 5 章 5.4 节）。正文里的换行在 JSON 里写成 `\n`，这是 JSON 本身的规则 |
 
 ## 28.5 第 2 步：正文从 HTML 文件读
 
@@ -326,7 +326,7 @@ news 和 mpnews 的区别，很像 WebForm 页面里显示一篇文章的两种�
 | 正文用 `content.Length` 判断长度，还是被拒 | 限制按字节算，中文一个字 3 个字节 | 用 `Encoding.UTF8.GetByteCount` |
 | 正文在 C# 里写成普通字符串，满屏 `\"` | HTML 里双引号很多 | 用原始字符串 `"""`，或者像第 2 步一样放进文件 |
 | 同一篇通知发到 5 个群，阅读数分成了 5 份 | 每次发送 mpnews 都是一篇新文章 | 要合并统计就自己记录；或者正文放网站用 news |
-| 打印请求体看到 `\u003Cp\u003E`，以为 HTML 坏了 | .NET 默认把 `<`、`>` 转义 | 不用处理，服务器解析 JSON 后是原样的 `<p>` |
+| 请求体里看到 `\u003Cp\u003E` | `PostAsJsonAsync` 没传 json 设置，默认设置把 `<`、`>` 转义了 | 传第三个参数 json（第 5 章 5.4 节） |
 
 ## 🎯 动手练习
 

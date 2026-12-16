@@ -114,7 +114,7 @@ PS D:\wecom-chat\Ch22Demo> dotnet run
 文本卡片已发出
 ```
 
-模拟接口收到的请求体（`\uXXXX` 换回原字符，方便阅读）：
+模拟接口收到的请求体（`SHOWMOCK=1` 实测，中文和 `<div>` 原样发出，第 5 章 5.4 节）：
 
 ```json
 {"chatid":"proj2026","msgtype":"textcard","textcard":{"title":"报价单审批通过","description":"<div class=\"gray\">2026年12月16日</div><div class=\"normal\">报价单 BJ2026120 已由王五审批通过，金额 128000 元。</div><div class=\"highlight\">请在 3 天内把报价单发给客户。</div>","url":"https://erp.example.com/quote/view.aspx?no=BJ2026120","btntxt":"查看"}}
@@ -317,7 +317,7 @@ https://erp.example.com/quote/view.aspx?no=BJ2026120&customer=%E5%8D%8E%E4%B8%9C
 文本卡片已发出
 ```
 
-模拟接口收到的 url 是 `https://erp.example.com/quote/view.aspx?no=BJ2026120\u0026customer=%E5%8D%8E…`：`&` 被 `System.Text.Json` 写成了 `\u0026`，和第 20 章的 `\u003C` 一样，按 JSON 标准就是 `&`。⚠ 点开后网页拿到的参数未实机验证。
+模拟接口收到的 url 是 `https://erp.example.com/quote/view.aspx?no=BJ2026120&customer=%E5%8D%8E…`（`SHOWMOCK=1` 实测）：`&` 原样发出。默认设置会把它写成 `\u0026`，程序传了 json 设置，所以不会（第 5 章 5.4 节）。⚠ 点开后网页拿到的参数未实机验证。
 
 ### 练习 2 参考答案
 

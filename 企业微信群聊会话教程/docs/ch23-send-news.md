@@ -165,7 +165,7 @@ PS D:\wecom-chat\Ch23Demo> dotnet run
 图文消息已发出
 ```
 
-模拟接口收到的请求体（中文换回来了）：
+模拟接口收到的请求体（`SHOWMOCK=1` 实测）：
 
 ```json
 {"chatid":"proj2026","msgtype":"news","news":{"articles":[{"title":"超声项目一期顺利验收","description":"客户对设备性能和培训服务给予了高度评价。","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"}]}}
@@ -554,7 +554,7 @@ Console.WriteLine($"图文消息已发出，共 {articles.Count} 条");
 图文消息已发出，共 2 条
 ```
 
-模拟接口收到的请求体（中文换回来了）：
+模拟接口收到的请求体（`SHOWMOCK=1` 实测）：
 
 ```json
 {"chatid":"proj2026","msgtype":"news","news":{"articles":[{"title":"超声项目一期顺利验收","url":"https://work.weixin.qq.com/","picurl":"https://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png"},{"title":"2027 年春节放假安排","url":"https://work.weixin.qq.com/"}]}}
