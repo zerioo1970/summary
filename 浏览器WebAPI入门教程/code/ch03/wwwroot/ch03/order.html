@@ -1,0 +1,26 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch03\order.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 3 章 脚本运行顺序</title>
+  <script src="order-defer.js" defer></script>
+  <script type="module" src="order-module.js"></script>
+  <script>
+    console.log('① head 里的普通脚本，h1 =', document.querySelector('h1'));
+
+    document.addEventListener('DOMContentLoaded', function () {
+      console.log('⑤ DOMContentLoaded：DOM 建好了');
+    });
+    window.addEventListener('load', function () {
+      console.log('⑥ load：图片等资源也加载完了');
+    });
+  </script>
+</head>
+<body>
+  <h1>产品价格</h1>
+  <script>
+    console.log('② body 最后的普通脚本，h1 =', document.querySelector('h1'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch02\answers\orders.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 2 章 练习 2：订单</title>
+</head>
+<body>
+  <h1>订单列表（打开 F12 的 Console 查看）</h1>
+
+  <script>
+    const orders = [
+      { no: 'SO-001', hospital: '市第一医院', amount: 56000 },
+      { no: 'SO-002', hospital: '妇幼保健院', amount: 3800 },
+      { no: 'SO-003', hospital: '中医院', amount: 120 },
+    ];
+
+    console.table(orders);
+    // 数组下标从 0 开始，所以第一张是 orders[0]
+    console.log('第一张订单的医院：', orders[0].hospital);
+    console.warn('订单数量：', orders.length);
+  </script>
+</body>
+</html>

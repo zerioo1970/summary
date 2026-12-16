@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>同一个模块被 import 多次，也只运行一次（实测）</h3>
+<div class="row">
+ <div class="col" style="flex:1">
+  <div class="box blue"><div class="title">a.js</div><div class="mono">import { count, add } from './counter.js';
+add();  // count 变成 1</div></div>
+  <div class="box blue"><div class="title">b.js</div><div class="mono">import { count, add } from './counter.js';
+add();  // count 变成 2</div></div>
+ </div>
+ <div class="arrow">都指向<br>→</div>
+ <div class="box green" style="flex:1"><div class="title">counter.js（全页面只有一份）</div><div class="mono">console.log('counter.js 运行了'); // 只打印一次
+export let count = 0;
+export function add() { count = count + 1; }</div>
+  <div class="small">浏览器按完整地址记住已经加载过的模块，第二次 import 直接用同一份。import 进来的 count 是“连着”原变量的，原变量变了，这里读到的也跟着变（但不能在 a.js 里直接给 count 赋值）。</div></div>
+</div>
+<div class="note">实测输出：counter.js 运行了 → a.js 看到 count = 1 → b.js 看到 count = 2。所以 api.js、storage.js 可以被很多页面脚本 import，不会重复运行。</div>
+</body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.t { font-family: "Noto Sans SC", monospace; font-size: 13.5px; line-height: 1.85; white-space: pre; }
+.me { background:#fef3e2; border:2px solid #e37400; border-radius:4px; padding:0 3px; }
+.up { color:#1a73e8; font-weight:bold; } .sib { color:#188038; font-weight:bold; } .down { color:#8430ce; font-weight:bold; }</style></head><body>
+<h3>在元素树上移动：往上、往旁边、往下</h3>
+<div class="row">
+ <div class="box" style="flex:1.3"><div class="title">从「李总监」这一行的「上移」按钮出发</div><div class="t">tbody#rows                     <span class="down">↓ children：3 个 tr</span>
+├─ tr（张经理）                <span class="sib">↑ row.previousElementSibling</span>
+├─ tr（李总监）  = row          <span class="up">↑ btn.closest('tr')</span>
+│   ├─ td.name（李总监）        <span class="down">↓ row.querySelector('.name')</span>
+│   ├─ td …
+│   └─ td                        <span class="up">↑ btn.parentElement</span>
+│       ├─ <span class="me">button.up = btn</span>        ← 出发点
+│       │   └─ span.icon（↑）    <span class="up">点在图标上：closest('tr') 也到 row</span>
+│       └─ button.down
+└─ tr（王总）                  <span class="sib">↓ row.nextElementSibling</span></div></div>
+ <div class="col" style="flex:1">
+  <div class="box blue"><div class="title">往上</div><div class="small">parentElement：只上一级（td）<br>closest('tr')：一级级往上，直到符合的（tr）。<b>包括自己</b></div></div>
+  <div class="box green"><div class="title">往旁边（同一个上级）</div><div class="small">previousElementSibling / nextElementSibling<br>第一行往前、最后一行往后都是 null</div></div>
+  <div class="box purple"><div class="title">往下</div><div class="small">children：下一层的元素<br>querySelector：里面任意层，第一个符合的</div></div>
+  <div class="box gray"><div class="small">最常用的组合：<br>btn.closest('tr').querySelector('.name')<br>先往上找到行，再往下找到这一行的名称</div></div>
+ </div>
+</div>
+</body></html>

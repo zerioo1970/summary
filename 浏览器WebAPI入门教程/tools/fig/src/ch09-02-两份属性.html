@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>同一个输入框，存着两份 value</h3>
+<div class="row">
+ <div class="box gray" style="flex:1"><div class="title">HTML 属性（attribute）</div>
+  <div class="mono">&lt;input id="price" value="<span class="hl">3800</span>"&gt;</div>
+  <div class="small">读：getAttribute('value') → '3800'<br>页面里写的<b>初始值</b>，用户输入不会改它</div></div>
+ <div class="arrow">页面打开时<br>复制一份<br>→</div>
+ <div class="box blue" style="flex:1"><div class="title">DOM 属性（property）</div>
+  <div class="mono">input.value = '<span class="hl">4200</span>'</div>
+  <div class="small">读：input.value → '4200'<br>输入框<b>现在</b>显示的值，用户每输入一次都会变</div></div>
+</div>
+<div class="note">用户把 3800 改成 4200 以后：左边仍是 3800，右边变成 4200。读取用户输入永远用右边的 DOM 属性。</div>
+</body></html>

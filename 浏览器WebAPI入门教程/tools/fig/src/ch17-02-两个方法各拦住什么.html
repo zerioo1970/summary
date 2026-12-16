@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>一次点击之后发生的两件事：往上冒泡，以及浏览器的默认行为</h3>
+<div class="row">
+ <div class="col" style="flex:1">
+  <div class="box orange"><div class="title">① 点击「删除」按钮</div><div class="small">按钮自己的监听运行</div></div>
+  <div class="arrow">↑ 冒泡</div>
+  <div class="box"><div class="title">② tr 的监听</div><div class="small">显示详情（自己判断：点的是按钮就 return）</div></div>
+  <div class="arrow">↑ 冒泡</div>
+  <div class="box"><div class="title">③ document 的监听</div><div class="small">点其他地方 → 关闭菜单；第 16 章的事件委托也在上级</div></div>
+  <div class="arrow">↓ 所有监听都运行完</div>
+  <div class="box green"><div class="title">④ 浏览器的默认行为</div><div class="small">submit → 拼参数、跳转、页面重新加载<br>a 链接 → 跳到 href<br>（普通 button 没有默认行为）</div></div>
+ </div>
+ <div class="col" style="flex:1">
+  <div class="box red"><div class="title">event.stopPropagation()</div><div class="small">在 ① 里调用：②、③ 都收不到这次点击。<br>④ 照常发生。<br>副作用实测：菜单不再关闭，而且是在<b>别处</b>失灵，很难查</div></div>
+  <div class="box blue"><div class="title">event.preventDefault()</div><div class="small">在任何一个监听里调用：只取消 ④。<br>①②③ 照常运行，冒泡照常。<br>表单查询、链接改成 JS 处理时用它</div></div>
+  <div class="box gray"><div class="title">日常结论</div><div class="small">preventDefault 常用；<br>stopPropagation 几乎不用，<br>改成在上级监听里自己排除</div></div>
+ </div>
+</div>
+</body></html>

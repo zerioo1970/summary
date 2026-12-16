@@ -1,0 +1,12 @@
+import { launch, open, show, sleep } from '../lib.mjs';
+import fs from 'node:fs';
+const W = '/projects/sandbox/.tools/w/WebApiStudy/wwwroot/ch20';
+const src = fs.readFileSync(W + '/app.js', 'utf8');
+fs.writeFileSync(W + '/tmp2.js', src.replace("  codeBtn.disabled = true;\n", ''));
+fs.writeFileSync(W + '/tmp2.html', fs.readFileSync(W + '/index.html', 'utf8').replace('app.js', 'tmp2.js'));
+const b = await launch(); const p = await open(b, '/ch20/tmp2.html'); await sleep(200);
+await p.evaluate(() => { window.seq = []; const t0 = performance.now(); new MutationObserver(() => window.seq.push(((performance.now() - t0) / 1000).toFixed(1) + 's ' + document.querySelector('#code').textContent)).observe(document.querySelector('#code'), { childList: true }); });
+await p.click('#code'); await sleep(500); await p.click('#code'); await sleep(6000);
+show('seq', await p.evaluate(() => window.seq));
+fs.unlinkSync(W + '/tmp2.js'); fs.unlinkSync(W + '/tmp2.html');
+await b.close();

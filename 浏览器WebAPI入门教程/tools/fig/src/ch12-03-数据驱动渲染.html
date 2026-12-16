@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>数据驱动：所有操作都只改数据，页面由 render 统一生成</h3>
+<div class="row">
+ <div class="col" style="flex:1">
+  <div class="box orange"><div class="title">按钮：新增 / 删除 / 涨价 / 排序</div><div class="small">只做两件事：改 products 数组，调用 render()</div></div>
+  <div class="arrow">↓</div>
+  <div class="box blue"><div class="title">products 数组（唯一的数据来源）</div><div class="mono">[{ id: 1, name: '探头 A', price: 3800 },
+ { id: 2, name: '主机 B', price: 52000 }, …]</div></div>
+  <div class="arrow">↓ render()</div>
+  <div class="box green"><div class="title">页面（DOM）</div><div class="small">replaceChildren 整块替换表格；合计每次重新算</div></div>
+ </div>
+ <div class="box red" style="flex:0.8"><div class="title">反例：直接改页面</div><div class="small">删除时 tr.remove()，数组里还在：<br>· 合计没更新<br>· 下一次 render 时这一行“复活”<br><br>页面和数据成了两份，迟早对不上。</div></div>
+</div>
+</body></html>

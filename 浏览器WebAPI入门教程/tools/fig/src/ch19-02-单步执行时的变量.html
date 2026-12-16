@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.pane { border:1px solid #c7c7c7; border-radius:6px; background:#fff; flex:1; overflow:hidden; }
+.pane .hd { background:#f1f3f4; font-size:12.5px; padding:4px 8px; border-bottom:1px solid #ddd; }
+.ln { font-family:"Noto Sans SC", monospace; font-size:12.5px; white-space:pre; line-height:1.75; padding:0 6px; }
+.ln .n { display:inline-block; width:22px; color:#999; text-align:right; margin-right:6px; }
+.bp .n { background:#1a73e8; color:#fff; border-radius:3px; }
+.cur { background:#fff3c4; }
+.scope { font-family:"Noto Sans SC", monospace; font-size:12.5px; padding:4px 8px; line-height:1.7; border-top:1px solid #ddd; }
+.s { color:#c5221f; } .num { color:#1a0dab; } .u { color:#999; }</style></head><body>
+<h3>停在断点后按 F10：每走一行，看一次 Scope 里的变量</h3>
+<div class="row" style="gap:10px">
+ <div class="pane"><div class="hd">① 断点停在第 15 行（还没执行）</div>
+  <div class="ln"><span class="n">14</span>const goods = sumGoods();</div>
+  <div class="ln bp cur"><span class="n">15</span>const shipping = …value;</div>
+  <div class="ln"><span class="n">16</span>const pay = goods + shipping;</div>
+  <div class="ln"><span class="n">17</span>…textContent = …;</div>
+  <div class="scope">goods: <span class="num">55800</span><br>shipping: <span class="u">（还没有值）</span><br>pay: <span class="u">（还没有值）</span></div></div>
+ <div class="arrow">→<br><span style="font-size:13px">F10</span></div>
+ <div class="pane"><div class="hd">② 第 15 行执行完，停在第 16 行</div>
+  <div class="ln"><span class="n">14</span>const goods = sumGoods();</div>
+  <div class="ln bp"><span class="n">15</span>const shipping = …value;</div>
+  <div class="ln cur"><span class="n">16</span>const pay = goods + shipping;</div>
+  <div class="ln"><span class="n">17</span>…textContent = …;</div>
+  <div class="scope">goods: <span class="num">55800</span><br>shipping: <span class="s">"200"</span>  ← 带引号<br>pay: <span class="u">（还没有值）</span></div></div>
+ <div class="arrow">→<br><span style="font-size:13px">F10</span></div>
+ <div class="pane"><div class="hd">③ 停在第 17 行</div>
+  <div class="ln"><span class="n">14</span>const goods = sumGoods();</div>
+  <div class="ln bp"><span class="n">15</span>const shipping = …value;</div>
+  <div class="ln"><span class="n">16</span>const pay = goods + shipping;</div>
+  <div class="ln cur"><span class="n">17</span>…textContent = …;</div>
+  <div class="scope">goods: <span class="num">55800</span><br>shipping: <span class="s">"200"</span><br>pay: <span class="s">"55800200"</span> ← 拼接了</div></div>
+</div>
+<div class="note">这是示意图，按 Sources 面板的布局简化画出，不是开发者工具截图。蓝色行号是断点，黄色是「下一步要执行的行」。变量的值是实测结果：字符串带引号，数字不带。</div>
+</body></html>

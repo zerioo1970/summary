@@ -1,0 +1,19 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch36\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 36 章 history</title>
+  <!-- 地址可能是 /ch36/products/2，相对路径会找错文件夹，所以写以 / 开头的完整路径 -->
+  <script type="module" src="/ch36/app.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="/ch36/" data-link>首页</a> |
+    <a href="/ch36/products" data-link>产品列表</a> |
+    <a href="/ch36/about" data-link>关于</a>
+  </nav>
+  <main id="view"></main>
+  <p id="log"></p>
+</body>
+</html>

@@ -1,0 +1,45 @@
+import { launch, open, show, shot, sleep } from '../lib.mjs';
+const b = await launch();
+const V = { viewport: { width: 620, height: 300 } };
+let p = await open(b, '/ch08/', V); await sleep(200);
+await shot(p, 'ch08-01-打开页面');
+await p.click('#mark');
+show('mark', await p.evaluate(() => Array.from(document.querySelectorAll('tbody tr')).map((r) => r.dataset.code + ':' + r.className)));
+await shot(p, 'ch08-02-标出超预算');
+await p.fill('#budget', '10000'); await p.click('#mark');
+show('mark10000', await p.evaluate(() => Array.from(document.querySelectorAll('tbody tr')).map((r) => r.dataset.code + ':' + r.className)));
+await p.click('#toggleOld');
+show('hide', await p.evaluate(() => [document.querySelector('.discontinued').hidden, document.querySelector('.discontinued').outerHTML.slice(0, 60), getComputedStyle(document.querySelector('.discontinued')).display, tip.hidden]));
+await shot(p, 'ch08-03-隐藏停产');
+await p.click('#toggleOld');
+await p.click('#bigger'); await p.click('#bigger');
+show('style', await p.evaluate(() => [document.body.style.fontSize, document.body.getAttribute('style')]));
+show('exprs', await p.evaluate(() => {
+  const r = {}; const row = document.querySelector('.discontinued'); const h = document.querySelector('h1');
+  r.contains = row.classList.contains('discontinued');
+  r.styleColor = JSON.stringify(row.style.color);
+  r.computed = getComputedStyle(row).color;
+  h.style.fontSize = '30'; r.noUnit = JSON.stringify(h.style.fontSize);
+  h.style.fontSize = '30px'; r.unit = h.style.fontSize;
+  h.style['background-color'] = 'yellow'; r.dash = h.style.backgroundColor;
+  h.style.backgroundColor = ''; r.cleared = JSON.stringify(h.getAttribute('style'));
+  h.style.background-color; return r;
+}).catch((e) => e.message));
+show('exprs2', await p.evaluate(() => {
+  const r = {}; const row = document.querySelector('[data-code="P002"]');
+  row.className = 'over-budget'; r.after = row.className;
+  const row2 = document.querySelector('.discontinued'); row2.className = 'selected'; r.lost = row2.className;
+  r.bad = (() => { try { return document.querySelector('h1').style.background-color; } catch (e) { return e.name + ': ' + e.message; } })();
+  r.add2 = (() => { const h = document.querySelector('h1'); h.classList.add('a', 'b'); return h.className; })();
+  r.addSpace = (() => { try { document.querySelector('h1').classList.add('a b'); } catch (e) { return e.name + ': ' + e.message; } })();
+  r.addDot = (() => { const h = document.querySelector('h1'); h.classList.add('.c'); return [h.className, document.querySelector('h1.c')]; })();
+  // hidden 被 CSS display 覆盖
+  const s = document.createElement('style'); s.textContent = '.tip { display: block; }'; document.head.append(s);
+  r.hiddenOverride = [tip.hidden, getComputedStyle(tip).display];
+  return r;
+}));
+p = await open(b, '/ch08/answers/stock.html'); await p.click('#check');
+show('ans1', await p.evaluate(() => Array.from(document.querySelectorAll('tbody tr')).map((r) => r.className)));
+await p.click('#onlyLow'); show('ans2', await p.evaluate(() => Array.from(document.querySelectorAll('tbody tr')).map((r) => r.hidden)));
+await p.click('#onlyLow'); show('ans2b', await p.evaluate(() => Array.from(document.querySelectorAll('tbody tr')).map((r) => r.hidden)));
+await b.close();

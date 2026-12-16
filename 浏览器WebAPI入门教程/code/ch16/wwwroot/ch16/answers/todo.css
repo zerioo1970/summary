@@ -1,0 +1,3 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch16\answers\todo.css */
+li { cursor: pointer; padding: 2px 0; }
+li.done .text { text-decoration: line-through; color: #999; }

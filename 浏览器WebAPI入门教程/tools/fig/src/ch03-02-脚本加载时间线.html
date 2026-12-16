@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>四种脚本写法的时间线（横轴是时间，从左往右）</h3>
+<div class="lane"><div class="name">浏览器读 HTML、建 DOM</div><div class="track">
+ <div class="bar b-parse" style="left:0;width:24%">读 head</div>
+ <div class="bar b-parse" style="left:30%;width:62%">读 body，建出 h1 等元素</div>
+ <div class="bar b-ok" style="left:92%;width:8%">建完</div></div></div>
+<div class="lane"><div class="name">普通 &lt;script src&gt;</div><div class="track">
+ <div class="bar b-down" style="left:24%;width:3%"></div><div class="bar b-run" style="left:27%;width:3%"></div>
+ <span class="small" style="position:absolute;left:31%;top:6px">暂停建 DOM，下载并运行，<b>此时 h1 还没有</b></span></div></div>
+<div class="lane"><div class="name">defer</div><div class="track">
+ <div class="bar b-down" style="left:20%;width:18%">后台下载</div><div class="bar b-run" style="left:84%;width:8%">运行</div>
+ <span class="small" style="position:absolute;left:40%;top:6px">不暂停；DOM 建好后按书写顺序运行</span></div></div>
+<div class="lane"><div class="name">type="module"</div><div class="track">
+ <div class="bar b-down" style="left:20%;width:18%">后台下载</div><div class="bar b-run" style="left:84%;width:8%">运行</div>
+ <span class="small" style="position:absolute;left:40%;top:6px">和 defer 一样；内联写法也有效</span></div></div>
+<div class="lane"><div class="name">async</div><div class="track">
+ <div class="bar b-down" style="left:20%;width:30%">后台下载</div><div class="bar b-run" style="left:50%;width:6%">运行</div>
+ <span class="small" style="position:absolute;left:58%;top:6px">下载完<b>立刻</b>运行，可能在 DOM 建完前或后</span></div></div>
+<div class="lane"><div class="name">DOMContentLoaded</div><div class="track"><div class="bar b-ok" style="left:92%;width:8%">触发</div></div></div>
+<div class="note">灰色：浏览器在读 HTML；浅蓝：下载脚本；橙色：运行脚本；绿色：DOM 建好。普通脚本会打断建 DOM，所以它运行时看不到下面的元素。</div>
+</body></html>

@@ -1,0 +1,24 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch09\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 9 章 属性</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>修改产品</h1>
+
+  <p>
+    <a id="detail" href="detail.html?code=P001">查看探头 A 的详情</a>
+  </p>
+  <p>
+    价格：<input id="price" type="number" value="3800">
+    <label><input id="onSale" type="checkbox" checked> 在售</label>
+  </p>
+  <p>
+    <button id="save" data-code="P001" data-product-id="17">保存</button>
+    <button id="read">读取属性</button>
+  </p>
+</body>
+</html>
