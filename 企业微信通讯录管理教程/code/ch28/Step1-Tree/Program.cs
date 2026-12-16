@@ -40,7 +40,7 @@ void Print(int id, int level)
         Print(child.Id, level + 1);
 }
 
-// ④ 树根：上级不在列表里的部门。用通讯录同步的 Secret 时就是根部门（parentid 0）
+// ④ 树根：上级不在列表里的部门。用通讯录同步的 Secret 时就是根部门（ID 1）
 var ids = depts.Select(d => d.Id).ToHashSet();
 foreach (var root in depts.Where(d => !ids.Contains(d.ParentId)).OrderByDescending(d => d.Order))
     Print(root.Id, 0);
