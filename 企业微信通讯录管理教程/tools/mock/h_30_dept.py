@@ -34,22 +34,36 @@ def dept_get(q, body, req):
     return ok(department=dict(d))
 
 
+# 名称规则（创建部门 90205、更新部门 90206）：1~64 个字符，不能含 \:*?"<>|
+# 错误码按全局错误码 90313：60001 名称长度不符合、60009 含非法字符
+BAD_CHARS = set('\\:*?"<>|')
+
+
+def name_error(name):
+    if not name or len(name) > 64:
+        return err(60001, "department name length invalid")
+    if any(ch in BAD_CHARS for ch in name):
+        return err(60009, "department name contains invalid char")
+    return None
+
+
 @route("POST", "department/create")
 def dept_create(q, body, req):
     b = body or {}
     name = str(b.get("name", "")).strip()
-    if not name:
-        return err(60001, "department name is empty")
+    e = name_error(name)
+    if e:
+        return e
     pid = b.get("parentid")
-    if pid is None:
-        return err(60009, "missing parentid")
-    if pid not in STATE["depts"]:
+    # 全局错误码 60004「父部门不存在：需要确认父亲部门ID是否有带」，不带 parentid 也按 60004
+    if pid is None or pid not in STATE["depts"]:
         return err(60004, "parent department not found")
     if any(c["name"] == name for c in children(pid)):
         return err(60008, "department existed")
     nid = b.get("id") or (max(STATE["depts"]) + 1)
     if nid in STATE["depts"]:
-        return err(60010, "department id existed")
+        # 60008「部门ID或者部门名称已存在」
+        return err(60008, "department id existed")
     STATE["depts"][nid] = {"id": nid, "name": name, "name_en": b.get("name_en", ""), "parentid": pid,
                            "order": b.get("order", 0), "department_leader": []}
     return {"errcode": 0, "errmsg": "created", "id": nid}
@@ -62,19 +76,24 @@ def dept_update(q, body, req):
     d = STATE["depts"].get(did)
     if d is None:
         return err(60003, "department not found")
+    if "name" in b:
+        e = name_error(str(b["name"]).strip())
+        if e:
+            return e
     if "parentid" in b:
         if b["parentid"] not in STATE["depts"]:
             return err(60004, "parent department not found")
-        # 不能把部门移到自己下面
+        # 不能把部门移到自己或自己的下级下面（全局错误码 60010「部门存在循环关系」）
         if b["parentid"] in [x["id"] for x in subtree(did)]:
-            return err(60011, "no privilege to access/modify contact/party/agent")
+            return err(60010, "department has cycle")
     pid = b.get("parentid", d["parentid"])
-    name = b.get("name", d["name"])
+    name = str(b.get("name", d["name"])).strip()
     if any(c["name"] == name and c["id"] != did for c in children(pid)):
         return err(60008, "department existed")
-    for k in ("name", "name_en", "parentid", "order"):
+    for k in ("name_en", "parentid", "order"):
         if k in b:
             d[k] = b[k]
+    d["name"] = name
     return {"errcode": 0, "errmsg": "updated"}
 
 
@@ -86,8 +105,9 @@ def dept_delete(q, body, req):
     did = int(v)
     if did not in STATE["depts"]:
         return err(60003, "department not found")
-    if did == 1:
-        return err(60011, "no privilege to access/modify contact/party/agent")
+    if STATE["depts"][did]["parentid"] == 0:
+        # 全局错误码 60007「不允许删除根部门」
+        return err(60007, "not allow to delete root department")
     if children(did):
         return err(60006, "department contains sub-department")
     if any(x[1] == did for x in STATE["membership"]):
