@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 22px; align-items: flex-start; }
+.phone { width: 330px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 18px; background: #f1f5f9; }
+.bar { text-align: center; font-size: 15px; font-weight: 700; padding: 6px 0 10px; border-bottom: 1px solid #cbd5e1; margin-bottom: 12px; }
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+.cover { height: 118px; background: linear-gradient(160deg, #10b981 0%, #10b981 35%, #1d4ed8 75%); }
+.ct { font-size: 15px; font-weight: 700; padding: 8px 10px 2px; }
+.cd { font-size: 13px; color: #64748b; padding: 0 10px 10px; }
+.page { background: #fff; border-radius: 8px; padding: 12px 12px; font-size: 13.5px; line-height: 1.7; }
+.page .t { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.page .a { font-size: 12.5px; color: #64748b; margin: 4px 0 8px; }
+.page .more { color: #2563eb; margin-top: 10px; font-size: 13px; }
+.lab { display: inline-block; font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 2px; font-weight: 400; }
+.mid { width: 40px; text-align: center; font-size: 26px; color: #64748b; padding-top: 150px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">mpnews 的字段在手机上显示在哪里</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">2026年超声项目群(3)</div>
+      <div class="card">
+        <div class="cover"></div>
+        <div class="ct">超声项目一期顺利验收<span class="lab">title</span></div>
+        <div class="cd">一期验收通过，4 月 20 日二期启动<span class="lab">digest</span></div>
+      </div>
+      <div class="note" style="margin-top:10px">封面图<span class="lab">thumb_media_id</span></div>
+    </div>
+    <div class="mid">→<div style="font-size:13px">点开</div></div>
+    <div class="phone">
+      <div class="bar">正文页</div>
+      <div class="page">
+        <div class="t">超声项目一期顺利验收<span class="lab">title</span></div>
+        <div class="a">项目办公室<span class="lab">author</span></div>
+        <div>各位同事：<br/>2026 年超声项目一期已于 4 月 10 日通过客户验收……<br/><b>下一步安排</b><br/>1. 4 月 15 日前提交一期总结<span class="lab">content</span></div>
+        <div class="more">阅读原文<span class="lab">content_source_url</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准（未实机验证）。不填 content_source_url 时没有「阅读原文」（未实机验证）。</div>
+</div>
+</body></html>

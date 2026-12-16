@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 28px; align-items: flex-start; }
+.phone { width: 330px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 20px; background: #f1f5f9; }
+.bar { text-align: center; font-size: 15px; font-weight: 700; padding: 6px 0 10px; border-bottom: 1px solid #cbd5e1; margin-bottom: 12px; }
+.msg { display: flex; gap: 8px; margin-bottom: 14px; }
+.avatar { width: 34px; height: 34px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.who { font-size: 12px; color: #64748b; margin-bottom: 3px; }
+.video { width: 210px; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; }
+.thumb { height: 110px; background: #1e293b; position: relative; }
+.play { position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -14px 0 0 -9px; border-left: 24px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.vt { font-size: 14px; font-weight: 700; padding: 6px 8px 0; }
+.vd { font-size: 12.5px; color: #64748b; padding: 2px 8px 8px; }
+.voice { width: 120px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 14px; display: flex; justify-content: space-between; }
+.wave { display: inline-flex; gap: 3px; align-items: center; }
+.wave i { display: inline-block; width: 3px; background: #475569; }
+.side { flex: 1; }
+.side table.rec td { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">群成员手机上看到的视频和语音消息</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">2026年超声项目群(3)</div>
+      <div class="msg">
+        <div class="avatar">助手</div>
+        <div>
+          <div class="who">群通知助手</div>
+          <div class="video">
+            <div class="thumb"><div class="play"></div></div>
+            <div class="vt">US-2026 超声探头操作演示</div>
+            <div class="vd">新品培训第 1 讲，请在周五前看完</div>
+          </div>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="avatar">助手</div>
+        <div>
+          <div class="who">群通知助手</div>
+          <div class="voice"><span class="wave"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i></span><span>3"</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <table class="rec">
+        <tr><th>请求里的字段</th><th>手机上</th></tr>
+        <tr><td class="mono">video.title</td><td>视频下方的标题</td></tr>
+        <tr><td class="mono">video.description</td><td>标题下面的灰色说明</td></tr>
+        <tr><td>视频文件</td><td>封面是视频画面，点开播放</td></tr>
+        <tr><td>语音文件</td><td>语音条和秒数，点一下播放</td></tr>
+        <tr><td>发送者</td><td>应用的名字和头像（第 2 章）</td></tr>
+      </table>
+      <div class="note">示意图，实际界面以企业微信为准（未实机验证）。标题、描述显示在什么位置，各版本客户端可能不同。</div>
+    </div>
+  </div>
+</div>
+</body></html>
