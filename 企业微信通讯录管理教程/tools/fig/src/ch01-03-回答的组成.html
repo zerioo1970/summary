@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.55; }
+.k { color: #7c3aed; } .n { color: #b91c1c; font-weight: 700; } .s { color: #047857; }
+.side { font-size: 14px; }
+.side p { margin: 6px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">回答由哪几部分组成，JSON 怎么看</div>
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <h3>① 状态码</h3>
+        <div class="mono">200 OK</div>
+        <div class="note" style="margin-top:4px">HTTP 这一层：请求送到了、接口存在。<br/>不代表业务成功。</div>
+      </div>
+      <div class="box" style="margin-top:10px">
+        <h3>② 响应头</h3>
+        <div class="mono">Content-Type: application/json</div>
+        <div class="note" style="margin-top:4px">说明正文是 JSON 文本，用 UTF-8 编码</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1.5">
+      <div class="box resp">
+        <h3>③ 正文（JSON）</h3>
+<pre>{
+  <span class="k">"errcode"</span>: <span class="n">0</span>,
+  <span class="k">"errmsg"</span>: <span class="s">"ok"</span>,
+  <span class="k">"access_token"</span>: <span class="s">"MOCK_ACCESS_TOKEN_0001_…"</span>,
+  <span class="k">"expires_in"</span>: <span class="n">7200</span>
+}</pre>
+        <div class="side">
+          <p>• 花括号 { } 里是一组「<span class="k">"字段名"</span>: 值」，逗号分隔</p>
+          <p>• 值带双引号是字符串，不带的是数字</p>
+          <p>• 每个接口的回答都有 <b>errcode</b>：<b>0 是成功</b>，其他数字是出错，原因看 errmsg（第 9 章细讲）</p>
+          <p>• 成功时才有 access_token 这类业务字段</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">上面的正文是模拟接口返回的成功示例。真实服务器用假企业 ID 返回的是 {"errcode":40013,"errmsg":"invalid corpid, …"}，没有 access_token 字段。</div>
+</div>
+</body></html>
