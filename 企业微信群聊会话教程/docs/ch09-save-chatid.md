@@ -89,7 +89,7 @@ END
 |---|---|
 | 1 | 打开 SSMS，「连接到服务器」：服务器名称写 `.`（Express 版写 `.\SQLEXPRESS`），身份验证选「Windows 身份验证」，点「连接」 |
 | 2 | 左边「对象资源管理器」里，右键「数据库」→「新建数据库」，数据库名称写 `WeComDemo`，点「确定」 |
-| 3 | 菜单「文件」→「打开」→「文件」，选 `01-create-table.sql`；或者点工具栏的「新建查询」，把上面的脚本粘进去 |
+| 3 | 先把上面的脚本存成 `D:\wecom-chat\01-create-table.sql`（记事本另存为时编码选 UTF-8，注释里的中文才不会乱码）。菜单「文件」→「打开」→「文件」，选这个文件；或者点工具栏的「新建查询」，把上面的脚本直接粘进去 |
 | 4 | 工具栏左边的数据库下拉框选 `WeComDemo`（默认是 `master`，选错了表会建到 master 里） |
 | 5 | 按 F5（或点工具栏的「执行」），下面的「消息」窗口显示「命令已成功完成」 |
 | 6 | 对象资源管理器里展开 `WeComDemo` →「表」，右键「刷新」，能看到 `dbo.WeComAppChat` |
@@ -107,7 +107,12 @@ PS D:\wecom-chat> sqlcmd -S . -E -d WeComDemo -i 01-create-table.sql
 
 ### 检查表结构（实测）
 
-沙箱里的 SQL Server 2022 执行脚本后，查 `sys.columns` 的结果：
+沙箱里的 SQL Server 2022 执行脚本后，查 `sys.columns`（SQL Server 记录每张表有哪些列的系统视图）的结果。你可以在 SSMS 的查询窗口里执行同样的查询核对：
+
+```sql
+SELECT name, system_type_id, max_length, is_nullable FROM sys.columns WHERE object_id = OBJECT_ID(N'dbo.WeComAppChat');
+```
+
 
 ```
 name|system_type_id|max_length|is_nullable
@@ -346,7 +351,7 @@ proj2027001|2027年彩超新品项目群|zhangsan|NULL|2026-12-16 21:48:21.32686
 | 代码 | 作用 |
 |---|---|
 | `using Microsoft.Data.SqlClient;` | 和 WebForm 里唯一不同的一行 |
-| `if (errcode != 0) { …; return; }` 在写库之前 | 建群失败就不写库。表里只放真正存在的群 |
+| `if ((int)result!["errcode"]! != 0) { …; return; }` 在写库之前 | 建群失败就不写库。表里只放真正存在的群 |
 | `Console.WriteLine($"建群成功，chatid：…")` 在写库之前 | 写库要是失败了，屏幕上已经有 chatid，可以手工补录（9.5 节） |
 | `string newChatId = (string)result["chatid"]!;` | 写进库的是**返回里的** chatid，不是自己算的 `chatId`。自己指定时两者一样；不指定时只有返回里有 |
 | `using var conn = new SqlConnection(connStr);` | `using var` 是 C# 8 的写法，等于把后面的代码都包进 `using (…) { }`，程序结束时自动关闭连接 |
@@ -405,7 +410,7 @@ INSERT INTO dbo.WeComAppChat (ChatId, ChatName, OwnerId) VALUES ('proj2027001', 
 
 ### 改坏 1：SQL 登录的密码写错
 
-用 SQL 登录的连接串，把密码写错。运行结果（实测）：
+在第 1 步的程序里改用 SQL 登录：把 Windows 身份验证那行 `string connStr = …` 前面加 `//` 注释掉，把下面 SQL 登录那行的 `//` 去掉，`Password=` 后面故意写一个错的密码。运行结果（实测）：
 
 ```
 Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'sa'.
@@ -416,6 +421,8 @@ Error Number:18456,State:1,Class:14
 18456 是登录失败。沙箱里用的登录名是 `sa`，你那里显示的是你的登录名。用户名错、密码错都是 18456，SQL Server 故意不告诉你是哪一个；具体原因写在 SQL Server 的错误日志里（SSMS「管理」→「SQL Server 日志」，⚠ 未实机验证）。用 Windows 身份验证时，当前 Windows 账号在 SQL Server 里没有登录名，也是 18456（⚠ 未实测）。
 
 ### 改坏 2：去掉 TrustServerCertificate=True
+
+把第 1 步连接串里的 `TrustServerCertificate=True;` 删掉。
 
 运行结果（实测）：
 
@@ -449,7 +456,7 @@ Error Number:4060,State:1,Class:11
 
 ### 改坏 4：同一个 chatid 插两次（主键冲突）
 
-把 INSERT 执行两次（模拟「程序重跑」或「手工补录后程序又写了一次」）。运行结果（模拟接口 + 实测）：
+把 INSERT 执行两次（模拟「程序重跑」或「手工补录后程序又写了一次」）：在第 2 步的 `int rows = cmd.ExecuteNonQuery();` 前面再加一行 `cmd.ExecuteNonQuery();`。运行结果（模拟接口 + 实测）：
 
 ```
 建群成功，chatid：proj2027001
