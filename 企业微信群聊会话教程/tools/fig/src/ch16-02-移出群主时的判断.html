@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.st { display: flex; gap: 14px; align-items: center; }
+.q { flex: 1; border: 2px solid #2563eb; background: #eff6ff; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
+.no { width: 250px; flex: none; font-size: 14px; line-height: 1.5; }
+.lab { font-size: 13px; color: #475569; width: 40px; text-align: center; flex: none; }
+.bad { border-color: #dc2626; background: #fef2f2; }
+.down { margin-left: 140px; font-size: 13.5px; color: #475569; margin-top: 4px; margin-bottom: 4px; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">del_user_list 里有群主时，服务器怎样判断</div>
+  <div class="st"><div class="q">① del_user_list 里有现在的群主吗？</div><div class="lab">没有 →</div><div class="box resp no"><b>和第 14 章一样</b><br/>只传 del_user_list，群主不变</div></div>
+  <div class="down">有 ↓</div>
+  <div class="st"><div class="q">② 请求体里有 owner 吗？</div><div class="lab">没有 →</div><div class="box bad no"><b>报错</b><br/>文档写明此时 owner 必填<br/>模拟接口 86005</div></div>
+  <div class="down">有 ↓</div>
+  <div class="st"><div class="q">③ 新群主在移出后的成员里吗？</div><div class="lab">不在 →</div><div class="box bad no"><b>报错</b><br/>模拟接口 86005</div></div>
+  <div class="down">在 ↓</div>
+  <div class="box resp" style="font-size:14.5px"><b>成功：一次调用同时移出原群主、换上新群主</b><br/><span class="mono2">{"chatid":"proj2026", "owner":"wangwu", "del_user_list":["zhangsan"]}</span></div>
+  <div class="note">86005 是模拟接口按官方错误码表返回的，真实服务器返回哪个错误码未实测。</div>
+</div>
+</body></html>

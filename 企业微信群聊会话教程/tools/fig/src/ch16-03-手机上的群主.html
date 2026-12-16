@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 28px; align-items: flex-start; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 18px; background: #f1f5f9; flex: none; }
+.bar { background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 10px; }
+.mem { display: flex; gap: 10px; background: #fff; border-radius: 8px; padding: 10px; }
+.m { text-align: center; font-size: 12.5px; width: 56px; }
+.av { width: 44px; height: 44px; border-radius: 8px; background: #94a3b8; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; margin: 0 auto 4px; }
+.av.o { background: #d97706; }
+.tag2 { display: inline-block; font-size: 11px; color: #fff; background: #d97706; border-radius: 3px; padding: 0 4px; }
+.item { background: #fff; border-radius: 8px; padding: 9px 12px; font-size: 14px; margin-top: 8px; display: flex; justify-content: space-between; }
+.item span { color: #94a3b8; }
+.side { flex: 1; }
+.side .box { font-size: 14.5px; line-height: 1.7; margin-bottom: 12px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">群主在手机上：群聊信息页</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">群聊信息（3）</div>
+      <div class="mem">
+        <div class="m"><div class="av o">张三</div><span class="tag2">群主</span></div>
+        <div class="m"><div class="av">李四</div></div>
+        <div class="m"><div class="av">王五</div></div>
+      </div>
+      <div class="item">群聊名称<span>2026年超声项目群 &gt;</span></div>
+      <div class="item">群公告<span>&gt;</span></div>
+      <div class="item">群管理<span>仅群主可见 &gt;</span></div>
+      <div class="item" style="color:#dc2626;justify-content:center">解散群聊</div>
+    </div>
+    <div class="side">
+      <div class="box req"><b>群主一般能做</b><br/>转让群主、移除成员、设置群管理、解散群聊。</div>
+      <div class="box warn"><b>程序建的群是否完全一样，未实机验证</b><br/>哪些按钮只有群主能看到、普通成员能不能改群名，以实际客户端为准。</div>
+      <div class="box"><b>程序是什么身份</b><br/>群通知助手不是群主，但能用接口改群。群主在手机上转让群主后，程序要 get 才知道。</div>
+    </div>
+  </div>
+  <div class="note" style="color:#b45309;text-align:center">示意图，实际界面以企业微信为准。</div>
+</div>
+</body></html>
