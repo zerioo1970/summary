@@ -313,6 +313,8 @@ chatid 只能用字母数字、最长 32 个字符；按规则自己定，建群
 
 思路：把部门数据放进一个元组数组，逐个拼 chatid、检查、建群。不合格或建群失败都用 `continue` 跳到下一个部门，不用 `return`。
 
+`(Code: "sales", Name: "销售部", Members: …)` 是 C# 7 起有的**命名元组**（tuple，几个值打成一组，不用为它定义类），用 `d.Code`、`d.Name` 按名字取值，相当于一行临时数据。
+
 ```csharp
 {{code/ch08/Answer1-DeptYear/Program.cs}}
 ```
