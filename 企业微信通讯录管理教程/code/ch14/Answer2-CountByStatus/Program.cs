@@ -21,7 +21,7 @@ var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
 var userIds = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct().ToList();
 
-// 状态值 → 中文，和 14.4 的表一致
+// 状态值 → 中文，和 14.3 的表一致
 var names = new Dictionary<int, string> { [1] = "已激活", [2] = "已禁用", [4] = "未激活", [5] = "退出企业" };
 var count = new Dictionary<int, int>();
 var notActive = new List<string>();
