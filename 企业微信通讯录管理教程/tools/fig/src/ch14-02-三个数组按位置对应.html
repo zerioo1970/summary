@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { text-align: center; }
+table.rec td.k { text-align: left; font-family: "DejaVu Sans Mono", monospace; }
+</style></head><body>
+<div class="fig">
+  <div class="title">department、order、is_leader_in_dept 按位置一一对应</div>
+  <div class="box resp mono" style="margin-bottom:14px">
+    "userid": "zhangsan",<br>
+    "department": <b>[1, 2]</b>,<br>
+    "order": <b>[0, 0]</b>,<br>
+    "is_leader_in_dept": <b>[0, 1]</b>,<br>
+    "main_department": <b>2</b>,<br>
+    "direct_leader": <b>[]</b>
+  </div>
+  <table class="rec">
+    <tr><th>位置</th><th class="k">department[i]</th><th class="k">order[i]</th><th class="k">is_leader_in_dept[i]</th><th>读成一句话</th></tr>
+    <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>张三在部门 1，不是负责人</td></tr>
+    <tr class="hl"><td>1</td><td>2</td><td>0</td><td>1</td><td>张三在部门 2，是部门 2 的负责人</td></tr>
+  </table>
+  <div class="note">三个数组长度相同，第 i 个元素说的是同一个部门。main_department 是一个部门 ID（不是位置），张三的主部门是 2。部门只有 ID 没有名称，名称要用第 26 章的 department/get 查。direct_leader 是直属上级的账号，最多 1 个，没有时是空数组。</div>
+</div>
+</body></html>

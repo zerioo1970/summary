@@ -1,13 +1,24 @@
-"""第 14–24 章：成员相关接口。"""
-import copy
+"""第 14–24 章：成员相关接口。
+
+额外的环境变量：
+  MOCK_SENSITIVE_HIDDEN=1  模拟「2022-06-20 以后新建的自建应用」调 user/get：
+                           不返回头像、手机、邮箱、企业邮箱、个人二维码、地址，性别返回 "0"（文档 90196）。
+                           真实服务器是「不返回字段」还是「返回空字符串」未核实，这里按不返回字段处理。
+"""
+import copy, os, re
 from core import route, ok, err, STATE, FAIL_USERS
 
 # user/get 返回的字段（内部用的 enable 不返回，用 status 表示：1 已激活 2 已禁用 4 未激活 5 退出企业）
 HIDDEN = {"enable"}
+SENSITIVE = {"mobile", "email", "biz_mail", "avatar", "thumb_avatar", "qr_code", "address"}
+SENSITIVE_HIDDEN = os.environ.get("MOCK_SENSITIVE_HIDDEN", "") == "1"
 
 
 def user_out(u):
     d = {k: v for k, v in u.items() if k not in HIDDEN}
+    if SENSITIVE_HIDDEN:
+        d = {k: v for k, v in d.items() if k not in SENSITIVE}
+        d["gender"] = "0"        # 文档：不可获取时性别返回 0
     return d
 
 
@@ -49,32 +60,46 @@ def user_create(q, body, req):
     name = str(b.get("name", "")).strip()
     if not uid:
         return err(41009, "missing userid")
+    # 文档 90195：userid 只能由数字、字母和 _-@. 组成，第一个字符必须是数字或字母
+    if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z_\-@.]{0,63}", uid):
+        return err(40003, "invalid userid")
     if not name:
-        return err(41013, "missing name")
+        return err(60112, "invalid name")        # 全局错误码 90313：成员name参数不合法（不能为空）
     if uid.lower() in STATE["users"]:
         return err(60102, "userid existed")
     mobile = str(b.get("mobile", ""))
     email = str(b.get("email", ""))
+    if not mobile and not email:
+        return err(60129, "mobile and email are both empty")   # 90195：mobile/email 二者不能同时为空
     if mobile and mobile_owner(mobile):
         return err(60104, "mobile existed")
     if email and email_owner(email):
         return err(60106, "email existed")
-    depts = b.get("department") or [1]
+    # 文档 90195：不填 department 或填 0 时，成员放在「其他（待设置部门）」下；
+    # 填写的部门不存在时，在「其他（待设置部门）」下新建对应部门，返回 created_department_list（不报 60003）。
+    # 「待设置部门」的 ID、新建部门的名称在真实服务器上是什么未核实：
+    # 模拟接口里不填部门时 department 为空数组，新建的部门名称用部门 ID 的文字、上级记为 0。
+    depts = [d for d in (b.get("department") or []) if d != 0]
+    created = []
     for d in depts:
         if d not in STATE["depts"]:
-            return err(60003, "department not found")
+            STATE["depts"][d] = {"id": d, "name": str(d), "name_en": "", "parentid": 0, "order": 0, "department_leader": []}
+            created.append({"name": str(d), "id": d})
     u = {"userid": uid, "name": name, "department": list(depts), "order": b.get("order") or [0] * len(depts),
          "position": b.get("position", ""), "mobile": mobile, "gender": str(b.get("gender", "0")),
          "email": email, "biz_mail": "", "is_leader_in_dept": b.get("is_leader_in_dept") or [0] * len(depts),
          "direct_leader": b.get("direct_leader", []), "avatar": "", "thumb_avatar": "", "telephone": b.get("telephone", ""),
          "alias": b.get("alias", ""), "address": b.get("address", ""), "open_userid": "",
-         "main_department": b.get("main_department", depts[0]), "status": 4, "enable": int(b.get("enable", 1)),
+         "main_department": b.get("main_department", depts[0] if depts else 0), "status": 4, "enable": int(b.get("enable", 1)),
          "extattr": {"attrs": []}, "external_position": "", "qr_code": ""}
     if u["enable"] == 0:
         u["status"] = 2
     STATE["users"][uid.lower()] = u
     set_membership(uid.lower(), depts)
-    return {"errcode": 0, "errmsg": "created"}
+    res = {"errcode": 0, "errmsg": "created"}
+    if created:
+        res["created_department_list"] = {"department_info": created}
+    return res
 
 
 @route("POST", "user/update")
@@ -153,8 +178,10 @@ def user_batchdelete(q, body, req):
 @route("POST", "user/getuserid")
 def user_getuserid(q, body, req):
     mobile = str((body or {}).get("mobile", ""))
-    if not mobile:
-        return err(40066, "missing mobile")
+    # 文档 95402：mobile 长度 5~32 个字节；格式不对时真实服务器返回哪个错误码未核实，
+    # 这里借用全局错误码里的 60103（手机号码不合法：字符仅支持数字、加号和减号）
+    if not re.fullmatch(r"[0-9+\- ]{5,32}", mobile):
+        return err(60103, "invalid mobile")
     owner = mobile_owner(mobile)
     if not owner:
         return err(46004, "user no exist")
@@ -163,13 +190,18 @@ def user_getuserid(q, body, req):
 
 @route("POST", "user/get_userid_by_email")
 def user_by_email(q, body, req):
-    email = str((body or {}).get("email", ""))
-    if not email:
-        return err(40066, "missing email")
-    owner = email_owner(email)
-    if not owner:
-        return err(46004, "user no exist")
-    return ok(userid=owner)
+    b = body or {}
+    email = str(b.get("email", ""))
+    # 邮箱为空或格式不对时真实服务器返回哪个错误码未核实，这里借用 60105（邮箱不合法）
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return err(60105, "invalid email")
+    # 文档 95895：email_type 1 = 企业邮箱（默认），2 = 个人邮箱（user/get 里的 email 字段）
+    email_type = b.get("email_type", 1)
+    field = "email" if email_type == 2 else "biz_mail"
+    for u in STATE["users"].values():
+        if u[field] and u[field].lower() == email.lower():
+            return ok(userid=u["userid"])
+    return err(46004, "user no exist")
 
 
 @route("POST", "batch/invite")
