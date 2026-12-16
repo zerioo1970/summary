@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.part { display: flex; gap: 14px; align-items: stretch; margin-bottom: 10px; }
+.part .no { width: 120px; flex: none; font-weight: 700; font-size: 15px; padding-top: 12px; }
+.part .box { flex: 1; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; line-height: 1.6; word-break: break-all; }
+.d { font-size: 13.5px; margin-top: 6px; color: #374151; line-height: 1.6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一次 POST 请求由三部分组成：地址、请求头、请求体</div>
+  <div class="part">
+    <div class="no">① 地址</div>
+    <div class="box req">
+      <div class="k">POST https://qyapi.weixin.qq.com/cgi-bin/message/send?<b>access_token=MOCK_ACCESS_TOKEN_0001…</b></div>
+      <div class="d">接口名 + access_token。<b>token 永远在地址里</b>，放进请求体服务器找不到它（41001）</div>
+    </div>
+  </div>
+  <div class="part">
+    <div class="no">② 请求头</div>
+    <div class="box">
+      <div class="k">Content-Type: application/json; charset=utf-8</div>
+      <div class="d">告诉服务器「请求体是 UTF-8 编码的 JSON」。PostAsJsonAsync 自动加上，不用自己写</div>
+    </div>
+  </div>
+  <div class="part">
+    <div class="no">③ 请求体</div>
+    <div class="box resp">
+      <div class="k">{"touser":"zhangsan","msgtype":"text","agentid":1000002,<br/>&nbsp;"text":{"content":"你的报销单已审批通过。"}}</div>
+      <div class="d">发给谁、发什么。C# 里写一个匿名对象，PostAsJsonAsync 把它变成这段 JSON</div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:6px">
+    <tr><th></th><th>GET（第 5 章 gettoken）</th><th>POST（本章 message/send）</th></tr>
+    <tr><td>参数放在哪</td><td>全在地址的 ? 后面</td><td>token 在地址里，消息在请求体里</td></tr>
+    <tr><td>C# 写法</td><td>GetFromJsonAsync&lt;JsonNode&gt;(地址)</td><td>PostAsJsonAsync(地址, 匿名对象, json)</td></tr>
+  </table>
+</div>
+</body></html>
