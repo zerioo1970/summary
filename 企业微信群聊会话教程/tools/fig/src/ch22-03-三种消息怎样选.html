@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 16px; }
+.p { flex: 1; }
+.ph { border: 3px solid #334155; border-radius: 18px; background: #ededed; padding: 10px; height: 200px; }
+.bub { background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 13.5px; line-height: 1.65; }
+.card { background: #fff; border-radius: 8px; }
+.card .t { font-size: 15px; font-weight: 700; padding: 10px 12px 2px; }
+.card .d { font-size: 13px; line-height: 1.6; padding: 2px 12px 10px; }
+.card .b { border-top: 1px solid #e5e7eb; padding: 7px 12px; font-size: 13px; display: flex; justify-content: space-between; }
+.gray { color: #9ca3af; } .hl { color: #2563eb; } .warning { color: #ea580c; } .link { color: #2563eb; }
+.quote { border-left: 4px solid #cbd5e1; padding-left: 6px; color: #4b5563; }
+.cap { font-size: 14px; margin-top: 10px; line-height: 1.7; }
+.cap b { font-size: 15px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">文本、markdown、文本卡片怎样选</div>
+  <div class="lane">
+    <div class="p"><div class="ph"><div class="bub">报价单 BJ2026120 已由王五审批通过，金额 128000 元。请在 3 天内把报价单发给客户。</div></div>
+      <div class="cap"><b>text（第 19 章）</b><br/>只有文字，可以 @ 人<br/>最长 2048 字节</div></div>
+    <div class="p"><div class="ph"><div class="bub"><b style="font-size:15.5px">报价单审批通过</b><div class="quote">金额：<span class="warning">128000 元</span><br/>审批人：王五</div><span class="link">查看报价单</span></div></div>
+      <div class="cap"><b>markdown（第 21 章）</b><br/>标题、加粗、颜色、链接<br/>只有链接文字能点</div></div>
+    <div class="p"><div class="ph"><div class="card"><div class="t">报价单审批通过</div><div class="d"><span class="gray">2026年12月16日</span><br/>已由王五审批，金额 128000 元。<br/><span class="hl">请在 3 天内发给客户。</span></div><div class="b"><span>查看</span><span class="gray">&gt;</span></div></div></div>
+      <div class="cap"><b>textcard（本章）</b><br/>整张卡片能点，有按钮<br/>适合「一条消息对应一张单据」</div></div>
+  </div>
+  <div class="note">示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>
