@@ -4,7 +4,7 @@
 
 ## B.1 怎样用这张表
 
-- 表格按 errcode 的数字从小到大排，一共 69 个。同一个码在几章里都出现时只列一行。
+- 表格按 errcode 的数字从小到大排，一共 68 个。同一个码在几章里都出现时只列一行。
 - 「含义」一律按官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313) 转述（内容已转述）。各章的说法和官方不一致的地方，以官方为准。
 - 「errmsg 开头」：只有「真实服务器」一列是 ✅ 的码，errmsg 是真实服务器的原文。其余是正文里写的，大多来自模拟接口或开发者社区，以你看到的为准；正文里没有写的用「—」。官方说明 errmsg 可能调整，程序只按 errcode 判断（第 9 章）。
 - 「真实服务器」：✅ 表示至少有一章用假企业 ID、假 access_token 在真实服务器上实测过；⚠️ 表示没有一章实测过（需要真实企业才能触发），只在模拟接口上演示或按文档整理。
@@ -23,13 +23,12 @@
 | 40007 | — | 不合法的 media_id 参数 | media_id 写错，或超过 3 天 | 重新上传（第 42 章） | [43](ch43-async-sync-users.md)、[44](ch44-replace-users.md) | ⚠️ |
 | 40013 | invalid corpid | 不合法的 CorpID | 企业 ID 填错，或者和 Secret 传反了 | 到后台「我的企业」页面最下方复制企业 ID，检查参数顺序。改配置，不要重试 | 见 B.3 | ✅ |
 | 40014 | invalid access_token | 不合法的 access_token | token 复制少了字符、拿 Secret 当 token、被企业微信提前作废；接口名写错但带了假 token 时也先报它 | 重新调 `gettoken`，再试一次；还是 40014 就检查 token 怎样拼进网址（第 10 章） | 见 B.3 | ✅ |
-| 40031 | all list invalid（第 38 章，模拟接口） | 不合法的 UserID 列表：检查拼写、是否都在应用可见范围内 | `tag/deltagusers` 的账号和部门全部无效（第 38 章，依据文档 90215）；`user/batchdelete` 名单里有无效账号时，返回它还是 60111 ⚠ 未核实（第 21 章）；第 22 章 `batch/invite` 三个参数都没传时模拟接口返回它，真实返回什么 ⚠ 未核实 | 核对名单，逐个 `user/get` 确认 | [21](ch21-batch-delete-members.md)、[22](ch22-invite-members.md)、[38](ch38-remove-tag-members.md) | ⚠️ |
+| 40031 | all list invalid（文档 90215 的示例） | 不合法的 UserID 列表：检查拼写、是否都在应用可见范围内 | `tag/deltagusers` 的账号和部门全部无效（第 38 章，依据文档 90215）；`user/batchdelete` 名单里有无效账号时，返回它还是 60111 ⚠ 未核实（第 21 章，模拟接口返回 60111）；第 22 章 `batch/invite` 三个参数都没传时模拟接口借用了它，真实返回什么 ⚠ 未核实 | 核对名单，逐个 `user/get` 确认 | [21](ch21-batch-delete-members.md)、[22](ch22-invite-members.md)、[38](ch38-remove-tag-members.md) | ⚠️ |
 | 40032 | — | 不合法的 UserID 列表长度 | `user/batchdelete` 一批超过 200 个 | 用 `Chunk(200)` 分批 | [21](ch21-batch-delete-members.md) | ⚠️ |
 | 40035 | — | 不合法的参数 | `tag/addtagusers`、`tag/deltagusers`：两个列表都为空、`userlist` 超过 1000、`partylist` 超过 100、写成了字符串 | 改成数组；分批 | [37](ch37-add-tag-members.md)、[38](ch38-remove-tag-members.md) | ⚠️ |
 | 40058 | — | 不合法的参数 | 只在模拟接口里出现：`size_type` 不在 1～4（第 23 章）、`date` 格式不对或超过 30 天（第 24 章）、`encoding_aeskey` 格式不对（第 46 章）。真实服务器返回哪个码 ⚠ 未核实 | 按各章的说明检查参数 | [23](ch23-join-qrcode.md)、[24](ch24-active-stat.md)、[46](ch46-export-members.md) | ⚠️ |
-| 40066 | — | 不合法的部门列表：部门列表为空，或者有部门 ID 不在通讯录里 | 只在模拟接口里出现：第 7 章 `user/getuserid` 缺少 `mobile` 时模拟接口返回它。官方含义是部门列表出错，和缺少手机号无关；真实服务器缺少 `mobile` 时返回什么 ⚠ 未核实 | 对照文档检查请求体的字段名 | [7](ch07-post-json.md) | ⚠️ |
-| 40068 | invalid tagid（模拟接口） | 不合法的标签 ID：没有指定，或者指定的标签不存在 | tagid 写错、已经删过、网址或请求体里漏了 tagid | 用 `tag/list` 按名称重新查 tagid（第 35 章） | [32](ch32-create-tag.md)、[33](ch33-update-tag.md)、[34](ch34-delete-tag.md)、[36](ch36-get-tag-members.md)、[37](ch37-add-tag-members.md)、[38](ch38-remove-tag-members.md)、[48](ch48-export-tag-members.md) | ⚠️ |
-| 40070 | all list invalid（模拟接口） | 指定的标签范围节点全部无效 | `tag/addtagusers` 的账号和部门全部无效 | 核对名单；检查是不是数组格式 | [37](ch37-add-tag-members.md) | ⚠️ |
+| 40068 | invalid tagid（模拟接口） | 不合法的标签 ID：没有指定，或者指定的标签不存在 | tagid 写错、已经删过。漏传 tagid 时模拟接口也返回它（第 48 章）；真实服务器返回它还是 41017「缺少tagid参数」⚠ 未核实 | 用 `tag/list` 按名称重新查 tagid（第 35 章） | [32](ch32-create-tag.md)、[33](ch33-update-tag.md)、[34](ch34-delete-tag.md)、[36](ch36-get-tag-members.md)、[37](ch37-add-tag-members.md)、[38](ch38-remove-tag-members.md)、[48](ch48-export-tag-members.md) | ⚠️ |
+| 40070 | all list invalid（文档 90214 的示例） | 指定的标签范围节点全部无效 | `tag/addtagusers` 的账号和部门全部无效（`tag/deltagusers` 全部无效时是 40031，第 38 章） | 核对名单；检查是不是数组格式 | [37](ch37-add-tag-members.md) | ⚠️ |
 | 40071 | — | 不合法的标签名字：标签名字已经存在 | 全企业已有同名标签 | 换名称，或用已有的标签 | [32](ch32-create-tag.md)、[33](ch33-update-tag.md) | ⚠️ |
 | 40072 | — | 不合法的标签名字长度：不能为空，最多 32 个字 | 名称为空或超长 | 去掉首尾空格后检查长度 | [32](ch32-create-tag.md)、[33](ch33-update-tag.md) | ⚠️ |
 | 40088 | — | jobid 不存在 | jobid 抄错；查导出结果时换了别的应用的 token（第 46 章模拟接口返回它，真实 ⚠ 未核实） | 用提交任务时返回的 jobid 和同一个 token | [43](ch43-async-sync-users.md)、[46](ch46-export-members.md) | ⚠️ |
@@ -40,18 +39,18 @@
 | 41002 | corpid missing | 缺少 corpid 参数 | 参数名拼错 | 检查 `?corpid=` | [1](ch01-how-api-works.md)、[5](ch05-first-access-token.md) | ✅ |
 | 41004 | corpsecret missing | 缺少 secret 参数 | 参数名拼错（是 `corpsecret`），或 Secret 是空字符串；第 4 章故意不带参数调 `gettoken` 查 from ip | 检查拼写，确认 Secret 变量有值 | [1](ch01-how-api-works.md)、[2](ch02-three-credentials.md)、[3](ch03-contact-sync-secret.md)、[4](ch04-trusted-ip.md)、[5](ch05-first-access-token.md) | ✅ |
 | 41006 | — | 缺少 media_id 参数 | 提交导入任务时请求体没写 `media_id` | 补上 `media_id` | [43](ch43-async-sync-users.md) | ⚠️ |
-| 41009 | missing userid（模拟接口） | 缺少 userid 参数 | 网址里没有 `userid=`；`user/batchdelete` 的 `useridlist` 为空 | 检查参数；名单为空时不要调用 | [14](ch14-get-member.md)、[20](ch20-delete-member.md)、[21](ch21-batch-delete-members.md) | ⚠️ |
+| 41009 | missing userid（模拟接口） | 缺少 userid 参数 | 网址里没有 `userid=`；`user/batchdelete` 的 `useridlist` 为空时模拟接口也返回它，真实返回什么 ⚠ 未核实（第 21 章） | 检查参数；名单为空时不要调用 | [14](ch14-get-member.md)、[20](ch20-delete-member.md)、[21](ch21-batch-delete-members.md) | ⚠️ |
 | 41017 | — | 缺少 tagid 参数 | `tag/get` 不带 tagid 时返回它还是 40068，文档没写（⚠ 未核实） | 检查 `&tagid=` | [36](ch36-get-tag-members.md) | ⚠️ |
 | 42001 | access_token expired | access_token 已过期，需要重新获取 | 程序运行超过 7200 秒 | 重新取 token，再试一次，只重试一次（第 10 章） | [2](ch02-three-credentials.md)、[10](ch10-token-expired.md)、[13](ch13-list-member-ids.md)、[25](ch25-list-department-ids.md)、[35](ch35-list-tags.md) | ⚠️ |
 | 44001 | — | 多媒体文件为空 | multipart 里文件部分的名字不是 `media`；用了 JSON 请求体 | 按第 42 章 42.5 的写法 | [42](ch42-upload-media.md) | ⚠️ |
-| 45001 | — | 多媒体文件大小超过限制。全局错误码写的是：图片、音频不超过 5M，文件不超过 20M | 普通文件超过 20MB | 拆成几个文件。图片、语音的上限，第 42 章按上传临时素材文档写的是 10MB、2MB，和全局错误码不一致，以实际返回为准 | [42](ch42-upload-media.md) | ⚠️ |
+| 45001 | — | 多媒体文件大小超过限制。全局错误码的排查说明写的是：图片、音频不超过 5M，文件不超过 20M | 普通文件超过 20MB | 拆成几个文件。各类型的上限以 [上传临时素材](https://developer.work.weixin.qq.com/document/path/90253) 文档为准：图片 10MB、语音 2MB、视频 10MB、普通文件 20MB（第 42 章 42.3）；全局错误码对图片、音频的说法不同，⚠ 未核实哪个是现在的限制 | [42](ch42-upload-media.md) | ⚠️ |
 | 45009 | 真实原文 ⚠ 未核实（模拟接口写 `api freq out of limit`） | 接口调用超过限制 | 一分钟或一小时内调同一个接口太多；循环里每次都调 `gettoken`；网址里带了 `debug=1`（每分钟只有 5 次）；几个程序同时跑 | 等 60 秒重试一次；还不行就停下，查是谁在大量调用；去掉 `debug=1`（第 12 章） | [10](ch10-token-expired.md)、[12](ch12-rate-limit.md)、[22](ch22-invite-members.md)、[27](ch27-member-info-table.md) | ⚠️ |
 | 45026 | — | 触发删除用户数的保护 | `batch/replaceuser` 要删除的人太多 | 检查文件是否完整；确实要删，就分几次删（第 44 章） | [44](ch44-replace-users.md) | ⚠️ |
 | 45033 | — | 接口并发调用超过限制 | 同时发了太多请求 | 改成按顺序调用 | [12](ch12-rate-limit.md) | ⚠️ |
 | 46004 | user no exist（模拟接口） | 指定的用户不存在 | 手机号或邮箱不在通讯录里，或这个人不在应用可见范围里；第 16 章 `email_type` 传错 | 当作「查无此人」记下来，不要反复重试：查错次数超过人数上限的 20% 会被限制 1 天 | [7](ch07-post-json.md)、[15](ch15-userid-by-mobile.md)、[16](ch16-userid-by-email.md) | ⚠️ |
-| 48002 | api forbidden | API 接口无权限调用 | 写入接口用了自建应用的 Secret；通讯录同步没开启或权限是「只读」；`user/list_id` 用了自建应用的 token；`media/upload` 不接受当前 Secret | 写入换成通讯录同步的 Secret，权限设成「API 编辑通讯录」（第 3 章）；上传报它时改用自建应用上传（第 42 章） | 见 B.3 | ⚠️ |
+| 48002 | api forbidden | API 接口无权限调用。官方说明里的第一条：写通讯录的接口只能用通讯录同步助手的 access_token 调，而且要开启通讯录同步 | 写入接口用了自建应用的 Secret；通讯录同步没开启或权限是「只读」（返回它还是 60011 ⚠ 未核实，第 3 章）；`user/list_id` 用了自建应用的 token；`media/upload` 不接受当前 Secret（第 42 章的假设，⚠ 未实测） | 写入换成通讯录同步的 Secret，权限设成「API 编辑通讯录」（第 3 章）；上传报它时改用自建应用上传（第 42 章） | 见 B.3 | ⚠️ |
 | 48005 | — | API 接口已废弃，建议改用新接口或新方案 | `user/get_active_stat` 已从现行文档移除，它是否返回这个码不确定 | 不要再用这个接口（附录 A A.9） | [24](ch24-active-stat.md) | ⚠️ |
-| 48009 | — | API 接口无权限调用：不再允许通讯录同步助手从新增 IP 读取通讯录详情 | 用通讯录同步的 Secret、从新加的可信 IP 调读详情的接口：`user/get`、`department/get`、导出成员、导出部门 | 改用自建应用的 Secret（第 14、26、46 章） | [26](ch26-get-department.md)、[27](ch27-member-info-table.md)、[46](ch46-export-members.md)、[47](ch47-export-departments.md) | ⚠️ |
+| 48009 | — | API 接口无权限调用：不再允许通讯录同步助手从新增 IP 读取通讯录详情 | 用通讯录同步的 Secret、从新加的可信 IP 调读详情的接口：`user/get`、`department/get`、导出成员、导出部门。这时是不是返回 48009 ⚠ 未核实，也可能调用成功但只返回 ID（第 14 章） | 改用自建应用的 Secret（第 14、26、46 章） | [14](ch14-get-member.md)、[26](ch26-get-department.md)、[27](ch27-member-info-table.md)、[46](ch46-export-members.md)、[47](ch47-export-departments.md) | ⚠️ |
 | 60001 | — | 部门长度不符合限制。全局错误码写的是不能为空、不超过 32 个字 | 部门名称为空或太长 | 名称不要为空。长度上限两份文档不一致：创建部门文档写 1~64 个字符（第 29 章），全局错误码写 32 个字，⚠ 未核实，稳妥起见控制在 32 个字以内 | [29](ch29-create-department.md)、[30](ch30-update-department.md) | ⚠️ |
 | 60003 | — | 部门 ID 不存在 | 修改、删除部门时 id 写错或已经删过；`user/update` 的 `department` 里写了不存在的部门（返回 60003 还是 60123 ⚠ 未核实，第 18 章） | 用 `department/simplelist` 核对部门 ID（第 25 章） | [8](ch08-jsonobject-body.md)、[18](ch18-update-member.md)、[30](ch30-update-department.md)、[31](ch31-delete-department.md) | ⚠️ |
 | 60004 | — | 父部门不存在 | `parentid` 写错或没传 | 用 `department/simplelist` 查上级部门 ID | [29](ch29-create-department.md)、[30](ch30-update-department.md)、[40](ch40-excel-upsert-members.md) | ⚠️ |
@@ -61,17 +60,17 @@
 | 60008 | — | 部门已存在：部门 ID 或部门名称已存在 | 同一上级下重名；指定的 id 被占用；两个程序同时建部门 | 换名称或换 id；重新读一次部门再处理 | [29](ch29-create-department.md)、[30](ch30-update-department.md)、[40](ch40-excel-upsert-members.md) | ⚠️ |
 | 60009 | — | 部门名称含有非法字符，不能含有 `: ? * " < > \|` 等字符 | 名称里有这些字符（第 29 章按创建部门文档还列了 `\`） | 去掉这些字符 | [29](ch29-create-department.md)、[30](ch30-update-department.md)、[40](ch40-excel-upsert-members.md) | ⚠️ |
 | 60010 | — | 部门存在循环关系 | 新上级是自己或自己的下级 | 换一个上级（第 30 章 30.7） | [30](ch30-update-department.md) | ⚠️ |
-| 60011 | — | 指定的成员/部门/标签参数无权限 | Secret 的权限范围不包括这个人或部门；部门不在自建应用的可见范围里；标签不是这个应用建的（也可能是 81011） | 检查通讯录同步的权限范围、自建应用的可见范围；标签用创建它的 Secret | [3](ch03-contact-sync-secret.md)、[20](ch20-delete-member.md)、[26](ch26-get-department.md)、[33](ch33-update-tag.md)、[34](ch34-delete-tag.md)、[37](ch37-add-tag-members.md)、[38](ch38-remove-tag-members.md)、[48](ch48-export-tag-members.md) | ⚠️ |
+| 60011 | — | 指定的成员/部门/标签参数无权限 | Secret 的权限范围不包括这个人或部门；部门不在自建应用的可见范围里；标签不是这个应用建的（也可能是 81011）；用只读权限调了写接口（第 3 章：返回它还是 48002 ⚠ 未核实）。各章的这些情况都是按官方含义推断，真实返回哪个码 ⚠ 未核实 | 检查通讯录同步的权限范围、自建应用的可见范围；标签用创建它的 Secret | [3](ch03-contact-sync-secret.md)、[20](ch20-delete-member.md)、[26](ch26-get-department.md)、[33](ch33-update-tag.md)、[34](ch34-delete-tag.md)、[37](ch37-add-tag-members.md)、[38](ch38-remove-tag-members.md)、[48](ch48-export-tag-members.md) | ⚠️ |
 | 60020 | not allow to access from your ip（开发者社区贴出的格式） | 不安全的访问 IP | 公网 IP 不在对应 Secret 的企业可信IP里；加的是内网 IP；加到了另一个 Secret 的页面（通讯录同步和自建应用各配各的）；家庭宽带 IP 变了 | 把 errmsg 里 `from ip` 后面的 IP 加进可信IP（第 4 章） | 见 B.3 | ⚠️ |
 | 60102 | userid existed | UserID 已存在 | 账号重复，检查时忽略大小写 | 改用 `user/update`；查重的字典用 `StringComparer.OrdinalIgnoreCase`（第 40 章） | [17](ch17-create-member.md)、[40](ch40-excel-upsert-members.md) | ⚠️ |
-| 60103 | — | 手机号码不合法：不超过 32 位，只能有数字、加号、减号 | 新增成员时手机号格式不对；第 15 章 `user/getuserid` 手机号为空或不合法时模拟接口借用了它，真实返回什么 ⚠ 未核实 | 先整理成 11 位数字（第 15 章练习 1） | [15](ch15-userid-by-mobile.md)、[17](ch17-create-member.md) | ⚠️ |
+| 60103 | — | 手机号码不合法：不超过 32 位，只能有数字、加号、减号 | 新增成员时手机号格式不对；第 7 章 `user/getuserid` 缺少 `mobile`、第 15 章手机号为空或不合法时模拟接口借用了它，真实返回什么 ⚠ 未核实 | 先整理成 11 位数字（第 15 章练习 1）；第 7 章的情况对照文档检查请求体的字段名 | [7](ch07-post-json.md)、[15](ch15-userid-by-mobile.md)、[17](ch17-create-member.md) | ⚠️ |
 | 60104 | mobile existed | 手机号码已存在 | 新手机号被别的成员用了 | 用 `user/getuserid` 查出是谁（第 15 章），人工核对 | [17](ch17-create-member.md)、[18](ch18-update-member.md)、[40](ch40-excel-upsert-members.md)、[43](ch43-async-sync-users.md) | ⚠️ |
 | 60105 | — | 邮箱不合法 | 只在模拟接口里出现：第 16 章邮箱为空或格式不对时模拟接口借用了它，真实返回什么 ⚠ 未核实 | 查之前检查邮箱格式 | [16](ch16-userid-by-email.md) | ⚠️ |
 | 60106 | email existed | 邮箱已存在 | 新邮箱被别的成员用了 | 用 `user/get_userid_by_email` 查出是谁（第 16 章） | [17](ch17-create-member.md)、[18](ch18-update-member.md)、[43](ch43-async-sync-users.md) | ⚠️ |
 | 60110 | — | 用户所属部门数量超过限制：不超过 100 个 | `department` 超过 100 个 | 减少部门数 | [18](ch18-update-member.md) | ⚠️ |
 | 60111 | userid not found（模拟接口） | UserID 不存在 | 账号拼错、已删除、本人已退出企业；不在自建应用的可见范围里；两次请求之间被别人删了 | 核对账号；检查可见范围（第 14 章）；批量处理时跳过并记录（第 27 章） | [6](ch06-get-json.md)、[8](ch08-jsonobject-body.md)、[9](ch09-check-errcode.md)、[14](ch14-get-member.md)、[18](ch18-update-member.md)、[19](ch19-disable-member.md)、[20](ch20-delete-member.md)、[21](ch21-batch-delete-members.md)、[27](ch27-member-info-table.md)、[40](ch40-excel-upsert-members.md)、[41](ch41-excel-disable-missing.md) | ⚠️ |
 | 60112 | — | 成员 name 参数不合法：不能为空，不超过 64 个字符 | 姓名为空或太长 | 检查 `name` | [17](ch17-create-member.md)、[43](ch43-async-sync-users.md) | ⚠️ |
-| 60123 | invalid party id（模拟接口） | 无效的部门 id：部门不在通讯录里 | `department/simplelist`、`department/get` 的 id 不存在；导入结果里某一行的部门不存在 | 先不带 id 调 `department/simplelist` 看有哪些部门 | [18](ch18-update-member.md)、[25](ch25-list-department-ids.md)、[26](ch26-get-department.md)、[43](ch43-async-sync-users.md) | ⚠️ |
+| 60123 | invalid party id（模拟接口） | 无效的部门 id：部门不在通讯录里 | `department/simplelist`、`department/get` 的 id 不存在（第 25、26 章，模拟接口返回它，真实 ⚠ 未实测）；`user/update` 的 `department` 里有不存在的部门（第 18 章，返回它还是 60003 ⚠ 未核实）；导入文件的「所在部门」写成了部门名称（第 43 章，模拟接口选的，真实 ⚠ 未核实） | 先不带 id 调 `department/simplelist` 看有哪些部门；导入文件里部门写 ID | [18](ch18-update-member.md)、[25](ch25-list-department-ids.md)、[26](ch26-get-department.md)、[43](ch43-async-sync-users.md) | ⚠️ |
 | 60129 | — | 成员手机和邮箱都为空 | 新增时两个都没写 | 至少写一个 | [17](ch17-create-member.md)、[43](ch43-async-sync-users.md) | ⚠️ |
 | 60132 | — | is_leader_in_dept 和 department 的元素个数不一致 | 改部门时只改了 `department` | 三个数组一起改（第 18 章练习 1） | [18](ch18-update-member.md) | ⚠️ |
 | 81003 | — | 标签下节点个数超过 30000 个 | 标签里的人和部门太多 | 拆成几个标签 | [37](ch37-add-tag-members.md) | ⚠️ |
