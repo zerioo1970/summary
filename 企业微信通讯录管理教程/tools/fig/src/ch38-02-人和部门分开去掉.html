@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.cut { text-decoration: line-through; color: #dc2626; }
+.left { background: #fde68a; padding: 0 4px; border-radius: 4px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">标签 2：人和部门要分开去掉</div>
+  <div class="sub">原来：userlist = [zhaoliu]，partylist = [3]（赵六在部门 3 华东区里）</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>只传 userlist: ["zhaoliu"]</h3>
+        <pre class="mono">userlist : [<span class="cut">zhaoliu</span>]
+partylist: [<span class="left">3</span>]</pre>
+        <p class="note">赵六不再是「直接加的人」，但部门 3 还在标签里，赵六<b>仍可能被覆盖</b>（部门成员算不算标签成员，⚠️ 文档没写）。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box req">
+        <h3>只传 partylist: [3]</h3>
+        <pre class="mono">userlist : [<span class="left">zhaoliu</span>]
+partylist: [<span class="cut">3</span>]</pre>
+        <p class="note">部门 3 去掉了，可是赵六是单独加的，<b>还在标签里</b>。去掉部门不会顺带去掉部门里单独加的人。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">两种做法都经模拟接口实测（38.7 改坏 3、练习 2）。要让赵六彻底和标签 2 没关系：userlist 去掉他，并且确认 partylist 里没有他所在的部门。</div>
+</div>
+</body></html>

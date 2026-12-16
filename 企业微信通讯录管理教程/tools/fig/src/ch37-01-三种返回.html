@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.case { display: flex; gap: 14px; align-items: stretch; margin-bottom: 12px; }
+.case .box { flex: 1; }
+.verdict { width: 150px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 17px; font-weight: 700; color: #fff; }
+.v1 { background: #059669; } .v2 { background: #d97706; } .v3 { background: #dc2626; }
+.bad { background: #fecaca; padding: 0 3px; border-radius: 3px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">tag/addtagusers 的三种返回：errcode 是 0 不等于全部成功</div>
+  <div class="sub">请求：{"tagid":1, "userlist":["lisi","<span class="bad">nobody</span>","sunqi"], "partylist":[<span class="bad">99</span>]}</div>
+  <div class="case">
+    <div class="box resp mono">{"errcode":0,"errmsg":"ok"}</div>
+    <div class="verdict v1">全部成功</div>
+  </div>
+  <div class="case">
+    <div class="box warn mono">{"errcode":0,"errmsg":"ok",<br>&nbsp;"invalidlist":"nobody",<br>&nbsp;"invalidparty":[99]}</div>
+    <div class="verdict v2">部分成功<br>lisi、sunqi 加上了</div>
+  </div>
+  <div class="case">
+    <div class="box mono" style="border-color:#dc2626;background:#fef2f2">{"errcode":40070,<br>&nbsp;"errmsg":"all list invalid"}</div>
+    <div class="verdict v3">全部失败<br>一个都没加</div>
+  </div>
+  <table class="rec" style="margin-top:6px">
+    <tr><th>字段</th><th>类型</th><th>注意</th></tr>
+    <tr><td class="mono">invalidlist</td><td>字符串，用 | 分隔</td><td>要 Split('|') 才是账号列表</td></tr>
+    <tr><td class="mono">invalidparty</td><td>数字数组</td><td>和 invalidlist 形状不一样</td></tr>
+  </table>
+  <div class="note">依据官方文档「增加标签成员」90214 的返回结果 a) b) c)，内容已转述。三种返回都经模拟接口实测，真实企业未实机验证。</div>
+</div>
+</body></html>
