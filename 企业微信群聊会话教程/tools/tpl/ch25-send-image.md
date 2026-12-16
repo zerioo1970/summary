@@ -147,9 +147,11 @@ POST /cgi-bin/appchat/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 
 ## 25.4 拆解
 
+代码注释里的 ①②③ 是程序的三段（取 token、上传、发送）；屏幕输出里的 ①② 只数两次接口调用（上传、发送），取 token 那一步成功时不输出。两套编号不是一回事，对不上不用奇怪。
+
 | 代码 | 作用 |
 |---|---|
-| 上传那一段 | 和第 24 章第 2 步一样，只是返回值换了变量名 `upJson`，和后面的 `sendJson` 区分开 |
+| 上传那一段 | 和第 24 章第 2 步一样，只是返回值从 `result` 换成了变量名 `upJson`，和后面的 `sendJson` 区分开 |
 | `if (… != 0) { Console.WriteLine("上传失败：" + …); return; }` | 上传失败就结束，不再发送。输出里写明是哪一步失败，排查时不用猜 |
 | `string mediaId = (string)upJson["media_id"]!;` | 把 media_id 取成 `string`。`JsonNode` 直接放进匿名对象也能序列化，但取成 string 后意思更清楚，也方便打印 |
 | `msgtype = "image"` + `image = new { media_id = mediaId }` | msgtype 写什么，就要有一个同名的字段装内容（第 19 章）。匿名对象的属性名 `media_id` 就是 JSON 里的字段名，带下划线照写 |
@@ -235,7 +237,7 @@ msgtype 还是 `image`，装内容的字段却写成了 `picture`：
 | 86003 | chatid 不存在 | 发送 | chatid 写错 | 从数据库取 chatid（第 9 章） | ⚠ 未实测 |
 | 86008 | 非法操作非自己创建的群 | 发送 | 发到了别的应用建的群 | 只能发本应用建的群 | ⚠ 未实测 |
 
-✅ 的两行是用 curl 带假 token 调 `appchat/send` 实测的，请求体是 25.2 的图片消息：
+✅ 的两行是用 curl 带假 token 调 `appchat/send` 实测的。先把 25.2 的图片消息请求体存成当前目录下的 `img.json`，`-d @img.json` 表示「请求体从这个文件读」：
 
 ```
 $ curl -s -X POST -H "Content-Type: application/json" -d @img.json "https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=abc123"
