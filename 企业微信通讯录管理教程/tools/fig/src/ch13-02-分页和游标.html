@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+  <div class="title">游标分页：每次请求带上一页给的 next_cursor</div>
+  <div class="sub">示例：共 7 条记录，limit = 2，需要请求 4 次</div>
+
+  <div class="row"><div class="col box req"><h3><span class="tag">第 1 次请求</span></h3><div class="mono">{"cursor":"", "limit":2}</div><div class="note" style="margin-top:4px">cursor 为空 = 从头开始</div></div>
+  <div class="col box resp"><h3><span class="tag g">返回</span></h3><div class="mono">dept_user：zhangsan/1、lisi/2<br>next_cursor："287739ab…"</div></div></div>
+  <div class="arrow">↓ <span style="font-size:15px">把 next_cursor 放进下一次请求</span></div>
+
+  <div class="row"><div class="col box req"><h3><span class="tag">第 2 次请求</span></h3><div class="mono">{"cursor":"287739ab…", "limit":2}</div></div>
+  <div class="col box resp"><h3><span class="tag g">返回</span></h3><div class="mono">dept_user：zhangsan/2、wangwu/3<br>next_cursor："9a03d08f…"</div></div></div>
+  <div class="arrow">↓</div>
+
+  <div class="row"><div class="col box req"><h3><span class="tag">第 3 次请求</span></h3><div class="mono">{"cursor":"9a03d08f…", "limit":2}</div></div>
+  <div class="col box resp"><h3><span class="tag g">返回</span></h3><div class="mono">dept_user：zhaoliu/3、zhaoliu/4<br>next_cursor："4fcbd31f…"</div></div></div>
+  <div class="arrow">↓</div>
+
+  <div class="row"><div class="col box req"><h3><span class="tag">第 4 次请求</span></h3><div class="mono">{"cursor":"4fcbd31f…", "limit":2}</div></div>
+  <div class="col box warn"><h3><span class="tag o">返回</span></h3><div class="mono">dept_user：sunqi/1<br>next_cursor：""</div><div class="note" style="margin-top:4px">next_cursor 为空 = 没有下一页，停止</div></div></div>
+
+  <div class="note">游标是企业微信生成的一串字符，你看不懂它的含义，也不需要看懂，原样传回去就行。实际使用时 limit 设 10000，几千人的企业一次就取完。</div>
+</div>
+</body></html>
