@@ -96,3 +96,48 @@ REAL=1 tools/run.sh code/ch07/Step1-Xxx            # 连真实服务器（会在
 gettoken 91039、全局错误码 90313、频率限制 90312；创建群聊会话 90245、修改群聊会话 98913、获取群聊会话 98914、应用推送消息（appchat/send）90248、上传临时素材 90253。
 
 取正文的办法（网页是动态的）：`cd /tmp && python3 <教程目录>/tools/doc.py 90245`，结果在当前目录的 `d90245.txt`。文档里没写清楚的事情不要编，写「⚠ 未核实」。
+
+## 7. 范本和代码骨架
+
+- 文字范本：本书第 1 章 `tools/tpl/ch01-what-is-appchat.md`（没有 C# 代码）。
+- 带代码的章节范本：《企业微信通讯录管理教程》第 13 章，本机副本在 `/projects/sandbox/.tools/work/企业微信通讯录管理教程/tools/tpl/ch13-list-member-ids.md`（代码在同目录上两级的 `code/ch13/`）。结构、深度、语气照它来。
+- 第 4 章起，每个程序都用下面的骨架开头（第 4–6 章逐步讲出这几行，第 7 章起直接用，注释写「第 4 章讲过」）：
+
+```csharp
+// Ch07Demo\Program.cs（第 1 步：……）
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+
+string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
+string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
+
+var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+
+// ① 取 access_token（第 4 章讲过）
+var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+string token = (string)tokenJson["access_token"]!;
+
+// ② 调本章的接口：POST 用 PostAsJsonAsync + 匿名对象，返回用 ReadFromJsonAsync<JsonNode>
+var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", new
+{
+    name = "2026年超声项目群",
+    owner = "zhangsan",
+    userlist = new[] { "zhangsan", "lisi", "wangwu" },
+});
+var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
+if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
+Console.WriteLine($"建群成功，chatid：{result["chatid"]}");
+```
+
+- `JsonNode.ToJsonString()` 默认把中文转成 `\uXXXX`。要给读者看含中文的返回时，按字段输出（`result["name"]` 直接插进字符串是正常中文），或者用 `await resp.Content.ReadAsStringAsync()` 打印服务器的原文。第 5 章 5.4 节专门讲这个现象，其他章遇到时引用它。
+- 用到数据库的章节：NuGet 包 `Microsoft.Data.SqlClient` 7.1.1，同时显式引用 `System.Security.Cryptography.Pkcs` 10.0.x（消除 NU1903 漏洞警告，版本以 `dotnet add package` 实际装上的为准）；连接串 `Server=.;Database=WeComDemo;Integrated Security=True;TrustServerCertificate=True;`（第 9 章同时讲 SQL 登录写法 `User Id=wecom;Password=…`）；ADO.NET 写法和读者在 WebForm 里用的一样：`SqlConnection` + 参数化 `SqlCommand`。
+
+## 8. 分工编写时的规则（子任务必读）
+
+- 每个子任务在自己的 git worktree（分支 `wt/gX`）上工作，用分配给你的 `PORT`，**每章一个提交，提交信息「第 N 章：标题」，不要 push**。
+- 只改分配给你的章节的模板、渲染结果、代码、配图源文件和 PNG，以及你新建的 `tools/mock/h_NN_*.py`。**不要改 README、详细目录、其他章节、`core.py`、`h_50_appchat.py`、`run.sh`**；发现模拟接口必须修改时，在报告里写清楚改什么、依据哪篇官方文档，由主编改。
+- 每章的小节、新概念、练习按 `详细目录.md` 写。核对官方文档后发现目录有出入（例如参数名、限制不同），按文档写，在报告里说明。
+- 章节之间的链接写成 `[第 N 章](chNN-slug.md)`，slug 见第 3 节。
+- 每章写完：`python3 tools/render.py chNN-slug`，确认没有残留 `{{`，代码都能编译运行，图片都存在。
+- 报告写：每章文件名和行数、实测了哪些（模拟/真实服务器）、标了未验证的地方、对目录的修改建议。
