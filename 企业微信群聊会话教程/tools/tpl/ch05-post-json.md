@@ -195,7 +195,7 @@ graph TB
 | | 默认设置（转义） | 原样发出 |
 |---|---|---|
 | 符合 JSON 标准吗 | 符合 | 符合 |
-| 会不会碰上 40033 | ⚠ 未实测，有这个可能 | 请求体里没有 `\uxxxx`，不会因为这一条出错 |
+| 会不会碰上 40033 | ⚠ 未实测，有这个可能 | 中文、`<`、`>`、`&` 不再写成 `\uxxxx`，不会因为它们出错。表情符号仍会转义，消息里尽量不用表情（⚠ 真实服务器对表情的处理未实测） |
 | 日志、模拟接口记录里看到的 | `\u5E74\u8D85…`，要换算才知道是什么字 | 直接是中文 |
 | 要多写什么 | 不用 | 开头多一行设置，每次发送多传一个参数 |
 
@@ -239,7 +239,7 @@ var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = Java
 | `JsonSerializerOptions` | 序列化设置（serializer options，控制 C# 对象怎样写成 JSON）。在 `System.Text.Json` 命名空间 |
 | `new JsonSerializerOptions(JsonSerializerOptions.Web)` | 以 Web 设置为底复制一份。`PostAsJsonAsync` 不传第三个参数时用的就是 Web 设置，所以原来的规则全部保留，包括 5.2 节说的「属性名首字母转小写」 |
 | `{ Encoder = … }` | 只换掉其中一项：编码器（encoder，决定哪些字符要写成 `\uXXXX`） |
-| `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` | 在 `System.Text.Encodings.Web` 命名空间。它只转义 JSON 必须转义的字符（双引号、反斜杠、换行这些控制字符），中文和 `<`、`>`、`&` 原样写出 |
+| `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` | 在 `System.Text.Encodings.Web` 命名空间。它只转义 JSON 必须转义的字符（双引号、反斜杠、换行这些控制字符），中文和 `<`、`>`、`&` 原样写出。例外：表情符号（emoji）和少数特殊字符仍会写成 `\uXXXX`（✅ .NET 10 实测：`👍` 变成 `\uD83D\uDC4D`） |
 | 名字里的 `Unsafe` | 指这样的 JSON **直接嵌进 HTML 页面**（比如写进 `<script>` 标签）时可能被利用。发给企业微信服务器的请求体不嵌进网页，没有这个问题 |
 | 变量名 `json` | 本书统一叫 `json`，在程序开头定义一次，之后每个 `PostAsJsonAsync` 都传它 |
 
@@ -251,7 +251,7 @@ var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = Java
 | ③ | 默认设置连 `<`、`>`、`&` 也转义。第 20 章 `<@lisi>`、第 21 章 `<font>`、第 22 章链接里的 `&` 都会遇到，用了 json 设置就是原样 |
 | ④ | 两种写法各自解析回来，群名相同：按 JSON 标准它们等价 |
 | ⑤ | `PostAsJsonAsync(地址, body, json)`：第三个参数传 json 设置，发出去的就是 ② |
-| ⑥⑦ | 读回来的 `JsonNode` 用 `ToJsonString()` 打印，又被转义了，这只是打印方式。要打印含中文的 JSON 时，写 `ToJsonString(json)` |
+| ⑥⑦ | 程序用 `appchat/get`（按 chatid 查群，第 11 章细讲）把刚建的群读回来，`chat_info` 是返回里装群信息的那一层。读回来的 `JsonNode` 用 `ToJsonString()` 打印，又被转义了，这只是打印方式。要打印含中文的 JSON 时，写 `ToJsonString(json)` |
 | ⑧ | 按字段取值插进字符串，本来就是正常中文 |
 
 结论：
@@ -305,7 +305,7 @@ json 设置是以 Web 设置为底复制的，属性名的规则没变。实测�
 {"errcode":86204,"errmsg":"userlist required, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=86204"}
 ```
 
-发出去的是 `"userlist":"zhangsan,lisi,wangwu"`：一个字符串，不是数组。文档要求的是数组，字符串不算。官方 40035 的帮助里也专门提醒过发消息接口的 userlist：要写成 `["user1","user2"]` 的数组格式，不是字符串（内容已转述）。⚠ 真实服务器对 `appchat/create` 返回哪个错误码未实测。
+发出去的是 `"userlist":"zhangsan,lisi,wangwu"`：一个字符串，不是数组。文档要求的是数组，字符串不算。官方 40035 的帮助里也专门提醒过 userlist：要写成 `["user1","user2"]` 的数组格式，不是字符串（内容已转述）。⚠ 真实服务器对 `appchat/create` 返回哪个错误码未实测。
 
 从数据库读出逗号分隔的字符串时，先 `Split(',')` 变成数组再放进匿名对象。
 
