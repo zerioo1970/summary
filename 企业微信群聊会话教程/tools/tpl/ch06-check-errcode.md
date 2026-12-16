@@ -172,7 +172,9 @@ if ((int)x!["errcode"]! != 0) { Console.WriteLine(x.ToJsonString()); return; }
 
 ## 6.4 群聊接口常见的错误码
 
-![群聊接口的错误码：看前几位就知道往哪儿查](images/ch06-03-错误码分几类.png)
+![群聊接口的错误码：分四类查](images/ch06-03-错误码分几类.png)
+
+错误码的数字不能按开头几位分类：同样是 40 开头，40013 是企业 ID 不对，40008 是消息类型不对。图里按「出错的是哪一步」分成四类，具体含义查下表。
 
 下表取自官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)（内容已转述）。86xxx 一段需要真实企业才会出现，本书都**没有在真实服务器上实测**；模拟接口按这张表返回，正文里遇到时标「⚠ 未实测」。
 
@@ -238,7 +240,7 @@ MOCK_BLOCK_IP=1：{"errcode":60020,"errmsg":"not allow to access from your ip, h
 程序说「建群成功」，chatid 却是空的。出错的返回里没有 `chatid` 字段，`result["chatid"]` 是 null，插进字符串变成空。编译时还有一条警告（实测）：
 
 ```
-Program.cs(25,34): warning CS8602: Dereference of a possibly null reference.
+Program.cs(29,34): warning CS8602: Dereference of a possibly null reference.
 ```
 
 这是最危险的一种：没有异常，没有报错。如果后面的代码把这个空 chatid 存进数据库（第 9 章），再拿去发消息（第 19 章），会在几步之后才报一个看不出原因的错。**出错的地方和报错的地方隔得越远，越难查。**
@@ -274,7 +276,7 @@ POST 请求遇到 `The input does not contain any JSON tokens`，先在 `ReadFro
 | 41001，但地址里明明写了 `access_token=` | 取 token 那一步失败了没发现 | 取 token 后也要检查 errcode | ✅ 真实服务器 |
 | 「成功」了，但 chatid 是空的 | 没检查 errcode 就取值 | 每次调用后都检查 | ✅ 模拟接口 |
 | `JsonException: The input does not contain any JSON tokens` | POST 的地址拼错，服务器回 404 空正文 | 打印 `resp.StatusCode`，对照文档检查地址 | ✅ 真实服务器 |
-| `HttpRequestException: … 404 (Not Found)` | GET 的地址拼错 | 对照文档检查地址 | ⚠ 本章未单独实测（附录 C 用真实服务器演示过拼错地址返回 404） |
+| `HttpRequestException: Response status code does not indicate success: 404 (Not Found).` | GET 的地址拼错 | 对照文档检查地址 | ✅ 真实服务器（把 `gettoken` 拼成 `gettokenn` 实测） |
 | warning CS8602 | 编译器提醒这里可能是 null | 多半是少了一次 errcode 检查 | ✅ 编译实测 |
 
 ---
