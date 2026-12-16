@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 860px; }
+table.rec td, table.rec th { font-size: 14.5px; padding: 7px 10px; }
+.y { color: #047857; font-weight: 700; }
+.n { color: #b91c1c; font-weight: 700; }
+.c { display: inline-block; min-width: 15px; text-align: center; border: 1px solid #cbd5e1; border-radius: 3px; margin-right: 1px; font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; }
+.c.x { background: #fecaca; border-color: #f87171; }
+</style></head><body>
+<div class="fig">
+  <div class="title">chatid 的三条规则，本地能查两条</div>
+  <table class="rec" style="margin-bottom:14px">
+    <tr><th style="width:40%">规则</th><th>谁来检查</th><th>不合格时</th></tr>
+    <tr><td>① 只能是 0-9、a-z、A-Z</td><td>程序先用正则检查</td><td>服务器返回 86001</td></tr>
+    <tr><td>② 最长 32 个字符</td><td>程序先用正则检查</td><td>服务器返回 86205</td></tr>
+    <tr><td>③ 不能和已有的群重复</td><td>只有服务器知道</td><td>服务器返回 86215</td></tr>
+  </table>
+  <table class="rec">
+    <tr><th>例子</th><th>逐个字符看</th><th>结果</th></tr>
+    <tr><td class="mono">proj2027001</td><td><span class="c">p</span><span class="c">r</span><span class="c">o</span><span class="c">j</span><span class="c">2</span><span class="c">0</span><span class="c">2</span><span class="c">7</span><span class="c">0</span><span class="c">0</span><span class="c">1</span></td><td class="y">√ 合格</td></tr>
+    <tr><td class="mono">proj-2027</td><td><span class="c">p</span><span class="c">r</span><span class="c">o</span><span class="c">j</span><span class="c x">-</span><span class="c">2</span><span class="c">0</span><span class="c">2</span><span class="c">7</span></td><td class="n">× 有横线 ①</td></tr>
+    <tr><td class="mono">proj_2027</td><td><span class="c">p</span><span class="c">r</span><span class="c">o</span><span class="c">j</span><span class="c x">_</span><span class="c">2</span><span class="c">0</span><span class="c">2</span><span class="c">7</span></td><td class="n">× 有下划线 ①</td></tr>
+    <tr><td>项目2027</td><td><span class="c x">项</span><span class="c x">目</span><span class="c">2</span><span class="c">0</span><span class="c">2</span><span class="c">7</span></td><td class="n">× 有中文 ①</td></tr>
+    <tr><td class="mono">proj 2027</td><td><span class="c">p</span><span class="c">r</span><span class="c">o</span><span class="c">j</span><span class="c x">&nbsp;</span><span class="c">2</span><span class="c">0</span><span class="c">2</span><span class="c">7</span></td><td class="n">× 有空格 ①</td></tr>
+    <tr><td>33 个字符的编号</td><td>p r o j 2 0 2 7 0 0 1 0 0 …（共 33 个）</td><td class="n">× 太长 ②</td></tr>
+    <tr><td class="mono">proj2026</td><td>格式没问题，但这个群已经建过了</td><td class="n">× 重复 ③</td></tr>
+  </table>
+  <div class="note">86001、86205、86215 按模拟接口实测，真实服务器未实测。<br/>全局错误码里还有 86206「数字 chatid 过大」：chatid 用字母开头，避开纯数字。</div>
+</div>
+</body></html>
