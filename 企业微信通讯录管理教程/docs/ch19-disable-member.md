@@ -7,7 +7,7 @@
 ## 开始之前
 
 - 前面几章你已经会了：
-  - 第 14 章：用 `user/get` 读成员信息，其中 `status` 字段表示激活状态；
+  - 第 14 章：用 `user/get` 读成员信息，其中 `status` 字段表示激活状态。读详情用自建应用的 Secret，所以本章程序和第 18 章一样取两个 access_token：`token` 用来改，`appToken` 用来读；
   - 第 18 章：用 `user/update` 修改成员，只传要改的字段。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：50 分钟。
@@ -111,19 +111,23 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "zhangsan";
 
 // ② 禁用前读一次状态
-var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var before = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 if ((int)before!["errcode"]! != 0) { Console.WriteLine(before.ToJsonString()); return; }
 Console.WriteLine($"禁用前：{before["name"]}  status={before["status"]}（{StatusText((int)before["status"]!)}）");
 
@@ -134,7 +138,7 @@ Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
 // ④ user/get 不返回 enable，要看 status
-var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 Console.WriteLine($"禁用后：{after!["name"]}  status={after["status"]}（{StatusText((int)after["status"]!)}）  部门={after["department"]!.ToJsonString()}  手机={after["mobile"]}");
 
 // status 的含义见官方文档「读取成员」
@@ -218,14 +222,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "zhangsan";
 await ShowStatus("一开始");
@@ -242,7 +250,7 @@ foreach (int enable in new[] { 0, 1 })
 // 读一次 user/get，输出 status
 async Task ShowStatus(string title)
 {
-    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
     if ((int)u!["errcode"]! != 0) { Console.WriteLine(u.ToJsonString()); return; }
     Console.WriteLine($"{title}：{u["name"]}  status={u["status"]}");
 }
@@ -264,7 +272,7 @@ enable=1 以后：张三  status=1
 |---|---|
 | `foreach (int enable in new[] { 0, 1 })` | 依次传 0 和 1，同一段代码做禁用和启用 |
 | `new { userid = userId, enable }` | 匿名对象的简写：属性名就用变量名 `enable`，等于 `enable = enable` |
-| `async Task ShowStatus(string title)` | 局部函数，可以直接用外面的 `http`、`token`、`userId`。三次读状态共用它 |
+| `async Task ShowStatus(string title)` | 局部函数，可以直接用外面的 `http`、`appToken`、`userId`。三次读状态共用它 |
 
 启用以后，这个人的部门、职务、手机号都还是禁用前的样子（第 1 步已经看到，禁用不动其他字段）。这是禁用和删除最大的不同：删除以后再加回来，等于一个新人。
 
@@ -327,7 +335,7 @@ var resp = await http.PostAsJsonAsync($"user/update?access_token={token}", new {
 ```
 禁用前：张三  status=1（已激活）
 {"errcode":0,"errmsg":"updated"}
-禁用后：张三  status=1（已激活）
+禁用后：张三  status=1（已激活）  部门=[1,2]  手机=13800000001
 ```
 
 返回的是成功，人却没被禁用。模拟接口不认识 `enabled`，直接忽略了。这就是为什么改完要再读一次 `status` 核对，不能只看 `errcode`。⚠️ 真实服务器遇到不认识的字段是否也是忽略，未实机验证；文档只写了扩展属性里未知的属性会被忽略。
@@ -476,14 +484,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "lisi";   // 李四还没激活企业微信
 await ShowStatus("一开始");
@@ -498,7 +510,7 @@ foreach (int enable in new[] { 0, 1 })
 
 async Task ShowStatus(string title)
 {
-    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+    var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
     if ((int)u!["errcode"]! != 0) { Console.WriteLine(u.ToJsonString()); return; }
     Console.WriteLine($"{title}：{u["name"]}  status={u["status"]}");
 }

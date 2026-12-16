@@ -8,7 +8,7 @@
 
 - 前面几章你已经会了：
   - 第 6 章：用 `GetFromJsonAsync` 发 GET 请求；
-  - 第 14 章：用 `user/get` 读一个人的信息（删除前用它显示「要删的是谁」）；
+  - 第 14 章：用 `user/get` 读一个人的信息（删除前用它显示「要删的是谁」）。它要用自建应用的 Secret，删除只能用通讯录同步的 Secret，所以本章程序和第 18、19 章一样取两个 access_token：`token` 用来删，`appToken` 用来读；
   - 第 19 章：禁用和删除的区别。拿不准要不要删的，先禁用。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
@@ -143,13 +143,13 @@ PS D:\wecom-study\Ch20Demo> dotnet run
 
 ```mermaid
 graph TB
-    A[user/get 读出这个人] --> B{"errcode 是 0？"}
+    A["user/get 读出这个人"] --> B{"errcode 是 0？"}
     B -- 否 --> C["输出错误，结束<br/>一个人也不删"]
     B -- 是 --> D["显示姓名、账号、<br/>手机、部门"]
     D --> E{"输入的是 y？"}
     E -- 否 --> F["输出「已取消」<br/>结束"]
-    E -- 是 --> G[user/delete]
-    G --> H[user/get 再读一次核对]
+    E -- 是 --> G["user/delete"]
+    G --> H["user/get 再读一次核对"]
 ```
 
 `Program.cs` 整个替换成：

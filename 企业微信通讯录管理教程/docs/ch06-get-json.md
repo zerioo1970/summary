@@ -142,7 +142,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
@@ -199,7 +199,7 @@ GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E9%80%9A%E8%AE%AF%E5
 GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef&userid=zhangsan
 ```
 
-⚠️ 真实企业的成功输出未实机验证。用通讯录同步以外的 Secret（比如 2022 年 6 月 20 日以后新建的自建应用）读成员时，手机号等字段可能读不到，见第 14 章。
+⚠️ 真实企业的成功输出未实机验证。第 6–12 章为了少讲一个概念，只用一个 Secret，连模拟接口演示。到了真实企业，`user/get` 要换成**自建应用的 Secret**：2022 年 8 月 15 日以后新加的可信 IP 用通讯录同步的 Secret 调不了读取成员；2022 年 6 月 20 日以后新建的自建应用读不到手机号等字段。两件事都在第 14 章 14.2 讲。
 
 ### 拆解
 
@@ -431,7 +431,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -468,7 +468,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");

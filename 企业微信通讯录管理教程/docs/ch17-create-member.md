@@ -220,7 +220,7 @@ PS D:\wecom-study\Ch17Demo> dotnet run
 
 | 代码 | 作用 |
 |---|---|
-| `var body = new { … }` | 匿名对象，属性名就是 JSON 字段名，必须和文档一样（小写、带下划线） |
+| `var body = new { … }` | 匿名对象。`PostAsJsonAsync` 把属性名的首字母转成小写后当作 JSON 字段名（第 7 章），不会加下划线，所以属性名照文档写（小写、带下划线） |
 | `department = new[] { 2 }` | 数组字段用 `new[] { … }`，序列化成 `[2]`。只在一个部门也要写成数组 |
 | `gender = "1"` | 文档里 gender 是字符串，写成 `gender = 1` 会变成 JSON 数字。⚠️ 真实服务器收到数字 1 会不会报错，未核实，照文档写字符串 |
 | `to_invite = false` | C# 的 `false` 序列化成 JSON 的 `false` |

@@ -8,7 +8,7 @@
 
 - 前面几章你已经会了：
   - 第 6 章：用 `GetFromJsonAsync` 发 GET 请求；
-  - 第 14 章：用 `user/get` 读一个人的信息（删除前用它显示「要删的是谁」）；
+  - 第 14 章：用 `user/get` 读一个人的信息（删除前用它显示「要删的是谁」）。它要用自建应用的 Secret，删除只能用通讯录同步的 Secret，所以本章程序和第 18、19 章一样取两个 access_token：`token` 用来删，`appToken` 用来读；
   - 第 19 章：禁用和删除的区别。拿不准要不要删的，先禁用。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
@@ -114,14 +114,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "lisi";
 
@@ -131,7 +135,7 @@ Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
 // ③ 再读一次，确认这个人已经不在了
-var check = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var check = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 Console.WriteLine($"删除后再读 {userId}：errcode={check!["errcode"]}");
 ```
 
@@ -166,13 +170,13 @@ PS D:\wecom-study\Ch20Demo> dotnet run
 
 ```mermaid
 graph TB
-    A[user/get 读出这个人] --> B{"errcode 是 0？"}
+    A["user/get 读出这个人"] --> B{"errcode 是 0？"}
     B -- 否 --> C["输出错误，结束<br/>一个人也不删"]
     B -- 是 --> D["显示姓名、账号、<br/>手机、部门"]
     D --> E{"输入的是 y？"}
     E -- 否 --> F["输出「已取消」<br/>结束"]
-    E -- 是 --> G[user/delete]
-    G --> H[user/get 再读一次核对]
+    E -- 是 --> G["user/delete"]
+    G --> H["user/get 再读一次核对"]
 ```
 
 `Program.cs` 整个替换成：
@@ -183,19 +187,23 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "lisi";
 
 // ② 先读出这个人，让操作的人看清楚要删的是谁；账号不存在在这里就停下
-var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
 Console.WriteLine($"即将删除：{user["name"]}（{user["userid"]}）  职务={user["position"]}  手机={user["mobile"]}  部门={user["department"]!.ToJsonString()}");
 Console.WriteLine("删除后不能恢复，成员的信息和消息记录都会被清除。");
@@ -214,7 +222,7 @@ var result = await http.GetFromJsonAsync<JsonNode>($"user/delete?access_token={t
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
-var check = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var check = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 Console.WriteLine($"删除后再读 {userId}：errcode={check!["errcode"]}");
 ```
 
@@ -435,7 +443,8 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 // ① 没给参数就提示用法，不要默认删谁
 if (args.Length != 1)
@@ -447,14 +456,17 @@ string userId = args[0];
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ② 取 access_token
+// ② 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ③ 先读出这个人；参数来自键盘，用 Uri.EscapeDataString 防止里面有 & 之类的字符把网址拼坏
 string id = Uri.EscapeDataString(userId);
-var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={id}");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine($"找不到账号 {userId}：{user.ToJsonString()}"); return; }
 Console.WriteLine($"即将删除：{user["name"]}（{user["userid"]}）  部门={user["department"]!.ToJsonString()}");
 
@@ -492,19 +504,23 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // 改通讯录只能用它（第 3 章）
+string appSecret = "自建应用的Secret";     // user/get 读详情用它（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-// ① 取 access_token
+// ① 取两个 access_token：通讯录同步的用来改，自建应用的用来读（第 14 章）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "lisi";
 string logFile = Path.GetFullPath("delete-log.txt");
 
-var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
 Console.WriteLine($"即将删除：{user["name"]}（{user["userid"]}）");
 

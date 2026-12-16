@@ -124,7 +124,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 
 // 要修改的内容：空字符串、空数组表示「这一项不改」
 string userId = "lisi";
@@ -418,7 +418,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 
 string userId = "lisi";
 string newPosition = "";                  // 空字符串表示不改
@@ -469,7 +469,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 string userId = "lisi";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };

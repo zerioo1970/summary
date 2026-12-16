@@ -155,7 +155,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 var watch = Stopwatch.StartNew();   // 计时：从程序开始到读完所有人
@@ -241,7 +241,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 var watch = Stopwatch.StartNew();
@@ -287,7 +287,7 @@ zhaoliu  赵六  [60 秒]
 sunqi  孙七  [60 秒]
 ```
 
-读王五时超限，程序等了 60 秒，重试成功，后面的人继续读完。5 个人一个没少。
+读王五时超限，程序等了 60 秒，重试成功，后面的人继续读完。5 个人一个没少。方括号里的秒数是四舍五入的，每次运行可能差 1 秒（实测有时最后一行是 `[61 秒]`）。
 
 不打开开关时（模拟接口实测），5 个人都在 0 秒内读完，和第 1 步一样，45009 那段代码不会执行。
 
@@ -460,7 +460,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 int planned = 2000;                      // 要估算的人数
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
