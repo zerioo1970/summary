@@ -105,12 +105,16 @@ POST https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=ACCESS_TOKEN
 ```csharp
 // Ch20Demo\Program.cs（第 1 步：@ 一个人）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -128,7 +132,7 @@ var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", new
         content = "请今天下班前把客户报价单发到群里。",
         mentioned_list = new[] { "lisi" },
     },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine("消息已发出，提醒了 lisi");
@@ -184,12 +188,16 @@ PS D:\wecom-chat\Ch20Demo> dotnet run
 ```csharp
 // Ch20Demo\Program.cs（第 2 步：@ 所有人）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -206,7 +214,7 @@ var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", new
         content = "明天上午 9 点在 3 楼会议室开项目启动会，全员参加。",
         mentioned_list = new[] { "@all" },
     },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine("消息已发出，提醒了所有人");
@@ -388,6 +396,8 @@ PS D:\wecom-chat\Ch20Demo> dotnet add package System.Security.Cryptography.Pkcs 
 ```csharp
 // Ch20Demo\Program.cs（练习 1：从数据库读群的负责人，发消息时 @ 他）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Data.SqlClient;
 
@@ -408,6 +418,8 @@ using (var conn = new SqlConnection(connStr))
 if (ownerId == null) { Console.WriteLine($"表里没有启用中的群 {chatId}"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ② 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -424,7 +436,7 @@ var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", new
         content = "本周项目周报还没有提交，请负责人今天处理。",
         mentioned_list = new[] { ownerId },
     },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"消息已发出，提醒了 {ownerId}");
@@ -447,12 +459,16 @@ Console.WriteLine($"消息已发出，提醒了 {ownerId}");
 ```csharp
 // Ch20Demo\Program.cs（练习 2：@ 两个人）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -469,7 +485,7 @@ var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", new
         content = "客户明天来验收，请两位今天把演示环境准备好。",
         mentioned_list = new[] { "lisi", "wangwu" },
     },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine("消息已发出，提醒了 lisi、wangwu");

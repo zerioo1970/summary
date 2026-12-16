@@ -80,6 +80,8 @@ PS D:\wecom-chat> dotnet new console -n Ch14Demo
 ```csharp
 // Ch14Demo\Program.cs（第 1 步：把 lisi 移出 proj2026）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -88,6 +90,8 @@ string chatId = "proj2026";
 string removeUser = "lisi";             // 要移出的人
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -104,7 +108,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
 {
     chatid = chatId,
     del_user_list = new[] { removeUser },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"update 返回：{result.ToJsonString()}");
@@ -156,6 +160,8 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 ```csharp
 // Ch14Demo\Program.cs（第 2 步：先列出要移出的人，键盘输入 y 才执行）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -164,6 +170,8 @@ string chatId = "proj2026";
 string[] removeUsers = { "lisi" };      // 要移出的人，可以写几个
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -194,7 +202,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
 {
     chatid = chatId,
     del_user_list = removeUsers,
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 
@@ -449,6 +457,8 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 ```csharp
 // Ch14Demo\Program.cs（练习 1：同一次调用里一个加、一个移出）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -456,6 +466,8 @@ string secret = "自建应用的Secret";       // 换成「群通知助手」应
 string chatId = "proj2026";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -472,7 +484,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
     chatid = chatId,
     add_user_list = new[] { "zhaoliu" },
     del_user_list = new[] { "lisi" },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 
@@ -497,6 +509,8 @@ Console.WriteLine($"调整后：{after["chat_info"]!["userlist"]!.ToJsonString()
 ```csharp
 // Ch14Demo\Program.cs（练习 2：移出后少于 2 人时不执行）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -505,6 +519,8 @@ string chatId = "proj2026";
 string[] removeUsers = { "lisi", "wangwu" };   // 移出后只剩张三 1 个人
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -525,7 +541,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
 {
     chatid = chatId,
     del_user_list = removeUsers,
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 ```

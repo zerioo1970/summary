@@ -129,12 +129,16 @@ PS D:\wecom-chat> dotnet new console -n Ch26Demo
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -168,7 +172,7 @@ var sendResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     chatid = "proj2026",
     msgtype = "file",
     file = new { media_id = mediaId },
-});
+}, json);
 var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine("发送失败：" + sendJson.ToJsonString()); return; }
 Console.WriteLine($"② 文件已发到 proj2026，群里显示的文件名：{fileName}");
@@ -257,6 +261,8 @@ HTTP 头原本只允许 ASCII 字符（英文字母、数字、符号）。.NET 
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -269,6 +275,8 @@ string ext = Path.GetExtension(fileName).ToLowerInvariant();
 if (!safeTypes.Contains(ext)) { Console.WriteLine($"{fileName} 是 {ext} 格式，不能作为保密消息发送"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ② 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -300,7 +308,7 @@ var sendResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     msgtype = "file",
     file = new { media_id = mediaId },
     safe = 1,
-});
+}, json);
 var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine("发送失败：" + sendJson.ToJsonString()); return; }
 Console.WriteLine($"{fileName} 已作为保密消息发到 proj2026");
@@ -539,12 +547,16 @@ $ curl -s -F "media=@价格表.xlsx" "https://qyapi.weixin.qq.com/cgi-bin/media/
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -577,7 +589,7 @@ var sendResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     chatid = "notice01",
     msgtype = "file",
     file = new { media_id = (string)upJson["media_id"]! },
-});
+}, json);
 var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine("发送失败：" + sendJson.ToJsonString()); return; }
 Console.WriteLine($"已发到 notice01，群里显示的文件名：{showName}");
@@ -606,6 +618,8 @@ Content-Disposition: form-data; name="media"; filename="销售日报-2026-12-16.
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -615,6 +629,8 @@ string[] safeTypes = { ".txt", ".pdf", ".doc", ".docx", ".ppt", ".pptx", ".xls",
 string[] files = { "销售日报.xlsx", "价格表.xlsx", "价格表.zip" };
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -652,7 +668,7 @@ foreach (string fileName in files)
         msgtype = "file",
         file = new { media_id = (string)upJson["media_id"]! },
         safe,
-    });
+    }, json);
     var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine($"{fileName}：发送失败 {sendJson.ToJsonString()}"); continue; }
     Console.WriteLine($"{fileName}：已发送，{(safe == 1 ? "保密消息" : "普通文件消息")}");

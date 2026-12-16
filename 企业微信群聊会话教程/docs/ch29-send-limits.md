@@ -157,6 +157,8 @@ PS D:\wecom-chat> dotnet new console -n Ch29Demo
 // Ch29Demo\Program.cs（第 1 步：连续发 5 条，每条之间按群人数等待）
 using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -164,6 +166,8 @@ string secret = "自建应用的Secret";       // 换成「群通知助手」应
 string chatId = "proj2026";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 var watch = Stopwatch.StartNew();
 
 // ① 取 access_token（第 4 章讲过）
@@ -193,7 +197,7 @@ for (int i = 1; i <= total; i++)
         chatid = chatId,
         msgtype = "text",
         text = new { content = $"第 {i}/{total} 条：设备巡检提醒，请在今天下班前填写巡检表" },
-    });
+    }, json);
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)result!["errcode"]! != 0) { Console.WriteLine($"第 {i} 条发送失败：{result.ToJsonString()}"); return; }
 
@@ -240,6 +244,8 @@ proj2026 有 3 人，每条算 3 人次，每条之间等 600 毫秒
 // Ch29Demo\Program.cs（第 2 步：遇到 45009 等 60 秒，再发这一条一次）
 using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -247,6 +253,8 @@ string secret = "自建应用的Secret";       // 换成「群通知助手」应
 string chatId = "proj2026";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 var watch = Stopwatch.StartNew();
 
 // ① 取 access_token（第 4 章讲过）
@@ -269,7 +277,7 @@ for (int i = 1; i <= total; i++)
         msgtype = "text",
         text = new { content = $"第 {i}/{total} 条：设备巡检提醒，请在今天下班前填写巡检表" },
     };
-    var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", body);
+    var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", body, json);
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 
     // ③ 45009：按分钟的频率拦截，60 秒后解除。被拦下的这一条没有发出去，等够了再发一次
@@ -277,7 +285,7 @@ for (int i = 1; i <= total; i++)
     {
         Console.WriteLine($"[{watch.Elapsed.TotalSeconds:F0} 秒] 第 {i} 条：发送太频繁（45009），等 60 秒后重发");
         await Task.Delay(TimeSpan.FromSeconds(60));
-        resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", body);
+        resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", body, json);
         result = await resp.Content.ReadFromJsonAsync<JsonNode>();
     }
 
@@ -590,6 +598,8 @@ notice01：3 人 → 3 人次
 // Ch29Demo\Program.cs（练习 2：每发 10 条暂停一次）
 using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -602,6 +612,8 @@ int pauseMs = 4000;
 int total = 25;
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 var watch = Stopwatch.StartNew();
 
 // ① 取 access_token（第 4 章讲过）
@@ -616,7 +628,7 @@ for (int i = 1; i <= total; i++)
         chatid = "proj2026",
         msgtype = "text",
         text = new { content = $"第 {i}/{total} 条：设备 {i:D3} 巡检提醒" },
-    });
+    }, json);
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)result!["errcode"]! != 0) { Console.WriteLine($"第 {i} 条发送失败：{result.ToJsonString()}"); return; }
 

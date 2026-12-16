@@ -1,11 +1,15 @@
 // Ch08Demo\Program.cs（练习 2 参考答案：同一个 chatid 建两次）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -23,7 +27,7 @@ for (int i = 1; i <= 2; i++)
         owner = "zhangsan",
         userlist = new[] { "zhangsan", "lisi", "wangwu" },
         chatid = chatId,
-    });
+    }, json);
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
     int errcode = (int)result!["errcode"]!;
 

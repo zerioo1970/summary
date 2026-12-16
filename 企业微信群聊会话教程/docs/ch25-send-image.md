@@ -114,12 +114,16 @@ PS D:\wecom-chat> dotnet new console -n Ch25Demo
 // Ch25Demo\Program.cs（第 1 步：上传图片 → 把 media_id 发到 2026年超声项目群）
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）。上传和发送用同一个 token
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -151,7 +155,7 @@ var sendResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     msgtype = "image",
     image = new { media_id = mediaId },
     safe = 0,                      // 0 普通消息（默认值，可以不写）；1 保密消息，第 26 章讲
-});
+}, json);
 var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine("发送失败：" + sendJson.ToJsonString()); return; }
 Console.WriteLine("② 图片已发到 proj2026（2026年超声项目群）");
@@ -395,6 +399,8 @@ $ curl -s -X POST -H "Content-Type: application/json" -d @img.json "https://qyap
 // Ch25Demo\Program.cs（练习 1 参考答案：上传前先检查报表截图，发图片再补一句文字说明）
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -409,6 +415,8 @@ long size = new FileInfo(picture).Length;
 if (size <= 5 || size > 10 * 1024 * 1024) { Console.WriteLine($"{picture} 有 {size} 字节，要大于 5 字节、不超过 10MB"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ② 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -438,7 +446,7 @@ var sendResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     chatid = "proj2026",
     msgtype = "image",
     image = new { media_id = mediaId },
-});
+}, json);
 var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine("发送图片失败：" + sendJson.ToJsonString()); return; }
 
@@ -448,7 +456,7 @@ var textResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     chatid = "proj2026",
     msgtype = "text",
     text = new { content = "以上是 12 月 16 日的销售日报截图，有问题请在群里提出。" },
-});
+}, json);
 var textJson = await textResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)textJson!["errcode"]! != 0) { Console.WriteLine("图片已发出，文字说明发送失败：" + textJson.ToJsonString()); return; }
 Console.WriteLine($"已把 {picture}（{size} 字节）和文字说明发到 proj2026");
@@ -478,12 +486,16 @@ Console.WriteLine($"已把 {picture}（{size} 字节）和文字说明发到 pro
 // Ch25Demo\Program.cs（练习 2 参考答案：同一张图发到两个群，只上传一次）
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -516,7 +528,7 @@ foreach (string chatId in new[] { "proj2026", "notice01" })
         chatid = chatId,
         msgtype = "image",
         image = new { media_id = mediaId },
-    });
+    }, json);
     var sendJson = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)sendJson!["errcode"]! != 0) { Console.WriteLine($"{chatId} 发送失败：{sendJson.ToJsonString()}"); continue; }
     Console.WriteLine($"{chatId} 发送成功");

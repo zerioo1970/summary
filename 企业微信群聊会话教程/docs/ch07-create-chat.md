@@ -151,12 +151,16 @@ PS D:\wecom-chat> dotnet new console -n Ch07Demo
 ```csharp
 // Ch07Demo\Program.cs（第 1 步：建一个 3 人的群）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -169,7 +173,7 @@ var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", ne
     name = "2026年超声项目群",                          // 群名，最多 50 个字，超过会被截断
     owner = "zhangsan",                                  // 群主，必须是 userlist 里的人
     userlist = new[] { "zhangsan", "lisi", "wangwu" },   // 成员账号，至少 2 人
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());               // 先看一眼服务器的原始返回
 
@@ -227,12 +231,16 @@ POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 ```csharp
 // Ch07Demo\Program.cs（第 2 步：不指定群主）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -244,7 +252,7 @@ var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", ne
 {
     name = "销售部周例会群",
     userlist = new[] { "zhangsan", "lisi", "zhaoliu" },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 string chatId = (string)result["chatid"]!;
@@ -501,12 +509,16 @@ Console.WriteLine($"服务器选的群主：{info["chat_info"]!["owner"]}");
 ```csharp
 // Ch07Demo\Program.cs（练习 1 参考答案：4 个成员建群，输出人数）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -521,7 +533,7 @@ var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", ne
     name = "华东区项目协调群",
     owner = "wangwu",
     userlist = members,
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 
@@ -546,12 +558,16 @@ Console.WriteLine($"成员 {members.Length} 人：{string.Join("、", members)}"
 ```csharp
 // Ch07Demo\Program.cs（练习 2 参考答案：群名带上当天日期）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -566,7 +582,7 @@ var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", ne
     name,                                    // 等于 name = name
     owner = "zhangsan",
     userlist = new[] { "zhangsan", "lisi", "wangwu" },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"建群成功：{name}，chatid：{result["chatid"]}");

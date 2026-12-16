@@ -123,6 +123,8 @@ PS D:\wecom-chat> dotnet new console -n Ch16Demo
 ```csharp
 // Ch16Demo\Program.cs（第 1 步：把 proj2026 的群主换成 wangwu）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -131,6 +133,8 @@ string chatId = "proj2026";
 string newOwner = "wangwu";             // 新群主，必须已经在群里
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -148,7 +152,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
 {
     chatid = chatId,
     owner = newOwner,
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 
@@ -191,6 +195,8 @@ PS D:\wecom-chat\Ch16Demo> dotnet run
 ```csharp
 // Ch16Demo\Program.cs（第 2 步：原群主离职，移出他并同时指定新群主）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -200,6 +206,8 @@ string leaving = "zhangsan";            // 要离开的人（现在是群主）
 string newOwner = "wangwu";             // 接任群主的人
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -228,7 +236,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
     chatid = chatId,
     owner = newOwner,
     del_user_list = new[] { leaving },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 
@@ -441,6 +449,8 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@b
 ```csharp
 // Ch16Demo\Program.cs（练习 1：新群主不在群里时，先加人再换群主）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -449,6 +459,8 @@ string chatId = "proj2026";
 string newOwner = "zhaoliu";            // 赵六现在不在 proj2026 里
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -467,7 +479,7 @@ if (!users.Contains(newOwner))
     {
         chatid = chatId,
         add_user_list = new[] { newOwner },
-    });
+    }, json);
     var addResult = await addResp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)addResult!["errcode"]! != 0) { Console.WriteLine(addResult.ToJsonString()); return; }
     Console.WriteLine($"第 1 次 update：已把 {newOwner} 加进群");
@@ -478,7 +490,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
 {
     chatid = chatId,
     owner = newOwner,
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"第 2 次 update：群主已换成 {newOwner}");
@@ -505,6 +517,8 @@ Console.WriteLine($"现在：群主={a["owner"]}  成员={a["userlist"]!.ToJsonS
 ```csharp
 // Ch16Demo\Program.cs（练习 2：换群主后在群里发一条通知）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -514,6 +528,8 @@ string newOwner = "wangwu";
 string newOwnerName = "王五";            // 接口只给账号不给姓名（第 11 章），这里直接写
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -525,7 +541,7 @@ var resp = await http.PostAsJsonAsync($"appchat/update?access_token={token}", ne
 {
     chatid = chatId,
     owner = newOwner,
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"群主已换成 {newOwner}");
@@ -536,7 +552,7 @@ var sendResp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", 
     chatid = chatId,
     msgtype = "text",
     text = new { content = $"本群群主已变更为{newOwnerName}，群管理事宜请联系{newOwnerName}。" },
-});
+}, json);
 var sendResult = await sendResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)sendResult!["errcode"]! != 0)
 {

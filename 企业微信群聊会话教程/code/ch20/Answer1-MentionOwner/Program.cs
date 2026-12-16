@@ -1,5 +1,7 @@
 // Ch20Demo\Program.cs（练习 1：从数据库读群的负责人，发消息时 @ 他）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Data.SqlClient;
 
@@ -20,6 +22,8 @@ using (var conn = new SqlConnection(connStr))
 if (ownerId == null) { Console.WriteLine($"表里没有启用中的群 {chatId}"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ② 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
@@ -36,7 +40,7 @@ var resp = await http.PostAsJsonAsync($"appchat/send?access_token={token}", new
         content = "本周项目周报还没有提交，请负责人今天处理。",
         mentioned_list = new[] { ownerId },
     },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"消息已发出，提醒了 {ownerId}");

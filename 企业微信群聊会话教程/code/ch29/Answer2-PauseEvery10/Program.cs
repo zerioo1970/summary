@@ -1,6 +1,8 @@
 // Ch29Demo\Program.cs（练习 2：每发 10 条暂停一次）
 using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
@@ -13,6 +15,8 @@ int pauseMs = 4000;
 int total = 25;
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 var watch = Stopwatch.StartNew();
 
 // ① 取 access_token（第 4 章讲过）
@@ -27,7 +31,7 @@ for (int i = 1; i <= total; i++)
         chatid = "proj2026",
         msgtype = "text",
         text = new { content = $"第 {i}/{total} 条：设备 {i:D3} 巡检提醒" },
-    });
+    }, json);
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)result!["errcode"]! != 0) { Console.WriteLine($"第 {i} 条发送失败：{result.ToJsonString()}"); return; }
 
