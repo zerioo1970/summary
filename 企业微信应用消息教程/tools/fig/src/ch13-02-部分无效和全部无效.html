@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:900px}.box p{font-size:14px;margin:5px 0}</style></head><body>
+<div class="fig">
+  <div class="title">部分无效照常发送，全部无效才报 81013</div>
+  <div class="row">
+    <div class="col box resp">
+      <h3>部分无效：zhangsan|sunqi|zhouba</h3>
+      <p class="mono">errcode 0，msgid 有值</p>
+      <p class="mono">invaliduser "sunqi|zhouba"</p>
+      <p><span class="person a">√ 张三 收到</span></p>
+      <p>程序要做：把无效名单打印、记日志</p>
+    </div>
+    <div class="col box warn">
+      <h3>全部无效：sunqi|zhouba</h3>
+      <p class="mono">errcode 81013，没有 msgid</p>
+      <p class="mono">没有 invaliduser 字段</p>
+      <p><span class="person" style="background:#f1f5f9;color:#94a3b8">没有人收到</span></p>
+      <p>程序要做：输出请求的名单，停下来</p>
+    </div>
+  </div>
+  <div class="arrow" style="font-size:16px">↓ 两种情况都一样</div>
+  <div class="box">
+    <h3>拿到无效名单以后</h3>
+    <table class="rec">
+      <tr><th style="width:200px">做</th><th>不做</th></tr>
+      <tr><td>查可见范围、查通讯录、核对账号</td><td>原样自动重发：名单不改，结果不会变</td></tr>
+      <tr><td>记日志，交给管理员</td><td>把无效的人悄悄删掉当没发生</td></tr>
+    </table>
+  </div>
+</div></body></html>

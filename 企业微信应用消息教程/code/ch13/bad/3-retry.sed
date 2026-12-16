@@ -1,0 +1,2 @@
+# 改坏 3：遇到 81013 自动重试 3 次
+s/^var resp = await http.PostAsJsonAsync(\$"message\/send?access_token={token}", body, json);/for (int i = 1; i <= 3; i++)\n{\n    var r = await http.PostAsJsonAsync($"message\/send?access_token={token}", body, json);\n    var j = await r.Content.ReadFromJsonAsync<JsonNode>();\n    Console.WriteLine($"第 {i} 次：errcode {j!["errcode"]}");\n    if ((int)j["errcode"]! != 81013) break;\n    await Task.Delay(2000);   \/\/ 等 2 秒再试\n}\n&/
