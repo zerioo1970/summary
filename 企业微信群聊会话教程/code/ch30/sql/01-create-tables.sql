@@ -9,12 +9,13 @@ DROP TABLE IF EXISTS dbo.Notice;
 -- ① 群表：第 9 章已经建过。这里只在不存在时再建一次，方便本章单独运行
 IF OBJECT_ID(N'dbo.WeComAppChat') IS NULL
 CREATE TABLE dbo.WeComAppChat (
-    ChatId     varchar(32)   NOT NULL PRIMARY KEY,    -- appchat/create 返回的 chatid
+    ChatId     varchar(32)   NOT NULL,                -- appchat/create 返回的 chatid
     ChatName   nvarchar(50)  NOT NULL,
     OwnerId    varchar(64)   NOT NULL,
-    Purpose    nvarchar(100) NOT NULL,                -- 群用途，通知按它找群
+    Purpose    nvarchar(100) NULL,                    -- 群用途，通知按它找群（结构和第 9 章相同）
     CreateTime datetime2     NOT NULL DEFAULT SYSDATETIME(),
-    IsActive   bit           NOT NULL DEFAULT 1       -- 0 表示已停用（第 18 章），不再发消息
+    IsActive   bit           NOT NULL DEFAULT 1,      -- 0 表示已停用（第 18 章），不再发消息
+    CONSTRAINT PK_WeComAppChat PRIMARY KEY (ChatId)
 );
 
 -- ② 通知表：业务系统只往这里 INSERT，不调企业微信接口

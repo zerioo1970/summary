@@ -258,7 +258,7 @@ Console.WriteLine($"建群成功，chatid：{result["chatid"]}");
 | 86205 | 参数 字符串 chatid 过长 | chatid 超过 32 个字符 | 第 8 章 |
 | 86207 | 群主不在群成员列表 | owner 不在 userlist 里 | 第 7 章 |
 | 86215 | 会话ID已经存在 | 自己指定的 chatid 重复了 | 第 8 章 |
-| 86216 | 存在非法会话成员ID | 加的人不在通讯录里；移出的人不在群里 | 第 13、14 章 |
+| 86216 | 存在非法会话成员ID | 官方帮助写了两种情况：添加时成员不在通讯录、删除时成员不在会话中；群聊接口在这两种情况下是否返回它 ⚠ 未核实（模拟接口加不存在的人返回 86007，移出不在群里的人返回 0） | 第 13、14 章 |
 | 40008 | 不合法的 msgtype 参数 | 消息类型写错 | 第 19 章 |
 | 44004 | 文本消息 content 参数为空 | 消息内容是空的 | 第 19 章 |
 | 45002 | 消息内容大小超过限制 | 文本超过 2048 字节 | 第 19 章 |
@@ -335,7 +335,7 @@ POST 请求遇到 `The input does not contain any JSON tokens`，先在 `ReadFro
 | 41001，但地址里明明写了 `access_token=` | 取 token 那一步失败了没发现 | 取 token 后也要检查 errcode | ✅ 真实服务器 |
 | 「成功」了，但 chatid 是空的 | 没检查 errcode 就取值 | 每次调用后都检查 | ✅ 模拟接口 |
 | `JsonException: The input does not contain any JSON tokens` | POST 的地址拼错，服务器回 404 空正文 | 打印 `resp.StatusCode`，对照文档检查地址 | ✅ 真实服务器 |
-| `HttpRequestException: … 404 (Not Found)` | GET 的地址拼错 | 对照文档检查地址 | ⚠ 本章未单独实测，同类情况见第 1 章 |
+| `HttpRequestException: … 404 (Not Found)` | GET 的地址拼错 | 对照文档检查地址 | ⚠ 本章未单独实测（附录 C 用真实服务器演示过拼错地址返回 404） |
 | warning CS8602 | 编译器提醒这里可能是 null | 多半是少了一次 errcode 检查 | ✅ 编译实测 |
 
 ---

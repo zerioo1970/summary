@@ -84,7 +84,7 @@
 | RetryCount | int | 已经失败了几次，默认 0 |
 | CreateTime、SendTime | datetime2 | 写入时间、发送成功的时间 |
 
-`dbo.NoticeSendLog` 的 `ErrCode` 存企业微信返回的 errcode，0 是成功。没调到接口的情况（找不到群、网络中断）存 `-1`。-1 是本程序自己约定的，企业微信的错误码都是正数，不会撞上。
+`dbo.NoticeSendLog` 的 `ErrCode` 存企业微信返回的 errcode，0 是成功。没调到接口的情况（找不到群、网络中断）存 `-1`。-1 是本程序自己约定的。注意官方全局错误码里也有一个 -1，意思是「系统繁忙」。两种 -1 都表示「这次没发成，下次可以重发」，程序按同样的方式处理；要分清是哪一种，看 `ErrMsg` 列：本程序写的是中文说明（「没有可用的群…」「网络错误…」），企业微信返回的是英文。
 
 ### 建表脚本
 
@@ -102,12 +102,13 @@ DROP TABLE IF EXISTS dbo.Notice;
 -- ① 群表：第 9 章已经建过。这里只在不存在时再建一次，方便本章单独运行
 IF OBJECT_ID(N'dbo.WeComAppChat') IS NULL
 CREATE TABLE dbo.WeComAppChat (
-    ChatId     varchar(32)   NOT NULL PRIMARY KEY,    -- appchat/create 返回的 chatid
+    ChatId     varchar(32)   NOT NULL,                -- appchat/create 返回的 chatid
     ChatName   nvarchar(50)  NOT NULL,
     OwnerId    varchar(64)   NOT NULL,
-    Purpose    nvarchar(100) NOT NULL,                -- 群用途，通知按它找群
+    Purpose    nvarchar(100) NULL,                    -- 群用途，通知按它找群（结构和第 9 章相同）
     CreateTime datetime2     NOT NULL DEFAULT SYSDATETIME(),
-    IsActive   bit           NOT NULL DEFAULT 1       -- 0 表示已停用（第 18 章），不再发消息
+    IsActive   bit           NOT NULL DEFAULT 1,      -- 0 表示已停用（第 18 章），不再发消息
+    CONSTRAINT PK_WeComAppChat PRIMARY KEY (ChatId)
 );
 
 -- ② 通知表：业务系统只往这里 INSERT，不调企业微信接口

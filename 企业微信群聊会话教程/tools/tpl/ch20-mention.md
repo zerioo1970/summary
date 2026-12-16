@@ -88,10 +88,20 @@ POST https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=ACCESS_TOKEN
 
 返回和第 19 章一样，只有 errcode 和 errmsg。官方文档没有写 `mentioned_list` 最多放几个人，也没有写填了不在群里的账号会怎样（⚠ 未核实）。
 
-用 curl 带假 token 调一次（✅ 真实服务器）：
+用 curl 带假 token 调一次。在 `D:\wecom-chat` 里新建 `mention.json`（UTF-8），内容是：
+
+```json
+{"chatid":"proj2026","msgtype":"text","text":{"content":"请李四今天下班前提交周报","mentioned_list":["lisi"]}}
+```
 
 ```
-{"errcode":40014,"errmsg":"invalid access_token, hint: [1797454443598871606082052], from ip: 3.93.4.231, more info at https://open.work.weixin.qq.com/devtool/query?e=40014"}
+PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@mention.json" "https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=abc123"
+```
+
+运行结果（✅ 真实服务器）：
+
+```
+{"errcode":40014,"errmsg":"invalid access_token, hint: [1797461824603992039898520], from ip: 3.93.4.231, more info at https://open.work.weixin.qq.com/devtool/query?e=40014"}
 ```
 
 和第 19 章 19.3 节一样，凭证不对时服务器不看请求体。
