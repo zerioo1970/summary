@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tree { font-size: 15px; line-height: 2.1; }
+.tree .n { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e2e8f0; }
+.tree .p { font-size: 13px; color: #475569; }
+.ok { color: #059669; font-weight: 700; }
+.ng { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">department/delete 只能删「空」部门</div>
+  <div class="row">
+    <div class="col" style="flex:0.8">
+      <div class="box">
+        <h3>示例企业</h3>
+        <div class="tree">
+          <span class="n">示例科技有限公司（1）</span> <span class="p">张三、孙七</span><br>
+          &nbsp;&nbsp;├ <span class="n">销售部（2）</span> <span class="p">李四、张三</span><br>
+          &nbsp;&nbsp;├ <span class="n">华东区（3）</span> <span class="p">王五、赵六</span><br>
+          &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└ <span class="n">销售部（4）</span> <span class="p">赵六</span><br>
+          &nbsp;&nbsp;└ <span class="n" style="background:#bbf7d0">临时项目组（5）</span> <span class="p">没人，没下级</span>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <table class="rec">
+        <tr><th>删除</th><th>挡住它的</th><th>结果</th></tr>
+        <tr><td>5 临时项目组</td><td>—</td><td class="ok">deleted</td></tr>
+        <tr class="hl"><td>4 销售部</td><td>里面有赵六</td><td class="ng">60005 部门下存在成员</td></tr>
+        <tr class="hl"><td>3 华东区</td><td>下面有部门 4</td><td class="ng">60006 部门下存在子部门</td></tr>
+        <tr class="hl"><td>1 根部门</td><td>根部门</td><td class="ng">60007 不允许删除根部门</td></tr>
+        <tr><td>99</td><td>不存在</td><td class="ng">60003 部门ID不存在</td></tr>
+      </table>
+      <div class="note">部门 3 里也有人。既有成员又有子部门时先报哪个，文档没写；模拟接口先检查子部门。</div>
+    </div>
+  </div>
+  <div class="note">错误码含义依据官方文档「删除部门」（90207）、「全局错误码」（90313），内容已转述。表中结果为模拟接口实测，真实服务器 ⚠ 未实测。</div>
+</div>
+</body></html>
