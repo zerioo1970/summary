@@ -174,35 +174,36 @@ def user_by_email(q, body, req):
 
 @route("POST", "batch/invite")
 def batch_invite(q, body, req):
+    # 官方文档 90975：user 最多 1000 个，party、tag 各最多 100 个；三者不能同时为空；
+    # 部分无效时邀请照常执行，返回无效的部分。真实服务器连报错时也带这三个空数组（实测 41001），所以总是返回。
+    # 三者都为空、超过数量上限时真实的错误码文档没写，这里的 40031 是模拟接口自定的。
     b = body or {}
     users, parties, tags = b.get("user", []), b.get("party", []), b.get("tag", [])
     if not users and not parties and not tags:
         return err(40031, "invalid user list")
-    res = ok()
-    bad_u = [x for x in users if x.lower() not in STATE["users"]]
+    bad_u = [x for x in users if str(x).lower() not in STATE["users"]]
     bad_p = [x for x in parties if x not in STATE["depts"]]
     bad_t = [x for x in tags if x not in STATE["tags"]]
-    if bad_u:
-        res["invaliduser"] = bad_u
-    if bad_p:
-        res["invalidparty"] = bad_p
-    if bad_t:
-        res["invalidtag"] = bad_t
-    return res
+    # 邀请只是发通知，成员自己登录企业微信后 status 才会从 4 变成 1，所以这里不改 status
+    return ok(invaliduser=bad_u, invalidparty=bad_p, invalidtag=bad_t)
 
 
-@route("GET", "corp/get_join_qrcode")
-def join_qrcode(q, body, req):
-    size = q.get("size_type", ["2"])[0]
-    if size not in ("1", "2", "3", "4"):
-        return err(40058, "invalid size_type")
-    return ok(join_qrcode=f"https://work.weixin.qq.com/wework_admin/genqrcode?action=join&vcode=mock{size}&r=0&size=3")
+# corp/get_join_qrcode（第 23 章）在 h_23_qrcode.py
 
 
 @route("POST", "user/get_active_stat")
 def active_stat(q, body, req):
+    # 官方文档 92714（2022 年存档，现在的文档目录里已经没有这一篇）：date 必填，最长支持获取 30 天前的数据。
+    # 日期格式不对、超过 30 天时真实的错误码没有核实，这里的 40058 是模拟接口自定的。
+    import datetime
     date = str((body or {}).get("date", ""))
-    if len(date) != 10 or date[4] != "-" or date[7] != "-":
+    try:
+        d = datetime.datetime.strptime(date, "%Y-%m-%d").date()
+    except ValueError:
         return err(40058, "invalid date")
+    if (datetime.date.today() - d).days > 30:
+        return err(40058, "date out of range")
+    # 示例数据：工作日已激活的人都活跃，周六 2 人、周日 1 人（数字是虚构的，只为让每天的结果不同）
     active = sum(1 for u in STATE["users"].values() if u["status"] == 1)
+    active = {5: min(active, 2), 6: min(active, 1)}.get(d.weekday(), active)
     return ok(active_cnt=active)
