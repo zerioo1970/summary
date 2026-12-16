@@ -15,7 +15,7 @@ export/department（94852）、export/taguser（94853）、export/get_result（9
   - 参数不对时的错误码：encoding_aeskey 缺少或格式不对、block_size 超出范围返回 40058；tagid 缺少或不存在返回 40068；
     get_result 的 jobid 缺少或不存在返回 40088（全局错误码 90313 里「jobid不存在」）
   - 任务进度：提交后第 1 次查询返回 status 0，第 2 次返回 1，第 3 次起返回 2 和 data_list；没完成时 data_list 是 []
-    （真实服务器 get_result 出错时也带 "data_list":[]，用假 token 实测）
+    （真实服务器 get_result 出错时：不带 access_token 的 41001 带 "data_list":[]，假 token 的 40014 不带，curl 实测）
   - 导出的数据是提交任务那一刻的快照
   - md5 用小写十六进制
   - 下载地址的 2 小时有效期、Range 分段下载没有实现

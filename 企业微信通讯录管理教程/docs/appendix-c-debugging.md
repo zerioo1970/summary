@@ -76,7 +76,7 @@ PS D:\wecom-study\AppCDemo> dotnet run
 |---|---|
 | ① `GetStringAsync` 拿原文 | 想确认服务器**到底**回了什么，比如字段有没有、空格和顺序。注意它和 `GetFromJsonAsync` 一样，状态码不是 2xx 时直接抛异常；要看状态码用 `GetAsync`（第 9 章 9.5） |
 | ② `ToJsonString()` | 全书的标准写法，出错时一行打印整个返回。`\u5F20\u4E09` 就是「张三」，是合法的 JSON，只是不好读（第 6、14 章）；`&` 会显示成 `\u0026`（第 23、46 章） |
-| ③ `ToJsonString(show)` | 返回很长、中文很多时给人看。`UnsafeRelaxedJsonEscaping` 只用在打印上，不要用来拼网页 |
+| ③ `ToJsonString(show)` | 返回很长、中文很多时给人看。`UnsafeRelaxedJsonEscaping` 不转义 `<`、`>` 这类字符，不要用来拼网页；发请求时只有遇到 40033 才用它（C.5，第 17 章） |
 
 ## C.2 errmsg 里的 hint 和 more info 链接
 
@@ -177,7 +177,7 @@ POST https://qyapi.weixin.qq.com/cgi-bin/user/update?access_token=ACCESS_TOKEN
 |---|---|
 | `mobile` 没有出现 | 值是 null 时没加进去，这正是第 8 章要的效果 |
 | `department` 是 `[2,3]` | 是数组，不是字符串 `"2,3"` |
-| `\u9500\u552E\u4E3B\u7BA1` | 就是「销售主管」。默认序列化把中文转义了，第 8 章说明这是合法的 JSON。⚠ 全局错误码里有一个 40033「不合法的请求字符，不能包含 \uxxxx 格式的字符」，通讯录接口会不会因为它报错，本书没有在真实企业里验证；如果真的遇到 40033，把序列化设置换成 C.1 里带 `UnsafeRelaxedJsonEscaping` 的那种再试 |
+| `\u9500\u552E\u4E3B\u7BA1` | 就是「销售主管」。默认序列化把中文转义了，第 8 章说明这是合法的 JSON。⚠ 全局错误码里有一个 40033「不合法的请求字符，不能包含 \uxxxx 格式的字符」，通讯录接口会不会因为它报错，本书没有在真实企业里验证；如果真的遇到 40033，按第 17 章踩坑警告的改法，发送时传 `new JsonSerializerOptions(JsonSerializerDefaults.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }`，让中文原样发出。C.1 的 `show` 带缩进、也不是 Web 默认设置，只用来打印，不要直接拿来发送 |
 | 用 `JsonSerializerOptions.Web` | 打印出来的和 `PostAsJsonAsync` 真正发出去的一致（第 7 章 7.5） |
 
 ### 办法二：本书的模拟接口加 SHOWMOCK=1

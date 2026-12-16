@@ -17,12 +17,12 @@
 |---|---|---|
 | 在后台哪里 | 「管理工具」→「通讯录同步」（第 3 章） | 「应用管理」→「应用」→ 点进自建应用（第 14 章 14.2） |
 | 范围 | 全公司 | 应用的可见范围。要读全公司，可见范围设成根部门 |
-| 写通讯录（增删改成员、部门、标签，异步导入） | **能**，权限要设成「API 编辑通讯录」 | 不能 |
+| 写通讯录（增删改成员、部门、标签，异步导入） | **能**，权限要设成「API 编辑通讯录」 | 不能（「通讯录管理概述」写明自建应用只能读通讯录；标签见下面「标签」一行） |
 | 读 ID：`user/list_id`、`department/simplelist` | 能。`user/list_id` **只能**用它 | `simplelist` 能，只返回可见范围里的部门；`user/list_id` 不能 |
 | 读详情：读取成员、获取部门成员、获取部门成员详情、获取部门列表、获取单个部门详情、导出成员、导出成员详情、导出部门 | 2022 年 8 月 15 日以后**新加的可信 IP** 上停用（过去 90 天用过的 IP 暂时不受影响）。全局错误码 48009 说的就是这种情况（⚠ 未实测） | 能，只返回可见范围里的数据 |
 | 不在停用名单里的读接口：`user/getuserid`、`user/get_userid_by_email`、`tag/list`、`tag/get`、`export/taguser`、`batch/getresult` | 能调。`tag/get` 返回的 `name` 会不会有，⚠ 未核实（第 36 章 36.2） | 能，只返回可见范围里的人 |
 | 敏感字段（手机、邮箱、性别、头像、地址、个人二维码） | 新 IP 上读详情的接口都停用了 | 2022 年 6 月 20 日以后创建的应用读不到（第 14 章 14.2） |
-| 标签 | 能管理自己建的和后台建的标签 | 只能管理自己建的标签 |
+| 标签 | 能管理自己建的和后台（超级管理组）建的标签（全局错误码 81011 的说明） | 能不能用 `tag/create` 建标签 ⚠ 未核实：「创建标签」和「通讯录管理概述」两处说法对不上（第 32 章）；就算能建，也只能管理自己建的标签 |
 | 本书怎样用 | 取 ID、所有写入、标签管理、异步导入 | 读成员详情、部门详情、标签成员姓名、异步导出 |
 
 依据：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)、[通讯录管理概述](https://developer.work.weixin.qq.com/document/path/90193)、[基本概念介绍](https://developer.work.weixin.qq.com/document/path/90665)，以及第 2、3、14、25、32、36 章（内容已转述）。⚠ 两个 Secret 在真实企业里的实际表现都没有实机验证，表中是按文档整理的。
@@ -41,8 +41,8 @@
 
 | 接口路径 | 方法 | 用途 | 用哪个 Secret | 关键参数 | 章节 |
 |---|---|---|---|---|---|
-| `user/list_id` | POST | 一次取回全部「账号-部门」记录 | 通讯录同步（只能用它） | `limit`（本书固定 10000）、`cursor`（不用）。返回 `next_cursor` 不为空表示还有数据 | [第 13 章](ch13-list-member-ids.md)；[第 12](ch12-rate-limit.md)、[27](ch27-member-info-table.md)、[28](ch28-department-tree.md)、[40](ch40-excel-upsert-members.md)、[41](ch41-excel-disable-missing.md)、[44](ch44-replace-users.md) 章 |
-| `user/get` | GET | 按账号读一个人的详细信息 | 自建应用 | `userid`（不区分大小写） | [第 14 章](ch14-get-member.md)；演示见 [第 6](ch06-get-json.md)、[9](ch09-check-errcode.md)、[11](ch11-network-timeout.md) 章；[第 20](ch20-delete-member.md)、[27](ch27-member-info-table.md)、[41](ch41-excel-disable-missing.md) 章 |
+| `user/list_id` | POST | 一次取回全部「账号-部门」记录 | 通讯录同步（只能用它） | `limit`（本书固定 10000）、`cursor`（不用）。返回 `next_cursor` 不为空表示还有数据 | [第 13 章](ch13-list-member-ids.md)；[第 12](ch12-rate-limit.md)、[14](ch14-get-member.md)、[17](ch17-create-member.md)、[21](ch21-batch-delete-members.md)、[22](ch22-invite-members.md)、[27](ch27-member-info-table.md)、[28](ch28-department-tree.md)、[31](ch31-delete-department.md)、[34](ch34-delete-tag.md)、[36](ch36-get-tag-members.md)、[37](ch37-add-tag-members.md)、[38](ch38-remove-tag-members.md)、[40](ch40-excel-upsert-members.md)、[41](ch41-excel-disable-missing.md)、[43](ch43-async-sync-users.md)、[44](ch44-replace-users.md)、[45](ch45-replace-departments.md) 章 |
+| `user/get` | GET | 按账号读一个人的详细信息 | 自建应用 | `userid`（不区分大小写） | [第 14 章](ch14-get-member.md)；演示见 [第 6](ch06-get-json.md)、[8](ch08-jsonobject-body.md)、[9](ch09-check-errcode.md)、[10](ch10-token-expired.md)、[11](ch11-network-timeout.md)、[12](ch12-rate-limit.md) 章；[第 18](ch18-update-member.md)、[19](ch19-disable-member.md)、[20](ch20-delete-member.md)、[21](ch21-batch-delete-members.md)、[22](ch22-invite-members.md)、[27](ch27-member-info-table.md)、[36](ch36-get-tag-members.md)、[41](ch41-excel-disable-missing.md)、[43](ch43-async-sync-users.md)、[44](ch44-replace-users.md) 章 |
 | `user/getuserid` | POST | 用手机号查账号 | 通讯录同步（⚠ 新 IP 上未实机验证） | `mobile`（5~32 字节）。查错次数超过人数上限的 20%，1 天内不能调用 | [第 15 章](ch15-userid-by-mobile.md)；演示见 [第 7 章](ch07-post-json.md) |
 | `user/get_userid_by_email` | POST | 用邮箱查账号 | 通讯录同步（⚠ 新 IP 上未实机验证） | `email`、`email_type`（数字，1 企业邮箱，默认；2 个人邮箱） | [第 16 章](ch16-userid-by-email.md) |
 | `user/create` | POST | 新增成员，成功时 errmsg 是 `created` | 通讯录同步（编辑权限） | `userid`、`name` 必填；`mobile` 和 `email` 至少一个；`department`、`order`、`is_leader_in_dept` 个数一致；`to_invite` | [第 17 章](ch17-create-member.md)；[第 40 章](ch40-excel-upsert-members.md) |
@@ -60,7 +60,7 @@
 
 | 接口路径 | 方法 | 用途 | 用哪个 Secret | 关键参数 | 章节 |
 |---|---|---|---|---|---|
-| `department/simplelist` | GET | 取部门 ID 列表，每项是 `id`、`parentid`、`order` | 通讯录同步（全部部门）；自建应用只返回可见范围里的 | `id` 可选。不填返回全部；填了返回这个部门和它下面所有层级 | [第 25 章](ch25-list-department-ids.md)；[第 26](ch26-get-department.md)、[27](ch27-member-info-table.md)、[28](ch28-department-tree.md)、[29](ch29-create-department.md)、[30](ch30-update-department.md)、[31](ch31-delete-department.md)、[40](ch40-excel-upsert-members.md)、[45](ch45-replace-departments.md) 章 |
+| `department/simplelist` | GET | 取部门 ID 列表，每项是 `id`、`parentid`、`order` | 通讯录同步（全部部门）；自建应用只返回可见范围里的 | `id` 可选。不填返回全部；填了返回这个部门和它下面所有层级 | [第 25 章](ch25-list-department-ids.md)；[第 2](ch02-three-credentials.md)、[26](ch26-get-department.md)、[27](ch27-member-info-table.md)、[28](ch28-department-tree.md)、[29](ch29-create-department.md)、[30](ch30-update-department.md)、[31](ch31-delete-department.md)、[40](ch40-excel-upsert-members.md)、[45](ch45-replace-departments.md) 章 |
 | `department/get` | GET | 读一个部门的名称、负责人等，字段包在 `department` 对象里 | 自建应用 | `id`（必填） | [第 26 章](ch26-get-department.md)；[第 27](ch27-member-info-table.md)、[28](ch28-department-tree.md)、[30](ch30-update-department.md)、[40](ch40-excel-upsert-members.md)、[45](ch45-replace-departments.md) 章 |
 | `department/create` | POST | 新增部门，成功时 errmsg 是 `created`，返回新部门 `id` | 通讯录同步（编辑权限） | `name`、`parentid` 必填；`order`；`id`（指定时必须大于 1） | [第 29 章](ch29-create-department.md)；[第 40 章](ch40-excel-upsert-members.md) |
 | `department/update` | POST | 改名、移动到别的上级、改排序 | 通讯录同步 | `id` 必填；`name`、`parentid`、`order` 可选 | [第 30 章](ch30-update-department.md) |
@@ -82,7 +82,7 @@
 
 | 接口路径 | 方法 | 用途 | 用哪个 Secret | 关键参数 | 章节 |
 |---|---|---|---|---|---|
-| `media/upload` | POST | 上传临时素材，得到 3 天内有效的 `media_id`；成功时 errmsg 可能是空字符串 | 通讯录同步（⚠ 未实机验证；报 48002 时改用自建应用上传，`media_id` 照样能交给导入接口） | 网址里 `type=file`；multipart 里文件部分的名字是 `media`；文件大于 5 字节 | [第 42 章](ch42-upload-media.md)；[第 43](ch43-async-sync-users.md)、[44](ch44-replace-users.md)、[45](ch45-replace-departments.md) 章 |
+| `media/upload` | POST | 上传临时素材，得到 3 天内有效的 `media_id`；成功时 errmsg 可能是空字符串 | 通讯录同步（⚠ 未实机验证；报 48002 时改用自建应用上传，`media_id` 照样能交给导入接口） | 网址里 `type=file`；multipart 里文件部分的名字是 `media`；文件大于 5 字节，普通文件不超过 20MB | [第 42 章](ch42-upload-media.md)；[第 43](ch43-async-sync-users.md)、[44](ch44-replace-users.md)、[45](ch45-replace-departments.md) 章 |
 | `batch/syncuser` | POST | 异步增量更新成员：文件里的新增或更新，文件外的不动 | 通讯录同步（编辑权限） | `media_id`、`to_invite`、`callback`（不用） | [第 43 章](ch43-async-sync-users.md)；[第 45 章](ch45-replace-departments.md) |
 | `batch/replaceuser` | POST | 异步全量覆盖成员：文件里没有的人被**删除**，有删除保护（45026） | 通讯录同步（编辑权限） | 同 `batch/syncuser` | [第 44 章](ch44-replace-users.md) |
 | `batch/replaceparty` | POST | 异步全量覆盖部门：文件里没有的部门删除，部门下还有人时暂缓 | 通讯录同步（编辑权限） | `media_id`、`callback`（不用） | [第 45 章](ch45-replace-departments.md) |
