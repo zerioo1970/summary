@@ -1,5 +1,5 @@
 """第 32–38 章：标签相关接口。"""
-from core import route, ok, err, STATE
+from core import route, ok, err, STATE, check_token
 
 
 def tag_of(v):
@@ -51,8 +51,14 @@ def tag_delete(q, body, req):
     return {"errcode": 0, "errmsg": "deleted"}
 
 
-@route("GET", "tag/list")
+@route("GET", "tag/list", need_token=False)
 def tag_list(q, body, req):
+    # 真实服务器实测：不带 access_token（41001）时返回里带一个空的 taglist；token 不对（40014）时不带
+    e = check_token(q)
+    if e:
+        if e["errcode"] == 41001:
+            e["taglist"] = []
+        return e
     return ok(taglist=[{"tagid": t["tagid"], "tagname": t["tagname"]} for t in STATE["tags"].values()])
 
 
