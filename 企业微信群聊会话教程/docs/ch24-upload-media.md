@@ -90,6 +90,15 @@ mytext
 ---------------------------acebdf13572468--
 ```
 
+这段示例里有两个第一次见的词：
+
+| 词 | 白话解释 |
+|---|---|
+| `boundary`（分隔线） | 请求头里先声明一串字符，请求体里用「`--` + 这串字符」把各部分隔开，最后用「`--` + 这串字符 + `--`」表示结束。这串字符由发送方自己定，只要不在文件内容里出现就行 |
+| `Content-Disposition`（内容说明头） | 每一部分开头的一行，写这一部分叫什么名字（`name`）、文件名是什么（`filename`） |
+
+C# 里不用自己拼这些分隔线，`MultipartFormDataContent` 会生成，24.4 节再看它实际发出了什么。
+
 **上传的文件有什么限制**：
 
 | type | 大小上限 | 格式 | 本书哪一章用 |
@@ -148,6 +157,7 @@ graph TB
 
 ```
 PS D:\wecom-chat> dotnet new console -n Ch24Demo
+PS D:\wecom-chat> cd Ch24Demo
 ```
 
 在 VS 2026 里建项目的步骤见第 4 章（⚠ VS 2026 界面操作未实机验证）。把 `sales-chart.png` 复制到 `D:\wecom-chat\Ch24Demo\`。
@@ -312,7 +322,7 @@ Content-Type: application/octet-stream
 | `file.Headers.TryAddWithoutValidation("Content-Disposition", $"form-data; name=\"media\"; …")` | 把 Content-Disposition 整行按文档的样子自己写出来。`TryAddWithoutValidation` 表示「原样加上，不要按 .NET 的规则改写」 |
 | `filelength={bytes.Length}` | 文件的字节数。.NET 没有现成的属性，写在这一行里最直接 |
 | `new MediaTypeHeaderValue("application/octet-stream")` | 文件部分的 Content-Type。`application/octet-stream` 的意思是「一串字节，不说明是什么格式」，和文档示例一样 |
-| `new MultipartFormDataContent(boundary)` | 分隔线自己定。`DateTime.Now.Ticks` 转十六进制，每次不同，也不会碰巧出现在文件内容里 |
+| `new MultipartFormDataContent(boundary)` | 分隔线自己定。`DateTime.Now.Ticks` 转十六进制，每次不同，碰巧和文件内容里的某段字节一样的可能性极小 |
 | `form.Headers.ContentType = MediaTypeHeaderValue.Parse(…)` | 重新写请求头，去掉 .NET 默认加在 boundary 两边的引号。写进请求体的分隔线和这里是同一个字符串 |
 | `form.Add(file)` | 名字已经写在 Content-Disposition 里了，`Add` 不再传名字 |
 | `form.Headers.ContentLength` | 整个请求体的字节数（775 = 567 字节文件 + 分隔线和各个头），发之前就能算出来 |
@@ -386,7 +396,7 @@ form.Add(new ByteArrayContent(bytes), "file", "sales-chart.png");
 | 44001 | 多媒体文件为空 | 文件部分的名字不是 media；用了 JSON 请求体 | 按 24.4 第 2 步的写法 | 模拟接口；⚠ 真实服务器未实测 |
 | 45001 | 多媒体文件大小超过限制 | 超过 24.2 表里的上限 | 压缩图片，或者改发链接 | ⚠ 未实测 |
 | 40004 | 不合法的媒体文件类型 | 比如 type=image 却传了 PDF、BMP | type 和文件格式对应 | ⚠ 未实测 |
-| 40013 | 不合法的 CorpID | 企业 ID 写错（REAL=1 运行本章程序时，用书里的示例企业 ID 就是这个结果） | 第 2 章找到企业 ID | ✅ 真实服务器 |
+| 40013 | 不合法的 CorpID | 企业 ID 写错（不改代码、用书里的示例企业 ID 连真实服务器运行本章程序，就是这个结果） | 第 2 章找到企业 ID | ✅ 真实服务器 |
 | 60020 | 不安全的访问 IP | 公网 IP 不在企业可信IP里 | 第 3 章 | ⚠ 未实测 |
 
 ✅ 的几行是在沙箱里对真实服务器实测的。用 curl 带假 access_token 上传图片：
@@ -606,7 +616,7 @@ Console.WriteLine($"过期时间：{expires:yyyy-MM-dd HH:mm:ss}（3 天内有�
 Console.WriteLine("已追加到 media-log.txt");
 ```
 
-模拟接口实测输出（沙箱的时区是 UTC，在北京时间的电脑上显示的时间会晚 8 小时）：
+模拟接口实测输出（沙箱的时区是 UTC。同一时刻在北京时间的电脑上运行，显示的钟点会比这里多 8 小时）：
 
 ```
 media_id：MOCK_MEDIA_0001_3a8asd892asd8asd
@@ -615,7 +625,7 @@ media_id：MOCK_MEDIA_0001_3a8asd892asd8asd
 已追加到 media-log.txt
 ```
 
-`media-log.txt` 里的一行：
+`media-log.txt` 里的一行（这是更早一次运行写下的，所以时间和上面的输出不一样）：
 
 ```
 MOCK_MEDIA_0001_3a8asd892asd8asd	2026-12-16 20:59:18	2026-12-19 20:59:18
