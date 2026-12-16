@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.75; }
+.row3 { display: grid; grid-template-columns: 1.15fr 1.45fr 1fr; gap: 0; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+.row3 > div { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+.h { background: #e2e8f0; font-weight: 700; }
+.j { background: #eff6ff; }
+.c { background: #fff; }
+.r { background: #ecfdf5; }
+.miss { background: #fef2f2; }
+.mono { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">JsonNode：按字段名取出节点，再转成 C# 的值</div>
+  <div class="row3">
+    <div class="h">JSON 里的字段</div><div class="h">C# 写法</div><div class="h">得到</div>
+    <div class="j mono">"errcode": 0</div><div class="c mono">(int)tokenJson["errcode"]!</div><div class="r">int 0</div>
+    <div class="j mono">"errmsg": "ok"</div><div class="c mono">(string)tokenJson["errmsg"]!</div><div class="r">string ok</div>
+    <div class="j mono">"access_token": "MOCK…"</div><div class="c mono">(string)tokenJson["access_token"]!</div><div class="r">string MOCK…</div>
+    <div class="j mono">"expires_in": 7200</div><div class="c mono">tokenJson["expires_in"]!<br/>.GetValue&lt;int&gt;()</div><div class="r">int 7200<br/>和 (int) 一样</div>
+    <div class="miss">（没有这个字段）</div><div class="c mono">tokenJson["nickname"]</div><div class="miss"><b>null</b>，不抛异常</div>
+    <div class="miss">（字段名写错）</div><div class="c mono">(int)tokenJson["expiresIn"]!</div><div class="miss">null 再转 int：<br/>NullReferenceException</div>
+  </div>
+  <div class="note">
+    · <span class="mono">tokenJson["…"]</span> 得到的是 <span class="mono">JsonNode?</span>，可能是 null；末尾的 <span class="mono">!</span> 只告诉编译器「不是 null」，运行时不检查。<br/>
+    · 带引号的值用 (string)，不带引号的数字用 (int)；类型对不上会抛 InvalidOperationException。
+  </div>
+</div>
+</body></html>
