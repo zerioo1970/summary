@@ -178,7 +178,7 @@ POST /cgi-bin/user/getuserid?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 
 满足了这三条，你写 `http.PostAsJsonAsync(url, body)`，编译器就改成 `HttpClientJsonExtensions.PostAsJsonAsync(http, url, body)`。`http` 被当作第一个参数传进去。前提是文件开头有 `using System.Net.Http.Json;`，编译器才会去这个命名空间里找。
 
-为什么这样设计：`HttpClient` 在 `System.Net.Http` 里，只管收发 HTTP；JSON 的功能放在另一个程序集里，用扩展方法「挂」到 `HttpClient` 上，不用改 `HttpClient` 本身。LINQ 的 `Where`、`Distinct`（第 13 章用过）也是扩展方法，挂在 `IEnumerable<T>` 上，所以要 `using System.Linq;`（`ImplicitUsings` 已经自动加了）。
+为什么这样设计：`HttpClient` 在 `System.Net.Http` 里，只管收发 HTTP；JSON 的功能放在另一个程序集里，用扩展方法「挂」到 `HttpClient` 上，不用改 `HttpClient` 本身。LINQ 的 `Where`、`Distinct`（第 13 章会用到）也是扩展方法，挂在 `IEnumerable<T>` 上，所以要 `using System.Linq;`（`ImplicitUsings` 已经自动加了）。
 
 ### 代码
 
@@ -299,11 +299,11 @@ var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", ne
 {"errcode":60103,"errmsg":"invalid mobile, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=60103"}
 ```
 
-接口只认 `mobile`，`mobileNo` 被当作没有，等于没传手机号，手机号是空的，当然不合法。⚠️ 未核实：真实服务器缺少 `mobile` 时返回哪个错误码，官方文档没有写；用假 token 实测时，真实服务器先检查 token，返回 40014，到不了检查 `mobile` 这一步。模拟接口借用了官方全局错误码里的 60103（手机号码不合法），以你在真实企业看到的为准。不管是哪个错误码，处理办法都是对照文档检查请求体的字段名。
+接口只认 `mobile`，`mobileNo` 被当作没有，等于没传手机号。模拟接口把空手机号按「手机号不合法」处理。⚠️ 未核实：真实服务器缺少 `mobile` 时返回哪个错误码，官方文档没有写；用假 token 实测时，真实服务器先检查 token，返回 40014，到不了检查 `mobile` 这一步。模拟接口借用了官方全局错误码里的 60103（手机号码不合法），以你在真实企业看到的为准。不管是哪个错误码，处理办法都是对照文档检查请求体的字段名。
 
 ### 改坏 2：去掉 using System.Net.Http.Json
 
-删掉第一行 `using System.Net.Http.Json;`，编译报错（实测原文，中文版 VS 的错误号相同，说明文字是中文）：
+删掉 `using System.Net.Http.Json;` 这一行，编译报错（实测原文，中文版 VS 的错误号相同，说明文字是中文）：
 
 ```
 Program.cs(10,28): error CS1061: 'HttpClient' does not contain a definition for 'GetFromJsonAsync' and no accessible extension method 'GetFromJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
@@ -352,7 +352,7 @@ Program.cs(17,1): warning CS4014: Because this call is not awaited, execution of
 | 40014 invalid access_token | access_token 不对 | 重新调 `gettoken` | ✅ 真实服务器（curl 带假 token） |
 | 41001 access_token missing | 网址里没有 `access_token` | 检查网址拼写 | ✅ 真实服务器（curl 不带 token） |
 | 46004 | 官方全局错误码说明是「指定的用户不存在」，这个手机号在通讯录里查不到 | 确认手机号；见第 15 章 | ⚠️ 未实测（模拟接口返回 46004） |
-| 缺少 mobile 时的错误码 | 请求体字段名不对 | 对照文档检查字段名 | ⚠️ 未核实（模拟接口返回 60103） |
+| 缺少 mobile 时的错误码 | 请求体字段名不对 | 对照文档检查字段名 | ⚠️ 真实错误码未核实。模拟接口借用的是全局错误码里的 60103（手机号码不合法） |
 
 ---
 
