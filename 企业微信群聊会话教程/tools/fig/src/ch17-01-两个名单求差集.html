@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.venn { position: relative; height: 300px; margin: 8px 0 4px; }
+.c { position: absolute; top: 10px; width: 420px; height: 280px; border-radius: 50%; }
+.c1 { left: 60px; background: rgba(37,99,235,0.13); border: 3px solid #2563eb; }
+.c2 { left: 360px; background: rgba(5,150,105,0.13); border: 3px solid #059669; }
+.lab { position: absolute; top: -2px; font-size: 15px; font-weight: 700; background: #fff; padding: 0 8px; }
+.zone { position: absolute; text-align: center; font-size: 14px; line-height: 1.6; }
+.zone b { display: block; font-size: 15px; margin-bottom: 6px; }
+.add { color: #1d4ed8; }
+.del { color: #b45309; }
+.mid { color: #374151; }
+.formula { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; display: block; margin-top: 6px; color: #4b5563; }
+</style></head><body>
+<div class="fig">
+  <div class="title">两个名单求差集：要加谁、要移出谁</div>
+  <div class="sub">项目 2026 的成员表是准的；群 proj2026 的成员要变得和它一样。</div>
+  <div class="venn">
+    <div class="c c1"></div><div class="c c2"></div>
+    <div class="lab" style="left:110px; color:#2563eb">dbo.ProjectMember（项目 2026）</div>
+    <div class="lab" style="left:560px; color:#059669">appchat/get（群 proj2026）</div>
+    <div class="zone" style="left:110px; top:95px; width:230px">
+      <b class="add">要加：toAdd</b><span class="person b">zhaoliu 赵六</span>
+      <span class="formula">dbList.Except(groupList)</span>
+    </div>
+    <div class="zone" style="left:370px; top:80px; width:100px">
+      <b class="mid">不动</b><span class="person">wangwu</span><br/><span class="person">lisi</span>
+    </div>
+    <div class="zone" style="left:500px; top:95px; width:250px">
+      <b class="del">要移出：toDel</b><span class="person a">zhangsan 张三</span>
+      <span class="formula">groupList.Except(dbList)</span>
+      <div style="font-size:13px; color:#b45309; margin-top:6px">他是群主：要同时指定新群主</div>
+    </div>
+  </div>
+  <div class="note">A.Except(B) 是「在 A 里、不在 B 里」。方向反过来，结果就不一样：一次算两遍，正好得到要加的人和要移出的人。</div>
+</div>
+</body></html>
