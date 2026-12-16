@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.two { display: flex; gap: 16px; }
+.two .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 9px; margin-top: 6px; word-break: break-all; }
+.plus { text-align: center; font-size: 15px; color: #475569; margin: 6px 0; }
+.small { font-size: 14px; line-height: 1.6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">三个凭证：两个换一个，换来的那个去调接口</div>
+  <div class="two">
+    <div class="box">
+      <h3>① 企业 ID（corpid）</h3>
+      说明「哪家企业」，一直不变，不算秘密<br/>
+      在哪里看：我的企业 › 企业信息
+      <div class="k">ww1234567890abcdef</div>
+    </div>
+    <div class="box warn">
+      <h3>② 应用的 Secret</h3>
+      「群通知助手」的密码，长期有效，<b>不能泄露</b><br/>
+      在哪里看：应用管理 › 群通知助手
+      <div class="k">自建应用的Secret</div>
+    </div>
+  </div>
+  <div class="arrow">↓ <span style="font-size:15px">只在这一个请求里出现：GET gettoken?corpid=①&amp;corpsecret=②</span></div>
+  <div class="box resp small">
+    <h3>③ access_token（调用凭证）</h3>
+    服务器核对 ① 和 ② 配对，发回一个临时凭证，有效期 7200 秒（2 小时）
+    <div class="k">{"errcode":0,"errmsg":"ok","access_token":"一长串字符","expires_in":7200}</div>
+  </div>
+  <div class="arrow">↓ <span style="font-size:15px">以后每个接口的地址里只带 ③，不带 ① 和 ②</span></div>
+  <div class="box req small">
+    <h3>群聊接口</h3>
+    <div class="k">POST appchat/create?access_token=③</div>
+    <div class="k">GET&nbsp; appchat/get?access_token=③&amp;chatid=proj2026</div>
+  </div>
+  <div class="note">token 跟着 Secret 走：用哪个应用的 Secret 换的 token，就只有那个应用的权限。</div>
+</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid .box { font-size: 14px; line-height: 1.65; }
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; font-weight: 700; }
+.where { font-size: 13px; color: #475569; margin-top: 4px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">群聊接口的错误码：看前几位就知道往哪儿查</div>
+  <div class="grid">
+    <div class="box req"><h3>① 凭证不对（40xxx、41xxx、42xxx）</h3>
+      <span class="c">40013</span> 企业 ID　<span class="c">40001</span> Secret<br/>
+      <span class="c">40014</span> token 不合法　<span class="c">41001</span> 没带 token<br/>
+      <span class="c">42001</span> token 已过期
+      <div class="where">查：第 2、4 章，企业 ID、Secret、取 token 那一步</div></div>
+    <div class="box warn"><h3>② 后台没配好（48002、60020）</h3>
+      <span class="c">48002</span> 不是自建应用，或可见范围非根部门<br/>
+      <span class="c">60020</span> IP 不在企业可信IP里
+      <div class="where">查：第 2 章可见范围、第 3 章可信 IP</div></div>
+    <div class="box resp"><h3>③ 群的参数不对（86xxx）</h3>
+      <span class="c">86001</span> chatid 不合法　<span class="c">86003</span> chatid 不存在<br/>
+      <span class="c">86006</span> 人数过多或过少　<span class="c">86007</span> 成员不合法<br/>
+      <span class="c">86008</span> 不是本应用建的群　<span class="c">86215</span> chatid 已存在
+      <div class="where">查：第 7–18 章，对应的请求体字段</div></div>
+    <div class="box" style="border-color:#7c3aed;background:#f5f3ff"><h3>④ 消息内容不对（发消息时）</h3>
+      <span class="c">40008</span> msgtype 不对　<span class="c">44004</span> 内容为空<br/>
+      <span class="c">45002</span> 内容超长　<span class="c">40007</span> media_id 不对<br/>
+      <span class="c">45009</span> 调用太频繁
+      <div class="where">查：第 19–29 章</div></div>
+  </div>
+  <div class="note">含义取自官方全局错误码。服务器一次只报一个错。排查时先排除 ① ②，再看 ③ ④。</div>
+</div>
+</body></html>
