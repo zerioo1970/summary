@@ -100,7 +100,7 @@ POST https://qyapi.weixin.qq.com/cgi-bin/export/department?access_token=ACCESS_T
 | name | 字符串 | 部门名称 |
 | name_en | 字符串 | 英文名称，没设置时为空 |
 | department_leader | 字符串数组 | 部门负责人的账号 |
-| parentid | 数字 | 上级部门 ID，根部门是 0（第 25 章） |
+| parentid | 数字 | 上级部门 ID。根部门的 parentid 模拟接口按 0 返回，真实企业 ⚠️ 未实机验证（第 25 章） |
 | order | 数字 | 在上级部门里的排序值，越大越靠前 |
 
 文档 [获取导出结果](https://developer.work.weixin.qq.com/document/path/94854) 说部门的字段和 [获取部门列表](https://developer.work.weixin.qq.com/document/path/90208) 一致，但它给的示例里只有 `id`、`name`、`name_en`、`parentid`、`order`，没有 `department_leader`。模拟接口按「和获取部门列表一致」带上了负责人。⚠️ 真实文件里有没有 `department_leader`，未核实，所以代码按「可能没有」写（47.4 拆解）。
