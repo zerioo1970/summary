@@ -104,6 +104,8 @@ mytext
 | voice 语音 | 2MB，播放不超过 60 秒 | AMR |
 | video 视频 | 10MB | MP4 |
 
+上表以 [上传临时素材](https://developer.work.weixin.qq.com/document/path/90253) 文档为准。[全局错误码](https://developer.work.weixin.qq.com/document/path/90313) 45001「多媒体文件大小超过限制」的排查说明写的是图片、音频都不能超过 5M，文件不能超过 20M（均已转述），图片和语音的数字和上传文档不同。哪个是真实服务器现在的限制，⚠️ 未核实。本教程只上传普通文件，两处都写 20MB，不受影响。
+
 2000 人的成员 CSV 大约一两百 KB，离 20MB 很远。
 
 **权限**：文档放在「企业自建应用 → 素材管理」下，没有单独写通讯录同步的 Secret 能不能调；文档写明 media_id 在同一企业内的应用之间可以共享。本教程用**通讯录同步的 Secret** 上传，因为第 43–45 章的导入接口要求通讯录写权限，只能用它，一个 token 从头用到尾最简单。⚠️ 通讯录同步的 access_token 调 `media/upload` 在真实企业里能否成功，未实机验证；如果返回 48002（无权限），改用自建应用的 access_token 上传，拿到的 media_id 照样交给导入接口。
@@ -311,7 +313,7 @@ var resp = await http.PostAsJsonAsync($"media/upload?access_token={token}&type=f
 | 44001 | 多媒体文件为空 | 文件部分的名字不是 `media`；用了 JSON 请求体 | 按 42.5 的写法 | 模拟接口；⚠️ 真实服务器未实测 |
 | 40005 | 不合法的 type 参数 | type 写成了扩展名，或者没写 | 写 `type=file` | 模拟接口；⚠️ 真实服务器未实测 |
 | 40006 | 不合法的文件大小 | 文件不超过 5 个字节，比如空文件 | 检查文件内容 | 模拟接口；⚠️ 真实服务器未实测 |
-| 45001 | 多媒体文件大小超过限制 | 普通文件超过 20MB | 拆成几个文件 | ⚠️ 未实测 |
+| 45001 | 多媒体文件大小超过限制 | 普通文件超过 20MB（图片、语音的上限两处文档说法不同，见 42.3） | 拆成几个文件 | ⚠️ 未实测 |
 | 40004 | 不合法的媒体文件类型 | 比如 type=image 却传了 CSV | type 和文件格式对应 | ⚠️ 未实测 |
 | 48002 | API 接口无权限调用 | 这个 Secret 不能调上传接口 | 改用自建应用的 Secret 上传（42.3 权限） | ⚠️ 未实测 |
 | 60020 | 不安全的访问 IP | 公网 IP 不在企业可信IP里 | 第 4 章 | ⚠️ 未实测 |
@@ -345,7 +347,7 @@ var resp = await http.PostAsJsonAsync($"media/upload?access_token={token}&type=f
 | 判断 `errmsg == "ok"`，上传成功也当失败 | 文档示例里上传成功的 errmsg 是空字符串 | 只判断 `errcode == 0` |
 | 上周上传的 media_id 今天导入时报错（全局错误码里对应的是 40007「不合法的media_id参数」，⚠️ 未实测） | media_id 只有 3 天有效 | 上传和导入放在同一个程序里连着做 |
 | `(long)result["created_at"]` 抛异常 | 文档示例里 created_at 是字符串 `"1380000000"`，不是数字 | 先 `(string)` 再 `long.Parse`（练习 2）。⚠️ 真实服务器返回的是字符串还是数字未实机验证 |
-| 返回 40005，代码里明明写了 type | type 被当成表单字段放进了 multipart 请求体（`form.Add(new StringContent("file"), "type")`），网址上没写 | type 是网址参数 | 写在网址的 `?` 后面 |
+| 返回 40005，代码里明明写了 type | type 被当成表单字段放进了 multipart 请求体（`form.Add(new StringContent("file"), "type")`），网址上没写 | type 是网址参数，写在网址的 `?` 后面 |
 
 ## 🎯 动手练习
 
