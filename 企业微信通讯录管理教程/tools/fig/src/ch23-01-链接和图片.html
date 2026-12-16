@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.sizes { display:flex; align-items:flex-end; gap:18px; margin-top:6px; }
+.sq { border:2px solid #334155; background:repeating-linear-gradient(45deg,#e2e8f0 0 6px,#fff 6px 12px); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+.cap { text-align:center; font-size:13px; margin-top:4px; }
+.url { word-break:break-all; font-size:13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">接口返回的是图片链接，图片要再下载一次</div>
+  <div class="box req"><h3>第 1 次请求：GET corp/get_join_qrcode?size_type=3</h3>
+    <div class="mono url">{"errcode":0,"errmsg":"ok",<br/>&nbsp;"join_qrcode":"https://work.weixin.qq.com/wework_admin/genqrcode?action=join&amp;vcode=…&amp;r=hb_share_api_mjoin&amp;qr_size=3"}</div>
+    <div class="note">返回的是 JSON，里面只有一个网址，不是图片本身。链接有效期 7 天</div></div>
+  <div class="arrow">↓ <span style="font-size:15px">用 GetByteArrayAsync 下载这个网址</span></div>
+  <div class="box resp"><h3>第 2 次请求：GET 上面的网址（不需要 access_token）</h3>
+    <div>返回 <span class="tag g">Content-Type: image/png</span> 的二进制数据，用 File.WriteAllBytes 存成 .png 文件</div></div>
+  <div class="box" style="margin-top:16px"><h3>size_type 和文档写的尺寸（按比例缩小画出）</h3>
+    <div class="sizes">
+      <div><div class="sq" style="width:17px;height:17px"></div><div class="cap">1<br/>171</div></div>
+      <div><div class="sq" style="width:40px;height:40px"></div><div class="cap">2<br/>399</div></div>
+      <div><div class="sq" style="width:74px;height:74px"></div><div class="cap">3<br/>741</div></div>
+      <div><div class="sq" style="width:205px;height:205px">2052 × 2052</div><div class="cap">4<br/>2052</div></div>
+      <div class="note" style="flex:1">单位是像素，宽高相等。<br/>尺寸越大，打印出来越清楚。<br/><br/>用文档示例链接实测：qr_size 改成 1～4，下载到的都是 316 × 316，真实接口返回的链接尺寸是否按表变化未实机验证。</div>
+    </div></div>
+</div>
+</body></html>
