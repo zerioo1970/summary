@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.grid { display: grid; grid-template-columns: 455px 1fr; gap: 0 14px; align-items: stretch; }
+.raw { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; padding: 6px 10px; white-space: pre; line-height: 1.5; border-left: 4px solid #94a3b8; background: #f8fafc; }
+.raw.h { border-left-color: #2563eb; background: #eff6ff; }
+.raw.b { border-left-color: #d97706; background: #fffbeb; }
+.raw.p { border-left-color: #059669; background: #ecfdf5; }
+.raw.d { border-left-color: #64748b; background: #f1f5f9; color: #64748b; }
+.ex { font-size: 14px; line-height: 1.55; padding: 6px 4px; border-bottom: 1px dashed #cbd5e1; }
+.ex b { color: #1e3a8a; }
+.gap { height: 6px; }
+.hdr { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">multipart/form-data 请求体长什么样（第 2 步实际发出的内容）</div>
+  <div class="grid">
+    <div class="hdr">发出去的原始内容</div><div class="hdr">每一段是什么、C# 里哪一行生成的</div>
+
+    <div class="raw h">POST /cgi-bin/media/upload?access_token=…&amp;type=image
+Content-Type: multipart/form-data;
+    boundary=----WeComBoundary8df5bb770e772a6
+Content-Length: 775</div>
+    <div class="ex"><b>请求头</b>：告诉服务器「请求体分成几部分，用这条分隔线隔开」。<br/>type 在地址上，不在请求体里。<br/>C#：<span class="mono">new MultipartFormDataContent(boundary)</span></div>
+
+    <div class="raw b">------WeComBoundary8df5bb770e772a6</div>
+    <div class="ex"><b>分隔线</b>：两个减号 + boundary，表示一部分开始</div>
+
+    <div class="raw p">Content-Disposition: form-data; name="media";
+    filename="sales-chart.png"; filelength=567
+Content-Type: application/octet-stream</div>
+    <div class="ex"><b>这一部分的头</b>：名字必须是 <span class="mono">media</span>；filename 是文件名；filelength 是字节数。<br/>C#：<span class="mono">file.Headers.…</span></div>
+
+    <div class="raw d">（空行）</div>
+    <div class="ex">头和内容之间隔一个空行</div>
+
+    <div class="raw p">.PNG........IHDR....（567 个字节的二进制，
+看起来是乱码）</div>
+    <div class="ex"><b>文件内容</b>：原样的字节，不转 Base64，不转文字。<br/>C#：<span class="mono">new ByteArrayContent(bytes)</span></div>
+
+    <div class="raw b">------WeComBoundary8df5bb770e772a6--</div>
+    <div class="ex"><b>结束线</b>：分隔线末尾再加两个减号，表示请求体结束</div>
+  </div>
+  <div class="note">分隔线由发送方自己定，只要不在文件内容里出现就行。.NET 的 MultipartFormDataContent 会自动拼好分隔线、空行和结束线，你只管往里 Add 各个部分。</div>
+</div>
+</body></html>

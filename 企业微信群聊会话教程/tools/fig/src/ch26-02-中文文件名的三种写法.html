@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.r { display: grid; grid-template-columns: 300px 1fr; gap: 0; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+.r .l { padding: 10px 12px; font-size: 14px; line-height: 1.55; background: #f8fafc; border-right: 1px solid #cbd5e1; }
+.r .v { padding: 10px 12px; font-size: 14px; line-height: 1.55; }
+.raw { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; background: #f1f5f9; border-radius: 4px; padding: 4px 6px; margin: 4px 0; word-break: break-all; }
+.bad { border-color: #dc2626; } .bad .l { background: #fef2f2; }
+.mid { border-color: #d97706; } .mid .l { background: #fffbeb; }
+.good { border-color: #059669; } .good .l { background: #ecfdf5; }
+.h { font-weight: 700; font-size: 15px; }
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">中文文件名「销售日报.xlsx」写进请求后变成什么（模拟接口实测）</div>
+  <div class="r mid">
+    <div class="l"><div class="h">写法 A：.NET 默认</div><span class="c">form.Add(content,<br/>"media", fileName)</span></div>
+    <div class="v">文件名被编码成 RFC 2047 格式，另加一个 filename*：
+      <div class="raw">filename="=?utf-8?B?6ZSA5ZSu5pel5oqlLnhsc3g=?="; <br/>filename*=utf-8''%E9%94%80%E5%94%AE…</div>
+      服务器要能解码这两种写法才显示正确，真实服务器 ⚠ 未实测</div>
+  </div>
+  <div class="r bad">
+    <div class="l"><div class="h">写法 B：整行自己写</div>没设 HeaderEncodingSelector</div>
+    <div class="v">.NET 默认按 ASCII 写头，汉字写不进去，被换成问号：
+      <div class="raw">filename="????.xlsx"</div>
+      信息在发出前就丢了，服务器拿到的就是问号</div>
+  </div>
+  <div class="r good">
+    <div class="l"><div class="h">写法 C：整行自己写</div>+ HeaderEncodingSelector = UTF-8</div>
+    <div class="v">汉字按 UTF-8 原样写进头：
+      <div class="raw">filename="销售日报.xlsx"; filelength=1648</div>
+      和官方文档示例的格式一致，本书用这种写法</div>
+  </div>
+  <div class="note">官方文档：用这个 media_id 发消息时，展示的文件名由 filename 控制。<br/>社区有开发者反映中文文件名在群里显示乱码；真实服务器对三种写法各显示成什么 ⚠ 未实机验证。</div>
+</div>
+</body></html>

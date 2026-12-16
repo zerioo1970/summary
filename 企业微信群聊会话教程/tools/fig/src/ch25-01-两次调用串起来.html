@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.call { display: flex; gap: 14px; align-items: stretch; }
+.call .box { flex: 1; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 9px; line-height: 1.55; white-space: pre; }
+.k { color: #b45309; font-weight: 700; background: #fef3c7; }
+.big { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+.mid { display: flex; align-items: center; font-size: 26px; color: #64748b; }
+.down { text-align: center; font-size: 15px; color: #b45309; font-weight: 700; margin: 8px 0; }
+.step { display: inline-block; width: 24px; height: 24px; border-radius: 12px; background: #2563eb; color: #fff; text-align: center; font-size: 14px; line-height: 24px; margin-right: 6px; }
+.step.g { background: #059669; }
+.s { font-size: 14px; color: #475569; margin-top: 6px; line-height: 1.5; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">发图片 = 两次调用：第 1 次的返回值，是第 2 次的参数</div>
+  <div class="call">
+    <div class="box req">
+      <div class="big"><span class="step">1</span>上传：media/upload?type=image</div>
+      <div class="code">请求体：multipart/form-data
+  name="media"
+  filename="sales-chart.png"
+  （567 字节的图片）</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="box resp">
+      <div class="big">返回</div>
+      <div class="code">{ "errcode": 0,
+  "type": "image",
+  "media_id": "<span class="k">MOCK_MEDIA_0001_…</span>" }</div>
+      <div class="s">errcode 不是 0 就停下，不发第 2 次</div>
+    </div>
+  </div>
+  <div class="down">↓ string mediaId = (string)upJson["media_id"]!;</div>
+  <div class="call">
+    <div class="box req">
+      <div class="big"><span class="step g">2</span>发送：appchat/send</div>
+      <div class="code">{ "chatid": "proj2026",
+  "msgtype": "image",
+  "image": { "media_id": "<span class="k">MOCK_MEDIA_0001_…</span>" },
+  "safe": 0 }</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="box resp">
+      <div class="big">返回</div>
+      <div class="code">{ "errcode": 0, "errmsg": "ok" }</div>
+      <div class="s">服务器按 media_id 找到图片，<br/>推给群里的张三、李四、王五</div>
+    </div>
+  </div>
+  <div class="note">两次调用用同一个 access_token。msgtype 写 image，就要有一个同名字段 image（第 19 章讲过的规则）。</div>
+</div>
+</body></html>

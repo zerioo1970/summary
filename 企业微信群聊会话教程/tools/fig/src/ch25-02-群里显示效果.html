@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 28px; align-items: flex-start; }
+.phone { width: 310px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 18px; background: #f1f5f9; }
+.bar { text-align: center; font-weight: 700; font-size: 15px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; margin-bottom: 10px; }
+.msg { display: flex; gap: 8px; margin: 10px 0; }
+.av { width: 34px; height: 34px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; text-align: center; line-height: 34px; flex: none; }
+.av.p { background: #94a3b8; }
+.who { font-size: 12.5px; color: #64748b; margin-bottom: 3px; }
+.bub { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.pic { border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 6px; }
+.pic img { display: block; width: 180px; }
+.side { flex: 1; font-size: 14.5px; line-height: 1.65; }
+.side table { margin-top: 6px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">图片消息在群里大致的样子</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">2026年超声项目群（3）</div>
+      <div class="msg"><div class="av">群</div><div>
+        <div class="who">群通知助手</div>
+        <div class="pic"><img src="../../../code/ch25/files/sales-chart.png"/></div>
+      </div></div>
+      <div class="msg"><div class="av p">张</div><div>
+        <div class="who">张三</div>
+        <div class="bub">收到，周一例会讨论</div>
+      </div></div>
+    </div>
+    <div class="side">
+      <table class="rec" style="font-size:14px">
+        <tr><th>请求里写的</th><th>群里看到的</th></tr>
+        <tr><td>image.media_id</td><td>那张图片</td></tr>
+        <tr><td>发送者</td><td>应用名「群通知助手」</td></tr>
+        <tr><td>标题、说明文字</td><td>没有这类字段</td></tr>
+        <tr><td>上传时的 filename</td><td>是否显示 ⚠ 未核实</td></tr>
+      </table>
+      <div class="note">图片消息不能带文字。要配说明，再发一条文本消息（练习 1）。<br/>示意图，实际界面以企业微信为准；显示效果 ⚠ 未实机验证。</div>
+    </div>
+  </div>
+</div>
+</body></html>
