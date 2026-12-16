@@ -255,7 +255,7 @@ graph TB
 {"errcode":60003,"errmsg":"department not found, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=60003"}
 ```
 
-全局错误码 60003「部门ID不存在」。⚠️ 真实服务器未实测。
+全局错误码 60003「部门ID不存在」，和第 30 章 30.8 改坏 4 相同。第 25、26 章读部门时模拟接口用的是 60123（全局错误码「无效的部门id」），两个码说的都是部门不存在。⚠️ 真实服务器的 `department/delete` 返回 60003 还是 60123 未实测。
 
 ### 改坏 2：网址里忘了带 id
 

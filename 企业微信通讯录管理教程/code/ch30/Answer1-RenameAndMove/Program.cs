@@ -16,7 +16,7 @@ var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&c
 if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
 string appToken = (string)appJson["access_token"]!;
 
-// ① 根部门下已经有「销售部」，直接移过去会重名（30.7 改坏 2），所以同一次请求里把名称一起改掉
+// ① 根部门下已经有「销售部」，直接移过去会重名（30.8 改坏 2），所以同一次请求里把名称一起改掉
 var body = new { id = 4, name = "华东销售部", parentid = 1 };
 var resp = await http.PostAsJsonAsync($"department/update?access_token={syncToken}", body);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();

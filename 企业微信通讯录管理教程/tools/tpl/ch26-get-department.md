@@ -96,7 +96,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/department/get?access_token=ACCESS_TOKEN
 | department.name | 字符串 | 部门名称。官方说明：代开发应用要管理员授权才返回，第三方应用拿不到。自建应用没有额外限制 |
 | department.name_en | 字符串 | 英文名称，限制同 name。后台没填时，模拟接口返回空字符串（真实服务器 ⚠️ 未实机验证） |
 | department.department_leader | 字符串数组 | 部门负责人的账号。官方说明只返回应用可见范围里的负责人。没有负责人时是空数组 `[]` |
-| department.parentid | 数字 | 上级部门 ID，根部门为 1 |
+| department.parentid | 数字 | 上级部门 ID。官方文档写「根部门为1」，意思是根部门的 ID 是 1（所以一级部门的 parentid 是 1）。根部门自己的 parentid 在本书模拟数据里是 0，真实企业里是多少 ⚠️ 未实机验证（第 25 章 25.4） |
 | department.order | 数字 | 在上级部门里的排序值，**值大的排前面**，范围 0 到 2³²−1，用 `long` 取（第 25 章） |
 
 格式依据官方文档 [获取单个部门详情](https://developer.work.weixin.qq.com/document/path/95351)。
@@ -207,7 +207,7 @@ graph TB
 {"errcode":60123,"errmsg":"invalid party id, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=60123"}
 ```
 
-⚠️ 真实服务器对不存在的部门返回 60123 还是别的错误码，官方文档没有写，未实测。改回 2。
+60123 在官方全局错误码里是「无效的部门id，部门不存在通讯录中」（第 25 章 25.7 也是这个码）；全局错误码里另有 60003「部门ID不存在」，第 30、31 章的模拟接口用它。⚠️ 真实服务器的 `department/get` 对不存在的部门返回 60123 还是 60003（或别的错误码），官方文档没有写，未实测。改回 2。
 
 ### 改坏 2：字段名大小写写错
 

@@ -271,7 +271,7 @@ foreach (var d in depts)
 {"errcode":60123,"errmsg":"invalid party id, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=60123"}
 ```
 
-60123 在官方全局错误码里的意思是「无效的部门id，部门不存在通讯录中」。⚠️ 真实服务器对不存在的部门具体返回哪个错误码未实测（要真实企业的 access_token 才能走到这一步）。改回 3。
+60123 在官方全局错误码里的意思是「无效的部门id，部门不存在通讯录中」。全局错误码里还有一个 60003「部门ID不存在」，第 30、31 章修改、删除部门时模拟接口用的是它。两个码说的都是部门不存在；⚠️ 真实服务器的 `simplelist` 对不存在的部门具体返回哪一个未实测（要真实企业的 access_token 才能走到这一步）。改回 3。
 
 ### 改坏 2：access_token 拼错，又没判断 errcode
 
