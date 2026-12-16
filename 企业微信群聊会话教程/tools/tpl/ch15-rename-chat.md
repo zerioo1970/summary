@@ -71,8 +71,11 @@
 
 ### 建项目
 
+在 `D:\wecom-chat` 下建控制台项目 `Ch15Demo`（VS 2026 的操作见第 4 章 4.2 节），或者用命令行：
+
 ```
 PS D:\wecom-chat> dotnet new console -n Ch15Demo
+PS D:\wecom-chat> cd Ch15Demo
 ```
 
 ### 代码
@@ -97,7 +100,7 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 改名后：群名=2026年超声项目群（二期）  群主=zhangsan  成员=["zhangsan","lisi","wangwu"]
 ```
 
-只有群名变了。⚠ 真实企业的成功输出未实机验证。
+**看到什么算对**：两行对比，只有「群名=」后面变了，群主和成员一模一样。⚠ 真实企业的成功输出未实机验证。
 
 ### 拆解
 
@@ -137,7 +140,7 @@ graph TB
     E --> F["UPDATE dbo.WeComAppChat<br/>ChatName = 读回的群名"]
 ```
 
-本章不连数据库，程序在最后一步输出要执行的 SQL 和参数值。
+本章不连数据库，程序在最后一步只把要执行的 SQL 和参数值打印出来，不真的执行。
 
 `Program.cs` 整个替换成：
 
@@ -155,12 +158,14 @@ UPDATE dbo.WeComAppChat SET ChatName = @name WHERE ChatId = @chatId
   @chatId = proj2026
 ```
 
+**看到什么算对**：「要改成」和「实际是」两行相同，没有出现「两者不一致」，最后三行是 SQL 和两个参数。
+
 ### 拆解
 
 | 代码 | 作用 |
 |---|---|
 | `string.IsNullOrWhiteSpace(newName)` | 空字符串、只有空格的群名不发。为什么要挡，见 15.5 改坏 1 |
-| `newName.Length > 50` | 只提示，不阻止。文档说的是「50 个 utf8 字符」，C# 的 `Length` 数的是 UTF-16 单元：汉字、字母、数字都算 1，和文档的算法一致；只有 emoji 这类字符 `Length` 算 2，⚠ 企业微信怎样算未核实 |
+| `newName.Length > 50` | 只提示，不阻止。文档说的是「50 个 utf8 字符」，C# 的 `Length` 数的是 UTF-16 单元：汉字、字母、数字都算 1。如果企业微信也是一个字算一个字符，两者一致（模拟接口就是这样算的）；emoji 这类字符 `Length` 算 2。⚠ 企业微信具体怎样数字符，未核实 |
 | `savedName = (string)after["chat_info"]!["name"]!` | 读回企业微信里实际保存的群名 |
 | 输出 `UPDATE ... @name` | 在你自己的项目里，把这三行换成第 9 章的 `SqlConnection` + `SqlCommand`，参数 `@name` 用 `savedName`。第 12 章 12.5 节的程序也能把最新群名批量写回数据库 |
 
@@ -222,7 +227,7 @@ UPDATE dbo.WeComAppChat SET ChatName = @name WHERE ChatId = @chatId
 
 ### 改坏 3：chatid 大小写写错
 
-把 `string chatId = "proj2026";` 改成 `"Proj2026"`。
+还是在第 1 步的程序上，把 `string chatId = "proj2026";` 改成 `"Proj2026"`。
 
 运行结果（模拟接口实测）：
 
