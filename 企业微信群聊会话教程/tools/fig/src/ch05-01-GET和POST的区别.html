@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.two { display: flex; gap: 18px; }
+.two > .box { flex: 1; font-size: 14px; }
+.http { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; line-height: 1.65; margin-top: 6px; word-break: break-all; }
+.u { background: #fde68a; }
+.b { background: #bbf7d0; }
+.lab { font-size: 13px; color: #475569; margin-top: 8px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">GET 和 POST：业务数据放在哪里</div>
+  <div class="two">
+    <div class="box req">
+      <h3>GET：参数都在地址里，没有请求体</h3>
+      <div class="http">GET /cgi-bin/appchat/get<br/><span class="u">?access_token=TOKEN&amp;chatid=proj2026</span><br/>Host: qyapi.weixin.qq.com<br/><br/><span style="color:#94a3b8">（没有请求体）</span></div>
+      <div class="lab">用在：gettoken、appchat/get</div>
+    </div>
+    <div class="box resp">
+      <h3>POST：业务数据在请求体里</h3>
+      <div class="http">POST /cgi-bin/appchat/create<br/><span class="u">?access_token=TOKEN</span><br/>Host: qyapi.weixin.qq.com<br/>Content-Type: application/json; charset=utf-8<br/><br/><span class="b">{"name":"…","owner":"zhangsan",<br/>&nbsp;"userlist":["zhangsan","lisi","wangwu"]}</span></div>
+      <div class="lab">用在：appchat/create、update、send</div>
+    </div>
+  </div>
+  <div class="note"><span class="u">黄色</span>：查询字符串（地址里 ? 后面）。<span class="b">绿色</span>：请求体（空一行之后）。企业微信的习惯：access_token 永远在地址里，放进请求体服务器认不出，返回 41001（已用 curl 对真实服务器实测）。</div>
+</div>
+</body></html>
