@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.t { font-family: "Noto Sans SC", monospace; font-size: 13.5px; line-height: 1.75; white-space: pre; }
+.m1 { background: #fef3e2; border: 2px solid #e37400; border-radius: 4px; padding: 0 3px; }
+.m2 { background: #e6f4ea; border: 2px solid #188038; border-radius: 4px; padding: 0 3px; }
+.m3 { background: #eef4ff; border: 2px solid #1a73e8; border-radius: 4px; padding: 0 3px; }
+.dim { color: #999; }
+</style></head><body>
+<h3>选择器怎样匹配：浏览器从上往下逐个元素检查，返回第一个符合的</h3>
+<div class="row">
+ <div class="box" style="flex:1.25"><div class="title">第 4 章页面的元素树（只画出关心的部分）</div><div class="t">body
+├─ h1 <span class="m3">#title</span>
+├─ div.toolbar
+│   ├─ input#keyword
+│   └─ <span class="m1">button</span>#search.btn.primary
+├─ table#products
+│   ├─ thead ─ tr ─ th（编码）…
+│   └─ tbody
+│       ├─ tr[data-code=P001]
+│       │   └─ … td<span class="dim">.price</span>（3800）
+│       ├─ <span class="m2">tr.discontinued</span>[data-code=H001]
+│       │   └─ … <span class="m2">td.price</span>（52000）
+│       └─ tr[data-code=C001]
+└─ p.note</div></div>
+ <div class="col" style="flex:1">
+  <div class="box blue"><div class="title">#title</div><div class="small">只看 id，整页只有一个 → 蓝框的 h1</div></div>
+  <div class="box orange"><div class="title">.toolbar &gt; button</div><div class="small">button 的<b>上一级</b>必须是 .toolbar → 橙框按钮。<br>若按钮外面再包一层 span，就找不到了</div></div>
+  <div class="box green"><div class="title">.discontinued .price</div><div class="small">先满足右边：是 .price；<br>再往上看：上级里有没有 .discontinued，隔几层都行。<br>3800 那格的上级没有 → 跳过；52000 那格有 → 找到</div></div>
+  <div class="box gray"><div class="title">.price</div><div class="small">两格都符合，querySelector 只返回<b>排在前面</b>的 3800</div></div>
+ </div>
+</div>
+<div class="note">「排在前面」指 HTML 里先出现，也就是元素树从上往下数。空格表示「里面，隔几层都行」，&gt; 表示「直接的下一层」。</div>
+</body></html>

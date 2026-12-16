@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>localStorage 只能存字符串：对象要先变成 JSON 文字，取出来再变回对象</h3>
+<div class="row" style="gap:8px">
+ <div class="box blue" style="flex:1.1"><div class="title">JS 对象</div><div class="mono">name: '探头 A'
+price: 3800
+onSale: true
+note: undefined
+at: Date 对象
+bad: NaN</div></div>
+ <div class="arrow">→<br><span style="font-size:12.5px">JSON.<br>stringify</span></div>
+ <div class="box orange" style="flex:1.2"><div class="title">存进 localStorage 的字符串</div><div class="mono" style="white-space:pre-wrap">{"name":"探头 A",
+"price":3800,
+"onSale":true,
+"at":"2026-12-15T08:00:00.000Z",
+"bad":null}</div></div>
+ <div class="arrow">→<br><span style="font-size:12.5px">JSON.<br>parse</span></div>
+ <div class="box green" style="flex:1.1"><div class="title">读回来的对象</div><div class="mono">name: '探头 A'
+price: 3800
+onSale: true
+（没有 note）
+at: '2026-…Z' 字符串
+bad: null</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="box" style="flex:1"><div class="small"><b>原样回来</b>：字符串、数字、true/false、数组、对象</div></div>
+ <div class="box red" style="flex:1.4"><div class="small"><b>变了</b>：undefined 的属性整个丢失；日期变成字符串（要用就 new Date(字符串)）；NaN 变成 null</div></div>
+</div>
+<div class="note">结果为实测。所以存进 localStorage 的对象，尽量只放字符串、数字、布尔值和数组。</div>
+</body></html>

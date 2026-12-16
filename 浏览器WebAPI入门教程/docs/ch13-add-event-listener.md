@@ -119,6 +119,8 @@ submitBtn.addEventListener('click', countClick());
 | `countClick` | 函数本身。交给浏览器，点击时由浏览器调用 |
 | `countClick()` | **马上调用**函数，把它的返回值交给浏览器。`countClick` 没有 return，返回值是 `undefined`，等于什么都没登记 |
 
+![函数本身和马上调用](images/ch13-02-函数本身和马上调用.png)
+
 要传参数时，用箭头函数包一层：`btn.addEventListener('click', () => showProduct(17))`。
 
 ### 改坏一处试试：onclick 会被覆盖
@@ -222,6 +224,8 @@ console.log(d);
 ```
 
 实测输出 `1`：没取消掉。两个 `() => { d++; }` 写得一模一样，但它们是**两个不同的函数**，浏览器找不到要取消的那一个，什么也不做，也不报错。
+
+![两个长得一样的函数](images/ch13-03-两个长得一样的函数.png)
 
 反过来，同一个函数登记两次（实测 `addEventListener('click', f)` 写两遍，点一次 `f` 只运行 1 次），浏览器会忽略重复的登记。
 

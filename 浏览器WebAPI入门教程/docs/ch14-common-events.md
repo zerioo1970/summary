@@ -133,6 +133,8 @@ price.addEventListener('blur', () => {
 - `input` 每个字触发一次；`change` 只在按回车时触发了一次。离开时没有再触发，因为按回车时已经「提交」过这次修改，之后内容没再变。
 - 下拉框和复选框一选就触发 `change`。
 
+![input 和 change 的时间线](images/ch14-02-input和change时间线.png)
+
 > 用代码模拟输入时，一次填入整段文字只触发一次 `input`（实测）。真实键盘输入是一个字一次。用中文输入法拼音过程中的 input 次数未实机验证。
 
 ### 改坏一处试试：代码改 value 不触发事件

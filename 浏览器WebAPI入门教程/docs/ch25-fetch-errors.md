@@ -205,6 +205,8 @@ Console 里的 `Failed to load resource` 是浏览器自动打印的，代码里
 
 同理，请求到了一个 HTML 页面（地址写错、被重定向到登录页）时，实测报 `Unexpected token '<', "<!-- D:\we"... is not valid JSON`，因为 HTML 以 `<` 开头。
 
+![错误响应拿去解析 JSON](images/ch25-02-错误响应拿去解析JSON.png)
+
 **看到 `Unexpected token '<'` 或 `Unexpected end of JSON input`，先去 Network 面板看这个请求的状态码和响应内容**，十有八九不是 JSON 的问题，而是请求本身失败了。
 
 ---

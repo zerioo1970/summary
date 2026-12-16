@@ -149,6 +149,8 @@ btn.addEventListener('click', () => {
 | `document.querySelector('#button')` | `TypeError: Cannot read properties of null (reading 'addEventListener')` | 要自己往上找是哪个变量 |
 | `mustFind('#button')` | `Error: 页面上找不到元素：#button` | 一眼就知道哪个选择器错了 |
 
+![报错行和根源](images/ch06-01-报错行和根源.png)
+
 > 一个页面上的脚本也不一定写在 `app.js` 里。`mustFind` 是本章为了说明思路自己写的函数，后面章节需要时会再写一次，不是浏览器提供的 API。
 
 ### 改坏一处试试

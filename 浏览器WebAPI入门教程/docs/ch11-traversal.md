@@ -149,6 +149,8 @@ showOrder();
 
 `childNodes` 是 7 个：实测依次为 `#text, TR, #text, TR, #text, TR, #text`。HTML 里每个 `<tr>` 前后的换行和缩进，都变成了文字节点（第 1 章提到过）。**找元素时用带 `Element` 的那一组**（`children`、`firstElementChild`、`nextElementSibling`），就不会被这些空白节点干扰。
 
+![childNodes 和 children](images/ch11-03-childNodes和children.png)
+
 ### 改坏一处试试
 
 用 `parentElement.parentElement` 从按钮找行，能用，但很脆弱：哪天美工在按钮外面包一层 `<div class="actions">`，就变成找到 td 了，代码不报错但结果全错。下一节的 `closest` 解决这个问题。
@@ -235,6 +237,10 @@ if (prev !== null) {
 | `document.querySelector('#rows').firstElementChild.previousElementSibling` | `null`（第一行前面没有兄弟元素） |
 | `document.querySelector('#rows').firstElementChild.nextElementSibling.querySelector('.name').textContent` | `'李总监'` |
 | `document.querySelector('#rows').firstElementChild.nextSibling.nodeName` | `'#text'`（不带 Element 的版本拿到的是换行空白） |
+
+![从按钮出发的几个方向](images/ch11-02-从按钮出发的几个方向.png)
+
+上图把本章三节的属性画在同一棵树上。
 
 ### 改坏一处试试
 
