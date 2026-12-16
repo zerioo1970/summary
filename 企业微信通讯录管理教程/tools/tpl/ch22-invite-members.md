@@ -130,7 +130,7 @@ POST https://qyapi.weixin.qq.com/cgi-bin/batch/invite?access_token=ACCESS_TOKEN
 | 名单里有一个不存在的账号 | 整批失败，返回错误码，一个人也没删 | 其他人照常邀请，errcode 是 0 |
 | 你怎样知道哪些没处理 | 看 errcode | 看三个 invalid 数组 |
 
-所以判断邀请结果要分两步：先看 `errcode` 是不是 0（请求有没有被接受），再看三个数组是不是空的（哪些没邀请到）。只看 errcode 会漏掉拼错的账号（22.7 改坏 2）。
+所以判断邀请结果要分两步：先看 `errcode` 是不是 0（请求有没有被接受），再看三个数组是不是空的（哪些没邀请到）。只看 errcode 会漏掉拼错的账号（22.8 改坏 2）。
 
 ## 22.5 原理：频率限制
 
@@ -178,7 +178,7 @@ PS D:\wecom-study\Ch22Demo> dotnet run
 {"errcode":0,"errmsg":"ok","invaliduser":[],"invalidparty":[],"invalidtag":[]}
 ```
 
-⚠️ 真实企业的成功输出未实机验证。模拟接口在成功时也返回三个空数组，依据是真实服务器连报错时都带着这三个空数组（22.7 改坏 3 用 curl 实测过），所以你的代码要按「数组可能是空的」来写。
+⚠️ 真实企业的成功输出未实机验证。模拟接口在成功时也返回三个空数组，依据是真实服务器连报错时都带着这三个空数组（22.8 改坏 3 用 curl 实测过），所以你的代码要按「数组可能是空的」来写。
 
 ### 拆解
 
@@ -243,7 +243,7 @@ var resp = await http.PostAsJsonAsync($"batch/invite?access_token={token}", new 
 {"errcode":40031,"errmsg":"invalid user list, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=40031"}
 ```
 
-企业微信不认识 `users` 这个字段，相当于 `user`、`party`、`tag` 三个都没传。文档只说三者不能同时为空，**没写**这时返回哪个错误码；40031 是模拟接口自定的（⚠️ 真实服务器的错误码未核实）。匿名对象的属性名（首字母转成小写后，第 7 章）就是 JSON 字段名，C# 编译器不会帮你检查拼写。
+企业微信不认识 `users` 这个字段，相当于 `user`、`party`、`tag` 三个都没传。文档只说三者不能同时为空，**没写**这时返回哪个错误码。40031 是模拟接口用的码，官方全局错误码里 40031 的含义是「不合法的UserID列表」，说的不是这种情况；真实错误码未核实。全局错误码里另有 81012「缺失可见范围」（请求没有填写 UserID、部门ID、标签ID），可能是它，⚠️ 未核实。匿名对象的属性名（转成小驼峰后，第 7 章）就是 JSON 字段名，C# 编译器不会帮你检查拼写。
 
 ### 改坏 2：账号拼错
 
@@ -281,11 +281,11 @@ Program.cs(28,16): warning CS8602: Dereference of a possibly null reference.
 | 40013 | invalid corpid | 企业 ID 填错 | 到管理后台「我的企业」页面最下方复制企业 ID | ✅ 真实服务器 |
 | 41001 | access_token missing | 网址里没有 `access_token` 参数 | 检查 `?access_token=` 的拼写 | ✅ 真实服务器 |
 | 40014 | invalid access_token | access_token 不对 | 重新调 `gettoken` 取 | ✅ 真实服务器 |
-| （未知） | | `user`、`party`、`tag` 都没传，或者字段名拼错 | 检查匿名对象的属性名 | ⚠️ 未核实，模拟接口返回 40031 |
+| （未知） | | `user`、`party`、`tag` 都没传，或者字段名拼错 | 检查匿名对象的属性名 | ⚠️ 未核实。模拟接口用的是 40031（官方含义是「不合法的UserID列表」），真实错误码未核实，可能是 81012「缺失可见范围」 |
 | （未知） | | `user` 超过 1000 个，或 `party`、`tag` 超过 100 个 | 用 `Chunk` 分批 | ⚠️ 未核实 |
 | 60020 | not allow to access from your ip | 电脑的公网 IP 不在企业可信IP里 | 按第 4 章添加 IP | ⚠️ 未实测 |
 | 48002 | api forbidden | 用的 Secret 没有这个接口的权限 | 换成通讯录同步的 Secret | ⚠️ 未实测 |
-| 45009 | api freq out of limit | 调用太频繁 | 见第 12 章，等一会再调 | ⚠️ 未实测 |
+| 45009 | ⚠️ 未核实 | 接口调用超过限制 | 见第 12 章，等一会再调 | ⚠️ 未实测。模拟接口的 errmsg 写的是 `api freq out of limit`，真实服务器的原文未核实（第 12 章 12.3） |
 
 真实服务器的报错是用假企业 ID、假 access_token 实测的。errcode 0 但 invalid 数组不空的情况不是错误码，见 22.4。
 
