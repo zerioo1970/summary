@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.ui { border: 2px solid #cbd5e1; border-radius: 8px; background: #f1f5f9; display: flex; font-size: 14px; min-height: 330px; }
+.nav { width: 130px; background: #1e293b; color: #cbd5e1; padding: 12px 0; border-radius: 6px 0 0 6px; }
+.nav div { padding: 7px 16px; }
+.nav .on { background: #2563eb; color: #fff; }
+.page { flex: 1; padding: 12px 16px; }
+.sec { color: #64748b; font-size: 13px; margin: 8px 0 6px; }
+.apps { display: flex; gap: 10px; }
+.app { width: 92px; height: 74px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; text-align: center; padding-top: 10px; font-size: 12.5px; }
+.add { border: 2px dashed #2563eb; color: #2563eb; }
+.form { margin-top: 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; }
+.row2 { display: flex; align-items: center; padding: 5px 0; }
+.row2 .l { width: 90px; color: #475569; }
+.inp { border: 1px solid #94a3b8; border-radius: 4px; padding: 2px 8px; min-width: 200px; background: #fff; }
+.logo { width: 40px; height: 40px; border-radius: 8px; background: #2563eb; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.btn { display: inline-block; background: #2563eb; color: #fff; border-radius: 4px; padding: 3px 14px; }
+.mark { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #dc2626; color: #fff; text-align: center; line-height: 22px; font-weight: 700; font-size: 13px; margin-right: 6px; }
+.stamp { float: right; border: 2px solid #d97706; color: #d97706; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">在管理后台建自建应用「通知助手」 <span class="stamp">示意图，不是截图</span></div>
+  <div class="ui">
+    <div class="nav"><div>首页</div><div>通讯录</div><div class="on"><span class="mark">1</span>应用管理</div><div>客户与上下游</div><div>管理工具</div><div>我的企业</div></div>
+    <div class="page">
+      <div class="sec">应用 › 自建</div>
+      <div class="apps"><div class="app add"><span class="mark">2</span><br/>创建应用</div><div class="app">（已有的<br/>自建应用）</div></div>
+      <div class="form">
+        <div class="row2"><span class="l"><span class="mark">3</span>应用 logo</span><div class="logo">通知<br/>助手</div><span style="margin-left:8px;color:#64748b">方形图片，显示为消息发送者的头像</span></div>
+        <div class="row2"><span class="l"><span class="mark">4</span>应用名称</span><span class="inp">通知助手</span></div>
+        <div class="row2"><span class="l">应用介绍</span><span class="inp" style="color:#94a3b8">选填</span></div>
+        <div class="row2"><span class="l"><span class="mark">5</span>可见范围</span><span class="inp">销售部</span><span style="margin-left:8px;color:#64748b">第 3 章细讲</span></div>
+        <div class="row2"><span class="l"></span><span class="btn"><span class="mark" style="background:#fff;color:#dc2626">6</span>创建应用</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">菜单路径：应用管理 › 应用 › 自建 › 创建应用（依据官方「基本概念介绍」和开发者社区描述）。<br/>示意图，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

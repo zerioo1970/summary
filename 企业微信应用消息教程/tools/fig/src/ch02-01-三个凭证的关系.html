@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; align-items: center; gap: 10px; }
+.flow .box { font-size: 13px; padding: 10px 10px; }
+.ins { width: 170px; flex: none; }
+.ins .box { margin-bottom: 10px; }
+.mid { width: 100px; flex: none; text-align: center; font-size: 13.5px; color: #475569; }
+.mid b { font-size: 26px; color: #64748b; display: block; }
+.tk { width: 140px; flex: none; }
+.use { flex: 1; min-width: 0; }
+.mono { font-size: 12.5px; word-break: break-all; }
+</style></head><body>
+<div class="fig">
+  <div class="title">三个凭证：两个换一个，换来的那个去调接口</div>
+  <div class="flow">
+    <div class="ins">
+      <div class="box"><h3>企业 ID（corpid）</h3>「哪家企业」<br/><span class="mono">ww1234567890abcdef</span><br/>我的企业 › 企业信息</div>
+      <div class="box warn"><h3>Secret</h3>「通知助手这个应用的密码」<br/>应用详情页 › 查看<br/><b>要保密</b></div>
+    </div>
+    <div class="mid"><b>→</b>GET gettoken<br/>（第 5 章）</div>
+    <div class="box resp tk"><h3>access_token</h3>「临时通行证」<br/>有效 7200 秒<br/>最长 512 字节<br/>后台看不到，<br/>只能用接口换</div>
+    <div class="mid"><b>→</b>带在每个<br/>接口地址里</div>
+    <div class="box req use"><h3>业务接口</h3><span class="mono">message/send?<br/>access_token=…</span><br/><br/>请求体里还要写<br/><b>agentid: 1000002</b><br/>（AgentId，应用编号）</div>
+  </div>
+  <div class="note">Secret 只在 gettoken 这一个请求里出现；其他接口都只带 access_token。<br/>AgentId 不是凭证，是「用哪个应用发」，写在发消息的请求体里，必须和 Secret 属于同一个应用。</div>
+</div>
+</body></html>
