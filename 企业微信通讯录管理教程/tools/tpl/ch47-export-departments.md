@@ -236,7 +236,7 @@ Unhandled exception. System.Security.Cryptography.CryptographicException: Paddin
 
 ## 下一章
 
-标签里有哪些人、哪些部门，也能导出。第 48 章讲 `export/taguser`。
+标签里有哪些人、哪些部门，也能导出。第 48 章讲 [导出标签成员](ch48-export-tag-members.md)：`export/taguser`。
 
 ---
 
