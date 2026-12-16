@@ -112,8 +112,11 @@
 
 ### 建项目
 
+在 `D:\wecom-chat` 下建控制台项目 `Ch16Demo`（VS 2026 的操作见第 4 章 4.2 节），或者用命令行：
+
 ```
 PS D:\wecom-chat> dotnet new console -n Ch16Demo
+PS D:\wecom-chat> cd Ch16Demo
 ```
 
 ### 代码
@@ -176,7 +179,7 @@ PS D:\wecom-chat\Ch16Demo> dotnet run
 换之后：群主=wangwu  成员=["zhangsan","lisi","wangwu"]
 ```
 
-群主换了，成员一个没少。⚠ 真实企业的成功输出未实机验证。
+**看到什么算对**：「群主=」从 zhangsan 变成 wangwu，成员名单前后一模一样。⚠ 真实企业的成功输出未实机验证。
 
 ### 拆解
 
@@ -254,7 +257,9 @@ Console.WriteLine($"之后：群主={a["owner"]}  成员={a["userlist"]!.ToJsonS
 之后：群主=wangwu  成员=["lisi","wangwu"]
 ```
 
-一次调用，张三离开、王五接任。⚠ 真实企业的成功输出未实机验证。
+**看到什么算对**：「之后」一行群主是 wangwu，成员里没有 zhangsan，只剩 2 人。一次调用，张三离开、王五接任。⚠ 真实企业的成功输出未实机验证。
+
+连真实企业练习时注意：张三真的被移出了，群也只剩 2 人。练完用第 13 章的程序把他加回来，再用第 1 步把群主换回 zhangsan。
 
 ### 拆解
 
@@ -265,7 +270,7 @@ Console.WriteLine($"之后：群主={a["owner"]}  成员={a["userlist"]!.ToJsonS
 | `newOwner == leaving` | 新群主不能是要离开的那个人。名单写错时最容易出现 |
 | `owner = newOwner, del_user_list = new[] { leaving }` | 两个字段写在同一个匿名对象里，一次调用完成交接 |
 
-两个检查都在本地做，失败就不调接口，不占修改额度，也不靠错误码猜原因。把 `leaving` 改成 `"lisi"` 运行（模拟接口实测）：
+这几个检查都在本地做，失败就不调接口，不占修改额度，也不靠错误码猜原因。把 `leaving` 改成 `"lisi"` 运行（模拟接口实测）：
 
 ```
 现在：群主=zhangsan  成员=zhangsan,lisi,wangwu
@@ -318,7 +323,7 @@ zhangsan 不能当新群主：不在群里，或者也要离开
 
 ### 真实服务器（✅ 真实服务器）
 
-用 curl 带假 access_token，请求体是 16.2 节第 2 步的那个：
+用 curl 带假 access_token，`D:\wecom-chat\body.json` 的内容换成 16.2 节第 2 步的请求体（建文件的方法见第 1 章 1.6 节）：
 
 ```
 PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@body.json" "https://qyapi.weixin.qq.com/cgi-bin/appchat/update?access_token=abc123"
@@ -358,7 +363,7 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@b
 | 移出群主必须同时指定新群主 | 负责人离职前必须先指定接任的人，人事系统不允许「部门负责人」一栏空着 |
 | 新群主必须已经在群里 | 接任的人必须是本部门的人；外部门的要先调进来（练习 1） |
 
-用 SQL 对照：`Chat.OwnerId` 有一个外键指向 `ChatMember`，还有 `NOT NULL` 约束。删掉 `ChatMember` 里群主那一行之前，必须在**同一个事务**里先把 `OwnerId` 改成另一个成员，否则外键约束报错。
+用 SQL 对照：`Chat.OwnerId` 有一个外键指向 `ChatMember`，还有 `NOT NULL` 约束。删掉 `ChatMember` 里群主那一行之前，必须先把 `OwnerId` 改成另一个成员，否则外键约束报错。两条语句一般放进同一个事务（transaction，`BEGIN TRAN … COMMIT`，几条语句要么全部生效、要么全部撤回），不会停在「群主换了、人没删」的中间状态。企业微信接口没有事务，「一次调用里同时写 `owner` 和 `del_user_list`」起的就是这个作用。
 
 ## ⚠ 踩坑警告
 
