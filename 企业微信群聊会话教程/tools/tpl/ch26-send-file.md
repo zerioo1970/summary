@@ -175,7 +175,7 @@ HTTP 头原本只允许 ASCII 字符（英文字母、数字、符号）。.NET 
 
 | 写法 | 模拟接口收到的 filename | 说明 |
 |---|---|---|
-| A：`form.Add(content, "media", fileName)`（第 24 章第 1 步的写法） | `"=?utf-8?B?6ZSA5ZSu5pel5oqlLnhsc3g=?="`，另加 `filename*=utf-8''%E9%94%80…` | .NET 把汉字编码成 RFC 2047 格式（`=?utf-8?B?` 后面是 Base64）。服务器要认识这种写法才能还原 |
+| A：`form.Add(content, "media", fileName)`（第 24 章第 1 步的写法） | `"=?utf-8?B?6ZSA5ZSu5pel5oqlLnhsc3g=?="`，另加 `filename*=utf-8''%E9%94%80…` | .NET 把汉字编码成 RFC 2047 格式（邮件头里写非英文字符的老办法，`=?utf-8?B?` 后面是文件名的 UTF-8 字节转成的 Base64），再加一个 `filename*`（另一种标准写法，`%E9%94%80` 这样的是 UTF-8 字节的百分号编码）。服务器要认识这两种写法才能还原 |
 | B：整行自己写，不设 `HeaderEncodingSelector` | `"????.xlsx"` | 汉字在发出前就被换成了问号，服务器没有办法还原 |
 | C：整行自己写 + `HeaderEncodingSelector` 返回 UTF-8 | `"销售日报.xlsx"` | 汉字按 UTF-8 原样写进去，和文档示例的格式一致 |
 
@@ -322,7 +322,7 @@ Content-Disposition: form-data; name=media; filename="=?utf-8?B?6ZSA5ZSu5pel5oql
 | （没有错误码） | 群里文件名是问号或乱码 | 上传 | 中文 filename 没按 UTF-8 写（26.5 改坏 2、3） | 用 26.3 的写法 C | 模拟接口收到的头实测；群里显示 ⚠ 未实机验证 |
 | ⚠ 未核实 | 保密消息发了不支持的格式 | 发送 | 不在 14 种格式里 | 本地先检查扩展名 | ⚠ 未实测 |
 
-✅ 的两行是在沙箱里对真实服务器实测的。用 curl 带假 token 发保密文件消息（请求体是 26.2 的格式，`safe` 为 1）：
+✅ 的两行是在沙箱里对真实服务器实测的。用 curl 带假 token 发保密文件消息。请求体按 26.2 的格式、`safe` 改成 1，存成当前目录下的 `file.json`，`-d @file.json` 表示从这个文件读请求体：
 
 ```
 $ curl -s -X POST -H "Content-Type: application/json" -d @file.json "https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=abc123"
