@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td:first-child { white-space: nowrap; font-weight: 600; }
+table.rec { font-size: 14px; }
+td.d { background: #fef2f2; }
+td.e { background: #ecfdf5; }
+.q { color: #b45309; }
+</style></head><body>
+<div class="fig">
+  <div class="title">禁用像「停薪留职」，删除像「注销档案」</div>
+  <table class="rec">
+    <tr><th></th><th>禁用（enable = 0，第 19 章）</th><th>删除（user/delete，第 20、21 章）</th></tr>
+    <tr><td>能不能登录</td><td class="e">不能，提示账号已被禁用</td><td class="d">不能，账号已不存在</td></tr>
+    <tr><td>成员信息和日志</td><td class="e">保留</td><td class="d">清除，不可恢复</td></tr>
+    <tr><td>能不能恢复</td><td class="e">能：enable = 1</td><td class="d">不能；重新加入等于新成员</td></tr>
+    <tr><td>user/get</td><td class="e">还能读到，status = 2</td><td class="d">60111 UserID 不存在</td></tr>
+    <tr><td>企业邮箱</td><td class="q">⚠️ 未核实</td><td class="d">一起删除，30 天内可在邮箱回收站重新分配</td></tr>
+    <tr><td>添加的客户和客户群</td><td class="q">⚠️ 未核实</td><td>留在企业，可用离职继承分配给别人</td></tr>
+    <tr><td>可使用人数名额</td><td class="q">⚠️ 未核实</td><td class="e">释放</td></tr>
+    <tr><td>全员群</td><td class="q">⚠️ 未核实</td><td>自动退出</td></tr>
+    <tr><td>打卡、审批记录</td><td class="e">随成员信息和日志保留（帮助中心未逐项说明）</td><td>打卡日报/月报留 90 天，审批记录不删就一直在</td></tr>
+  </table>
+  <div class="note">绿色：对「以后还想恢复」有利；红色：不可逆。离职员工一般先禁用，交接完、确认不再需要后再删除。来源：企业微信帮助中心「如何删除和禁用成员」「通讯录人数和可使用人数上限」，官方文档「删除成员」，内容已转述。</div>
+</div>
+</body></html>
