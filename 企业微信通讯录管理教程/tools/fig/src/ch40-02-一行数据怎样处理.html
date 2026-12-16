@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.step { display: flex; gap: 14px; align-items: stretch; margin-bottom: 10px; }
+.step .k { width: 150px; flex: none; font-weight: 700; font-size: 15px; padding-top: 10px; }
+.step .box { flex: 1; font-size: 14px; }
+.mono b { color: #b45309; }
+</style></head><body>
+<div class="fig">
+  <div class="title">第 5 行赵六：从一行表格到一次 user/update</div>
+  <div class="step"><div class="k">Excel 第 5 行</div>
+    <div class="box"><span class="mono">zhaoliu | 赵六 | 13800000004 | 华东区/销售部</span></div></div>
+  <div class="step"><div class="k">① 部门路径 → ID</div>
+    <div class="box req">查「完整路径 → ID」字典：<span class="mono">"华东区/销售部" → 4</span>。字典里没有的路径，先调 department/create 建出来再继续</div></div>
+  <div class="step"><div class="k">② 账号存在吗</div>
+    <div class="box req">查 user/list_id 建的字典（不区分大小写）：<span class="mono">zhaoliu → {3, 4}</span>，存在 → 用 <b>user/update</b>；不存在 → 用 <b>user/create</b></div></div>
+  <div class="step"><div class="k">③ 部门变没变</div>
+    <div class="box warn">现在是 {3, 4}，表格要的是 {4}，不一样 → 请求体里放 department。<br>一样的话不放，原来的负责人身份、排序都不动（第 18 章：department 是整体替换）</div></div>
+  <div class="step"><div class="k">④ 请求体</div>
+    <div class="box resp mono">{"userid":"zhaoliu","name":"赵六","mobile":"13800000004","department":[4]}<br><span style="font-family:'Noto Sans SC';color:#4b5563">手机号为空时不放 mobile；新增时再加 "to_invite": false</span></div></div>
+  <div class="step"><div class="k">⑤ 结果</div>
+    <div class="box resp">errcode 0 → <span class="mono">已修改，部门 华东区（3）、华东区/销售部（4） → 华东区/销售部（4）</span><br>errcode 不是 0 → 记为失败，接着处理下一行</div></div>
+</div>
+</body></html>

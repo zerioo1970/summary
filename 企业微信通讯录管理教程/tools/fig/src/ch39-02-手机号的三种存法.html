@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td.ok { color: #065f46; }
+table.rec td.bad { color: #991b1b; background: #fee2e2; }
+</style></head><body>
+<div class="fig">
+  <div class="title">手机号这一格，Excel 里看着一样，读出来不一样</div>
+  <table class="rec">
+    <tr><th>Excel 里怎么输入</th><th>DataType</th><th>GetString()</th><th>GetDouble()</th><th>Value.GetText()</th></tr>
+    <tr><td>直接敲 13800000001</td><td>Number</td><td class="ok">"13800000001"</td><td class="ok">13800000001</td><td class="bad">InvalidCastException</td></tr>
+    <tr><td>先敲 ' 再敲 13800000003<br>或者先把格式设成「文本」</td><td>Text</td><td class="ok">"13800000003"</td><td class="bad">InvalidCastException</td><td class="ok">"13800000003"</td></tr>
+    <tr><td>什么都不填</td><td>Blank</td><td class="ok">""</td><td class="bad">InvalidCastException</td><td class="bad">InvalidCastException</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px">
+    <div class="col box resp">
+      <h3>本教程的做法</h3>
+      <p style="font-size:14px">一律用 <span class="mono">GetString()</span>，三种存法都能拿到字符串，空格子得到 ""。再用 <span class="mono">Trim()</span> 去掉首尾空格。</p>
+    </div>
+    <div class="col box warn">
+      <h3>超过 15 位的数字会变</h3>
+      <p style="font-size:14px">数字单元格存的是 double。18 位的身份证号存成数字，GetString() 得到 <span class="mono">1.1010119900101123E+17</span>，后几位已经不对了。长编号一定存成文本。</p>
+    </div>
+  </div>
+  <div class="note">表里的结果都是 ClosedXML 0.105.1 实测。GetDouble() 一列：数字单元格读到的是 double，要当账号、手机号用还得再转。</div>
+</div>
+</body></html>
