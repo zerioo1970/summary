@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tl { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 18px; }
+.tick { flex: 1; text-align: center; font-size: 13px; color: #374151; }
+.tick .bar { height: 34px; border-radius: 6px; background: #c4b5fd; margin-bottom: 4px; line-height: 34px; font-size: 13px; color: #3b0764; }
+.tick .bar.e { background: #fecaca; color: #7f1d1d; }
+.flow { display: flex; gap: 10px; align-items: stretch; }
+.flow .box { flex: 1; font-size: 13.5px; line-height: 1.6; }
+.flow .box h3 { font-size: 15px; }
+.ha { display: flex; align-items: center; font-size: 22px; color: #64748b; }
+.sched { border-color: #7c3aed; background: #f5f3ff; }
+.lbl { font-size: 12.5px; color: #6b7280; }
+.sec { font-size: 16px; font-weight: 700; margin: 4px 0 10px; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">任务计划程序每 5 分钟运行一次发送程序</div>
+  <div class="sec">一天里的样子：每次运行几秒钟就结束，下次到点再启动</div>
+  <div class="tl">
+    <div class="tick"><div class="bar">运行</div>09:00</div>
+    <div class="tick"><div class="bar">运行</div>09:05</div>
+    <div class="tick"><div class="bar e">出错</div>09:10</div>
+    <div class="tick"><div class="bar">运行</div>09:15</div>
+    <div class="tick"><div class="bar">运行</div>09:20</div>
+    <div class="tick"><div class="bar">运行</div>……</div>
+  </div>
+  <div class="sec">每一次运行</div>
+  <div class="flow">
+    <div class="box sched"><h3>任务计划程序</h3>到点了，用指定的 Windows 账号启动 exe<br/><span class="lbl">起始于：exe 的文件夹</span></div>
+    <div class="ha">→</div>
+    <div class="box"><h3>Ch31Demo.exe</h3>读 appsettings.json<br/>取 token，发通知<br/>写数据库（第 30 章）</div>
+    <div class="ha">→</div>
+    <div class="box warn"><h3>logs 文件夹</h3>send-20261216.log<br/>每次运行追加几行<br/><span class="lbl">没人看控制台，靠它查</span></div>
+    <div class="ha">→</div>
+    <div class="box resp"><h3>退出码</h3>0 正常<br/>1 有通知发送失败<br/>2 取不到 token</div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="box req" style="font-size:14px">任务计划程序记下退出码，显示在任务列表的「上次运行结果」一栏：0 显示为「操作成功完成。(0x0)」，1 显示为 (0x1)。<br/>09:10 出错的那一次，通知还在表里是 pending，09:15 那次会接着发。</div>
+  <div class="note">「上次运行结果」的显示文字是示意，实际界面以 Windows 为准。</div>
+</div>
+</body></html>

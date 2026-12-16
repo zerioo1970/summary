@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.st { border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 15px; border: 2px solid; }
+.st b { font-family: "DejaVu Sans Mono", monospace; font-size: 17px; display: block; }
+.p { border-color: #2563eb; background: #eff6ff; }
+.s { border-color: #059669; background: #ecfdf5; }
+.f { border-color: #dc2626; background: #fef2f2; }
+.flow { display: grid; grid-template-columns: 200px 1fr 200px; gap: 8px 14px; align-items: center; }
+.e { font-size: 14px; color: #374151; text-align: center; }
+.e .a { font-size: 22px; color: #64748b; line-height: 1; }
+table.rec td, table.rec th { font-size: 13.5px; text-align: center; padding: 4px 6px; }
+table.rec td:first-child { text-align: left; }
+.ok { color: #059669; font-weight: 700; } .no { color: #dc2626; font-weight: 700; }
+.sec { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">通知的状态怎样变化（重试上限 3 次）</div>
+  <div class="flow">
+    <div class="st p"><b>pending</b>待发送</div>
+    <div class="e"><div class="a">→</div>发送成功 errcode = 0<br/>写 SendTime</div>
+    <div class="st s"><b>sent</b>已发送，不再读出</div>
+    <div class="e"><div class="a">↑</div>失败，RetryCount + 1<br/>不到 3 次：仍是 pending<br/>下次运行再发</div>
+    <div class="e"><div class="a">→</div>失败，RetryCount + 1<br/>到了 3 次</div>
+    <div class="st f"><b>failed</b>放弃，等人来查</div>
+  </div>
+  <div class="sec">测试数据连续运行 3 次（第 3 步实测）</div>
+  <table class="rec">
+    <tr><th>通知</th><th>情况</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>最后</th></tr>
+    <tr><td>1 例会通知</td><td>正常</td><td class="ok">√</td><td>-</td><td>-</td><td>sent</td></tr>
+    <tr><td>2 样机到货</td><td>正常（markdown）</td><td class="ok">√</td><td>-</td><td>-</td><td>sent</td></tr>
+    <tr><td>3 结项提醒</td><td>群已停用</td><td class="no">× 1</td><td class="no">× 2</td><td class="no">× 3</td><td>failed</td></tr>
+    <tr><td>4 报销截止</td><td>没有这个用途的群</td><td class="no">× 1</td><td class="no">× 2</td><td class="no">× 3</td><td>failed</td></tr>
+    <tr><td>5 停车位调整</td><td>86008</td><td class="no">× 1</td><td class="no">× 2</td><td class="no">× 3</td><td>failed</td></tr>
+    <tr class="hl"><td>6 消防演练</td><td>86008，之前已失败 2 次</td><td class="no">× 3</td><td>-</td><td>-</td><td>failed</td></tr>
+    <tr><td>7 上周的通知</td><td>已经是 sent</td><td>-</td><td>-</td><td>-</td><td>sent</td></tr>
+  </table>
+  <div class="note">× 后面的数字是 RetryCount。网络中断或 45009 时，这一条记一次失败，剩下的通知这次不发，状态不变。</div>
+</div>
+</body></html>
