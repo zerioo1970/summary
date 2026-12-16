@@ -128,13 +128,14 @@ graph TB
 
 ### 建项目
 
-和前几章一样建一个控制台项目，名称 `Ch13Demo`：
+和前几章一样，在 `D:\wecom-chat` 下建一个控制台项目 `Ch13Demo`（VS 2026 的操作见第 4 章 4.2 节），或者用命令行：
 
 ```
 PS D:\wecom-chat> dotnet new console -n Ch13Demo
+PS D:\wecom-chat> cd Ch13Demo
 ```
 
-⚠ VS 2026 的界面操作未实机验证，步骤见第 4 章。
+⚠ VS 2026 的界面操作未实机验证。
 
 ### 代码
 
@@ -146,6 +147,8 @@ PS D:\wecom-chat> dotnet new console -n Ch13Demo
 
 ### 运行
 
+在 VS 里按 `Ctrl+F5`，或者在项目文件夹里执行：
+
 ```
 PS D:\wecom-chat\Ch13Demo> dotnet run
 ```
@@ -156,6 +159,8 @@ PS D:\wecom-chat\Ch13Demo> dotnet run
 {"errcode":0,"errmsg":"ok"}
 已把 zhaoliu 加进 proj2026
 ```
+
+**看到什么算对**：第一行 `errcode` 是 `0`，第二行是「已把 zhaoliu 加进 proj2026」。连真实企业时，打开手机上的「2026年超声项目群」，成员里多了赵六（13.3 节的图）。
 
 ⚠ 真实企业的成功输出未实机验证。格式按官方文档的返回示例，应该相同。
 
@@ -195,6 +200,10 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 确认：zhaoliu 已在群里
 ```
 
+**看到什么算对**：「加人后」比「加人前」多 1 人，最后一行是「确认：zhaoliu 已在群里」。
+
+注意：模拟接口每次启动都恢复成 3 人。连真实企业时，第 1 步已经把赵六加进去了，再运行第 2 步，「加人前」就已经是 4 人，人数不会再变（13.6 节改坏 2 讲这种情况）。
+
 ⚠ 真实企业的成功输出未实机验证。真实服务器返回的 `userlist` 里成员按什么顺序排列，文档没写，⚠ 未核实。所以第 ⑤ 步用 `Any` 在整个名单里找，不假设新成员排在最后。
 
 ### 拆解
@@ -204,7 +213,7 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 | `string chatId`、`string newUser` | 群和人放在变量里，get、update、get 三次调用用的是同一个值，不会出现「改的是 A 群、查的是 B 群」 |
 | `before["chat_info"]!["userlist"]!.AsArray()` | get 的成员列表在 `chat_info` 下面一层（第 11 章）。`AsArray()` 得到 `JsonArray`，有 `Count` |
 | `beforeUsers.ToJsonString()` | 账号都是英文，直接打印成 `["zhangsan",...]`，方便对比 |
-| `afterUsers.Any(u => (string)u! == newUser)` | `JsonArray` 的每个元素是 `JsonNode`，`(string)` 转成 C# 字符串才能和 `newUser` 比较。`Any` 是 LINQ，找到一个就返回 `true` |
+| `afterUsers.Any(u => (string)u! == newUser)` | `JsonArray` 的每个元素是 `JsonNode`，`(string)` 转成 C# 字符串才能和 `newUser` 比较。`Any` 是 LINQ（Language Integrated Query，.NET 自带的一组集合查询方法，命名空间 `System.Linq`，.NET 10 控制台项目默认已经引入，不用自己写 using）里的方法：对每个元素执行括号里的判断，有一个为真就返回 `true`，像 SQL 的 `EXISTS`。`u => (string)u! == newUser` 是 lambda 表达式，读作「对每个 u，判断它是不是 newUser」 |
 
 为什么不只看 `errcode` 就算了？13.6 节的改坏 3 会给你一个 `errcode` 是 0、人却没加进去的例子。
 
@@ -223,7 +232,7 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 {"errcode":86007,"errmsg":"invalid chat member, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=86007"}
 ```
 
-86007 在官方全局错误码里是「不合法的群成员」。模拟接口按官方错误码表返回，真实服务器 ⚠ 未实测：账号不存在时真实服务器返回 86007、40031（不合法的 UserID 列表）还是 60111（UserID 不存在），需要真实企业验证。`errmsg` 的英文是模拟接口写的。
+86007 在官方全局错误码里是「不合法的群成员」。模拟接口按官方错误码表返回，真实服务器 ⚠ 未实测：账号不存在时真实服务器返回 86007、40031（不合法的 UserID 列表）还是 60111（UserID 不存在），需要真实企业验证；全局错误码里还有一条 86216「存在非法会话成员ID」，说明里写的是「添加会话成员时，指定的成员ID不存在通讯录」，也可能是它。`errmsg` 的英文是模拟接口写的。
 
 还要注意：在模拟接口上，`add_user_list` 里只要有一个账号不对，**整次调用失败，其他正确的人也没加进去**。真实服务器是不是这样，⚠ 未实测。所以批量加人前，最好先确认每个账号都存在。
 
@@ -263,11 +272,11 @@ update 返回：{"errcode":0,"errmsg":"ok"}
 {"chatid":"proj2026","addUserList":["zhaoliu"]}
 ```
 
-接口不认识 `addUserList` 这个字段，当成没传，于是「什么也不改」，也算成功。这就是第 2 步要用 get 确认的原因：只看 `errcode` 发现不了这种错误。⚠ 真实服务器遇到不认识的字段是不是也这样忽略，需要真实 access_token，未实测；按第 5 章 5.5 节的经验，大概率也是忽略。
+接口不认识 `addUserList` 这个字段，当成没传，于是「什么也不改」，也算成功。这就是第 2 步要用 get 确认的原因：只看 `errcode` 发现不了这种错误。⚠ 真实服务器遇到不认识的字段是不是也这样忽略，需要真实 access_token，未实测。第 5 章 5.5 节把 `userlist` 写成 `userList` 时，模拟接口也是把它当成没传。
 
 ### 真实服务器（✅ 真实服务器）
 
-用 curl 带假 access_token 调 `appchat/update`，请求体就是 13.2 节的示例：
+用 curl 带假 access_token 调 `appchat/update`。先在 `D:\wecom-chat` 里用记事本新建 `body.json`（保存时编码选 UTF-8），内容是 13.2 节的请求示例（做法和第 1 章 1.6 节一样）：
 
 ```
 PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@body.json" "https://qyapi.weixin.qq.com/cgi-bin/appchat/update?access_token=abc123"
@@ -280,7 +289,7 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@b
 {"errcode":41001,"errmsg":"access_token missing, hint: [1797454595035894208192337], from ip: 3.93.4.231, more info at https://open.work.weixin.qq.com/devtool/query?e=41001"}
 ```
 
-用示例企业 ID 运行第 1 步的程序（连真实服务器），在第一步取 token 时就停下了：
+用示例企业 ID 运行第 1 步的程序（连真实服务器），程序在 ① 取 token 那一步就停下了：
 
 ```
 {"errcode":40013,"errmsg":"invalid corpid, hint: [1797454727192273167649361], from ip: 3.93.4.231, more info at https://open.work.weixin.qq.com/devtool/query?e=40013"}
@@ -296,6 +305,7 @@ hint 和 IP 每次都不一样。
 | 40014 | 不合法的 access_token | token 不对 | 重新调 gettoken | ✅ 真实服务器 |
 | 41001 | 缺少 access_token | 网址里 `access_token=` 漏了或拼错 | 检查网址 | ✅ 真实服务器 |
 | 86007 | 不合法的群成员 | `add_user_list` 里有不存在的账号 | 核对账号拼写；用通讯录接口确认这个人在企业里 | 模拟接口；⚠ 真实服务器未实测 |
+| 86216 | 存在非法会话成员ID | 账号不在通讯录里（全局错误码的说明） | 同上 | ⚠ 未实测 |
 | 86003 | chatid 不存在 | chatid 写错 | 用库里存的 chatid（第 9 章） | 模拟接口；⚠ 真实服务器未实测 |
 | 86008 | 非法操作非自己创建的群 | 改的是别的应用建的群 | 换成本应用建的群 | 模拟接口；⚠ 真实服务器未实测 |
 | 86006 | 群成员数过多或过少 | 加完超过 2000 人 | 减少人数，或拆成两个群 | ⚠ 未实测 |
