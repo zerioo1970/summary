@@ -56,7 +56,7 @@
 
 主键是 `(ProjectNo, UserId)`：同一个人在同一个项目里只有一行，名单里不会有重复的人。
 
-在 SSMS 里，先执行第 9 章的 `01-create-table.sql`（本章不读这张表，但全书的库里都有它），再执行下面的脚本：
+在 SSMS 里，先执行第 9 章的 `01-create-table.sql`（本章不读这张表，但全书的库里都有它），再执行下面的脚本。做法和第 9 章 9.2 节一样：工具栏上的数据库下拉框选 `WeComDemo`，点「新建查询」，把脚本粘进去，按 F5（⚠ SSMS 界面未实机验证）。也可以把脚本存成 `D:\wecom-chat\sql\01-project-member.sql` 再用「文件 → 打开」打开：
 
 ```sql
 -- code\ch17\sql\01-project-member.sql（第 17 章：项目成员表和测试数据）
@@ -156,7 +156,16 @@ graph TB
 
 ## 17.3 第 1 步：读两个名单
 
-建项目 `Ch17Demo`，装好两个 NuGet 包，`Program.cs` 整个替换成：
+在 `D:\wecom-chat` 下建项目 `Ch17Demo`，装好两个 NuGet 包（和第 9 章 9.3 节一样）：
+
+```
+PS D:\wecom-chat> dotnet new console -n Ch17Demo
+PS D:\wecom-chat> cd Ch17Demo
+PS D:\wecom-chat\Ch17Demo> dotnet add package Microsoft.Data.SqlClient --version 7.1.1
+PS D:\wecom-chat\Ch17Demo> dotnet add package System.Security.Cryptography.Pkcs --version 10.0.16
+```
+
+`Program.cs` 整个替换成下面的代码。连接串用的是第 9 章的 Windows 身份验证写法，你用 SQL 登录时照第 9 章 9.3 节改：
 
 ```csharp
 // Ch17Demo\Program.cs（第 1 步：读两个名单：数据库里的项目成员、企业微信里的群成员）
@@ -454,7 +463,7 @@ Console.WriteLine($"同步完成：群主 {a["owner"]}，成员 {a["userlist"]!.
 INSERT INTO dbo.ProjectMember (ProjectNo, UserId, UserName, IsLeader) VALUES ('2026', 'sunqi7', N'孙七', 0);
 ```
 
-运行第 3 步，输入 y。运行结果（模拟接口 + 实测）：
+运行第 3 步，输入 y。运行结果（模拟接口 + 沙箱 SQL Server 实测）：
 
 ```
 同步 proj2026：
@@ -477,7 +486,7 @@ INSERT INTO dbo.ProjectMember (ProjectNo, UserId, UserName, IsLeader) VALUES ('2
 DELETE FROM dbo.ProjectMember WHERE ProjectNo = '2026';
 ```
 
-运行第 3 步（模拟接口 + 实测）：
+运行第 3 步（模拟接口 + 沙箱 SQL Server 实测）：
 
 ```
 项目 2026 的名单只有 0 人，不同步
@@ -489,9 +498,11 @@ DELETE FROM dbo.ProjectMember WHERE ProjectNo = '2026';
 Unhandled exception. System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')
 ```
 
-这次是选新群主时 `dbList[0]` 越界，碰巧崩在了调接口之前。如果群主不在 toDel 里（比如你的程序换了选群主的写法），请求就会带着「移出全部成员」发出去。名单为空几乎都是数据出了问题（查错项目、导入失败、误删），不是「项目真的没人了」。所以**名单为空时不同步**，而不是「把群清空」。项目真的结束了，按第 18 章停用群。
+这次是选新群主时 `dbList[0]` 越界，碰巧崩在了调接口之前。名单为空时 toDel 就是群里的全部成员。如果你的程序换了选新群主的写法（比如另外查一次负责人，不用 `dbList[0]`），程序就不会崩，请求会带着「移出全部成员」发出去。名单为空几乎都是数据出了问题（查错项目、导入失败、误删），不是「项目真的没人了」。所以**名单为空时不同步**，而不是「把群清空」。项目真的结束了，按第 18 章停用群。
 
 为什么是「少于 2 人」而不是「等于 0」：建群至少要 2 人（第 7 章），只剩 1 个人的群也没有意义（第 14 章练习 2）。
+
+做完改坏 1、2，把测试数据恢复原样：先执行 `03-empty-list.sql` 清空 2026 项目的名单，再执行一次 `01-project-member.sql`。直接再执行 `01-project-member.sql` 会因为主键重复报 2627（第 9 章）。
 
 ## 17.7 出错了怎么办
 
@@ -547,7 +558,7 @@ PS D:\wecom-chat\Ch17Demo> dotnet run
 
 - 带 `--preview` 时输出计划和「预览模式，没有调用 appchat/update」，模拟接口的日志里没有 update 请求；
 - 不带参数时直接同步，输出带时间的「已同步 proj2026」；
-- update 失败时程序的退出码不是 0。
+- update 失败时程序的退出码不是 0。退出码（exit code）是程序结束时交给操作系统的一个整数，0 表示成功；C# 里给 `Environment.ExitCode` 赋值就能设置。在 PowerShell 里运行完输入 `$LASTEXITCODE` 就能看到它，第 31 章的任务计划程序也靠它判断成功还是失败。
 
 ### 练习 2：同步多个项目群
 
@@ -707,7 +718,7 @@ GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E8%87%AA%E5%BB%BA%E5
 GET /cgi-bin/appchat/get?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef&chatid=proj2026
 ```
 
-不带参数运行（模拟接口 + 实测）：
+不带参数运行（模拟接口 + 沙箱 SQL Server 实测）：
 
 ```
 同步 proj2026：
