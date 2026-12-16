@@ -449,7 +449,7 @@ X-W-No: 6
 | errcode 41004，`corpsecret missing` | 查询字符串里没有 corpsecret | 同上 | ✅ 真实服务器 |
 | errcode 40014，`invalid access_token` | access_token 不对 | 第 5 章取得真实的 access_token | ✅ 真实服务器 |
 | 状态码 404，正文为空 | 接口地址拼错 | 对照官方文档检查地址 | ✅ 真实服务器 |
-| `HttpRequestException`，提示无法连接、找不到主机 | 电脑上不了网，或公司防火墙拦了 `qyapi.weixin.qq.com` | 浏览器打开 `https://qyapi.weixin.qq.com/cgi-bin/gettoken` 试试，能看到一段 JSON 就说明网络通（第 11 章） | ⚠️ 未实测 |
+| `HttpRequestException`，提示无法连接（`Connection refused`）、找不到主机（`Name or service not known`） | 电脑上不了网、域名写错，或公司防火墙拦了 `qyapi.weixin.qq.com` | 浏览器打开 `https://qyapi.weixin.qq.com/cgi-bin/gettoken` 试试，能看到一段 JSON 就说明网络通（第 11 章） | ✅ 第 11 章沙箱实测（Linux 原文）；⚠️ Windows 上的原文未实机验证 |
 
 完整的错误码列表见官方文档 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)。也可以直接打开 errmsg 末尾的 `more info at` 链接。
 
