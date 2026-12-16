@@ -1,0 +1,118 @@
+"""第 32–38 章：标签相关接口。"""
+from core import route, ok, err, STATE
+
+
+def tag_of(v):
+    try:
+        return STATE["tags"].get(int(v))
+    except (TypeError, ValueError):
+        return None
+
+
+@route("POST", "tag/create")
+def tag_create(q, body, req):
+    b = body or {}
+    name = str(b.get("tagname", "")).strip()
+    if not name:
+        return err(40070, "missing tagname")
+    if len(name) > 32:
+        return err(40071, "invalid tagname")
+    if any(t["tagname"] == name for t in STATE["tags"].values()):
+        return err(40071, "tagname existed")
+    tid = b.get("tagid") or (max(STATE["tags"] or [0]) + 1)
+    if tid in STATE["tags"]:
+        return err(40072, "tagid existed")
+    STATE["tags"][tid] = {"tagid": tid, "tagname": name, "userlist": [], "partylist": []}
+    return {"errcode": 0, "errmsg": "created", "tagid": tid}
+
+
+@route("POST", "tag/update")
+def tag_update(q, body, req):
+    b = body or {}
+    t = tag_of(b.get("tagid"))
+    if t is None:
+        return err(40068, "invalid tagid")
+    name = str(b.get("tagname", "")).strip()
+    if not name:
+        return err(40070, "missing tagname")
+    if any(x["tagname"] == name and x["tagid"] != t["tagid"] for x in STATE["tags"].values()):
+        return err(40071, "tagname existed")
+    t["tagname"] = name
+    return {"errcode": 0, "errmsg": "updated"}
+
+
+@route("GET", "tag/delete")
+def tag_delete(q, body, req):
+    t = tag_of(q.get("tagid", [""])[0])
+    if t is None:
+        return err(40068, "invalid tagid")
+    del STATE["tags"][t["tagid"]]
+    return {"errcode": 0, "errmsg": "deleted"}
+
+
+@route("GET", "tag/list")
+def tag_list(q, body, req):
+    return ok(taglist=[{"tagid": t["tagid"], "tagname": t["tagname"]} for t in STATE["tags"].values()])
+
+
+@route("GET", "tag/get")
+def tag_get(q, body, req):
+    t = tag_of(q.get("tagid", [""])[0])
+    if t is None:
+        return err(40068, "invalid tagid")
+    users = [{"userid": u, "name": STATE["users"][u]["name"]} for u in t["userlist"] if u in STATE["users"]]
+    return ok(tagname=t["tagname"], userlist=users, partylist=list(t["partylist"]))
+
+
+def _members(b):
+    return [str(x).lower() for x in b.get("userlist", [])], list(b.get("partylist", []))
+
+
+@route("POST", "tag/addtagusers")
+def tag_add(q, body, req):
+    b = body or {}
+    t = tag_of(b.get("tagid"))
+    if t is None:
+        return err(40068, "invalid tagid")
+    users, parties = _members(b)
+    if not users and not parties:
+        return err(40031, "invalid user list")
+    if len(users) > 1000 or len(parties) > 100:
+        return err(60117, "too many members")
+    bad_u = [u for u in users if u not in STATE["users"]]
+    bad_p = [p for p in parties if p not in STATE["depts"]]
+    for u in users:
+        if u not in bad_u and u not in t["userlist"]:
+            t["userlist"].append(u)
+    for p in parties:
+        if p not in bad_p and p not in t["partylist"]:
+            t["partylist"].append(p)
+    res = ok()
+    if bad_u and len(bad_u) == len(users) and not parties:
+        return err(40031, "invalid user list")
+    if bad_u:
+        res["invalidlist"] = "|".join(bad_u)
+    if bad_p:
+        res["invalidparty"] = bad_p
+    return res
+
+
+@route("POST", "tag/deltagusers")
+def tag_del(q, body, req):
+    b = body or {}
+    t = tag_of(b.get("tagid"))
+    if t is None:
+        return err(40068, "invalid tagid")
+    users, parties = _members(b)
+    if not users and not parties:
+        return err(40031, "invalid user list")
+    bad_u = [u for u in users if u not in t["userlist"]]
+    bad_p = [p for p in parties if p not in t["partylist"]]
+    t["userlist"] = [u for u in t["userlist"] if u not in users]
+    t["partylist"] = [p for p in t["partylist"] if p not in parties]
+    res = {"errcode": 0, "errmsg": "deleted"}
+    if bad_u:
+        res["invalidlist"] = "|".join(bad_u)
+    if bad_p:
+        res["invalidparty"] = bad_p
+    return res
