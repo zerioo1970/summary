@@ -132,7 +132,7 @@ HTTP 200，返回原文：{"errcode": 0, "errmsg": "ok"}
 | 上传文件（第 24 章） | multipart 请求体是二进制，不能用 `JsonSerializer` 打印。第 24 章第 2 步的写法是发之前打印各部分的头；或者连模拟接口，在模拟接口窗口里看收到的请求（C.5） |
 | 不想改代码 | 连模拟接口，模拟接口窗口里每个请求都会打印方法、地址和请求体（本书正文里的 `SHOWMOCK=1` 输出就是这些行） |
 
-打印时注意：**不要把 Secret 和完整的 access_token 写进日志**。token 2 小时有效，日志被别人看到就能用它调你的接口；Secret 泄露了要到后台重置（[第 4 章](ch04-access-token.md)、[第 31 章](ch31-scheduled-task.md)）。
+打印时注意：**不要把 Secret 和完整的 access_token 写进日志**。token 2 小时有效，日志被别人看到就能用它调你的接口；Secret 泄露了要到后台重置（[第 2 章](ch02-app-and-visibility.md) 2.6 节、[第 31 章](ch31-scheduled-task.md)）；token 的有效期见 [第 4 章](ch04-access-token.md)。
 
 ## C.3 errmsg 里的四段和官方错误码查询页
 
