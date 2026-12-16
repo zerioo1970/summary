@@ -309,7 +309,7 @@ UPDATE dbo.WeComAppChat SET ChatName = @name WHERE ChatId = @chatId
 
 ## 下一章
 
-第 16 章用 `owner` 字段更换群主，并处理「要移出的人正好是群主」的情况。
+[第 16 章](ch16-change-owner.md)用 `owner` 字段更换群主，并处理「要移出的人正好是群主」的情况。
 
 ---
 

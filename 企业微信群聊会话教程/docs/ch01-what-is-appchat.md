@@ -386,7 +386,7 @@ HTTP/1.1 301 Moved Permanently
 
 ## 下一章
 
-调接口要 access_token，access_token 要用企业 ID 和 Secret 换。第 2 章到管理后台建一个自建应用，拿到 Secret，并把可见范围设成根部门。
+调接口要 access_token，access_token 要用企业 ID 和 Secret 换。[第 2 章](ch02-app-and-visibility.md)到管理后台建一个自建应用，拿到 Secret，并把可见范围设成根部门。
 
 ---
 

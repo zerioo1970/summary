@@ -306,7 +306,7 @@ errmsg 里的 from ip 就是该填的值。模拟接口跑在本机，所以它�
 
 ## 下一章
 
-企业 ID、Secret、可见范围、可信 IP 都准备好了。第 4 章在 VS 2026 里建第一个 C# 项目，用 `GetFromJsonAsync` 调 `gettoken`，取得 access_token。
+企业 ID、Secret、可见范围、可信 IP 都准备好了。[第 4 章](ch04-access-token.md)在 VS 2026 里建第一个 C# 项目，用 `GetFromJsonAsync` 调 `gettoken`，取得 access_token。
 
 ---
 

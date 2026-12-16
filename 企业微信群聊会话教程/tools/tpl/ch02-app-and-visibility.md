@@ -398,7 +398,7 @@ PS D:\wecom-chat> curl.exe -s "https://qyapi.weixin.qq.com/cgi-bin/gettoken?corp
 
 ## 下一章
 
-Secret 有了，还要告诉企业微信「只有这几台电脑可以用它」。第 3 章配置企业可信IP，并教你查到自己电脑的公网 IP。
+Secret 有了，还要告诉企业微信「只有这几台电脑可以用它」。[第 3 章](ch03-trusted-ip.md)配置企业可信IP，并教你查到自己电脑的公网 IP。
 
 ---
 

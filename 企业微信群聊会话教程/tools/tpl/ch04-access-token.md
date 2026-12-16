@@ -388,7 +388,7 @@ access_token 很像 SQL Server 的**登录会话**：
 
 ## 下一章
 
-`gettoken` 是 GET 请求，参数都在地址里。建群、改群、发消息都是 POST，数据放在请求体里。第 5 章用匿名对象写请求体，用 `PostAsJsonAsync` 发出去。
+`gettoken` 是 GET 请求，参数都在地址里。建群、改群、发消息都是 POST，数据放在请求体里。[第 5 章](ch05-post-json.md)用匿名对象写请求体，用 `PostAsJsonAsync` 发出去。
 
 ---
 

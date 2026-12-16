@@ -311,7 +311,7 @@ PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@b
 
 ## 下一章
 
-第 13–16 章把 `appchat/update` 的四个字段都用过了。第 17 章把它们组合起来：按数据库里的项目成员名单，算出要加的人和要移出的人，一次同步群成员，群主被移出时自动指定新群主。
+第 13–16 章把 `appchat/update` 的四个字段都用过了。[第 17 章](ch17-sync-members.md)把它们组合起来：按数据库里的项目成员名单，算出要加的人和要移出的人，一次同步群成员，群主被移出时自动指定新群主。
 
 ---
 

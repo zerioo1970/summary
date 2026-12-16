@@ -467,7 +467,7 @@ $ curl -s -X POST -H "Content-Type: application/json" -d '{"chatid":"proj2026","
 
 ## 下一章
 
-第 23 章的 news 图文要求文章放在你自己的网站上。如果没有网站呢？第 28 章讲 mpnews：正文直接存在企业微信里。
+第 23 章的 news 图文要求文章放在你自己的网站上。如果没有网站呢？[第 28 章](ch28-send-mpnews.md)讲 mpnews：正文直接存在企业微信里。
 
 ---
 
