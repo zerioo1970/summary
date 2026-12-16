@@ -268,7 +268,7 @@ lisi  李四
 
 ### 改坏 3：token 一开始就是错的
 
-在 `if (token == null) return;` 下面加一行，模拟 token 复制错了或被作废：
+在 ① 下面那行 `if (token == null) return;` 后面加一行（循环里的那一行不动），模拟 token 复制错了或被作废：
 
 ```csharp
 token = "abc123";
