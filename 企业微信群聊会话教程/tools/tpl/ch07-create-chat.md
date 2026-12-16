@@ -146,7 +146,7 @@ PS D:\wecom-chat> dotnet new console -n Ch07Demo
 
 ### 代码
 
-把 `Program.cs` 整个替换成下面的代码，把前两行换成你的企业 ID 和 Secret，把三个账号换成你企业里真实的账号：
+把 `Program.cs` 整个替换成下面的代码，把 `corpId`、`secret` 两行换成你的企业 ID 和 Secret，把三个账号换成你企业里真实的账号：
 
 ```csharp
 {{code/ch07/Step1-CreateChat/Program.cs}}
@@ -170,7 +170,7 @@ PS D:\wecom-chat\Ch07Demo> dotnet run
 
 **看到什么算对**：第一行 `errcode` 是 `0`，第二行有一个 chatid。连真实企业时，张三、李四、王五的手机上会出现「2026年超声项目群」（如果没出现，看第 10 章）。
 
-模拟接口收到的请求（用 `SHOWMOCK=1` 看到的）：
+模拟接口收到的请求（用 `SHOWMOCK=1` 看到的）。模拟接口是本书实测用的一个假服务器，按官方文档的格式返回数据，`SHOWMOCK=1` 让它把收到的请求打印出来；你连真实企业运行时看不到这一段，想自己跑模拟接口见[附录 C](appendix-c-debugging.md) C.5：
 
 ```
 POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef {"name":"2026年超声项目群","owner":"zhangsan","userlist":["zhangsan","lisi","wangwu"]}
@@ -244,7 +244,13 @@ POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 
 ### 群名超过 50 个字会被截断
 
-文档写的是「最多 50 个 utf8 字符，超过将截断」：**不报错**，多出来的字直接丢掉。在第 2 步的程序里把群名换成 60 个字，再把查到的群名打印出来，结果（模拟接口实测）：
+文档写的是「最多 50 个 utf8 字符，超过将截断」：**不报错**，多出来的字直接丢掉。在第 2 步的程序里把 `name = "销售部周例会群"` 换成 60 个字（把「一二三四五六七八九十」重复 6 遍），再在程序最后加一行，把查到的群名和字数打印出来：
+
+```csharp
+Console.WriteLine($"群名 {((string)info["chat_info"]!["name"]!).Length} 个字：{info["chat_info"]!["name"]}");
+```
+
+结果（模拟接口实测）：
 
 ```
 建群成功，chatid：wrMockChat000001
@@ -290,7 +296,7 @@ POST /cgi-bin/appchat/create?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 
 86007 是「不合法的群成员」。注意两点：
 
-- 错误信息**不告诉你是哪个账号错了**，只能自己逐个核对。成员多时，先用通讯录接口确认账号存在再建群；
+- 错误信息**不告诉你是哪个账号错了**，只能自己逐个核对。成员多时，先用通讯录接口（例如读取成员 `user/get`，本书不讲）确认账号存在再建群；
 - 一个账号错，**整个群都不建**，不会只拉进另外两个人。
 
 已经离职、被删除的员工，账号也不在通讯录里了，结果一样。⚠ 账号存在但不在应用可见范围内时返回什么，未实测（本书的应用可见范围是根部门，不会遇到）。
