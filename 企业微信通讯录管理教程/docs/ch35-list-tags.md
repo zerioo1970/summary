@@ -325,7 +325,7 @@ Unhandled exception. System.NullReferenceException: Object reference not set to 
 
 ## 下一章
 
-有了 tagid，第 36 章用 `tag/get` 看一个标签里有哪些成员、哪些部门。
+有了 tagid，第 36 章讲 [查看标签里有哪些人](ch36-get-tag-members.md)：用 `tag/get` 看一个标签里有哪些成员、哪些部门。
 
 ---
 
