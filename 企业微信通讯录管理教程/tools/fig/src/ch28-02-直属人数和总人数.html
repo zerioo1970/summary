@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+  <div class="title">「直属人数」和「含下级的总人数」不一样</div>
+  <table class="rec">
+    <tr><th>部门</th><th>dept_user 里的记录</th><th>直属人数（第 2 步）</th><th>含下级，按账号去重（练习 2）</th></tr>
+    <tr><td>示例科技有限公司（1）</td><td class="mono">zhangsan, sunqi</td><td>2</td><td>部门 1–4 的全部账号去重：<b>5</b></td></tr>
+    <tr><td>&nbsp;&nbsp;销售部（2）</td><td class="mono">lisi, zhangsan</td><td>2</td><td>2</td></tr>
+    <tr class="hl"><td>&nbsp;&nbsp;华东区（3）</td><td class="mono">wangwu, <span class="person b">zhaoliu</span></td><td>2</td><td>wangwu、zhaoliu + 部门 4 的 zhaoliu → 去重 <b>2</b></td></tr>
+    <tr><td>&nbsp;&nbsp;&nbsp;&nbsp;销售部（4）</td><td class="mono"><span class="person b">zhaoliu</span></td><td>1</td><td>1</td></tr>
+  </table>
+  <div class="note">直属人数直接按 dept_user 的 department 分组数条数。总人数要把下级部门的人也算进来，赵六同时在华东区和它下面的销售部，不去重会把华东区算成 3 人；直属人数加起来是 7，也比实际的 5 人多（第 13 章：7 条记录，5 个人）。</div>
+</div>
+</body></html>

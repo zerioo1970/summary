@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+  <div class="title">逐个读部门名称，建「部门 ID → 名称」字典</div>
+  <div class="row">
+    <div class="col">
+      <div class="box resp">
+        <h3>department/get?id=4 返回的 department</h3>
+        <table class="rec mono">
+          <tr><th>字段</th><th>值</th></tr>
+          <tr><td>id</td><td>4</td></tr>
+          <tr class="hl"><td>name</td><td>销售部</td></tr>
+          <tr><td>name_en</td><td>""</td></tr>
+          <tr><td>department_leader</td><td>[]</td></tr>
+          <tr><td>parentid</td><td>3</td></tr>
+          <tr><td>order</td><td>99997000</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <h3>Dictionary&lt;int, string&gt; deptNames</h3>
+        <table class="rec mono">
+          <tr><th>键（部门 ID）</th><th>值（名称）</th></tr>
+          <tr><td>1</td><td>示例科技有限公司</td></tr>
+          <tr><td>2</td><td>销售部</td></tr>
+          <tr><td>3</td><td>华东区</td></tr>
+          <tr class="hl"><td>4</td><td>销售部</td></tr>
+        </table>
+        <p class="note">第 25 章的 simplelist 给出 4 个 ID，就调 4 次 department/get，每次放进一项。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">键用部门 ID，不用名称：部门 2 和部门 4 都叫「销售部」，名称当键会冲突。拿成员的部门号（第 14 章 user/get 的 department）查这个字典，就得到部门名称（第 27 章）。</div>
+</div>
+</body></html>
