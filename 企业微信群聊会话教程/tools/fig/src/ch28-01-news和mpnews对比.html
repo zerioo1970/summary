@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.col .box { font-size: 14.5px; line-height: 1.6; }
+.col h2 { font-size: 18px; margin-bottom: 10px; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin-top: 6px; line-height: 1.5; }
+.small { font-size: 13.5px; color: #475569; }
+table.rec { margin-top: 18px; }
+table.rec td, table.rec th { font-size: 14px; }
+table.rec th:first-child { width: 120px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">news 和 mpnews：正文放在哪里</div>
+  <div class="row">
+    <div class="col">
+      <h2>news（第 23 章）</h2>
+      <div class="box req">
+        <h3>请求里只有网址</h3>
+        <div class="k">"url": "https://你的网站/news/1.html"<br/>"picurl": "https://你的网站/1.jpg"</div>
+      </div>
+      <div class="arrow"><span style="font-size:16px">↓ 成员点开</span></div>
+      <div class="box warn">
+        <h3>跳到你自己的网站</h3>
+        <div class="small">网站要能从公网打开<br/>正文、图片都在你的服务器上</div>
+      </div>
+    </div>
+    <div class="col">
+      <h2>mpnews（本章）</h2>
+      <div class="box req">
+        <h3>先上传封面，正文写进请求</h3>
+        <div class="k">"thumb_media_id": "上传图片得到的 id"<br/>"content": "&lt;p&gt;正文 HTML&lt;/p&gt;"</div>
+      </div>
+      <div class="arrow"><span style="font-size:16px">↓ 成员点开</span></div>
+      <div class="box resp">
+        <h3>在企业微信里打开正文</h3>
+        <div class="small">正文存在企业微信服务器上<br/>不需要自己的网站</div>
+      </div>
+    </div>
+  </div>
+  <table class="rec">
+    <tr><th></th><th>news</th><th>mpnews</th></tr>
+    <tr><td>正文</td><td>你的网页（url）</td><td>请求里的 HTML（content），不超过 666K 字节</td></tr>
+    <tr><td>图片</td><td>图片网址 picurl，可以不填</td><td>先上传，填 thumb_media_id，<b>必填</b></td></tr>
+    <tr><td>要不要网站</td><td>要</td><td>不要</td></tr>
+    <tr><td>调用次数</td><td>1 次（send）</td><td>2 次（upload + send）</td></tr>
+    <tr><td>每次 1–8 篇</td><td>相同</td><td>相同</td></tr>
+  </table>
+  <div class="note">来源：官方文档 90248「应用推送消息」（内容已转述）。</div>
+</div>
+</body></html>
