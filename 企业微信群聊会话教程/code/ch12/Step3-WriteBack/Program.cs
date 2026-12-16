@@ -48,7 +48,7 @@ foreach (var c in chats)
     changes.Add((c.ChatId, name, owner));
 }
 
-// ④ 全部查完再统一写库：只开一次连接，同一条 UPDATE 换参数执行几次
+// ④ 全部查完再统一写库：只开一次连接，每个要改的群执行一次同样的 UPDATE
 using (var conn = new SqlConnection(connStr))
 {
     conn.Open();
