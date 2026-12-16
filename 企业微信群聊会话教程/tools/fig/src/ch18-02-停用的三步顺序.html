@@ -14,7 +14,7 @@
   <div class="sub">每一步失败都直接结束。右边是在这一步失败时留下的局面。</div>
   <div class="st"><div class="num">0</div><div class="box">查自己的表：有没有这个群、是不是已经停用过</div><div class="fail">没有或已停用：什么都不做</div></div>
   <div class="arrow">↓</div>
-  <div class="st"><div class="num">1</div><div class="box req">appchat/send：发一条停用说明<br/>让成员知道以后不会再有通知</div><div class="fail"><span class="bad">失败</span>（如 86008）：什么都没改</div></div>
+  <div class="st"><div class="num">1</div><div class="box req">appchat/get 读现在的群名，再 appchat/send 发一条停用说明<br/>让成员知道以后不会再有通知</div><div class="fail"><span class="bad">失败</span>（如 get 返回 86008）：什么都没改</div></div>
   <div class="arrow">↓</div>
   <div class="st"><div class="num">2</div><div class="box req">appchat/update：群名加「【已停用】」<br/>已经有前缀就不重复加</div><div class="fail"><span class="bad">失败</span>：说明已发、群名没改。再运行会重发一次说明</div></div>
   <div class="arrow">↓</div>
