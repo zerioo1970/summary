@@ -33,8 +33,9 @@ def tag_update(q, body, req):
     if t is None:
         return err(40068, "invalid tagid")
     name = str(b.get("tagname", "")).strip()
-    if not name:
-        return err(40070, "missing tagname")
+    # 全局错误码 90313：40072「不合法的标签名字长度：不允许为空，最大长度限制为32个字」
+    if not name or len(name) > 32:
+        return err(40072, "invalid tagname length")
     if any(x["tagname"] == name and x["tagid"] != t["tagid"] for x in STATE["tags"].values()):
         return err(40071, "tagname existed")
     t["tagname"] = name
