@@ -1,0 +1,38 @@
+// Ch18Demo\Program.cs（练习 1：把张三加进部门 3，原来的部门和负责人身份都保留）
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+
+string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
+string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+
+var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+
+// ① 取 access_token
+var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+string token = (string)tokenJson["access_token"]!;
+
+// ② 先读出现在的三个数组，它们一一对应：第 i 个部门、它的排序值、是不是负责人
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
+var departments = user["department"]!.AsArray().Select(x => (int)x!).ToList();
+var orders = user["order"]!.AsArray().Select(x => (long)x!).ToList();
+var leaders = user["is_leader_in_dept"]!.AsArray().Select(x => (int)x!).ToList();
+Console.WriteLine($"修改前：部门=[{string.Join(",", departments)}]  负责人=[{string.Join(",", leaders)}]");
+
+// ③ 三个数组各加一项，保持个数相同
+int newDept = 3;
+if (departments.Contains(newDept)) { Console.WriteLine($"已经在部门 {newDept} 里了，不用改"); return; }
+departments.Add(newDept);
+orders.Add(0);
+leaders.Add(0);
+
+// ④ 完整的列表一起传回去
+var body = new { userid = "zhangsan", department = departments, order = orders, is_leader_in_dept = leaders };
+var resp = await http.PostAsJsonAsync($"user/update?access_token={token}", body);
+var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
+Console.WriteLine(result!.ToJsonString());
+if ((int)result["errcode"]! != 0) return;
+
+var after = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+Console.WriteLine($"修改后：部门={after!["department"]!.ToJsonString()}  负责人={after["is_leader_in_dept"]!.ToJsonString()}");

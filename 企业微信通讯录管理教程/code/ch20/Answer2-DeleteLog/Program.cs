@@ -1,0 +1,31 @@
+// Ch20Demo\Program.cs（练习 2：删除前把这个人的信息记到日志文件里）
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+
+string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
+string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+
+var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+
+// ① 取 access_token
+var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+string token = (string)tokenJson["access_token"]!;
+
+string userId = "lisi";
+string logFile = Path.GetFullPath("delete-log.txt");
+
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
+Console.WriteLine($"即将删除：{user["name"]}（{user["userid"]}）");
+
+Console.Write("确定要删除吗？输入 y 确认：");
+if (Console.ReadLine()?.Trim().ToLower() != "y") { Console.WriteLine("已取消，没有删除任何人。"); return; }
+
+var result = await http.GetFromJsonAsync<JsonNode>($"user/delete?access_token={token}&userid={userId}");
+Console.WriteLine(result!.ToJsonString());
+
+// ② 删除后企业微信里就查不到了，所以把删除前读到的信息和结果一起追加到日志
+string line = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}\t{userId}\t{user["name"]}\t手机={user["mobile"]}\t部门={user["department"]!.ToJsonString()}\terrcode={result["errcode"]}";
+File.AppendAllLines(logFile, new[] { line });
+Console.WriteLine($"已记录到 {logFile}");

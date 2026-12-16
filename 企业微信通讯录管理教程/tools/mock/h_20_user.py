@@ -9,7 +9,13 @@ import copy, os, re
 from core import route, ok, err, STATE, FAIL_USERS
 
 # user/get 返回的字段（内部用的 enable 不返回，用 status 表示：1 已激活 2 已禁用 4 未激活 5 退出企业）
-HIDDEN = {"enable"}
+# _status0 记住禁用前的状态，重新启用时恢复（未激活的人启用后仍是 4，第 19 章）
+HIDDEN = {"enable", "_status0"}
+
+
+def activated(u):
+    """是否已激活过企业微信（禁用前是 1 的也算）。"""
+    return u["status"] == 1 or (u["status"] == 2 and u.get("_status0") == 1)
 SENSITIVE = {"mobile", "email", "biz_mail", "avatar", "thumb_avatar", "qr_code", "address"}
 SENSITIVE_HIDDEN = os.environ.get("MOCK_SENSITIVE_HIDDEN", "") == "1"
 
@@ -93,6 +99,7 @@ def user_create(q, body, req):
          "main_department": b.get("main_department", depts[0] if depts else 0), "status": 4, "enable": int(b.get("enable", 1)),
          "extattr": {"attrs": []}, "external_position": "", "qr_code": ""}
     if u["enable"] == 0:
+        u["_status0"] = 4
         u["status"] = 2
     STATE["users"][uid.lower()] = u
     set_membership(uid.lower(), depts)
@@ -115,15 +122,26 @@ def user_update(q, body, req):
         owner = mobile_owner(b["mobile"])
         if owner and owner != uid:
             return err(60104, "mobile existed")
+    if "email" in b and b["email"] != u["email"]:
+        owner = email_owner(b["email"])
+        if owner and owner != uid:
+            return err(60106, "email existed")
     if "department" in b:
+        if len(b["department"]) > 100:
+            return err(60110, "department size exceed limit")   # 文档：不超过 100 个
         for d in b["department"]:
             if d not in STATE["depts"]:
                 return err(60003, "department not found")
+    # 全局错误码 60132：is_leader_in_dept 和 department 的元素个数不一致
+    if "is_leader_in_dept" in b:
+        n = len(b["department"]) if "department" in b else len(u["department"])
+        if len(b["is_leader_in_dept"]) != n:
+            return err(60132, "is_leader_in_dept size not match department")
     for k in ("name", "position", "gender", "email", "telephone", "alias", "address", "direct_leader", "main_department"):
         if k in b:
             u[k] = b[k]
     # 已激活的成员，手机号要本人修改：参数被忽略，但不报错（官方文档的说法）
-    if "mobile" in b and u["status"] not in (1,):
+    if "mobile" in b and not activated(u):
         u["mobile"] = b["mobile"]
     if "department" in b:
         u["department"] = list(b["department"])
@@ -134,10 +152,11 @@ def user_update(q, body, req):
         set_membership(uid, u["department"])
     if "enable" in b:
         u["enable"] = int(b["enable"])
-        if u["enable"] == 0:
+        if u["enable"] == 0 and u["status"] != 2:
+            u["_status0"] = u["status"]
             u["status"] = 2
-        elif u["status"] == 2:
-            u["status"] = 1
+        elif u["enable"] == 1 and u["status"] == 2:
+            u["status"] = u.pop("_status0", 1)
     return {"errcode": 0, "errmsg": "updated"}
 
 
@@ -166,7 +185,8 @@ def user_batchdelete(q, body, req):
     if not ids:
         return err(41009, "missing userid")
     if len(ids) > 200:
-        return err(60135, "useridlist size exceed 200")
+        # 全局错误码 40032「不合法的UserID列表长度」，说明里写明批量删除成员最多 200 人
+        return err(40032, "invalid userid list size")
     for i in ids:
         if i not in STATE["users"]:
             return err(60111, "userid not found")
