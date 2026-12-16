@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 16px; align-items: stretch; }
+.lane .box { flex: 1; } .lane > .box:first-child { flex: 1.25; }
+.step { font-size: 14.5px; margin: 6px 0; line-height: 1.6; }
+.step b.n { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #2563eb; color: #fff; text-align: center; font-size: 13px; line-height: 22px; margin-right: 6px; }
+.phone { border: 2px solid #334155; border-radius: 18px; padding: 10px 12px; background: #f1f5f9; }
+.chat { background: #fff; border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 14px; border: 1px solid #cbd5e1; }
+.chat .who { color: #059669; font-weight: 700; }
+.mid { display: flex; flex-direction: column; justify-content: center; font-size: 26px; color: #64748b; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">群聊会话：由你的程序建群、拉人、发消息</div>
+  <div class="lane">
+    <div class="box req">
+      <h3>你的 C# 程序</h3>
+      <div class="step"><b class="n">1</b>appchat/create 建群</div>
+      <div class="step"><b class="n">2</b>把返回的 <span class="mono">chatid</span> 存起来</div>
+      <div class="step"><b class="n">3</b>appchat/send 发消息</div>
+      <div class="step"><b class="n">4</b>appchat/update 加人、踢人</div>
+      <div class="step"><b class="n">5</b>appchat/get 查成员</div>
+    </div>
+    <div class="mid">⇄</div>
+    <div class="box resp">
+      <h3>企业微信服务器</h3>
+      <div class="step">qyapi.weixin.qq.com</div>
+      <div class="step">• 检查 access_token</div>
+      <div class="step">• 检查这个群是不是<br/>&nbsp;&nbsp;本应用建的</div>
+      <div class="step">• 建群、改群、把消息<br/>&nbsp;&nbsp;推到成员手机上</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="phone">
+      <div style="font-weight:700;font-size:15px;margin-bottom:4px">2026年超声项目群（3）</div>
+      <div class="chat"><span class="who">群通知助手</span><br/>周五下午 3 点项目例会</div>
+      <div class="chat"><span class="who">张三</span><br/>收到</div>
+      <div style="font-size:12.5px;color:#64748b">成员手机上的企业微信</div>
+    </div>
+  </div>
+  <div class="note">「群通知助手」是你在后台建的自建应用（第 2 章）。消息以应用的名义发进群里，成员可以在群里正常回复。示意图，实际界面以企业微信为准。</div>
+</div>
+</body></html>
