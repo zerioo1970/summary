@@ -106,34 +106,50 @@ gettoken 91039、全局错误码 90313、频率限制 90312；创建群聊会话
 ```csharp
 // Ch07Demo\Program.cs（第 1 步：……）
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
 string secret = "自建应用的Secret";       // 换成「群通知助手」应用的 Secret（第 2 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+// 请求体里的中文原样发出，不转成 \uXXXX（第 5 章 5.4 节讲为什么）
+var json = new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
 // ① 取 access_token（第 4 章讲过）
 var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
 
-// ② 调本章的接口：POST 用 PostAsJsonAsync + 匿名对象，返回用 ReadFromJsonAsync<JsonNode>
+// ② 调本章的接口：POST 用 PostAsJsonAsync + 匿名对象 + json 设置，返回用 ReadFromJsonAsync<JsonNode>
 var resp = await http.PostAsJsonAsync($"appchat/create?access_token={token}", new
 {
     name = "2026年超声项目群",
     owner = "zhangsan",
     userlist = new[] { "zhangsan", "lisi", "wangwu" },
-});
+}, json);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 Console.WriteLine($"建群成功，chatid：{result["chatid"]}");
 ```
 
-- `JsonNode.ToJsonString()` 默认把中文转成 `\uXXXX`。要给读者看含中文的返回时，按字段输出（`result["name"]` 直接插进字符串是正常中文），或者用 `await resp.Content.ReadAsStringAsync()` 打印服务器的原文。第 5 章 5.4 节专门讲这个现象，其他章遇到时引用它。
-- 用到数据库的章节：NuGet 包 `Microsoft.Data.SqlClient` 7.1.1，同时显式引用 `System.Security.Cryptography.Pkcs` 10.0.x（消除 NU1903 漏洞警告，版本以 `dotnet add package` 实际装上的为准）；连接串 `Server=.;Database=WeComDemo;Integrated Security=True;TrustServerCertificate=True;`（第 9 章同时讲 SQL 登录写法 `User Id=wecom;Password=…`）；ADO.NET 写法和读者在 WebForm 里用的一样：`SqlConnection` + 参数化 `SqlCommand`。
+- **请求体一律用上面的 `json` 设置发送**（`PostAsJsonAsync(地址, 匿名对象, json)`）。原因：`System.Text.Json` 默认把中文和 `<`、`>`、`&` 转成 `\uXXXX`，而企业微信全局错误码里有 40033「不合法的请求字符，不能包含 \uxxxx 格式的字符」，真实服务器是否接受转义写法无法用假 token 验证；原样发送没有这个风险，SHOWMOCK 日志里也能直接看到中文。
+- `JsonNode.ToJsonString()` 默认也会把中文转成 `\uXXXX`。要给读者看含中文的返回时，按字段输出（`result["name"]` 直接插进字符串是正常中文），或者 `ToJsonString(json)`。
+- 用到数据库的章节：NuGet 包 `Microsoft.Data.SqlClient` 7.1.1，同时显式引用 `System.Security.Cryptography.Pkcs` 10.0.16（消除 NU1903 漏洞警告；不写版本会装上 11.x）；连接串 `Server=.;Database=WeComDemo;Integrated Security=True;TrustServerCertificate=True;`（第 9 章同时讲 SQL 登录写法 `User Id=wecom;Password=…`）；ADO.NET 写法和读者在 WebForm 里用的一样：`SqlConnection` + 参数化 `SqlCommand`。
 
-## 8. 分工编写时的规则（子任务必读）
+## 8. 数据库章节的实测
+
+沙箱里有 SQL Server 2022（bwrap 运行）。用 `tools/dbrun.sh`：
+
+```bash
+SQL="code/ch09/sql/01-create-table.sql" AFTER="SELECT * FROM dbo.WeComAppChat" PORT=… tools/dbrun.sh code/ch09/Step2-Xxx
+DBONLY=1 SQL="…" AFTER="…" tools/dbrun.sh       # 只执行脚本和查询
+```
+
+它会重建 `WeComDemo` 库、执行建表脚本、把程序里的连接串换成沙箱的 SQL 登录、运行程序，再执行 AFTER 查询。同一时间只有一个 SQL Server，dbrun.sh 会排队。建表和测试数据脚本放在 `code/chNN/sql/`，正文里给出完整脚本，并说明在 SSMS 里怎样执行（⚠ SSMS 界面未实机验证）。表结构全书统一：`dbo.WeComAppChat(ChatId varchar(32) 主键, ChatName nvarchar(50), OwnerId varchar(64), Purpose nvarchar(100), CreateTime datetime2 默认 SYSDATETIME(), IsActive bit 默认 1)`，以第 9 章为准。
+
+## 9. 分工编写时的规则（子任务必读）
 
 - 每个子任务在自己的 git worktree（分支 `wt/gX`）上工作，用分配给你的 `PORT`，**每章一个提交，提交信息「第 N 章：标题」，不要 push**。
 - 只改分配给你的章节的模板、渲染结果、代码、配图源文件和 PNG，以及你新建的 `tools/mock/h_NN_*.py`。**不要改 README、详细目录、其他章节、`core.py`、`h_50_appchat.py`、`run.sh`**；发现模拟接口必须修改时，在报告里写清楚改什么、依据哪篇官方文档，由主编改。

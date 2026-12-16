@@ -41,7 +41,7 @@ else
   timeout "${TIMEOUT:-60}" dotnet run -- "$@" 2>&1 </dev/null
 fi
 echo "[exit $?]"
-[ "${REAL:-0}" != 1 ] && kill $mock 2>/dev/null
+[ "${REAL:-0}" != 1 ] && { kill $mock 2>/dev/null; wait $mock 2>/dev/null; }
 [ "${SHOWMOCK:-0}" = 1 ] && { echo "--- mock log"; cat "$work/mock.log"; }
 [ -n "${KEEP:-}" ] && echo "workdir $work"
 exit 0

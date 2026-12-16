@@ -170,7 +170,9 @@ def send(q, body, req):
                 return err(40035, "invalid parameter")
     if t in ("news", "mpnews"):
         arts = part.get("articles") or []
-        if not 1 <= len(arts) <= 8:
-            return err(40035, "invalid parameter")
+        if len(arts) > 8:
+            return err(45008, "article size out of limit")   # 全局错误码 90313：图文最多 8 条
+        if len(arts) == 0:
+            return err(40035, "invalid parameter")           # 文档没写 0 条返回什么，模拟接口用 40035
     STATE["extra"]["sent"].append(body)
     return ok()
