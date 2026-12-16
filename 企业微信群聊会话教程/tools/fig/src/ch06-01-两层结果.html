@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.env { border: 3px solid #475569; border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
+.env h3 { font-size: 16px; margin-bottom: 8px; }
+.inner { border: 2px solid #059669; border-radius: 10px; padding: 10px 12px; background: #ecfdf5; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; margin-top: 6px; }
+table.rec td, table.rec th { font-size: 14px; }
+.mono { font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一次回答有两层：HTTP 200 只代表送到了，errcode 才代表办成了</div>
+  <div class="env">
+    <h3>外层：HTTP 状态码 <span style="font-weight:400;font-size:14px">（信封：送没送到一个存在的接口）</span></h3>
+    <div class="k">HTTP/2 200</div>
+    <div class="inner" style="margin-top:10px">
+      <h3 style="font-size:15px">里层：JSON 正文里的 errcode <span style="font-weight:400;font-size:14px">（信的内容：事办成了没有）</span></h3>
+      <div class="k">{"errcode":86006,"errmsg":"invalid chat member count, …"}</div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>情况</th><th>HTTP 状态码</th><th>errcode</th><th>这一次办成了吗</th></tr>
+    <tr><td>建群成功</td><td>200</td><td>0</td><td>√</td></tr>
+    <tr class="hl"><td>成员只有 1 个人</td><td>200</td><td>86006（模拟接口）</td><td>×</td></tr>
+    <tr class="hl"><td>token 是空的</td><td>200</td><td>41001</td><td>×</td></tr>
+    <tr><td>接口名拼错、没带有效 token</td><td>404，正文为空</td><td>没有</td><td>×，请求没到接口</td></tr>
+  </table>
+  <div class="note">黄色两行最容易被漏掉：状态码是 200，事情却没办成。最后两行是用假企业 ID 对真实服务器实测的；86006 那一行来自模拟接口。</div>
+</div>
+</body></html>

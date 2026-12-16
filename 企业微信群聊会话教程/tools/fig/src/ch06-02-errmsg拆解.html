@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.msg { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 2.1; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; word-break: break-all; }
+.s1 { background: #fde68a; } .s2 { background: #bfdbfe; } .s3 { background: #bbf7d0; } .s4 { background: #fecaca; }
+.n { display: inline-block; width: 20px; height: 20px; border-radius: 10px; background: #334155; color: #fff; font-size: 12px; text-align: center; line-height: 20px; font-family: "Noto Sans SC", sans-serif; }
+table.rec td, table.rec th { font-size: 14px; vertical-align: top; }
+</style></head><body>
+<div class="fig">
+  <div class="title">真实服务器的 errmsg：四段各是什么</div>
+  <div class="msg">{"errcode":40014,"errmsg":"<span class="s1"><span class="n">1</span>invalid access_token</span>, <span class="s2"><span class="n">2</span>hint: [1797454511016364087045264]</span>, <span class="s3"><span class="n">3</span>from ip: 3.93.4.231</span>, <span class="s4"><span class="n">4</span>more info at https://open.work.weixin.qq.com/devtool/query?e=40014</span>"}</div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th style="width:150px">段</th><th>是什么</th><th style="width:250px">你怎么用</th></tr>
+    <tr><td><span class="n">1</span> 错误说明</td><td>一句英文，说出错原因</td><td>帮人理解。程序不要按它判断</td></tr>
+    <tr><td><span class="n">2</span> hint</td><td>这次请求的编号，每次都不一样</td><td>在开发者社区提问时附上</td></tr>
+    <tr><td><span class="n">3</span> from ip</td><td>企业微信看到的你的公网 IP</td><td>60020 时把它加进可信 IP</td></tr>
+    <tr><td><span class="n">4</span> more info</td><td>官方错误码查询页，e= 后面是错误码</td><td>要登录开发者中心才能看</td></tr>
+  </table>
+  <div class="note">不是每个报错都带后三段：用 43 位长的假 token 调接口，实测 errmsg 只有 invalid access_token。<br/>官方说明 errmsg 可能调整，程序只按 errcode 的数字判断。</div>
+</div>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.9; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; }
+.f1 { background: #bfdbfe; padding: 1px 4px; border-radius: 4px; }
+.f2 { background: #fde68a; padding: 1px 4px; border-radius: 4px; }
+.f3 { background: #bbf7d0; padding: 1px 4px; border-radius: 4px; }
+.st { font-size: 14.5px; line-height: 2; }
+.own { font-weight: 700; color: #2563eb; }
+</style></head><body>
+<div class="fig">
+  <div class="title">加人、移出、换群主，放在同一次 update 里</div>
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <h3>同步前</h3>
+        <div class="st">群主 <span class="own">zhangsan</span><br/>成员 zhangsan、lisi、wangwu</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="box resp">
+        <h3>同步后</h3>
+        <div class="st">群主 <span class="own">wangwu</span><br/>成员 lisi、wangwu、zhaoliu</div>
+      </div>
+    </div>
+    <div class="col" style="flex:1.4">
+      <div class="box req">
+        <h3>请求体（JsonObject 按条件拼出来）</h3>
+        <div class="code">{<br/>
+&nbsp;&nbsp;"chatid": "proj2026",<br/>
+&nbsp;&nbsp;<span class="f1">"add_user_list": ["zhaoliu"]</span>,<br/>
+&nbsp;&nbsp;<span class="f2">"del_user_list": ["zhangsan"]</span>,<br/>
+&nbsp;&nbsp;<span class="f3">"owner": "wangwu"</span><br/>}</div>
+        <div class="note" style="line-height:1.7">
+          <span class="f1">toAdd</span> 为空就不写这个字段<br/>
+          <span class="f2">toDel</span> 为空就不写这个字段<br/>
+          <span class="f3">owner</span> 只在原群主被移出时写，取名单里的负责人
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">一次调用要么全部生效，要么全部不生效（模拟接口实测：有一个账号不存在时返回 86007，群不变；真实服务器未实测）。分三次调用的话，中途失败会留下一半改好、一半没改的群。</div>
+</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 14px; align-items: stretch; margin-bottom: 12px; }
+.num { flex: 0 0 44px; border-radius: 10px; background: #1f2937; color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.step .box { flex: 1; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 8px; margin: 6px 0; word-break: break-all; }
+.chk { font-size: 14px; line-height: 1.6; }
+.chk b { color: #b45309; }
+</style></head><body>
+<div class="fig">
+  <div class="title">出错时先看三样：地址、请求体、返回原文</div>
+  <div class="step"><div class="num">1</div>
+    <div class="box req"><h3>地址：发到哪个接口了</h3>
+      <div class="k">https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=abc123</div>
+      <div class="chk">对照官方文档逐个字母看：<b>https</b> 还是 http、接口名有没有拼错、<b>access_token</b> 有没有值、GET 的参数名是不是全小写</div>
+    </div></div>
+  <div class="step"><div class="num">2</div>
+    <div class="box req"><h3>请求体：发出去的到底是什么</h3>
+      <div class="k">{"chatid":"proj2026","msgtype":"text","text":{"content":"附录 C 调试用的测试消息"}}</div>
+      <div class="chk">字段名大小写和下划线、数组是不是写成了字符串、嵌套层次对不对、中文有没有变成 <b>\uXXXX</b></div>
+    </div></div>
+  <div class="step"><div class="num">3</div>
+    <div class="box resp"><h3>返回原文：HTTP 状态码 + 整段 JSON</h3>
+      <table class="rec">
+        <tr><th>看到的</th><th>说明</th><th>下一步</th></tr>
+        <tr><td>HTTP 404，正文为空</td><td>请求没到接口</td><td>回到第 1 样查地址</td></tr>
+        <tr><td>HTTP 200，errcode 不是 0</td><td>到了接口，事没办成</td><td>拿 errcode 查附录 B</td></tr>
+        <tr><td>HTTP 200，errcode 是 0</td><td>办成了</td><td>再看业务结果（群里收到没有）</td></tr>
+      </table>
+    </div></div>
+  <div class="note">三样都打印出来再判断，不要只看程序自己写的「失败」两个字。示例内容来自本附录 C.2 的程序。</div>
+</div>
+</body></html>

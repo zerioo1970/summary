@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.win { border: 1px solid #94a3b8; border-radius: 6px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.win .cap { background: #e2e8f0; padding: 6px 10px; font-size: 13.5px; font-weight: 700; border-radius: 6px 6px 0 0; }
+.tabs { display: flex; gap: 2px; padding: 6px 8px 0; font-size: 13px; border-bottom: 1px solid #cbd5e1; }
+.tabs span { padding: 4px 10px; border: 1px solid #cbd5e1; border-bottom: none; border-radius: 4px 4px 0 0; background: #f1f5f9; }
+.tabs span.on { background: #fff; font-weight: 700; }
+.body { padding: 10px 12px; font-size: 13.5px; line-height: 1.9; }
+.inp { display: inline-block; border: 1px solid #94a3b8; padding: 0 8px; min-width: 120px; background: #fff; font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 12.5px; line-height: 22px; }
+.rb { display: inline-block; width: 12px; height: 12px; border: 1px solid #64748b; border-radius: 6px; margin-right: 5px; vertical-align: -1px; }
+.rb.on { background: radial-gradient(#2563eb 45%, #fff 50%); }
+.cb { display: inline-block; width: 12px; height: 12px; border: 1px solid #64748b; margin-right: 5px; vertical-align: -1px; text-align: center; font-size: 11px; line-height: 11px; }
+.mark { background: #fde68a; padding: 0 3px; border-radius: 3px; }
+.n { display: inline-block; width: 20px; height: 20px; line-height: 20px; border-radius: 10px; background: #dc2626; color: #fff; text-align: center; font-size: 12px; font-weight: 700; margin-right: 4px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+</style></head><body>
+<div class="fig" style="width:940px">
+  <div class="title">「创建任务」对话框里要改的地方</div>
+  <div class="grid">
+    <div class="win">
+      <div class="cap">创建任务</div>
+      <div class="tabs"><span class="on">常规</span><span>触发器</span><span>操作</span><span>条件</span><span>设置</span></div>
+      <div class="body">
+        <span class="n">1</span>名称：<span class="inp">群通知助手-发送通知</span><br/>
+        安全选项<br/>
+        运行任务时，请使用下列用户帐户：<span class="inp">DOMAIN\svc-wecom</span><br/>
+        <span class="rb"></span>只在用户登录时运行<br/>
+        <span class="n">2</span><span class="rb on"></span><span class="mark">不管用户是否登录都要运行</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cb"></span>不存储密码（不勾）
+      </div>
+    </div>
+    <div class="win">
+      <div class="cap">新建触发器</div>
+      <div class="body">
+        开始任务：<span class="inp">按预定计划</span><br/>
+        <span class="rb on"></span>每天　开始：<span class="inp">2027/1/4 7:00:00</span><br/>
+        高级设置<br/>
+        <span class="n">3</span><span class="cb">√</span><span class="mark">重复任务间隔：5 分钟</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;持续时间：<span class="inp">1 天</span><br/>
+        <span class="cb">√</span>已启用
+      </div>
+    </div>
+    <div class="win">
+      <div class="cap">新建操作</div>
+      <div class="body">
+        操作：<span class="inp">启动程序</span><br/>
+        程序或脚本：<br/><span class="inp" style="min-width:380px">D:\wecom-chat\publish\Ch31Demo\Ch31Demo.exe</span><br/>
+        添加参数(可选)：<span class="inp"></span><br/>
+        <span class="n">4</span><span class="mark">起始于(可选)：</span><span class="inp">D:\wecom-chat\publish\Ch31Demo</span>
+      </div>
+    </div>
+    <div class="win">
+      <div class="cap">设置</div>
+      <div class="body">
+        <span class="cb">√</span>如果任务运行时间超过以下时间，停止任务：<span class="inp" style="min-width:60px">1 小时</span><br/>
+        如果此任务已经运行，以下规则适用：<br/>
+        <span class="n">5</span><span class="inp">请勿启动新实例</span><br/>
+        「条件」选项卡（笔记本上不勾）：<br/><span class="cb"></span>只有在计算机使用交流电源时才启动此任务
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以 Windows 为准。红色编号标出 31.3 节里要改的 5 处；黄色是最容易漏掉的设置。</div>
+</div>
+</body></html>

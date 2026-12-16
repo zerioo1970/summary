@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lim { display: flex; gap: 16px; }
+.lim .box { flex: 1; font-size: 14.5px; line-height: 1.65; }
+.big { font-size: 24px; font-weight: 700; margin: 4px 0 6px; }
+.res { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #94a3b8; font-size: 14px; }
+.res b { color: #b45309; }
+table.rec { margin-top: 16px; }
+table.rec td, table.rec th { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">往群里发消息的三条限制</div>
+  <div class="lim">
+    <div class="box req">
+      <h3>① 每个企业，每分钟</h3>
+      <div class="big" style="font-size:21px">2 万人次<br/>&nbsp;</div>
+      所有应用加起来。<br/>100 人的群发 1 条算 100 人次
+      <div class="res">超过：接口返回 <b>45009</b><br/>拦截 60 秒</div>
+    </div>
+    <div class="box req">
+      <h3>② 每个企业，每小时</h3>
+      <div class="big" style="font-size:21px">15 万 ~ 70 万人次<br/>&nbsp;</div>
+      按企业规模不同<br/>（见下表）
+      <div class="res">超过：拦截 60 分钟<br/>错误码应该也是 <b>45009</b><br/>（⚠ 未实测）</div>
+    </div>
+    <div class="box warn">
+      <h3>③ 每个成员，同一个应用</h3>
+      <div class="big" style="font-size:21px">200 条/分<br/>1 万条/天</div>
+      这个人在几个群里，<br/>几个群的消息都算他的
+      <div class="res">超过：消息<b>被丢弃</b><br/><b>接口不报错</b>，返回 0</div>
+    </div>
+  </div>
+  <table class="rec">
+    <tr><th>企业规模</th><th>每小时上限（应用推送消息文档 90248）</th></tr>
+    <tr><td>未认证或小型企业</td><td>15 万人次</td></tr>
+    <tr><td>中型企业</td><td>35 万人次</td></tr>
+    <tr><td>大型企业</td><td>70 万人次</td></tr>
+  </table>
+  <div class="note">频率限制文档 90312 写的是每小时 30 万人次，两篇文档不一致（未核实以哪个为准）。拦截时长取自 90312。内容已转述。</div>
+</div>
+</body></html>

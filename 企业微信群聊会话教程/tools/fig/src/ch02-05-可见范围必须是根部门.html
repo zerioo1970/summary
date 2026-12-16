@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.two { display: flex; gap: 18px; }
+.two > .box { flex: 1; font-size: 14px; }
+.tree { font-size: 14px; line-height: 1.5; margin-top: 6px; }
+.n { border: 1px solid #94a3b8; border-radius: 6px; padding: 3px 8px; margin: 4px 0; background: #fff; }
+.in { background: #fde68a; border-color: #d97706; }
+.l1 { margin-left: 18px; }
+.l2 { margin-left: 36px; }
+.res { margin-top: 10px; font-weight: 700; font-size: 15px; }
+.ok { color: #059669; }
+.no { color: #dc2626; }
+</style></head><body>
+<div class="fig">
+  <div class="title">可见范围：应用能替哪些人调接口</div>
+  <div class="sub">黄色 = 在应用的可见范围里。设成部门时，部门下的子部门和成员都算在内（官方「基本概念介绍」）</div>
+  <div class="two">
+    <div class="box resp">
+      <h3>A. 可见范围 = 根部门「示例科技有限公司」</h3>
+      <div class="tree">
+        <div class="n in">示例科技有限公司（根部门）：孙七</div>
+        <div class="n in l1">销售部：张三、李四</div>
+        <div class="n in l1">华东区：王五、赵六</div>
+        <div class="n in l2">销售部（华东区下）：赵六</div>
+      </div>
+      <div class="res ok">√ 群聊接口可以调用</div>
+      <div style="margin-top:4px">项目群可以有任何部门的人</div>
+    </div>
+    <div class="box warn">
+      <h3>B. 可见范围 = 销售部 + 华东区</h3>
+      <div class="tree">
+        <div class="n">示例科技有限公司（根部门）：孙七</div>
+        <div class="n in l1">销售部：张三、李四</div>
+        <div class="n in l1">华东区：王五、赵六</div>
+        <div class="n in l2">销售部（华东区下）：赵六</div>
+      </div>
+      <div class="res no">× 群聊接口全部被拒绝</div>
+      <div style="margin-top:4px">即使建的群只有张三、李四，也不行</div>
+    </div>
+  </div>
+  <div class="note">四个群聊接口的「权限说明」都写着：可见范围必须是根部门。<br/>B 覆盖了除孙七以外的所有人，仍然不满足。</div>
+</div>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 14px; align-items: stretch; }
+.step .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin-top: 6px; word-break: break-all; }
+.bytes { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
+.bytes span { display: inline-block; border: 1px solid #94a3b8; padding: 2px 6px; margin-right: 2px; background: #fff; }
+.bytes span.h { background: #bbf7d0; }
+.bytes span.x { background: #fecaca; }
+</style></head><body>
+<div class="fig">
+  <div class="title">语音怎样准备：先转成 AMR，再上传</div>
+  <div class="step">
+    <div class="box">
+      <h3>① 手头的录音</h3>
+      MP3、WAV、M4A……<br/>一般是 44100Hz、双声道
+    </div>
+    <div class="box req">
+      <h3>② 用 ffmpeg 转换</h3>
+      采样率 8000Hz<br/>单声道<br/>编码 AMR-NB<br/>截到 58 秒以内（留余量）
+    </div>
+    <div class="box resp">
+      <h3>③ notice.amr</h3>
+      每秒约 1.6KB<br/>60 秒约 94KB<br/>离 2MB 上限很远，<br/><b>真正的限制是 60 秒</b>
+    </div>
+  </div>
+  <div class="k" style="margin-top:12px;font-size:14px;word-break:normal">ffmpeg -i notice.mp3 -t 58 -ar 8000 -ac 1 -c:a libopencore_amrnb -b:a 12.2k notice.amr</div>
+  <div class="arrow"><span style="font-size:16px">↓ 程序上传前先看文件开头的 6 个字节</span></div>
+  <div class="box">
+    <h3>真的 AMR 文件</h3>
+    <div class="bytes"><span class="h">#</span><span class="h">!</span><span class="h">A</span><span class="h">M</span><span class="h">R</span><span class="h">\n</span><span>3C</span><span>24</span><span>02</span><span>…</span>　开头就是 <span class="mono">#!AMR\n</span>，可以上传</div>
+  </div>
+  <div class="box warn" style="margin-top:12px">
+    <h3>把 notice.mp3 改名成 notice.amr</h3>
+    <div class="bytes"><span class="x">I</span><span class="x">D</span><span class="x">3</span><span class="x">04</span><span class="x">00</span><span class="x">00</span><span>00</span><span>…</span>　内容还是 MP3，改名不等于转换</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.col .box { font-size: 14.5px; line-height: 1.7; }
+.ln { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin: 8px 0; line-height: 1.8; }
+.bad { color: #b91c1c; font-weight: 700; }
+.ok { color: #059669; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一个连接上，SqlDataReader 没关之前不能再执行别的命令</div>
+  <div class="row">
+    <div class="col">
+      <div class="box warn">
+        <h3>边读边做（改坏 2）</h3>
+        <div class="ln">while (reader.Read())<br/>{<br/>&nbsp;&nbsp;// reader 还开着<br/>&nbsp;&nbsp;up.ExecuteNonQuery();<br/>}</div>
+        <span class="bad">× InvalidOperationException</span><br/>There is already an open DataReader…<br/>边读边调接口也不好：连接会一直被占着。
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>先读完，再做（本章的写法）</h3>
+        <div class="ln">① 读表 → List，关连接<br/>② 逐个 appchat/get（不占连接）<br/>③ 再开连接，逐条 UPDATE</div>
+        <span class="ok">√ 每次只做一件事</span><br/>几百个群的 List 占不了多少内存。
+      </div>
+    </div>
+  </div>
+  <div class="note">连接串加 MultipleActiveResultSets=True 也能边读边执行，本书不用：先读完再做更简单，也不长时间占着连接。</div>
+</div>
+</body></html>

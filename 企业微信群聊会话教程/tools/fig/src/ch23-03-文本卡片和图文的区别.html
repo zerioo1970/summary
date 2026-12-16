@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.w { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+table.w th, table.w td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; vertical-align: middle; }
+table.w th { background: #e2e8f0; }
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #f1f5f9; border-radius: 4px; padding: 1px 5px; }
+.flow { display: flex; align-items: stretch; gap: 10px; margin-top: 18px; }
+.flow .box { flex: 1; font-size: 14px; line-height: 1.6; padding: 10px 12px; }
+.flow .ar { font-size: 22px; color: #64748b; align-self: center; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">文本卡片和图文消息的区别</div>
+  <table class="w">
+    <tr><th style="width:150px"></th><th>textcard 文本卡片（第 22 章）</th><th>news 图文消息（本章）</th></tr>
+    <tr><td>一次几件事</td><td>1 件</td><td>1 到 8 件，放在 articles 数组里</td></tr>
+    <tr><td>图片</td><td>没有</td><td>每条可以有一张，填图片网址 <span class="c">picurl</span></td></tr>
+    <tr><td>描述</td><td>必填，可以用 div 分三种颜色、br 换行</td><td>可不填，官方没说支持 div 颜色</td></tr>
+    <tr><td>按钮</td><td>有，<span class="c">btntxt</span> 最多 4 个字</td><td>没有，点整条图文</td></tr>
+    <tr><td>链接</td><td>一个 <span class="c">url</span></td><td>每条各有一个 <span class="c">url</span></td></tr>
+  </table>
+  <div class="flow">
+    <div class="box req">你的程序只发图片的<b>网址</b>，不发图片本身</div>
+    <div class="ar">→</div>
+    <div class="box resp">企业微信按网址去取图片（由服务器还是手机去取，官方没写）</div>
+    <div class="ar">→</div>
+    <div class="box warn">图片要放在外网能打开的地址；内网、要登录的地址取不到</div>
+  </div>
+  <div class="note">对照取自官方文档 90248，内容已转述。</div>
+</div>
+</body></html>

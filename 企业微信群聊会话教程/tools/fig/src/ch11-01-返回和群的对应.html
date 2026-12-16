@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 860px; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.85; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; }
+.f1 { background: #fde68a; padding: 1px 4px; border-radius: 4px; }
+.f2 { background: #bfdbfe; padding: 1px 4px; border-radius: 4px; }
+.f3 { background: #bbf7d0; padding: 1px 4px; border-radius: 4px; }
+.f4 { background: #e9d5ff; padding: 1px 4px; border-radius: 4px; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 18px; background: #f1f5f9; }
+.bar { text-align: center; font-size: 15px; font-weight: 700; padding: 6px 0 10px; border-bottom: 1px solid #cbd5e1; margin-bottom: 10px; }
+.av { display: inline-block; width: 66px; text-align: center; font-size: 13px; margin: 4px 0; vertical-align: top; }
+.av .pic { width: 42px; height: 42px; border-radius: 8px; background: #94a3b8; color: #fff; font-size: 17px; line-height: 42px; margin: 0 auto 4px; }
+.av.own .pic { background: #2563eb; }
+.item { background: #fff; border-radius: 8px; padding: 8px 10px; font-size: 14px; margin-top: 8px; display: flex; justify-content: space-between; }
+.no { color: #94a3b8; }
+</style></head><body>
+<div class="fig">
+  <div class="title">appchat/get 返回了什么，没返回什么</div>
+  <div class="row">
+    <div class="col">
+      <div class="box resp">
+        <h3>服务器的返回（模拟接口实测）</h3>
+        <div class="code">{ "errcode": 0, "errmsg": "ok",<br/>
+&nbsp;&nbsp;"chat_info": {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="f4">"chatid": "proj2026"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="f1">"name": "2026年超声项目群"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="f2">"owner": "zhangsan"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="f3">"userlist": ["zhangsan",</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="f3">"lisi", "wangwu"]</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"chat_type": 0<br/>
+&nbsp;&nbsp;}<br/>
+}</div>
+      </div>
+      <div class="box warn" style="margin-top:12px">
+        <h3>查不到的</h3>
+        <div style="font-size:14px; line-height:1.7">成员的姓名（只有账号）、群公告、建群时间、聊天记录</div>
+      </div>
+    </div>
+    <div style="width:320px">
+      <div class="phone">
+        <div class="bar"><span class="f1">2026年超声项目群</span>（3）</div>
+        <div class="f3" style="display:block; padding:6px 4px; border-radius:8px">
+          <div class="av own"><div class="pic">张</div>张三</div>
+          <div class="av"><div class="pic">李</div>李四</div>
+          <div class="av"><div class="pic">王</div>王五</div>
+        </div>
+        <div class="item"><span>群聊名称</span><span class="f1">2026年超声项目群</span></div>
+        <div class="item"><span>群主</span><span class="f2">张三</span></div>
+        <div class="item"><span>群公告</span><span class="no">接口查不到</span></div>
+        <div class="item"><span>chatid</span><span class="no">手机上看不到</span></div>
+      </div>
+      <div class="note" style="text-align:center">示意图，实际界面以企业微信为准</div>
+    </div>
+  </div>
+  <div class="note">颜色相同的是同一样东西。<span class="f4">chatid</span> 只在返回里有，手机上和管理后台都看不到。</div>
+</div>
+</body></html>

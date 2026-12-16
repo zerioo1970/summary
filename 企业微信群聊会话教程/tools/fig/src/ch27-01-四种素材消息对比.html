@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 14px; vertical-align: top; }
+table.rec th:first-child { width: 132px; white-space: nowrap; }
+.new td.n { background: #fde68a; }
+.flow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 15px; }
+.flow .box { flex: 1; text-align: center; padding: 8px 10px; }
+.flow .arrow { margin: 0; font-size: 22px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">四种要先上传的消息：流程相同，差在格式和字段</div>
+  <div class="flow">
+    <div class="box req">media/upload<br/><span class="mono">type=?</span></div>
+    <div class="arrow">→</div>
+    <div class="box">拿到 media_id<br/>3 天内有效</div>
+    <div class="arrow">→</div>
+    <div class="box resp">appchat/send<br/><span class="mono">msgtype=?</span></div>
+  </div>
+  <table class="rec">
+    <tr><th></th><th>图片（第 25 章）</th><th>文件（第 26 章）</th><th class="n">语音（本章）</th><th class="n">视频（本章）</th></tr>
+    <tr><th>上传 type</th><td class="mono">image</td><td class="mono">file</td><td class="mono">voice</td><td class="mono">video</td></tr>
+    <tr><th>发送 msgtype</th><td class="mono">image</td><td class="mono">file</td><td class="mono">voice</td><td class="mono">video</td></tr>
+    <tr><th>格式</th><td>JPG、PNG</td><td>不限</td><td style="background:#fde68a"><b>只能是 AMR</b></td><td style="background:#fde68a">MP4</td></tr>
+    <tr><th>大小上限</th><td>10MB</td><td>20MB</td><td>2MB<br/><b>且不超过 60 秒</b></td><td>10MB</td></tr>
+    <tr><th>消息里的字段</th><td class="mono">media_id</td><td class="mono">media_id</td><td class="mono">media_id</td><td style="background:#fde68a"><span class="mono">media_id</span><br/><span class="mono">title</span><br/>　≤128 字节<br/><span class="mono">description</span><br/>　≤512 字节</td></tr>
+    <tr><th>保密消息 safe</th><td>有</td><td>有</td><td>官方示例里没有</td><td>有</td></tr>
+  </table>
+  <div class="note">黄色是和前两章不同的地方。所有文件都必须大于 5 个字节。来源：官方文档 90253、90248（内容已转述）。</div>
+</div>
+</body></html>

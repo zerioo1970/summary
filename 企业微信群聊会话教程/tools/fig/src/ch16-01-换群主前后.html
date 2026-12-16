@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 6px; line-height: 1.6; white-space: pre; }
+.row { gap: 12px; }
+.mid { width: 262px; }
+.side { width: 178px; }
+.side .box { min-height: 200px; }
+.person { white-space: nowrap; font-size: 14px; }
+.big { font-size: 28px; color: #64748b; align-self: center; }
+.owner { font-size: 12px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+.cnt { font-size: 14px; color: #4b5563; margin-top: 10px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">更换群主：群主标记换人，成员不变</div>
+  <div class="row">
+    <div class="side">
+      <div class="box">
+        <h3>换之前</h3>
+        <div class="person a">张三 zhangsan<span class="owner">群主</span></div><br/>
+        <div class="person">李四 lisi</div><br/>
+        <div class="person">王五 wangwu</div>
+        <div class="cnt">共 3 人</div>
+      </div>
+    </div>
+    <div class="big">→</div>
+    <div class="mid">
+      <div class="box req">
+        <h3>POST appchat/update</h3>
+        <div class="k">{
+  "chatid": "proj2026",
+  "owner": "wangwu"
+}</div>
+        <div style="font-size:13.5px;margin-top:8px">新群主必须已经在群里</div>
+      </div>
+    </div>
+    <div class="big">→</div>
+    <div class="side">
+      <div class="box resp">
+        <h3>换之后</h3>
+        <div class="person">张三 zhangsan</div><br/>
+        <div class="person">李四 lisi</div><br/>
+        <div class="person a">王五 wangwu<span class="owner">群主</span></div>
+        <div class="cnt">共 3 人</div>
+      </div>
+    </div>
+  </div>
+  <div class="box warn" style="margin-top:16px">
+    <h3>原群主还在群里</h3>
+    <div style="font-size:14.5px">只传 owner 不会移出任何人。张三变成普通成员。要让他离开，再用 del_user_list（第 2 步）。</div>
+  </div>
+</div>
+</body></html>

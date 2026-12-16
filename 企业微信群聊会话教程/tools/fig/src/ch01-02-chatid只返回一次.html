@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 10px; margin-top: 6px; }
+.uses { display: flex; gap: 12px; margin-top: 8px; }
+.uses .box { flex: 1; font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">chatid：建群时返回一次，以后每个操作都要它</div>
+  <div class="box req">
+    <h3>建群：appchat/create 的返回</h3>
+    <div class="k">{"errcode":0, "errmsg":"ok", "chatid":"proj2026"}</div>
+  </div>
+  <div class="arrow">↓ <span style="font-size:16px">立即存进你的数据库</span></div>
+  <div class="box">
+    <h3>dbo.WeComAppChat（第 9 章建这张表）</h3>
+    <table class="rec">
+      <tr><th>ChatId</th><th>ChatName</th><th>Purpose</th></tr>
+      <tr class="hl"><td class="mono">proj2026</td><td>2026年超声项目群</td><td>项目进度通知</td></tr>
+      <tr><td class="mono">notice01</td><td>销售部通知群</td><td>价格调整通知</td></tr>
+    </table>
+  </div>
+  <div class="arrow">↓ <span style="font-size:16px">以后按 chatid 操作这个群</span></div>
+  <div class="uses">
+    <div class="box resp"><b>appchat/get</b><br/>查群名、群主、成员</div>
+    <div class="box resp"><b>appchat/update</b><br/>改群名、加人、踢人</div>
+    <div class="box resp"><b>appchat/send</b><br/>往群里发消息</div>
+  </div>
+  <div class="box warn" style="margin-top:14px">
+    <h3>没有存会怎样</h3>
+    <div style="font-size:14.5px">企业微信没有「列出全部群」的接口，管理后台和手机上也看不到 chatid。没存下来的群，程序再也管不了它。</div>
+  </div>
+</div>
+</body></html>
