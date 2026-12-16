@@ -113,13 +113,13 @@ POST https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=ACCESS_TOKEN
 | errcode | 0 表示成功 |
 | errmsg | 成功时是 `ok` |
 
-返回里只有这两个字段，**没有消息 ID**。发出去的消息不能用接口撤回，也查不到谁读了（⚠ 官方文档 90248 里没有撤回群消息的接口；应用消息的撤回接口 `message/recall` 能不能用于群消息未核实）。
+返回里只有这两个字段，**没有消息 ID**。没有 ID，程序就没法指定撤回哪一条，也查不到谁读了。官方文档 90248 里没有撤回群消息的接口（⚠ 应用消息的撤回接口 `message/recall` 能不能用于群消息，未核实）。所以发之前要检查好内容。
 
 格式依据官方文档 [应用推送消息](https://developer.work.weixin.qq.com/document/path/90248)。
 
 ### 先用 curl 问一次真实服务器
 
-把上面的请求体存成 `D:\wecom-chat\send.json`（UTF-8 编码），用假 token 调一次：
+把上面的请求体存成 `D:\wecom-chat\send.json`（做法和第 1 章 1.6 节存 `body.json` 一样：用记事本新建，保存时编码选 UTF-8），然后在 PowerShell 里进入 `D:\wecom-chat`，用假 token 调一次：
 
 ```
 PS D:\wecom-chat> curl.exe -s -X POST -H "Content-Type: application/json" -d "@send.json" "https://qyapi.weixin.qq.com/cgi-bin/appchat/send?access_token=abc123"
@@ -170,6 +170,10 @@ PS D:\wecom-chat\Ch19Demo> dotnet run
 消息已发出
 ```
 
+**看到什么算对**：只输出这一行，没有打印 errcode 不为 0 的 JSON。
+
+本书的「模拟接口」是一个按官方文档格式返回数据的本机小程序，示例企业的成员和群都在里面；想在自己电脑上运行它，见[附录 C](appendix-c-debugging.md) C.5 节。下面的 `SHOWMOCK=1` 指让模拟接口把收到的请求打印出来。
+
 模拟接口收到的请求体（`SHOWMOCK=1` 实测；程序用了 json 设置，中文原样发出，第 5 章 5.4 节）：
 
 ```json
@@ -209,11 +213,11 @@ C# 里写多行字符串有两种办法：
 
 | 规则 | 说明 |
 |---|---|
-| 开头的 `"""` 后面必须直接换行 | 内容从下一行开始 |
+| 写多行时，开头的 `"""` 后面必须直接换行 | 内容从下一行开始 |
 | 结尾的 `"""` 单独占一行 | 它前面有几个空格，每一行开头就去掉几个空格。所以代码可以照常缩进，缩进不会进到消息里 |
 | 里面的双引号不用转义 | 写 `"` 就是 `"`。第 21、22 章的 markdown 和卡片里有很多双引号，这一点很省事 |
 
-还有一个坑：**源代码文件的换行符会原样进到字符串里**。VS 在 Windows 上保存的 `.cs` 文件，换行一般是 `\r\n`（回车 + 换行）两个字符，不是官方文档说的 `\n`。所以拼好以后用 `ReplaceLineEndings("\n")` 统一换成 `\n`。
+还有一个坑：**源代码文件的换行符会原样进到字符串里**。VS 在 Windows 上保存的 `.cs` 文件，换行一般是 `\r\n`（回车 + 换行）两个字符，不是官方文档说的 `\n`。所以拼好以后用 `ReplaceLineEndings("\n")` 统一换成 `\n`。`ReplaceLineEndings` 是 .NET 6 起字符串自带的方法，把字符串里所有的换行（`\r\n`、`\r`、`\n`）都换成括号里给的写法，返回新字符串。
 
 ![源代码里的换行，怎样变成群里的换行](images/ch19-03-多行文字怎样变成换行.png)
 
@@ -447,7 +451,7 @@ C# 里两个容易混的写法：
 
 ### 练习 1 参考答案
 
-思路：按字符逐个累加 UTF-8 字节数，加上下一个字符会超过 2000 就另起一段。`Rune`（.NET Core 3.0 起）代表一个完整的 Unicode 字符，`Utf8SequenceLength` 是它的 UTF-8 字节数；用 `EnumerateRunes()` 遍历，表情符号这种在 C# 里占两个 `char` 的字符也不会被切开。每段开头的「（1/3）」加一个换行大约 12 个字节，所以留了 48 字节的余量。
+思路：按字符逐个累加 UTF-8 字节数，加上下一个字符会超过 2000 就另起一段。`Rune`（.NET Core 3.0 起）代表一个完整的 Unicode 字符，`Utf8SequenceLength` 是它的 UTF-8 字节数；用 `EnumerateRunes()` 遍历，表情符号这种在 C# 里占两个 `char` 的字符也不会被切开。每段开头的「（1/3）」加一个换行是 10 个字节（两个全角括号各 3 字节，`1/3` 3 字节，换行 1 字节），所以留 48 字节的余量足够。
 
 ```csharp
 {{code/ch19/Answer1-SplitLong/Program.cs}}

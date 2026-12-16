@@ -17,7 +17,7 @@ var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}
 if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
 string token = (string)tokenJson["access_token"]!;
 
-// ② 造一段超长的文字：60 行，每行约 68 字节，一共 4000 多字节
+// ② 造一段超长的文字：60 行，每行约 70 字节，一共 4000 多字节
 var all = new StringBuilder();
 for (int i = 1; i <= 60; i++)
     all.Append($"第 {i} 项：本周已完成客户回访，下周继续跟进报价。\n");
