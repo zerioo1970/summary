@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 14.5px; }
+.ok { color: #059669; font-weight: 700; }
+.bad { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">上传时的 type 和发送时的 msgtype 必须是同一个词</div>
+  <table class="rec">
+    <tr><th>上传 media/upload?type=</th><th>发送 msgtype</th><th>模拟接口实测</th><th>真实服务器</th></tr>
+    <tr><td class="mono">image</td><td class="mono">image</td><td class="ok">√ errcode 0</td><td>⚠ 未实机验证</td></tr>
+    <tr class="hl"><td class="mono">file</td><td class="mono">image</td><td class="bad">× 40007</td><td>⚠ 未实测</td></tr>
+    <tr><td class="mono">image</td><td class="mono">image，但字段名写成 picture</td><td class="bad">× 40035</td><td>⚠ 未实测</td></tr>
+    <tr><td colspan="2">写死一个几天前的 media_id</td><td class="bad">× 40007</td><td>⚠ 未实测（要等 3 天）</td></tr>
+  </table>
+  <div class="note">依据：全局错误码 40007「不合法的media_id参数」的帮助写明，媒体文件类型要符合接口要求，<br/>例如发图片消息时不能用音频文件的 media_id（官方文档 90313，内容已转述）。</div>
+</div>
+</body></html>
