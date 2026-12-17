@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+</head><body>
+<div class="fig" style="width:820px">
+  <div class="title">发应用消息的两种限制，和接口调用频率是两回事</div>
+  <div class="row">
+    <div class="col box req"><h3>① 每个应用每天</h3>
+      <div style="font-size:14.5px;line-height:1.75">不超过 <b>账号上限数 × 200</b> 人次<br/>一次发给 1000 人 = 1000 人次<br/>账号上限 500 人 → 每天 10 万人次</div></div>
+    <div class="col box warn"><h3>② 同一个成员</h3>
+      <div style="font-size:14.5px;line-height:1.75">每个应用给他 <b>每分钟 ≤ 30 次</b>、<b>每小时 ≤ 1000 次</b><br/>超出部分<b>被丢弃，不下发</b><br/>接口不报错</div></div>
+  </div>
+  <div class="arrow">≠</div>
+  <div class="box" style="font-size:14.5px;line-height:1.75"><h3>接口调用频率（基础频率）</h3>
+    每企业调用单个接口每分钟 1 万次、每小时 15 万次；超过返回 <b>45009</b><br/>官方说明：<b>发消息频率不计入基础频率</b></div>
+  <div class="note">按官方文档「发送应用消息」「访问频率限制」整理。</div>
+</div>
+</body></html>
