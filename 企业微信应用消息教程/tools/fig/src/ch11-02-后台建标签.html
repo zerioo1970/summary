@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.win { border: 2px solid #94a3b8; border-radius: 10px; overflow: hidden; }
+.top { background: #1e3a8a; color: #fff; display: flex; gap: 26px; padding: 10px 18px; font-size: 15px; }
+.top .on { border-bottom: 3px solid #fde68a; padding-bottom: 2px; font-weight: 700; }
+.tabs { display: flex; gap: 22px; padding: 10px 18px 0; border-bottom: 1px solid #cbd5e1; font-size: 15px; }
+.tabs span { padding-bottom: 8px; } .tabs .on { border-bottom: 3px solid #2563eb; font-weight: 700; color: #1d4ed8; }
+.body { display: flex; min-height: 260px; }
+.left { width: 260px; background: #f8fafc; border-right: 1px solid #cbd5e1; padding: 12px; font-size: 15px; line-height: 2.2; }
+.left .sel { background: #dbeafe; border-radius: 6px; padding: 0 8px; }
+.btn { display: inline-block; border: 1px solid #2563eb; color: #2563eb; border-radius: 6px; padding: 0 10px; font-size: 14px; line-height: 28px; }
+.main { flex: 1; padding: 12px 18px; font-size: 14.5px; }
+.n { display: inline-block; width: 22px; height: 22px; border-radius: 11px; color: #fff; text-align: center; font-size: 13px; line-height: 22px; background: #d97706; margin-right: 4px; }
+.idrow { background: #fef3c7; border-radius: 6px; padding: 4px 10px; margin-bottom: 10px; display: inline-block; font-weight: 700; color: #92400e; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">管理后台：通讯录 → 标签 → 添加标签</div>
+  <div class="win">
+    <div class="top"><span>首页</span><span class="on"><span class="n">1</span>通讯录</span><span>应用管理</span><span>客户与上下游</span><span>我的企业</span></div>
+    <div class="tabs"><span>组织架构</span><span class="on"><span class="n">2</span>标签</span></div>
+    <div class="body">
+      <div class="left">
+        <div><span class="btn"><span class="n">3</span>+ 添加标签</span></div>
+        <div class="sel">值班人员</div>
+        <div>管理层</div>
+      </div>
+      <div class="main">
+        <div class="idrow"><span class="n">5</span>标签 ID：1</div>
+        <div style="margin-bottom:8px"><b>值班人员</b>&nbsp;&nbsp;<span class="btn"><span class="n">4</span>添加成员</span></div>
+        <table class="rec">
+          <tr><th>姓名</th><th>账号</th><th>部门</th></tr>
+          <tr><td>李四</td><td>lisi</td><td>销售部</td></tr>
+          <tr><td>赵六</td><td>zhaoliu</td><td>华东区</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准（⚠ 未实机验证，标签 ID 显示在哪里尤其不确定）。步骤：<span class="n">1</span>通讯录；<span class="n">2</span>标签；<span class="n">3</span>添加标签，填标签名「值班人员」；<span class="n">4</span>添加成员（可以选成员，也可以选部门）；<span class="n">5</span>找到标签 ID。后台找不到时，用通讯录接口「获取标签列表」查。</div>
+</div>
+</body></html>

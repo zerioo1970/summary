@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.p { display: inline-block; margin: 4px 8px 4px 0; padding: 4px 12px; border-radius: 14px; font-size: 15px; }
+.y { background: #bbf7d0; } .no { background: #fecaca; }
+.cmp td { font-size: 14.5px; vertical-align: top; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">标签 2「管理层」里有孙七，他不在可见范围</div>
+  <div class="row">
+    <div class="box col">
+      <h3>totag = "2" 的结果（模拟接口实测）</h3>
+      <span class="p y">张三 收到</span><span class="p y">王五 收到</span><span class="p no">孙七 没收到</span>
+      <div class="mono2" style="margin-top:10px">errcode 0<br/>invaliduser：（空）<br/>invalidtag：（空）</div>
+    </div>
+  </div>
+  <div style="height:14px"></div>
+  <table class="rec cmp">
+    <tr><th style="width:250px">同一个孙七，换一种写法</th><th>返回里能看到他没收到吗</th></tr>
+    <tr><td class="mono2">touser = "zhangsan|lisi|sunqi"</td><td>能：invaliduser 里有 sunqi（第 9 章练习 1 实测）</td></tr>
+    <tr><td class="mono2">totag = "2"</td><td><b>不能</b>：孙七既不在 invaliduser，也不在 invalidtag（⚠ 模拟接口的规则）</td></tr>
+  </table>
+  <div class="note">官方文档没写标签里一部分成员不在可见范围时怎样返回。模拟接口按「不收，也不列出」处理，真实服务器 ⚠ 未实测。发给标签前，先确认标签里的人都在应用的可见范围内。</div>
+</div>
+</body></html>
