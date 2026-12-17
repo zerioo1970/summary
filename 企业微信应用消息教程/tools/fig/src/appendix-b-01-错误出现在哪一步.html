@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 14px; align-items: stretch; margin-bottom: 8px; }
+.st { width: 210px; flex: none; border-radius: 10px; padding: 10px 12px; color: #fff; font-weight: 700; font-size: 16px; }
+.st small { display: block; font-weight: 400; font-size: 13px; margin-top: 3px; }
+.cd { flex: 1; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 12px; background: #f8fafc; font-size: 14px; line-height: 1.6; }
+.cd b { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
+.s1 { background: #475569; } .s2 { background: #2563eb; } .s3 { background: #7c3aed; } .s4 { background: #059669; } .s5 { background: #d97706; }
+.cd.zero { border-color: #d97706; background: #fffbeb; }
+.dn { text-align: center; color: #64748b; font-size: 14px; margin: -2px 0 6px 0; width: 210px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">拿到一个错误，先看它出现在哪一步</div>
+  <div class="step"><div class="st s1">请求发出去<small>网络、地址（B.9）</small></div>
+    <div class="cd">HTTP 301（写成 http）· HTTP 404 空正文（接口名拼错）· JsonException · HttpRequestException · TaskCanceledException · 本书记成 <b>-99</b></div></div>
+  <div class="dn">↓</div>
+  <div class="step"><div class="st s2">取 token<small>gettoken（B.2）</small></div>
+    <div class="cd"><b>41004</b> <b>41002</b> 参数不齐 · <b>40013</b> 企业 ID · <b>40001</b> Secret · <b>45009</b> Secret 错多次被封 IP</div></div>
+  <div class="dn">↓</div>
+  <div class="step"><div class="st s3">凭证和应用<small>每个接口先查这些（B.2）</small></div>
+    <div class="cd"><b>40014</b> <b>41001</b> <b>42001</b> token · <b>60020</b> 可信 IP · <b>48002</b> 权限 · <b>301002</b> <b>40056</b> <b>41011</b> agentid</div></div>
+  <div class="dn">↓</div>
+  <div class="step"><div class="st s4">请求内容<small>接收人、消息、素材、撤回（B.3–B.6）</small></div>
+    <div class="cd"><b>81013</b> <b>82001</b> <b>40032</b> 接收人 · <b>40008</b> <b>40035</b> <b>44004</b> <b>45002</b> 内容 · <b>40007</b> <b>40004</b> <b>45001</b> 素材 · <b>42052</b> 撤回 · <b>-1</b> 系统繁忙</div></div>
+  <div class="dn">↓</div>
+  <div class="step"><div class="st s5">errcode 0<small>还要看有没有人没收到（B.11）</small></div>
+    <div class="cd zero">invaliduser / invalidparty / invalidtag / unlicenseduser 有值 · 标签里范围外的人（返回看不出）· 每分钟超过 30 条被丢弃 · 重复检查挡掉 · 文本超 2048 字节被截断</div></div>
+  <div class="note">带假 token 时真实服务器停在第 3 步，返回 40014，后两步的码要真实企业才能看到。</div>
+</div>
+</body></html>
