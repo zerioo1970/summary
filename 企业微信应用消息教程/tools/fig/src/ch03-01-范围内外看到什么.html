@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.two { display: flex; gap: 22px; }
+.side { flex: 1; }
+.side h3 { font-size: 16px; margin-bottom: 8px; }
+.phs { display: flex; gap: 10px; }
+.ph { flex: 1; border: 3px solid #334155; border-radius: 16px; padding: 8px; background: #f8fafc; font-size: 12.5px; min-height: 150px; }
+.ph .bar { text-align: center; font-weight: 700; font-size: 13px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; margin-bottom: 6px; }
+.grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.ic { width: 46px; text-align: center; font-size: 11px; }
+.ic div { width: 34px; height: 34px; border-radius: 8px; background: #cbd5e1; margin: 0 auto 2px; }
+.ic.app div { background: #2563eb; }
+.msg { border-radius: 6px; padding: 5px 6px; background: #fde68a; }
+.none { color: #94a3b8; text-align: center; padding-top: 30px; }
+.in h3 { color: #059669; }
+.out h3 { color: #dc2626; }
+.stamp { float: right; border: 2px solid #d97706; color: #d97706; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">可见范围内和范围外的成员各看到什么 <span class="stamp">示意图</span></div>
+  <div class="two">
+    <div class="side in box resp">
+      <h3>√ 张三（销售部，在范围内）</h3>
+      <div class="phs">
+        <div class="ph"><div class="bar">工作台</div><div class="grid"><div class="ic"><div></div>审批</div><div class="ic"><div></div>打卡</div><div class="ic app"><div></div>通知助手</div></div></div>
+        <div class="ph"><div class="bar">消息</div><div class="msg"><b>通知助手</b><br/>明天上午 9 点开月度例会。</div></div>
+      </div>
+    </div>
+    <div class="side out box warn">
+      <h3>× 孙七（根部门，不在范围内）</h3>
+      <div class="phs">
+        <div class="ph"><div class="bar">工作台</div><div class="grid"><div class="ic"><div></div>审批</div><div class="ic"><div></div>打卡</div></div><div style="color:#94a3b8;margin-top:8px">没有「通知助手」</div></div>
+        <div class="ph"><div class="bar">消息</div><div class="none">收不到「通知助手」<br/>的任何消息</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">程序同时发给张三和孙七：张三收到；孙七收不到，返回结果的 invaliduser 里写着 sunqi，errcode 仍是 0。<br/>官方「基本概念介绍」：可见范围决定哪些成员能在工作台使用应用，同时也是应用的权限范围（内容已转述）。<br/>示意图，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>
