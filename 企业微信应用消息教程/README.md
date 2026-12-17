@@ -9,7 +9,7 @@
 > - 读接收人、存通知和发送记录用 SQL Server + ADO.NET（`Microsoft.Data.SqlClient`）
 > - 企业微信服务端 API：「消息接收与发送 → 发送应用消息」（`message/send`）、「撤回应用消息」（`message/recall`）、「上传临时素材」（`media/upload`），接口格式以 [企业微信开发者中心](https://developer.work.weixin.qq.com/) 官方文档为准，写每章时逐个核对
 
-> 本书还在编写中。每章的小节计划见 [详细目录](详细目录.md)。
+> 全书 32 章和附录 A–D 已写完。写之前的计划见 [详细目录](详细目录.md)，正文的小节编号以各章为准。
 
 ## 这本教程写给谁
 
@@ -71,14 +71,14 @@
 
 | 部分 | 章 | 状态 |
 |---|---|---|
-| 一 原理和准备 | 1–7 | 📝 |
-| 二 指定接收人 | 8–14 | 📝 |
-| 三 各种消息类型 | 15–25 | 📝 |
-| 四 发送控制 | 26–29 | 📝 |
-| 五 综合实战 | 30–32 | 📝 |
-| 附录 | A–D | 📝 |
+| 一 原理和准备 | 1–7 | ✅ |
+| 二 指定接收人 | 8–14 | ✅ |
+| 三 各种消息类型 | 15–25 | ✅ |
+| 四 发送控制 | 26–29 | ✅ |
+| 五 综合实战 | 30–32 | ✅ |
+| 附录 | A–D | ✅ |
 
-`✅` 已完成 · `📝` 待写 · 当前章加粗
+第 1–32 章和附录 A–D 全部写完（✅）。
 
 ## 目录
 
@@ -86,67 +86,67 @@
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| **1** | **应用消息是什么** | 消息出现在哪里；和群聊会话、群机器人的区别；什么场景该用哪个 | 📝 |
-| 2 | 后台准备一：建自建应用 | 三个凭证（企业 ID、Secret、access_token）；建应用，取 AgentId 和 Secret | 📝 |
-| 3 | 后台准备二：设置可见范围 | 可见范围决定谁能收到；按部门、成员、标签选人；`@all` 只发给可见范围内的人 | 📝 |
-| 4 | 后台准备三：配置企业可信IP | 为什么要配；公网 IP 和内网 IP；不配时报 60020 | 📝 |
-| 5 | 第一次调用：取得 access_token | 在 VS 2026 建控制台项目，调 `gettoken` | 📝 |
-| 6 | C# 发 POST 请求并读取 JSON | 匿名对象 + `PostAsJsonAsync`，用 `JsonNode` 取返回值；中文为什么要原样发送 | 📝 |
-| 7 | 判断有没有发成功 | 先看 errcode，再看 `invaliduser` 等字段；errcode 是 0 也可能有人没收到 | 📝 |
+| 1 | [应用消息是什么](docs/ch01-what-is-app-message.md) | 消息出现在哪里；和群聊会话、群机器人的区别；什么场景该用哪个 | ✅ |
+| 2 | [后台准备一：建自建应用](docs/ch02-create-app.md) | 三个凭证（企业 ID、Secret、access_token）；建应用，取 AgentId 和 Secret | ✅ |
+| 3 | [后台准备二：设置可见范围](docs/ch03-visibility.md) | 可见范围决定谁能收到；按部门、成员、标签选人；`@all` 只发给可见范围内的人 | ✅ |
+| 4 | [后台准备三：配置企业可信IP](docs/ch04-trusted-ip.md) | 为什么要配；公网 IP 和内网 IP；不配时报 60020 | ✅ |
+| 5 | [第一次调用：取得 access_token](docs/ch05-access-token.md) | 在 VS 2026 建控制台项目，调 `gettoken` | ✅ |
+| 6 | [C# 发 POST 请求并读取 JSON](docs/ch06-post-json.md) | 匿名对象 + `PostAsJsonAsync`，用 `JsonNode` 取返回值；中文为什么要原样发送 | ✅ |
+| 7 | [判断有没有发成功](docs/ch07-check-result.md) | 先看 errcode，再看 `invaliduser` 等字段；errcode 是 0 也可能有人没收到 | ✅ |
 
 ### 第二部分 指定接收人
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 8 | 给一个人发第一条消息 | `message/send` 最小请求：`touser`、`msgtype`、`agentid`、`text` | 📝 |
-| 9 | 发给多个人 | `touser` 用 `\|` 分隔，最多 1000 人；超过时怎样分批 | 📝 |
-| 10 | 发给一个部门 | `toparty`；部门 ID 在哪里查；下级部门的成员会不会收到 | 📝 |
-| 11 | 发给一个标签 | `totag`；在后台建标签「值班人员」；标签和部门怎样选 | 📝 |
-| 12 | 发给所有人 | `touser: "@all"` 的实际范围；什么时候不该用 | 📝 |
-| 13 | 接收人有误时怎么办 | 不在可见范围、账号不存在、没有接口许可；81013 全部无效 | 📝 |
-| 14 | 组合：从 SQL Server 读接收人 | 从员工表按条件查出账号，拼成 `touser` 发送 | 📝 |
+| 8 | [给一个人发第一条消息](docs/ch08-send-to-one.md) | `message/send` 最小请求：`touser`、`msgtype`、`agentid`、`text` | ✅ |
+| 9 | [发给多个人](docs/ch09-send-to-many.md) | `touser` 用 `\|` 分隔，最多 1000 人；超过时怎样分批 | ✅ |
+| 10 | [发给一个部门](docs/ch10-send-to-party.md) | `toparty`；部门 ID 在哪里查；下级部门的成员会不会收到 | ✅ |
+| 11 | [发给一个标签](docs/ch11-send-to-tag.md) | `totag`；在后台建标签「值班人员」；标签和部门怎样选 | ✅ |
+| 12 | [发给所有人](docs/ch12-send-to-all.md) | `touser: "@all"` 的实际范围；什么时候不该用 | ✅ |
+| 13 | [接收人有误时怎么办](docs/ch13-invalid-receivers.md) | 不在可见范围、账号不存在、没有接口许可；81013 全部无效 | ✅ |
+| 14 | [组合：从 SQL Server 读接收人](docs/ch14-receivers-from-db.md) | 从员工表按条件查出账号，拼成 `touser` 发送 | ✅ |
 
 ### 第三部分 各种消息类型
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 15 | 文本消息 | 换行、超链接、2048 字节上限 | 📝 |
-| 16 | markdown 消息 | 支持的语法；在哪些客户端上不能显示 | 📝 |
-| 17 | 文本卡片 | `textcard`：标题、描述、跳转链接、按钮文字 | 📝 |
-| 18 | 图文消息 | `news`：1 到 8 条图文 | 📝 |
-| 19 | 上传文件取得 media_id | `media/upload`，发图片、语音、视频、文件前都要先上传 | 📝 |
-| 20 | 发图片 | `image` | 📝 |
-| 21 | 发文件和保密消息 | `file`；`safe = 1` 时不能转发、显示水印 | 📝 |
-| 22 | 发语音和视频 | `voice`、`video`，沿用第 19 章的上传流程 | 📝 |
-| 23 | mpnews 图文 | 内容存在企业微信里，和 `news` 的区别 | 📝 |
-| 24 | 模板卡片一：文本通知型 | `template_card` 的 `text_notice`，适合审批结果、到期提醒 | 📝 |
-| 25 | 模板卡片二：图文展示型 | `template_card` 的 `news_notice` | 📝 |
+| 15 | [文本消息](docs/ch15-send-text.md) | 换行、超链接、2048 字节上限 | ✅ |
+| 16 | [markdown 消息](docs/ch16-send-markdown.md) | 支持的语法；在哪些客户端上不能显示 | ✅ |
+| 17 | [文本卡片](docs/ch17-send-textcard.md) | `textcard`：标题、描述、跳转链接、按钮文字 | ✅ |
+| 18 | [图文消息](docs/ch18-send-news.md) | `news`：1 到 8 条图文 | ✅ |
+| 19 | [上传文件取得 media_id](docs/ch19-upload-media.md) | `media/upload`，发图片、语音、视频、文件前都要先上传 | ✅ |
+| 20 | [发图片](docs/ch20-send-image.md) | `image` | ✅ |
+| 21 | [发文件和保密消息](docs/ch21-send-file.md) | `file`；`safe = 1` 时不能转发、显示水印 | ✅ |
+| 22 | [发语音和视频](docs/ch22-send-voice-video.md) | `voice`、`video`，沿用第 19 章的上传流程 | ✅ |
+| 23 | [mpnews 图文](docs/ch23-send-mpnews.md) | 内容存在企业微信里，和 `news` 的区别 | ✅ |
+| 24 | [模板卡片一：文本通知型](docs/ch24-card-text-notice.md) | `template_card` 的 `text_notice`，适合审批结果、到期提醒 | ✅ |
+| 25 | [模板卡片二：图文展示型](docs/ch25-card-news-notice.md) | `template_card` 的 `news_notice` | ✅ |
 
 ### 第四部分 发送控制
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 26 | 防止重复发送 | `enable_duplicate_check` 和 `duplicate_check_interval` | 📝 |
-| 27 | 消息里显示成员姓名 | `enable_id_trans`：消息里写账号，显示成姓名 | 📝 |
-| 28 | 撤回消息 | 保存返回的 `msgid`，用 `message/recall` 撤回（24 小时内） | 📝 |
-| 29 | 发送频率限制 | 每天的人次上限；同一成员每分钟 30 次、每小时 1000 次，超出被丢弃不报错 | 📝 |
+| 26 | [防止重复发送](docs/ch26-duplicate-check.md) | `enable_duplicate_check` 和 `duplicate_check_interval` | ✅ |
+| 27 | [消息里显示成员姓名](docs/ch27-id-trans.md) | `enable_id_trans`：消息里写账号，显示成姓名 | ✅ |
+| 28 | [撤回消息](docs/ch28-recall.md) | 保存返回的 `msgid`，用 `message/recall` 撤回（24 小时内） | ✅ |
+| 29 | [发送频率限制](docs/ch29-send-limits.md) | 每天的人次上限；同一成员每分钟 30 次、每小时 1000 次，超出被丢弃不报错 | ✅ |
 
 ### 第五部分 综合实战
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 30 | 从数据库读通知，按人或部门发送 | 通知表 → 接收人 → 发送 → 发送记录表（存 msgid、无效接收人） | 📝 |
-| 31 | 失败重发和撤回发错的通知 | 发送失败的下次重发；按记录表里的 msgid 撤回 | 📝 |
-| 32 | 用任务计划程序定时发送 | 发布控制台程序；Windows 任务计划程序每天定时运行；怎样看运行结果 | 📝 |
+| 30 | [从数据库读通知，按人或部门发送](docs/ch30-notice-to-users.md) | 通知表 → 接收人 → 发送 → 发送记录表（存 msgid、无效接收人） | ✅ |
+| 31 | [失败重发和撤回发错的通知](docs/ch31-retry-and-recall.md) | 发送失败的下次重发；按记录表里的 msgid 撤回 | ✅ |
+| 32 | [用任务计划程序定时发送](docs/ch32-scheduled-task.md) | 发布控制台程序；Windows 任务计划程序每天定时运行；怎样看运行结果 | ✅ |
 
 ### 附录
 
 | 附录 | 内容 | 状态 |
 |---|---|---|
-| A | 接口速查表：全部接口的地址、方法、用途、所在章节 | 📝 |
-| B | 错误码速查：本书遇到的错误码、含义、处理办法 | 📝 |
-| C | 调试方法：官方接口调试工具、错误码查询页、怎样看原始 JSON | 📝 |
-| D | 用时再查：接收用户回复（回调 URL 和消息加解密）、按钮交互型和投票型卡片、更新模板卡片、小程序通知 | 📝 |
+| A | [接口速查表](docs/appendix-a-api-list.md)：全部接口的地址、方法、用途、所在章节 | ✅ |
+| B | [错误码速查](docs/appendix-b-errcodes.md)：本书遇到的错误码、含义、处理办法 | ✅ |
+| C | [调试方法](docs/appendix-c-debugging.md)：官方接口调试工具、错误码查询页、怎样看原始 JSON | ✅ |
+| D | [用时再查](docs/appendix-d-callback.md)：接收用户回复（回调 URL 和消息加解密）、按钮交互型和投票型卡片、更新模板卡片、小程序通知 | ✅ |
 
 ## 文件组织
 
