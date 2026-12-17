@@ -14,6 +14,7 @@ proj=${1:-}
 [ $# -ge 1 ] && shift
 sedf=""
 if [ $# -ge 1 ] && [ "$1" != "--" ]; then sedf=$1; shift; fi
+[ $# -ge 1 ] && [ "$1" = "--" ] && shift
 conn_sed=$(mktemp /projects/sandbox/.tools/work/connsed.XXXX)
 cat > "$conn_sed" <<'EOF'
 s#Server=\.;Database=WeComDemo;Integrated Security=True;TrustServerCertificate=True;#Server=127.0.0.1;Database=WeComDemo;User Id=sa;Password=Sa\#WeCom2026;TrustServerCertificate=True;#g
