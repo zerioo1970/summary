@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+  <div class="title">一个人在几个部门，dept_user 里就有几条记录</div>
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <h3>企业微信后台看到的通讯录（5 个人）</h3>
+        <p style="margin:6px 0 2px">部门 1</p>
+        <span class="person a">张三 zhangsan</span><span class="person">孙七 sunqi</span>
+        <p style="margin:10px 0 2px">部门 2</p>
+        <span class="person">李四 lisi</span><span class="person a">张三 zhangsan</span>
+        <p style="margin:10px 0 2px">部门 3</p>
+        <span class="person">王五 wangwu</span><span class="person b">赵六 zhaoliu</span>
+        <p style="margin:10px 0 2px">部门 4</p>
+        <span class="person b">赵六 zhaoliu</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>user/list_id 返回的 dept_user（7 条）</h3>
+        <table class="rec mono">
+          <tr><th>userid</th><th>department</th></tr>
+          <tr class="hl"><td>zhangsan</td><td>1</td></tr>
+          <tr><td>lisi</td><td>2</td></tr>
+          <tr class="hl"><td>zhangsan</td><td>2</td></tr>
+          <tr><td>wangwu</td><td>3</td></tr>
+          <tr class="hl2"><td>zhaoliu</td><td>3</td></tr>
+          <tr class="hl2"><td>zhaoliu</td><td>4</td></tr>
+          <tr><td>sunqi</td><td>1</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note">张三在部门 1、2，赵六在部门 3、4，各出现 2 次。要得到「有哪些人」，取出 userid 后必须去重：7 条记录 → 5 个人。返回里只有账号和部门号，没有姓名。</div>
+</div>
+</body></html>

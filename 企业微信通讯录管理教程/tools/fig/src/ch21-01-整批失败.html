@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.bad { background: #fecaca !important; }
+.keep { background: #bbf7d0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">useridlist 里有一个无效账号，整批都不删</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>请求：POST user/batchdelete</h3>
+        <pre class="mono">{"useridlist": [
+  "lisi",
+  "nobody",
+  "sunqi"
+]}</pre>
+        <p class="note">nobody 不存在，夹在中间。lisi 排在它前面。</p>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="box warn mono" style="font-size:13px">{"errcode":60111,<br>&nbsp;"errmsg":"userid not found…"}</div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>之后逐个 user/get</h3>
+        <table class="rec">
+          <tr><th>账号</th><th>结果</th></tr>
+          <tr><td class="mono keep">lisi</td><td class="keep">还在（李四）</td></tr>
+          <tr><td class="mono bad">nobody</td><td class="bad">不存在，60111</td></tr>
+          <tr><td class="mono keep">sunqi</td><td class="keep">还在（孙七）</td></tr>
+        </table>
+        <p class="note" style="margin-top:8px">排在 nobody 前面的 lisi 也没被删：不是「删到出错为止」，而是「先整份检查，有问题就一个都不删」。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">官方文档原意：存在无效 UserID 时直接返回错误。上面是模拟接口实测；真实企业里「一个都不删」未实机验证，错误码是不是 60111 也未核实。</div>
+</div>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.g2 { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g2 .box { min-height: 130px; }
+.g2 p { font-size:14px; margin-top:6px; color:#374151; }
+.big { font-size:17px; font-weight:700; margin-bottom:6px; }
+.del { border-color:#dc2626; background:#fef2f2; }
+.dept { display:inline-block; padding:2px 10px; border-radius:6px; background:#e2e8f0; font-size:14px; margin:2px 4px 2px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">全量覆盖部门：按部门 ID 对上号，四种情况</div>
+  <div class="g2">
+    <div class="box req">
+      <h3>只在文件里</h3>
+      <div class="big">→ 新建（action 含 1）</div>
+      <span class="dept">5 市场部</span>
+    </div>
+    <div class="box resp">
+      <h3>文件里有，企业里也有</h3>
+      <div class="big">→ 修改：改名 2、移动 4、改排序 8</div>
+      <span class="dept">3 华东区 → 华东大区，排序也改了</span>
+      <p>action = 2 + 8 = 10</p>
+    </div>
+    <div class="box del">
+      <h3>只在企业里，部门下没有成员、没有子部门</h3>
+      <div class="big">→ 删除</div>
+      <p>文档的 action 取值里没有「删除」。被删除的部门会不会出现在 result 里，⚠️ 未核实（模拟接口不列）。</p>
+    </div>
+    <div class="box warn">
+      <h3>只在企业里，部门下还有成员或子部门</h3>
+      <div class="big">→ 暂不删除</div>
+      <span class="dept">4 华东区/销售部（赵六在里面）</span>
+      <p>以后导入成员把人移出这个部门，企业微信自动删除它（练习 1）。</p>
+    </div>
+  </div>
+  <div class="note">规则依据官方文档「全量覆盖部门」「获取异步任务结果」（内容已转述）。图中是本章第 2 步的例子。人不会因为部门被撤销而被删除或移走。</div>
+</div>
+</body></html>

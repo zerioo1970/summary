@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display:flex; gap: 16px; align-items: stretch; margin-bottom: 10px; }
+.num { width: 34px; height: 34px; border-radius: 17px; background:#2563eb; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; flex: none; margin-top: 8px; }
+.num.g { background:#059669; } .num.o { background:#d97706; }
+.l { flex: 1; } .r { flex: 1; }
+.box p { font-size: 14px; line-height: 1.6; }
+.who { display:flex; gap:16px; margin-bottom: 8px; font-weight:700; font-size: 15px; color:#475569; }
+.who div { flex:1; text-align:center; } .who .sp { flex:none; width:34px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">异步导出：提交、等待、下载、解密</div>
+  <div class="who"><div class="sp"></div><div>你的程序发出</div><div>企业微信返回</div></div>
+  <div class="lane"><div class="num">1</div>
+    <div class="l box req"><h3>POST export/simple_user</h3><p class="mono">{"encoding_aeskey": "43个字母数字"}</p><p>密钥是你生成的，随请求一起交给企业微信</p></div>
+    <div class="r box resp"><h3>马上返回</h3><p class="mono">{"errcode":0, "jobid":"jobid_…"}</p><p>只是登记了任务，文件还没有</p></div></div>
+  <div class="lane"><div class="num">2</div>
+    <div class="l box req"><h3>GET export/get_result?jobid=…</h3><p>每隔几秒查一次</p></div>
+    <div class="r box resp"><h3>status 0 未处理 → 1 处理中 → 2 完成</h3><p>完成时 data_list 里给出文件的 url、size、md5</p></div></div>
+  <div class="lane"><div class="num g">3</div>
+    <div class="l box req"><h3>GET url（不带 access_token）</h3><p>2 小时内有效</p></div>
+    <div class="r box resp"><h3>一个加密的文件</h3><p>用第 1 步交出去的密钥加密，大小、md5 按密文算</p></div></div>
+  <div class="lane"><div class="num o">4</div>
+    <div class="l box warn"><h3>在你的电脑上解密</h3><p>AES-256-CBC，去掉补位，按 UTF-8 转成字符串</p></div>
+    <div class="r box warn"><h3>得到 JSON</h3><p class="mono">{"userlist":[{"userid":"zhangsan", …}]}</p></div></div>
+  <div class="note">下载地址不需要 access_token，拿到链接就能下载，所以文件要加密：只有持有密钥的你能读出内容。</div>
+</div>
+</body></html>

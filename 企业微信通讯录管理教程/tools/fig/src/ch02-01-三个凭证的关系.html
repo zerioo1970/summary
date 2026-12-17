@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.cred { text-align: center; }
+.cred .name { font-family: "DejaVu Sans Mono", monospace; font-size: 18px; font-weight: 700; margin: 4px 0 6px; }
+.cred p { font-size: 13.5px; margin: 3px 0; text-align: left; }
+.plus { font-size: 30px; color: #64748b; align-self: center; }
+.flow { display: flex; align-items: center; gap: 10px; }
+.flow .arrowr { font-size: 26px; color: #64748b; }
+.biz { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; line-height: 1.6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">三个凭证：两个换一个，换来的那个去办事</div>
+  <div class="row">
+    <div class="box cred col">
+      <span class="tag">企业 ID</span>
+      <div class="name">corpid</div>
+      <p>• 标识「哪家企业」</p>
+      <p>• 不会变，不算秘密</p>
+      <p>• 后台「我的企业」页面</p>
+    </div>
+    <div class="plus">＋</div>
+    <div class="box warn cred col">
+      <span class="tag o">密钥</span>
+      <div class="name">Secret</div>
+      <p>• 相当于密码，<b>泄露就危险</b></p>
+      <p>• 长期有效</p>
+      <p>• 只用来换 access_token</p>
+    </div>
+    <div class="plus">→</div>
+    <div class="box resp cred col">
+      <span class="tag g">调用凭证</span>
+      <div class="name">access_token</div>
+      <p>• 调每个业务接口都要带</p>
+      <p>• <b>7200 秒</b>（2 小时）后失效</p>
+      <p>• 由 gettoken 接口发给你</p>
+    </div>
+  </div>
+  <div class="arrow">↓ <span style="font-size:16px">带上 access_token</span></div>
+  <div class="box req">
+    <h3>业务接口（地址里只有 access_token，没有 Secret）</h3>
+    <div class="biz">
+      department/simplelist?access_token=…<br/>
+      user/list_id?access_token=…<br/>
+      user/create?access_token=…
+    </div>
+  </div>
+  <div class="note">Secret 只在 gettoken 这一个请求里出现。其他几百次调用带的都是 access_token，就算某一次被别人看到，最多 2 小时后它就作废了。</div>
+</div>
+</body></html>

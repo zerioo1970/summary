@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.8; white-space: pre; }
+  .k { background: #fde68a; } .v { background: #bfdbfe; }
+  table.rec td { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">PostAsJsonAsync：匿名对象的属性名就是 JSON 的字段名</div>
+  <div class="row">
+    <div class="col"><div class="box req">
+      <h3>C# 代码里写的</h3>
+<div class="code">new { <span class="k">mobile</span> = <span class="v">"13800000001"</span> }</div>
+    </div></div>
+    <div class="col" style="flex:0 0 40px"><div class="arrow" style="margin-top:34px">→</div></div>
+    <div class="col"><div class="box resp">
+      <h3>网络上发出去的请求体</h3>
+<div class="code">{"<span class="k">mobile</span>":<span class="v">"13800000001"</span>}</div>
+    </div></div>
+  </div>
+  <div class="box" style="margin-top:16px">
+    <h3>完整的 HTTP 请求（实测抓到的）</h3>
+<div class="code">POST /cgi-bin/user/getuserid?access_token=… HTTP/1.1
+Host: qyapi.weixin.qq.com
+Transfer-Encoding: chunked
+Content-Type: application/json; charset=utf-8
+
+{"mobile":"13800000001"}</div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>属性名写成</th><th>发出去的字段名</th><th>接口认不认</th></tr>
+    <tr><td class="mono">mobile</td><td class="mono">"mobile"</td><td>认</td></tr>
+    <tr><td class="mono">Mobile</td><td class="mono">"mobile"（首字母被改成小写）</td><td>认，但不要依赖这个</td></tr>
+    <tr><td class="mono">MobileNo</td><td class="mono">"mobileNo"</td><td>不认，等于没传 mobile</td></tr>
+  </table>
+  <div class="note">PostAsJsonAsync 默认用 Web 设置（JsonSerializerOptions.Web）：属性名转成小驼峰（camelCase）。企业微信的字段名全是小写加下划线，照抄文档里的字段名最稳。</div>
+</div>
+</body></html>

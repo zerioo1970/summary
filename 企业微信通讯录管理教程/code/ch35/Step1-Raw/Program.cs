@@ -1,0 +1,17 @@
+// Ch35Demo\Program.cs（第 1 步：先看看 tag/list 返回了什么）
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+
+string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
+string secret = "通讯录同步的Secret";     // 自建应用的 Secret 也能读到全部标签（35.2）
+
+var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
+
+// ① 取 access_token
+var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+string token = (string)tokenJson["access_token"]!;
+
+// ② tag/list 是 GET，除了 access_token 没有别的参数
+var json = await http.GetFromJsonAsync<JsonNode>($"tag/list?access_token={token}");
+Console.WriteLine(json!.ToJsonString());

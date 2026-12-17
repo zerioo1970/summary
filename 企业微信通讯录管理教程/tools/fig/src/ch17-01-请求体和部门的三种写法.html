@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>table.rec td:first-child{white-space:nowrap} .k{font-family:"DejaVu Sans Mono",monospace;font-weight:700}</style></head><body>
+<div class="fig">
+  <div class="title">user/create 的请求体：哪些必须写，department 写法决定人放在哪</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>必填（缺了就报错）</h3>
+        <p><span class="k">userid</span> 账号，企业内唯一，忽略大小写</p>
+        <p><span class="k">name</span> 姓名</p>
+      </div>
+      <div class="box warn" style="margin-top:12px">
+        <h3>二选一，至少写一个</h3>
+        <p><span class="k">mobile</span> 手机号，企业内唯一</p>
+        <p><span class="k">email</span> 个人邮箱，企业内唯一</p>
+        <p class="note" style="margin-top:4px">两个都不写：60129</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <h3>department 的三种写法</h3>
+        <table class="rec">
+          <tr><th>写法</th><th>结果</th></tr>
+          <tr><td class="mono">[2]</td><td>放进部门 2（正常写法）</td></tr>
+          <tr class="hl"><td class="mono">不写 或 [0]</td><td>放进「其他（待设置部门）」</td></tr>
+          <tr class="hl"><td class="mono">[99]（不存在）</td><td>不报错，<b>自动新建</b>一个部门，返回 created_department_list</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note">新增成功返回 {"errcode":0,"errmsg":"created"}。新成员本人还没登录过企业微信，按 status 的定义是 4「未激活」。依据：官方文档「创建成员」「读取成员」，内容已转述。</div>
+</div>
+</body></html>

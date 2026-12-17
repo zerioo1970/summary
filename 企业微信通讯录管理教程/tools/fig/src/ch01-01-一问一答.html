@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; align-items: stretch; gap: 0; }
+.end { width: 210px; text-align: center; }
+.end .icon { width: 64px; height: 48px; margin: 10px auto; border: 3px solid #475569; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #475569; font-family: "DejaVu Sans Mono", monospace; }
+.mid { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; }
+.msg { border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 8px 0; }
+.msg b { font-size: 14px; }
+.right { text-align: right; }
+.cloud { text-align: center; font-size: 13px; color: #64748b; margin: 2px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">程序和企业微信服务器之间：一问一答</div>
+  <div class="lane">
+    <div class="box end">
+      <h3>你的电脑</h3>
+      <div class="icon">C#</div>
+      <div>C# 控制台程序<br/>（Ch01Demo）</div>
+      <div class="note">先问，等回答</div>
+    </div>
+    <div class="mid">
+      <div class="msg box req">
+        <b>① 问：HTTPS 请求 →</b>
+        <div class="mono">GET /cgi-bin/gettoken?corpid=…&amp;corpsecret=…</div>
+        <div>Host: qyapi.weixin.qq.com</div>
+      </div>
+      <div class="cloud">——— 经过互联网，内容加密传输 ———</div>
+      <div class="msg box resp">
+        <b>← ② 答：HTTP 响应</b>
+        <div>状态码 200，Content-Type: application/json</div>
+        <div class="mono">{"errcode":40013,"errmsg":"invalid corpid, …"}</div>
+      </div>
+    </div>
+    <div class="box end">
+      <h3>企业微信服务器</h3>
+      <div class="icon">API</div>
+      <div class="mono">qyapi.weixin.qq.com</div>
+      <div class="note">收到一问，回一答，<br/>不会主动找你</div>
+    </div>
+  </div>
+  <div class="note">每次调用都是一来一回：程序发一个请求，服务器回一段 JSON。下一次调用是新的一问一答，服务器不记得上一次问过什么，所以每次都要带上凭证（第 2 章）。</div>
+</div>
+</body></html>

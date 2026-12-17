@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cell { border: 2px solid #94a3b8; border-radius: 10px; padding: 12px 14px; }
+.cell h3 { font-size: 16px; margin-bottom: 6px; }
+.cell p { font-size: 14px; margin: 4px 0; }
+.ex { border-color: #dc2626; background: #fef2f2; }
+.to { border-color: #d97706; background: #fffbeb; }
+.no { border-color: #2563eb; background: #eff6ff; }
+.yes { border-color: #059669; background: #ecfdf5; }
+.flow { font-size: 14px; margin-bottom: 8px; }
+.cut { color: #dc2626; font-weight: 700; }
+.head { display:flex; gap:16px; font-size:14px; font-weight:700; color:#475569; margin-bottom:6px; }
+.head div { flex:1; text-align:center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一次调用的四种结果：上面两种没收到回答，下面两种收到了</div>
+    <div class="grid">
+    <div class="cell ex">
+      <h3>① 连不上</h3>
+      <div class="flow mono">程序 → <span class="cut">（断）</span> 企业微信</div>
+      <p>网络断了、域名写错、端口没人监听</p>
+      <p>抛 <b class="mono">HttpRequestException</b></p>
+      <p class="mono" style="font-size:12.5px">Connection refused (127.0.0.1:18139)</p>
+    </div>
+    <div class="cell to">
+      <h3>② 超时</h3>
+      <div class="flow mono">程序 → 企业微信 …… 等了 Timeout 秒</div>
+      <p>请求可能已经送到，只是回答太慢</p>
+      <p>抛 <b class="mono">TaskCanceledException</b></p>
+      <p class="mono" style="font-size:12.5px">...HttpClient.Timeout of 2 seconds elapsing.</p>
+    </div>
+    <div class="cell no">
+      <h3>③ 收到「不行」的回答</h3>
+      <div class="flow mono">程序 ⇄ 企业微信</div>
+      <p>不抛异常，HTTP 200</p>
+      <p>JSON 里 <b class="mono">errcode 不是 0</b>（第 9 章）</p>
+      <p class="mono" style="font-size:12.5px">{"errcode":40013,"errmsg":"invalid corpid, ..."}</p>
+    </div>
+    <div class="cell yes">
+      <h3>④ 成功</h3>
+      <div class="flow mono">程序 ⇄ 企业微信</div>
+      <p>不抛异常，HTTP 200</p>
+      <p>JSON 里 <b class="mono">errcode = 0</b></p>
+      <p class="mono" style="font-size:12.5px">{"errcode":0,"errmsg":"ok", ...}</p>
+    </div>
+  </div>
+  <div class="note">①② 用 try/catch 捕获（本章），③④ 用 if 判断 errcode（第 9 章）。两套处理都要有，缺了哪一套，对应的情况就会让程序崩溃或悄悄得到错误结果。</div>
+</div>
+</body></html>

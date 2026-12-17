@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 820px; }
+.n { display:inline-block; width:22px; height:22px; border-radius:11px; background:#1f2937; color:#fff; text-align:center; font-size:13px; line-height:22px; margin-right:6px; }
+.box p { font-size: 14px; margin-top: 4px; }
+.final td { font-size: 15px; }
+.arrow { font-size: 17px; margin: 8px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">四个接口按顺序调用，拼出赵六的一行</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3><span class="n">1</span>department/simplelist <span class="tag">同步</span></h3>
+        <p class="mono">→ 部门 ID：1、2、3、4</p>
+      </div>
+      <div class="arrow">↓ 每个部门 ID 调一次</div>
+      <div class="box resp">
+        <h3><span class="n">2</span>department/get <span class="tag g">自建应用</span></h3>
+        <table class="rec mono"><tr><th>ID</th><th>名称</th></tr>
+          <tr><td>1</td><td>示例科技有限公司</td></tr><tr><td>2</td><td>销售部</td></tr>
+          <tr class="hl"><td>3</td><td>华东区</td></tr><tr class="hl"><td>4</td><td>销售部</td></tr></table>
+        <p>放进 Dictionary&lt;int, string&gt;</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box req">
+        <h3><span class="n">3</span>user/list_id <span class="tag">同步</span></h3>
+        <p class="mono">→ 7 条记录，去重后 5 个账号</p>
+      </div>
+      <div class="arrow">↓ 每个账号调一次</div>
+      <div class="box resp">
+        <h3><span class="n">4</span>user/get <span class="tag g">自建应用</span></h3>
+        <table class="rec mono"><tr><th>字段</th><th>值</th></tr>
+          <tr><td>userid</td><td>zhaoliu</td></tr><tr><td>name</td><td>赵六</td></tr>
+          <tr class="hl"><td>department</td><td>[3, 4]</td></tr><tr><td>mobile</td><td>13800000004</td></tr></table>
+        <p>部门只有 ID，拿 3、4 去查左边的字典</p>
+      </div>
+    </div>
+  </div>
+  <div class="arrow">↓ 3 → 华东区，4 → 销售部，用顿号连起来</div>
+  <div class="box warn">
+    <table class="rec final"><tr><th>账号</th><th>姓名</th><th>部门</th><th>手机号</th></tr>
+      <tr><td class="mono">zhaoliu</td><td>赵六</td><td>华东区、销售部</td><td class="mono">13800000004</td></tr></table>
+  </div>
+  <div class="note">「同步」= 通讯录同步的 Secret，只取 ID；「自建应用」= 自建应用的 Secret，读详情。先建部门字典，再逐个读人：4 个部门只读 4 次，不会每个人都去读一遍部门。</div>
+</div>
+</body></html>

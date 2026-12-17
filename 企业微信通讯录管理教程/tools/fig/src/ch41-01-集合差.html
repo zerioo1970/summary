@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.venn { position: relative; height: 330px; margin: 6px 0 10px; }
+.c { position: absolute; top: 10px; width: 470px; height: 300px; border-radius: 50%; }
+.c.w { left: 20px; background: rgba(37,99,235,.10); border: 3px solid #2563eb; }
+.c.x { left: 370px; background: rgba(5,150,105,.10); border: 3px solid #059669; }
+.lbl { position: absolute; top: -2px; font-weight: 700; font-size: 16px; background: #fff; padding: 0 8px; }
+.area { position: absolute; font-size: 14px; text-align: center; }
+.area b { display: block; margin-bottom: 6px; font-size: 15px; }
+.person.p { background: #e2e8f0; outline: 2px dashed #64748b; }
+.person.d { background: #fecaca; }
+.person.s { background: #e5e7eb; color: #6b7280; text-decoration: line-through; }
+</style></head><body>
+<div class="fig">
+  <div class="title">表格里没有的人 = 企业微信的账号集合 − 表格的账号集合</div>
+  <div class="venn">
+    <div class="c w"></div><div class="c x"></div>
+    <div class="lbl" style="left:120px">企业微信（user/list_id）</div>
+    <div class="lbl" style="left:600px">员工-在职.xlsx</div>
+    <div class="area" style="left:60px;top:80px;width:290px">
+      <b>企业微信里有、表格里没有</b>
+      <span class="person p">zhangsan 受保护</span><br>
+      <span class="person d">lisi → 禁用</span><br>
+      <span class="person s">sunqi 已经禁用</span>
+      <div class="note" style="margin-top:8px">本章只处理这一块</div>
+    </div>
+    <div class="area" style="left:375px;top:110px;width:110px">
+      <b>两边都有</b>
+      <span class="person">wangwu</span><br><span class="person">zhaoliu</span>
+    </div>
+    <div class="area" style="left:560px;top:110px;width:240px">
+      <b>表格里有、企业微信里没有</b>
+      <span class="person">zhouba</span>
+      <div class="note">第 40 章新增，本章不管</div>
+    </div>
+  </div>
+  <div class="note">表格里赵六的账号写的是 ZhaoLiu。两个集合都用 StringComparer.OrdinalIgnoreCase，ZhaoLiu 和 zhaoliu 是同一个账号。区分大小写的话，赵六会掉进左边那一块，被当成「表格里没有」禁用（41.7 改坏 1）。</div>
+</div>
+</body></html>
