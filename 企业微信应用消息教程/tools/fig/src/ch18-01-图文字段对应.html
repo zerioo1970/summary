@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: flex-start; }
+.json { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; line-height: 1.85; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; width: 470px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; }
+.n { display: inline-block; width: 21px; height: 21px; border-radius: 11px; color: #fff; text-align: center; font-size: 13px; line-height: 21px; font-family: "Noto Sans SC", sans-serif; margin-right: 4px; }
+.n1 { background: #2563eb; } .n2 { background: #d97706; } .n3 { background: #059669; } .n4 { background: #7c3aed; }
+.phone { width: 310px; border: 3px solid #334155; border-radius: 26px; background: #ededed; overflow: hidden; }
+.bar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px 10px; }
+.msgs { padding: 12px 12px 18px; }
+.time { text-align: center; font-size: 12px; color: #9ca3af; margin: 4px 0 10px; }
+.card { background: #fff; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.6; }
+.t { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.pic { height: 118px; border-radius: 4px; background: linear-gradient(135deg, #60a5fa, #1e3a8a); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.d { color: #6b7280; margin-top: 8px; font-size: 13.5px; }
+.legend { margin-top: 14px; font-size: 14.5px; line-height: 1.9; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">图文消息：一条 article 的四个字段</div>
+  <div class="lane">
+    <div>
+      <div class="json">
+        <span class="k">"msgtype"</span>: <span class="s">"news"</span>,<br/>
+        <span class="k">"news"</span>: { <span class="k">"articles"</span>: [ {<br/>
+        &nbsp;&nbsp;<span class="n n1">1</span><span class="k">"title"</span>: <span class="s">"2026 年度销售大会日程公布"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n2">2</span><span class="k">"description"</span>: <span class="s">"12 月 28 日 9:00，<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;总部 3 楼大会议室，…"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n3">3</span><span class="k">"url"</span>: <span class="s">"https://www.example.com/<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notice/2026-sales-meeting"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n4">4</span><span class="k">"picurl"</span>: <span class="s">"https://res.mail.qq.com/…<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/test_pic_msg1.png"</span><br/>
+        } ] }
+      </div>
+      <div class="legend">
+        <span class="n n1">1</span>title：必填，不超过 128 字节<br/>
+        <span class="n n2">2</span>description：可选，不超过 512 字节<br/>
+        <span class="n n3">3</span>url：点了打开的页面；和小程序二选一，必须有一个<br/>
+        <span class="n n4">4</span>picurl：可选，JPG 或 PNG 的<b>网址</b>，公网要能访问
+      </div>
+    </div>
+    <div class="phone">
+      <div class="bar">通知助手</div>
+      <div class="msgs">
+        <div class="time">11:02</div>
+        <div class="card">
+          <div class="t"><span class="n n1">1</span>2026 年度销售大会日程公布</div>
+          <div class="pic"><span class="n n4">4</span>picurl 的图片</div>
+          <div class="d"><span class="n n2">2</span>12 月 28 日 9:00，总部 3 楼大会议室，请各区域负责人提前 15 分钟到场</div>
+          <div style="font-size:12.5px;color:#9ca3af;margin-top:6px"><span class="n n3">3</span>点整张卡片打开 url</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，按官方文档的参数说明绘制，实际排版以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>
