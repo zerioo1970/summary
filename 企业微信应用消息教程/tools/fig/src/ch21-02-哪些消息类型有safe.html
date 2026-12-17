@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 14.5px; text-align: center; }
+table.rec td:first-child, table.rec td:last-child { text-align: left; }
+.y { color: #059669; font-weight: 700; }
+.n { color: #94a3b8; }
+</style></head><body>
+<div class="fig">
+  <div class="title">官方文档里，哪些消息类型的参数表有 safe</div>
+  <table class="rec">
+    <tr><th>消息类型</th><th>safe = 0/1</th><th>safe = 2</th><th>本书章节</th></tr>
+    <tr><td>text 文本</td><td class="y">√</td><td class="n">×</td><td>第 15 章</td></tr>
+    <tr><td>image 图片</td><td class="y">√</td><td class="n">×</td><td>第 20 章</td></tr>
+    <tr><td>voice 语音</td><td class="n">× 参数表里没有</td><td class="n">×</td><td>第 22 章</td></tr>
+    <tr><td>video 视频</td><td class="y">√</td><td class="n">×</td><td>第 22 章</td></tr>
+    <tr class="hl2"><td>file 文件</td><td class="y">√ 只限 14 种格式</td><td class="n">×</td><td>本章</td></tr>
+    <tr><td>textcard 文本卡片</td><td class="n">× 参数表里没有</td><td class="n">×</td><td>第 17 章</td></tr>
+    <tr class="hl"><td>news 图文</td><td class="n">× 填 1 报 40074</td><td class="n">×</td><td>第 18 章</td></tr>
+    <tr class="hl2"><td>mpnews 图文</td><td class="y">√</td><td class="y">√ 仅企业内分享</td><td>第 23 章</td></tr>
+    <tr><td>markdown</td><td class="n">× 参数表里没有</td><td class="n">×</td><td>第 16 章</td></tr>
+    <tr><td>template_card 模板卡片</td><td class="n">× 参数表里没有</td><td class="n">×</td><td>第 24、25 章</td></tr>
+  </table>
+  <div class="note">依据：发送应用消息 90236 各消息类型的参数表；40074「news消息不支持保密消息类型，图文消息支持保密类型需改用mpnews」<br/>来自全局错误码 90313（内容已转述）。参数表里没有 safe 的类型，填了会被忽略还是报错，⚠ 未实测。</div>
+</div>
+</body></html>
