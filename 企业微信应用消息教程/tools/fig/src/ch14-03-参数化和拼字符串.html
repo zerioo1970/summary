@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:900px}.box p{font-size:14px;margin:5px 0}.c{font-family:"DejaVu Sans Mono",monospace;font-size:13px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;margin:6px 0;word-break:break-all}</style></head><body>
+<div class="fig">
+  <div class="title">同一个部门名，两种写法到了 SQL Server 那里不一样</div>
+  <div class="row">
+    <div class="col box resp">
+      <h3>参数化（本书写法）</h3>
+      <div class="c">WHERE DeptName = @DeptName</div>
+      <p>部门名作为<b>数据</b>单独传过去，不管里面写了什么，都只拿来和 DeptName 比较</p>
+      <p>输入「销售部」→ 3 人</p>
+      <p>输入「销售部' OR 1=1 --」→ 0 人（没有叫这个名字的部门）</p>
+    </div>
+    <div class="col box warn">
+      <h3>拼字符串（改坏 2）</h3>
+      <div class="c">"WHERE DeptName = N'" + deptName + "' AND …"</div>
+      <p>部门名变成了 SQL <b>语句的一部分</b></p>
+      <p>输入「销售部」→ 3 人，和参数化一样，测试发现不了</p>
+      <p>输入「销售部' OR 1=1 --」→ 条件被改写，查出全表的人，消息发给全公司（推演，未运行）</p>
+    </div>
+  </div>
+  <div class="note">部门名常常来自页面上的下拉框或命令行参数（练习 1），都算外部输入</div>
+</div></body></html>
