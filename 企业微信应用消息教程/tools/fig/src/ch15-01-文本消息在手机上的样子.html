@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: flex-start; }
+.json { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.85; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; width: 450px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; } .json .e { color: #f87171; font-weight: 700; }
+.n { display: inline-block; width: 21px; height: 21px; border-radius: 11px; color: #fff; text-align: center; font-size: 13px; line-height: 21px; font-family: "Noto Sans SC", sans-serif; margin-right: 4px; }
+.n1 { background: #2563eb; } .n2 { background: #d97706; } .n3 { background: #059669; } .n4 { background: #7c3aed; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; background: #ededed; overflow: hidden; }
+.bar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px 10px; }
+.msgs { padding: 12px 10px 16px; min-height: 260px; }
+.time { text-align: center; font-size: 12px; color: #9ca3af; margin: 4px 0 10px; }
+.msg { display: flex; gap: 8px; margin-bottom: 12px; }
+.av { width: 36px; height: 36px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; text-align: center; line-height: 36px; flex: none; }
+.bub { background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 14px; line-height: 1.6; max-width: 215px; }
+.lnk { color: #2563eb; }
+.legend { margin-top: 14px; font-size: 14.5px; line-height: 1.9; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">文本消息：请求体里的 content，在手机上显示成一个文字气泡</div>
+  <div class="lane">
+    <div>
+      <div class="json">
+        {<br/>
+        &nbsp;&nbsp;<span class="k">"touser"</span>: <span class="s">"zhangsan"</span>,<br/>
+        &nbsp;&nbsp;<span class="k">"msgtype"</span>: <span class="s">"text"</span>,<br/>
+        &nbsp;&nbsp;<span class="k">"agentid"</span>: 1000002,<br/>
+        &nbsp;&nbsp;<span class="k">"text"</span>: { <span class="k">"content"</span>:<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"<span class="n n1">1</span>【报销审批通过】<span class="e">\n</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="n n2">2</span>单号：BX20261216-008<span class="e">\n</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="n n3">3</span>&lt;a href=<span class="e">\"</span>https://oa.example<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.com/expense/view?no=…<span class="e">\"</span>&gt;<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;点这里查看审批详情&lt;/a&gt;"</span><br/>
+        &nbsp;&nbsp;}<br/>
+        }
+      </div>
+      <div class="legend">
+        <span class="n n1">1</span><span class="n n2">2</span>JSON 里的 <b>\n</b> 是一次换行<br/>
+        <span class="n n3">3</span>&lt;a href="…"&gt;文字&lt;/a&gt; 显示成可以点的蓝色文字<br/>
+        <span class="n n4">4</span>气泡出现在「通知助手」这个应用的会话里，不在群里<br/>
+        content 最长 2048 <b>字节</b>，超出的部分被截断
+      </div>
+    </div>
+    <div class="phone">
+      <div class="bar"><span class="n n4">4</span>通知助手</div>
+      <div class="msgs">
+        <div class="time">10:15</div>
+        <div class="msg"><div class="av">通知</div><div class="bub">
+          <span class="n n1">1</span>【报销审批通过】<br/>
+          <span class="n n2">2</span>单号：BX20261216-008<br/>
+          <span class="n n3">3</span><span class="lnk">点这里查看审批详情</span>
+        </div></div>
+        <div style="font-size:12.5px;color:#6b7280;margin-top:10px">张三手机上「通知助手」的会话。点蓝色文字，在企业微信里打开审批详情页</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>
