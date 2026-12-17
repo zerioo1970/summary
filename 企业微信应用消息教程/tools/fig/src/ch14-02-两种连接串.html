@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:900px}.cs{font-family:"DejaVu Sans Mono",monospace;font-size:13.5px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;margin:6px 0 10px;line-height:1.9}
+.p1{background:#fde68a;padding:1px 3px;border-radius:4px}.p2{background:#bfdbfe;padding:1px 3px;border-radius:4px}.p3{background:#bbf7d0;padding:1px 3px;border-radius:4px}.p4{background:#e9d5ff;padding:1px 3px;border-radius:4px}td,th{font-size:14px}</style></head><body>
+<div class="fig">
+  <div class="title">连接串的两种写法，只差「用谁的身份登录」</div>
+  <div class="box req">
+    <h3>Windows 身份验证（本书代码里的写法）</h3>
+    <div class="cs"><span class="p1">Server=.;</span><span class="p2">Database=WeComDemo;</span><span class="p3">Integrated Security=True;</span><span class="p4">TrustServerCertificate=True;</span></div>
+    <h3>SQL 登录</h3>
+    <div class="cs"><span class="p1">Server=.;</span><span class="p2">Database=WeComDemo;</span><span class="p3">User Id=wecom;Password=你的密码;</span><span class="p4">TrustServerCertificate=True;</span></div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th style="width:230px">部分</th><th>意思</th></tr>
+    <tr><td><span class="p1">Server=.</span></td><td>本机默认实例。Express 版通常写 .\SQLEXPRESS，别的电脑写机器名或 IP</td></tr>
+    <tr><td><span class="p2">Database=WeComDemo</span></td><td>连哪个库。库名写错报 4060（14.7 节改坏 3）</td></tr>
+    <tr><td><span class="p3">Integrated Security=True</span></td><td>用运行程序的 Windows 账号登录，不写密码</td></tr>
+    <tr><td><span class="p3">User Id=…;Password=…</span></td><td>用 SQL Server 自己的登录名和密码。密码错报 18456</td></tr>
+    <tr><td><span class="p4">TrustServerCertificate=True</span></td><td>新驱动默认加密连接；这一段表示信任本机 SQL Server 的自签名证书</td></tr>
+  </table>
+</div></body></html>
