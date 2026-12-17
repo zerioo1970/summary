@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; margin-top: 6px; line-height: 1.6; word-break: break-all; }
+.d { font-size: 14px; margin-top: 8px; line-height: 1.6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">请求体里的中文：默认转成 \uXXXX，本书改成原样发出</div>
+  <div class="sub">消息内容：你的报销单&lt;1024号&gt;已审批通过 &amp; 已付款。</div>
+  <div class="box warn">
+    <h3>默认设置：PostAsJsonAsync(地址, 对象)</h3>
+    <div class="k">"content":"\u4F60\u7684\u62A5\u9500\u5355<b>\u003C</b>1024\u53F7<b>\u003E</b>\u5DF2\u5BA1\u6279\u901A\u8FC7 <b>\u0026</b> \u5DF2\u4ED8\u6B3E\u3002"</div>
+    <div class="d">中文和 &lt; &gt; &amp; 都写成 \u 加 4 位编号。按 JSON 标准不算错，但企业微信全局错误码 40033 写着：请求不能包含 \uxxxx 格式的字符</div>
+  </div>
+  <div class="arrow" style="font-size:18px">↓ 加第三个参数 json</div>
+  <div class="box resp">
+    <h3>json 设置：PostAsJsonAsync(地址, 对象, json)</h3>
+    <div class="k">"content":"你的报销单&lt;1024号&gt;已审批通过 &amp; 已付款。"</div>
+    <div class="d">只转义 JSON 必须转义的双引号、反斜杠、换行，中文和符号原样发出。请求体里没有 \uxxxx，不会因为 40033 出错；日志里也直接能看懂</div>
+  </div>
+  <div class="note">json 设置：new JsonSerializerOptions(JsonSerializerOptions.Web) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }。真实服务器收到 \uXXXX 时是否返回 40033，要有效 token 才能试，未实测。</div>
+</div>
+</body></html>

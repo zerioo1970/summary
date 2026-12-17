@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.api { border: 2px solid #2563eb; border-radius: 10px; padding: 10px 12px; background: #eff6ff; margin-bottom: 6px; }
+.api.up { border-color: #7c3aed; background: #f5f3ff; }
+.api.rc { border-color: #d97706; background: #fffbeb; }
+.api.mock { border: 2px dashed #64748b; background: #f8fafc; }
+.api .n { font-family: "DejaVu Sans Mono", monospace; font-size: 16px; font-weight: 700; }
+.api .m { font-size: 13px; color: #fff; background: #2563eb; border-radius: 5px; padding: 1px 7px; margin-left: 6px; }
+.api.up .m { background: #7c3aed; } .api.rc .m { background: #d97706; } .api.mock .m { background: #64748b; }
+.api .d { font-size: 14px; margin-top: 4px; }
+.api .c { font-size: 13px; color: #475569; margin-top: 3px; }
+.side { font-size: 14px; color: #475569; }
+.arrow { font-size: 15px; margin: 4px 0 8px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">本书用到的接口：一个程序里的调用顺序</div>
+  <div class="row">
+    <div class="col" style="flex:1.35">
+      <div class="api"><span class="n">gettoken</span><span class="m">GET</span>
+        <div class="d">企业 ID + Secret 换 access_token（7200 秒）</div>
+        <div class="c">第 5 章；第 8 章起每个程序开头</div></div>
+      <div class="arrow">↓ access_token 拼在后面每个地址里</div>
+      <div class="api up"><span class="n">media/upload</span><span class="m">POST multipart</span>
+        <div class="d">只有图片、语音、视频、文件、mpnews 需要：先换 media_id（3 天有效）</div>
+        <div class="c">第 19–23 章</div></div>
+      <div class="arrow">↓ media_id 写进消息</div>
+      <div class="api"><span class="n">message/send</span><span class="m">POST JSON</span>
+        <div class="d">发给 touser / toparty / totag，返回 msgid 和 4 个无效名单</div>
+        <div class="c">第 8–32 章</div></div>
+      <div class="arrow">↓ 存下 msgid（24 小时内）</div>
+      <div class="api rc"><span class="n">message/recall</span><span class="m">POST JSON</span>
+        <div class="d">按 msgid 撤回整次发送</div>
+        <div class="c">第 28、31 章</div></div>
+    </div>
+    <div class="col">
+      <div class="box" style="margin-bottom:12px">
+        <h3>前提（不是接口，是后台设置）</h3>
+        <div class="side">① 用「通知助手」的 Secret（第 2 章）<br>② 接收人在可见范围内（第 3 章）<br>③ 公网 IP 在企业可信IP里（第 4 章）</div>
+      </div>
+      <div class="api mock"><span class="n">mock/messages</span><span class="m">GET 不要 token</span>
+        <div class="d">只有本书的模拟接口才有：列出实际投递给了谁</div>
+        <div class="c">第 12 章练习 1；真实服务器没有</div></div>
+      <div class="box warn" style="margin-top:12px">
+        <h3>正文不讲（附录 D）</h3>
+        <div class="side">回调地址接收回复<br>message/update_template_card 更新卡片<br>按钮、投票、多选卡片，小程序通知</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">地址前缀都是 https://qyapi.weixin.qq.com/cgi-bin/；连模拟接口时换成 http://127.0.0.1:18080/cgi-bin/。</div>
+</div>
+</body></html>

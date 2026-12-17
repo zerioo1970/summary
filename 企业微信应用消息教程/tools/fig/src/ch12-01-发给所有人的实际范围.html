@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:860px}.no{background:#f1f5f9;color:#94a3b8;text-decoration:line-through}.box p{font-size:14px;margin:6px 0}</style></head><body>
+<div class="fig">
+  <div class="title">touser = "@all" 发给谁：可见范围内的全部成员，不一定是全公司</div>
+  <div class="sub">同一个程序、同一个请求，只改了管理后台里「通知助手」的可见范围</div>
+  <div class="row">
+    <div class="col box req">
+      <h3>可见范围 = 销售部（本书默认）</h3>
+      <p>销售部：<span class="person a">√ 张三</span><span class="person a">√ 李四</span></p>
+      <p>└ 华东区：<span class="person a">√ 王五</span><span class="person a">√ 赵六</span></p>
+      <p>根部门：<span class="person no">× 孙七</span></p>
+      <p class="mono">4 人收到，孙七收不到</p>
+    </div>
+    <div class="col box warn">
+      <h3>可见范围 = 根部门（示例科技有限公司）</h3>
+      <p>销售部：<span class="person a">√ 张三</span><span class="person a">√ 李四</span></p>
+      <p>└ 华东区：<span class="person a">√ 王五</span><span class="person a">√ 赵六</span></p>
+      <p>根部门：<span class="person a">√ 孙七</span></p>
+      <p class="mono">5 人收到 = 全公司</p>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th style="width:240px">请求里写的</th><th>实际效果</th></tr>
+    <tr><td class="mono">touser = "@all"</td><td>可见范围内的全部成员。返回里没有接收人名单</td></tr>
+    <tr><td class="mono">再写 toparty、totag</td><td>被忽略，不增加也不减少接收人</td></tr>
+  </table>
+  <div class="note">模拟接口实测（MOCK_VISIBLE=party=2 与 party=1）。真实企业里看手机，⚠ 未实机验证</div>
+</div></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.grid { display: grid; grid-template-columns: 1.1fr 1.5fr 1fr; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+.grid > div { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+.h { background: #e2e8f0; font-weight: 700; }
+.j { background: #eff6ff; }
+.c { background: #fff; }
+.r { background: #ecfdf5; }
+.miss { background: #fef2f2; }
+.m { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">JsonNode：先按字段名取出节点，再转成 C# 的值</div>
+  <div class="grid">
+    <div class="h">gettoken 返回的字段</div><div class="h">C# 写法</div><div class="h">得到</div>
+    <div class="j m">"errcode": 0</div><div class="c m">(int)tokenJson["errcode"]!</div><div class="r">int 0</div>
+    <div class="j m">"errmsg": "ok"</div><div class="c m">(string)tokenJson["errmsg"]!</div><div class="r">string ok</div>
+    <div class="j m">"access_token": "MOCK…"</div><div class="c m">(string)tokenJson["access_token"]!</div><div class="r">string MOCK…</div>
+    <div class="j m">"expires_in": 7200</div><div class="c m">$"{tokenJson["expires_in"]}"</div><div class="r">string 7200<br/>插值等于 ToString()</div>
+    <div class="miss">（没有这个字段）</div><div class="c m">tokenJson["nickname"]</div><div class="miss"><b>null</b>，不抛异常</div>
+    <div class="miss">（没有这个字段）</div><div class="c m">$"{tokenJson["nickname"]}"</div><div class="miss">空字符串 ""</div>
+    <div class="miss">（字段名写错）</div><div class="c m">(int)tokenJson["expiresIn"]!</div><div class="miss">null 转 int：<br/>NullReferenceException</div>
+  </div>
+  <div class="note">
+    · <span class="m">tokenJson["…"]</span> 的类型是 <span class="m">JsonNode?</span>，可能是 null；末尾的 <span class="m">!</span> 只是告诉编译器「这里不是 null」，运行时不检查。<br/>
+    · 带引号的值用 (string)，不带引号的数字用 (int)。第 7 章判断 invaliduser 时用的就是「null 插值得到空字符串」这一条。
+  </div>
+</div>
+</body></html>

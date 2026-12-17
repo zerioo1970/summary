@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:900px} td{font-size:14px}</style></head><body>
+<div class="fig">
+  <div class="title">四种无效接收人：服务器逐个检查 touser 里的账号</div>
+  <div class="box req" style="margin-bottom:10px"><h3>请求</h3><div class="mono">touser = "zhangsan|sunqi|zhangsna|zhouba|zhaoliu"</div></div>
+  <div class="arrow" style="font-size:16px">↓ 每个账号依次过三道关</div>
+  <table class="rec">
+    <tr><th style="width:120px">账号</th><th style="width:150px">通讯录里有吗</th><th style="width:150px">在可见范围内吗</th><th style="width:150px">有基础接口许可吗</th><th>结果</th></tr>
+    <tr><td>zhangsan</td><td>√</td><td>√</td><td>√</td><td><span class="tag g">收到</span></td></tr>
+    <tr class="hl"><td>sunqi</td><td>√</td><td>× 在根部门</td><td>—</td><td>invaliduser</td></tr>
+    <tr class="hl"><td>zhangsna</td><td>× 拼错了</td><td>—</td><td>—</td><td>invaliduser</td></tr>
+    <tr class="hl"><td>zhouba</td><td>× 离职已删除</td><td>—</td><td>—</td><td>invaliduser</td></tr>
+    <tr class="hl2"><td>zhaoliu</td><td>√</td><td>√</td><td>× 没有许可</td><td>unlicenseduser</td></tr>
+  </table>
+  <div class="row" style="margin-top:14px">
+    <div class="col box warn"><h3>invaliduser 不告诉你是哪一种</h3><p style="font-size:14px">不在可见范围、账号不存在、已离职，返回里看起来一模一样，要自己去通讯录和可见范围里查</p></div>
+    <div class="col box"><h3>unlicenseduser 只有一种原因</h3><p style="font-size:14px">人在可见范围内，但没有基础接口许可（服务商的第三方应用、代开发应用才有这个要求）</p></div>
+  </div>
+  <div class="note">模拟接口实测（MOCK_UNLICENSED=zhaoliu）。返回里的账号统一是小写</div>
+</div></body></html>

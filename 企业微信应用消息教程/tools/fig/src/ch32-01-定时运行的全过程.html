@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.n { font-size: 14px; }
+.n code { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; }
+.down { text-align: center; font-size: 15px; color: #64748b; line-height: 1.1; }
+.three { display: flex; gap: 12px; }
+.three .box { flex: 1; }
+</style></head><body>
+<div class="fig">
+  <div class="title">每天 8:05，Windows 自己把发送程序跑一遍</div>
+  <div class="box warn n"><h3>① 任务计划程序（Windows 自带）</h3>触发器：每天 8:05（避开整点和半点）　操作：启动 <code>D:\wecom-msg\publish\Ch32Demo\Ch32Demo.exe</code>　身份：运行任务的账号</div>
+  <div class="down">↓ 启动 exe，等它结束</div>
+  <div class="box req n"><h3>② Ch32Demo.exe（dotnet publish 发布出来的）</h3>从环境变量读 <code>WECOM_SECRET</code>、<code>WECOM_DB</code> → 取 token → 发新通知、重发失败的（第 30、31 章）→ 结束</div>
+  <div class="down">↓ 读写　　　　　　↓ 调接口　　　　　　↓ 记下来</div>
+  <div class="three">
+    <div class="box n"><h3>SQL Server</h3>dbo.Notice<br/>dbo.NoticeSendLog</div>
+    <div class="box n"><h3>企业微信</h3>gettoken<br/>message/send</div>
+    <div class="box resp n"><h3>exe 旁边的 logs 文件夹</h3><code>send-20261217.log</code><br/>每天一个文件</div>
+  </div>
+  <div class="down">↓ 程序结束时交回一个整数（退出码）</div>
+  <div class="box warn n"><h3>③ 任务计划程序记下「上次运行时间」「上次运行结果」</h3>0 → 操作成功完成 (0x0)　　1 → (0x1) 配置或 token 有问题　　崩溃 → 一个很大的数</div>
+  <div class="note">每次运行都是一个全新的进程：变量、token 都不会留到下一次。「哪些通知还没发、失败了几次」全靠数据库。</div>
+</div>
+</body></html>

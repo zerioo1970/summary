@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; gap: 14px; align-items: stretch; }
+.left { width: 250px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+.left .box { font-size: 14px; }
+.mid { width: 60px; flex: none; display: flex; flex-direction: column; justify-content: space-around; font-size: 26px; color: #64748b; text-align: center; }
+.srv { flex: 1; font-size: 14px; }
+.gate { border: 2px dashed #2563eb; border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: #fff; }
+.mono { font-size: 13px; }
+.ok { color: #059669; font-weight: 700; }
+.no { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">企业可信IP：Secret 泄露了，别人也用不了</div>
+  <div class="flow">
+    <div class="left">
+      <div class="box resp"><h3>公司服务器</h3>公网 IP <span class="mono">203.0.113.10</span><br/>Secret 正确、token 正确</div>
+      <div class="box warn"><h3>拿到了 Secret 的外人</h3>公网 IP <span class="mono">198.51.100.7</span><br/>Secret 正确、token 正确</div>
+    </div>
+    <div class="mid"><div>→</div><div>→</div></div>
+    <div class="box srv">
+      <h3>企业微信服务器</h3>
+      收到「通知助手」的 message/send 请求，先看来源 IP：
+      <div class="gate"><b>通知助手的企业可信IP</b><br/><span class="mono">203.0.113.10</span></div>
+      <div class="ok">√ 203.0.113.10 在名单里 → 照常处理，发消息</div>
+      <div class="no" style="margin-top:6px">× 198.51.100.7 不在名单里 → 返回 60020</div>
+    </div>
+  </div>
+  <div class="note">官方：2022-06-20 20 点以后新建的自建应用必须配置可信 IP，只有配置的 IP 能调接口；配置后约 1 分钟生效（开发前必读、全局错误码 60020，内容已转述）。<br/>IP 是示例地址（文档专用网段），不是真实服务器。</div>
+</div>
+</body></html>

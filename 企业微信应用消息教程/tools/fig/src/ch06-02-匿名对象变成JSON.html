@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.9; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; white-space: pre; }
+.a { background: #fde68a; border-radius: 3px; padding: 0 2px; }
+.b { background: #bfdbfe; border-radius: 3px; padding: 0 2px; }
+.c { background: #bbf7d0; border-radius: 3px; padding: 0 2px; }
+.mid { display: flex; align-items: center; justify-content: center; font-size: 13.5px; color: #475569; width: 130px; flex: none; text-align: center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">匿名对象的每个属性变成 JSON 的一个字段，嵌套对象变成嵌套的 { }</div>
+  <div class="row" style="gap:10px; align-items: stretch">
+    <div class="col box req">
+      <h3>C# 匿名对象</h3>
+<div class="k">new
+{
+    <span class="a">touser</span> = "zhangsan",
+    <span class="a">msgtype</span> = "text",
+    <span class="a">agentid</span> = <span class="c">agentId</span>,
+    <span class="b">text = new</span>
+    <span class="b">{</span>
+        content = "你的…"
+    <span class="b">}</span>,
+}</div>
+    </div>
+    <div class="mid">PostAsJsonAsync<br/>序列化<br/>→</div>
+    <div class="col box resp">
+      <h3>发出去的 JSON 请求体</h3>
+<div class="k">{
+  "<span class="a">touser</span>": "zhangsan",
+  "<span class="a">msgtype</span>": "text",
+  "<span class="a">agentid</span>": <span class="c">1000002</span>,
+  <span class="b">"text": {</span>
+    "content": "你的…"
+  <span class="b">}</span>
+}</div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>C#</th><th>JSON</th><th>说明</th></tr>
+    <tr><td>属性名 touser</td><td>字段名 "touser"</td><td>Web 设置把首字母转小写；本书属性名照抄文档，全小写</td></tr>
+    <tr><td>string</td><td>带引号的字符串</td><td>"zhangsan"</td></tr>
+    <tr><td>int 变量 agentId</td><td>不带引号的数字</td><td>写的是变量，发出去的是它的值 1000002</td></tr>
+    <tr><td>text = new { content = … }</td><td>"text": { "content": … }</td><td>嵌套几层，JSON 就有几层</td></tr>
+  </table>
+</div>
+</body></html>

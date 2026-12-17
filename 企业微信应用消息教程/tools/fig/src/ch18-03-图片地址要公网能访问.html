@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; gap: 14px; align-items: stretch; }
+.flow .box { flex: 1; font-size: 14.5px; line-height: 1.75; }
+.ar { align-self: center; font-size: 26px; color: #64748b; }
+.ok { color: #059669; font-weight: 700; } .bad { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">picurl 只是一个网址：图片由企业微信那一边去下载</div>
+  <div class="flow">
+    <div class="box req"><h3>你的程序</h3>JSON 里只写图片的地址<br/><span class="mono">"picurl": "https://…png"</span><br/>不上传任何图片字节</div>
+    <div class="ar">→</div>
+    <div class="box"><h3>企业微信</h3>按地址去取图片。由服务器取还是由接收人的手机取，官方没写（⚠ 未核实）</div>
+    <div class="ar">→</div>
+    <div class="box resp"><h3>接收人的手机</h3>取到了：显示图片<br/>取不到：没有图片或显示占位（⚠ 未实机验证）</div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>picurl</th><th>企业微信能取到吗</th><th>接口返回</th></tr>
+    <tr><td class="mono">https://res.mail.qq.com/…/test_pic_msg1.png</td><td class="ok">能，公网地址（沙箱里 curl 实测返回 200、PNG 图片）</td><td>0</td></tr>
+    <tr><td class="mono">http://192.168.1.20/img/sales-meeting.png</td><td class="bad">不能，公司内网地址，外面访问不到</td><td>0（模拟接口实测，接口不检查图片）</td></tr>
+    <tr><td class="mono">D:\图片\sales.png</td><td class="bad">不能，这是你电脑上的文件路径</td><td>本地文件要先上传（第 19、20 章）</td></tr>
+  </table>
+</div>
+</body></html>
