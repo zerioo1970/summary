@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 26px; }
+.phone { width: 330px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 16px; background: #f1f5f9; }
+.bar { text-align: center; font-weight: 700; font-size: 15px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; margin-bottom: 10px; }
+.msg { display: flex; gap: 8px; margin: 10px 0; }
+.av { width: 34px; height: 34px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; text-align: center; line-height: 34px; flex: none; }
+.who { font-size: 12.5px; color: #64748b; margin-bottom: 3px; }
+.voice { width: 120px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 10px; font-size: 14px; }
+.video { width: 220px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; font-size: 14px; }
+.screen { height: 110px; background: #334155; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.cap { padding: 6px 10px; }
+.cap b { display: block; font-size: 14px; }
+.cap span { font-size: 12.5px; color: #64748b; }
+.lab { font-size: 12px; color: #d97706; margin-top: 3px; }
+</style></head><body>
+<div class="fig" style="width:780px">
+  <div class="title">手机上的语音消息和视频消息（示意图）</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">通知助手（李四的手机）</div>
+      <div class="msg"><div class="av">通知</div><div>
+        <div class="who">通知助手</div>
+        <div class="voice">▶ ))) 　3″</div>
+        <div class="lab">voice.media_id：只有声音，没有文字</div>
+      </div></div>
+    </div>
+    <div class="phone">
+      <div class="bar">通知助手（张三的手机）</div>
+      <div class="msg"><div class="av">通知</div><div>
+        <div class="who">通知助手</div>
+        <div class="video">
+          <div class="screen">▶</div>
+          <div class="cap"><b>US-300 超声设备开机演示</b><span>2 分钟看懂开机自检和探头连接…</span></div>
+        </div>
+        <div class="lab">上：video.media_id　中：title　下：description</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准。语音是否显示时长、视频的 title 和 description 显示在哪里，⚠ 未实机验证。</div>
+</div>
+</body></html>
