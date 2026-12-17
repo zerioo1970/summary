@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+</head><body>
+<div class="fig">
+  <div class="title">msgid 只出现一次，要马上存下来</div>
+  <div class="row">
+    <div class="col box req"><h3>① message/send</h3><div style="font-size:14px">返回 <span class="mono">"msgid":"MOCK_MSG_000001_…"</span></div></div>
+    <div class="col box resp"><h3>② 立即 INSERT</h3><div class="mono" style="font-size:13px">dbo.MessageLog</div></div>
+  </div>
+  <div class="arrow" style="font-size:16px;margin:10px 0">↓ 几分钟或几小时以后，发现发错了</div>
+  <table class="rec">
+    <tr><th>LogId</th><th>MsgId</th><th>ToUser</th><th>Summary</th><th>Recalled</th></tr>
+    <tr class="hl"><td>1</td><td class="mono">MOCK_MSG_000001_…</td><td class="mono">zhangsan|lisi</td><td>销售例会改在 3 楼…</td><td>0 → 1</td></tr>
+  </table>
+  <div class="row" style="margin-top:14px">
+    <div class="col box req"><h3>③ 按 LogId 查出 MsgId</h3><div style="font-size:14px">Recalled 已经是 1 就不再调接口</div></div>
+    <div class="col box resp"><h3>④ message/recall 成功</h3><div style="font-size:14px">UPDATE Recalled = 1</div></div>
+  </div>
+  <div class="note">发送应用消息的接口文档里没有「按内容查 msgid」的接口，表里的 Summary、ToUser 是给人找记录用的。</div>
+</div>
+</body></html>
