@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 14.5px; }
+.hlc { background: #fde68a; }
+</style></head><body>
+<div class="fig">
+  <div class="title">四种素材消息：上传的限制和发送的字段</div>
+  <table class="rec">
+    <tr><th></th><th>image 图片</th><th>voice 语音</th><th>video 视频</th><th>file 文件</th></tr>
+    <tr><td>上传 type</td><td class="mono">image</td><td class="mono">voice</td><td class="mono">video</td><td class="mono">file</td></tr>
+    <tr><td>格式</td><td>JPG、PNG</td><td class="hlc"><b>仅 AMR</b></td><td>MP4</td><td>不限</td></tr>
+    <tr><td>大小</td><td>10MB</td><td class="hlc">2MB</td><td>10MB</td><td>20MB</td></tr>
+    <tr><td>其他</td><td></td><td class="hlc">播放不超过 60 秒</td><td></td><td></td></tr>
+    <tr><td>发送时的字段</td><td class="mono">media_id</td><td class="mono">media_id</td><td class="mono">media_id<br/>title（≤128 字节）<br/>description（≤512 字节）</td><td class="mono">media_id</td></tr>
+    <tr><td>safe 参数</td><td>有</td><td class="hlc">没有</td><td>有</td><td>有（限 14 种格式）</td></tr>
+    <tr><td>本书章节</td><td>第 20 章</td><td>本章</td><td>本章</td><td>第 21 章</td></tr>
+  </table>
+  <div class="note">所有文件都必须大于 5 个字节；media_id 3 天内有效。video 的 title、description 超长会被自动截断，不报错。<br/>来源：上传临时素材 90253、发送应用消息 90236（内容已转述）。</div>
+</div>
+</body></html>

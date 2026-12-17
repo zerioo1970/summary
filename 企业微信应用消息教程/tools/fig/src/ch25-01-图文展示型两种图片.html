@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 22px; align-items: flex-start; }
+.card { width: 360px; background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.lab { display: inline-block; font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: middle; font-weight: 400; }
+.src { color: #1f2937; font-size: 13px; margin-bottom: 6px; }
+.mt { font-size: 16px; font-weight: 700; }
+.md { color: #64748b; font-size: 13px; margin-bottom: 8px; }
+.big { height: 150px; border-radius: 6px; background: linear-gradient(120deg, #1d4ed8, #10b981); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 8px; }
+.ita { display: flex; gap: 10px; background: #f8fafc; border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.thumb { width: 70px; height: 70px; border-radius: 4px; background: linear-gradient(120deg, #1d4ed8, #10b981); flex: none; }
+.vt b { display: block; font-size: 14px; }
+.vt span { font-size: 13px; color: #64748b; }
+.vt { margin-bottom: 6px; }
+.vt span.lab { color: #fff; font-size: 11.5px; }
+.kv { display: flex; font-size: 13.5px; margin: 3px 0; }
+.kv .k { width: 84px; color: #64748b; }
+.jump { border-top: 1px solid #e2e8f0; margin-top: 8px; padding-top: 8px; color: #2563eb; }
+h2 { font-size: 16px; margin-bottom: 8px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">图文展示型卡片：两种放图片的方式（示意图）</div>
+  <div class="wrap">
+    <div>
+      <h2>第 1 步：card_image 大图</h2>
+      <div class="card">
+        <div class="src">产品中心<span class="lab">source</span></div>
+        <div class="mt">新品上市：US-300 便携超声<span class="lab">main_title</span></div>
+        <div class="md">2027 年 1 月 5 日起接受订货</div>
+        <div class="big">宽:高 = 2（900×450）<span class="lab">card_image</span></div>
+        <div class="vt"><b>整机 2.8 公斤</b><span>单手可提，适合床旁和上门检查。</span></div>
+        <div class="vt"><b>续航 4 小时</b><span>内置电池……</span><span class="lab">vertical_content_list</span></div>
+        <div class="kv"><span class="k">建议零售价</span>128,000 元</div>
+        <div class="kv"><span class="k">产品经理</span>王五<span class="lab">horizontal_content_list</span></div>
+        <div class="jump">产品资料下载 ›<span class="lab">jump_list</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>第 2 步：image_text_area 左图右文</h2>
+      <div class="card">
+        <div class="src">产品中心</div>
+        <div class="mt">新品上市：US-300 便携超声</div>
+        <div class="md">2027 年 1 月 5 日起接受订货</div>
+        <div class="ita"><div class="thumb"></div><div><b>US-300 便携超声</b><br/><span style="font-size:13px;color:#64748b">2.8 公斤，续航 4 小时，适合床旁和上门检查。</span></div></div>
+        <div style="margin:-4px 0 6px"><span class="lab">image_text_area</span></div>
+        <div class="kv"><span class="k">建议零售价</span>128,000 元</div>
+        <div class="kv"><span class="k">产品经理</span>王五</div>
+      </div>
+      <div class="note">card_image 和 image_text_area 两者必填一个。<br/>两个都填时显示哪个 ⚠ 未核实。</div>
+    </div>
+  </div>
+  <div class="note">示意图，按官方文档的字段说明绘制，实际位置和样式以企业微信为准，⚠ 未实机验证。card_action 在卡片上看不见，点卡片时跳转。</div>
+</div>
+</body></html>
