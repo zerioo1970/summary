@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.node { border: 2px solid #475569; border-radius: 10px; padding: 10px; text-align: center; font-weight: 700; font-size: 16px; background: #f1f5f9; }
+.lane h3 { font-size: 16px; margin-bottom: 8px; }
+.ln { font-size: 14px; line-height: 1.7; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; padding: 0 5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">两个方向：正文是「你调企业微信」，回调是「企业微信调你」</div>
+  <div class="row">
+    <div class="col"><div class="node">你的控制台程序 / 网站</div></div>
+    <div class="col"><div class="node">企业微信服务器</div></div>
+    <div class="col"><div class="node">员工的企业微信</div></div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col box req lane"><h3>正文（第 1–32 章）</h3>
+      <div class="ln">程序 → <span class="k">message/send</span> → 员工收到<br>
+      程序是客户端，跑完就退出<br>
+      要：Secret、可见范围、可信 IP</div></div>
+    <div class="col box warn lane"><h3>回调（本附录）</h3>
+      <div class="ln">员工发消息、点按钮 → 企业微信 POST 到<b>你的 URL</b><br>
+      你的网站是服务端，一直在线，5 秒内回 200<br>
+      要：公网 URL、Token、EncodingAESKey</div></div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>企业微信发来的请求</th><th>地址上带</th><th>你要做的</th></tr>
+    <tr><td>GET（保存配置时验证 URL）</td><td class="mono">msg_signature timestamp nonce echostr</td><td>用 Token 验签名 → 用 AESKey 解密 echostr → 1 秒内原样返回明文</td></tr>
+    <tr class="hl"><td>POST（员工的消息、事件）</td><td class="mono">msg_signature timestamp nonce</td><td>验签名 → 解密请求体里的 Encrypt → 处理；要回复就加密后返回</td></tr>
+  </table>
+  <div class="note">签名 = SHA1（Token、timestamp、nonce、密文 四个值排序后拼接）；AESKey = Base64 解码（EncodingAESKey + "="），AES-256-CBC。官方 90238、90930、90968，内容已转述。</div>
+</div>
+</body></html>

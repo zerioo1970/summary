@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.st { border: 2px solid #94a3b8; border-radius: 10px; padding: 10px 12px; background: #f8fafc; font-size: 14px; }
+.st h3 { font-size: 15px; margin-bottom: 5px; }
+.arrow { font-size: 15px; margin: 6px 0; }
+.code { display: inline-block; font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fde68a; border-radius: 5px; padding: 1px 6px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">response_code：每拿到一个，72 小时内可以改一次卡片</div>
+  <div class="row">
+    <div class="col st req"><h3>① 发送支持回调的卡片</h3>message/send 返回<br><span class="code">msgid</span> 撤回用（24 小时）<br><span class="code">response_code</span> 改卡片用</div>
+    <div class="col st resp"><h3>② 员工点了按钮</h3>回调事件 template_card_event 里又带一个<br><span class="code">ResponseCode</span></div>
+  </div>
+  <div class="arrow">↓ 每个 code 调一次</div>
+  <div class="st warn"><h3>message/update_template_card</h3>
+    改法 A：button.replace_name，按钮变灰、换文字（「已同意」）<br>
+    改法 B：template_card，整张换成新卡片（五种都可以）<br>
+    一个 code 只能调一次；超过 72 小时失效</div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>卡片</th><th>发送时返回 response_code 吗</th></tr>
+    <tr><td>文本通知型、图文展示型（第 24、25 章，没填 action_menu）</td><td>× 不返回</td></tr>
+    <tr class="hl"><td>填了 action_menu 的文本通知型、图文展示型</td><td>√</td></tr>
+    <tr class="hl"><td>按钮交互型、投票选择型、多项选择型</td><td>√（应用要先配好回调才能发）</td></tr>
+  </table>
+  <div class="note">依据：官方 90236、94888、90240，内容已转述；本书未实测。</div>
+</div>
+</body></html>
