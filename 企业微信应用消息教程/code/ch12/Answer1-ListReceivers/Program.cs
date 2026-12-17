@@ -20,7 +20,7 @@ string token = (string)tokenJson["access_token"]!;
 // ② 发消息：touser 写 "@all"，不用列出任何账号
 var resp = await http.PostAsJsonAsync($"message/send?access_token={token}", new
 {
-    touser = "@all",          // 必须是小写的 @all，前面有 @（12.6 节改坏一处）
+    touser = "@all",          // 必须是小写的 @all，前面有 @（12.7 节改坏一处）
     msgtype = "text",
     agentid = agentId,
     text = new { content = "本周六 9:00–12:00 机房断电检修，期间 OA 系统暂停使用。" },

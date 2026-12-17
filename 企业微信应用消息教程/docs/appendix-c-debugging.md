@@ -173,7 +173,7 @@ invalid access_token, hint: [1797469183256360714635397], from ip: 54.80.151.121,
 | 错误码查询工具 | `https://open.work.weixin.qq.com/devtool/query?e=错误码`，就是 errmsg 里 more info 的链接 | 要 | 2026-12-17 用 curl 实测：`open.work.weixin.qq.com/devtool/query?e=40014` 302 跳到 `developer.work.weixin.qq.com/devtool/query?e=40014`，再 302 跳到开发者中心登录页。全局错误码页左侧导航里叫「服务端 API 错误码查询工具」。⚠ 登录后显示什么未实机验证 |
 | 开发者社区 | 在开发者中心搜索 | 搜索不用 | 不是官方说明，引用时注明来源 |
 
-[第 1 章](ch01-what-is-app-message.md) 1.8 节说「也可以直接打开 errmsg 末尾 more info at 后面的链接」，实际打开时要先扫码登录。
+[第 1 章](ch01-what-is-app-message.md) 1.8 节和 [第 7 章](ch07-check-result.md) 7.2 节都提到这个链接：打开时要先用企业微信扫码登录。
 
 查的顺序：errmsg 的错误说明 → 附录 B → 官方全局错误码页和「查看帮助」 → 还不行，带上 hint 去社区提问。
 

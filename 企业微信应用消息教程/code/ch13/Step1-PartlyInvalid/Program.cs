@@ -9,7 +9,7 @@ string secret = "通知助手的Secret";       // 换成「通知助手」应用
 int agentId = 1000002;                  // 换成「通知助手」的 AgentId（第 2 章）
 
 // 5 个账号：张三正常；孙七不在可见范围；zhangsna 是张三拼错了；
-// zhouba 周八上个月离职，账号已从通讯录删除；赵六在可见范围内，但可能没有接口许可（13.4 节）
+// zhouba 周八上个月离职，账号已从通讯录删除；赵六在可见范围内，但可能没有接口许可（13.5 节）
 string[] toUsers = { "zhangsan", "sunqi", "zhangsna", "zhouba", "zhaoliu" };
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };

@@ -64,7 +64,7 @@ graph TB
 | 要点 | 为什么 |
 |---|---|
 | 先读完、关连接，再调接口 | 调接口要等网络，不该一直占着数据库连接 |
-| 查到 0 人就停 | touser 为空时接口报 82001（14.7 节改坏 1） |
+| 查到 0 人就停 | touser 为空时接口报 82001（14.8 节改坏 1） |
 | 每批单独检查 | 一批失败（比如这一批全部无效 81013）不该挡住下一批 |
 | invaliduser 回写到表 | 数据问题要回到数据源去改，下次查询就不会再查出这个人 |
 
@@ -107,7 +107,7 @@ END
 
 ```sql
 -- code\ch14\sql\02-test-data.sql（第 14 章：测试数据，先执行 01-create-employee.sql）
--- 示例企业的 5 个员工，再加 3 行用来演示 14.5 节：
+-- 示例企业的 5 个员工，再加 3 行用来演示 14.6 节（数据库和企业微信账号不一致）：
 --   LiSi     李四的账号在 HR 系统里录成了大小写混写（企业微信里是 lisi）
 --   zhouba   周八上个月离职，企业微信里已经删除，HR 表还没改成离职
 --   qianjiu  钱九已离职，HR 表里已经是 IsActive = 0
@@ -267,7 +267,7 @@ zhouba     周八
 | 代码 | 作用 |
 |---|---|
 | `WHERE DeptName = @DeptName AND IsActive = 1` | 只要这个部门的在职员工。离职的人企业微信里多半已删除，发了也是 invaliduser |
-| `cmd.Parameters.AddWithValue("@DeptName", deptName)` | 参数化，和 WebForm 里一样（14.7 节改坏 2 对比拼字符串） |
+| `cmd.Parameters.AddWithValue("@DeptName", deptName)` | 参数化，和 WebForm 里一样（14.8 节改坏 2 对比拼字符串） |
 | `using (var conn = …) { … }` 带大括号 | 读完就关连接，下一步调接口时不占着 |
 | `.Trim()` | 从 Excel 导入的账号末尾常带空格，带空格的账号企业微信认不出 |
 | `ORDER BY UserId` | 每次顺序一样，分批时同一个人总在同一批，排查方便 |
@@ -304,7 +304,7 @@ using (var conn = new SqlConnection(connStr))
 }
 Console.WriteLine($"从 dbo.Employee 查到{deptName}在职 {userIds.Count} 人：{string.Join("、", userIds)}");
 
-// 一个人都没查到就不发：touser 为空时接口报错（14.6 节改坏 1）
+// 一个人都没查到就不发：touser 为空时接口报错（14.8 节改坏 1）
 if (userIds.Count == 0) { Console.WriteLine("没有接收人，不发送。请检查部门名称。"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
@@ -362,7 +362,7 @@ POST /cgi-bin/message/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef 
 
 | 代码 | 作用 |
 |---|---|
-| 先读库，后取 token | 库连不上时直接在第一步报错，一条消息也不会发（14.7 节改坏 3） |
+| 先读库，后取 token | 库连不上时直接在第一步报错，一条消息也不会发（14.8 节改坏 3） |
 | `if (userIds.Count == 0) { …; return; }` | 查询条件写错、部门没人时不发。去掉它看改坏 1 |
 | `string.Join("\|", userIds)` | 和第 9 章一样。这里最多 1000 人，超过看第 3 步 |
 | 判断结果和第 7 章一样 | 数据来自哪里不影响返回的判断 |
@@ -436,7 +436,7 @@ using (var conn = new SqlConnection(connStr))
 }
 Console.WriteLine($"从 dbo.Employee 查到{deptName}在职 {userIds.Count} 人");
 
-// 一个人都没查到就不发：touser 为空时接口报错（14.6 节改坏 1）
+// 一个人都没查到就不发：touser 为空时接口报错（14.8 节改坏 1）
 if (userIds.Count == 0) { Console.WriteLine("没有接收人，不发送。请检查部门名称。"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
@@ -599,12 +599,12 @@ Error Number:4060,State:1,Class:11
 | 错误 | 含义 | 常见原因 | 处理办法 | 实测 |
 |---|---|---|---|---|
 | 查到 0 人 | 查询条件没有匹配的行 | 部门名写错（全角空格、HR 改了部门名）；部门全员离职 | 用 SSMS 执行同样的 SELECT 核对 | ✅ 沙箱 SQL Server |
-| errcode 82001 | 接收人全部为空 | 查到 0 人仍然发送 | 发送前检查 `Count == 0` | 模拟接口；真实服务器 ⚠ 未实测 |
-| errcode 0，invaliduser 有值 | 部分账号无效 | 离职没同步、账号改过、不在可见范围 | 14.6 节；回写备注（练习 2） | 模拟接口 |
-| 某一批 81013 | 这一批没有一个有效账号 | 这一批全是错误数据 | 记下来，继续下一批，事后核对 | 模拟接口 |
-| errcode 40032 | UserID 列表长度不合法 | 一批超过 1000 个 | `Chunk(1000)` | 模拟接口；真实服务器 ⚠ 未实测 |
+| errcode 82001 | 接收人全部为空 | 查到 0 人仍然发送 | 发送前检查 `Count == 0` | 模拟接口；⚠ 真实服务器未实测 |
+| errcode 0，invaliduser 有值 | 部分账号无效 | 离职没同步、账号改过、不在可见范围 | 14.6 节；回写备注（练习 2） | 模拟接口；⚠ 真实服务器未实测 |
+| 某一批 81013 | 这一批没有一个有效账号 | 这一批全是错误数据 | 记下来，继续下一批，事后核对 | 模拟接口；⚠ 真实服务器未实测 |
+| errcode 40032 | UserID 列表长度不合法 | 一批超过 1000 个 | `Chunk(1000)` | 模拟接口；⚠ 真实服务器未实测 |
 | SqlException 4060 | 无法打开数据库 | 库名写错，或者库没建 | 核对 `Database=` | ✅ 沙箱 SQL Server |
-| SqlException 18456 | 登录失败 | SQL 登录的用户名或密码错；Windows 账号在 SQL Server 里没有登录名 | 核对连接串；建登录名 | ⚠ 本章未实测（SQL 登录密码错误的报错和《企业微信群聊会话教程》第 9 章实测一致） |
+| SqlException 18456 | 登录失败 | SQL 登录的用户名或密码错；Windows 账号在 SQL Server 里没有登录名 | 核对连接串；建登录名 | ⚠ 未实测 |
 | SqlException 208 `Invalid object name 'dbo.Employee'` | 表不存在 | 建表脚本执行到了 master 库 | 在 WeComDemo 里重新执行 | ⚠ 未实测 |
 | SqlException 2627 `PK_Employee` | 主键重复 | 测试数据脚本执行了两次 | 不用重复执行；或先 `DELETE dbo.Employee` | ⚠ 未实测 |
 | 编译警告 NU1902、NU1903 | 间接依赖的 Pkcs 9.0.18 有漏洞 | 只装了 SqlClient | 再装 Pkcs 10.0.16 | ✅ 沙箱（装了两个包后编译没有警告） |
@@ -763,7 +763,7 @@ using (var conn = new SqlConnection(connStr))
 }
 Console.WriteLine($"从 dbo.Employee 查到{string.Join("、", deptNames)}在职 {userIds.Count} 人：{string.Join("、", userIds)}");
 
-// 一个人都没查到就不发：touser 为空时接口报错（14.6 节改坏 1）
+// 一个人都没查到就不发：touser 为空时接口报错（14.8 节改坏 1）
 if (userIds.Count == 0) { Console.WriteLine("没有接收人，不发送。请检查部门名称。"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
@@ -861,7 +861,7 @@ using (var conn = new SqlConnection(connStr))
 }
 Console.WriteLine($"从 dbo.Employee 查到{deptName}在职 {userIds.Count} 人：{string.Join("、", userIds)}");
 
-// 一个人都没查到就不发：touser 为空时接口报错（14.6 节改坏 1）
+// 一个人都没查到就不发：touser 为空时接口报错（14.8 节改坏 1）
 if (userIds.Count == 0) { Console.WriteLine("没有接收人，不发送。请检查部门名称。"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };

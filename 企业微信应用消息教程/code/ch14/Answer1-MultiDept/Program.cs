@@ -29,7 +29,7 @@ using (var conn = new SqlConnection(connStr))
 }
 Console.WriteLine($"从 dbo.Employee 查到{string.Join("、", deptNames)}在职 {userIds.Count} 人：{string.Join("、", userIds)}");
 
-// 一个人都没查到就不发：touser 为空时接口报错（14.6 节改坏 1）
+// 一个人都没查到就不发：touser 为空时接口报错（14.8 节改坏 1）
 if (userIds.Count == 0) { Console.WriteLine("没有接收人，不发送。请检查部门名称。"); return; }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };

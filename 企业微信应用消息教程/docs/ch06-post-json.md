@@ -419,7 +419,7 @@ C# 程序员习惯属性名大写开头：
 ④ 返回：{"errcode":82001,"errmsg":"All touser & toparty & totag invalid, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=82001"}
 ```
 
-发出去的字段名是 `toUser`。接口只认 `touser`，`toUser` 被当成一个不认识的字段，等于没写接收人。82001 在官方全局错误码里是「指定的成员/部门/标签全部为空」。
+发出去的字段名是 `toUser`。接口只认 `touser`，`toUser` 被当成一个不认识的字段，等于没写接收人。82001 在官方全局错误码里是「指定的成员/部门/标签全部为空」。注意返回里的 errmsg `All touser & toparty & totag invalid` 是模拟接口写的，读起来像「全部无效」（那是 81013，第 7 章），其实这里说的是「全部为空」；⚠ 真实服务器的 errmsg 文字未实测。
 
 ⚠ 真实服务器在三个接收人字段都没写时返回哪个错误码未实测，82001 是模拟接口按全局错误码选的。字段名大小写写错时服务器不会提示「字段名不对」，只会按「少了这个字段」报错，所以看到「缺少某某」类的错误，先对照文档检查字段名的大小写。
 
@@ -466,10 +466,10 @@ POST /cgi-bin/message/send?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef 
 | 41001 access_token missing | access_token 没放在地址里，或 token 是空的 | 地址写成 `message/send?access_token={token}`；确认取 token 那一步成功 | ✅ 真实服务器 |
 | 40014 invalid access_token | token 不对 | 先确认取 token 那一步 errcode 是 0 | ✅ 真实服务器 |
 | 40033（官方：不合法的请求字符，不能包含 \uxxxx 格式的字符） | 请求体里有 `\uXXXX` 写法（⚠ 哪些接口会检查未核实） | 检查 `PostAsJsonAsync` 有没有传第三个参数 json | ⚠ 未实测 |
-| 40056（官方：不合法的 agentid） | agentid 不是「通知助手」的 | 回应用详情页核对 AgentId（第 2 章） | ⚠ 未实测 |
+| 40056（官方：不合法的 agentid） | agentid 不是整数，或管理端没有这个应用（agentid 是别的应用的，按官方帮助是 301002，见第 2 章 2.6 节） | 回应用详情页核对 AgentId（第 2 章） | 模拟接口（第 2、8 章）；⚠ 真实服务器未实测 |
 | 编译报 `error CS0103: The name 'JavaScriptEncoder' does not exist in the current context` | 少了 `using System.Text.Encodings.Web;` | 加上 | ✅ 编译实测 |
 | 编译报 `CS1061 … 'PostAsJsonAsync'` | 少了 `using System.Net.Http.Json;` | 加上 | ✅ 编译实测（第 5 章同类错误） |
-| 日志或屏幕上的中文是 `\u4F60…` | 发送时没传 json；或打印用了不带参数的 `ToJsonString()` | 发送传 json；打印用 `ToJsonString(json)` 或按字段取值 | ✅ 模拟接口 |
+| 日志或屏幕上的中文是 `\u4F60…` | 发送时没传 json；或打印用了不带参数的 `ToJsonString()` | 发送传 json；打印用 `ToJsonString(json)` 或按字段取值 | 模拟接口；⚠ 真实服务器未实测 |
 
 ---
 

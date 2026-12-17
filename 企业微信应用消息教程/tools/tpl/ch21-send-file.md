@@ -347,11 +347,11 @@ Content-Disposition: form-data; name="media"; filename="????.xlsx"; filelength=1
 |---|---|---|---|---|
 | 40014 | 不合法的 access_token | token 不对 | 重新调 gettoken | ✅ 真实服务器 |
 | 41001 | 缺少 access_token 参数 | 地址里没有 token | 检查地址 | ✅ 真实服务器 |
-| 45001 | 多媒体文件大小超过限制 | 文件超过 20MB | 压缩，或改发链接 | 模拟接口（第 19 章）；⚠ 真实服务器未实测 |
+| 45001 | 多媒体文件大小超过限制 | 文件超过 20MB（上限以上传临时素材文档 90253 为准） | 压缩，或改发链接 | ⚠ 未实测（本章没有演示超过 20MB 的文件） |
 | 40007 | 不合法的 media_id 参数 | 上传时 type 不是 file，或 media_id 过期 | 用 type=file 刚上传的 media_id | 模拟接口；⚠ 真实服务器未实测 |
 | 40074 | news 消息不支持保密消息类型 | news 加了 safe = 1 | 去掉 safe，或改用 mpnews | 模拟接口；⚠ 真实服务器未实测 |
-| 40035 | 不合法的参数 | 非 mpnews 用了 safe = 2 | file 只用 0 或 1 | 模拟接口（⚠ 错误码是模拟接口定的） |
-| 无报错 | 文件名显示成问号 | 没设 `HeaderEncodingSelector` | 加上那一行 | 模拟接口 |
+| 40035 | 不合法的参数 | 非 mpnews 用了 safe = 2 | file 只用 0 或 1 | 模拟接口（⚠ 错误码是模拟接口定的）；⚠ 真实服务器未实测 |
+| 无报错 | 文件名显示成问号 | 没设 `HeaderEncodingSelector` | 加上那一行 | 模拟接口；⚠ 真实服务器未实测 |
 | 无报错 | 不支持的格式发了保密消息 | 没在本地检查扩展名 | 按 14 种格式检查 | 模拟接口不检查；⚠ 真实服务器未核实 |
 
 错误码的含义依据官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)（内容已转述）。

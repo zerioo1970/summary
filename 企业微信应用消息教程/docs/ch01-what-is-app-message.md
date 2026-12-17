@@ -361,7 +361,7 @@ Location: https://qyapi.weixin.qq.com/cgi-bin/message/send?access_token=abc123
 | curl 提示读不到文件（⚠ 原文未实机验证） | 当前目录下没有 `body.json` | 先 `cd D:\wecom-msg`，或写完整路径 `-d "@D:\wecom-msg\body.json"` | ⚠ 未实机验证 |
 | 提示无法连接、找不到主机 | 电脑上不了网，或公司防火墙拦了 `qyapi.weixin.qq.com` | 浏览器打开 `https://qyapi.weixin.qq.com/cgi-bin/gettoken`，能看到一段 JSON 就说明网络通 | ⚠ 未实测 |
 
-完整的错误码见官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)，也可以直接打开 errmsg 末尾 `more info at` 后面的链接。
+完整的错误码见官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)，也可以打开 errmsg 末尾 `more info at` 后面的链接，不过这个链接会先跳到登录页，要用企业微信扫码登录开发者中心才能看（第 7 章 7.2 节）。全局错误码页公开，不用登录。
 
 ---
 

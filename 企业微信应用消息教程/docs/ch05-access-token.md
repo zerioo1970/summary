@@ -406,10 +406,10 @@ null 不能转成 `int`，抛 `NullReferenceException`。堆栈里的 `JsonNode.
 | 41004 | corpsecret missing | Secret 是空字符串，或参数名写错 | 检查 `corpsecret=` 的拼写和 Secret 变量（练习 2） | ✅ 真实服务器 |
 | 41002 | corpid missing | 地址里没有 corpid | 检查 `corpid=` 的拼写 | ✅ 真实服务器（curl 只传 corpsecret） |
 | 40001 | invalid credential | Secret 不对、被重置过，或应用已停用 | 回应用详情页重新查看 Secret；确认应用是启用状态 | 模拟接口；⚠ 真实服务器未实测 |
-| 42001 | （官方：access_token 已过期） | token 超过有效期 | 重新调 `gettoken` | ⚠ 未实测 |
-| 45009 | （官方：接口调用超过限制） | 调用太频繁 | 不要在循环里反复取 token | ⚠ 未实测 |
-| token 是空的，没报错 | | 字段名写错，取到 null | 对照文档检查 `access_token` 的拼写 | ✅ 模拟接口 |
-| `NullReferenceException`，堆栈里有 `JsonNode.op_Explicit` | | 数字字段名写错，null 转 int | 检查字段名 | ✅ 模拟接口 |
+| 42001 | （官方：access_token 已过期） | token 超过有效期 | 重新调 `gettoken` | 模拟接口（第 31 章，`MOCK_TOKEN_TTL=3`）；⚠ 真实服务器未实测 |
+| 45009 | （官方：接口调用超过限制） | 调用太频繁 | 不要在循环里反复取 token | ⚠ 未实测（gettoken 返回 45009 没有测过；`message/send` 的 45009 见第 29 章，模拟接口） |
+| token 是空的，没报错 | | 字段名写错，取到 null | 对照文档检查 `access_token` 的拼写 | 模拟接口；⚠ 真实服务器未实测 |
+| `NullReferenceException`，堆栈里有 `JsonNode.op_Explicit` | | 数字字段名写错，null 转 int | 检查字段名 | 模拟接口；⚠ 真实服务器未实测 |
 | 编译报 `error CS1061: 'HttpClient' does not contain a definition for 'GetFromJsonAsync'` | | 少了 `using System.Net.Http.Json;` | 加上这一行 | ✅ 编译实测（⚠ 中文版 VS 的错误文字未实机验证） |
 
 错误码含义依据官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)（内容已转述）。

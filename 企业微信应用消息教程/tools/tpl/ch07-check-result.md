@@ -373,16 +373,16 @@ errcode 在 JSON 里是不带引号的数字（`"errcode":0`），`(string)` 转
 | 现象或 errcode | 原因 | 处理办法 | 实测 |
 |---|---|---|---|
 | 81013（官方：UserID、部门ID、标签ID 全部非法或无权限） | 所有接收人都不在可见范围、不存在或没有许可 | 检查可见范围（第 3 章）和账号拼写（第 13 章） | 模拟接口；⚠ 真实服务器未实测 |
-| errcode 0，invaliduser 有人 | 这些人不在可见范围内，或账号不存在 | 同上。不要自动重发 | ✅ 模拟接口 |
-| errcode 0，unlicenseduser 有人 | 在可见范围内，但没有基础接口许可 | 第 13 章 | ✅ 模拟接口 |
-| errcode 0，invalidparty / invalidtag 有值 | 部门、标签不存在或不在可见范围内 | 第 10、11 章 | ✅ 模拟接口 |
-| 40013 / 41004 / 40001 | 取 token 那一步的错（第 5 章） | 检查企业 ID、Secret | ✅ 真实服务器（40013、41004） |
+| errcode 0，invaliduser 有人 | 这些人不在可见范围内，或账号不存在 | 同上。不要自动重发 | 模拟接口；⚠ 真实服务器未实测 |
+| errcode 0，unlicenseduser 有人 | 在可见范围内，但没有基础接口许可 | 第 13 章 | 模拟接口；⚠ 真实服务器未实测 |
+| errcode 0，invalidparty / invalidtag 有值 | 部门、标签不存在或不在可见范围内 | 第 10、11 章 | 模拟接口；⚠ 真实服务器未实测 |
+| 40013 / 41004 / 40001 | 取 token 那一步的错（第 5 章） | 检查企业 ID、Secret | ✅ 真实服务器（40013、41004）；40001 模拟接口（第 5 章），⚠ 真实服务器未实测 |
 | 41001，地址里明明写了 `access_token=` | 取 token 失败了没发现 | 取 token 后也要检查 errcode | ✅ 真实服务器 |
 | 40014 | token 不对或已失效 | 确认用的是这次 `gettoken` 拿到的 token | ✅ 真实服务器 |
 | 60020（官方：不安全的访问 IP） | 公网 IP 不在企业可信IP里 | 把 errmsg 里 `from ip:` 后面的地址加进可信 IP（第 4 章） | 模拟接口；⚠ 真实服务器未实测 |
 | -1（官方：系统繁忙） | 服务器暂时不可用 | 官方建议稍后重试，重试不超过 3 次（第 31 章） | ⚠ 未实测 |
-| 「已发送」但 msgid 是空的 | 没检查 errcode（改坏 1） | 每次调用后都检查 errcode | ✅ 模拟接口 |
-| `InvalidOperationException: An element of type 'Number' cannot be converted to a 'System.String'` | 用 `(string)` 取了数字字段 | errcode 用 `(int)` | ✅ 模拟接口 |
+| 「已发送」但 msgid 是空的 | 没检查 errcode（改坏 1） | 每次调用后都检查 errcode | 模拟接口；⚠ 真实服务器未实测 |
+| `InvalidOperationException: An element of type 'Number' cannot be converted to a 'System.String'` | 用 `(string)` 取了数字字段 | errcode 用 `(int)` | 模拟接口；⚠ 真实服务器未实测 |
 | `JsonException: The input does not contain any JSON tokens` | POST 的地址拼错，服务器回 404 空正文，`ReadFromJsonAsync` 读不到 JSON | 在 `ReadFromJsonAsync` 前加 `Console.WriteLine(resp.StatusCode);` 看一眼，对照文档检查地址 | 404 空正文 ✅ 真实服务器（7.1 节 ③）；这个异常本章没有单独运行 |
 
 错误码含义依据官方 [全局错误码](https://developer.work.weixin.qq.com/document/path/90313)（内容已转述）。

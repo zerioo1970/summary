@@ -118,7 +118,7 @@
 | 主要参数 | 地址上的 `type`：image、voice、video、file；请求体里文件那一部分的名字必须是 `media`，头里应包含 `filename`、`filelength`、`content-type`。不需要 AgentId |
 | 返回字段 | `errcode`、`errmsg`（成功时是**空字符串**，不是 ok）、`type`、`media_id`、`created_at`（文档示例里是字符串形式的时间戳） |
 | 用途 | 上传临时素材，换 media_id，发图片、语音、视频、文件和 mpnews 封面前都要先上传 |
-| 限制 | 文件必须**大于** 5 个字节；image 10MB（JPG、PNG）；voice 2MB（AMR，不超过 60 秒）；video 10MB（MP4）；file 20MB；media_id 3 天内有效，同一企业的应用之间可以共享。全局错误码 45001 写的是图片、音频不超过 5M，和上传文档不一致（见附录 B） |
+| 限制 | 文件必须**大于** 5 个字节；image 10MB（JPG、PNG）；voice 2MB（AMR，不超过 60 秒）；video 10MB（MP4）；file 20MB；media_id 3 天内有效，同一企业的应用之间可以共享。全局错误码 45001 写的是图片、音频不超过 5M，和上传文档不一致；本书以上传文档为准，5M 的差异 ⚠ 未核实（见附录 B） |
 | 章节 | [第 19 章](ch19-upload-media.md)；图片 [第 20 章](ch20-send-image.md)，文件和中文文件名 [第 21 章](ch21-send-file.md)，语音视频 [第 22 章](ch22-send-voice-video.md)，mpnews 封面 [第 23 章](ch23-send-mpnews.md) |
 | 官方文档 | [上传临时素材 90253](https://developer.work.weixin.qq.com/document/path/90253) |
 
@@ -132,7 +132,7 @@
 | 返回 | `{"errcode": 0, "errmsg": "ok", "messages": [{"msgid": "…", "msgtype": "text", "to": ["zhangsan"], "recalled": false}]}`，列出模拟接口这次启动以来收到的每一条消息、实际接收人和是否已撤回 |
 | 用途 | 验证可见范围、部门、标签、`@all` 算出来的接收人。真实企业里只能在手机上看，或者去管理后台看可见范围 |
 | 章节 | [第 12 章](ch12-send-to-all.md)练习 1（看 `@all` 在三种可见范围下发给了谁）。连真实服务器时程序会在这一行出错 |
-| 实测 | 模拟接口实测（2026-12-17，curl） |
+| 实测 | 模拟接口实测（2026-12-17，curl）；⚠ 真实服务器未实测 |
 
 模拟接口每次启动数据都重新开始，`mock/messages` 只能看到这一次启动以来的消息。怎样在自己电脑上运行模拟接口见 [附录 C](appendix-c-debugging.md) C.5 节。
 
