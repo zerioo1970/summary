@@ -394,6 +394,22 @@ JSON 里 `"gender":"1"` 带引号，是字符串。`JsonNode` 不会帮你把字
 
 和第 13 章一样，出错的返回里**还带着几个空数组**。如果不判断 `errcode`，程序会照样往下走，把这个人当成「不在任何部门」。
 
+### 改坏 4：换成通讯录同步的 Secret
+
+把第 1 步的 Secret 换成通讯录同步的：
+
+```csharp
+string secret = "通讯录同步的Secret";     // 改坏：换成了通讯录同步的 Secret
+```
+
+模拟接口默认不区分两种 Secret，这样改照样能读到张三。打开模拟接口区分 Secret 的开关（[第 4A 章](ch04A-app-secret.md) 4A.8，模拟接口假定 IP 都是新 IP）再运行（模拟接口实测）：
+
+```
+{"errcode":48009,"errmsg":"api forbidden, mock: contact sync secret cannot read details from new ip, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=48009"}
+```
+
+errmsg 是模拟接口自拟的。真实服务器上：官方《通讯录同步接口调整》（[96079](https://developer.work.weixin.qq.com/document/path/96079)，内容已转述）写明，通讯录同步 Secret 从新 IP（过去 90 天没用过的 IP）调用时停用读取成员；历史 IP 暂时不受影响，仍能读到。新 IP 上返回什么 ⚠️ 未实测，按全局错误码应是 48009（14.8 表格下面的说明）。
+
 ## 14.8 出错了怎么办
 
 | errcode | errmsg（开头部分） | 原因 | 处理办法 | 实测 |
@@ -404,7 +420,7 @@ JSON 里 `"gender":"1"` 带引号，是字符串。`JsonNode` 不会帮你把字
 | 60111 | userid not found | 账号不存在、已退出或被删除，或者不在应用的可见范围里 | 核对账号；检查自建应用的可见范围 | 模拟接口；真实服务器 ⚠️ 未实测 |
 | 41009 | missing userid | 网址里没有 `userid` 参数 | 检查 `&userid=` | 模拟接口；真实服务器 ⚠️ 未实测 |
 | 60020 | not allow to access from your ip | 电脑的公网 IP 不在自建应用的企业可信IP里 | 在自建应用详情页添加可信 IP | ⚠️ 未实测 |
-| 48009 | ⚠️ 未核实 | 用通讯录同步的 Secret，从新加的可信 IP 调用 | 改用自建应用的 Secret（14.2） | ⚠️ 未实测，错误码来自官方全局错误码 |
+| 48009 | ⚠️ 未核实 | 用通讯录同步的 Secret，从新加的可信 IP 调用 | 改用自建应用的 Secret（14.2） | 模拟接口（14.7 改坏 4）；真实服务器 ⚠️ 未实测，错误码来自官方全局错误码 |
 
 最后一行：「读取成员」文档写的是这个接口对新 IP「停用」，没有写返回哪个错误码。官方全局错误码里 48009 的说明是「API 接口无权限调用，为保障企业数据安全，不再允许通讯录同步助手从新增 IP 读取通讯录详情」，说的就是这种情况，所以表里按 48009 写（第 26、27 章的错误码表也是这样写的）。真实服务器返回的 errmsg 原文未实测。
 
