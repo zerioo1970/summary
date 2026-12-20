@@ -12,6 +12,7 @@
   - 第 8 章：用 `JsonObject` 按条件组装请求体（[第 8 章](ch08-jsonobject-body.md)）。前面几章的代码里已经出现过 `if ((int)x!["errcode"]! != 0)` 这一行，这一章把它讲透。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
+- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](ch04A-app-secret.md)的自建应用 Secret。
 
 本章的新概念有两个：**errcode**（企业微信的错误码）和 **HTTP 状态码**（HTTP status code，HTTP 协议自己的结果码）。
 

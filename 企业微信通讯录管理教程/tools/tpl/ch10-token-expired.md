@@ -12,6 +12,7 @@ access_token 不是永久有效的，取到以后 2 小时就过期。本教程�
   - 第 9 章：判断 `errcode`，以及 40014、41001 是什么意思。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
+- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](ch04A-app-secret.md)的自建应用 Secret。
 
 本章的新概念有两个：**有效期**（`expires_in`）和**重试**（retry，失败后把同一个请求再发一次）。
 

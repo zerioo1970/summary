@@ -12,6 +12,7 @@
   - 第 10 章：token 过期时重新取一次再试。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
+- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](ch04A-app-secret.md)的自建应用 Secret。
 
 本章的新概念有两个：**网络异常**（`HttpRequestException`）和**超时**（timeout，等了规定的时间还没收到回答就放弃，`TaskCanceledException`）。try/catch 你很熟，不再解释语法。
 

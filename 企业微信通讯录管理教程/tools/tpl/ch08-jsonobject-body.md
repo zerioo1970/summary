@@ -12,6 +12,7 @@
   - 第 7 章：用 `PostAsJsonAsync` 把匿名对象作为请求体发出去。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：45 分钟。
+- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](ch04A-app-secret.md)的自建应用 Secret。
 
 本章的新概念有三个：**传 null 和不传的区别**、**JsonObject**（可以随时加字段的 JSON 对象）、**JsonArray**（可以随时加元素的 JSON 数组）。
 

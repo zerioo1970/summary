@@ -11,6 +11,7 @@
   - 第 6 章：用 `GetFromJsonAsync` 发 GET 请求，用 `JsonNode` 按字段名取值。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：50 分钟。
+- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](ch04A-app-secret.md)的自建应用 Secret。
 
 本章的新概念有三个：**请求体**（request body，POST 请求里网址以外的那部分数据）、**匿名对象序列化**、**扩展方法**（extension method，写在静态类里、看起来像是别的类自带的方法）。
 

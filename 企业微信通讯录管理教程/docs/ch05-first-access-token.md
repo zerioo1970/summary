@@ -9,9 +9,11 @@
 - 前面几章你已经会了：
   - 第 2 章：corpid、Secret、access_token 三个凭证各是什么；
   - 第 3 章：在管理后台开启「通讯录同步」，复制企业 ID 和通讯录同步的 Secret；
-  - 第 4 章：把电脑的公网 IP 加进**企业可信IP**（[第 4 章](ch04-trusted-ip.md)）。没配的话，这一章的程序在真实企业上会收到 60020。
+  - 第 4 章：把电脑的公网 IP 加进**企业可信IP**（[第 4 章](ch04-trusted-ip.md)）。没配的话，这一章的程序在真实企业上会收到 60020；
+  - 第 4A 章：建了一个自建应用，取得自建应用的 Secret，也给它配了可信 IP（[第 4A 章](ch04A-app-secret.md)）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
+- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](ch04A-app-secret.md)的自建应用 Secret。
 
 本章的新概念有两个：**access_token 的有效期**、**顶级语句**（top-level statements，不写 `class Program` 和 `Main`，直接写代码）。`HttpClient` 和 `JsonNode` 这一章只用不细讲，每行都有注释，第 6 章再讲清楚。
 

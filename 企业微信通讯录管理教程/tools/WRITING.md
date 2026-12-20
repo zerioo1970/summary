@@ -40,6 +40,7 @@
 | 2 | ch02-three-credentials | 18 | ch18-update-member | 34 | ch34-delete-tag |
 | 3 | ch03-contact-sync-secret | 19 | ch19-disable-member | 35 | ch35-list-tags |
 | 4 | ch04-trusted-ip | 20 | ch20-delete-member | 36 | ch36-get-tag-members |
+| 4A | ch04A-app-secret | | | | |
 | 5 | ch05-first-access-token | 21 | ch21-batch-delete-members | 37 | ch37-add-tag-members |
 | 6 | ch06-get-json | 22 | ch22-invite-members | 38 | ch38-remove-tag-members |
 | 7 | ch07-post-json | 23 | ch23-join-qrcode | 39 | ch39-read-excel |
@@ -76,7 +77,7 @@
 
 标签：1「管理层」（zhangsan、wangwu），2「华东区项目组」（zhaoliu，部门 3）。
 
-模拟接口每次启动都是这份初始数据，所以每次运行看到的结果相同。模拟接口的开关（环境变量）：`MOCK_TOKEN_TTL`（token 有效秒数）、`MOCK_RATE_LIMIT`（超过 N 次返回 45009）、`MOCK_DELAY`（每个请求等几秒）、`MOCK_FAIL_USERS`（这些人的 user/get 返回 60111）。
+模拟接口每次启动都是这份初始数据，所以每次运行看到的结果相同。模拟接口的开关（环境变量）：`MOCK_TOKEN_TTL`（token 有效秒数）、`MOCK_RATE_LIMIT`（超过 N 次返回 45009）、`MOCK_DELAY`（每个请求等几秒）、`MOCK_FAIL_USERS`（这些人的 user/get 返回 60111）、`MOCK_CHECK_SECRET=1`（区分两种 Secret：corpsecret 含「自建应用」的算自建应用 token，其余算通讯录同步 token；通讯录同步 token 调 user/get、department/get、export/simple_user、export/user、export/department 返回 48009，自建应用 token 调写入接口返回 48002，见 `tools/mock/h_04a_secret_kind.py`，第 4A 章）。
 
 ## 5. 实测方法
 

@@ -9,13 +9,13 @@
 - 「用哪个 Secret」只有两个值：**通讯录同步**、**自建应用**。规则在 A.2，依据是官方 [通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 和各章的结论（内容已转述）。用错 Secret 时看到的错误码见 [附录 B](appendix-b-errcodes.md)。
 - 「关键参数」只列本书用到的，不含 `access_token`。完整参数以各章的「接口的原始格式」和官方文档为准。
 - 「章节」里第一个链接是详细讲这个接口的那一章，后面是另外用到它的章节。
-- 所有接口都要先把电脑的公网 IP 加进**对应 Secret** 的企业可信IP：通讯录同步在「通讯录同步」页面配，自建应用在应用详情页配（第 4 章、第 14 章 14.2）。
+- 所有接口都要先把电脑的公网 IP 加进**对应 Secret** 的企业可信IP：通讯录同步在「通讯录同步」页面配，自建应用在应用详情页配（[第 4 章](ch04-trusted-ip.md)、[第 4A 章](ch04A-app-secret.md) 4A.5）。
 
 ## A.2 两个 Secret 各能做什么
 
 | | 通讯录同步 Secret | 自建应用 Secret |
 |---|---|---|
-| 在后台哪里 | 「管理工具」→「通讯录同步」（第 3 章） | 「应用管理」→「应用」→ 点进自建应用（第 14 章 14.2） |
+| 在后台哪里 | 「管理工具」→「通讯录同步」（第 3 章） | 「应用管理」→「应用」→ 点进自建应用（[第 4A 章](ch04A-app-secret.md)） |
 | 范围 | 全公司 | 应用的可见范围。要读全公司，可见范围设成根部门 |
 | 写通讯录（增删改成员、部门、标签，异步导入） | **能**，权限要设成「API 编辑通讯录」 | 不能（「通讯录管理概述」写明自建应用只能读通讯录；标签见下面「标签」一行） |
 | 读 ID：`user/list_id`、`department/simplelist` | 能。`user/list_id` **只能**用它 | `simplelist` 能，只返回可见范围里的部门；`user/list_id` 不能 |
@@ -25,7 +25,7 @@
 | 标签 | 能管理自己建的和后台（超级管理组）建的标签（全局错误码 81011 的说明） | 能不能用 `tag/create` 建标签 ⚠ 未核实：「创建标签」和「通讯录管理概述」两处说法对不上（第 32 章）；就算能建，也只能管理自己建的标签 |
 | 本书怎样用 | 取 ID、所有写入、标签管理、异步导入 | 读成员详情、部门详情、标签成员姓名、异步导出 |
 
-依据：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)、[通讯录管理概述](https://developer.work.weixin.qq.com/document/path/90193)、[基本概念介绍](https://developer.work.weixin.qq.com/document/path/90665)，以及第 2、3、14、25、32、36 章（内容已转述）。⚠ 两个 Secret 在真实企业里的实际表现都没有实机验证，表中是按文档整理的。
+依据：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)、[通讯录管理概述](https://developer.work.weixin.qq.com/document/path/90193)、[基本概念介绍](https://developer.work.weixin.qq.com/document/path/90665)，以及第 2、3、4A、14、25、32、36 章（内容已转述）。怎样新建自建应用、取得 Secret，以及一个程序里同时用两个 token 的写法，见 [第 4A 章](ch04A-app-secret.md)。⚠ 两个 Secret 在真实企业里的实际表现都没有实机验证，表中是按文档整理的。
 
 一句话记住：**通讯录同步负责取 ID 和写，自建应用负责读详情。** 标签的管理和增删成员统一用通讯录同步；只有要读成员姓名的 `tag/get`（第 36 章）和 `export/taguser`（第 48 章）用自建应用。
 
