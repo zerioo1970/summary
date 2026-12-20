@@ -38,7 +38,7 @@
 | 通讯录同步的 Secret | 读成员账号和部门 ID；新增、修改、禁用、删除成员和部门；管理标签；异步导入 |
 | 自建应用的 Secret | 读成员详情、部门名称、标签成员姓名；导出成员、部门、标签成员 |
 
-第 2、3 章讲怎样取得这两个 Secret，第 3 章有每章用哪个 Secret 的对照表。另外，2022 年 6 月 20 日以后新建的自建应用读不到成员的手机号等敏感字段（第 14、27 章说明了怎样处理）。
+第 2 章讲两种 Secret 的区别，第 3 章讲怎样取得通讯录同步的 Secret（3.4 节有每章用哪个 Secret 的对照表），第 4A 章讲怎样创建自建应用并取得它的 Secret。另外，2022 年 6 月 20 日以后新建的自建应用读不到成员的手机号等敏感字段（第 14、27 章说明了怎样处理）。
 
 第 24 章的「查询活跃成员数」接口已经从现行官方文档里移除，该章开头有说明。
 
@@ -51,7 +51,7 @@
 
 ## 进度
 
-第 1–48 章和附录 A–C 全部写完（✅）。
+第 1–48 章、第 4A 章和附录 A–C 全部写完（✅）。
 
 ## 目录
 
@@ -63,6 +63,7 @@
 | 2 | [三个凭证：corpid、Secret、access_token](docs/ch02-three-credentials.md) | 三个凭证各是什么、谁发给谁、为什么不直接用 Secret 调接口 | ✅ |
 | 3 | [后台准备一：开启通讯录同步并取得 Secret](docs/ch03-contact-sync-secret.md) | 后台菜单路径；「API 编辑通讯录」和只读权限的区别 | ✅ |
 | 4 | [后台准备二：配置企业可信IP](docs/ch04-trusted-ip.md) | 为什么要配；怎样查电脑的公网 IP；不配时的 60020 报错 | ✅ |
+| 4A | [后台准备三：创建自建应用并取得 Secret](docs/ch04A-app-secret.md) | 新建应用、AgentId 和 Secret、可见范围、应用自己的可信 IP；一个程序同时用两个 token；用错 Secret 时的 48009、48002 | ✅ |
 | 5 | [第一次调用：取得 access_token](docs/ch05-first-access-token.md) | 在 VS 2026 建控制台项目，调 `gettoken` | ✅ |
 | 6 | [C# 发 GET 请求并读取 JSON](docs/ch06-get-json.md) | `GetFromJsonAsync` + `JsonNode` 按字段名取值 | ✅ |
 | 7 | [C# 发 POST 请求](docs/ch07-post-json.md) | `PostAsJsonAsync` + 匿名对象，以及扩展方法是什么 | ✅ |
