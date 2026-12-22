@@ -85,8 +85,8 @@ graph TB
 | [第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md) | ✅ |
 | [第 4 章 本地模拟企业微信](docs/第04章-本地模拟企业微信.md) | ✅ |
 | [第 5 章 后端取 access_token](docs/第05章-后端取access_token.md) | ✅ |
-| **第 6 章 用 code 换 userid** | 📝 |
-| 第 7 章 查部门名称 | 📝 |
+| [第 6 章 用 code 换 userid](docs/第06章-用code换userid.md) | ✅ |
+| **第 7 章 查部门名称** | 📝 |
 | 第 8 章 页面接入授权流程 | 📝 |
 | 第 9 章 发布网站 | 📝 |
 | 第 10 章 部署到 Windows Server + IIS | 📝 |
@@ -129,7 +129,7 @@ graph TB
 - `HttpClient` 只建一个；`GetFromJsonAsync<JsonNode>` 读返回，按 `errcode` 判断成败
 - 先连模拟企业微信，再连真实服务器看 40013 等真实报错
 
-**第 6 章 用 code 换 userid**（`docs/第06章-用code换userid.md`，实现环节 ④ ⑥ ⑦）
+**[第 6 章 用 code 换 userid](docs/第06章-用code换userid.md)**（实现环节 ④ ⑥ ⑦）
 - 新增 `GET /api/me?code=`：gettoken → `auth/getuserinfo` → 查库
 - userid 和 openid 两种返回；40029（刷新页面）、50001（域名不对）
 - 每一步写一行日志，在 VS 控制台看到流程走到哪里
