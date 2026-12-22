@@ -5,7 +5,7 @@
 > - 前端：React 19 + TypeScript（`strict` 开启，禁止 `any`）｜Vite（`react-ts` 模板）｜VS Code｜Node.js LTS（具体版本写第 3 章时实测后填入）
 > - 数据库：SQL Server，**SQL 登录**（用户名 + 密码），示例库 `HRDB`，表 `dbo.Employee`（沿用《企业微信添加成员教程》）
 > - 部署：Windows Server + IIS，网站和 SQL Server 装在同一台机器上
-> - 企业微信：自建应用｜OAuth2 网页授权（`snsapi_base` 静默授权）｜服务端 API `gettoken`、`auth/getuserinfo`
+> - 企业微信：自建应用｜OAuth2 网页授权（`snsapi_base` 静默授权）｜服务端 API `gettoken`、`auth/getuserinfo`、`user/get`、`department/get`
 >
 > 后端调用企业微信只用 .NET 自带的 `HttpClient`、`System.Text.Json`，不引入第三方 SDK。
 
@@ -15,7 +15,7 @@
 
 - 熟悉 C# 和 ADO.NET，能用 `SqlConnection` / `SqlCommand` / `SqlDataReader` 查 SQL Server。
 - 没写过 ASP.NET Core Minimal API，React 刚开始学。
-- 要做出这样一个东西：员工在手机企业微信里点开一个链接，页面自动认出"我是谁"，显示他在数据库里的**登录名、姓名、手机号**，不需要输入账号密码。
+- 要做出这样一个东西：员工在手机企业微信里点开一个链接，页面自动认出"我是谁"，显示他的**登录名、姓名、手机号**（来自你的数据库）和**部门名称**（来自企业微信通讯录，属于多个部门时全部显示，用顿号隔开），不需要输入账号密码。
 
 ## 整体架构
 
@@ -24,8 +24,9 @@ graph TB
     A["手机企业微信<br/>打开应用链接"] --> B["企业微信授权页<br/>静默跳回并带上 code"]
     B --> C["React 页面<br/>拿到 code 调 /api/me"]
     C --> D["Minimal API<br/>code 换 userid"]
-    D --> E["SQL Server<br/>按 LoginName 查员工"]
-    E --> F["页面显示<br/>登录名、姓名、手机号"]
+    D --> G["企业微信通讯录<br/>user/get + department/get 查部门名称"]
+    G --> E["SQL Server<br/>按 LoginName 查姓名、手机号"]
+    E --> F["页面显示<br/>登录名、姓名、手机号、部门"]
 ```
 
 React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS 站点、同一个域名**同时提供页面和接口。理由：不用处理跨域（CORS）；企业微信后台只需要配一个可信域名；服务器上只维护一个站点。
@@ -93,7 +94,10 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 - 动手：电脑浏览器打开页面，看到三项信息
 
 **第 4 章 接入企业微信身份**（`docs/第04章-接入企业微信身份.md`）
-- 后端新增 `GET /api/me?code=`：`gettoken` → `auth/getuserinfo` 拿 userid → 按 `LoginName` 查库
+- 后端新增 `GET /api/me?code=`：`gettoken` → `auth/getuserinfo` 拿 userid → `user/get` 拿部门 ID 数组 → 逐个 `department/get` 拿部门名称、用顿号连接 → 按 `LoginName` 查库拿姓名和手机号
+- 为什么部门名称每次都问企业微信、不建部门表：总是最新，不用写同步程序
+- 为什么手机号不从企业微信拿：2022-06-20 以后新建的自建应用，`user/get` 不返回手机号
+- 页面在第 3 章三项的基础上加上部门
 - 前端：地址栏没有 code 就跳到授权链接；有 code 就调 `/api/me`
 - 授权链接怎么拼：`redirect_uri` 为什么必须 URL 编码，`#wechat_redirect` 为什么不能少
 - 页面三种状态"加载中 / 成功 / 失败"用判别联合（discriminated union）类型表示
@@ -126,8 +130,8 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 **第 8 章 企业微信后台配置与手机实测**（`docs/第08章-企业微信后台配置与手机实测.md`）
 - 网页授权及 JS-SDK 可信域名：下载 `WW_verify_xxx.txt` 放到网站根目录完成校验
 - 企业可信IP：填服务器的公网出口 IP，不填会报 60020
-- 应用主页设为 `https://你的域名/`，设置可见范围
-- 手机企业微信 → 工作台 → 打开应用，看到自己的登录名、姓名、手机号
+- 应用主页设为 `https://你的域名/`，可见范围**按部门**设置（自建应用只能读可见范围内的成员和部门，只选个人可能读不到部门名称）
+- 手机企业微信 → 工作台 → 打开应用，看到自己的登录名、姓名、手机号和部门
 - 改坏一处试试：删掉可信域名、换一个不在 Employee 表里的员工，分别看到什么
 
 ### 附录
