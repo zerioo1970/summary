@@ -10,9 +10,9 @@
 
 | 看什么 | 为什么 | 常见的问题 | 相关章节 |
 |---|---|---|---|
-| ① 地址 | 地址错了，请求根本到不了接口 | 写成 `http://`（301）；接口名拼错（404 空正文）；`access_token=` 后面是空的（41001）；GET 的参数名大小写不对（86201） | [第 1 章](ch01-what-is-appchat.md)、[第 6 章](ch06-check-errcode.md)、[第 11 章](ch11-get-chat.md) |
-| ② 请求体 | 你以为发出去的，和真正发出去的可能不一样 | 字段名写成 `userList`（86204）、`addUserList`（返回 0 但没生效）；数组写成了字符串；`safe` 放错了层；中文被转成 `\uXXXX` | [第 5 章](ch05-post-json.md)、[第 13 章](ch13-add-members.md)、[第 26 章](ch26-send-file.md) |
-| ③ 返回原文 | HTTP 状态码说明请求有没有到接口，errcode 说明事情办没办成 | 只看了 HTTP 200 就以为成功；只打印了程序自己写的「失败」两个字，丢了 errmsg 里的 from ip | [第 6 章](ch06-check-errcode.md) |
+| ① 地址 | 地址错了，请求根本到不了接口 | 写成 `http://`（301）；接口名拼错（404 空正文）；`access_token=` 后面是空的（41001）；GET 的参数名大小写不对（86201） | [第 1 章](第01章-群聊会话是什么.md)、[第 6 章](第06章-判断接口有没有出错.md)、[第 11 章](第11章-查询一个群的信息.md) |
+| ② 请求体 | 你以为发出去的，和真正发出去的可能不一样 | 字段名写成 `userList`（86204）、`addUserList`（返回 0 但没生效）；数组写成了字符串；`safe` 放错了层；中文被转成 `\uXXXX` | [第 5 章](第05章-CSharp发POST请求并读取JSON.md)、[第 13 章](第13章-往群里加人.md)、[第 26 章](第26章-发文件和保密消息.md) |
+| ③ 返回原文 | HTTP 状态码说明请求有没有到接口，errcode 说明事情办没办成 | 只看了 HTTP 200 就以为成功；只打印了程序自己写的「失败」两个字，丢了 errmsg 里的 from ip | [第 6 章](第06章-判断接口有没有出错.md) |
 
 看的顺序：
 
@@ -25,7 +25,7 @@ graph TB
     D -- 是 --> F["接口办成了<br/>效果不对看附录 B 的<br/>返回 0 一类"]
 ```
 
-还要记住一条：**一个程序里第一个出错的地方才是真正的原因**。取 token 失败了没发现，后面的接口会报 41001，把你带偏（[第 6 章](ch06-check-errcode.md) 6.1 节）。所以每次调用后都检查 errcode，第一个错就停。
+还要记住一条：**一个程序里第一个出错的地方才是真正的原因**。取 token 失败了没发现，后面的接口会报 41001，把你带偏（[第 6 章](第06章-判断接口有没有出错.md) 6.1 节）。所以每次调用后都检查 errcode，第一个错就停。
 
 ## C.2 打印原始请求体和返回原文
 
@@ -33,11 +33,11 @@ graph TB
 
 | 写法 | 出处 | 作用 |
 |---|---|---|
-| 请求体先放进变量 `body`，用 `JsonSerializer.Serialize(body, json)` 打印，再用同一个 `body` 和 `json` 发送 | [第 5 章](ch05-post-json.md)练习 1、练习 2 | 打印出来的就是发出去的，字段名、中文都和实际请求一致 |
-| `ReadAsStringAsync()` 先读成字符串，再 `JsonNode.Parse` | [第 6 章](ch06-check-errcode.md) 6.1 节 | 地址错时正文为空，直接 `ReadFromJsonAsync` 会抛 `JsonException`；先读字符串能看到「空」这个事实 |
-| 打印 `(int)resp.StatusCode` | [第 6 章](ch06-check-errcode.md) 6.1 节 | 分清是「没到接口」还是「到了但出错」 |
+| 请求体先放进变量 `body`，用 `JsonSerializer.Serialize(body, json)` 打印，再用同一个 `body` 和 `json` 发送 | [第 5 章](第05章-CSharp发POST请求并读取JSON.md)练习 1、练习 2 | 打印出来的就是发出去的，字段名、中文都和实际请求一致 |
+| `ReadAsStringAsync()` 先读成字符串，再 `JsonNode.Parse` | [第 6 章](第06章-判断接口有没有出错.md) 6.1 节 | 地址错时正文为空，直接 `ReadFromJsonAsync` 会抛 `JsonException`；先读字符串能看到「空」这个事实 |
+| 打印 `(int)resp.StatusCode` | [第 6 章](第06章-判断接口有没有出错.md) 6.1 节 | 分清是「没到接口」还是「到了但出错」 |
 
-新建控制台项目 `AppCDemo`（建项目的步骤同 [第 4 章](ch04-access-token.md)），把 `Program.cs` 整个替换成：
+新建控制台项目 `AppCDemo`（建项目的步骤同 [第 4 章](第04章-第一次调用：取得access_token.md)），把 `Program.cs` 整个替换成：
 
 ```csharp
 // AppCDemo\Program.cs（附录 C：打印地址、请求体和返回原文）
@@ -132,11 +132,11 @@ HTTP 200，返回原文：{"errcode": 0, "errmsg": "ok"}
 | 上传文件（第 24 章） | multipart 请求体是二进制，不能用 `JsonSerializer` 打印。第 24 章第 2 步的写法是发之前打印各部分的头；或者连模拟接口，在模拟接口窗口里看收到的请求（C.5） |
 | 不想改代码 | 连模拟接口，模拟接口窗口里每个请求都会打印方法、地址和请求体（本书正文里的 `SHOWMOCK=1` 输出就是这些行） |
 
-打印时注意：**不要把 Secret 和完整的 access_token 写进日志**。token 2 小时有效，日志被别人看到就能用它调你的接口；Secret 泄露了要到后台重置（[第 2 章](ch02-app-and-visibility.md) 2.6 节、[第 31 章](ch31-scheduled-task.md)）；token 的有效期见 [第 4 章](ch04-access-token.md)。
+打印时注意：**不要把 Secret 和完整的 access_token 写进日志**。token 2 小时有效，日志被别人看到就能用它调你的接口；Secret 泄露了要到后台重置（[第 2 章](第02章-后台准备一：建自建应用并设置可见范围.md) 2.6 节、[第 31 章](第31章-用任务计划程序定时发送.md)）；token 的有效期见 [第 4 章](第04章-第一次调用：取得access_token.md)。
 
 ## C.3 errmsg 里的四段和官方错误码查询页
 
-真实服务器出错时，errmsg 后面跟着几段辅助信息（[第 6 章](ch06-check-errcode.md) 6.3 节）：
+真实服务器出错时，errmsg 后面跟着几段辅助信息（[第 6 章](第06章-判断接口有没有出错.md) 6.3 节）：
 
 ```
 invalid access_token, hint: [1797461616609661117595267], from ip: 3.93.4.231, more info at https://open.work.weixin.qq.com/devtool/query?e=40014
@@ -146,7 +146,7 @@ invalid access_token, hint: [1797461616609661117595267], from ip: 3.93.4.231, mo
 |---|---|
 | 错误说明 `invalid access_token` | 帮你猜大概原因。程序里不要用它判断，官方说 errmsg 可能调整 |
 | `hint: […]` | 这次请求的编号，每次都不一样。在开发者社区提问时附上 |
-| `from ip: …` | 企业微信看到的你的公网 IP。报 60020 时把它加进可信 IP（[第 3 章](ch03-trusted-ip.md)） |
+| `from ip: …` | 企业微信看到的你的公网 IP。报 60020 时把它加进可信 IP（[第 3 章](第03章-后台准备二：配置企业可信IP.md)） |
 | `more info at …?e=40014` | 官方错误码查询页，`e=` 后面就是错误码 |
 
 不是每个报错都有后三段：第 3 章用 43 位长的假 token 调接口，errmsg 只有 `invalid access_token`。
@@ -164,7 +164,7 @@ invalid access_token, hint: [1797461616609661117595267], from ip: 3.93.4.231, mo
 
 ## C.4 官方接口调试工具
 
-全局错误码页的左侧导航里列着「服务端 API 错误码查询工具」「服务端 API 频率解封工具」「服务端 API 调试工具」三个工具（2026-12 抓取页面时看到）。接口文档页的标题旁也有调试工具的入口（[第 6 章](ch06-check-errcode.md) 6.5 节）。
+全局错误码页的左侧导航里列着「服务端 API 错误码查询工具」「服务端 API 频率解封工具」「服务端 API 调试工具」三个工具（2026-12 抓取页面时看到）。接口文档页的标题旁也有调试工具的入口（[第 6 章](第06章-判断接口有没有出错.md) 6.5 节）。
 
 | 工具 | 能做什么（按名称和第 6 章的说明） | 什么时候用 |
 |---|---|---|
@@ -172,11 +172,11 @@ invalid access_token, hint: [1797461616609661117595267], from ip: 3.93.4.231, mo
 | 错误码查询工具 | 输入错误码看说明，就是 more info 链接打开的页面 | 和全局错误码页对照 |
 | 频率解封工具 | 名称是「频率解封」，具体能解封哪些限制 ⚠ 未核实 | 碰到 45009 又急着用时，先看它的说明 |
 
-⚠ 这三个工具都要用企业微信扫码登录，本书没有实机验证，界面、能填哪些参数、调用会不会真的建群发消息都以实际为准。用调试工具调 `appchat/create`、`appchat/send` 时要当它会真的执行：建的群接口不能解散（[第 18 章](ch18-retire-chat.md)），发的消息会真的发到群里。
+⚠ 这三个工具都要用企业微信扫码登录，本书没有实机验证，界面、能填哪些参数、调用会不会真的建群发消息都以实际为准。用调试工具调 `appchat/create`、`appchat/send` 时要当它会真的执行：建的群接口不能解散（[第 18 章](第18章-群用完了怎么办.md)），发的消息会真的发到群里。
 
 ## C.5 在自己电脑上运行本书的模拟接口
 
-本书的运行结果大多是在模拟接口上得到的。模拟接口是一个 Python 小程序，按官方文档的格式返回数据，示例企业「示例科技有限公司」的成员和三个群都在里面（数据见 [第 1 章](ch01-what-is-appchat.md) 和各章开头）。在自己电脑上运行它，你可以在没有真实企业的情况下照着书反复做、故意改坏，不会在企业里留下测试群。
+本书的运行结果大多是在模拟接口上得到的。模拟接口是一个 Python 小程序，按官方文档的格式返回数据，示例企业「示例科技有限公司」的成员和三个群都在里面（数据见 [第 1 章](第01章-群聊会话是什么.md) 和各章开头）。在自己电脑上运行它，你可以在没有真实企业的情况下照着书反复做、故意改坏，不会在企业里留下测试群。
 
 ![在自己电脑上跑模拟接口：两个窗口，一处地址](images/appendix-c-02-模拟接口怎样接到程序上.png)
 
@@ -244,14 +244,14 @@ PS D:\wecom-chat> Remove-Item Env:MOCK_NOT_ROOT
 | 开关 | 实现在 | 作用 | 正文哪一章用 |
 |---|---|---|---|
 | `MOCK_PORT` | `core.py` | 端口，默认 18080 | 全书（沙箱脚本设置） |
-| `MOCK_NOT_ROOT=1` | `h_50_appchat.py` | 模拟「可见范围不是根部门」：`appchat/create`、`update`、`get`、`send` 全部返回 48002；`gettoken`、`media/upload` 照常 | [第 2 章](ch02-app-and-visibility.md)、[第 6 章](ch06-check-errcode.md) |
-| `MOCK_BLOCK_IP=1` | `h_03_trusted_ip.py` | 模拟「IP 不在可信 IP 里」：`gettoken` 照常成功，其他要 token 的接口（包括 `media/upload`）返回 60020；token 本身不对时先报 40014 | [第 3 章](ch03-trusted-ip.md)、[第 6 章](ch06-check-errcode.md) |
-| `MOCK_RATE_LIMIT=N` | `core.py` | 除 `gettoken` 外，前 N 次调用正常，第 N+1 次起一直返回 45009，直到重启 | [第 12 章](ch12-list-all-chats.md)练习 2、[第 29 章](ch29-send-limits.md)、[第 30 章](ch30-notice-to-chats.md) |
-| `MOCK_RATE_WINDOW=秒` | `h_12_rate_window.py` | 和 `MOCK_RATE_LIMIT` 一起用：从窗口内第一次调用开始计时，过了这么多秒计数清零，又能调 N 次。用来演示「45009 以后等一会儿再试」 | [第 29 章](ch29-send-limits.md) |
+| `MOCK_NOT_ROOT=1` | `h_50_appchat.py` | 模拟「可见范围不是根部门」：`appchat/create`、`update`、`get`、`send` 全部返回 48002；`gettoken`、`media/upload` 照常 | [第 2 章](第02章-后台准备一：建自建应用并设置可见范围.md)、[第 6 章](第06章-判断接口有没有出错.md) |
+| `MOCK_BLOCK_IP=1` | `h_03_trusted_ip.py` | 模拟「IP 不在可信 IP 里」：`gettoken` 照常成功，其他要 token 的接口（包括 `media/upload`）返回 60020；token 本身不对时先报 40014 | [第 3 章](第03章-后台准备二：配置企业可信IP.md)、[第 6 章](第06章-判断接口有没有出错.md) |
+| `MOCK_RATE_LIMIT=N` | `core.py` | 除 `gettoken` 外，前 N 次调用正常，第 N+1 次起一直返回 45009，直到重启 | [第 12 章](第12章-组合：查询所有程序建的群.md)练习 2、[第 29 章](第29章-发送频率限制.md)、[第 30 章](第30章-从数据库读通知发到对应的群.md) |
+| `MOCK_RATE_WINDOW=秒` | `h_12_rate_window.py` | 和 `MOCK_RATE_LIMIT` 一起用：从窗口内第一次调用开始计时，过了这么多秒计数清零，又能调 N 次。用来演示「45009 以后等一会儿再试」 | [第 29 章](第29章-发送频率限制.md) |
 | `MOCK_TOKEN_TTL=秒` | `core.py` | access_token 的有效秒数，默认 7200。设成 3，过 3 秒再用这个 token 返回 42001 | 正文没有用，可以自己试 42001 |
 | `MOCK_DELAY=秒` | `core.py` | 每个请求（包括 `gettoken`）都先等这么多秒再返回，用来试超时 | 正文没有用 |
 | `MOCK_SLOW_FIRST=N`、`MOCK_SLOW_SECONDS=秒` | `h_11_slow_first.py` | 只有前 N 个请求慢（`gettoken` 也算一个），默认等 5 秒，后面的恢复正常。用来试「超时后重试一次就好了」 | 正文没有用 |
-| `MOCK_MEDIA_CHECK=1` | `h_27_media_check.py` | 上传时检查文件头：`type=voice` 要以 `#!AMR` 开头，`type=video` 第 5～8 字节要是 `ftyp`，不符合返回 40004；发图片、语音、视频、文件时，media_id 的上传 type 和 msgtype 不一致返回 40007 | [第 27 章](ch27-send-voice-video.md) |
+| `MOCK_MEDIA_CHECK=1` | `h_27_media_check.py` | 上传时检查文件头：`type=voice` 要以 `#!AMR` 开头，`type=video` 第 5～8 字节要是 `ftyp`，不符合返回 40004；发图片、语音、视频、文件时，media_id 的上传 type 和 msgtype 不一致返回 40007 | [第 27 章](第27章-发语音和视频.md) |
 | `MOCK_FAIL_USERS` | `core.py` | 只对 `user/get` 起作用，本书的模拟接口没有 `user/get`，设了没有效果 | 不用 |
 
 不用开关也有的固定行为（读代码并用 curl 实测）：
@@ -278,9 +278,9 @@ PS D:\wecom-chat> Remove-Item Env:MOCK_NOT_ROOT
 
 | 表 | 哪一章建的 | 存什么 |
 |---|---|---|
-| `dbo.WeComAppChat` | [第 9 章](ch09-save-chatid.md)（第 12、17、18、30 章接着用） | 程序建的群：ChatId、群名、群主、用途、建群时间、是否在用 |
-| `dbo.Notice` | [第 30 章](ch30-notice-to-chats.md) | 业务系统写入的通知：用途、类型、内容、状态（pending、sent、failed）、失败次数 |
-| `dbo.NoticeSendLog` | [第 30 章](ch30-notice-to-chats.md) | 每发一次写一行：ChatId、ErrCode、ErrMsg、时间。ErrCode 0 是成功，-1 是第 30 章约定的「没调到接口」 |
+| `dbo.WeComAppChat` | [第 9 章](第09章-把chatid存进SQLServer.md)（第 12、17、18、30 章接着用） | 程序建的群：ChatId、群名、群主、用途、建群时间、是否在用 |
+| `dbo.Notice` | [第 30 章](第30章-从数据库读通知发到对应的群.md) | 业务系统写入的通知：用途、类型、内容、状态（pending、sent、failed）、失败次数 |
+| `dbo.NoticeSendLog` | [第 30 章](第30章-从数据库读通知发到对应的群.md) | 每发一次写一行：ChatId、ErrCode、ErrMsg、时间。ErrCode 0 是成功，-1 是第 30 章约定的「没调到接口」 |
 
 下面的查询在 SSMS 里先选中 WeComDemo 库再执行，可以一段一段选中按 F5（⚠ SSMS 界面未实机验证）：
 
@@ -361,12 +361,12 @@ INSERT INTO dbo.WeComAppChat (ChatId, ChatName, OwnerId, Purpose) VALUES
 
 | 查询 | 看到什么说明有问题 | 怎么办 |
 |---|---|---|
-| ① | 想找的群不在表里 | chatid 只在建群时返回一次。表里没有又找不回来，只能重新建群（[第 9 章](ch09-save-chatid.md)） |
-| ② | 有结果：`proj-2027` 有横线；`proj2027` 的 Bytes 比 Chars 多 1，末尾有空格 | 横线的 chatid 建群时就会 86001，这一行多半是手工录错的；有空格的调接口会 86003，改成正确的值（[第 8 章](ch08-custom-chatid.md)、[第 11 章](ch11-get-chat.md)） |
-| ③ | 有结果 | 一个用途只留一个启用的群，其他的 `IsActive = 0`（[第 30 章](ch30-notice-to-chats.md)踩坑警告） |
-| ④ | `pending` 越积越多 | 定时任务是不是没在运行（[第 31 章](ch31-scheduled-task.md) 31.4 节） |
+| ① | 想找的群不在表里 | chatid 只在建群时返回一次。表里没有又找不回来，只能重新建群（[第 9 章](第09章-把chatid存进SQLServer.md)） |
+| ② | 有结果：`proj-2027` 有横线；`proj2027` 的 Bytes 比 Chars 多 1，末尾有空格 | 横线的 chatid 建群时就会 86001，这一行多半是手工录错的；有空格的调接口会 86003，改成正确的值（[第 8 章](第08章-自己指定群ID.md)、[第 11 章](第11章-查询一个群的信息.md)） |
+| ③ | 有结果 | 一个用途只留一个启用的群，其他的 `IsActive = 0`（[第 30 章](第30章-从数据库读通知发到对应的群.md)踩坑警告） |
+| ④ | `pending` 越积越多 | 定时任务是不是没在运行（[第 31 章](第31章-用任务计划程序定时发送.md) 31.4 节） |
 | ⑤ | `failed` 的通知 | 看最后一次的 ErrCode 和 ErrMsg，处理完把状态改回 `pending`、`RetryCount` 改回 0，下次运行会重发。改之前先确认它真的没发出去（第 30 章踩坑警告） |
-| ⑥ | 同一个 ErrCode 很多 | -1：查群表和网络；86008、86003：查群表里的 chatid；45009：发送太密（[第 29 章](ch29-send-limits.md)）。其他码查 [附录 B](appendix-b-errcodes.md) |
+| ⑥ | 同一个 ErrCode 很多 | -1：查群表和网络；86008、86003：查群表里的 chatid；45009：发送太密（[第 29 章](第29章-发送频率限制.md)）。其他码查 [附录 B](appendix-b-errcodes.md) |
 
 要核对「表里的群」和「企业微信里的群」是否一致，用第 12 章的程序逐个调 `appchat/get`；SQL 只能看到表里的数据。
 

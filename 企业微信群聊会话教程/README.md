@@ -76,57 +76,57 @@
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 1 | [群聊会话是什么](docs/ch01-what-is-appchat.md) | 应用建的群、手动拉的群、客户群、群机器人四者的区别；什么场景用群聊会话，什么场景该用「应用消息」或「群机器人」 | ✅ |
-| 2 | [后台准备一：建自建应用并设置可见范围](docs/ch02-app-and-visibility.md) | 建应用、取 AgentId 和 Secret；可见范围为什么必须是根部门，不是根部门时的报错 | ✅ |
-| 3 | [后台准备二：配置企业可信IP](docs/ch03-trusted-ip.md) | 为什么要配；怎样查电脑的公网 IP；不配时的 60020 报错 | ✅ |
-| 4 | [第一次调用：取得 access_token](docs/ch04-access-token.md) | 在 VS 2026 建控制台项目，调 `gettoken` | ✅ |
-| 5 | [C# 发 POST 请求并读取 JSON](docs/ch05-post-json.md) | `PostAsJsonAsync` + 匿名对象发请求，`JsonNode` 按字段名取返回值 | ✅ |
-| 6 | [判断接口有没有出错](docs/ch06-check-errcode.md) | HTTP 是 200 也可能出错；errcode 和 errmsg；怎样查错误码 | ✅ |
+| 1 | [群聊会话是什么](docs/第01章-群聊会话是什么.md) | 应用建的群、手动拉的群、客户群、群机器人四者的区别；什么场景用群聊会话，什么场景该用「应用消息」或「群机器人」 | ✅ |
+| 2 | [后台准备一：建自建应用并设置可见范围](docs/第02章-后台准备一：建自建应用并设置可见范围.md) | 建应用、取 AgentId 和 Secret；可见范围为什么必须是根部门，不是根部门时的报错 | ✅ |
+| 3 | [后台准备二：配置企业可信IP](docs/第03章-后台准备二：配置企业可信IP.md) | 为什么要配；怎样查电脑的公网 IP；不配时的 60020 报错 | ✅ |
+| 4 | [第一次调用：取得 access_token](docs/第04章-第一次调用：取得access_token.md) | 在 VS 2026 建控制台项目，调 `gettoken` | ✅ |
+| 5 | [C# 发 POST 请求并读取 JSON](docs/第05章-CSharp发POST请求并读取JSON.md) | `PostAsJsonAsync` + 匿名对象发请求，`JsonNode` 按字段名取返回值 | ✅ |
+| 6 | [判断接口有没有出错](docs/第06章-判断接口有没有出错.md) | HTTP 是 200 也可能出错；errcode 和 errmsg；怎样查错误码 | ✅ |
 
 ### 第二部分 建群和查群
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 7 | [创建一个群](docs/ch07-create-chat.md) | `appchat/create`：群名、群主、成员；不填 chatid 时系统自动生成 | ✅ |
-| 8 | [自己指定群 ID](docs/ch08-custom-chatid.md) | chatid 的字符规则（0-9a-zA-Z，≤32 个字符）；怎样定命名规则；重复时的报错 | ✅ |
-| 9 | [把 chatid 存进 SQL Server](docs/ch09-save-chatid.md) | 建表 `WeComAppChat`；建群成功后用 ADO.NET 立即写入；为什么一定要存 | ✅ |
-| 10 | [刚建的群看不到怎么办](docs/ch10-chat-not-shown.md) | 发一条消息让群出现在成员的会话列表里 | ✅ |
-| 11 | [查询一个群的信息](docs/ch11-get-chat.md) | `appchat/get`：群名、群主、成员列表、chat_type | ✅ |
-| 12 | [组合：查询所有程序建的群](docs/ch12-list-all-chats.md) | 从 `WeComAppChat` 表读出全部 chatid，逐个调 `appchat/get`，查不到的标记出来 | ✅ |
+| 7 | [创建一个群](docs/第07章-创建一个群.md) | `appchat/create`：群名、群主、成员；不填 chatid 时系统自动生成 | ✅ |
+| 8 | [自己指定群 ID](docs/第08章-自己指定群ID.md) | chatid 的字符规则（0-9a-zA-Z，≤32 个字符）；怎样定命名规则；重复时的报错 | ✅ |
+| 9 | [把 chatid 存进 SQL Server](docs/第09章-把chatid存进SQLServer.md) | 建表 `WeComAppChat`；建群成功后用 ADO.NET 立即写入；为什么一定要存 | ✅ |
+| 10 | [刚建的群看不到怎么办](docs/第10章-刚建的群看不到怎么办.md) | 发一条消息让群出现在成员的会话列表里 | ✅ |
+| 11 | [查询一个群的信息](docs/第11章-查询一个群的信息.md) | `appchat/get`：群名、群主、成员列表、chat_type | ✅ |
+| 12 | [组合：查询所有程序建的群](docs/第12章-组合：查询所有程序建的群.md) | 从 `WeComAppChat` 表读出全部 chatid，逐个调 `appchat/get`，查不到的标记出来 | ✅ |
 
 ### 第三部分 管理群成员
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 13 | [往群里加人](docs/ch13-add-members.md) | `appchat/update` 的 `add_user_list`；账号不存在、超过 2000 人时的报错 | ✅ |
-| 14 | [把人移出群](docs/ch14-remove-members.md) | `appchat/update` 的 `del_user_list`；离职员工怎样处理 | ✅ |
-| 15 | [修改群名](docs/ch15-rename-chat.md) | `appchat/update` 的 `name`；不传的字段不变 | ✅ |
-| 16 | [更换群主](docs/ch16-change-owner.md) | `appchat/update` 的 `owner`；要移出的人是群主时必须同时指定新群主 | ✅ |
-| 17 | [组合：按数据库名单同步群成员](docs/ch17-sync-members.md) | 例如项目成员表：算出要加的人和要移出的人，先列出名单确认，再一次 `update` 提交 | ✅ |
-| 18 | [群用完了怎么办](docs/ch18-retire-chat.md) | 接口不能解散群（写这章时再核对官方文档）；替代做法：改名「已停用」、移出成员、数据库标记停用 | ✅ |
+| 13 | [往群里加人](docs/第13章-往群里加人.md) | `appchat/update` 的 `add_user_list`；账号不存在、超过 2000 人时的报错 | ✅ |
+| 14 | [把人移出群](docs/第14章-把人移出群.md) | `appchat/update` 的 `del_user_list`；离职员工怎样处理 | ✅ |
+| 15 | [修改群名](docs/第15章-修改群名.md) | `appchat/update` 的 `name`；不传的字段不变 | ✅ |
+| 16 | [更换群主](docs/第16章-更换群主.md) | `appchat/update` 的 `owner`；要移出的人是群主时必须同时指定新群主 | ✅ |
+| 17 | [组合：按数据库名单同步群成员](docs/第17章-组合：按数据库名单同步群成员.md) | 例如项目成员表：算出要加的人和要移出的人，先列出名单确认，再一次 `update` 提交 | ✅ |
+| 18 | [群用完了怎么办](docs/第18章-群用完了怎么办.md) | 接口不能解散群（写这章时再核对官方文档）；替代做法：改名「已停用」、移出成员、数据库标记停用 | ✅ |
 
 ### 第四部分 往群里发消息
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 19 | [发文本消息](docs/ch19-send-text.md) | `appchat/send` 的 `text`；换行；2048 字节上限 | ✅ |
-| 20 | [在消息里 @ 某个人或所有人](docs/ch20-mention.md) | `mentioned_list`、`@all`；正文里的 `<@userid>` 写法 | ✅ |
-| 21 | [发 markdown 消息](docs/ch21-send-markdown.md) | 支持的语法子集：加粗、引用、颜色、链接；不支持的写法会怎样显示 | ✅ |
-| 22 | [发文本卡片](docs/ch22-send-textcard.md) | `textcard`：标题、描述、跳转链接、按钮文字；三种字体颜色 | ✅ |
-| 23 | [发图文消息](docs/ch23-send-news.md) | `news`：1 到 8 条图文、图片链接 | ✅ |
-| 24 | [上传文件取得 media_id](docs/ch24-upload-media.md) | `media/upload`（上传临时素材）：发图片、语音、视频、文件前必须先上传 | ✅ |
-| 25 | [发图片](docs/ch25-send-image.md) | `image` | ✅ |
-| 26 | [发文件和保密消息](docs/ch26-send-file.md) | `file`；`safe = 1` 保密消息支持哪些文件格式 | ✅ |
-| 27 | [发语音和视频](docs/ch27-send-voice-video.md) | `voice`、`video`；沿用第 24 章的上传流程，只讲不同的地方 | ✅ |
-| 28 | [发 mpnews 图文](docs/ch28-send-mpnews.md) | `mpnews`：内容存在企业微信里，和第 23 章 `news` 的区别 | ✅ |
-| 29 | [发送频率限制](docs/ch29-send-limits.md) | 2 万人次/分钟怎么算；成员收超 200 条/分钟时消息被丢弃却不报错，怎样避免 | ✅ |
+| 19 | [发文本消息](docs/第19章-发文本消息.md) | `appchat/send` 的 `text`；换行；2048 字节上限 | ✅ |
+| 20 | [在消息里 @ 某个人或所有人](docs/第20章-在消息里@某个人或所有人.md) | `mentioned_list`、`@all`；正文里的 `<@userid>` 写法 | ✅ |
+| 21 | [发 markdown 消息](docs/第21章-发markdown消息.md) | 支持的语法子集：加粗、引用、颜色、链接；不支持的写法会怎样显示 | ✅ |
+| 22 | [发文本卡片](docs/第22章-发文本卡片.md) | `textcard`：标题、描述、跳转链接、按钮文字；三种字体颜色 | ✅ |
+| 23 | [发图文消息](docs/第23章-发图文消息.md) | `news`：1 到 8 条图文、图片链接 | ✅ |
+| 24 | [上传文件取得 media_id](docs/第24章-上传文件取得media_id.md) | `media/upload`（上传临时素材）：发图片、语音、视频、文件前必须先上传 | ✅ |
+| 25 | [发图片](docs/第25章-发图片.md) | `image` | ✅ |
+| 26 | [发文件和保密消息](docs/第26章-发文件和保密消息.md) | `file`；`safe = 1` 保密消息支持哪些文件格式 | ✅ |
+| 27 | [发语音和视频](docs/第27章-发语音和视频.md) | `voice`、`video`；沿用第 24 章的上传流程，只讲不同的地方 | ✅ |
+| 28 | [发 mpnews 图文](docs/第28章-发mpnews图文.md) | `mpnews`：内容存在企业微信里，和第 23 章 `news` 的区别 | ✅ |
+| 29 | [发送频率限制](docs/第29章-发送频率限制.md) | 2 万人次/分钟怎么算；成员收超 200 条/分钟时消息被丢弃却不报错，怎样避免 | ✅ |
 
 ### 第五部分 综合实战
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 30 | [从数据库读通知发到对应的群](docs/ch30-notice-to-chats.md) | 通知表 → 找到对应 chatid → 发送 → 写发送记录表；发送失败的记录下次重发 | ✅ |
-| 31 | [用任务计划程序定时发送](docs/ch31-scheduled-task.md) | 发布控制台程序；Windows 任务计划程序每天定时运行；怎样看运行结果 | ✅ |
+| 30 | [从数据库读通知发到对应的群](docs/第30章-从数据库读通知发到对应的群.md) | 通知表 → 找到对应 chatid → 发送 → 写发送记录表；发送失败的记录下次重发 | ✅ |
+| 31 | [用任务计划程序定时发送](docs/第31章-用任务计划程序定时发送.md) | 发布控制台程序；Windows 任务计划程序每天定时运行；怎样看运行结果 | ✅ |
 
 ### 附录
 
@@ -142,7 +142,7 @@
 企业微信群聊会话教程/
 ├── README.md              # 本文件
 ├── docs/
-│   ├── chNN-<英文slug>.md  # 每章一个文件
+│   ├── 第NN章-<章标题>.md  # 每章一个文件，文件名和章标题一致
 │   └── images/            # 配图
 ├── code/
 │   └── chNN/              # 每章的完整项目：StepN-…（正文步骤）、AnswerN-…（练习答案）

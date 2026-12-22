@@ -25,8 +25,8 @@
 
 | 内容 | 位置 |
 |---|---|
-| 正文模板（写这个） | `tools/tpl/chNN-slug.md`，代码用 `{{code/chNN/目录/Program.cs}}` 注入 |
-| 渲染后的正文（不要手改） | `docs/chNN-slug.md`，运行 `python3 tools/render.py chNN-slug` 生成 |
+| 正文模板（写这个） | `tools/tpl/第NN章-中文标题.md`，代码用 `{{code/chNN/目录/Program.cs}}` 注入 |
+| 渲染后的正文（不要手改） | `docs/第NN章-中文标题.md`，运行 `python3 tools/render.py 第NN章-中文标题` 生成（文件名和正文 `# 第 N 章 标题` 一致：去掉空格，`C#` 写成 `CSharp`，不用 `/ \ : * ? " < > | #`） |
 | 代码 | `code/chNN/StepN-英文名/` 和 `code/chNN/AnswerN-英文名/`，项目名统一 `ChNNDemo` |
 | 配图源文件 | `tools/fig/src/chNN-MM-中文名.html`（样式用 `../common.css`） |
 | 配图 | `docs/images/chNN-MM-中文名.png`；生成：`cd tools/fig && HOME=/projects/sandbox/.tools/home node shot.mjs ../../docs/images chNN` |
@@ -38,17 +38,17 @@
 
 | 章 | slug | 章 | slug | 章 | slug |
 |---|---|---|---|---|---|
-| 1 | ch01-what-is-appchat | 12 | ch12-list-all-chats | 23 | ch23-send-news |
-| 2 | ch02-app-and-visibility | 13 | ch13-add-members | 24 | ch24-upload-media |
-| 3 | ch03-trusted-ip | 14 | ch14-remove-members | 25 | ch25-send-image |
-| 4 | ch04-access-token | 15 | ch15-rename-chat | 26 | ch26-send-file |
-| 5 | ch05-post-json | 16 | ch16-change-owner | 27 | ch27-send-voice-video |
-| 6 | ch06-check-errcode | 17 | ch17-sync-members | 28 | ch28-send-mpnews |
-| 7 | ch07-create-chat | 18 | ch18-retire-chat | 29 | ch29-send-limits |
-| 8 | ch08-custom-chatid | 19 | ch19-send-text | 30 | ch30-notice-to-chats |
-| 9 | ch09-save-chatid | 20 | ch20-mention | 31 | ch31-scheduled-task |
-| 10 | ch10-chat-not-shown | 21 | ch21-send-markdown | | |
-| 11 | ch11-get-chat | 22 | ch22-send-textcard | | |
+| 1 | 第01章-群聊会话是什么 | 12 | 第12章-组合：查询所有程序建的群 | 23 | 第23章-发图文消息 |
+| 2 | 第02章-后台准备一：建自建应用并设置可见范围 | 13 | 第13章-往群里加人 | 24 | 第24章-上传文件取得media_id |
+| 3 | 第03章-后台准备二：配置企业可信IP | 14 | 第14章-把人移出群 | 25 | 第25章-发图片 |
+| 4 | 第04章-第一次调用：取得access_token | 15 | 第15章-修改群名 | 26 | 第26章-发文件和保密消息 |
+| 5 | 第05章-CSharp发POST请求并读取JSON | 16 | 第16章-更换群主 | 27 | 第27章-发语音和视频 |
+| 6 | 第06章-判断接口有没有出错 | 17 | 第17章-组合：按数据库名单同步群成员 | 28 | 第28章-发mpnews图文 |
+| 7 | 第07章-创建一个群 | 18 | 第18章-群用完了怎么办 | 29 | 第29章-发送频率限制 |
+| 8 | 第08章-自己指定群ID | 19 | 第19章-发文本消息 | 30 | 第30章-从数据库读通知发到对应的群 |
+| 9 | 第09章-把chatid存进SQLServer | 20 | 第20章-在消息里@某个人或所有人 | 31 | 第31章-用任务计划程序定时发送 |
+| 10 | 第10章-刚建的群看不到怎么办 | 21 | 第21章-发markdown消息 | | |
+| 11 | 第11章-查询一个群的信息 | 22 | 第22章-发文本卡片 | | |
 
 附录：`appendix-a-api-list.md`、`appendix-b-errcodes.md`、`appendix-c-debugging.md`。
 
@@ -99,7 +99,7 @@ gettoken 91039、全局错误码 90313、频率限制 90312；创建群聊会话
 
 ## 7. 范本和代码骨架
 
-- 文字范本：本书第 1 章 `tools/tpl/ch01-what-is-appchat.md`（没有 C# 代码）。
+- 文字范本：本书第 1 章 `tools/tpl/第01章-群聊会话是什么.md`（没有 C# 代码）。
 - 带代码的章节范本：《企业微信通讯录管理教程》第 13 章，本机副本在 `/projects/sandbox/.tools/work/企业微信通讯录管理教程/tools/tpl/ch13-list-member-ids.md`（代码在同目录上两级的 `code/ch13/`）。结构、深度、语气照它来。
 - 第 4 章起，每个程序都用下面的骨架开头（第 4–6 章逐步讲出这几行，第 7 章起直接用，注释写「第 4 章讲过」）：
 
@@ -154,6 +154,6 @@ DBONLY=1 SQL="…" AFTER="…" tools/dbrun.sh       # 只执行脚本和查询
 - 每个子任务在自己的 git worktree（分支 `wt/gX`）上工作，用分配给你的 `PORT`，**每章一个提交，提交信息「第 N 章：标题」，不要 push**。
 - 只改分配给你的章节的模板、渲染结果、代码、配图源文件和 PNG，以及你新建的 `tools/mock/h_NN_*.py`。**不要改 README、详细目录、其他章节、`core.py`、`h_50_appchat.py`、`run.sh`**；发现模拟接口必须修改时，在报告里写清楚改什么、依据哪篇官方文档，由主编改。
 - 每章的小节、新概念、练习按 `详细目录.md` 写。核对官方文档后发现目录有出入（例如参数名、限制不同），按文档写，在报告里说明。
-- 章节之间的链接写成 `[第 N 章](chNN-slug.md)`，slug 见第 3 节。
-- 每章写完：`python3 tools/render.py chNN-slug`，确认没有残留 `{{`，代码都能编译运行，图片都存在。
+- 章节之间的链接写成 `[第 N 章](第NN章-中文标题.md)`，文件名见第 3 节。
+- 每章写完：`python3 tools/render.py 第NN章-中文标题`，确认没有残留 `{{`，代码都能编译运行，图片都存在。
 - 报告写：每章文件名和行数、实测了哪些（模拟/真实服务器）、标了未验证的地方、对目录的修改建议。
