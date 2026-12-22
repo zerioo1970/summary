@@ -88,8 +88,8 @@ graph TB
 | [第 6 章 用 code 换 userid](docs/第06章-用code换userid.md) | ✅ |
 | [第 7 章 查部门名称](docs/第07章-查部门名称.md) | ✅ |
 | [第 8 章 页面接入授权流程](docs/第08章-页面接入授权流程.md) | ✅ |
-| **第 9 章 发布网站** | 📝 |
-| 第 10 章 部署到 Windows Server + IIS | 📝 |
+| [第 9 章 发布网站](docs/第09章-发布网站.md) | ✅ |
+| **第 10 章 部署到 Windows Server + IIS** | 📝 |
 | 第 11 章 域名、备案和 HTTPS 证书 | 📝 |
 | 第 12 章 企业微信后台配置与手机实测 | 📝 |
 | 附录 A 故障排查表 | 📝 |
@@ -146,7 +146,7 @@ graph TB
 
 ### 第三部分 部署
 
-**第 9 章 发布网站**（`docs/第09章-发布网站.md`）
+**[第 9 章 发布网站](docs/第09章-发布网站.md)**
 - `appsettings.Production.json`：真实 CorpID、Secret、接口地址、连接串
 - 开发环境和生产环境的区别（`ASPNETCORE_ENVIRONMENT`）
 - VS 2026「发布 → 文件夹」，看懂发布包里的每个文件
@@ -199,4 +199,5 @@ graph TB
 | `code/chNN/WeComLogin/` | 第 NN 章结束时网站项目的完整代码 |
 | `code/chNN/answers/` | 第 NN 章练习的参考答案 |
 | `code/WeComMock/` | 模拟企业微信（第 4 章） |
+| `code/ch09/server/` | 服务器上用的 `appsettings.Production.json` 样板（第 9 章） |
 | `tools/` | 沙箱实测工具，读者不需要 |
