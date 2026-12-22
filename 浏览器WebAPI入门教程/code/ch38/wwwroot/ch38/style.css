@@ -1,0 +1,12 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch38\style.css */
+body { font-family: sans-serif; margin: 16px 24px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+table { border-collapse: collapse; margin-top: 8px; min-width: 520px; }
+th, td { border: 1px solid #ccc; padding: 4px 10px; }
+th { background: #f3f5f8; }
+.num { text-align: right; }
+.status { color: #555; }
+.error { color: #c00; }
+/* 加载中：表格变淡，让用户知道当前显示的是旧数据 */
+table.loading { opacity: 0.4; }
+td.empty { text-align: center; color: #888; }

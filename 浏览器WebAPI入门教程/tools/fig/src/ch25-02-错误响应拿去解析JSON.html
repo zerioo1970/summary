@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>不检查 response.ok：错误响应被拿去 json()，报出的错和真正原因无关</h3>
+<div class="row" style="gap:10px">
+ <div class="box gray" style="flex:1"><div class="title">404 找不到</div><div class="small">响应体：<b>空的</b></div><div class="arrow" style="font-size:15px">↓ response.json()</div><div class="small" style="color:#d93025">Unexpected end of JSON input<br>（JSON 意外结束）</div></div>
+ <div class="box gray" style="flex:1"><div class="title">500 服务器出错</div><div class="small">响应体：System.Invalid…<br>第一个字符是 <b>S</b></div><div class="arrow" style="font-size:15px">↓ response.json()</div><div class="small" style="color:#d93025">Unexpected token 'S', "System.Inv"... is not valid JSON</div></div>
+ <div class="box gray" style="flex:1"><div class="title">地址错，拿到 HTML 页面</div><div class="small">响应体：&lt;!-- … 或 &lt;!DOCTYPE …<br>第一个字符是 <b>&lt;</b></div><div class="arrow" style="font-size:15px">↓ response.json()</div><div class="small" style="color:#d93025">Unexpected token '&lt;', … is not valid JSON</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="box green" style="flex:1"><div class="title">先判断 response.ok，再 json()</div><div class="small">不 ok 就自己 throw「请求失败，状态码 404」，错误信息就是真正的原因</div></div>
+ <div class="box blue" style="flex:1"><div class="title">看到这几种 JSON 报错时</div><div class="small">先去 Network 面板看这个请求的状态码和 Response，十有八九是请求本身失败了</div></div>
+</div>
+<div class="note">三条报错都是实测（第三条中间的内容省略了）。json() 只管把文字按 JSON 解析，它不知道也不关心状态码。</div>
+</body></html>

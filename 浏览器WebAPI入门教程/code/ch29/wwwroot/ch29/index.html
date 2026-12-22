@@ -1,0 +1,20 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch29\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 29 章 取消请求和超时</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>取消请求和超时</h1>
+  <p>
+    <button data-keyword="探" data-delay="1500">查「探」（慢，1.5 秒）</button>
+    <button data-keyword="探头 D" data-delay="300">查「探头 D」（快，0.3 秒）</button>
+    <button data-keyword="主机" data-delay="5000">查「主机」（很慢，5 秒）</button>
+    <button id="cancel">取消</button>
+  </p>
+  <p id="status"></p>
+  <ul id="list"></ul>
+</body>
+</html>

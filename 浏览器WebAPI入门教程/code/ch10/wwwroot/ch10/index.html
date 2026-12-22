@@ -1,0 +1,27 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch10\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 10 章 创建和删除元素</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>报价明细</h1>
+
+  <p>
+    名称：<input id="name" value="探头 A">
+    单价：<input id="price" type="number" value="3800">
+    <button id="add">添加一行</button>
+    <button id="clear">清空</button>
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>名称</th><th>单价</th><th>操作</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>loadJson：不管存的是什么，最后都得到一个字段齐全的对象</h3>
+<div class="row">
+ <div class="col" style="flex:1.1">
+  <div class="box"><div class="title">getItem(key) 拿到的文字</div></div>
+  <div class="box gray"><div class="small">null（没存过）→ 直接用默认值</div></div>
+  <div class="box gray"><div class="small">{keyword:探头（不是合法 JSON）→ parse 抛错 → catch → 默认值</div></div>
+  <div class="box gray"><div class="small">123、null（不是对象）→ 判断类型 → 默认值</div></div>
+  <div class="box gray"><div class="small">{"keyword":"主机"}（旧版本，缺字段）→ 和默认值合并</div></div>
+  <div class="box gray"><div class="small">{"keyword":"探头",…,"onlyCheap":true}（正常）→ 和默认值合并</div></div>
+ </div>
+ <div class="col" style="flex:1">
+  <div class="box blue"><div class="title">合并：{ ...defaults, ...saved }</div>
+   <div class="mono">defaults  keyword:''     onlyCheap:false
+saved     keyword:'主机'
+──────────────────────────────
+结果      keyword:'主机' onlyCheap:false</div>
+   <div class="small" style="margin-top:6px">先放默认值，再用存的值覆盖同名字段。<br>存的值里没有的字段，留下默认值</div></div>
+  <div class="box red"><div class="title">顺序写反：{ ...saved, ...defaults }</div><div class="small">默认值覆盖了存的值，keyword 又变回 ''，等于没存</div></div>
+  <div class="box green"><div class="small">实测这几种情况页面都照常显示，不报错</div></div>
+ </div>
+</div>
+</body></html>

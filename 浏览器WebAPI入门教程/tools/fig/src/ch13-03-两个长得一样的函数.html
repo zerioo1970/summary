@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>removeEventListener 按「是不是同一个函数」来找，不看写法是否一样</h3>
+<div class="row">
+ <div class="box red" style="flex:1"><div class="title">取消不掉：每次写 () =&gt; {...} 都新建一个函数</div>
+  <div class="mono">addEventListener(   'click', () =&gt; { d++; })  ①
+removeEventListener('click', () =&gt; { d++; })  ②</div>
+  <div class="small" style="margin-top:6px">按钮上登记的是 ①，要取消的是 ②。<br>浏览器找不到 ②，什么也不做，不报错。<br>实测点击后 d = 1</div></div>
+ <div class="box green" style="flex:1"><div class="title">取消得掉：先放进变量，两处用同一个</div>
+  <div class="mono">function countClick() { ... }         函数 ①
+addEventListener(   'click', countClick) ①
+removeEventListener('click', countClick) ①</div>
+  <div class="small" style="margin-top:6px">登记和取消的是同一个 ①，取消成功。<br>本章「停止计数」按钮就是这样写的</div></div>
+</div>
+<div class="note">反过来，同一个函数登记两次，浏览器只算一次（实测点一次只运行 1 次）。只想运行一次的监听，直接用 { once: true }，不用自己取消。</div>
+</body></html>

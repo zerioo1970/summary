@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>多页面网站和单页应用的区别</h3>
+<div class="row">
+ <div class="box gray" style="flex:1"><div class="title">多页面：点链接</div><div class="mono">浏览器请求 /ch35/detail.html
+→ 服务器返回整个 HTML
+→ 重新下载 js、css
+→ 重新建 DOM，JS 变量全部重来</div></div>
+ <div class="box blue" style="flex:1"><div class="title">单页应用：点 data-link 链接</div><div class="mono">preventDefault 阻止跳转
+→ pushState 改地址栏（不发请求）
+→ render() 读 location.pathname
+→ 只请求需要的数据 /api/products/2
+→ 替换 main 里的内容</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="box orange" style="flex:1"><div class="title">按后退 / 前进</div><div class="small">浏览器把地址改回去，触发 popstate，render() 按新地址重画</div></div>
+ <div class="box red" style="flex:1"><div class="title">按 F5 刷新 /ch36/products/2</div><div class="small">浏览器真的去请求这个地址。服务器上没有这个文件 → 404。<br>所以后端要用 MapFallbackToFile 返回 index.html，再由 JS 渲染。</div></div>
+</div>
+</body></html>

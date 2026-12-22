@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.code { font-family: "Noto Sans SC", monospace; font-size: 13.5px; background:#fff; border:1px solid #ddd; border-radius:6px; padding:6px 10px; line-height:1.8; white-space: pre; }
+.root { background:#fef3e2; } .err { background:#fce8e6; }</style></head><body>
+<h3>null 是在「找」的时候产生的，报错却出现在「用」的时候</h3>
+<div class="col">
+ <div class="col">
+  <div class="box red"><div class="title">直接用 querySelector</div>
+   <div class="code"><span class="root">const btn = document.querySelector('#button'); ← 根源：拼错了，得到 null</span>
+const price = 3800;
+……中间还有很多行……
+<span class="err">btn.addEventListener('click', ...);           ← 报错在这一行</span></div>
+   <div class="small" style="margin-top:6px">Console：TypeError: Cannot read properties of null<br>(reading 'addEventListener')<br>只告诉你「btn 是 null」，要自己往上找为什么</div>
+  </div>
+ </div>
+ <div class="col" style="flex:1">
+  <div class="box green"><div class="title">用 mustFind</div>
+   <div class="code"><span class="err">const btn = mustFind('#button');  ← 在这里就停下</span>
+const price = 3800;   （不再运行）
+……
+btn.addEventListener('click', ...); （不再运行）</div>
+   <div class="small" style="margin-top:6px">Console：Error: 页面上找不到元素：#button<br>报错的位置就是根源，信息里直接写着选择器</div>
+  </div>
+ </div>
+</div>
+<div class="note">两种报错都已实测。排查第一种时：从报错行找出是哪个变量为 null → 往上找它的 querySelector → 在 Console 里试这个选择器 → 去 Elements 面板对照真实的 id 和 class。</div>
+</body></html>
