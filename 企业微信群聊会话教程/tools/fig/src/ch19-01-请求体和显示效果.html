@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: flex-start; }
+.json { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.9; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; width: 430px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; }
+.n { display: inline-block; width: 21px; height: 21px; border-radius: 11px; color: #fff; text-align: center; font-size: 13px; line-height: 21px; font-family: "Noto Sans SC", sans-serif; margin-right: 4px; }
+.n1 { background: #2563eb; } .n2 { background: #d97706; } .n3 { background: #059669; } .n4 { background: #7c3aed; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; background: #ededed; overflow: hidden; }
+.bar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px 10px; }
+.msgs { padding: 12px 10px 16px; min-height: 250px; }
+.time { text-align: center; font-size: 12px; color: #9ca3af; margin: 4px 0 10px; }
+.msg { display: flex; gap: 8px; margin-bottom: 12px; }
+.av { width: 36px; height: 36px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; text-align: center; line-height: 36px; flex: none; }
+.av.p { background: #94a3b8; }
+.who { font-size: 12px; color: #6b7280; margin-bottom: 3px; }
+.bub { background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 14px; line-height: 1.55; max-width: 210px; }
+.legend { margin-top: 14px; font-size: 14.5px; line-height: 1.9; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">请求体里的字段，对应群里的什么</div>
+  <div class="lane">
+    <div>
+      <div class="json">
+        {<br/>
+        &nbsp;&nbsp;<span class="n n1">1</span><span class="k">"chatid"</span>: <span class="s">"proj2026"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n2">2</span><span class="k">"msgtype"</span>: <span class="s">"text"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n3">3</span><span class="k">"text"</span>: {<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"content"</span>: <span class="s">"周五下午 3 点在 3 楼<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;会议室开项目例会，请准时参加。"</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+        }<br/>
+        <span style="color:#94a3b8">地址里的 access_token</span> <span class="n n4">4</span>
+      </div>
+      <div class="legend">
+        <span class="n n1">1</span>发到哪个群：只能是本应用建的群<br/>
+        <span class="n n2">2</span>哪种消息：决定下面要放哪个字段<br/>
+        <span class="n n3">3</span>和 msgtype 同名的字段，装这种消息的内容<br/>
+        <span class="n n4">4</span>用哪个应用的凭证，消息就以哪个应用的名义发
+      </div>
+    </div>
+    <div class="phone">
+      <div class="bar"><span class="n n1">1</span>2026年超声项目群(3)</div>
+      <div class="msgs">
+        <div class="time">15:02</div>
+        <div class="msg"><div class="av p">张三</div><div><div class="who">张三</div><div class="bub">项目资料已经上传了</div></div></div>
+        <div class="msg"><div class="av">群通</div><div><div class="who"><span class="n n4">4</span>群通知助手</div><div class="bub"><span class="n n3">3</span>周五下午 3 点在 3 楼会议室开项目例会，请准时参加。</div></div></div>
+        <div style="font-size:12.5px;color:#6b7280;margin-top:8px"><span class="n n2">2</span>text 显示成一个普通的文字气泡</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。应用的头像和名字是第 2 章建应用时设置的。</div>
+</div>
+</body></html>

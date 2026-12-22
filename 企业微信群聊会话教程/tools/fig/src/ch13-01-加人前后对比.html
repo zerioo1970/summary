@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 6px; line-height: 1.6; white-space: pre; }
+.mid { width: 262px; }
+.person { white-space: nowrap; font-size: 14px; }
+.row { gap: 12px; }
+.side { width: 178px; }
+.side .box { min-height: 170px; }
+.big { font-size: 28px; color: #64748b; align-self: center; }
+.owner { font-size: 12px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+.cnt { font-size: 14px; color: #4b5563; margin-top: 10px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">往群里加人：proj2026 加入赵六</div>
+  <div class="row">
+    <div class="side">
+      <div class="box">
+        <h3>加人前</h3>
+        <div class="person">张三 zhangsan<span class="owner">群主</span></div><br/>
+        <div class="person">李四 lisi</div><br/>
+        <div class="person">王五 wangwu</div>
+        <div class="cnt">共 3 人</div>
+      </div>
+    </div>
+    <div class="big">→</div>
+    <div class="mid">
+      <div class="box req">
+        <h3>POST appchat/update</h3>
+        <div class="k">{
+  "chatid": "proj2026",
+  "add_user_list":["zhaoliu"]
+}</div>
+        <div style="font-size:13.5px;margin-top:8px">没写 name、owner、del_user_list，<br/>这三项保持原样</div>
+      </div>
+    </div>
+    <div class="big">→</div>
+    <div class="side">
+      <div class="box resp">
+        <h3>加人后</h3>
+        <div class="person">张三 zhangsan<span class="owner">群主</span></div><br/>
+        <div class="person">李四 lisi</div><br/>
+        <div class="person">王五 wangwu</div><br/>
+        <div class="person a">赵六 zhaoliu</div>
+        <div class="cnt">共 4 人</div>
+      </div>
+    </div>
+  </div>
+  <div class="box warn" style="margin-top:16px">
+    <h3>返回里只有 {"errcode":0,"errmsg":"ok"}</h3>
+    <div style="font-size:14.5px">返回不带成员名单。想确认群里现在有谁，要再调一次 appchat/get（第 11 章）。</div>
+  </div>
+</div>
+</body></html>

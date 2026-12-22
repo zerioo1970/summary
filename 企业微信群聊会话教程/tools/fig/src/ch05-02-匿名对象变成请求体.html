@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; line-height: 1.7; }
+.p1 { background: #fde68a; } .p2 { background: #bfdbfe; } .p3 { background: #bbf7d0; }
+table.rec td { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">匿名对象的每个属性，变成 JSON 的一个字段</div>
+  <div class="box req">
+    <h3>C# 代码：匿名对象</h3>
+    <div class="code">new<br/>{<br/>&nbsp;&nbsp;&nbsp;&nbsp;<span class="p1">name</span> = "2026年超声项目群",<br/>&nbsp;&nbsp;&nbsp;&nbsp;<span class="p2">owner</span> = "zhangsan",<br/>&nbsp;&nbsp;&nbsp;&nbsp;<span class="p3">userlist</span> = new[] { "zhangsan", "lisi", "wangwu" },<br/>}</div>
+  </div>
+  <div class="arrow">↓ <span style="font-size:15px">PostAsJsonAsync 用 Web 设置序列化（JsonSerializerOptions.Web）</span></div>
+  <div class="box resp">
+    <h3>请求体：JSON 文本</h3>
+    <div class="code">{"<span class="p1">name</span>":"2026年超声项目群","<span class="p2">owner</span>":"zhangsan","<span class="p3">userlist</span>":["zhangsan","lisi","wangwu"]}</div>
+    <div style="font-size:13px;color:#475569;margin-top:4px">中文实际发出去是 \uXXXX 的形式，5.4 节讲</div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>C# 里</th><th>JSON 里</th></tr>
+    <tr><td>属性名 <span class="mono">userlist</span></td><td>字段名 <span class="mono">"userlist"</span>，原样</td></tr>
+    <tr><td>属性名首字母大写 <span class="mono">UserList</span></td><td>首字母变小写 <span class="mono">"userList"</span>，和文档的 userlist 对不上</td></tr>
+    <tr><td><span class="mono">string</span>、<span class="mono">int</span>、<span class="mono">bool</span></td><td>带引号的字符串、数字、true / false</td></tr>
+    <tr><td><span class="mono">new[] { … }</span> 数组</td><td>JSON 数组 [ … ]</td></tr>
+  </table>
+</div>
+</body></html>

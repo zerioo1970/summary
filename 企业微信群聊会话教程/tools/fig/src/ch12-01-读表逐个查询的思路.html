@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow .box { width: 190px; font-size: 14px; line-height: 1.6; }
+.flow .box h3 { font-size: 15.5px; }
+.ar { width: 28px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #64748b; }
+.where { font-size: 13px; color: #4b5563; margin-top: 6px; }
+.loop { border: 2px dashed #2563eb; border-radius: 12px; padding: 10px; display: flex; gap: 0; align-items: stretch; position: relative; }
+.loop .lbl { position: absolute; top: -12px; left: 14px; background: #fff; padding: 0 6px; font-size: 13.5px; color: #2563eb; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">查询所有程序建的群：读表，逐个查，比对</div>
+  <div class="sub">企业微信没有「列出全部群」的接口，名单只能从自己的表里来。</div>
+  <div class="flow">
+    <div class="box req"><h3>① 读表</h3><span style="font-family:DejaVu Sans Mono,monospace;font-size:12.5px;line-height:1.7">SELECT ChatId…<br/>FROM WeComAppChat<br/>WHERE IsActive = 1</span><div class="where">读进 List，关掉连接</div></div>
+    <div class="ar">→</div>
+    <div class="loop"><span class="lbl">每个群做一遍</span>
+      <div class="box resp"><h3>② appchat/get</h3>按 chatid 查现在的群名、群主、成员<div class="where">errcode 不是 0：记下来，continue</div></div>
+      <div class="ar">→</div>
+      <div class="box warn"><h3>③ 比对</h3>企业微信的群名、群主和库里的一样吗<div class="where">不一样：记进「要更新」</div></div>
+    </div>
+    <div class="ar">→</div>
+    <div class="box req"><h3>④ 输出和写回</h3>屏幕上的清单；<br/>查不到的群；<br/>UPDATE 不一致的行<div class="where">第 3 步</div></div>
+  </div>
+  <div class="note">以企业微信为准：群名、群主都可能被人在手机上改过，表里的只是上次记下的样子。</div>
+</div>
+</body></html>

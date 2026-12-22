@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.ui { border: 2px solid #cbd5e1; border-radius: 8px; background: #f1f5f9; font-size: 14px; display: flex; }
+.nav { width: 150px; background: #1e293b; color: #cbd5e1; border-radius: 6px 0 0 6px; padding: 12px 0; }
+.nav div { padding: 7px 16px; }
+.nav .on { background: #2563eb; color: #fff; }
+.main { flex: 1; padding: 14px 16px; }
+.tabs span { display: inline-block; padding: 3px 12px; margin-right: 6px; border-radius: 4px; color: #475569; }
+.tabs .on { background: #fff; color: #1f2937; font-weight: 700; }
+.apps { display: flex; gap: 10px; margin-top: 10px; }
+.app { width: 92px; height: 78px; background: #fff; border-radius: 6px; text-align: center; padding-top: 12px; color: #94a3b8; font-size: 13px; }
+.app.add { border: 2px dashed #2563eb; color: #2563eb; }
+.form { background: #fff; border-radius: 6px; padding: 12px 16px; margin-top: 12px; }
+.f { display: flex; align-items: center; padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+.f .l { width: 92px; color: #475569; }
+.inp { flex: 1; border: 1px solid #94a3b8; border-radius: 4px; padding: 3px 8px; }
+.logo { width: 40px; height: 40px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.btn { display: inline-block; border-radius: 4px; padding: 3px 16px; background: #2563eb; color: #fff; }
+.mark { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #dc2626; color: #fff; text-align: center; line-height: 22px; font-weight: 700; font-size: 13px; margin-right: 6px; flex: none; }
+.stamp { float: right; border: 2px solid #d97706; color: #d97706; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">在管理后台建自建应用 <span class="stamp">示意图，不是截图</span></div>
+  <div class="ui">
+    <div class="nav">
+      <div>首页</div><div>通讯录</div><div class="on"><span class="mark">1</span>应用管理</div><div>客户与上下游</div><div>管理工具</div><div>我的企业</div>
+    </div>
+    <div class="main">
+      <div class="tabs"><span class="on">应用</span><span>小程序</span></div>
+      <div style="margin-top:10px;color:#475569"><span class="mark">2</span>自建</div>
+      <div class="apps">
+        <div class="app">已有应用</div>
+        <div class="app add"><span class="mark">3</span><br/>创建应用</div>
+      </div>
+      <div class="form">
+        <div class="f"><span class="l"><span class="mark">4</span>应用 logo</span><div class="logo">群通知</div><span style="margin-left:10px;color:#64748b">上传一张方形图片</span></div>
+        <div class="f"><span class="l">应用名称</span><span class="inp">群通知助手</span></div>
+        <div class="f"><span class="l">应用介绍</span><span class="inp" style="color:#94a3b8">程序建群、往群里发通知（选填）</span></div>
+        <div class="f"><span class="l"><span class="mark">5</span>可见范围</span><span class="inp">示例科技有限公司</span></div>
+        <div style="text-align:right;margin-top:10px"><span class="btn"><span class="mark" style="background:#fff;color:#2563eb">6</span>创建应用</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">① 应用管理 → ② 自建 → ③ 创建应用 → ④ 上传 logo、填名称 → ⑤ 可见范围选公司名（根部门）→ ⑥ 创建<br/>示意图，按官方文档和开发者社区的描述绘制，实际界面以企业微信为准。</div>
+</div>
+</body></html>

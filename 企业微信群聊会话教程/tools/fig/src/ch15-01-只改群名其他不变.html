@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 6px; line-height: 1.6; white-space: pre; }
+table.rec td:first-child { width: 90px; }
+.same { color: #059669; font-weight: 700; white-space: nowrap; }
+.chg { color: #b45309; font-weight: 700; white-space: nowrap; }
+</style></head><body>
+<div class="fig">
+  <div class="title">只传 name：群名变了，群主和成员不动</div>
+  <div class="box req">
+    <h3>请求体只有两个字段</h3>
+    <div class="k">{ "chatid": "proj2026", "name": "2026年超声项目群（二期）" }</div>
+  </div>
+  <div class="arrow">↓</div>
+  <table class="rec">
+    <tr><th>项目</th><th>改名前</th><th>改名后</th><th>变没变</th></tr>
+    <tr class="hl"><td>群名</td><td>2026年超声项目群</td><td>2026年超声项目群（二期）</td><td class="chg">改了</td></tr>
+    <tr><td>群主</td><td class="mono">zhangsan</td><td class="mono">zhangsan</td><td class="same">没变</td></tr>
+    <tr><td>成员</td><td class="mono">zhangsan, lisi, wangwu</td><td class="mono">zhangsan, lisi, wangwu</td><td class="same">没变</td></tr>
+    <tr><td>chatid</td><td class="mono">proj2026</td><td class="mono">proj2026</td><td class="same">永远不变</td></tr>
+  </table>
+  <div class="note">chatid 是「找哪个群」的条件，不是要改的值。群改了名，chatid 还是原来那个，数据库里按 chatid 找到这一行改 ChatName 就行。</div>
+</div>
+</body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.box { font-size: 14px; line-height: 1.75; }
+.path { font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 6px; }
+.big { font-size: 16px; font-weight: 700; margin-top: 6px; }
+.ok { color: #059669; } .no { color: #dc2626; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #1f2937; color: #f9fafb; padding: 8px 12px; border-radius: 6px; margin-bottom: 14px; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">相对路径在哪里找文件，取决于「当前目录」</div>
+  <div class="code">File.ReadAllText("appsettings.json")　　// 当前目录 + appsettings.json</div>
+  <div class="row">
+    <div class="col box resp">
+      <h3>设了「起始于」</h3>
+      当前目录：<br/><span class="path">D:\wecom-chat\publish\Ch31Demo</span><br/>
+      找的文件：<br/><span class="path">D:\wecom-chat\publish\Ch31Demo\appsettings.json</span>
+      <div class="big ok">√ 找到，正常运行</div>
+    </div>
+    <div class="col box warn">
+      <h3>没设「起始于」</h3>
+      当前目录：任务计划程序给的默认值<br/><span class="path">C:\Windows\System32</span><br/>
+      找的文件：<br/><span class="path">C:\Windows\System32\appsettings.json</span>
+      <div class="big no">× FileNotFoundException</div>
+      日志也写不进 System32，什么都看不到
+    </div>
+  </div>
+  <div class="box" style="margin-top:16px">
+    <b>两种改法，做一种就行：</b><br/>
+    ① 在任务的「操作」里填「起始于」= exe 所在的文件夹（第 1 步的做法）<br/>
+    ② 代码里按 exe 所在的文件夹找：<span class="path">Path.Combine(AppContext.BaseDirectory, "appsettings.json")</span>（练习 2 的做法）
+  </div>
+  <div class="note">在资源管理器里双击 exe，或在命令行里 cd 到 exe 目录再运行时，当前目录正好是 exe 所在的文件夹，所以手工运行总是正常，一放进任务计划程序就出错。默认的当前目录是 C:\Windows\System32，这一点未实机验证。</div>
+</div>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; gap: 14px; align-items: stretch; }
+.flow > .box { flex: 1; }
+.mid { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 26px; color: #64748b; min-width: 34px; }
+.line { font-size: 14.5px; line-height: 1.65; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin-top: 6px; line-height: 1.5; white-space: pre; }
+.big { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+.k { color: #b45309; font-weight: 700; }
+.cmp { display: flex; gap: 16px; margin-top: 16px; }
+.cmp .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+.step { display: inline-block; width: 24px; height: 24px; border-radius: 12px; background: #2563eb; color: #fff; text-align: center; font-size: 14px; line-height: 24px; margin-right: 6px; }
+.step.g { background: #059669; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">发图片、文件：先上传换 media_id，再拿 media_id 去发送</div>
+  <div class="flow">
+    <div class="box req">
+      <div class="big"><span class="step">1</span>上传文件</div>
+      <div class="line">POST media/upload</div>
+      <div class="line">地址带 type=image</div>
+      <div class="line">请求体：multipart/form-data</div>
+      <div class="line">里面装<b>文件的原始字节</b></div>
+      <div class="code">sales-chart.png
+567 字节</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="box resp">
+      <div class="big">服务器返回</div>
+      <div class="line">把文件存成「临时素材」</div>
+      <div class="line">回给你一个编号：</div>
+      <div class="code">"media_id":
+"<span class="k">1G6nrLmr5EC3…</span>"</div>
+      <div class="line" style="margin-top:6px">3 天内有效</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="box req">
+      <div class="big"><span class="step g">2</span>发送消息</div>
+      <div class="line">POST appchat/send</div>
+      <div class="line">请求体是 JSON，只带编号：</div>
+      <div class="code">"chatid": "proj2026",
+"msgtype": "image",
+"image": {
+  "media_id": "<span class="k">1G6n…</span>" }</div>
+    </div>
+  </div>
+  <div class="cmp">
+    <div class="box">
+      <b>文本、markdown、卡片、图文（第 19–23 章）</b><br/>
+      一次调用：内容直接写在 appchat/send 的 JSON 里。<br/>
+      图文消息的图片只是一个网址（picurl），<br/>不用上传。
+    </div>
+    <div class="box warn">
+      <b>图片、文件、语音、视频（第 25–27 章）</b><br/>
+      两次调用：JSON 装不下文件的字节，<br/>
+      先用 media/upload 把文件交给服务器，<br/>
+      appchat/send 里只写 media_id。
+    </div>
+  </div>
+</div>
+</body></html>

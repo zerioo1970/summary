@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.grp { font-size: 14.5px; line-height: 1.7; }
+.msg { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; margin-right: 4px; }
+.eq { font-size: 16px; font-weight: 700; margin-top: 6px; }
+table.rec td, table.rec th { font-size: 14.5px; text-align: center; }
+table.rec td:first-child, table.rec th:first-child { text-align: left; }
+.sec { font-size: 17px; font-weight: 700; margin: 18px 0 10px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">「人次」怎么算：群里有几个人，发 1 条就算几人次</div>
+  <div class="sec">企业的额度（2 万人次/分）：按「群人数 × 条数」算</div>
+  <div class="row">
+    <div class="col box grp">
+      <h3>proj2026（3 人）</h3>
+      <span class="person a">张三</span><span class="person a">李四</span><span class="person b">王五</span><br/>
+      发 <span class="msg">1 条</span>
+      <div class="eq">3 × 1 = 3 人次</div>
+    </div>
+    <div class="col box grp">
+      <h3>notice01（3 人）</h3>
+      <span class="person b">王五</span><span class="person a">赵六</span><span class="person a">孙七</span><br/>
+      发 <span class="msg">1 条</span><span class="msg">2 条</span>
+      <div class="eq">3 × 2 = 6 人次</div>
+    </div>
+    <div class="col box resp grp">
+      <h3>合计</h3>
+      一共发了 3 条消息<br/>
+      <div class="eq">3 + 6 = 9 人次</div>
+      300 人的群发 1 条<br/>就是 300 人次
+    </div>
+  </div>
+  <div class="sec">成员的额度（200 条/分）：按「每个人收到几条」算</div>
+  <table class="rec">
+    <tr><th>成员</th><th>proj2026</th><th>notice01</th><th>这个人收到</th></tr>
+    <tr><td>张三、李四</td><td>1</td><td>-</td><td>1 条</td></tr>
+    <tr class="hl2"><td>王五（两个群都在）</td><td>1</td><td>2</td><td><b>3 条</b></td></tr>
+    <tr><td>赵六、孙七</td><td>-</td><td>2</td><td>2 条</td></tr>
+  </table>
+  <div class="note">官方文档的例子：张三在应用建的两个群里，往第一个群发 1 条、第二个群发 2 条，张三累计收到 3 条（90248，内容已转述）。</div>
+</div>
+</body></html>

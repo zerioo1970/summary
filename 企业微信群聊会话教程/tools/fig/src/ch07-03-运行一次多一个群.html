@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 800px; }
+.run { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.cmd { width: 230px; font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #1f2937; color: #f9fafb; border-radius: 8px; padding: 8px 10px; }
+.res { flex: 1; }
+.chat { display: inline-block; border: 2px solid #94a3b8; background: #f8fafc; border-radius: 8px; padding: 5px 10px; font-size: 14px; margin-right: 8px; }
+.chat.new { border-color: #d97706; background: #fffbeb; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; color: #475569; }
+</style></head><body>
+<div class="fig">
+  <div class="title">程序每运行一次，就多建一个群</div>
+  <div class="sub">官方文档没有要求群名不能重复（模拟接口也不检查）。不写 chatid 时，每次运行都会得到一个新的 chatid。</div>
+  <div class="run"><div class="cmd">第 1 次 dotnet run</div><div class="res">
+    <span class="chat new">2026年超声项目群<br/><span class="mono2">chatid A</span></span></div></div>
+  <div class="run"><div class="cmd">第 2 次 dotnet run</div><div class="res">
+    <span class="chat">2026年超声项目群<br/><span class="mono2">chatid A</span></span>
+    <span class="chat new">2026年超声项目群<br/><span class="mono2">chatid B</span></span></div></div>
+  <div class="run"><div class="cmd">第 3 次 dotnet run</div><div class="res">
+    <span class="chat">2026年超声项目群<br/><span class="mono2">chatid A</span></span>
+    <span class="chat">2026年超声项目群<br/><span class="mono2">chatid B</span></span>
+    <span class="chat new">2026年超声项目群<br/><span class="mono2">chatid C</span></span></div></div>
+  <div class="box warn" style="margin-top:12px">
+    <h3>成员手机上会看到 3 个同名的群</h3>
+    <div style="font-size:14.5px">接口不能解散群（第 18 章）。练习时用测试账号建群，或者用第 8 章的办法自己指定 chatid：同一个 chatid 第二次建会报错，不会多出一个群。</div>
+  </div>
+</div>
+</body></html>

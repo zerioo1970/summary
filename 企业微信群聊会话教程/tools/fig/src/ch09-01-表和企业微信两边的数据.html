@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.f1 { background: #fde68a; padding: 1px 4px; border-radius: 4px; }
+.f2 { background: #bfdbfe; padding: 1px 4px; border-radius: 4px; }
+.f3 { background: #bbf7d0; padding: 1px 4px; border-radius: 4px; }
+.f4 { background: #e9d5ff; padding: 1px 4px; border-radius: 4px; }
+.kv { font-size: 14.5px; line-height: 2; }
+.kv .k { display: inline-block; width: 82px; color: #4b5563; }
+.only { font-size: 13.5px; color: #92400e; margin-top: 6px; line-height: 1.6; }
+table.rec td, table.rec th { font-size: 14px; padding: 5px 8px; white-space: nowrap; }
+.mid { width: 60px; text-align: center; font-size: 26px; color: #64748b; padding-top: 90px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同一个群，两边各存了什么</div>
+  <div class="sub">企业微信里存的是「群本身」，你的表里存的是「找到这个群要用的东西」和只有你关心的信息。</div>
+  <div class="row" style="gap:0">
+    <div style="width:330px">
+      <div class="box resp">
+        <h3>企业微信服务器上的群</h3>
+        <div class="kv">
+          <div><span class="k">chatid</span><span class="f4 mono">proj2027001</span></div>
+          <div><span class="k">群名</span><span class="f1">2027年彩超新品项目群</span></div>
+          <div><span class="k">群主</span><span class="f2 mono">zhangsan</span></div>
+          <div><span class="k">成员</span><span class="mono">zhangsan lisi wangwu</span></div>
+        </div>
+        <div class="only">成员名单不存进表：会变，要用时 appchat/get 现查（第 11 章）</div>
+      </div>
+    </div>
+    <div class="mid">→</div>
+    <div style="flex:1">
+      <div class="box req">
+        <h3>dbo.WeComAppChat 里的一行</h3>
+        <table class="rec">
+          <tr><th>列</th><th>值</th><th>从哪来</th></tr>
+          <tr><td>ChatId</td><td><span class="f4 mono">proj2027001</span></td><td>建群返回的 chatid</td></tr>
+          <tr><td>ChatName</td><td><span class="f1">2027年彩超新品项目群</span></td><td>建群时的 name</td></tr>
+          <tr><td>OwnerId</td><td><span class="f2 mono">zhangsan</span></td><td>建群时的 owner</td></tr>
+          <tr><td>Purpose</td><td>NULL</td><td>只在表里有</td></tr>
+          <tr><td>CreateTime</td><td>写库的时间</td><td>只在表里有</td></tr>
+          <tr><td>IsActive</td><td>1</td><td>只在表里有</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note">颜色相同的是同一个值。ChatId 是两边的连接点：企业微信不给你列出全部群，丢了它就再也找不到这个群。</div>
+</div>
+</body></html>

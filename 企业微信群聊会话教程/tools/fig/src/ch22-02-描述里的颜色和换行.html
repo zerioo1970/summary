@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.w { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+table.w th, table.w td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: middle; }
+table.w th { background: #e2e8f0; }
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #f1f5f9; border-radius: 4px; padding: 2px 6px; }
+.gray { color: #9ca3af; } .hl { color: #2563eb; }
+.sec { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">description 里的颜色、换行和按钮文字</div>
+  <table class="w">
+    <tr><th style="width:330px">description 里这样写</th><th style="width:160px">显示效果</th><th>说明</th></tr>
+    <tr><td><span class="c">&lt;div class="gray"&gt;2026年12月16日&lt;/div&gt;</span></td><td><span class="gray">2026年12月16日</span></td><td>灰色，适合时间、备注</td></tr>
+    <tr><td><span class="c">&lt;div class="normal"&gt;已审批通过&lt;/div&gt;</span></td><td>已审批通过</td><td>默认黑色，正文</td></tr>
+    <tr><td><span class="c">&lt;div class="highlight"&gt;3 天内发给客户&lt;/div&gt;</span></td><td><span class="hl">3 天内发给客户</span></td><td>高亮，提醒要做的事</td></tr>
+    <tr><td><span class="c">申请人：李四&lt;br&gt;金额：128000 元</span></td><td>申请人：李四<br/>金额：128000 元</td><td>br 标签换行</td></tr>
+  </table>
+  <div class="sec">btntxt 超过 4 个字会被截断</div>
+  <table class="w">
+    <tr><th style="width:330px">btntxt</th><th style="width:160px">按钮上显示</th><th>说明</th></tr>
+    <tr><td>不填</td><td>详情</td><td>官方默认值</td></tr>
+    <tr><td><span class="c">"查看"</span></td><td>查看</td><td>2 个字</td></tr>
+    <tr><td><span class="c">"查看审批详情"</span></td><td>查看审批</td><td>6 个字，按官方说明截成前 4 个字，接口不报错</td></tr>
+  </table>
+  <div class="note">三种颜色、br 换行、按钮文字的规则取自官方文档 90248，内容已转述。显示效果是示意，实际以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

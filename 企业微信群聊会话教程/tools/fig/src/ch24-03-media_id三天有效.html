@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tl { position: relative; height: 150px; margin: 10px 10px 0 10px; }
+.axis { position: absolute; top: 70px; left: 0; right: 0; height: 4px; background: #94a3b8; }
+.okzone { position: absolute; top: 62px; left: 4%; width: 66%; height: 20px; background: #bbf7d0; border: 2px solid #059669; border-radius: 6px; }
+.badzone { position: absolute; top: 62px; left: 70%; right: 0; height: 20px; background: #fee2e2; border: 2px solid #dc2626; border-radius: 6px; }
+.tick { position: absolute; top: 88px; font-size: 14px; color: #334155; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.mark { position: absolute; top: 56px; width: 4px; height: 32px; background: #1f2937; transform: translateX(-50%); }
+.lab { position: absolute; top: 0; font-size: 14px; line-height: 1.45; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.g { color: #047857; font-weight: 700; } .r { color: #b91c1c; font-weight: 700; }
+.row2 { display: flex; gap: 16px; margin-top: 8px; }
+.row2 .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">media_id 是「临时素材」的编号，只在 3 天内有效</div>
+  <div class="tl">
+    <div class="axis"></div>
+    <div class="okzone"></div><div class="badzone"></div>
+    <div class="mark" style="left:4%"></div><div class="mark" style="left:70%"></div>
+    <div class="lab" style="left:4%;transform:none">上传成功<br/>拿到 media_id</div>
+    <div class="lab g" style="left:37%">3 天内：可以发到多个群，<br/>可以发多次</div>
+    <div class="lab r" style="left:86%">过期：发送报错<br/>（40007，⚠ 未实测）</div>
+    <div class="tick" style="left:4%">created_at</div>
+    <div class="tick" style="left:70%">created_at + 3 天</div>
+  </div>
+  <div class="row2">
+    <div class="box resp"><b>正确用法</b><br/>上传完马上发送，两次调用写在同一个程序里。<br/>同一张图要发到几个群，上传一次、发几次。</div>
+    <div class="box warn"><b>不要这样用</b><br/>今天上传，把 media_id 写进配置文件，<br/>下周再拿来发。<br/>应该改成：要长期复用的文件，每次发送前重新上传。</div>
+  </div>
+  <div class="note">官方文档：media_id 在同一企业内的应用之间可以共享。<br/>文档只写「3 天」，没写按 72 小时还是按自然日算（⚠ 未核实）。</div>
+</div>
+</body></html>

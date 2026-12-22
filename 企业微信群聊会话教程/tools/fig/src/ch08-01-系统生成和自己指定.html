@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 860px; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 10px; margin: 6px 0; display: inline-block; }
+.q { font-size: 14.5px; line-height: 1.7; }
+.bad { color: #b45309; font-weight: 700; }
+.good { color: #047857; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">系统生成的 chatid 和自己指定的 chatid</div>
+  <div class="row">
+    <div class="col">
+      <div class="box warn">
+        <h3>不写 chatid：服务器生成</h3>
+        <div class="k">wrMockChat000001</div>
+        <div class="q">（模拟接口的样子，真实格式未实机验证）</div>
+        <div class="arrow">↓</div>
+        <div class="q">· 看名字不知道是哪个群<br/>
+        · 只能从数据库里按 chatid 反查<br/>
+        · <span class="bad">数据库里没存，就再也找不回来</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>自己指定：按规则从业务数据算出</h3>
+        <table class="rec" style="margin:6px 0">
+          <tr><th>项目编号</th><th>项目名</th></tr>
+          <tr class="hl"><td class="mono">2027001</td><td>2027年彩超新品项目</td></tr>
+        </table>
+        <div class="q">规则：<span class="mono">"proj" + 项目编号</span></div>
+        <div class="arrow">↓</div>
+        <div class="k">proj2027001</div>
+        <div class="q">· 看名字就知道是 2027001 项目的群<br/>
+        · <span class="good">知道项目编号就能算出 chatid</span><br/>
+        · 同一个 chatid 第二次建会报错，不会建重复的群</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">自己指定 chatid 也要存进数据库（第 9 章）：算得出 chatid，不代表知道这个群建没建过、建群时用的是哪个名字。</div>
+</div>
+</body></html>

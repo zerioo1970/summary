@@ -1,0 +1,1 @@
+s/^using (var conn = new SqlConnection(connStr))/articles.Add(new JsonObject { ["title"] = "测试新闻", ["description"] = "摘要", ["url"] = "https:\/\/work.weixin.qq.com\/", ["picurl"] = "https:\/\/res.mail.qq.com\/x.png" });\nif (articles.Count == 0) using (var conn = new SqlConnection(connStr))/

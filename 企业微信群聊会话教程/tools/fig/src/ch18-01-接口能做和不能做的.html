@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.tree { font-size: 14.5px; line-height: 2; }
+.tree .d { font-weight: 700; }
+.tree .i { padding-left: 22px; }
+.ok { color: #059669; font-weight: 700; }
+.bad { color: #b91c1c; font-weight: 700; }
+.alt { font-size: 14.5px; line-height: 1.9; }
+.alt .n { display: inline-block; width: 24px; height: 24px; border-radius: 12px; background: #059669; color: #fff; text-align: center; line-height: 24px; font-size: 13px; margin-right: 6px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">群聊会话的接口里，没有「解散群」</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>官方文档目录（2026-12 核对）</h3>
+        <div class="tree">
+          <div class="d">应用发送消息到群聊会话</div>
+          <div class="i">概述（90244）</div>
+          <div class="i">创建群聊会话 appchat/create（90245）</div>
+          <div class="i">修改群聊会话 appchat/update（98913）</div>
+          <div class="i">获取群聊会话 appchat/get（98914）</div>
+          <div class="i">应用推送消息 appchat/send（90248）</div>
+          <div class="i bad">× 没有解散、删除、退出群的接口</div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>程序能做的替代做法</h3>
+        <div class="alt">
+          <div><span class="n">1</span>往群里发一条停用说明（send）</div>
+          <div><span class="n">2</span>群名前加「【已停用】」（update）</div>
+          <div><span class="n">3</span>数据库 IsActive 改成 0（自己的表）</div>
+        </div>
+      </div>
+      <div class="box warn" style="margin-top:12px">
+        <h3>做不到的</h3>
+        <div class="alt">群从成员的会话列表里消失<br/>把成员全部移出（群主必须留一个，第 16 章）</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">停用之后群还在，成员还能在里面聊天。「停用」只对你的程序有意义：程序不再往这个群发通知、不再同步成员。</div>
+</div>
+</body></html>

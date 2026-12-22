@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; align-items: stretch; gap: 10px; }
+.lan { flex: 1.25; border: 2px dashed #94a3b8; border-radius: 12px; padding: 10px 12px; background: #f8fafc; }
+.lan h3 { font-size: 15px; margin-bottom: 8px; }
+.pc { border: 1px solid #94a3b8; background: #fff; border-radius: 6px; padding: 5px 8px; margin-bottom: 6px; font-size: 13.5px; }
+.mono { font-size: 13px; }
+.rt { width: 140px; flex: none; border: 2px solid #475569; border-radius: 10px; background: #f1f5f9; padding: 8px; font-size: 13.5px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.wx { width: 190px; flex: none; font-size: 13.5px; display: flex; flex-direction: column; justify-content: center; }
+.ar { display: flex; align-items: center; font-size: 22px; color: #64748b; }
+.hl { background: #fde68a; padding: 0 4px; border-radius: 4px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">内网 IP 和公网 IP：企业微信只看得到公网 IP</div>
+  <div class="wrap">
+    <div class="lan">
+      <h3>公司内网（ipconfig 看到的是这些）</h3>
+      <div class="pc">你的电脑 <span class="mono">192.168.1.23</span></div>
+      <div class="pc">同事的电脑 <span class="mono">192.168.1.57</span></div>
+      <div class="pc">内网服务器 <span class="mono">10.0.0.8</span></div>
+    </div>
+    <div class="ar">→</div>
+    <div class="rt"><b>路由器 / 防火墙</b><br/>出门时统一换成<br/>公网 IP（NAT）</div>
+    <div class="ar">→</div>
+    <div class="box resp wx"><b>企业微信看到的</b><br/>from ip: <span class="mono hl">203.0.113.10</span><br/>三台机器都是这一个</div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th></th><th>内网 IP（私有地址）</th><th>公网 IP</th></tr>
+    <tr><td>常见的样子</td><td class="mono">10.x.x.x　172.16～31.x.x　192.168.x.x</td><td>其他地址</td></tr>
+    <tr><td>谁分配</td><td>路由器、公司网管</td><td>宽带运营商、云服务商</td></tr>
+    <tr><td>怎样查</td><td>本机 ipconfig</td><td>企业微信报错里的 from ip</td></tr>
+    <tr class="hl"><td>可信 IP 填哪个</td><td>不填，填了没用</td><td><b>填这个</b></td></tr>
+  </table>
+</div>
+</body></html>

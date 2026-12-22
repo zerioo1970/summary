@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid .box { font-size: 14px; line-height: 1.7; }
+.grid h3 { font-size: 16.5px; }
+.yes { color: #059669; font-weight: 700; }
+.no { color: #dc2626; font-weight: 700; }
+.this { border-width: 3px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">企业微信里的四种「群」，程序能做的事不一样</div>
+  <div class="grid">
+    <div class="box req this">
+      <h3>① 群聊会话（本书）</h3>
+      <span class="yes">√</span> 程序建群，返回 chatid<br/>
+      <span class="yes">√</span> 程序加人、踢人、改名、换群主<br/>
+      <span class="yes">√</span> 程序发 9 种消息<br/>
+      <span class="no">×</span> 只能有本企业员工<br/>
+      接口：<span class="mono">appchat/*</span>
+    </div>
+    <div class="box">
+      <h3>② 手机上手动拉的群</h3>
+      <span class="no">×</span> 程序拿不到群 ID<br/>
+      <span class="no">×</span> 程序不能加人、踢人<br/>
+      <span class="no">×</span> 不能用 appchat/send 发消息<br/>
+      能做的：在群里加一个群机器人（④）
+    </div>
+    <div class="box resp">
+      <h3>③ 客户群（有外部客户）</h3>
+      <span class="no">×</span> 程序不能建群<br/>
+      <span class="yes">√</span> 程序能列出、查询，ID 叫 chat_id<br/>
+      <span class="no">×</span> 不能直接发，只能建群发任务，<br/>&nbsp;&nbsp;&nbsp;&nbsp;由群主在手机上确认后发出<br/>
+      接口：<span class="mono">externalcontact/groupchat/*</span>
+    </div>
+    <div class="box warn">
+      <h3>④ 群机器人</h3>
+      <span class="no">×</span> 不是群，是加在已有群里的机器人<br/>
+      <span class="yes">√</span> 往它所在的那个群发消息<br/>
+      <span class="no">×</span> 不能建群、不能管成员<br/>
+      接口：<span class="mono">webhook/send?key=…</span>
+    </div>
+  </div>
+  <div class="note">本书只讲 ①。②③④ 的区别见下面的表，帮你判断该选哪一种。</div>
+</div>
+</body></html>

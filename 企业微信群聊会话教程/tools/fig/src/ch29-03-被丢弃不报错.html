@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.cols { display: flex; gap: 0; align-items: stretch; margin-top: 4px; }
+.lane { flex: 1; border: 2px solid #94a3b8; border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+.lane + .lane { margin-left: 16px; }
+.lane h3 { font-size: 16px; margin-bottom: 10px; }
+.line { font-size: 14px; font-family: "DejaVu Sans Mono", monospace; padding: 3px 0; }
+.ok { color: #047857; }
+.drop { color: #b91c1c; }
+.gap { color: #94a3b8; font-size: 14px; padding: 2px 0; }
+.sep { border-top: 2px dashed #d97706; margin: 6px 0; position: relative; }
+.sep span { position: absolute; right: 0; top: -11px; background: #f8fafc; font-size: 12.5px; color: #b45309; padding: 0 4px; font-family: "Noto Sans SC", sans-serif; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同一分钟里给王五发了 250 条：后 50 条被丢弃，接口照样返回 0</div>
+  <div class="cols">
+    <div class="lane">
+      <h3>你的程序看到的返回</h3>
+      <div class="line ok">第 1 条　 errcode 0</div>
+      <div class="line ok">第 2 条　 errcode 0</div>
+      <div class="gap">……</div>
+      <div class="line ok">第 200 条 errcode 0</div>
+      <div class="sep"><span>第 200 条</span></div>
+      <div class="line ok">第 201 条 errcode 0</div>
+      <div class="gap">……</div>
+      <div class="line ok">第 250 条 errcode 0</div>
+    </div>
+    <div class="lane">
+      <h3>王五手机上</h3>
+      <div class="line ok">第 1 条　 收到</div>
+      <div class="line ok">第 2 条　 收到</div>
+      <div class="gap">……</div>
+      <div class="line ok">第 200 条 收到</div>
+      <div class="sep"><span>每分钟 200 条</span></div>
+      <div class="line drop">第 201 条 没有收到</div>
+      <div class="gap">……</div>
+      <div class="line drop">第 250 条 没有收到</div>
+    </div>
+  </div>
+  <div class="box warn" style="margin-top:14px">
+    <h3>为什么要自己控制发送速度</h3>
+    <div style="font-size:14.5px;line-height:1.7">接口不报错，程序和日志里都看不出少了 50 条，只有成员说「没收到」时才会发现。<br/>每条之间至少隔 0.3 秒（60 秒 ÷ 200 条），从源头上不让任何一个人一分钟收到超过 200 条。</div>
+  </div>
+  <div class="note">按官方文档 90248 的说明画的原理图。丢弃的具体规则（按自然分钟还是滑动的 60 秒）未核实、未实测。</div>
+</div>
+</body></html>

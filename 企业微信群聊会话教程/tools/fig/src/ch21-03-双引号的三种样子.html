@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #0f172a; color: #fde68a; border-radius: 8px; padding: 10px 12px; margin-top: 6px; line-height: 1.7; }
+.c .e { background: #be123c; color: #fff; border-radius: 3px; padding: 0 2px; }
+.row { gap: 16px; margin-bottom: 14px; }
+.box h3 { font-size: 15.5px; }
+.lab { font-size: 13.5px; color: #374151; margin-top: 8px; line-height: 1.6; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">同一个 &lt;font color="warning"&gt;，在三个地方的样子</div>
+  <div class="row">
+    <div class="col box warn">
+      <h3>A. C# 普通字符串</h3>
+      <div class="c">"新价：&lt;font color=<span class="e">\"</span>warning<span class="e">\"</span>&gt;13500 元&lt;/font&gt;"</div>
+      <div class="lab">双引号要写成 \"，几行 markdown 写下来很难看清</div>
+    </div>
+    <div class="col box resp">
+      <h3>B. C# 原始字符串（本书用这种）</h3>
+      <div class="c">"""<br/>新价：&lt;font color="warning"&gt;13500 元&lt;/font&gt;<br/>"""</div>
+      <div class="lab">照原样写，和发出去的 markdown 一模一样</div>
+    </div>
+  </div>
+  <div class="box req">
+    <h3>C. PostAsJsonAsync 用 json 设置发出去的 JSON（模拟接口实测收到的原文）</h3>
+    <div class="c">"新价：&lt;font color=<span class="e">\"</span>warning<span class="e">\"</span>&gt;13500 元&lt;/font&gt;"</div>
+    <div class="lab">中文和 &lt; &gt; 原样发出（第 5 章 5.4 节的 json 设置）。双引号在 JSON 字符串里必须写成 \"，这是 JSON 的规则，序列化时自动加，服务器解析后得到的就是 B 里的文字。</div>
+  </div>
+</div>
+</body></html>

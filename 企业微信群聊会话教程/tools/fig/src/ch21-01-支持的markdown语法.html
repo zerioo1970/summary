@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.w { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+table.w th, table.w td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; vertical-align: middle; }
+table.w th { background: #e2e8f0; }
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #f1f5f9; border-radius: 4px; padding: 2px 6px; }
+.quote { border-left: 4px solid #cbd5e1; padding-left: 8px; color: #4b5563; }
+.code { font-family: "DejaVu Sans Mono", monospace; background: #f1f5f9; color: #be123c; padding: 0 4px; border-radius: 3px; }
+.link { color: #2563eb; }
+.info { color: #16a34a; } .comment { color: #9ca3af; } .warning { color: #ea580c; }
+tr.no td { background: #fef2f2; }
+.x { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">应用消息支持的 markdown 语法</div>
+  <table class="w">
+    <tr><th style="width:110px">语法</th><th style="width:330px">content 里这样写</th><th>手机上大致显示成</th></tr>
+    <tr><td>标题</td><td><span class="c"># 一级标题</span> … <span class="c">###### 六级</span><br/><span style="font-size:13px;color:#6b7280"># 和文字之间要有空格</span></td><td><b style="font-size:19px">价格调整通知</b></td></tr>
+    <tr><td>加粗</td><td><span class="c">**自 1 月 1 日起执行**</span></td><td><b>自 1 月 1 日起执行</b></td></tr>
+    <tr><td>链接</td><td><span class="c">[价格政策说明](https://…)</span></td><td><span class="link">价格政策说明</span>（点了打开网页）</td></tr>
+    <tr><td>行内代码</td><td><span class="c">`L12-5`</span>（不能跨行）</td><td><span class="code">L12-5</span></td></tr>
+    <tr><td>引用</td><td><span class="c">&gt; 产品：超声探头</span></td><td><div class="quote">产品：超声探头</div></td></tr>
+    <tr><td rowspan="3">字体颜色<br/>只有 3 种</td><td><span class="c">&lt;font color="info"&gt;文字&lt;/font&gt;</span></td><td><span class="info">绿色文字</span></td></tr>
+    <tr><td><span class="c">&lt;font color="comment"&gt;文字&lt;/font&gt;</span></td><td><span class="comment">灰色文字</span></td></tr>
+    <tr><td><span class="c">&lt;font color="warning"&gt;文字&lt;/font&gt;</span></td><td><span class="warning">橙红色文字</span></td></tr>
+    <tr class="no"><td><span class="x">×</span> 列表外</td><td>表格 <span class="c">| a | b |</span>、图片 <span class="c">![](…)</span>、<br/>列表、斜体、删除线、其他颜色</td><td>官方没说会怎样显示（⚠ 未实机验证），不要用</td></tr>
+  </table>
+  <div class="note">语法列表取自官方文档「发送应用消息」90236 的附录「支持的markdown语法」，内容已转述。右列是示意，按官方文档的说明绘制，实际显示以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

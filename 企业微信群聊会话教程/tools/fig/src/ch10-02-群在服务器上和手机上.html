@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 860px; }
+.lane { display: flex; align-items: stretch; gap: 10px; margin-bottom: 10px; }
+.lab { width: 120px; flex: none; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #e2e8f0; text-align: center; }
+.cell { flex: 1; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.6; }
+.s1 { border: 2px solid #2563eb; background: #eff6ff; }
+.s2 { border: 2px solid #059669; background: #ecfdf5; }
+.s3 { border: 2px dashed #94a3b8; background: #f8fafc; color: #475569; }
+.hd { display: flex; gap: 10px; margin-bottom: 6px; }
+.hd div { flex: 1; text-align: center; font-size: 14px; color: #475569; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">群「建好了」和群「出现在手机上」是两件事</div>
+  <div class="hd"><div style="flex:none; width:120px"></div><div>① appchat/create 返回 0 之后</div><div>② appchat/send 返回 0 之后</div></div>
+  <div class="lane">
+    <div class="lab">企业微信<br/>服务器上</div>
+    <div class="cell s1">群已经存在：有 chatid、群名、群主、成员。<br/>get、update、send 都能用这个 chatid</div>
+    <div class="cell s1">群里多了一条消息，服务器推送给每个成员</div>
+  </div>
+  <div class="lane">
+    <div class="lab">成员的<br/>会话列表里</div>
+    <div class="cell s3">旧版本客户端：可能看不到这个群<br/>（官方文档的说明）<br/>新版本客户端：未实机验证</div>
+    <div class="cell s2">收到了一条群消息，会话列表里出现这个群，排在最上面</div>
+  </div>
+  <div class="box warn" style="margin-top:6px">
+    <h3>做法</h3>
+    <div style="font-size:14.5px">建群成功后马上发一条欢迎消息，这样不管成员用的是哪个版本，收到消息后群都会出现在会话列表里（手机上的效果未实机验证）。</div>
+  </div>
+</div>
+</body></html>

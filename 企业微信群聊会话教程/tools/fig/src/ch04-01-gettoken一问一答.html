@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 9px; margin-top: 6px; line-height: 1.6; word-break: break-all; }
+.mid { display: flex; gap: 14px; align-items: center; margin: 8px 0; }
+.mid .box { flex: 1; font-size: 14px; }
+.chk { font-size: 14px; line-height: 1.7; }
+</style></head><body>
+<div class="fig">
+  <div class="title">gettoken：一次 GET 请求，换回一个 2 小时有效的 token</div>
+  <div class="box req">
+    <h3>你的程序发出的请求（没有请求体，参数都在地址里）</h3>
+    <div class="k">GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?<b>corpid</b>=ww1234567890abcdef&amp;<b>corpsecret</b>=SECRET</div>
+  </div>
+  <div class="mid">
+    <div class="arrow" style="margin:0">↓</div>
+    <div class="box chk">
+      <b>企业微信服务器核对</b><br/>
+      1. 参数齐不齐（缺 corpsecret → 41004，缺 corpid → 41002）<br/>
+      2. 企业存不存在（不存在 → 40013）<br/>
+      3. Secret 和企业配不配对（不配对 → 40001）
+    </div>
+  </div>
+  <div style="display:flex; gap:14px">
+    <div class="box resp" style="flex:1.2">
+      <h3>都对：errcode 是 0</h3>
+      <div class="k">{"errcode":0,<br/>&nbsp;"errmsg":"ok",<br/>&nbsp;"access_token":"一长串字符",<br/>&nbsp;"expires_in":7200}</div>
+    </div>
+    <div class="box warn" style="flex:1">
+      <h3>有一项不对：errcode 不是 0</h3>
+      <div class="k">{"errcode":40013,<br/>&nbsp;"errmsg":"invalid corpid, …"}</div>
+      <div style="font-size:13.5px;margin-top:6px">出错时<b>没有</b> access_token、expires_in</div>
+    </div>
+  </div>
+  <div class="note">1、2 的顺序是用假企业 ID 对真实服务器实测出来的；3 要真实企业才能触发，未实测。</div>
+</div>
+</body></html>

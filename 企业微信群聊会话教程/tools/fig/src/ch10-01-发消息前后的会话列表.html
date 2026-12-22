@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 820px; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 18px; background: #f1f5f9; }
+.bar { text-align: center; font-size: 15px; font-weight: 700; padding: 6px 0 10px; border-bottom: 1px solid #cbd5e1; margin-bottom: 8px; }
+.conv { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+.conv .pic { width: 40px; height: 40px; border-radius: 8px; background: #94a3b8; color: #fff; font-size: 16px; line-height: 40px; text-align: center; flex: none; }
+.conv .t { font-size: 14.5px; font-weight: 700; }
+.conv .m { font-size: 12.5px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 200px; }
+.conv.new { border: 2px solid #d97706; background: #fffbeb; }
+.conv.new .pic { background: #2563eb; }
+.missing { border: 2px dashed #94a3b8; border-radius: 8px; padding: 10px; font-size: 14px; color: #64748b; text-align: center; margin-bottom: 6px; }
+.cap { font-size: 15px; font-weight: 700; margin-bottom: 8px; text-align: center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">张三手机上的会话列表：发第一条消息前后</div>
+  <div class="row" style="justify-content: space-between">
+    <div>
+      <div class="cap">建群成功，还没发过消息</div>
+      <div class="phone">
+        <div class="bar">消息</div>
+        <div class="missing">2027年彩超新品项目群<br/>旧版本客户端上可能不在这里</div>
+        <div class="conv"><div class="pic">销</div><div><div class="t">销售部</div><div class="m">李四：报价单我改好了</div></div></div>
+        <div class="conv"><div class="pic">王</div><div><div class="t">王五</div><div class="m">好的，明天上午见</div></div></div>
+      </div>
+    </div>
+    <div class="arrow" style="align-self:center; font-size:15px; width:120px">appchat/send<br/>发欢迎消息<br/>→</div>
+    <div>
+      <div class="cap">发了一条欢迎消息之后</div>
+      <div class="phone">
+        <div class="bar">消息</div>
+        <div class="conv new"><div class="pic">群</div><div><div class="t">2027年彩超新品项目群</div><div class="m">群通知助手：大家好，「2027年彩超新品项目群」已建好</div></div></div>
+        <div class="conv"><div class="pic">销</div><div><div class="t">销售部</div><div class="m">李四：报价单我改好了</div></div></div>
+        <div class="conv"><div class="pic">王</div><div><div class="t">王五</div><div class="m">好的，明天上午见</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准。新版本客户端建群后是否立刻显示、消息前面显示的发送者名称，都未实机验证。</div>
+</div>
+</body></html>

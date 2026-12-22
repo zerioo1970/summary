@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tl { position: relative; height: 150px; margin: 10px 10px 0; }
+.bar { position: absolute; top: 60px; left: 0; right: 0; height: 14px; border-radius: 7px; background: #34d399; }
+.tick { position: absolute; top: 50px; width: 2px; height: 34px; background: #334155; }
+.lbl { position: absolute; font-size: 13.5px; width: 150px; margin-left: -75px; text-align: center; line-height: 1.4; }
+.up { top: 0; }
+.down { top: 92px; }
+.run { position: absolute; top: 56px; height: 22px; border: 2px solid #2563eb; background: #dbeafe; border-radius: 4px; }
+.two { display: flex; gap: 16px; margin-top: 8px; }
+.two .box { flex: 1; font-size: 14px; line-height: 1.6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">access_token 的有效期：7200 秒（2 小时）</div>
+  <div class="tl">
+    <div class="bar"></div>
+    <div class="tick" style="left:0%"></div><div class="lbl up" style="left:0%;margin-left:0;text-align:left">15:00:00<br/>调 gettoken</div>
+    <div class="run" style="left:0%;width:2.5%"></div>
+    <div class="lbl down" style="left:4%;margin-left:-20px;text-align:left;width:220px">本书的程序：几秒就跑完</div>
+    <div class="tick" style="left:50%"></div><div class="lbl up" style="left:50%">16:00:00<br/>同一个 token 照样能用</div>
+    <div class="tick" style="left:100%"></div><div class="lbl up" style="left:100%;margin-left:-150px;text-align:right">17:00:00<br/>到期</div>
+    <div class="lbl down" style="left:100%;margin-left:-260px;text-align:right;width:260px">之后再用：42001 已过期，要重新取</div>
+  </div>
+  <div class="two">
+    <div class="box resp"><h3>本书的做法</h3>每个程序开头调一次 gettoken，几秒后就结束，token 用不到过期，每章的程序都能单独运行。</div>
+    <div class="box warn"><h3>长时间运行的系统</h3>官方要求缓存 token，不能频繁调 gettoken，否则会被频率拦截；还要处理提前失效，失效时重新获取。本书不展开。</div>
+  </div>
+  <div class="note">expires_in 以返回值为准，不要在代码里写死 7200。官方说企业微信可能出于运营需要让 token 提前失效。</div>
+</div>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.t { border: 2px solid #94a3b8; border-radius: 8px; overflow: hidden; background: #fff; }
+.t .h { padding: 6px 10px; font-weight: 700; font-size: 15px; color: #fff; line-height: 1.4; }
+.t .c { padding: 3px 10px; display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; font-size: 13.5px; border-top: 1px solid #e2e8f0; font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; }
+.t .c span { font-family: "Noto Sans SC", sans-serif; color: #6b7280; font-size: 12.5px; }
+.t .k { background: #fde68a; }
+.t .m { background: #bfdbfe; }
+.h.n { background: #d97706; } .h.l { background: #7c3aed; } .h.g { background: #059669; }
+.rel { font-size: 14px; line-height: 1.6; }
+.mid { display: flex; flex-direction: column; justify-content: center; font-size: 13px; color: #374151; text-align: center; width: 78px; }
+.mid .a { font-size: 22px; color: #64748b; }
+</style></head><body>
+<div class="fig" style="width:980px">
+  <div class="title">三张表的关系</div>
+  <div class="row" style="gap:10px">
+    <div class="t" style="flex:1">
+      <div class="h n">dbo.Notice<br/>通知</div>
+      <div class="c k">NoticeId <span>主键</span></div>
+      <div class="c m">Purpose <span>目标群用途</span></div>
+      <div class="c">MsgType <span>text 或 markdown</span></div>
+      <div class="c">Title</div>
+      <div class="c">Content</div>
+      <div class="c">Status <span>pending 等</span></div>
+      <div class="c">RetryCount <span>失败了几次</span></div>
+      <div class="c">CreateTime</div>
+      <div class="c">SendTime</div>
+    </div>
+    <div class="mid"><div class="a">←</div>NoticeId<br/>一条通知<br/>多行记录</div>
+    <div class="t" style="flex:1">
+      <div class="h l">dbo.NoticeSendLog<br/>发送记录</div>
+      <div class="c k">LogId <span>主键</span></div>
+      <div class="c">NoticeId <span>外键</span></div>
+      <div class="c">ChatId <span>可为 NULL</span></div>
+      <div class="c">ErrCode <span>0 成功</span></div>
+      <div class="c">ErrMsg</div>
+      <div class="c">SendTime</div>
+    </div>
+    <div class="mid"><div class="a">→</div>ChatId<br/>发到哪个群</div>
+    <div class="t" style="flex:1">
+      <div class="h g">dbo.WeComAppChat<br/>群（第 9 章）</div>
+      <div class="c k">ChatId <span>主键</span></div>
+      <div class="c">ChatName</div>
+      <div class="c">OwnerId</div>
+      <div class="c m">Purpose <span>群用途</span></div>
+      <div class="c">CreateTime</div>
+      <div class="c">IsActive <span>0 停用</span></div>
+    </div>
+  </div>
+  <div class="box rel" style="margin-top:16px">
+    <b>Notice.Purpose 和 WeComAppChat.Purpose（蓝色）按值匹配，不是外键。</b><br/>
+    业务系统只知道「发给销售部通知群」，不知道 chatid；换群时只改群表，不用改通知。<br/>
+    找群的 SQL：<span class="mono">WHERE Purpose = @Purpose AND IsActive = 1</span>
+  </div>
+</div>
+</body></html>

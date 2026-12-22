@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 14px; align-items: stretch; }
+.lane .box { flex: 1; font-size: 14px; line-height: 1.6; }
+.step { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 11px; background: #2563eb; color: #fff; text-align: center; font-size: 13px; font-weight: 700; margin-right: 6px; }
+.harrow { display: flex; align-items: center; font-size: 24px; color: #64748b; }
+.prog { border-color: #7c3aed; background: #f5f3ff; }
+.prog ol { margin-left: 4px; list-style: none; }
+.prog li { font-size: 14.5px; margin: 5px 0; }
+.dbrow { display: flex; gap: 12px; margin-top: 4px; }
+.dbrow .box { flex: 1; font-size: 13.5px; }
+.lbl { font-size: 13px; color: #6b7280; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">一条通知从业务系统到群里的完整路线</div>
+  <div class="lane">
+    <div class="box warn"><h3>业务系统</h3>例如 WebForm 网站<br/>只做一件事：<br/><span class="mono">INSERT</span> 一行通知<br/><span class="lbl">不调企业微信接口</span></div>
+    <div class="harrow">→</div>
+    <div class="box"><h3>dbo.Notice</h3>通知表<br/>Status：<br/><span class="mono">pending</span><br/>Purpose：<br/>销售部通知</div>
+    <div class="harrow">→</div>
+    <div class="box prog" style="flex:2.6">
+      <h3>发送程序 Ch30Demo</h3>
+      <ol>
+        <li><span class="step">1</span>读出 Status = pending 的通知</li>
+        <li><span class="step">2</span>按 Purpose 找启用的群，得到 chatid</li>
+        <li><span class="step">3</span>调 <span class="mono">appchat/send</span> 发消息</li>
+        <li><span class="step">4</span>写发送记录 NoticeSendLog</li>
+        <li><span class="step">5</span>改通知的状态</li>
+      </ol>
+      <div class="lbl">第 31 章改成每 5 分钟自动运行一次</div>
+    </div>
+  </div>
+  <div class="arrow" style="font-size:16px">↓ 上面第 3 项 appchat/send 发出的请求</div>
+  <div class="row">
+    <div class="col box req"><h3>企业微信服务器</h3><span class="mono">qyapi.weixin.qq.com</span><br/>返回 errcode：0 成功，其他是失败</div>
+    <div class="harrow">→</div>
+    <div class="col box resp"><h3>销售部通知群（notice01）</h3>王五、赵六、孙七的手机上<br/>收到「群通知助手」发的消息</div>
+  </div>
+  <div class="note">业务系统和企业微信之间隔着一张表：业务系统写完表就结束，网络断了、企业微信报错都不影响它。<br/>没发出去的通知，发送程序下次运行时接着发。</div>
+</div>
+</body></html>

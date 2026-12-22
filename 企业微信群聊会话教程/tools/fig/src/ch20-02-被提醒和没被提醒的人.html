@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 18px; }
+.p { flex: 1; }
+.phone { border: 3px solid #334155; border-radius: 20px; background: #fff; overflow: hidden; }
+.pbar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 13.5px; font-weight: 700; padding: 8px 4px; }
+.item { display: flex; gap: 8px; padding: 9px 10px; border-bottom: 1px solid #eee; }
+.gav { width: 36px; height: 36px; border-radius: 6px; background: #94a3b8; color: #fff; font-size: 11.5px; text-align: center; line-height: 36px; flex: none; }
+.name { font-size: 13.5px; font-weight: 700; }
+.last { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+.red { color: #dc2626; }
+.cap { text-align: center; font-size: 14px; margin-top: 8px; line-height: 1.6; }
+.who { font-weight: 700; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">同一条消息，在三个成员的会话列表里</div>
+  <div class="sub">mentioned_list 是 ["lisi"]，群里有张三、李四、王五：</div>
+  <div class="lane">
+    <div class="p"><div class="phone"><div class="pbar">张三的会话列表</div>
+      <div class="item"><div class="gav">项目群</div><div><div class="name">2026年超声项目群</div><div class="last">群通知助手：请今天下班前把…</div></div></div>
+      <div class="item"><div class="gav">通知</div><div><div class="name">销售部通知群</div><div class="last">……</div></div></div>
+    </div><div class="cap"><span class="who">张三</span>：没被提醒<br/>和普通消息一样</div></div>
+    <div class="p"><div class="phone" style="border-color:#dc2626"><div class="pbar">李四的会话列表</div>
+      <div class="item"><div class="gav">项目群</div><div><div class="name">2026年超声项目群</div><div class="last"><span class="red">[有人@我]</span> 群通知助手：…</div></div></div>
+      <div class="item"><div class="gav">通知</div><div><div class="name">销售部通知群</div><div class="last">……</div></div></div>
+    </div><div class="cap"><span class="who">李四</span>：被提醒<br/>列表里有醒目的 @ 提示</div></div>
+    <div class="p"><div class="phone"><div class="pbar">王五的会话列表</div>
+      <div class="item"><div class="gav">项目群</div><div><div class="name">2026年超声项目群</div><div class="last">群通知助手：请今天下班前把…</div></div></div>
+      <div class="item"><div class="gav">通知</div><div><div class="name">销售部通知群</div><div class="last">……</div></div></div>
+    </div><div class="cap"><span class="who">王五</span>：没被提醒<br/>和普通消息一样</div></div>
+  </div>
+  <div class="note">换成 ["@all"] 时，三个人都被提醒。「[有人@我]」这几个字是参照手机上手动 @ 人时的常见样子画的，应用发的 @ 是否完全一样⚠ 未实机验证。示意图，按官方文档的说明绘制，实际界面以企业微信为准。</div>
+</div>
+</body></html>

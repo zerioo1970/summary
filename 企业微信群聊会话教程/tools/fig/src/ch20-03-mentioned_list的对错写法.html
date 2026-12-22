@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.w { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+table.w th, table.w td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: middle; }
+table.w th { background: #e2e8f0; }
+.c { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #f1f5f9; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.ok { color: #059669; font-weight: 700; font-size: 18px; text-align: center; }
+.bad { color: #dc2626; font-weight: 700; font-size: 18px; text-align: center; }
+tr.good td { background: #ecfdf5; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">mentioned_list 的对错写法</div>
+  <table class="w">
+    <tr><th style="width:64px">对错</th><th style="width:380px">请求体里的写法</th><th>问题在哪</th></tr>
+    <tr class="good"><td class="ok">√</td><td><span class="c">"text":{"content":"…","mentioned_list":["lisi"]}</span></td><td>放在 text 里面，是数组，填账号</td></tr>
+    <tr class="good"><td class="ok">√</td><td><span class="c">"mentioned_list":["@all"]</span></td><td>提醒所有人</td></tr>
+    <tr><td class="bad">×</td><td><span class="c">"mentioned_list":["李四"]</span></td><td>填了姓名。要填账号（userid）</td></tr>
+    <tr><td class="bad">×</td><td><span class="c">"mentioned_list":"lisi"</span></td><td>写成了字符串，不是数组</td></tr>
+    <tr><td class="bad">×</td><td><span class="c">"mentioned_list":["all"]</span></td><td>少了 @，就不是「所有人」的意思</td></tr>
+    <tr><td class="bad">×</td><td><span class="c">{"chatid":…,"mentioned_list":[…],"text":{…}}</span></td><td>放到了第一层，不在 text 里面</td></tr>
+  </table>
+  <div class="note">模拟接口不检查 mentioned_list，以上写法都返回 errcode 0。真实服务器对错误写法返回什么、@ 是否生效，⚠ 未实测。返回 0 不代表 @ 成功，要在手机上看一次。</div>
+</div>
+</body></html>
