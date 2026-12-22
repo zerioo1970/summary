@@ -62,19 +62,19 @@
 
 | 章 | slug | 章 | slug | 章 | slug |
 |---|---|---|---|---|---|
-| 1 | ch01-what-is-app-message | 12 | ch12-send-to-all | 23 | ch23-send-mpnews |
-| 2 | ch02-create-app | 13 | ch13-invalid-receivers | 24 | ch24-card-text-notice |
-| 3 | ch03-visibility | 14 | ch14-receivers-from-db | 25 | ch25-card-news-notice |
-| 4 | ch04-trusted-ip | 15 | ch15-send-text | 26 | ch26-duplicate-check |
-| 5 | ch05-access-token | 16 | ch16-send-markdown | 27 | ch27-id-trans |
-| 6 | ch06-post-json | 17 | ch17-send-textcard | 28 | ch28-recall |
-| 7 | ch07-check-result | 18 | ch18-send-news | 29 | ch29-send-limits |
-| 8 | ch08-send-to-one | 19 | ch19-upload-media | 30 | ch30-notice-to-users |
-| 9 | ch09-send-to-many | 20 | ch20-send-image | 31 | ch31-retry-and-recall |
-| 10 | ch10-send-to-party | 21 | ch21-send-file | 32 | ch32-scheduled-task |
-| 11 | ch11-send-to-tag | 22 | ch22-send-voice-video | | |
+| 1 | 第01章-应用消息是什么 | 12 | 第12章-发给所有人 | 23 | 第23章-mpnews图文 |
+| 2 | 第02章-后台准备一：建自建应用 | 13 | 第13章-接收人有误时怎么办 | 24 | 第24章-模板卡片一：文本通知型 |
+| 3 | 第03章-后台准备二：设置可见范围 | 14 | 第14章-组合：从SQLServer读接收人 | 25 | 第25章-模板卡片二：图文展示型 |
+| 4 | 第04章-后台准备三：配置企业可信IP | 15 | 第15章-文本消息 | 26 | 第26章-防止重复发送 |
+| 5 | 第05章-第一次调用：取得access_token | 16 | 第16章-markdown消息 | 27 | 第27章-消息里显示成员姓名 |
+| 6 | 第06章-C#发POST请求并读取JSON | 17 | 第17章-文本卡片 | 28 | 第28章-撤回消息 |
+| 7 | 第07章-判断有没有发成功 | 18 | 第18章-图文消息 | 29 | 第29章-发送频率限制 |
+| 8 | 第08章-给一个人发第一条消息 | 19 | 第19章-上传文件取得media_id | 30 | 第30章-从数据库读通知，按人或部门发送 |
+| 9 | 第09章-发给多个人 | 20 | 第20章-发图片 | 31 | 第31章-失败重发和撤回发错的通知 |
+| 10 | 第10章-发给一个部门 | 21 | 第21章-发文件和保密消息 | 32 | 第32章-用任务计划程序定时发送 |
+| 11 | 第11章-发给一个标签 | 22 | 第22章-发语音和视频 | | |
 
-附录：`appendix-a-api-list.md`、`appendix-b-errcodes.md`、`appendix-c-debugging.md`、`appendix-d-callback.md`。
+附录：`附录A-接口速查表.md`、`附录B-错误码速查.md`、`附录C-调试方法.md`、`附录D-用时再查.md`。
 
 ## 4. 示例企业（模拟接口里的数据，全书统一）
 
