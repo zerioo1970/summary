@@ -18,6 +18,16 @@
 | `appsettings.json` 和 `GetConnectionString` | 连接串写在配置文件里，代码按名字读出来 |
 | `Results.Ok` / `Results.NotFound` | 返回 200 或 404，匿名对象自动转成 JSON |
 
+本章在整个流程里的位置（第 1 章 1.6 节的 8 个环节）：
+
+```mermaid
+graph TB
+  A["①–⑥ 认人、拿 code、换 userid<br/>第 4–6 章"] --> B["⑦ 按 userid 查 HRDB.dbo.Employee<br/>本章：先用网址里的登录名代替 userid"]
+  B --> C["⑧ 网页显示<br/>第 3 章"]
+```
+
+现在还没有 userid，就先让登录名直接写在网址里。到第 6 章，登录名改成从企业微信问来的 userid，查库这段代码原样复用。
+
 ## 开始之前
 
 - 上一章你已经知道：后端最终要按 userid 查 `dbo.Employee`，userid 就是表里的 `LoginName`。
@@ -134,7 +144,7 @@ SELECT LoginName, EmpName, Mobile FROM HRDB.dbo.Employee;
 
 > ⚠ 本段未实机验证：界面文字以 VS 2026 实际为准。
 
-为什么不勾 HTTPS：开发阶段用 http 就够了，省掉开发证书的信任提示。正式网站的 HTTPS 由 IIS 负责，第 7 章讲。
+为什么不勾 HTTPS：开发阶段用 http 就够了，省掉开发证书的信任提示。正式网站的 HTTPS 由 IIS 负责，第 11 章讲。
 
 模板生成的 `Program.cs` 只有这几行（用同一模板 `dotnet new web` 实测生成）：
 
@@ -158,7 +168,7 @@ app.Run();
 
 ### 2.2.2 把端口固定成 5080
 
-模板会随机分配一个端口（实测这次生成的是 5106）。第 3 章的前端要按固定端口找后端，所以改成 5080。打开「解决方案资源管理器 → Properties → launchSettings.json」，整个替换成：
+模板会随机分配一个端口（实测这次生成的是 5106）。后面第 4 章的模拟企业微信要把员工送回 `http://localhost:5080/`，端口必须固定，所以改成 5080。打开「解决方案资源管理器 → Properties → launchSettings.json」，整个替换成：
 
 ```json
 {
@@ -182,9 +192,9 @@ app.Run();
 |---|---|
 | `applicationUrl` | 网站监听的地址和端口 |
 | `launchUrl` | 按 F5 时浏览器自动打开哪个网址 |
-| `ASPNETCORE_ENVIRONMENT` | `Development` 表示开发环境：出错时浏览器里会显示详细异常，第 5 章部署时会换成 `Production` |
+| `ASPNETCORE_ENVIRONMENT` | `Development` 表示开发环境：出错时浏览器里会显示详细异常，第 9 章发布时会换成 `Production` |
 
-这个文件只在 VS 里按 F5 运行时起作用。发布到 IIS 以后不用它（第 6 章）。
+这个文件只在 VS 里按 F5 运行时起作用。发布到 IIS 以后不用它（第 10 章）。
 
 ### 2.2.3 安装 NuGet 包
 
@@ -340,7 +350,7 @@ Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string na
 
 **业务场景**：开发电脑和服务器的数据库地址、密码不一样。代码不动，只换配置文件。
 
-**反例**：正式服务器的密码不要写进开发用的 `appsettings.json` 再提交到代码库。第 5 章会把生产配置单独放在 `appsettings.Production.json`，只放在服务器上。
+**反例**：正式服务器的密码不要写进开发用的 `appsettings.json` 再提交到代码库。第 9 章会把生产配置单独放在 `appsettings.Production.json`，只放在服务器上。
 
 ### 2.4.1 加上连接串
 
@@ -487,6 +497,9 @@ app.MapGet("/", () => "WeComLogin 正在运行");
 // {loginName} 是路由参数，会自动传给同名的 lambda 参数 loginName
 app.MapGet("/api/employees/{loginName}", async (string loginName) =>
 {
+    // 写一行日志，运行时在 VS 的控制台窗口里能看到每次查的是谁
+    app.Logger.LogInformation("查询员工：{LoginName}", loginName);
+
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
 
@@ -498,6 +511,7 @@ app.MapGet("/api/employees/{loginName}", async (string loginName) =>
     await using var reader = await cmd.ExecuteReaderAsync();
     if (!await reader.ReadAsync())
     {
+        app.Logger.LogWarning("没有这个员工：{LoginName}", loginName);
         // 查不到返回 404，前端据此显示"没有这个员工"
         return Results.NotFound(new { message = $"找不到登录名为 {loginName} 的员工" });
     }
@@ -514,7 +528,7 @@ app.MapGet("/api/employees/{loginName}", async (string loginName) =>
 app.Run();
 ```
 
-ADO.NET 部分和你在 WebForm 里写的一样，只有两处不同：
+和 2.3–2.5 节相比，多了两行 `app.Logger` 日志，2.6.3 节讲。ADO.NET 部分和你在 WebForm 里写的一样，只有两处不同：
 
 | 写法 | 说明 |
 |---|---|
@@ -559,7 +573,48 @@ graph TB
   E -->|"没有"| G["Results.NotFound(...)<br/>404 + JSON"]
 ```
 
-第 4 章接入企业微信后，只是把 `zhangsan` 的来源从"网址最后一段"换成"用 code 向企业微信问出来的 userid"，查库这一段原样复用。
+第 6 章接入企业微信后，只是把 `zhangsan` 的来源从"网址最后一段"换成"用 code 向企业微信问出来的 userid"，查库这一段原样复用。
+
+### 2.6.3 看懂 VS 的控制台窗口
+
+按 F5 后弹出的黑色控制台窗口就是网站的日志。后面几章流程变长，出了问题先看这里。依次访问 `/api/employees/zhangsan` 和 `/api/employees/nobody`，窗口里实测是这样：
+
+```text
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5080
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\wecom-login\WeComLogin
+info: WeComLogin[0]
+      查询员工：zhangsan
+info: WeComLogin[0]
+      查询员工：nobody
+warn: WeComLogin[0]
+      没有这个员工：nobody
+```
+
+| 写法 | 窗口里显示 | 用途 |
+|---|---|---|
+| `app.Logger.LogInformation("查询员工：{LoginName}", loginName)` | `info: WeComLogin[0]`，下一行 `查询员工：zhangsan` | 记录正常走到了哪一步 |
+| `app.Logger.LogWarning(...)` | `warn: WeComLogin[0]` | 记录不正常、但不算出错的情况 |
+| 程序抛出异常 | `fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]`，后面是异常全文 | 出错时看这里，比浏览器里显示的更完整 |
+
+`WeComLogin` 是项目名，`[0]` 是事件编号，这里用不到。`{LoginName}` 是占位符，运行时换成后面的参数值。
+
+SQL Server 没启动时访问接口，窗口里实测出现：
+
+```text
+info: WeComLogin[0]
+      查询员工：zhangsan
+fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
+      An unhandled exception has occurred while executing the request.
+      Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. ...
+```
+
+`查询员工：zhangsan` 打出来了，紧跟着就是 `fail`，说明问题出在连数据库这一步，而不是路由没匹配上。**先找最后一条正常日志，再看后面的 fail**，就能判断流程停在哪一步。
 
 ## 🧱 类比
 
@@ -574,7 +629,7 @@ graph TB
 | `ConfigurationManager.ConnectionStrings["HRDB"].ConnectionString` | `builder.Configuration.GetConnectionString("HRDB")` |
 | 序列化 + `Response.Write` + 设 `ContentType` | `return Results.Ok(对象)` |
 
-有一处对不上：`.ashx` 由 IIS 按文件找到，Minimal API 的网址全由程序自己登记。所以部署时 IIS 只负责把请求转给程序（第 6 章）。
+有一处对不上：`.ashx` 由 IIS 按文件找到，Minimal API 的网址全由程序自己登记。所以部署时 IIS 只负责把请求转给程序（第 10 章）。
 
 ## ⚠ 踩坑警告
 

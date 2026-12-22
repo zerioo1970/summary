@@ -15,6 +15,9 @@ app.MapGet("/", () => "WeComLogin 正在运行");
 // {loginName} 是路由参数，会自动传给同名的 lambda 参数 loginName
 app.MapGet("/api/employees/{loginName}", async (string loginName) =>
 {
+    // 写一行日志，运行时在 VS 的控制台窗口里能看到每次查的是谁
+    app.Logger.LogInformation("查询员工：{LoginName}", loginName);
+
     await using var conn = new SqlConnection(connStr);
     await conn.OpenAsync();
 
@@ -26,6 +29,7 @@ app.MapGet("/api/employees/{loginName}", async (string loginName) =>
     await using var reader = await cmd.ExecuteReaderAsync();
     if (!await reader.ReadAsync())
     {
+        app.Logger.LogWarning("没有这个员工：{LoginName}", loginName);
         // 查不到返回 404，前端据此显示"没有这个员工"
         return Results.NotFound(new { message = $"找不到登录名为 {loginName} 的员工" });
     }
