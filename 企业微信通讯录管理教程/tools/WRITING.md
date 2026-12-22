@@ -1,6 +1,6 @@
 # 写作与实测说明（写每一章前先读完）
 
-本文件给编写本教程的人（包括 AI）看，读者不需要读。范本是第 13 章：模板 `tools/tpl/ch13-list-member-ids.md`，渲染结果 `docs/ch13-list-member-ids.md`。**先完整读一遍第 13 章再动笔**，结构、深度、语气都照它来。
+本文件给编写本教程的人（包括 AI）看，读者不需要读。范本是第 13 章：模板 `tools/tpl/第13章-读取全部成员的账号.md`，渲染结果 `docs/第13章-读取全部成员的账号.md`。**先完整读一遍第 13 章再动笔**，结构、深度、语气都照它来。
 
 ## 1. 用户的要求（必须做到）
 
@@ -32,29 +32,29 @@
 | 配图 | `docs/images/chNN-MM-中文名.png`，正文用 `![说明](images/chNN-MM-中文名.png)` 引用 |
 | 模拟接口 | 已有 `tools/mock/core.py`（数据、凭证、限制开关）、`h_13_list_id.py`、`h_20_user.py`、`h_30_dept.py`、`h_40_tag.py`；新接口写在新文件 `tools/mock/h_NN_名.py` |
 
-章节文件名（slug）固定如下，章与章之间的链接按这个写，例如 `[第 14 章](ch14-get-member.md)`：
+章节文件名（slug）固定如下，章与章之间的链接按这个写，例如 `[第 14 章](第14章-读取一个成员的详细信息.md)`：
 
 | 章 | slug | 章 | slug | 章 | slug |
 |---|---|---|---|---|---|
-| 1 | ch01-how-api-works | 17 | ch17-create-member | 33 | ch33-update-tag |
-| 2 | ch02-three-credentials | 18 | ch18-update-member | 34 | ch34-delete-tag |
-| 3 | ch03-contact-sync-secret | 19 | ch19-disable-member | 35 | ch35-list-tags |
-| 4 | ch04-trusted-ip | 20 | ch20-delete-member | 36 | ch36-get-tag-members |
-| 4A | ch04A-app-secret | | | | |
-| 5 | ch05-first-access-token | 21 | ch21-batch-delete-members | 37 | ch37-add-tag-members |
-| 6 | ch06-get-json | 22 | ch22-invite-members | 38 | ch38-remove-tag-members |
-| 7 | ch07-post-json | 23 | ch23-join-qrcode | 39 | ch39-read-excel |
-| 8 | ch08-jsonobject-body | 24 | ch24-active-stat | 40 | ch40-excel-upsert-members |
-| 9 | ch09-check-errcode | 25 | ch25-list-department-ids | 41 | ch41-excel-disable-missing |
-| 10 | ch10-token-expired | 26 | ch26-get-department | 42 | ch42-upload-media |
-| 11 | ch11-network-timeout | 27 | ch27-member-info-table | 43 | ch43-async-sync-users |
-| 12 | ch12-rate-limit | 28 | ch28-department-tree | 44 | ch44-replace-users |
-| 13 | ch13-list-member-ids | 29 | ch29-create-department | 45 | ch45-replace-departments |
-| 14 | ch14-get-member | 30 | ch30-update-department | 46 | ch46-export-members |
-| 15 | ch15-userid-by-mobile | 31 | ch31-delete-department | 47 | ch47-export-departments |
-| 16 | ch16-userid-by-email | 32 | ch32-create-tag | 48 | ch48-export-tag-members |
+| 1 | 第01章-企业微信API是怎么工作的 | 17 | 第17章-新增成员 | 33 | 第33章-修改标签名称 |
+| 2 | 第02章-三个凭证：corpid、Secret、access_token | 18 | 第18章-修改成员 | 34 | 第34章-删除标签 |
+| 3 | 第03章-后台准备一：开启通讯录同步并取得Secret | 19 | 第19章-禁用和启用成员 | 35 | 第35章-列出全部标签 |
+| 4 | 第04章-后台准备二：配置企业可信IP | 20 | 第20章-删除一个成员 | 36 | 第36章-查看标签里有哪些人 |
+| 4A | 第04A章-后台准备三：创建自建应用并取得Secret | | | | |
+| 5 | 第05章-第一次调用：取得access_token | 21 | 第21章-批量删除成员 | 37 | 第37章-给成员加标签 |
+| 6 | 第06章-C＃发GET请求并读取JSON | 22 | 第22章-邀请成员激活企业微信 | 38 | 第38章-给成员去掉标签 |
+| 7 | 第07章-C＃发POST请求 | 23 | 第23章-获取加入企业二维码 | 39 | 第39章-用C＃读取Excel |
+| 8 | 第08章-按条件组装请求体 | 24 | 第24章-查询活跃成员数 | 40 | 第40章-用Excel新增或更新成员 |
+| 9 | 第09章-判断接口有没有出错 | 25 | 第25章-读取全部部门ID | 41 | 第41章-以表格为准：表格里没有的人自动禁用 |
+| 10 | 第10章-access_token过期了怎么办 | 26 | 第26章-读取一个部门的详细信息 | 42 | 第42章-上传文件到企业微信 |
+| 11 | 第11章-网络异常和超时 | 27 | 第27章-组合：取出全部员工的账号、姓名、部门名称、手机号 | 43 | 第43章-异步增量导入成员 |
+| 12 | 第12章-调用频率限制 | 28 | 第28章-输出组织架构树 | 44 | 第44章-全量覆盖成员 |
+| 13 | 第13章-读取全部成员的账号 | 29 | 第29章-新增部门 | 45 | 第45章-全量覆盖部门 |
+| 14 | 第14章-读取一个成员的详细信息 | 30 | 第30章-修改部门 | 46 | 第46章-导出全部成员 |
+| 15 | 第15章-用手机号查账号 | 31 | 第31章-删除部门 | 47 | 第47章-导出全部部门 |
+| 16 | 第16章-用邮箱查账号 | 32 | 第32章-标签是什么，新建一个标签 | 48 | 第48章-导出标签成员 |
 
-附录：`appendix-a-api-list.md`、`appendix-b-errcodes.md`、`appendix-c-debugging.md`。各章标题和功能点见 `README.md` 目录，**不要改 README**（统一由主编更新）。
+附录：`附录A-接口速查表.md`、`附录B-错误码速查.md`、`附录C-调试方法.md`。各章标题和功能点见 `README.md` 目录，**不要改 README**（统一由主编更新）。
 
 ## 4. 示例企业（模拟接口里的数据，全书统一）
 

@@ -1,6 +1,6 @@
 """把 tools/tpl/*.md 渲染成 docs/*.md：{{code/路径}} 替换为该文件的完整内容。
 
-用法：python3 tools/render.py ch13-list-member-ids
+用法：python3 tools/render.py 第13章-读取全部成员的账号
 这样正文里的代码块和 code/ 下实测过的文件逐字一致。
 """
 import pathlib, re, sys

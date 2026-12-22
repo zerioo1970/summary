@@ -59,83 +59,83 @@
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 1 | [企业微信 API 是怎么工作的](docs/ch01-how-api-works.md) | 程序发请求、企业微信服务器返回 JSON，一问一答的全过程 | ✅ |
-| 2 | [三个凭证：corpid、Secret、access_token](docs/ch02-three-credentials.md) | 三个凭证各是什么、谁发给谁、为什么不直接用 Secret 调接口 | ✅ |
-| 3 | [后台准备一：开启通讯录同步并取得 Secret](docs/ch03-contact-sync-secret.md) | 后台菜单路径；「API 编辑通讯录」和只读权限的区别 | ✅ |
-| 4 | [后台准备二：配置企业可信IP](docs/ch04-trusted-ip.md) | 为什么要配；怎样查电脑的公网 IP；不配时的 60020 报错 | ✅ |
-| 4A | [后台准备三：创建自建应用并取得 Secret](docs/ch04A-app-secret.md) | 新建应用、AgentId 和 Secret、可见范围、应用自己的可信 IP；一个程序同时用两个 token；用错 Secret 时的 48009、48002 | ✅ |
-| 5 | [第一次调用：取得 access_token](docs/ch05-first-access-token.md) | 在 VS 2026 建控制台项目，调 `gettoken` | ✅ |
-| 6 | [C# 发 GET 请求并读取 JSON](docs/ch06-get-json.md) | `GetFromJsonAsync` + `JsonNode` 按字段名取值 | ✅ |
-| 7 | [C# 发 POST 请求](docs/ch07-post-json.md) | `PostAsJsonAsync` + 匿名对象，以及扩展方法是什么 | ✅ |
-| 8 | [按条件组装请求体](docs/ch08-jsonobject-body.md) | 用 `JsonObject` 实现「有值才传这个字段」 | ✅ |
-| 9 | [判断接口有没有出错](docs/ch09-check-errcode.md) | HTTP 是 200 也可能出错；errcode 和 errmsg；怎样查错误码 | ✅ |
-| 10 | [access_token 过期了怎么办](docs/ch10-token-expired.md) | 7200 秒有效期；42001、40014 报错；过期后重新获取 | ✅ |
-| 11 | [网络异常和超时](docs/ch11-network-timeout.md) | `HttpRequestException`、超时设置、用 try/catch 捕获 | ✅ |
-| 12 | [调用频率限制](docs/ch12-rate-limit.md) | 频率超限的报错；批量调用时加等待 | ✅ |
+| 1 | [企业微信 API 是怎么工作的](docs/第01章-企业微信API是怎么工作的.md) | 程序发请求、企业微信服务器返回 JSON，一问一答的全过程 | ✅ |
+| 2 | [三个凭证：corpid、Secret、access_token](docs/第02章-三个凭证：corpid、Secret、access_token.md) | 三个凭证各是什么、谁发给谁、为什么不直接用 Secret 调接口 | ✅ |
+| 3 | [后台准备一：开启通讯录同步并取得 Secret](docs/第03章-后台准备一：开启通讯录同步并取得Secret.md) | 后台菜单路径；「API 编辑通讯录」和只读权限的区别 | ✅ |
+| 4 | [后台准备二：配置企业可信IP](docs/第04章-后台准备二：配置企业可信IP.md) | 为什么要配；怎样查电脑的公网 IP；不配时的 60020 报错 | ✅ |
+| 4A | [后台准备三：创建自建应用并取得 Secret](docs/第04A章-后台准备三：创建自建应用并取得Secret.md) | 新建应用、AgentId 和 Secret、可见范围、应用自己的可信 IP；一个程序同时用两个 token；用错 Secret 时的 48009、48002 | ✅ |
+| 5 | [第一次调用：取得 access_token](docs/第05章-第一次调用：取得access_token.md) | 在 VS 2026 建控制台项目，调 `gettoken` | ✅ |
+| 6 | [C# 发 GET 请求并读取 JSON](docs/第06章-C＃发GET请求并读取JSON.md) | `GetFromJsonAsync` + `JsonNode` 按字段名取值 | ✅ |
+| 7 | [C# 发 POST 请求](docs/第07章-C＃发POST请求.md) | `PostAsJsonAsync` + 匿名对象，以及扩展方法是什么 | ✅ |
+| 8 | [按条件组装请求体](docs/第08章-按条件组装请求体.md) | 用 `JsonObject` 实现「有值才传这个字段」 | ✅ |
+| 9 | [判断接口有没有出错](docs/第09章-判断接口有没有出错.md) | HTTP 是 200 也可能出错；errcode 和 errmsg；怎样查错误码 | ✅ |
+| 10 | [access_token 过期了怎么办](docs/第10章-access_token过期了怎么办.md) | 7200 秒有效期；42001、40014 报错；过期后重新获取 | ✅ |
+| 11 | [网络异常和超时](docs/第11章-网络异常和超时.md) | `HttpRequestException`、超时设置、用 try/catch 捕获 | ✅ |
+| 12 | [调用频率限制](docs/第12章-调用频率限制.md) | 频率超限的报错；批量调用时加等待 | ✅ |
 
 ### 第二部分 成员
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 13 | [读取全部成员的账号](docs/ch13-list-member-ids.md) | `user/list_id`：一次取回全部账号、去重 | ✅ |
-| 14 | [读取一个成员的详细信息](docs/ch14-get-member.md) | `user/get`：字段说明；敏感字段为什么可能读不到 | ✅ |
-| 15 | [用手机号查账号](docs/ch15-userid-by-mobile.md) | `user/getuserid` | ✅ |
-| 16 | [用邮箱查账号](docs/ch16-userid-by-email.md) | `user/get_userid_by_email` | ✅ |
-| 17 | [新增成员](docs/ch17-create-member.md) | `user/create`：必填字段；账号或手机号重复 | ✅ |
-| 18 | [修改成员](docs/ch18-update-member.md) | `user/update`：不传的字段不变；部门会被整体替换 | ✅ |
-| 19 | [禁用和启用成员](docs/ch19-disable-member.md) | `user/update` 的 `enable` 字段；禁用和删除的区别 | ✅ |
-| 20 | [删除一个成员](docs/ch20-delete-member.md) | `user/delete`；删除前先确认 | ✅ |
-| 21 | [批量删除成员](docs/ch21-batch-delete-members.md) | `user/batchdelete`：最多 200 个；有一个无效账号整批失败 | ✅ |
-| 22 | [邀请成员激活企业微信](docs/ch22-invite-members.md) | `batch/invite` | ✅ |
-| 23 | [获取加入企业二维码](docs/ch23-join-qrcode.md) | `corp/get_join_qrcode` | ✅ |
-| 24 | [查询活跃成员数](docs/ch24-active-stat.md) | `user/get_active_stat` | ✅ |
+| 13 | [读取全部成员的账号](docs/第13章-读取全部成员的账号.md) | `user/list_id`：一次取回全部账号、去重 | ✅ |
+| 14 | [读取一个成员的详细信息](docs/第14章-读取一个成员的详细信息.md) | `user/get`：字段说明；敏感字段为什么可能读不到 | ✅ |
+| 15 | [用手机号查账号](docs/第15章-用手机号查账号.md) | `user/getuserid` | ✅ |
+| 16 | [用邮箱查账号](docs/第16章-用邮箱查账号.md) | `user/get_userid_by_email` | ✅ |
+| 17 | [新增成员](docs/第17章-新增成员.md) | `user/create`：必填字段；账号或手机号重复 | ✅ |
+| 18 | [修改成员](docs/第18章-修改成员.md) | `user/update`：不传的字段不变；部门会被整体替换 | ✅ |
+| 19 | [禁用和启用成员](docs/第19章-禁用和启用成员.md) | `user/update` 的 `enable` 字段；禁用和删除的区别 | ✅ |
+| 20 | [删除一个成员](docs/第20章-删除一个成员.md) | `user/delete`；删除前先确认 | ✅ |
+| 21 | [批量删除成员](docs/第21章-批量删除成员.md) | `user/batchdelete`：最多 200 个；有一个无效账号整批失败 | ✅ |
+| 22 | [邀请成员激活企业微信](docs/第22章-邀请成员激活企业微信.md) | `batch/invite` | ✅ |
+| 23 | [获取加入企业二维码](docs/第23章-获取加入企业二维码.md) | `corp/get_join_qrcode` | ✅ |
+| 24 | [查询活跃成员数](docs/第24章-查询活跃成员数.md) | `user/get_active_stat` | ✅ |
 
 ### 第三部分 部门
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 25 | [读取全部部门 ID](docs/ch25-list-department-ids.md) | `department/simplelist`：id、parentid、order | ✅ |
-| 26 | [读取一个部门的详细信息](docs/ch26-get-department.md) | `department/get`：部门名称、负责人 | ✅ |
-| 27 | [组合：取出全部员工的账号、姓名、部门名称、手机号](docs/ch27-member-info-table.md) | 把第 13、14、25、26 章串起来：先建「部门 ID → 名称」字典，再逐个读成员详情；读某人失败时跳过并记录 | ✅ |
-| 28 | [输出组织架构树](docs/ch28-department-tree.md) | 用 parentid 把部门排成树形 | ✅ |
-| 29 | [新增部门](docs/ch29-create-department.md) | `department/create` | ✅ |
-| 30 | [修改部门](docs/ch30-update-department.md) | `department/update`：改名、移动到别的上级部门 | ✅ |
-| 31 | [删除部门](docs/ch31-delete-department.md) | `department/delete`：部门下还有成员或子部门时删不掉 | ✅ |
+| 25 | [读取全部部门 ID](docs/第25章-读取全部部门ID.md) | `department/simplelist`：id、parentid、order | ✅ |
+| 26 | [读取一个部门的详细信息](docs/第26章-读取一个部门的详细信息.md) | `department/get`：部门名称、负责人 | ✅ |
+| 27 | [组合：取出全部员工的账号、姓名、部门名称、手机号](docs/第27章-组合：取出全部员工的账号、姓名、部门名称、手机号.md) | 把第 13、14、25、26 章串起来：先建「部门 ID → 名称」字典，再逐个读成员详情；读某人失败时跳过并记录 | ✅ |
+| 28 | [输出组织架构树](docs/第28章-输出组织架构树.md) | 用 parentid 把部门排成树形 | ✅ |
+| 29 | [新增部门](docs/第29章-新增部门.md) | `department/create` | ✅ |
+| 30 | [修改部门](docs/第30章-修改部门.md) | `department/update`：改名、移动到别的上级部门 | ✅ |
+| 31 | [删除部门](docs/第31章-删除部门.md) | `department/delete`：部门下还有成员或子部门时删不掉 | ✅ |
 
 ### 第四部分 标签
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 32 | [标签是什么，新建一个标签](docs/ch32-create-tag.md) | 标签和部门的区别；`tag/create` | ✅ |
-| 33 | [修改标签名称](docs/ch33-update-tag.md) | `tag/update` | ✅ |
-| 34 | [删除标签](docs/ch34-delete-tag.md) | `tag/delete` | ✅ |
-| 35 | [列出全部标签](docs/ch35-list-tags.md) | `tag/list` | ✅ |
-| 36 | [查看标签里有哪些人](docs/ch36-get-tag-members.md) | `tag/get` | ✅ |
-| 37 | [给成员加标签](docs/ch37-add-tag-members.md) | `tag/addtagusers`；部分成员失败时的 invalidlist | ✅ |
-| 38 | [给成员去掉标签](docs/ch38-remove-tag-members.md) | `tag/deltagusers` | ✅ |
+| 32 | [标签是什么，新建一个标签](docs/第32章-标签是什么，新建一个标签.md) | 标签和部门的区别；`tag/create` | ✅ |
+| 33 | [修改标签名称](docs/第33章-修改标签名称.md) | `tag/update` | ✅ |
+| 34 | [删除标签](docs/第34章-删除标签.md) | `tag/delete` | ✅ |
+| 35 | [列出全部标签](docs/第35章-列出全部标签.md) | `tag/list` | ✅ |
+| 36 | [查看标签里有哪些人](docs/第36章-查看标签里有哪些人.md) | `tag/get` | ✅ |
+| 37 | [给成员加标签](docs/第37章-给成员加标签.md) | `tag/addtagusers`；部分成员失败时的 invalidlist | ✅ |
+| 38 | [给成员去掉标签](docs/第38章-给成员去掉标签.md) | `tag/deltagusers` | ✅ |
 
 ### 第五部分 批量处理
 
 | 章 | 标题 | 讲的功能点 | 状态 |
 |---|---|---|---|
-| 39 | [用 C# 读取 Excel](docs/ch39-read-excel.md) | ClosedXML：打开文件、按行按列取值、数字格式单元格 | ✅ |
-| 40 | [用 Excel 新增或更新成员](docs/ch40-excel-upsert-members.md) | 表格列：员工ID、姓名、手机号、部门名称。部门名称写成从一级部门开始的完整路径（如「华东区/销售部」），解决重名；路径里不存在的部门自动新建；账号存在就修改，不存在就新增；表格里没有的人不动 | ✅ |
-| 41 | [以表格为准：表格里没有的人自动禁用](docs/ch41-excel-disable-missing.md) | 在第 40 章基础上，找出企业微信里有、表格里没有的人，先列出名单确认，再用 `enable = 0` 禁用；讲清禁用后的状态和怎样重新启用 | ✅ |
-| 42 | [上传文件到企业微信](docs/ch42-upload-media.md) | `media/upload`：取得 media_id | ✅ |
-| 43 | [异步增量导入成员](docs/ch43-async-sync-users.md) | 生成 CSV → `batch/syncuser` 提交任务 → `batch/getresult` 查询进度和每行结果 | ✅ |
-| 44 | [全量覆盖成员](docs/ch44-replace-users.md) | `batch/replaceuser`：文件里没有的人会被删除，怎样防止误删 | ✅ |
-| 45 | [全量覆盖部门](docs/ch45-replace-departments.md) | `batch/replaceparty` | ✅ |
-| 46 | [导出全部成员](docs/ch46-export-members.md) | `export/simple_user`、`export/user` → `export/get_result` → 下载 → 解密；完整讲清导出流程 | ✅ |
-| 47 | [导出全部部门](docs/ch47-export-departments.md) | `export/department`；沿用第 46 章的流程，只讲不同的地方，以及什么时候逐个读就够了 | ✅ |
-| 48 | [导出标签成员](docs/ch48-export-tag-members.md) | `export/taguser`；沿用第 46 章的流程，只讲不同的地方 | ✅ |
+| 39 | [用 C# 读取 Excel](docs/第39章-用C＃读取Excel.md) | ClosedXML：打开文件、按行按列取值、数字格式单元格 | ✅ |
+| 40 | [用 Excel 新增或更新成员](docs/第40章-用Excel新增或更新成员.md) | 表格列：员工ID、姓名、手机号、部门名称。部门名称写成从一级部门开始的完整路径（如「华东区/销售部」），解决重名；路径里不存在的部门自动新建；账号存在就修改，不存在就新增；表格里没有的人不动 | ✅ |
+| 41 | [以表格为准：表格里没有的人自动禁用](docs/第41章-以表格为准：表格里没有的人自动禁用.md) | 在第 40 章基础上，找出企业微信里有、表格里没有的人，先列出名单确认，再用 `enable = 0` 禁用；讲清禁用后的状态和怎样重新启用 | ✅ |
+| 42 | [上传文件到企业微信](docs/第42章-上传文件到企业微信.md) | `media/upload`：取得 media_id | ✅ |
+| 43 | [异步增量导入成员](docs/第43章-异步增量导入成员.md) | 生成 CSV → `batch/syncuser` 提交任务 → `batch/getresult` 查询进度和每行结果 | ✅ |
+| 44 | [全量覆盖成员](docs/第44章-全量覆盖成员.md) | `batch/replaceuser`：文件里没有的人会被删除，怎样防止误删 | ✅ |
+| 45 | [全量覆盖部门](docs/第45章-全量覆盖部门.md) | `batch/replaceparty` | ✅ |
+| 46 | [导出全部成员](docs/第46章-导出全部成员.md) | `export/simple_user`、`export/user` → `export/get_result` → 下载 → 解密；完整讲清导出流程 | ✅ |
+| 47 | [导出全部部门](docs/第47章-导出全部部门.md) | `export/department`；沿用第 46 章的流程，只讲不同的地方，以及什么时候逐个读就够了 | ✅ |
+| 48 | [导出标签成员](docs/第48章-导出标签成员.md) | `export/taguser`；沿用第 46 章的流程，只讲不同的地方 | ✅ |
 
 ### 附录
 
 | 附录 | 内容 | 状态 |
 |---|---|---|
-| A | [接口速查表](docs/appendix-a-api-list.md)：全部接口的地址、方法、用途、所在章节 | ✅ |
-| B | [错误码速查](docs/appendix-b-errcodes.md)：错误码、含义、处理办法 | ✅ |
-| C | [调试方法](docs/appendix-c-debugging.md)：官方接口调试工具、错误码查询页、怎样看原始 JSON | ✅ |
+| A | [接口速查表](docs/附录A-接口速查表.md)：全部接口的地址、方法、用途、所在章节 | ✅ |
+| B | [错误码速查](docs/附录B-错误码速查.md)：错误码、含义、处理办法 | ✅ |
+| C | [调试方法](docs/附录C-调试方法.md)：官方接口调试工具、错误码查询页、怎样看原始 JSON | ✅ |
 
 各章用到的接口都已核对官方文档（2026-12）。
 
