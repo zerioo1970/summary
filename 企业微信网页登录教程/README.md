@@ -84,8 +84,8 @@ graph TB
 | [第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md) | ✅ |
 | [第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md) | ✅ |
 | [第 4 章 本地模拟企业微信](docs/第04章-本地模拟企业微信.md) | ✅ |
-| **第 5 章 后端取 access_token** | 📝 |
-| 第 6 章 用 code 换 userid | 📝 |
+| [第 5 章 后端取 access_token](docs/第05章-后端取access_token.md) | ✅ |
+| **第 6 章 用 code 换 userid** | 📝 |
 | 第 7 章 查部门名称 | 📝 |
 | 第 8 章 页面接入授权流程 | 📝 |
 | 第 9 章 发布网站 | 📝 |
@@ -124,7 +124,7 @@ graph TB
 - 新建 `WeComMock` 项目：授权页、gettoken、getuserinfo、user/get、department/get
 - 同时运行两个程序；用浏览器走一遍模拟授权，看到地址栏带着 code 跳回
 
-**第 5 章 后端取 access_token**（`docs/第05章-后端取access_token.md`，实现环节 ⑤）
+**[第 5 章 后端取 access_token](docs/第05章-后端取access_token.md)**（实现环节 ⑤）
 - CorpID、Secret、接口地址放进 `appsettings.json` 的 `WeCom` 节
 - `HttpClient` 只建一个；`GetFromJsonAsync<JsonNode>` 读返回，按 `errcode` 判断成败
 - 先连模拟企业微信，再连真实服务器看 40013 等真实报错

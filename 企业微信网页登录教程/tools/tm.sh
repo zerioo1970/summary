@@ -6,6 +6,6 @@ dotnet build -v q 2>&1 | grep -E " error |warn" | head
 dotnet run --no-build --launch-profile http > /tmp/mock.log 2>&1 &
 MP=$!
 for i in $(seq 1 40); do curl -s localhost:5090/ >/dev/null && break; sleep 0.5; done
-TESTS="$1" bash /projects/sandbox/.tools/t2.sh
+if [ -n "$NOSITE" ]; then cd /projects/sandbox/.tools; bash "$1"; else TESTS="$1" bash /projects/sandbox/.tools/t2.sh; fi
 kill $MP; wait $MP 2>/dev/null
 echo "--- mock.log"; grep -v "^      Content root\|Hosting environment\|Press Ctrl\|Lifetime\[0\]$" /tmp/mock.log | head -${MLOGN:-40}

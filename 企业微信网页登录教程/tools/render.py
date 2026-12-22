@@ -11,7 +11,7 @@ for name in sys.argv[1:]:
         t = open(f'{R}/{p}', encoding='utf-8').read()
         return t[:-1] if t.endswith('\n') else t
     out = re.sub(r'^\{\{(code/[^}]+)\}\}$', rep, s, flags=re.M)
-    left = re.findall(r'\{\{[^}]+\}\}', out)
+    left = re.findall(r'\{\{code/[^}]+\}\}', out)
     imgs = [i for i in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', out) if not os.path.exists(f'{R}/docs/{i}')]
     open(f'{R}/docs/{name}.md', 'w', encoding='utf-8').write(out)
     print(name, '行数', out.count('\n'), '未替换', left, '缺图', imgs)
