@@ -52,7 +52,7 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 | 章节 | 状态 |
 | --- | --- |
-| [第 1 章 网页怎么知道"你是谁"](docs/ch01-how-it-works.md) | ✅ |
+| [第 1 章 网页怎么知道"你是谁"](docs/第01章-网页怎么知道你是谁.md) | ✅ |
 | **第 2 章 Minimal API 用 ADO.NET 读员工** | 📝 |
 | 第 3 章 React 页面显示员工信息 | 📝 |
 | 第 4 章 接入企业微信身份 | 📝 |
@@ -69,7 +69,7 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 ### 第一部分 原理和准备
 
-**[第 1 章 网页怎么知道"你是谁"](docs/ch01-how-it-works.md)**
+**[第 1 章 网页怎么知道"你是谁"](docs/第01章-网页怎么知道你是谁.md)**
 - 为什么手机浏览器自己拿不到身份：身份在企业微信手里，要走一次跳转
 - 时序图：授权链接 → 带 code 跳回 → 服务器用 code 换 userid
 - 三个凭证：企业ID（CorpID）、应用ID（AgentId）、应用 Secret，各放在哪、谁能看
@@ -78,21 +78,21 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 ### 第二部分 本地开发（先不碰企业微信）
 
-**第 2 章 Minimal API 用 ADO.NET 读员工**（`docs/ch02-minimal-api-ado.md`）
+**第 2 章 Minimal API 用 ADO.NET 读员工**（`docs/第02章-MinimalAPI用ADO.NET读员工.md`）
 - VS 2026 新建「ASP.NET Core 空」项目，看懂 `Program.cs` 那十几行
 - 路由映射：`app.MapGet("/api/employees/{loginName}", ...)`
 - 连接串放 `appsettings.json`（SQL 登录写法），用 `SqlDataReader` 读一行，返回匿名对象自动变成 JSON
 - 查不到返回 404：`Results.NotFound()`
 - 动手：浏览器访问 `/api/employees/zhangsan` 看到 JSON
 
-**第 3 章 React 页面显示员工信息**（`docs/ch03-react-show-employee.md`）
+**第 3 章 React 页面显示员工信息**（`docs/第03章-React页面显示员工信息.md`）
 - VS Code 用 Vite `react-ts` 模板建项目，看懂目录结构
 - 用 TypeScript 类型 `Employee` 描述接口返回的 JSON
 - `useState` + `useEffect` + `fetch` 取数据并显示
 - Vite 开发代理：把 `/api` 转发到后端端口，开发时也不用处理跨域
 - 动手：电脑浏览器打开页面，看到三项信息
 
-**第 4 章 接入企业微信身份**（`docs/ch04-wecom-identity.md`）
+**第 4 章 接入企业微信身份**（`docs/第04章-接入企业微信身份.md`）
 - 后端新增 `GET /api/me?code=`：`gettoken` → `auth/getuserinfo` 拿 userid → 按 `LoginName` 查库
 - 前端：地址栏没有 code 就跳到授权链接；有 code 就调 `/api/me`
 - 授权链接怎么拼：`redirect_uri` 为什么必须 URL 编码，`#wechat_redirect` 为什么不能少
@@ -101,13 +101,13 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 ### 第三部分 部署
 
-**第 5 章 前后端合成一个站点**（`docs/ch05-single-site.md`）
+**第 5 章 前后端合成一个站点**（`docs/第05章-前后端合成一个站点.md`）
 - `npm run build` 把前端输出到后端的 `wwwroot`
 - `UseDefaultFiles`、`UseStaticFiles`、`MapFallbackToFile`：分别起什么作用，少一个会怎样
 - 生产环境配置 `appsettings.Production.json`：连接串、CorpID、AgentId、Secret
 - VS 2026「发布 → 文件夹」生成发布包，看懂里面每个文件
 
-**第 6 章 部署到 Windows Server + IIS**（`docs/ch06-iis-deploy.md`）
+**第 6 章 部署到 Windows Server + IIS**（`docs/第06章-部署到WindowsServer和IIS.md`）
 - 服务器管理器安装 IIS 角色（勾选哪些功能）
 - 安装 .NET 10 Hosting Bundle，以及装完为什么要重启 IIS
 - 新建网站，应用程序池选「无托管代码」，理由是什么
@@ -116,14 +116,14 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 - Windows 防火墙放行 80/443
 - 动手：在电脑浏览器用 `http://服务器IP/api/employees/zhangsan` 验证
 
-**第 7 章 域名、备案和 HTTPS 证书**（`docs/ch07-domain-https.md`）
+**第 7 章 域名、备案和 HTTPS 证书**（`docs/第07章-域名、备案和HTTPS证书.md`）
 - 为什么企业微信要求备案主体和企业一致
 - 以公司主体购买域名、办理 ICP 备案的流程和时间（以接入商的要求为准）
 - DNS 解析到服务器公网 IP；公司网络要做的端口映射
 - 申请免费 HTTPS 证书并在 IIS 绑定 443 端口，设置到期自动续期
 - 动手：电脑浏览器用 `https://你的域名/` 打开页面，地址栏显示锁标志
 
-**第 8 章 企业微信后台配置与手机实测**（`docs/ch08-wecom-config.md`）
+**第 8 章 企业微信后台配置与手机实测**（`docs/第08章-企业微信后台配置与手机实测.md`）
 - 网页授权及 JS-SDK 可信域名：下载 `WW_verify_xxx.txt` 放到网站根目录完成校验
 - 企业可信IP：填服务器的公网出口 IP，不填会报 60020
 - 应用主页设为 `https://你的域名/`，设置可见范围
@@ -132,18 +132,22 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 ### 附录
 
-**附录 A 故障排查表**（`docs/appendix-a-troubleshooting.md`）
+**附录 A 故障排查表**（`docs/附录A-故障排查表.md`）
 - 企业微信：50001（跳转域名不在可信域名下）、40029（刷新页面导致 code 被重复使用）、60020（IP 不在可信列表）、40014（token 无效）
 - IIS：500.30（应用启动失败）、500.19（没装 Hosting Bundle）、页面空白（静态文件路径问题）
 - SQL Server：错误 18456 `Login failed for user`（没开混合验证模式 / 密码错 / 登录被禁用）
 
-**附录 B 安全须知**（`docs/appendix-b-security.md`）
+**附录 B 安全须知**（`docs/附录B-安全须知.md`）
 - Secret 只放在服务器，绝不进前端代码
 - code 为什么只能用一次、5 分钟过期
 - `appsettings.Production.json` 里的数据库密码怎么保护
 - 什么时候需要加 Cookie 会话（本教程不加，保持代码最简）
 
 ---
+
+## 文件命名
+
+正文文件名和章标题一致：`docs/第NN章-章标题.md`（两位数章号保证排序，去掉空格、英文引号和 + 号），附录为 `docs/附录X-标题.md`。代码目录 `code/chNN/` 不改名。
 
 ## 代码
 
