@@ -1,0 +1,1 @@
+echo "################ 数据库没启动"; WAIT=20000 CH=ch03 TESTS=/projects/sandbox/.tools/t03.sh LOGN=0 CASES='[["zhangsan","/","ch03-04-数据库没启动.png"]]' timeout 50 bash /projects/sandbox/.tools/t2.sh 2>&1 | grep -v "^--- app.log"

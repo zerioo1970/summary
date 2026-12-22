@@ -1,6 +1,6 @@
 . /projects/sandbox/.tools/env.sh
 C=/projects/sandbox/summary/企业微信网页登录教程/code
-W=/projects/sandbox/.tools/run2; rm -rf $W; mkdir -p $W; cp -r $C/ch02/WeComLogin $W/; cd $W/WeComLogin
+W=/projects/sandbox/.tools/run2; rm -rf $W; mkdir -p $W; cp -r $C/${CH:-ch02}/WeComLogin $W/; cd $W/WeComLogin
 sed -i 's/Server=\./Server=127.0.0.1/' appsettings.json
 [ -n "$PRE" ] && . "$PRE"
 dotnet build -v q 2>&1 | grep -E "error|warn" | head

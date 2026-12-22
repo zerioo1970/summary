@@ -82,8 +82,8 @@ graph TB
 | --- | --- |
 | [第 1 章 网页怎么知道"你是谁"](docs/第01章-网页怎么知道你是谁.md) | ✅ |
 | [第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md) | ✅ |
-| **第 3 章 HTML 和 fetch 显示员工信息** | 📝 |
-| 第 4 章 本地模拟企业微信 | 📝 |
+| [第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md) | ✅ |
+| **第 4 章 本地模拟企业微信** | 📝 |
 | 第 5 章 后端取 access_token | 📝 |
 | 第 6 章 用 code 换 userid | 📝 |
 | 第 7 章 查部门名称 | 📝 |
@@ -114,7 +114,7 @@ graph TB
 - VS 2026 新建「ASP.NET Core 空」项目，`MapGet` 和路由参数，`appsettings.json` 连接串
 - `Results.Ok` / `Results.NotFound` 返回 JSON；看懂 VS 控制台日志
 
-**第 3 章 HTML 和 fetch 显示员工信息**（`docs/第03章-HTML和fetch显示员工信息.md`，实现环节 ③ ⑧）
+**[第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md)**（实现环节 ③ ⑧）
 - `wwwroot` 和 `UseDefaultFiles` / `UseStaticFiles`：后端顺便提供网页
 - `fetch` + `await`：网页调用 `/api/employees/zhangsan`，按状态码区分查到和查不到
 - 修改页面元素：`getElementById`、`textContent`、`hidden`；F12 网络面板看请求

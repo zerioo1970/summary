@@ -1,0 +1,64 @@
+<!-- D:\wecom-login\WeComLogin\wwwroot\index.html -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- 让手机按屏幕宽度显示，不缩成一小块 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>员工信息</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; font-size: 18px; }
+    .err { color: #c00; }
+  </style>
+</head>
+<body>
+  <h1>员工信息</h1>
+  <p id="msg">正在查询…</p>
+  <div id="info" hidden>
+    <p>登录名：<span id="loginName"></span></p>
+    <p>姓名：<span id="empName"></span></p>
+    <p>手机：<span id="mobile"></span></p>
+  </div>
+
+  <script>
+    // 本章先从网址里读登录名（例如 /?loginName=lisi），没写就查 zhangsan
+    // 第 8 章会换成"从企业微信拿 code"
+    const loginName = new URLSearchParams(location.search).get('loginName') ?? 'zhangsan';
+    const msg = document.getElementById('msg');
+
+    async function load() {
+      // 页面和接口在同一个网站，地址只写 /api/... 就行
+      const res = await fetch('/api/employees/' + encodeURIComponent(loginName));
+
+      if (res.status === 404) {
+        // 404 时后端返回 { message: "找不到登录名为 ... 的员工" }
+        const err = await res.json();
+        msg.textContent = err.message;
+        msg.className = 'err';
+        return;
+      }
+      if (!res.ok) {
+        // 500 等：后端出了异常，返回的不是 JSON，只显示状态码，详情看 VS 控制台
+        msg.textContent = '服务器出错，状态码 ' + res.status;
+        msg.className = 'err';
+        return;
+      }
+
+      const data = await res.json();
+
+      // textContent 只当文字显示，不会把内容当成 HTML 执行
+      document.getElementById('loginName').textContent = data.loginName;
+      document.getElementById('empName').textContent = data.empName;
+      document.getElementById('mobile').textContent = data.mobile ?? '（未登记）';
+      msg.hidden = true;
+      document.getElementById('info').hidden = false;
+    }
+
+    // 网络不通、返回的不是 JSON 等意外，都在这里显示出来
+    load().catch(err => {
+      msg.textContent = '出错了：' + err.message;
+      msg.className = 'err';
+    });
+  </script>
+</body>
+</html>
