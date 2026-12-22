@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.c3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.c3 .box { min-height: 170px; }
+.c3 p { font-size:14px; margin-top:6px; color:#374151; }
+.big { font-size:18px; font-weight:700; margin-bottom:6px; }
+.del { border-color:#dc2626; background:#fef2f2; }
+.person.d { background:#fecaca; text-decoration: line-through; }
+</style></head><body>
+<div class="fig">
+  <div class="title">全量覆盖：任务完成后，企业通讯录和文件完全一致</div>
+  <div class="c3">
+    <div class="box req">
+      <h3>只在文件里</h3>
+      <div class="big">→ 新增</div>
+      <span class="person a">周八 zhouba</span>
+      <p>和增量导入（第 43 章）一样。</p>
+    </div>
+    <div class="box resp">
+      <h3>文件里有，企业里也有</h3>
+      <div class="big">→ 以文件为准</div>
+      <span class="person b">张三</span><span class="person b">李四</span><span class="person b">王五</span><span class="person b">赵六</span>
+      <p>文件里写了的字段完全按文件改；文件里没有的列不更新。</p>
+    </div>
+    <div class="box del">
+      <h3>只在企业里</h3>
+      <div class="big">→ 删除</div>
+      <span class="person d">孙七 sunqi</span>
+      <p><b>是删除，不是禁用。</b>和第 20 章一样不能恢复。这是和增量导入唯一的区别。</p>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col box warn">
+      <h3>防止误删：提交前先预览</h3>
+      <div style="font-size:14px;line-height:1.7">user/list_id 取现有账号 → 和文件对比 → 列出「将删除」名单 → 输入 y 确认才提交</div>
+    </div>
+  </div>
+  <div class="note">规则依据官方文档「全量覆盖成员」（内容已转述）。图中的人是本章第 2 步的例子：人事名单里没有孙七。</div>
+</div>
+</body></html>

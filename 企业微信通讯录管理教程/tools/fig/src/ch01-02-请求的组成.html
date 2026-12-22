@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.url { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; display: flex; flex-wrap: nowrap; margin: 10px 0 4px; }
+.seg { padding: 6px 4px; border-bottom: 4px solid; white-space: nowrap; }
+.s1 { border-color: #2563eb; background: #eff6ff; }
+.s2 { border-color: #7c3aed; background: #f5f3ff; }
+.s3 { border-color: #059669; background: #ecfdf5; }
+.s4 { border-color: #d97706; background: #fffbeb; }
+.lab { display: flex; font-size: 13px; }
+.lab div { padding: 2px 4px; }
+table.rec td:first-child { white-space: nowrap; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一个请求由哪几部分组成</div>
+  <div class="sub">以本章的 gettoken 和第 13 章的 user/list_id 为例</div>
+  <div class="box req">
+    <h3>GET 请求：参数全在地址里</h3>
+    <div class="url">
+      <span class="seg s1">GET</span>&nbsp;
+      <span class="seg s2">https://qyapi.weixin.qq.com/cgi-bin/gettoken</span><span class="seg s3">?corpid=ww123…&amp;corpsecret=…</span>
+    </div>
+    <div class="lab"><div style="color:#2563eb">① 方法</div><div style="color:#7c3aed;margin-left:40px">② 地址（哪台服务器、哪个接口）</div><div style="color:#059669;margin-left:118px">③ 查询字符串</div></div>
+  </div>
+  <div class="arrow">＋</div>
+  <div class="box warn">
+    <h3>POST 请求：地址里只放 access_token，数据放在请求体</h3>
+    <div class="url">
+      <span class="seg s1">POST</span>&nbsp;
+      <span class="seg s2">https://qyapi.weixin.qq.com/cgi-bin/user/list_id</span><span class="seg s3">?access_token=…</span>
+    </div>
+    <div class="url"><span class="seg s4">{"limit":10000}</span></div>
+    <div class="lab"><div style="color:#d97706">④ 请求体（JSON 文本）</div></div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>部分</th><th>作用</th><th>熟悉的对照</th></tr>
+    <tr><td>① 方法</td><td>GET 取数据；POST 提交数据（企业微信多数写操作用 POST）</td><td>表单的 method="get" / "post"</td></tr>
+    <tr><td>② 地址</td><td>服务器 qyapi.weixin.qq.com + 接口路径 /cgi-bin/…</td><td>要调用的存储过程名</td></tr>
+    <tr><td>③ 查询字符串</td><td>? 后面的 名=值，用 &amp; 隔开</td><td>Request.QueryString["corpid"]</td></tr>
+    <tr><td>④ 请求体</td><td>POST 时随请求发送的 JSON；GET 没有</td><td>Request.Form 提交的内容</td></tr>
+  </table>
+</div>
+</body></html>

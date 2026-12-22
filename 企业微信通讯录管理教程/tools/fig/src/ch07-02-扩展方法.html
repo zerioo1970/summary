@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.8; white-space: pre; }
+  .t { background: #fde68a; }
+</style></head><body>
+<div class="fig">
+  <div class="title">扩展方法：写成实例方法的样子，编译后是调用静态方法</div>
+  <div class="box">
+    <h3>System.Net.Http.Json 里的定义（简化）</h3>
+<div class="code">public static class HttpClientJsonExtensions
+{
+    public static Task&lt;HttpResponseMessage&gt; PostAsJsonAsync&lt;TValue&gt;(
+        <span class="t">this HttpClient client</span>, string? requestUri, TValue value, …)
+}</div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="col"><div class="box req">
+      <h3>你写的</h3>
+<div class="code"><span class="t">http</span>.PostAsJsonAsync(url, body)</div>
+    </div></div>
+    <div class="col" style="flex:0 0 40px"><div class="arrow" style="margin-top:30px">=</div></div>
+    <div class="col"><div class="box resp">
+      <h3>编译器实际调用的</h3>
+<div class="code">HttpClientJsonExtensions
+  .PostAsJsonAsync(<span class="t">http</span>, url, body)</div>
+    </div></div>
+  </div>
+  <div class="note">三个条件：方法在静态类里、方法是静态的、第一个参数前面有 this。HttpClient 类本身没有 PostAsJsonAsync，所以文件开头必须 using System.Net.Http.Json，编译器才知道去哪个静态类里找。</div>
+</div>
+</body></html>

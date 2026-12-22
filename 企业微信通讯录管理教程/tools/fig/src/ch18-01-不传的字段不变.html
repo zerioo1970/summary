@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.three { display: flex; gap: 14px; align-items: stretch; }
+.three > div { flex: 1; min-width: 0; }
+table.rec { font-size: 14px; }
+table.rec th, table.rec td { padding: 4px 7px; }
+.mid { flex: 0 0 180px !important; display: flex; flex-direction: column; justify-content: center; }
+td.same { color: #6b7280; }
+</style></head><body>
+<div class="fig">
+  <div class="title">user/update：请求体里有的字段才改，没有的字段保持原样</div>
+  <div class="three">
+    <div class="box">
+      <h3>修改前（user/get）</h3>
+      <table class="rec">
+        <tr><th>字段</th><th>值</th></tr>
+        <tr><td>userid</td><td class="mono">lisi</td></tr>
+        <tr><td>name</td><td>李四</td></tr>
+        <tr class="hl"><td>position</td><td>销售员</td></tr>
+        <tr><td>mobile</td><td class="mono">13800000002</td></tr>
+        <tr><td>department</td><td class="mono">[2]</td></tr>
+      </table>
+    </div>
+    <div class="mid">
+      <div class="box req">
+        <h3>请求体</h3>
+        <pre class="mono" style="font-size:13px">{
+  "userid": "lisi",
+  "position": "销售主管"
+}</pre>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box resp mono" style="font-size:13px">{"errcode":0,<br>&nbsp;"errmsg":"updated"}</div>
+    </div>
+    <div class="box">
+      <h3>修改后（user/get）</h3>
+      <table class="rec">
+        <tr><th>字段</th><th>值</th></tr>
+        <tr><td>userid</td><td class="mono same">lisi</td></tr>
+        <tr><td>name</td><td class="same">李四（没变）</td></tr>
+        <tr class="hl"><td>position</td><td><b>销售主管</b></td></tr>
+        <tr><td>mobile</td><td class="mono same">13800000002</td></tr>
+        <tr><td>department</td><td class="mono same">[2]</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">userid 是唯一必填的字段，用来找人，它本身不会被改。请求体里只有 position，所以只有职务变了；name、mobile、department 没出现在请求体里，原值保留（模拟接口实测）。和 SQL 的 <span class="mono">UPDATE … SET position = N'销售主管' WHERE userid = 'lisi'</span> 一样，SET 里没写的列不动。</div>
+</div>
+</body></html>

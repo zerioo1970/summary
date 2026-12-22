@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tree { font-size: 15px; line-height: 2.0; }
+.node { display: inline-block; padding: 1px 10px; border-radius: 6px; background: #e2e8f0; }
+.node.root { background: #c7d2fe; }
+.node.s { background: #fde68a; }
+.ord { color: #6b7280; font-size: 13px; margin-left: 6px; }
+.ind1 { margin-left: 26px; } .ind2 { margin-left: 52px; }
+.line { color: #94a3b8; font-family: "DejaVu Sans Mono", monospace; }
+</style></head><body>
+<div class="fig">
+  <div class="title">simplelist 只给三个数字，靠 parentid 拼出组织架构</div>
+  <div class="row">
+    <div class="col">
+      <div class="box resp">
+        <h3>返回的 department_id（4 项）</h3>
+        <table class="rec mono">
+          <tr><th>id</th><th>parentid</th><th>order</th></tr>
+          <tr><td>1</td><td>0</td><td>100000000</td></tr>
+          <tr class="hl"><td>2</td><td>1</td><td>99999000</td></tr>
+          <tr class="hl"><td>3</td><td>1</td><td>99998000</td></tr>
+          <tr class="hl2"><td>4</td><td>3</td><td>99997000</td></tr>
+        </table>
+        <p class="note">没有部门名称。名称要用第 26 章的 department/get 读。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <h3>按 parentid 连起来，就是后台看到的样子</h3>
+        <div class="tree">
+          <div><span class="node root">1 示例科技有限公司</span><span class="ord">parentid 0，根部门</span></div>
+          <div class="ind1"><span class="line">├ </span><span class="node s">2 销售部</span><span class="ord">order 99999000</span></div>
+          <div class="ind1"><span class="line">└ </span><span class="node s">3 华东区</span><span class="ord">order 99998000</span></div>
+          <div class="ind2"><span class="line">└ </span><span class="node">4 销售部</span><span class="ord">parentid 3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">黄色的部门 2、3 有同一个上级（部门 1），它们之间谁排前面看 order：<b>order 大的排在前面</b>，99999000 &gt; 99998000，所以销售部在华东区上面。order 只在同一个上级下面比较，部门 4 的 order 和部门 2、3 没有关系。右边的名称是为了看懂图加上的，接口不返回。</div>
+</div>
+</body></html>

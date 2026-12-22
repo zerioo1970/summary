@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.blk { display:flex; flex-wrap: nowrap; margin: 8px 0 4px; }
+.c { width: 20px; height: 26px; border: 1px solid #94a3b8; margin-right: 1px; font-size: 10px; display:flex; align-items:center; justify-content:center; font-family:"DejaVu Sans Mono",monospace; }
+.c.d { background:#e2e8f0; }
+.c.p { background:#fde68a; font-weight:700; }
+.lbl { font-size: 13px; color:#4b5563; }
+.res { font-size: 14px; margin-top: 8px; line-height:1.6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">数据补到 32 字节的倍数，.NET 的 PKCS7 只认 16 以内</div>
+  <div class="box">
+    <h3>export/user 的文件：明文 1895 字节，补 25 个字节到 1920（= 32 × 60）</h3>
+    <div class="lbl">最后一块 32 个字节：7 个数据字节 + 25 个补位字节，每个补位字节的值都是 25（十六进制 19）</div>
+    <div class="blk" id="b1"></div>
+    <div class="res"><span class="tag g">能用</span> 自己去补位：读最后一个字节 = 25，去掉 25 个字节<br/><span class="tag o">报错</span> PaddingMode.PKCS7：AES 的块是 16 字节，补位值只能是 1–16，看到 25 就报 <span class="mono">Padding is invalid and cannot be removed</span></div>
+  </div>
+  <div class="box" style="margin-top:14px">
+    <h3>export/simple_user 的文件：明文 283 字节，补 5 个字节到 288（= 32 × 9）</h3>
+    <div class="blk" id="b2"></div>
+    <div class="res">补位值 5 不超过 16，PaddingMode.PKCS7 碰巧也能去掉。<b>这次能用，换个接口、换一批人就可能报错</b></div>
+  </div>
+  <div class="note">字节数是第 46 章程序在模拟接口上的实测结果。补位规则按官方文档：PKCS#7 填充至 32 字节的倍数。</div>
+</div>
+<script>
+function fill(id, data, pad){ const b=document.getElementById(id);
+  for(let i=0;i<data;i++){ const c=document.createElement('div'); c.className='c d'; c.textContent='··'; b.appendChild(c);}
+  for(let i=0;i<pad;i++){ const c=document.createElement('div'); c.className='c p'; c.textContent=pad.toString(16).padStart(2,'0'); b.appendChild(c);} }
+fill('b1',7,25); fill('b2',27,5);
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.ui { display: flex; border: 2px solid #cbd5e1; border-radius: 8px; overflow: hidden; font-size: 14px; }
+.nav { width: 170px; background: #1e293b; color: #cbd5e1; padding: 12px 0; }
+.nav div { padding: 7px 16px; }
+.nav .on { background: #2563eb; color: #fff; }
+.nav .grp { color: #94a3b8; font-size: 12px; padding-top: 12px; }
+.main { flex: 1; padding: 14px 18px; background: #fff; }
+.crumb { color: #64748b; font-size: 13px; margin-bottom: 10px; }
+.item { display: flex; align-items: center; border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
+.item .k { width: 120px; color: #475569; }
+.item .v { flex: 1; }
+.btn { display: inline-block; border: 1px solid #2563eb; color: #2563eb; border-radius: 4px; padding: 1px 10px; margin-left: 8px; font-size: 13px; }
+.sw { display: inline-block; width: 36px; height: 20px; border-radius: 10px; background: #22c55e; vertical-align: middle; position: relative; }
+.sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; }
+.mark { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #dc2626; color: #fff; text-align: center; line-height: 22px; font-weight: 700; font-size: 13px; margin-right: 6px; }
+.radio { margin-right: 14px; }
+.radio b { color: #2563eb; }
+.stamp { float: right; border: 2px solid #d97706; color: #d97706; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">「通讯录同步」页面 <span class="stamp">示意图，不是截图</span></div>
+  <div class="ui">
+    <div class="nav">
+      <div>首页</div>
+      <div>通讯录</div>
+      <div>应用管理</div>
+      <div class="grp">安全与管理</div>
+      <div class="on"><span class="mark">1</span>管理工具</div>
+      <div>我的企业</div>
+    </div>
+    <div class="main">
+      <div class="crumb">管理工具 › <b><span class="mark">2</span>通讯录同步</b></div>
+      <div class="item"><div class="k"><span class="mark">3</span>API 接口同步</div><div class="v"><span class="sw"></span> 已开启</div></div>
+      <div class="item"><div class="k"><span class="mark">4</span>权限</div><div class="v"><span class="radio">○ 仅读取通讯录</span><span class="radio"><b>● API 编辑通讯录</b></span><span class="btn">编辑</span></div></div>
+      <div class="item"><div class="k"><span class="mark">5</span>Secret</div><div class="v mono">••••••••••••••••<span class="btn">查看</span></div></div>
+      <div class="item"><div class="k">企业可信IP</div><div class="v" style="color:#64748b">未配置 <span class="btn">配置</span>（第 4 章）</div></div>
+    </div>
+  </div>
+  <div class="note">① 左侧菜单进入「管理工具」（新版后台放在「安全与管理」分组下）→ ② 点「通讯录同步」→ ③ 开启 API 接口同步 → ④ 设置权限 → ⑤ 点「查看」，Secret 会发到管理员的企业微信里，在手机或电脑上的企业微信确认后查看。<br/>示意图，按官方文档的说明绘制，实际界面以企业微信后台为准。</div>
+</div>
+</body></html>

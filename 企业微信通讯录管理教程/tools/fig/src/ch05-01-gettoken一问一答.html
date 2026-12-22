@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .url { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; line-height: 2; word-break: break-all; }
+  .p1 { background: #e2e8f0; padding: 2px 4px; border-radius: 4px; }
+  .p2 { background: #bfdbfe; padding: 2px 4px; border-radius: 4px; }
+  .p3 { background: #fde68a; padding: 2px 4px; border-radius: 4px; }
+  .p4 { background: #fecaca; padding: 2px 4px; border-radius: 4px; }
+  table.rec td:first-child { white-space: nowrap; }
+</style></head><body>
+<div class="fig">
+  <div class="title">gettoken：用企业 ID 和 Secret 换一张有效期 2 小时的「通行证」</div>
+  <div class="box req">
+    <h3>① 你的程序发出 GET 请求（参数都在网址里，没有请求体）</h3>
+    <div class="url"><span class="p1">https://qyapi.weixin.qq.com/cgi-bin/</span><span class="p2">gettoken</span>?<span class="p3">corpid=ww1234567890abcdef</span>&amp;<span class="p4">corpsecret=通讯录同步的Secret</span></div>
+    <table class="rec" style="margin-top:8px">
+      <tr><td><span class="p1">灰色</span></td><td>所有接口共用的开头，写在 BaseAddress 里</td></tr>
+      <tr><td><span class="p2">蓝色</span></td><td>接口名，每个接口不同</td></tr>
+      <tr><td><span class="p3">黄色</span></td><td>企业 ID：哪家企业（第 2、3 章）</td></tr>
+      <tr><td><span class="p4">红色</span></td><td>Secret：用哪个应用的权限，这里是「通讯录同步」</td></tr>
+    </table>
+  </div>
+  <div class="arrow">↓ <span style="font-size:16px">企业微信服务器核对企业 ID、Secret、来源 IP</span></div>
+  <div class="box resp">
+    <h3>② 服务器返回 JSON</h3>
+    <div class="mono">{"errcode":0, "errmsg":"ok", "access_token":"accesstoken000001", "expires_in":7200}</div>
+    <table class="rec" style="margin-top:8px">
+      <tr><td class="mono">access_token</td><td>调用凭证。后面每个接口的网址都要带上 <span class="mono">?access_token=…</span></td></tr>
+      <tr><td class="mono">expires_in</td><td>还能用多少秒。7200 秒 = 2 小时，过期后要重新取（第 10 章）</td></tr>
+    </table>
+  </div>
+  <div class="note">出错时没有 access_token 和 expires_in，只有 errcode 和 errmsg，例如企业 ID 不对返回 40013。Secret 只在这一个请求里出现，之后的接口都只带 access_token。</div>
+</div>
+</body></html>
