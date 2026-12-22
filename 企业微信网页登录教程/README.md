@@ -83,8 +83,8 @@ graph TB
 | [第 1 章 网页怎么知道"你是谁"](docs/第01章-网页怎么知道你是谁.md) | ✅ |
 | [第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md) | ✅ |
 | [第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md) | ✅ |
-| **第 4 章 本地模拟企业微信** | 📝 |
-| 第 5 章 后端取 access_token | 📝 |
+| [第 4 章 本地模拟企业微信](docs/第04章-本地模拟企业微信.md) | ✅ |
+| **第 5 章 后端取 access_token** | 📝 |
 | 第 6 章 用 code 换 userid | 📝 |
 | 第 7 章 查部门名称 | 📝 |
 | 第 8 章 页面接入授权流程 | 📝 |
@@ -119,7 +119,7 @@ graph TB
 - `fetch` + `await`：网页调用 `/api/employees/zhangsan`，按状态码区分查到和查不到
 - 修改页面元素：`getElementById`、`textContent`、`hidden`；F12 网络面板看请求
 
-**第 4 章 本地模拟企业微信**（`docs/第04章-本地模拟企业微信.md`，模拟环节 ① ②）
+**[第 4 章 本地模拟企业微信](docs/第04章-本地模拟企业微信.md)**（模拟环节 ① ②）
 - 为什么要模拟，模拟到什么程度，哪些只能到手机上验证
 - 新建 `WeComMock` 项目：授权页、gettoken、getuserinfo、user/get、department/get
 - 同时运行两个程序；用浏览器走一遍模拟授权，看到地址栏带着 code 跳回
