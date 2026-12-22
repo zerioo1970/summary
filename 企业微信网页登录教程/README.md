@@ -52,8 +52,8 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 | 章节 | 状态 |
 | --- | --- |
-| 第 1 章 网页怎么知道"你是谁" | 📝 |
-| 第 2 章 Minimal API 用 ADO.NET 读员工 | 📝 |
+| [第 1 章 网页怎么知道"你是谁"](docs/ch01-how-it-works.md) | ✅ |
+| **第 2 章 Minimal API 用 ADO.NET 读员工** | 📝 |
 | 第 3 章 React 页面显示员工信息 | 📝 |
 | 第 4 章 接入企业微信身份 | 📝 |
 | 第 5 章 前后端合成一个站点 | 📝 |
@@ -69,7 +69,7 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 ### 第一部分 原理和准备
 
-**第 1 章 网页怎么知道"你是谁"**（`docs/ch01-how-it-works.md`）
+**[第 1 章 网页怎么知道"你是谁"](docs/ch01-how-it-works.md)**
 - 为什么手机浏览器自己拿不到身份：身份在企业微信手里，要走一次跳转
 - 时序图：授权链接 → 带 code 跳回 → 服务器用 code 换 userid
 - 三个凭证：企业ID（CorpID）、应用ID（AgentId）、应用 Secret，各放在哪、谁能看
@@ -149,5 +149,6 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 | 目录 | 内容 |
 | --- | --- |
+| `资料/` | 《企业微信网页授权原理详解》（[Markdown](资料/企业微信网页授权原理详解.md)、[PDF](资料/企业微信网页授权原理详解.pdf)），第 1 章原理的展开版，十个环节逐个讲 |
 | `code/sql/` | 建 HRDB 示例库、Employee 表和只读 SQL 登录 |
 | `code/ch02/` 起 | 每章的后端（`Backend/`）和前端（`Frontend/`）项目 |
