@@ -1,7 +1,7 @@
 # 企业微信网页登录教程（React 19 + TypeScript + Minimal API + ADO.NET）
 
 > 版本基线
-> - 后端：.NET 10 + C# 14 + Visual Studio 2026｜ASP.NET Core Minimal API｜`Microsoft.Data.SqlClient 7.1.1`（另引用 `System.Security.Cryptography.Pkcs 10.0.14` 消除 NU1903 警告）
+> - 后端：.NET 10（实测 SDK 10.0.405）+ C# 14 + Visual Studio 2026｜ASP.NET Core Minimal API｜`Microsoft.Data.SqlClient 7.1.1`（另引用 `System.Security.Cryptography.Pkcs 10.0.14` 消除 NU1903 警告）
 > - 前端：React 19 + TypeScript（`strict` 开启，禁止 `any`）｜Vite（`react-ts` 模板）｜VS Code｜Node.js LTS（具体版本写第 3 章时实测后填入）
 > - 数据库：SQL Server，**SQL 登录**（用户名 + 密码），示例库 `HRDB`，表 `dbo.Employee`（沿用《企业微信添加成员教程》）
 > - 部署：Windows Server + IIS，网站和 SQL Server 装在同一台机器上
@@ -54,8 +54,8 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 | 章节 | 状态 |
 | --- | --- |
 | [第 1 章 网页怎么知道"你是谁"](docs/第01章-网页怎么知道你是谁.md) | ✅ |
-| **第 2 章 Minimal API 用 ADO.NET 读员工** | 📝 |
-| 第 3 章 React 页面显示员工信息 | 📝 |
+| [第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md) | ✅ |
+| **第 3 章 React 页面显示员工信息** | 📝 |
 | 第 4 章 接入企业微信身份 | 📝 |
 | 第 5 章 前后端合成一个站点 | 📝 |
 | 第 6 章 部署到 Windows Server + IIS | 📝 |
@@ -79,7 +79,7 @@ React 打包后的静态文件放进 Minimal API 的 `wwwroot`，**同一个 IIS
 
 ### 第二部分 本地开发（先不碰企业微信）
 
-**第 2 章 Minimal API 用 ADO.NET 读员工**（`docs/第02章-MinimalAPI用ADO.NET读员工.md`）
+**[第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md)**
 - VS 2026 新建「ASP.NET Core 空」项目，看懂 `Program.cs` 那十几行
 - 路由映射：`app.MapGet("/api/employees/{loginName}", ...)`
 - 连接串放 `appsettings.json`（SQL 登录写法），用 `SqlDataReader` 读一行，返回匿名对象自动变成 JSON

@@ -1,0 +1,1 @@
+for u in / /api/employees/zhangsan /api/employees/ZHANGSAN /api/employees/wangwu /api/employees/nobody "/api/employees/zhangsan'%20OR%20'1'='1" /api/employees; do echo "== GET $u"; curl -s -i "localhost:5080$u" | grep -v -i "^date\|^server\|^transfer"; echo; done

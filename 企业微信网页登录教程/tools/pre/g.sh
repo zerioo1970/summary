@@ -1,0 +1,1 @@
+sed -i 's/        loginName = reader.GetString(0),/        LoginName = reader.GetString(0),/; s/async (string loginName) =>/async (string LOGINNAME) =>/; s/\.Value = loginName;/.Value = LOGINNAME;/; s/登录名为 {loginName}/登录名为 {LOGINNAME}/' Program.cs
