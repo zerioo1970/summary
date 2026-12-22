@@ -89,8 +89,8 @@ graph TB
 | [第 7 章 查部门名称](docs/第07章-查部门名称.md) | ✅ |
 | [第 8 章 页面接入授权流程](docs/第08章-页面接入授权流程.md) | ✅ |
 | [第 9 章 发布网站](docs/第09章-发布网站.md) | ✅ |
-| **第 10 章 部署到 Windows Server + IIS** | 📝 |
-| 第 11 章 域名、备案和 HTTPS 证书 | 📝 |
+| [第 10 章 部署到 Windows Server + IIS](docs/第10章-部署到WindowsServer和IIS.md) | ✅ |
+| **第 11 章 域名、备案和 HTTPS 证书** | 📝 |
 | 第 12 章 企业微信后台配置与手机实测 | 📝 |
 | 附录 A 故障排查表 | 📝 |
 | 附录 B 安全须知 | 📝 |
@@ -151,7 +151,7 @@ graph TB
 - 开发环境和生产环境的区别（`ASPNETCORE_ENVIRONMENT`）
 - VS 2026「发布 → 文件夹」，看懂发布包里的每个文件
 
-**第 10 章 部署到 Windows Server + IIS**（`docs/第10章-部署到WindowsServer和IIS.md`）
+**[第 10 章 部署到 Windows Server + IIS](docs/第10章-部署到WindowsServer和IIS.md)**
 - 服务器管理器安装 IIS 角色；安装 .NET 10 Hosting Bundle，装完为什么要重启 IIS
 - 新建网站，应用程序池选「无托管代码」及原因
 - SQL Server 开混合验证、建 `hr_reader`；复制发布包、目录授权、`web.config` 打开 stdout 日志；防火墙
@@ -195,7 +195,7 @@ graph TB
 | 目录 | 内容 |
 | --- | --- |
 | `资料/` | 《企业微信网页授权原理详解》（[Markdown](资料/企业微信网页授权原理详解.md)、[PDF](资料/企业微信网页授权原理详解.pdf)），第 1 章原理的展开版，十个环节逐个讲 |
-| `code/sql/` | 建 HRDB 示例库、Employee 表和只读 SQL 登录 |
+| `code/sql/` | `01-create-hrdb.sql` 建 HRDB 示例库、Employee 表和只读登录（第 2 章）；`02-server-reader.sql` 服务器上建只读登录（第 10 章） |
 | `code/chNN/WeComLogin/` | 第 NN 章结束时网站项目的完整代码 |
 | `code/chNN/answers/` | 第 NN 章练习的参考答案 |
 | `code/WeComMock/` | 模拟企业微信（第 4 章） |
