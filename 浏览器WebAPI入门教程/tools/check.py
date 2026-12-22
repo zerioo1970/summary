@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# 检查 docs/chNN-*.md 里带路径注释的代码块与 code/chNN/ 下文件逐字一致
+# 检查 docs/第NN章-*.md 里带路径注释的代码块与 code/chNN/ 下文件逐字一致
 # 用法：python3 check.py 02 [03 ...]
 import re, sys, pathlib
 R = pathlib.Path('/projects/sandbox/summary/浏览器WebAPI入门教程')
 PREFIX = 'D:\\webapi-study\\WebApiStudy\\'
 ok = True
 for nn in sys.argv[1:]:
-    docs = list((R / 'docs').glob(f'ch{nn}-*.md'))
+    docs = list((R / 'docs').glob(f'第{nn}章-*.md'))
     if not docs:
         print('找不到文档', nn); ok = False; continue
     doc = docs[0].read_text()

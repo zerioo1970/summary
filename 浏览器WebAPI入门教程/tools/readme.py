@@ -3,8 +3,12 @@
 import re, pathlib
 R = pathlib.Path('/projects/sandbox/summary/浏览器WebAPI入门教程')
 readme = (R / 'README.md').read_text()
-docs = {int(m.group(1)): p.name for p in (R / 'docs').glob('ch*.md') if (m := re.match(r'ch(\d+)-', p.name))}
-apps = {p.name[9]: p.name for p in (R / 'docs').glob('appendix-*.md')}
+docs = {int(m.group(1)): p.name for p in (R / 'docs').glob('第*章-*.md') if (m := re.match(r'第(\d+)章-', p.name))}
+apps = {p.name[2].lower(): p.name for p in (R / 'docs').glob('附录*-*.md')}
+
+def url(name):
+    # 文件名里的括号会打断 Markdown 链接，写成 %28 %29
+    return name.replace('(', '%28').replace(')', '%29')
 titles = {}
 
 def link_row(m):
@@ -12,7 +16,7 @@ def link_row(m):
     plain = re.sub(r'^\[(.*)\]\(.*\)$', r'\1', title)
     titles[n] = plain
     if n in docs:
-        title = f'[{plain}](docs/{docs[n]})'
+        title = f'[{plain}](docs/{url(docs[n])})'
     return f'| {n} | {title} |{rest}'
 
 readme = re.sub(r'^\| (\d+) \| ([^|]+?) \|(.*)$', link_row, readme, flags=re.M)
@@ -21,7 +25,7 @@ def link_app(m):
     k, title, rest = m.group(1), m.group(2), m.group(3)
     plain = re.sub(r'^\[(.*)\]\(.*\)$', r'\1', title)
     if k.lower() in apps:
-        title = f'[{plain}](docs/{apps[k.lower()]})'
+        title = f'[{plain}](docs/{url(apps[k.lower()])})'
     return f'| {k} {title} |{rest}'
 readme = re.sub(r'^\| ([ABC]) ([^|]+?) \|(.*)$', link_app, readme, flags=re.M)
 

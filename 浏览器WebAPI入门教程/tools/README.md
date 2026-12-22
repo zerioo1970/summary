@@ -9,9 +9,9 @@
 | `vprog.sh 某Program.cs 路径...` | 用指定的 Program.cs 启动网站，打印每个路径的状态码 |
 | `lib.mjs` | Playwright（无头 Chromium）公共函数：打开页面并收集 console / 报错 / 对话框，截图 |
 | `check.py NN` | 核对 `docs/chNN-*.md` 中带路径注释的代码块与 `code/chNN/` 文件逐字一致，图片存在 |
-| `render.py tpl/chNN.md 输出.md` | 第 27 章起的正文由模板渲染：模板里单独一行 `{{chNN/路径}}` 会替换成该代码文件的完整内容 |
+| `render.py tpl/第NN章-标题.md docs/第NN章-标题.md` | 第 27 章起的正文由模板渲染：模板里单独一行 `{{chNN/路径}}` 会替换成该代码文件的完整内容 |
 | `mmcheck.mjs` | 用 mermaid.parse 校验 docs 下全部 Mermaid 图（需要先下载 mermaid.min.js 到 .tools） |
-| `tpl/` | 第 27–40 章正文的模板 |
+| `tpl/` | 第 27–40 章正文的模板，文件名和 docs/ 下的正文相同 |
 | `readme.py` | 按 docs 下已有章节更新 README 进度表和目录链接 |
 | `t/chNN.mjs` | 各章测试脚本；`t/principles.mjs`（微任务顺序、模块只运行一次、async、布局计算、UTF-8）、`t/multipart.mjs`（抓 multipart 请求体原文）、`t/ch34s.mjs`（SameSite 对照，`MODE=Lax/None`）是补充原理时用的 |
 | `fig/` | 示意图：`src/*.html` 用 `common.css` 画，`node figshot.mjs [文件名前缀]` 截成 `docs/images/*.png` |
