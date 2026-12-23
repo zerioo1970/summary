@@ -409,7 +409,7 @@ SqlException: The parameterized query '(@LoginName varchar(64))SELECT LoginName,
 
 这个报错和"不是企业成员"看起来毫无关系，不先判断 userid，就要绕很大的弯才能找到原因。这一点在 WebForm 里你也遇到过：给 `SqlParameter` 赋 null 要写 `DBNull.Value`。
 
-**把参数写成 `string code`（去掉问号）**，直接打开 `/api/me`：ASP.NET Core 自己返回 400，浏览器显示的是它的异常 `Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string code" was not provided from query string.`（实测），而不是你写的中文提示（第 2 章 2.3.5 节同类问题）。
+**把参数写成 `string code`（去掉问号）**，直接打开 `/api/me`：ASP.NET Core 自己返回 400，浏览器显示的是它的异常 `Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string code" was not provided from query string.`（实测），而不是你写的中文提示（第 2 章 2.7.1 节同类问题）。
 
 ---
 

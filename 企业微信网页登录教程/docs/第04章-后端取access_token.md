@@ -182,7 +182,7 @@ WeCom:CorpId = 你的企业ID
 }
 ```
 
-这里只有接口地址，**没有** CorpID 和 Secret。`ApiBase` 末尾不要加 `/`（5.8 节）。
+这里只有接口地址，**没有** CorpID 和 Secret。`ApiBase` 末尾不要加 `/`（4.8 节）。
 
 ### 步骤 3：修改 `Program.cs`
 

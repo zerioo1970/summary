@@ -108,7 +108,7 @@ graph TB
 
 ### 3.3 JavaScript 为什么要 `await`
 
-`fetch` 发出请求以后，要等网络和数据库，可能几十毫秒，也可能好几秒。JavaScript 不会停在那里干等，`fetch` 会马上返回一个"以后会有结果"的对象，叫 Promise。
+`fetch` 发出请求以后，要等网络和数据库，可能几十毫秒，也可能好几秒。JavaScript 不会停在那里干等，`fetch` 会马上返回一个"以后会有结果"的对象，叫 Promise（承诺）：现在还没有结果，结果到了再告诉你；也可能告诉你"失败了"。
 
 在前面加上 `await`，意思是"等这个结果回来再执行下一行"。用了 `await` 的函数前面要写 `async`。
 
@@ -215,11 +215,14 @@ const data = await res.json();                        // 等响应内容读完�
 
 ### 3.4 读懂 `index.html` 里的 JavaScript
 
-HTML 部分你应该看得懂。下面逐行讲 `<script>` 里的写法：
+HTML 部分你应该看得懂。先说 `<script>` 放的位置：它写在 `<body>` 的**最后**。浏览器从上往下读页面，读到 `<script>` 就马上执行里面的代码。放在最后，执行时上面的 `msg`、`info` 这些元素都已经有了，`getElementById` 才找得到；放到 `<head>` 里，执行时元素还没出现，找到的是 `null`。
+
+下面逐行讲 `<script>` 里的写法：
 
 | 写法 | 含义 |
 |---|---|
-| `const loginName = ...` | 声明一个变量，`const` 表示以后不再给它赋新值 |
+| `// ...` | 注释，浏览器不执行 |
+| `const loginName = ...` | 声明一个变量，`const` 表示以后不再给它赋新值。要改值的变量用 `let` 声明（第 7 章会用到） |
 | `location.search` | 网址里 `?` 及后面的部分，例如 `?loginName=lisi` |
 | `new URLSearchParams(...).get('loginName')` | 从 `?loginName=lisi` 里取出 `lisi`；网址里没有这一项时得到 `null` |
 | `?? 'zhangsan'` | 左边是 `null` 或 `undefined` 时，用右边的值 |
@@ -227,6 +230,11 @@ HTML 部分你应该看得懂。下面逐行讲 `<script>` 里的写法：
 | `async function load() { ... }` | 定义一个函数，里面可以用 `await` |
 | `encodeURIComponent(loginName)` | 把登录名转成能安全放进网址的形式，例如空格变成 `%20` |
 | `res.status`、`res.ok` | 状态码；`ok` 在状态码是 200–299 时为 `true` |
+| `res.status === 404` | 三个等号是"值和类型都相同才算相等"。两个等号 `==` 会先把类型转成一样再比，`'404' == 404` 也是 `true`，容易出意外，所以 JavaScript 里一般都写 `===`；不等写 `!==` |
+| `!res.ok` | `!` 是"不是"，`res.ok` 为 `false` 时条件成立 |
+| `return;` | 结束 `load` 函数，后面的代码不再执行 |
+| `'服务器出错，状态码 ' + res.status` | 用 `+` 把文字和数字连成一段文字 |
+| `data.loginName` | 取 JSON 对象里的字段，名字和后端返回的 JSON 字段名一致（第 2 章 2.5.1 节） |
 | `元素.textContent = 值` | 把元素里的文字换成这个值 |
 | `元素.hidden = true` | 隐藏元素；`false` 是显示 |
 | `元素.className = 'err'` | 给元素加上 `<style>` 里定义的 `.err` 样式（红字） |
@@ -349,6 +357,8 @@ app.Run();
 | `localhost`（即 `/`） | 200 | document（网页） |
 | `zhangsan`（即 `/api/employees/zhangsan`） | 200 | fetch |
 
+在 Edge、Chrome 里还可能多一行 `favicon.ico`，状态 404。这是浏览器自己去要网站的小图标（标签页上那个），本书没有放图标，所以是 404，和你的代码无关，不用管（作者实测用的无头浏览器不要图标，没有这一行；⚠ 未在桌面浏览器上验证）。控制台里对应的那行 404 红字也一样。
+
 点 `zhangsan` 这一行，右边「响应」（Response）里就是接口返回的 JSON。以后页面显示不对，先在这里看接口返回了什么：
 
 | 网络面板里看到 | 说明问题在哪 |
@@ -377,16 +387,16 @@ Failed to load resource: the server responded with a status of 404 (Not Found)
 
 ## 五、改坏一处试试
 
-### 3.8 后端的三种写错
+### 3.8 后端的几种写错
 
 以下都是实测：
 
 | 改法 | 打开 `http://localhost:5080/` 的结果 | 原因 |
 |---|---|---|
-| 删掉 `app.UseDefaultFiles();` | 空白页，网络面板里 `/` 是 404；但打开 `/index.html` 正常 | 没人把 `/` 改成 `/index.html`，`UseStaticFiles` 在 `wwwroot` 里找不到名叫空的文件 |
-| 两行顺序反过来（先 `UseStaticFiles` 再 `UseDefaultFiles`） | 空白页，`/` 是 404 | `UseStaticFiles` 先处理请求，那时路径还是 `/`，找不到文件；等 `UseDefaultFiles` 改好路径，已经没人发文件了 |
+| 删掉 `app.UseDefaultFiles();` | 浏览器的错误页（"HTTP ERROR 404"），网络面板里 `/` 是 404；但打开 `/index.html` 正常 | 没人把 `/` 改成 `/index.html`，`UseStaticFiles` 在 `wwwroot` 里找不到名叫空的文件 |
+| 两行顺序反过来（先 `UseStaticFiles` 再 `UseDefaultFiles`） | 同上，`/` 是 404 | `UseStaticFiles` 先处理请求，那时路径还是 `/`，找不到文件；等 `UseDefaultFiles` 改好路径，已经没人发文件了 |
 | 保留第 2 章的 `app.MapGet("/", ...)` | 页面上只有一行 `WeComLogin 正在运行` | `MapGet("/")` 优先于静态文件，`index.html` 永远显示不出来 |
-| `index.html` 放在项目根目录，不在 `wwwroot` 里 | 空白页，`/` 是 404 | 只有 `wwwroot` 里的文件才会被发出去 |
+| `index.html` 放在项目根目录，不在 `wwwroot` 里 | 同上，`/` 是 404 | 只有 `wwwroot` 里的文件才会被发出去 |
 
 最后一条反过来说明了一件好事：`appsettings.json`、`Program.cs` 这些文件不在 `wwwroot` 里，浏览器访问不到，连接串不会被人看到。
 
@@ -424,7 +434,7 @@ msg.innerHTML = err.message;
 | 现象 | 在哪里看到 | 原因 | 怎么处理 |
 |---|---|---|---|
 | 页面上的中文全是乱码，例如标题变成 `Ա����Ϣ`（实测，见下图） | 页面 | `index.html` 存成了 GBK（ANSI），但 `<meta charset="utf-8">` 说它是 UTF-8。张三这两个字从接口来，所以不乱 | 用 VS 新建的文件默认是 UTF-8。如果用记事本编辑，「另存为」时编码选"UTF-8" |
-| 打开 `/` 是空白页，网络面板里 `/` 是 404 | 网络面板 | `UseDefaultFiles` 漏了、顺序反了，或者文件不在 `wwwroot` 里 | 对照 3.8 节 |
+| 打开 `/` 是浏览器的 404 错误页（"HTTP ERROR 404"），网络面板里 `/` 是 404 | 网络面板 | `UseDefaultFiles` 漏了、顺序反了，或者文件不在 `wwwroot` 里 | 对照 3.8 节 |
 | 页面只显示 `WeComLogin 正在运行` | 页面 | 第 2 章的 `MapGet("/")` 没删 | 删掉那一行 |
 | 一直显示"正在查询…" | 页面；网络面板里接口那一行状态是"(待定)"或很久才返回 | 后端在等数据库连接，默认等 15 秒左右 | 等一会儿会变成"服务器出错，状态码 500"；看 VS 控制台的 `fail` |
 | 显示"服务器出错，状态码 500" | 页面 | 后端抛了异常 | 看 VS 控制台窗口的 `fail` 日志（第 2 章 2.6.3 节） |

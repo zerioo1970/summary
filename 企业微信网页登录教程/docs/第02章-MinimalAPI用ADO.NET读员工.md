@@ -210,6 +210,8 @@ app.Run();
 | `app.MapGet("/", ...)` | 规定：有人 GET 网站根地址 `/` 时，执行后面这段代码，把返回值发回浏览器 |
 | `app.Run()` | 启动网站，开始等请求。这一行会一直运行，直到你关掉程序 |
 
+你可能注意到：文件里没有 `class Program`，也没有 `static void Main`。这是 C# 9 起的**顶级语句**（top-level statements）：程序入口的代码直接写在文件里，编译器自动替你包上 `Main`，从第一行往下就是执行顺序。整个项目只能有一个文件这样写。
+
 和 WebForm 不同，这里没有 `.aspx` 页面，也没有 `Global.asax`、`web.config` 里的模块配置。整个网站"有哪些网址、每个网址做什么"，都写在 `Program.cs` 里。
 
 ### 2.2.2 把端口固定成 5080
@@ -324,7 +326,7 @@ graph TB
 app.MapGet("/", () => "WeComLogin 正在运行");
 ```
 
-按 F5，浏览器打开的是 `launchUrl` 指向的 `/api/employees/zhangsan`。现在还没写这个接口，会看到 404 的空白页。把地址改成 `http://localhost:5080/`，就能看到：
+按 F5，浏览器打开的是 `launchUrl` 指向的 `/api/employees/zhangsan`。现在还没写这个接口，网站返回 404、没有内容，浏览器显示它自己的错误页（Edge、Chrome 上有"HTTP ERROR 404"字样）。把地址改成 `http://localhost:5080/`，就能看到：
 
 ```text
 WeComLogin 正在运行
@@ -369,24 +371,7 @@ HTTP/1.1 404 Not Found
 Content-Length: 0
 ```
 
-### 2.3.5 改坏一处试试：参数名和模板对不上
-
-把 lambda 参数改名为 `name`（模板里还是 `{loginName}`）：
-
-```csharp
-app.MapGet("/api/employees/{loginName}", async (string name) =>
-```
-
-能编译通过，但访问 `/api/employees/zhangsan` 时，实测返回 400：
-
-```text
-HTTP/1.1 400 Bad Request
-Content-Type: text/plain; charset=utf-8
-
-Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string name" was not provided from query string.
-```
-
-原因：模板里没有叫 `name` 的路由参数，ASP.NET Core 就到查询字符串（`?name=...`）里找，也找不到，于是返回 400。**参数名必须和大括号里的名字一致**（不区分大小写）。
+参数名和模板对不上会怎样，等 2.6 节写完完整代码后在 2.7.1 节试。
 
 ---
 
@@ -424,7 +409,7 @@ Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string na
 | `User ID=hr_reader;Password=...` | SQL 登录。WebForm 里常见的 `Integrated Security=True` 是 Windows 身份验证，这里不用 |
 | `TrustServerCertificate=True` | 见下面说明 |
 
-为什么要 `TrustServerCertificate=True`：`Microsoft.Data.SqlClient` 默认要求加密连接，并且要验证 SQL Server 的证书。本机 SQL Server 用的是自己生成的证书，验证不过（2.4.3 节实测）。加上这一项表示"加密，但信任这个证书"。
+为什么要 `TrustServerCertificate=True`：`Microsoft.Data.SqlClient` 默认要求加密连接，并且要验证 SQL Server 的证书。本机 SQL Server 用的是自己生成的证书，验证不过（2.7.2 节实测）。加上这一项表示"加密，但信任这个证书"。
 
 `Hr#Read2026` 里的 `#` 在连接串里不需要转义，实测能正常登录。
 
@@ -436,38 +421,7 @@ string connStr = builder.Configuration.GetConnectionString("HRDB")!;
 
 `GetConnectionString("HRDB")` 读的就是 `ConnectionStrings` 下名为 `HRDB` 的那一项。末尾的 `!` 告诉编译器"我确定这里不是 null"。项目开着可空检查（`<Nullable>enable</Nullable>`），不加 `!` 会有一条警告。
 
-### 2.4.3 改坏试试
-
-以下三种都是实测，浏览器里看到的是开发环境下的详细异常（只截前几行）。
-
-**① 名字写错**：`GetConnectionString("HR")`，配置里没有 `HR`，`connStr` 实际是 null：
-
-```text
-HTTP/1.1 500 Internal Server Error
-
-System.InvalidOperationException: The ConnectionString property has not been initialized.
-```
-
-**② 密码写错**：`Password=wrong`：
-
-```text
-HTTP/1.1 500 Internal Server Error
-
-Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'hr_reader'.
-```
-
-这就是 SQL Server 的 18456 错误。中文版 SQL Server 显示"用户 'hr_reader' 登录失败。"。没开混合模式、密码错、登录被禁用，都是这条消息。具体原因要看 SQL Server 错误日志里 18456 后面的 State 值。
-
-**③ 去掉 `TrustServerCertificate=True`**：
-
-```text
-HTTP/1.1 500 Internal Server Error
-
-Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 35 - An internal exception was caught)
- ---> System.Security.Authentication.AuthenticationException: Certificate failed chain validation. Error(s): 'self-signed certificate, [Status: UntrustedRoot]
-```
-
-> 这三条是在 Linux 上实测的。Windows 上异常类型和英文主句相同，内层的证书错误说明可能写法不同（⚠ 未在 Windows 上验证）。
+连接串写错会看到什么，在 2.7.2 节试。
 
 ---
 
@@ -506,18 +460,7 @@ return Results.Ok(new
 
 中文原样输出，没有变成 `\u5F20\u4E09` 这样的转义，实测 .NET 10 默认就是这样。
 
-### 2.5.2 改坏一处试试：两个 return 返回的类型不一样
-
-把查到时的 `return Results.Ok(new { ... })` 改成直接返回匿名对象 `return (new { ... })`，查不到时仍然 `return Results.NotFound(...)`。实测编译报错：
-
-```text
-Program.cs(16,56): error CS1678: Parameter 1 is declared as type 'string' but should be 'Microsoft.AspNetCore.Http.HttpContext'
-Program.cs(16,67): error CS1661: Cannot convert lambda expression to type 'RequestDelegate' because the parameter types do not match the delegate parameter types
-```
-
-报错看起来跟返回值毫无关系，这是这一章最容易让人摸不着头脑的地方。原因：两个 `return` 一个是 `IResult`，一个是匿名对象，编译器推断不出 lambda 的返回类型，就去试 `MapGet` 的另一个重载（参数必须是 `HttpContext`），结果报的是参数类型不对。中文版 VS 的错误号同样是 CS1678、CS1661。
-
-**规则：一个 lambda 里所有的 `return` 都用 `Results.Xxx(...)`。**
+`return` 不用 `Results` 会怎样，在 2.7.3 节试。
 
 ---
 
@@ -662,6 +605,79 @@ fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
 
 `查询员工：zhangsan` 打出来了，紧跟着就是 `fail`，说明问题出在连数据库这一步，而不是路由没匹配上。**先找最后一条正常日志，再看后面的 fail**，就能判断流程停在哪一步。
 
+---
+
+## 2.7 改坏试试
+
+下面三个试验都在 2.6 节的完整代码上做：每次只改一处，看现象，再改回去。每一个都对应前面讲的一个概念。
+
+### 2.7.1 参数名和模板对不上（2.3 节）
+
+把 2.6 节代码里 lambda 的参数改名为 `name`（模板里还是 `{loginName}`）：
+
+```csharp
+app.MapGet("/api/employees/{loginName}", async (string name) =>
+```
+
+能编译通过，但访问 `/api/employees/zhangsan` 时，实测返回 400：
+
+```text
+HTTP/1.1 400 Bad Request
+Content-Type: text/plain; charset=utf-8
+
+Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string name" was not provided from query string.
+```
+
+原因：模板里没有叫 `name` 的路由参数，ASP.NET Core 就到查询字符串（`?name=...`）里找，也找不到，于是返回 400。**参数名必须和大括号里的名字一致**（不区分大小写）。
+
+### 2.7.2 连接串写错（2.4 节）
+
+每次只改一处，改完按 F5 打开 `/api/employees/zhangsan`，试完改回去。以下三种都是实测，浏览器里看到的是开发环境下的详细异常（只截前几行）。
+
+**① 名字写错**：`GetConnectionString("HR")`，配置里没有 `HR`，`connStr` 实际是 null：
+
+```text
+HTTP/1.1 500 Internal Server Error
+
+System.InvalidOperationException: The ConnectionString property has not been initialized.
+```
+
+**② 密码写错**：`Password=wrong`：
+
+```text
+HTTP/1.1 500 Internal Server Error
+
+Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'hr_reader'.
+```
+
+这就是 SQL Server 的 18456 错误。中文版 SQL Server 显示"用户 'hr_reader' 登录失败。"。没开混合模式、密码错、登录被禁用，都是这条消息。具体原因要看 SQL Server 错误日志里 18456 后面的 State 值。
+
+**③ 去掉 `TrustServerCertificate=True`**：
+
+```text
+HTTP/1.1 500 Internal Server Error
+
+Microsoft.Data.SqlClient.SqlException (0x80131904): A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 35 - An internal exception was caught)
+ ---> System.Security.Authentication.AuthenticationException: Certificate failed chain validation. Error(s): 'self-signed certificate, [Status: UntrustedRoot]
+```
+
+> 这三条是在 Linux 上实测的。Windows 上异常类型和英文主句相同，内层的证书错误说明可能写法不同（⚠ 未在 Windows 上验证）。
+
+### 2.7.3 两个 return 返回的类型不一样（2.5 节）
+
+把 2.6 节代码里查到时的 `return Results.Ok(new { ... })` 改成直接返回匿名对象 `return (new { ... })`，查不到时仍然 `return Results.NotFound(...)`。实测编译报错：
+
+```text
+Program.cs(16,56): error CS1678: Parameter 1 is declared as type 'string' but should be 'Microsoft.AspNetCore.Http.HttpContext'
+Program.cs(16,67): error CS1661: Cannot convert lambda expression to type 'RequestDelegate' because the parameter types do not match the delegate parameter types
+```
+
+报错看起来跟返回值毫无关系，这是这一章最容易让人摸不着头脑的地方。原因：两个 `return` 一个是 `IResult`，一个是匿名对象，编译器推断不出 lambda 的返回类型，就去试 `MapGet` 的另一个重载（参数必须是 `HttpContext`），结果报的是参数类型不对。中文版 VS 的错误号同样是 CS1678、CS1661。
+
+**规则：一个 lambda 里所有的 `return` 都用 `Results.Xxx(...)`。**
+
+---
+
 ## 🧱 类比
 
 本章是后端主题，用你熟悉的 WebForm 一般处理程序做正式对照（2.3.2 节的表）：
@@ -681,7 +697,7 @@ fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
-| 访问接口返回 500，异常是 `A network-related or instance-specific error occurred while establishing a connection to SQL Server ... error: 35`（实测：SQL Server 没运行时） | SQL Server 服务没启动；或者 `Server=` 写错，比如命名实例没写 `\实例名` | 在"服务"里确认 SQL Server 服务正在运行，核对实例名 |
+| 访问接口返回 500，异常是 `A network-related or instance-specific error occurred while establishing a connection to SQL Server ... error: 35`（实测：沙箱 Linux 上 SQL Server 没运行时。Windows 上括号里多是 `error: 26`（找不到指定的实例）或 `error: 40`（无法打开连接），⚠ 未在 Windows 上验证） | SQL Server 服务没启动；或者 `Server=` 写错，比如命名实例没写 `\实例名` | 在"服务"里确认 SQL Server 服务正在运行，核对实例名 |
 | `Login failed for user 'hr_reader'`（实测） | 没开混合验证模式（开了还要重启服务）、密码错、登录被禁用 | 按 2.1.1 打开混合模式并重启服务；用 SSMS 以 hr_reader 登录试一次 |
 | `Certificate failed chain validation`（实测） | 连接串少了 `TrustServerCertificate=True`，SqlClient 默认验证证书 | 加上这一项 |
 | 编译报 CS1678 / CS1661，说参数应为 `HttpContext`（实测） | lambda 里有的 `return` 用 `Results.Xxx`，有的直接返回对象 | 所有 `return` 都用 `Results.Xxx(...)` |
@@ -712,7 +728,7 @@ fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
 
 ## 下一章
 
-用 React 写一个页面，调用本章的 `/api/employees/zhangsan`，把登录名、姓名、手机号显示出来。
+在 `wwwroot` 里放一个 `index.html`，用浏览器自带的 `fetch` 调用本章的 `/api/employees/zhangsan`，把登录名、姓名、手机号显示在页面上。
 
 ---
 
