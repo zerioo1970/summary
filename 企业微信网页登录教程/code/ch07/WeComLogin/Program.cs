@@ -37,7 +37,7 @@ app.UseDefaultFiles();
 // 把 wwwroot 里的文件原样发给浏览器
 app.UseStaticFiles();
 
-// 下面两个接口只在开发环境开放：
+// 下面三个接口只在开发环境开放：
 // /api/employees/{loginName} 网址里写谁就查谁，上线后谁都能查别人的手机号，绝不能对外开放
 if (app.Environment.IsDevelopment())
 {
@@ -91,6 +91,36 @@ if (app.Environment.IsDevelopment())
         string token = (string)json["access_token"]!;
         // 只返回开头几位，access_token 不能完整地交给浏览器
         return Results.Ok(new { ok = true, tokenStart = token[..12] + "...", expiresIn = (int)json["expires_in"]! });
+    });
+
+    // 开发时检查第 15–18 步"读成员、查部门"：不用 code，网址里直接写 userid
+    // 开发电脑的公网 IP 不在企业可信 IP 里时，这里会返回 60020（第 4 章 4.7 节）
+    app.MapGet("/api/dev/user/{userid}", async (string userid) =>
+    {
+        var t = await http.GetFromJsonAsync<JsonNode>($"{apiBase}/cgi-bin/gettoken?corpid={corpId}&corpsecret={secret}");
+        if ((int)t!["errcode"]! != 0)
+        {
+            return Results.Json(new { ok = false, step = "gettoken", errcode = (int)t["errcode"]!, errmsg = (string?)t["errmsg"] }, statusCode: 500);
+        }
+        string token = (string)t["access_token"]!;
+
+        var m = await http.GetFromJsonAsync<JsonNode>(
+            $"{apiBase}/cgi-bin/user/get?access_token={token}&userid={Uri.EscapeDataString(userid)}");
+        if ((int)m!["errcode"]! != 0)
+        {
+            return Results.Json(new { ok = false, step = "user/get", errcode = (int)m["errcode"]!, errmsg = (string?)m["errmsg"] }, statusCode: 500);
+        }
+
+        // 和 /api/me 一样逐个查部门名称；读不到的部门把 errcode 写进名称里，方便排查
+        var names = new List<string>();
+        foreach (var idNode in m["department"]!.AsArray())
+        {
+            int id = (int)idNode!;
+            var d = await http.GetFromJsonAsync<JsonNode>($"{apiBase}/cgi-bin/department/get?access_token={token}&id={id}");
+            int dErr = (int)d!["errcode"]!;
+            names.Add(dErr == 0 ? (string)d["department"]!["name"]! : $"部门{id}（无法读取，errcode {dErr}）");
+        }
+        return Results.Ok(new { ok = true, userid, deptNames = string.Join("、", names) });
     });
 }
 

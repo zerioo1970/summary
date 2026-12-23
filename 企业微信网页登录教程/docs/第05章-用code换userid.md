@@ -70,7 +70,7 @@ sequenceDiagram
 - 第 4 章：后端能取到 access_token，CorpID、Secret 在用户机密里。
 - 本章只改 `WeComLogin` 的 `Program.cs`，SQL Server 要在运行。
 
-**先说清楚本章能看到什么。** 真实的 code 只有手机企业微信能拿到，而且要求网站有已备案的可信域名（第 10、11 章）。所以在你的开发电脑上，本章的接口只能走到"用 code 换 userid"这一步，看到的是"code 无效"（40029）这类回答；"换出 userid、查到员工"要到第 11 章在手机上才能看到。
+**先说清楚本章能看到什么。** 真实的 code 只有手机企业微信能拿到，而且要求网站有已备案的可信域名（第 10、11 章）。所以在你的开发电脑上，本章的接口只能走到"用 code 换 userid"这一步，看到的是"code 无效"（40029）或"IP 不可信"（60020）。**这两个都说明你的代码写对了**：access_token 已经取到，请求也到了企业微信，只是缺真 code 或缺企业可信 IP。"换出 userid、查到员工"要到第 11 章在手机上才能看到。
 
 本章的输出分两种，表格里都注明了：
 
@@ -332,7 +332,8 @@ http://localhost:5080/api/me?code=test
 | 401，`{"message":"身份验证失败，请从企业微信重新打开","errcode":40029}` | **这就算做对了。** access_token 取到了，企业微信也检查了 code，只是 `test` 不是真 code | ⚠ 未实机验证（需要真实 CorpID 和 Secret） |
 | 500，`{"message":"服务器取 access_token 失败","errcode":40013}` | CorpID 不对 | 真实服务器实测 |
 | 500，`errcode` 40001 | Secret 不对 | 官方错误码 |
-| 401 或 500，`errcode` 60020 | 开发电脑的公网 IP 不在企业可信 IP 里（第 4 章 4.7 节） | 官方错误码 |
+| 401，`{"message":"身份验证失败，请从企业微信重新打开","errcode":60020}` | **这也算做对了。** access_token 取到了，换 userid 时企业微信说这台电脑的公网 IP 不在企业可信 IP 里（第 4 章 4.7 节）。开发阶段多数是这一行，第 11 章配好企业可信 IP 后会变成 40029 | 官方错误码；⚠ 未实机验证 |
+| 500，`{"message":"服务器取 access_token 失败","errcode":60020}` | 取 token 这一步就要求企业可信 IP。代码同样没问题，等第 11 章 | 官方错误码；⚠ 未实机验证 |
 | 400，`{"message":"缺少 code，请从企业微信里打开"}` | 网址里没写 `?code=` | 测试工具验证 |
 
 ---
@@ -350,7 +351,7 @@ fail: WeComLogin[0]
       2/4 取 access_token 失败：40013 invalid corpid, hint: [1797983741560333401441068], from ip: 13.218.55.26, more info at https://open.work.weixin.qq.com/devtool/query?e=40013
 ```
 
-CorpID 和 Secret 都对时，日志会走到 `3/4`，后面是 `code 换 userid 失败：40029 invalid code`（⚠ 未实机验证）。
+CorpID 和 Secret 都对时，日志会走到 `3/4`，后面是 `code 换 userid 失败：40029 invalid code`，或者 `code 换 userid 失败：60020 not allow to access from your ip`（⚠ 未实机验证）。两种都说明前面的代码是对的。
 
 到第 11 章在手机上打开时，一次成功的请求会是这四行（测试工具验证的格式）：
 
@@ -390,7 +391,7 @@ info: WeComLogin[0]
 | 一条都没有 | 请求没到 `/api/me` | 网址对不对、网站有没有运行 |
 | `1/4 收到 code` 后面是 `fail` 加 `HttpRequestException` 或 `TaskCanceledException` | 连不上企业微信 | 这台电脑能不能上外网、`ApiBase` 配置（第 4 章 4.8 节） |
 | `2/4 取 access_token 失败` | token 没取到 | 40013 是 CorpID，40001 是 Secret，60020 是 IP |
-| `3/4 code 换 userid 失败` | code 有问题 | 40029：code 用过或过期，或者是假的；50001：域名 |
+| `3/4 code 换 userid 失败` | code 有问题，或者 IP 不可信 | 40029：code 用过或过期，或者是假的；50001：域名；60020：这台电脑或服务器的公网 IP 不在企业可信 IP 里 |
 | `3/4 不是企业成员` | 打开的人不是企业成员 | 正常拒绝 |
 | `4/4 员工表里没有` | 员工表少了这个人，或者 LoginName 和企业微信账号不一致 | 查 `dbo.Employee` |
 
@@ -421,7 +422,7 @@ SqlException: The parameterized query '(@LoginName varchar(64))SELECT LoginName,
 | 404，系统里没有你的员工资料 | 浏览器 | 企业微信账号在员工表里没有，或者写法不一致 | 在 `dbo.Employee` 补上这个人，`LoginName` 填企业微信的账号 |
 | 500，服务器取 access_token 失败 | 浏览器 | CorpID、Secret 配错，或者 IP 不可信 | 看 errcode：40001 是 Secret，40013 是 CorpID，60020 是 IP |
 | 浏览器里是一大页英文异常 | 浏览器 | 代码里有没处理的异常；开发环境会显示详细的异常页面 | 看网站控制台的 `fail`，找最后一条 `1/4`…`4/4` |
-| 开发电脑上一直是 40029 | 浏览器 | 正常：电脑上没有真 code | 第 11 章在手机上测 |
+| 开发电脑上一直是 40029 或 60020 | 浏览器 | 正常：电脑上没有真 code，电脑的 IP 也多半不在企业可信 IP 里 | 第 11 章在手机上测 |
 
 ## 🎯 练习
 
@@ -433,7 +434,10 @@ SqlException: The parameterized query '(@LoginName varchar(64))SELECT LoginName,
 - 50001 显示"网站域名不在企业微信可信域名里，请联系管理员"；
 - 其他错误码还是原来那句。
 
-验收标准：用你真实的 CorpID 和 Secret，打开 `/api/me?code=test` 看到 `{"message":"链接已失效，请回到企业微信重新打开","errcode":40029}`；编译通过，其他情况的提示不变。
+验收标准：编译通过；用你真实的 CorpID 和 Secret 打开 `/api/me?code=test`：
+
+- 看到的是 40029 时，提示是 `{"message":"链接已失效，请回到企业微信重新打开","errcode":40029}`；
+- 看到的是 60020 时（电脑 IP 不可信，开发阶段常见），提示还是"身份验证失败，请从企业微信重新打开"，说明"其他错误码不变"这一条做对了。40029 那一条到第 11 章配好企业可信 IP 后再看。
 
 **练习 2：对着日志说出原因**
 

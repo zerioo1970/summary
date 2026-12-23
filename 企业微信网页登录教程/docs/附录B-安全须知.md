@@ -11,7 +11,7 @@
 | 1 | Secret 开发时只在用户机密里，上线时只在服务器的 `appsettings.Production.json` 里 | Secret 泄露后，别人能以你应用的身份调企业微信接口 | 第 4 章 4.3 节、第 8 章 8.3 节 | 项目文件夹、发布包、网页代码里搜不到真实 Secret |
 | 2 | access_token 不交给浏览器 | 同上，token 在 2 小时内等于 Secret | 第 4 章只返回开头几位；`/api/me` 不返回 token | F12 网络面板里看不到完整 token |
 | 3 | `/api/me` 只收 code，不收 userid | 防止改网址冒充别人 | 第 5 章 5.2 节 | 接口没有 userid 参数 |
-| 4 | 调试接口在生产环境关闭 | `/api/employees/{loginName}` 能查任何人的手机号 | 第 7 章 7.5 节 | 正式网址打开 `/api/employees/zhangsan` 和 `/api/dev/token` 都是 404 |
+| 4 | 调试接口在生产环境关闭 | `/api/employees/{loginName}` 能查任何人的手机号，`/api/dev/user/{userid}` 能查任何人的部门 | 第 7 章 7.5 节 | 正式网址打开 `/api/employees/zhangsan`、`/api/dev/token`、`/api/dev/user/zhangsan` 都是 404 |
 | 5 | 服务器上不设 `ASPNETCORE_ENVIRONMENT=Development` | 开发环境会开放调试接口，并在出错时显示代码细节 | 第 8 章 8.1 节 | 第 4 项是 404 就说明对了 |
 | 6 | 网站只用只读登录 `hr_reader` 连库，只能 SELECT `dbo.Employee` | 网站有漏洞或连接串泄露时，损失限制在"能读员工表" | 第 2 章 2.1.2 节、第 9 章步骤 3 | `02-server-reader.sql` 最后的检查查询只返回 CONNECT 和 SELECT Employee |
 | 7 | SQL 全部用参数 | SQL 注入 | 第 2、5 章 `@LoginName` | 第 2 章实测：`zhangsan' OR '1'='1` 只返回 404 |

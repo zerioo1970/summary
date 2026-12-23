@@ -86,6 +86,36 @@ app.MapGet("/api/dev/token", async () =>
     return Results.Ok(new { ok = true, tokenStart = token[..12] + "...", expiresIn = (int)json["expires_in"]! });
 });
 
+// 开发时检查第 15–18 步"读成员、查部门"：不用 code，网址里直接写 userid
+// 开发电脑的公网 IP 不在企业可信 IP 里时，这里会返回 60020（第 4 章 4.7 节）
+app.MapGet("/api/dev/user/{userid}", async (string userid) =>
+{
+    var t = await http.GetFromJsonAsync<JsonNode>($"{apiBase}/cgi-bin/gettoken?corpid={corpId}&corpsecret={secret}");
+    if ((int)t!["errcode"]! != 0)
+    {
+        return Results.Json(new { ok = false, step = "gettoken", errcode = (int)t["errcode"]!, errmsg = (string?)t["errmsg"] }, statusCode: 500);
+    }
+    string token = (string)t["access_token"]!;
+
+    var m = await http.GetFromJsonAsync<JsonNode>(
+        $"{apiBase}/cgi-bin/user/get?access_token={token}&userid={Uri.EscapeDataString(userid)}");
+    if ((int)m!["errcode"]! != 0)
+    {
+        return Results.Json(new { ok = false, step = "user/get", errcode = (int)m["errcode"]!, errmsg = (string?)m["errmsg"] }, statusCode: 500);
+    }
+
+    // 和 /api/me 一样逐个查部门名称；读不到的部门把 errcode 写进名称里，方便排查
+    var names = new List<string>();
+    foreach (var idNode in m["department"]!.AsArray())
+    {
+        int id = (int)idNode!;
+        var d = await http.GetFromJsonAsync<JsonNode>($"{apiBase}/cgi-bin/department/get?access_token={token}&id={id}");
+        int dErr = (int)d!["errcode"]!;
+        names.Add(dErr == 0 ? (string)d["department"]!["name"]! : $"部门{id}（无法读取，errcode {dErr}）");
+    }
+    return Results.Ok(new { ok = true, userid, deptNames = string.Join("、", names) });
+});
+
 // 网页拿着企业微信给的 code 来问"我是谁"
 // 流程：取 access_token → 用 code 换 userid → 查部门名称 → 按 userid 查 HRDB.dbo.Employee
 app.MapGet("/api/me", async (string? code) =>
