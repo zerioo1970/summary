@@ -7,7 +7,7 @@ LINES = [
     (4, 'S-->>P: 返回授权链接 open.weixin.qq.com/...'),
     (5, 'P->>W: 打开授权链接，App 同时带上登录身份'),
     ('w1', 'Note over W: 认出员工<br/>生成 code'),
-    (6, 'W-->>P: 302 跳转：请去 https://hr.abc.com/?code=CODE'),
+    (6, 'W-->>P: 跳转：请去 https://hr.abc.com/?code=CODE&state=wecom'),
     (7, 'P->>S: 浏览器自动打开带 code 的网址'),
     (8, 'S-->>P: 再次返回 index.html'),
     ('seg', 'Note over P,W: 第二段：后台用 code 换出身份'),
