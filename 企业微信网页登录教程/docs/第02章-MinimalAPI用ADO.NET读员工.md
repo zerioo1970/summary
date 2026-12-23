@@ -22,11 +22,11 @@
 
 ```mermaid
 graph TB
-  A["①–⑥ 认人、拿 code、换 userid<br/>第 4–6 章"] --> B["⑦ 按 userid 查 HRDB.dbo.Employee<br/>本章：先用网址里的登录名代替 userid"]
+  A["①–⑥ 认人、拿 code、换 userid<br/>第 4–5 章"] --> B["⑦ 按 userid 查 HRDB.dbo.Employee<br/>本章：先用网址里的登录名代替 userid"]
   B --> C["⑧ 网页显示<br/>第 3 章"]
 ```
 
-现在还没有 userid，就先让登录名直接写在网址里。到第 6 章，登录名改成从企业微信问来的 userid，查库这段代码原样复用。
+现在还没有 userid，就先让登录名直接写在网址里。到第 5 章，登录名改成从企业微信问来的 userid，查库这段代码原样复用。
 
 ## 开始之前
 
@@ -144,7 +144,7 @@ SELECT LoginName, EmpName, Mobile FROM HRDB.dbo.Employee;
 
 > ⚠ 本段未实机验证：界面文字以 VS 2026 实际为准。
 
-为什么不勾 HTTPS：开发阶段用 http 就够了，省掉开发证书的信任提示。正式网站的 HTTPS 由 IIS 负责，第 11 章讲。
+为什么不勾 HTTPS：开发阶段用 http 就够了，省掉开发证书的信任提示。正式网站的 HTTPS 由 IIS 负责，第 10 章讲。
 
 模板生成的 `Program.cs` 只有这几行（用同一模板 `dotnet new web` 实测生成）：
 
@@ -168,7 +168,7 @@ app.Run();
 
 ### 2.2.2 把端口固定成 5080
 
-模板会随机分配一个端口（实测这次生成的是 5106）。后面第 4 章的模拟企业微信要把员工送回 `http://localhost:5080/`，端口必须固定，所以改成 5080。打开「解决方案资源管理器 → Properties → launchSettings.json」，整个替换成：
+模板会随机分配一个端口（实测这次生成的是 5106）。后面各章的网址、配置（例如第 7 章的 `RedirectUri`）都按 `http://localhost:5080` 写，端口固定下来方便对照，所以改成 5080。打开「解决方案资源管理器 → Properties → launchSettings.json」，整个替换成：
 
 ```json
 {
@@ -192,9 +192,9 @@ app.Run();
 |---|---|
 | `applicationUrl` | 网站监听的地址和端口 |
 | `launchUrl` | 按 F5 时浏览器自动打开哪个网址 |
-| `ASPNETCORE_ENVIRONMENT` | `Development` 表示开发环境：出错时浏览器里会显示详细异常，第 9 章发布时会换成 `Production` |
+| `ASPNETCORE_ENVIRONMENT` | `Development` 表示开发环境：出错时浏览器里会显示详细异常，第 8 章发布时会换成 `Production` |
 
-这个文件只在 VS 里按 F5 运行时起作用。发布到 IIS 以后不用它（第 10 章）。
+这个文件只在 VS 里按 F5 运行时起作用。发布到 IIS 以后不用它（第 9 章）。
 
 ### 2.2.3 安装 NuGet 包
 
@@ -350,7 +350,7 @@ Microsoft.AspNetCore.Http.BadHttpRequestException: Required parameter "string na
 
 **业务场景**：开发电脑和服务器的数据库地址、密码不一样。代码不动，只换配置文件。
 
-**反例**：正式服务器的密码不要写进开发用的 `appsettings.json` 再提交到代码库。第 9 章会把生产配置单独放在 `appsettings.Production.json`，只放在服务器上。
+**反例**：正式服务器的密码不要写进开发用的 `appsettings.json` 再提交到代码库。第 8 章会把生产配置单独放在 `appsettings.Production.json`，只放在服务器上。
 
 ### 2.4.1 加上连接串
 
@@ -573,7 +573,7 @@ graph TB
   E -->|"没有"| G["Results.NotFound(...)<br/>404 + JSON"]
 ```
 
-第 6 章接入企业微信后，只是把 `zhangsan` 的来源从"网址最后一段"换成"用 code 向企业微信问出来的 userid"，查库这一段原样复用。
+第 5 章接入企业微信后，只是把 `zhangsan` 的来源从"网址最后一段"换成"用 code 向企业微信问出来的 userid"，查库这一段原样复用。
 
 ### 2.6.3 看懂 VS 的控制台窗口
 
@@ -629,7 +629,7 @@ fail: Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware[1]
 | `ConfigurationManager.ConnectionStrings["HRDB"].ConnectionString` | `builder.Configuration.GetConnectionString("HRDB")` |
 | 序列化 + `Response.Write` + 设 `ContentType` | `return Results.Ok(对象)` |
 
-有一处对不上：`.ashx` 由 IIS 按文件找到，Minimal API 的网址全由程序自己登记。所以部署时 IIS 只负责把请求转给程序（第 10 章）。
+有一处对不上：`.ashx` 由 IIS 按文件找到，Minimal API 的网址全由程序自己登记。所以部署时 IIS 只负责把请求转给程序（第 9 章）。
 
 ## ⚠ 踩坑警告
 

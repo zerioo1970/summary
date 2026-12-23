@@ -14,3 +14,10 @@
 | `t2.sh` | 复制 `code/ch02/WeComLogin` 到临时目录，`Server=.` 换成 `127.0.0.1`，可选 `PRE=改坏脚本`，`dotnet run` 后执行 `TESTS=测试脚本`（默认 tests.sh） |
 | `pre/*.sh` | 第 2 章"改坏一处"的各个变体 |
 | `pdf-build.mjs` | Markdown → PDF，同时检查 Mermaid 能否渲染（需 marked、mermaid、playwright-core） |
+
+## 2026-12-22 改为直接连真实服务器之后
+
+- 教程代码默认连 `https://qyapi.weixin.qq.com`、`https://open.weixin.qq.com`；CorpID 等开发时在用户机密里（沙箱里 `dotnet user-secrets set` 写的是编造的 `wwabc1234567890`，真实服务器回答 40013）。
+- `tools/mock/WeComMock/` 是验证代码逻辑用的测试程序（授权页 + gettoken / getuserinfo / user/get / department/get，按官方返回格式），**不是教程内容**。`tm.sh` 启动它（端口 5090）；`t2.sh` 加 `MOCK=1` 时用环境变量 `WeCom__ApiBase` 等把网站指向它（环境变量优先于 appsettings 和用户机密）。
+- 正文里"测试工具验证"的结果都出自这里；"真实服务器实测"出自不加 `MOCK` 的运行。
+- 回归：`withdb.sh fullA.sh`（真实服务器 + 数据库），`NOSITE=1 withdb.sh tm.sh fullB.sh`（测试工具），各约 2 分钟。

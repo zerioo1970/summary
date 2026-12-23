@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 用户机密的编号：开发时 CorpId、Secret 存在本机的用户机密里，不放进项目（第 4 章） -->
+    <UserSecretsId>8f3c2a71-5d4e-4b9a-9c1e-2b7d6a0f4e13</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

@@ -11,18 +11,26 @@ var app = builder.Build();
 // 末尾的 ! 表示"我确定配置里有它"；真没配时，下面 OpenAsync 会报错
 string connStr = builder.Configuration.GetConnectionString("HRDB")!;
 
-// 调企业微信用的配置，来自 appsettings.json 的 "WeCom" 节
-// 开发时两个 Base 都指向模拟企业微信；上线时 ApiBase 改成 https://qyapi.weixin.qq.com，
-// AuthorizeBase 改成 https://open.weixin.qq.com（第 9 章）
+// 调企业微信用的配置，来自 "WeCom" 节
+// ApiBase、AuthorizeBase（两个地址）写在 appsettings.json 里；CorpId、AgentId、Secret、RedirectUri：
+// 开发时放在"用户机密"里（不在项目文件夹中），上线时放在服务器上的 appsettings.Production.json
 string apiBase = builder.Configuration["WeCom:ApiBase"]!;
 string authorizeBase = builder.Configuration["WeCom:AuthorizeBase"]!;
-string corpId = builder.Configuration["WeCom:CorpId"]!;
-string agentId = builder.Configuration["WeCom:AgentId"]!;
-string secret = builder.Configuration["WeCom:Secret"]!;
-string redirectUri = builder.Configuration["WeCom:RedirectUri"]!;
+string corpId = builder.Configuration["WeCom:CorpId"] ?? "";
+string agentId = builder.Configuration["WeCom:AgentId"] ?? "";
+string secret = builder.Configuration["WeCom:Secret"] ?? "";
+string redirectUri = builder.Configuration["WeCom:RedirectUri"] ?? "";
+
+// 有一项没配置就不启动：启动时就报出原因，比员工打开页面时才出错更容易发现
+if (corpId == "" || agentId == "" || secret == "" || redirectUri == "")
+{
+    throw new InvalidOperationException(
+        "WeCom:CorpId、AgentId、Secret、RedirectUri 有没配置的。开发时填在用户机密里，上线时填在 appsettings.Production.json 里");
+}
 
 // 整个网站只建一个 HttpClient，所有请求共用（每次 new 一个会耗尽连接）
-var http = new HttpClient();
+// 超时设 10 秒：默认是 100 秒，企业微信连不上时页面会一直停在"正在识别身份…"
+var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
 
 // 访问 / 时改成找 wwwroot/index.html（只改路径，不发文件）
 app.UseDefaultFiles();

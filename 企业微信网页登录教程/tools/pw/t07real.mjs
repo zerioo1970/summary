@@ -1,0 +1,11 @@
+import { open } from './lib.mjs';
+const { browser, ctx } = await open({ viewport: { width: 390, height: 420 } });
+const page = await ctx.newPage();
+const hops = [];
+page.on('response', r => hops.push(`${r.request().method()} ${r.url().split('#')[0]} → ${r.status()}`));
+await page.goto('http://localhost:5080/'); await page.waitForTimeout(3000);
+console.log('== 打开 /\n最终地址：' + page.url() + '\n' + await page.innerText('body') + '\n--- 请求\n' + hops.slice(0, 4).join('\n'));
+await page.screenshot({ path: '/projects/sandbox/.tools/shots/ch07-01-电脑浏览器打开网站.png' });
+await page.goto('http://localhost:5080/?code=bad'); await page.waitForTimeout(2500);
+console.log('== /?code=bad\n地址：' + page.url() + '\n' + await page.innerText('body'));
+await browser.close();

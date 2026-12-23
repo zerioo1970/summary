@@ -12,7 +12,7 @@
 
 ```mermaid
 graph TB
-  A["③ 你的服务器返回网页文件<br/>本章：UseDefaultFiles + UseStaticFiles"] --> B["④ 网页 JS 请求接口<br/>本章先请求 /api/employees/zhangsan<br/>第 6 章换成 /api/me?code=..."]
+  A["③ 你的服务器返回网页文件<br/>本章：UseDefaultFiles + UseStaticFiles"] --> B["④ 网页 JS 请求接口<br/>本章先请求 /api/employees/zhangsan<br/>第 5 章换成 /api/me?code=..."]
   B --> C["⑦ 后端查库返回 JSON<br/>第 2 章已完成"]
   C --> D["⑧ 网页显示<br/>本章：把 JSON 填进页面"]
 ```
@@ -92,7 +92,7 @@ const data = await res.json();                        // 等响应内容读完�
 | 取数据 | `fetch('/api/employees/' + 登录名)` | 浏览器自带，不用装任何东西 |
 | 区分三种结果 | 404 显示后端给的说明；其他错误显示状态码；成功时填数据 | 第 2 章接口查不到时返回 404 + JSON，出异常时返回 500 + 一段文字（不是 JSON） |
 | 填数据 | `元素.textContent = 值` | 只当文字显示，安全（3.9 节实测对比） |
-| 本章先查谁 | 从网址 `?loginName=lisi` 读，没写就查 zhangsan | 方便试不同员工；第 8 章换成从企业微信拿 code |
+| 本章先查谁 | 从网址 `?loginName=lisi` 读，没写就查 zhangsan | 方便试不同员工；第 7 章换成从企业微信拿 code |
 
 ---
 
@@ -131,7 +131,7 @@ const data = await res.json();                        // 等响应内容读完�
 
   <script>
     // 本章先从网址里读登录名（例如 /?loginName=lisi），没写就查 zhangsan
-    // 第 8 章会换成"从企业微信拿 code"
+    // 第 7 章会换成"从企业微信拿 code"
     const loginName = new URLSearchParams(location.search).get('loginName') ?? 'zhangsan';
     const msg = document.getElementById('msg');
 
@@ -411,7 +411,7 @@ msg.innerHTML = err.message;
 
 在 `wwwroot` 里新建 `hello.txt`，内容是 `hello wwwroot`，然后在浏览器打开 `http://localhost:5080/hello.txt`。
 
-验收标准：浏览器显示 `hello wwwroot`。第 12 章企业微信验证域名时，要把它给的 `WW_verify_xxx.txt` 文件照这样放进 `wwwroot`。
+验收标准：浏览器显示 `hello wwwroot`。第 11 章企业微信验证域名时，要把它给的 `WW_verify_xxx.txt` 文件照这样放进 `wwwroot`。
 
 卡住了看文末参考答案。
 
@@ -421,7 +421,7 @@ msg.innerHTML = err.message;
 
 ## 下一章
 
-做一个在你电脑上运行的"模拟企业微信"，让后面几章不用域名也能走通认人、发 code 的流程。
+让后端去调企业微信：CorpID、Secret 放进用户机密，用 `HttpClient` 取回 access_token。
 
 ---
 
@@ -491,7 +491,7 @@ msg.innerHTML = err.message;
 
   <script>
     // 本章先从网址里读登录名（例如 /?loginName=lisi），没写就查 zhangsan
-    // 第 8 章会换成"从企业微信拿 code"
+    // 第 7 章会换成"从企业微信拿 code"
     const loginName = new URLSearchParams(location.search).get('loginName') ?? 'zhangsan';
     const msg = document.getElementById('msg');
 
