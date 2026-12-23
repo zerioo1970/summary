@@ -13,14 +13,14 @@
 | 3 | `/api/me` 只收 code，不收 userid | 防止改网址冒充别人 | 第 5 章 5.2 节 | 接口没有 userid 参数 |
 | 4 | 调试接口在生产环境关闭 | `/api/employees/{loginName}` 能查任何人的手机号，`/api/dev/user/{userid}` 能查任何人的部门 | 第 7 章 7.5 节 | 正式网址打开 `/api/employees/zhangsan`、`/api/dev/token`、`/api/dev/user/zhangsan` 都是 404 |
 | 5 | 服务器上不设 `ASPNETCORE_ENVIRONMENT=Development` | 开发环境会开放调试接口，并在出错时显示代码细节 | 第 8 章 8.1 节 | 第 4 项是 404 就说明对了 |
-| 6 | 网站只用只读登录 `hr_reader` 连库，只能 SELECT `dbo.Employee` | 网站有漏洞或连接串泄露时，损失限制在"能读员工表" | 第 2 章 2.1.2 节、第 9 章步骤 3 | `02-server-reader.sql` 最后的检查查询只返回 CONNECT 和 SELECT Employee |
+| 6 | 网站只用只读登录 `hr_reader` 连库，只能 SELECT `dbo.Employee` | 网站有漏洞或连接串泄露时，损失限制在"能读员工表" | 第 2 章 2.1.2 节、第 9 章步骤 4 | `02-server-reader.sql` 最后的检查查询只返回 CONNECT 和三列的 SELECT |
 | 7 | SQL 全部用参数 | SQL 注入 | 第 2、5 章 `@LoginName` | 第 2 章实测：`zhangsan' OR '1'='1` 只返回 404 |
 | 8 | 页面填数据用 `textContent` | XSS：别人构造的内容在员工页面上执行 | 第 3 章 3.9 节 | 代码里没有 `innerHTML` |
 | 9 | 拼进网址的 code、userid 先编码 | 来自浏览器的值改变网址的意思 | 第 5、6 章 `Uri.EscapeDataString` | — |
 | 10 | 用过的 code 从地址栏去掉 | 刷新报 40029；地址栏里的 code 被别人看到 | 第 7 章 `replaceState` | 打开后地址栏是 `/` |
 | 11 | 全站 HTTPS | code 在传输途中被截获 | 第 10 章 | 地址栏有锁图标 |
 | 12 | 可信域名、企业可信 IP 都配上 | code 只能交给你的域名；Secret 只能从你的服务器用 | 第 11 章 | 两项在管理后台都有值 |
-| 13 | stdout 日志平时关闭 | 日志文件越积越多；日志里有员工账号 | 第 9 章 9.9 节 | `web.config` 里 `stdoutLogEnabled="false"` |
+| 13 | stdout 日志平时关闭 | 日志文件越积越多；日志里有员工账号 | 第 9 章 9.5 节 | `web.config` 里 `stdoutLogEnabled="false"` |
 | 14 | 应用可见范围只给需要的部门 | 不相关的人能打开应用 | 第 11 章步骤 4 | — |
 
 ---

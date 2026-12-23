@@ -130,7 +130,7 @@ Resolve-DnsName hr.abc.com
 
 为什么 80 也要开：步骤 6 申请证书时，Let's Encrypt 要从外网访问 `http://hr.abc.com/.well-known/acme-challenge/...` 来确认这个域名归你管。如果 80 端口实在开不了，win-acme 也支持改用 DNS 记录验证（它有阿里云等 DNS 的插件），步骤更复杂，本书不展开。
 
-服务器上的防火墙也要放行 443（第 9 章步骤 6 只放了 80）：
+服务器上的防火墙也要放行 443（第 9 章步骤 8 只放了 80 或 8080）：
 
 ```powershell
 # 服务器上，管理员 PowerShell
@@ -141,7 +141,7 @@ New-NetFirewallRule -DisplayName "WeComLogin HTTPS 443" -Direction Inbound -Prot
 
 **在服务器上**打开 IIS 管理器 → 网站 `WeComLogin` → 右侧「绑定」→ 选中 http 80 那一条 →「编辑」→ 主机名填 `hr.abc.com` → 确定。
 
-**在一台外网的设备上**（例如关掉 Wi-Fi 的手机）打开 `http://hr.abc.com/`，看到第 9 章 9.8 节那张"请在企业微信客户端打开链接"的页面，说明域名、解析、端口映射都通了。
+**在一台外网的设备上**（例如关掉 Wi-Fi 的手机）打开 `http://hr.abc.com/`，看到第 9 章 9.4 节那张"请在企业微信客户端打开链接"的页面，说明域名、解析、端口映射都通了。
 
 > 绑定主机名以后，用 `http://192.168.1.20/` 就打不开这个网站了，因为 IIS 按主机名找网站。内网测试也要用域名。
 

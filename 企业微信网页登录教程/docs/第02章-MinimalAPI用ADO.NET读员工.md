@@ -105,7 +105,8 @@ D:\wecom-login\
 -- D:\wecom-login\sql\01-create-hrdb.sql
 -- 在 SSMS 里用管理员账号（Windows 身份验证或 sa）执行
 -- 作用：建示例库 HRDB、员工表 dbo.Employee，以及网站专用的只读 SQL 登录 hr_reader
--- 已有员工表的话，只执行最后"只读登录"那一段，把表名换成你的
+-- ⚠ 只在开发电脑（或专门的测试服务器）上执行：下面有 DROP TABLE，会删掉已有的 dbo.Employee
+-- 正在使用的服务器上不要执行本脚本，用 02-server-reader.sql（第 9 章步骤 4）
 
 IF DB_ID(N'HRDB') IS NULL
     CREATE DATABASE HRDB;
