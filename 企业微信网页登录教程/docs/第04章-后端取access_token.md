@@ -10,7 +10,7 @@
 
 后面第 5、6 章每调一个企业微信接口，都要先这样取 token。所以这一章把"后端调企业微信接口"的基本写法定下来，同时把 CorpID、Secret 放到安全的地方。
 
-本章实现第 1 章 1.6 节的这个环节：
+本章实现第 1 章 1.6.1 节的这个环节：
 
 ```mermaid
 graph TB
@@ -388,7 +388,7 @@ gettoken 本身会不会检查企业可信 IP，官方文档没有写清楚（�
 |---|---|---|---|
 | 程序起不来：`没有配置 WeCom:CorpId 或 WeCom:Secret` | 控制台 | 用户机密没填，或者键名写错（例如 `WeCom.CorpId`） | 按步骤 1 填，键名用冒号 |
 | `{"ok":false,"errcode":40013,...}` | 浏览器 | 企业ID 不对 | 管理后台「我的企业」页面底部核对 |
-| `{"ok":false,"errcode":40001,...}` | 浏览器 | Secret 不对，或者不是**这个应用**的 Secret，或者重置过 Secret | 应用详情页重新查看 Secret（第 1 章 1.4 节） |
+| `{"ok":false,"errcode":40001,...}` | 浏览器 | Secret 不对，或者不是**这个应用**的 Secret，或者重置过 Secret | 应用详情页重新查看 Secret（第 1 章 1.3 节） |
 | `{"ok":false,"errcode":60020,...}` | 浏览器 | 这台电脑的公网 IP 不在企业可信 IP 里 | 4.7 节 |
 | `HttpRequestException`，括号里是 `qyapi.weixin.qq.com:443` | 浏览器、控制台 | 这台电脑上不了外网，或者公司防火墙拦了 | 浏览器里能打开 `https://qyapi.weixin.qq.com/cgi-bin/gettoken` 吗？打不开就找网络管理员 |
 | 10 秒后报 `TaskCanceledException` | 浏览器、控制台 | 连企业微信超时 | 同上 |

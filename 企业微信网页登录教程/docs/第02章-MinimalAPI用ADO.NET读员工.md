@@ -18,7 +18,7 @@
 | `appsettings.json` 和 `GetConnectionString` | 连接串写在配置文件里，代码按名字读出来 |
 | `Results.Ok` / `Results.NotFound` | 返回 200 或 404，匿名对象自动转成 JSON |
 
-本章在整个流程里的位置（第 1 章 1.6 节的 8 个环节）：
+本章在整个流程里的位置（第 1 章 1.6.1 节的 8 个环节）：
 
 ```mermaid
 graph TB

@@ -8,7 +8,7 @@
 
 这一章写一个 `index.html`，放在网站项目的 `wwwroot` 文件夹里。员工打开 `http://localhost:5080/`，页面里的 JavaScript 用 `fetch` 调用第 2 章的 `/api/employees/zhangsan`，把返回的 JSON 填进页面。
 
-本章实现第 1 章 1.6 节的两个环节：
+本章实现第 1 章 1.6.1 节的两个环节：
 
 ```mermaid
 graph TB

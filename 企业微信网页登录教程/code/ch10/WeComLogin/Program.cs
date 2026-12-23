@@ -94,7 +94,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-// 网页没有 code 时来要授权链接，然后跳过去（第 1 章 1.3.2 节的链接格式）
+// 网页没有 code 时来要授权链接，然后跳过去（第 1 章 1.4.2 节的链接格式）
 app.MapGet("/api/auth-url", () =>
 {
     var url = $"{authorizeBase}/connect/oauth2/authorize?appid={corpId}" +

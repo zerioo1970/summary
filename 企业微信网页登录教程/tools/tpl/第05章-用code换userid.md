@@ -8,7 +8,7 @@
 {"loginName":"zhangsan","empName":"张三","mobile":"13800000001"}
 ```
 
-本章把第 2 章（查库）和第 4 章（取 token）接起来，实现第 1 章 1.6 节的三个环节：
+本章把第 2 章（查库）和第 4 章（取 token）接起来，实现第 1 章 1.6.1 节的三个环节：
 
 ```mermaid
 graph TB
@@ -58,7 +58,7 @@ graph TB
 
 ### 5.2 为什么 userid 必须由后端问出来
 
-第 1 章 1.6.1 节讲过：如果网页直接告诉后端"我是 zhangsan"，谁都能改成 lisi。本章的接口**只收 code，不收 userid**。code 是企业微信发的，一次有效、5 分钟过期，后端拿它去企业微信问出来的 userid 才可信。
+第 1 章 1.6.2 节讲过：如果网页直接告诉后端"我是 zhangsan"，谁都能改成 lisi。本章的接口**只收 code，不收 userid**。code 是企业微信发的，一次有效、5 分钟过期，后端拿它去企业微信问出来的 userid 才可信。
 
 第 2 章的 `/api/employees/{loginName}` 恰好就是"网址里写谁就查谁"，所以它只能在开发时用，第 7 章会把它关掉。
 
@@ -97,7 +97,7 @@ graph TB
 |---|---|---|
 | 新接口 | `app.MapGet("/api/me", async (string? code) => ...)` | 参数写成 `string?`，网址里没有 `code` 时得到 null，自己返回 400。写成 `string` 的话，ASP.NET Core 会直接返回它自己的 400，看不到你的说明 |
 | 取 token | 照抄第 4 章 `/api/dev/token` 那一段 | 每次都重新取，不缓存（保持代码最简；访问量大时再考虑缓存，见附录 B） |
-| 换 userid | 调 `{apiBase}/cgi-bin/auth/getuserinfo?access_token=...&code=...` | 官方接口（《获取访问用户身份》91023），第 1 章 1.3.4 节讲过 |
+| 换 userid | 调 `{apiBase}/cgi-bin/auth/getuserinfo?access_token=...&code=...` | 官方接口（《获取访问用户身份》91023），第 1 章 1.5.5 节讲过 |
 | code 拼进网址前编码 | `Uri.EscapeDataString(code)` | code 来自浏览器，不能信任。万一里面带 `&` 之类的字符，不编码就会改变网址的意思 |
 | 查库 | 照抄第 2 章的 ADO.NET 代码，参数换成 userid | 查法完全一样 |
 | 每一步写日志 | `1/4` 到 `4/4` | 一次请求里有三次外部调用，只看浏览器分不清卡在哪一步 |
@@ -121,7 +121,7 @@ graph TB
 | 写法 | 含义 |
 |---|---|
 | `async (string? code) =>` | 从查询字符串 `?code=...` 取值；没有时是 null |
-| `Uri.EscapeDataString(code)` | 把 code 编码后再拼进网址（第 1 章 1.3.3 节讲过编码） |
+| `Uri.EscapeDataString(code)` | 把 code 编码后再拼进网址（第 1 章 1.4.3 节讲过编码） |
 | `errcode = (int)u!["errcode"]!;` | 复用前面声明的 `errcode` 变量，不用再写 `int` |
 | `string? userid = (string?)u["userid"];` | 外部人员的返回里没有 `userid` 字段，这里得到 null，不报错 |
 | `Results.Json(new { message, errcode }, statusCode: 401)` | 匿名对象里直接写变量名，等于 `message = message, errcode = errcode` |
