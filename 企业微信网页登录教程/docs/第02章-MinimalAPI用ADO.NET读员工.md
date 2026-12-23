@@ -166,6 +166,17 @@ SELECT LoginName, EmpName, Mobile FROM HRDB.dbo.Employee;
 
 能看到 3 行就说明登录和权限都对了。
 
+**`LoginName` 要填什么**：填员工在企业微信里的"账号"，也就是接口里说的 userid。第 5 章企业微信告诉后端"打开页面的是 zhangsan"，后端就拿 `zhangsan` 来查这一列，两边写法不一样就查不到。在哪里看：
+
+1. 管理员登录企业微信管理后台 <https://work.weixin.qq.com/>，点「通讯录」。
+2. 点开一个成员，详情里有一项"账号"，例如 `ZhangSan`、`zhangsan`、`13800000001`。这就是他的 userid（⚠ 界面文字以后台为准，未实机验证）。
+
+| 情况 | 怎么做 |
+|---|---|
+| 示例数据 | 本章用 `zhangsan`、`lisi`、`wangwu`。第 11 章手机实测时，要把**你自己的账号**也加进表里 |
+| 你们正式的员工表 | 核对每个人的 `LoginName` 和企业微信账号是否一致。不一致的人打开页面会看到"系统里没有你的员工资料" |
+| 账号大小写不同（`ZhangSan` 和 `zhangsan`） | SQL Server 默认排序规则不区分大小写，能查到（2.6.1 节实测）；改过排序规则的库要写成完全一样 |
+
 ---
 
 ## 2.2 用 Visual Studio 2026 建项目
