@@ -75,7 +75,7 @@ graph TB
 
 | 顺序 | 小节 | 作用 |
 |---|---|---|
-| 1 | 这一章做什么 | 实现第 1 章 1.6.1 节 8 个环节里的哪几个（图） |
+| 1 | 这一章做什么 | 完整的 19 步三方图，本章负责的步骤用橙色底框出 |
 | 2 | 原理 | 这一段是怎么工作的 |
 | 3 | 实现思路 | 为什么这样做，别的做法为什么不选 |
 | 4 | 开发步骤 | 编号；每步写明改哪个文件、完整代码、看到什么算做对 |
@@ -119,32 +119,32 @@ graph TB
 
 ### 第二部分 本地开发
 
-**[第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md)**（实现环节 ⑦）
+**[第 2 章 Minimal API 用 ADO.NET 读员工](docs/第02章-MinimalAPI用ADO.NET读员工.md)**（实现查库、第 19 步）
 - 建 HRDB、Employee 表和只读 SQL 登录 `hr_reader`
 - VS 2026 新建「ASP.NET Core 空」项目，`MapGet` 和路由参数，`appsettings.json` 连接串
 - `Results.Ok` / `Results.NotFound` 返回 JSON；看懂 VS 控制台日志
 
-**[第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md)**（实现环节 ③ ⑧）
+**[第 3 章 HTML 和 fetch 显示员工信息](docs/第03章-HTML和fetch显示员工信息.md)**（实现第 2、8、19 步）
 - `wwwroot` 和 `UseDefaultFiles` / `UseStaticFiles`：后端顺便提供网页
 - `fetch` + `await`：网页调用 `/api/employees/zhangsan`，按状态码区分查到和查不到
 - 修改页面元素：`getElementById`、`textContent`、`hidden`；F12 网络面板看请求
 
-**[第 4 章 后端取 access_token](docs/第04章-后端取access_token.md)**（实现环节 ⑤）
+**[第 4 章 后端取 access_token](docs/第04章-后端取access_token.md)**（实现第 11、12 步）
 - 接口地址写在 `appsettings.json`；CorpID、Secret 放进用户机密；没配置就不启动
 - `HttpClient` 只建一个、超时 10 秒；`GetFromJsonAsync<JsonNode>` 读返回，按 `errcode` 判断成败
 - 开发电脑和"企业可信 IP"
 
-**[第 5 章 用 code 换 userid](docs/第05章-用code换userid.md)**（实现环节 ④ ⑥ ⑦）
+**[第 5 章 用 code 换 userid](docs/第05章-用code换userid.md)**（实现第 10、13、14 步和查库）
 - 新增 `GET /api/me?code=`：gettoken → `auth/getuserinfo` → 查库
 - userid 和 openid 两种返回；每种失败一个状态码（400/401/403/404/500）
 - 每一步写一行日志，看日志判断停在哪一步
 
-**[第 6 章 查部门名称](docs/第06章-查部门名称.md)**
+**[第 6 章 查部门名称](docs/第06章-查部门名称.md)**（实现第 15–18 步）
 - `user/get` 拿部门 ID 数组，逐个 `department/get` 拿名称，用顿号连接
 - 为什么不建部门表；为什么手机号不从企业微信拿（2022-06-20 以后新建的自建应用 `user/get` 不返回手机号）
 - 某个部门读不到时怎样处理
 
-**[第 7 章 页面接入授权流程](docs/第07章-页面接入授权流程.md)**（串起环节 ①–⑧）
+**[第 7 章 页面接入授权流程](docs/第07章-页面接入授权流程.md)**（实现第 3、4、9、10 步，串起全部 19 步；7.9 节按 19 步列出代码）
 - 后端 `GET /api/auth-url` 按配置拼授权链接；网页没有 code 就跳过去
 - 有 code 就调 `/api/me`；用 `history.replaceState` 去掉地址栏里的 code，防止刷新报 40029
 - 加载中、成功、失败三种状态；调试接口只在开发环境开放
@@ -170,7 +170,7 @@ graph TB
 **[第 11 章 企业微信后台配置与手机实测](docs/第11章-企业微信后台配置与手机实测.md)**
 - 可信域名：`WW_verify_xxx.txt` 放进 `wwwroot` 完成校验
 - 企业可信 IP；应用主页设为 `https://你的域名/`；可见范围**按部门**设置
-- 手机企业微信打开应用，看到自己的登录名、姓名、手机号和部门
+- 手机企业微信打开应用，看到自己的登录名、姓名、手机号和部门；按 19 步对照 IIS 日志和 stdout 日志逐步核对
 
 ### 附录
 

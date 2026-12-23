@@ -10,13 +10,49 @@
 
 后面第 5、6 章每调一个企业微信接口，都要先这样取 token。所以这一章把"后端调企业微信接口"的基本写法定下来，同时把 CorpID、Secret 放到安全的地方。
 
-本章实现第 1 章 1.6.1 节的这个环节：
+本章在完整流程（第 1 章 1.6 节，共 19 步）里的位置，橙色底的是本章负责的步骤：
 
 ```mermaid
-graph TB
-  A["④ 网页把 code 交给后端<br/>第 5 章"] --> B["⑤ 后端用 CorpID + Secret 调 gettoken<br/>本章"]
-  B --> C["⑥ 用 access_token + code 换 userid<br/>第 5 章"]
+sequenceDiagram
+    autonumber
+    participant P as 手机企业微信<br/>（App + 网页）
+    participant S as 你的后台服务器<br/>（网站 + SQL Server）
+    participant W as 企业微信服务器<br/>（腾讯）
+    Note over P,W: 第一段：认人，拿到 code
+    P->>S: 点开应用，打开应用主页 https://hr.abc.com/
+    S-->>P: 返回网页 index.html
+    P->>S: 网页发现没有 code，请求 /api/auth-url
+    S-->>P: 返回授权链接 open.weixin.qq.com/...
+    P->>W: 打开授权链接，App 同时带上登录身份
+    Note over W: 认出员工<br/>生成 code
+    W-->>P: 302 跳转：请去 https://hr.abc.com/?code=CODE
+    P->>S: 浏览器自动打开带 code 的网址
+    S-->>P: 再次返回 index.html
+    Note over P,W: 第二段：后台用 code 换出身份
+    P->>P: 网页先把 code 从地址栏去掉
+    P->>S: 请求 /api/me?code=CODE
+    rect rgb(255, 224, 178)
+        S->>W: gettoken：CorpID + Secret
+        W-->>S: access_token
+    end
+    S->>W: auth/getuserinfo：access_token + code
+    W-->>S: userid = zhangsan
+    Note over P,W: 第三段：查部门、查数据库，返回结果
+    S->>W: user/get：access_token + userid
+    W-->>S: department = [2]（部门 ID）
+    S->>W: department/get：access_token + 部门 ID
+    W-->>S: name = 销售部
+    Note over S: 查 HRDB.dbo.Employee<br/>得到姓名、手机号
+    S-->>P: JSON：登录名、姓名、手机号、部门
+    Note over P: 网页显示员工信息
 ```
+
+| 步骤 | 做什么 | 本章怎么做 |
+|---|---|---|
+| 11 | 后台带上 CorpID + Secret 调 `gettoken` | `HttpClient.GetFromJsonAsync<JsonNode>`（4.4 节）；CorpID、Secret 放用户机密（步骤 1） |
+| 12 | 企业微信返回 access_token | 先判断 `errcode` 再取 `access_token`（4.4 节） |
+
+本章先用一个开发用的接口 `/api/dev/token` 单独做这两步，第 5 章把它接进 `/api/me`。
 
 本章引入 3 个新概念：
 

@@ -18,13 +18,47 @@
 | `appsettings.json` 和 `GetConnectionString` | 连接串写在配置文件里，代码按名字读出来 |
 | `Results.Ok` / `Results.NotFound` | 返回 200 或 404，匿名对象自动转成 JSON |
 
-本章在整个流程里的位置（第 1 章 1.6.1 节的 8 个环节）：
+本章在完整流程（第 1 章 1.6 节，共 19 步）里的位置，橙色底的是本章负责的步骤：
 
 ```mermaid
-graph TB
-  A["①–⑥ 认人、拿 code、换 userid<br/>第 4–5 章"] --> B["⑦ 按 userid 查 HRDB.dbo.Employee<br/>本章：先用网址里的登录名代替 userid"]
-  B --> C["⑧ 网页显示<br/>第 3 章"]
+sequenceDiagram
+    autonumber
+    participant P as 手机企业微信<br/>（App + 网页）
+    participant S as 你的后台服务器<br/>（网站 + SQL Server）
+    participant W as 企业微信服务器<br/>（腾讯）
+    Note over P,W: 第一段：认人，拿到 code
+    P->>S: 点开应用，打开应用主页 https://hr.abc.com/
+    S-->>P: 返回网页 index.html
+    P->>S: 网页发现没有 code，请求 /api/auth-url
+    S-->>P: 返回授权链接 open.weixin.qq.com/...
+    P->>W: 打开授权链接，App 同时带上登录身份
+    Note over W: 认出员工<br/>生成 code
+    W-->>P: 302 跳转：请去 https://hr.abc.com/?code=CODE
+    P->>S: 浏览器自动打开带 code 的网址
+    S-->>P: 再次返回 index.html
+    Note over P,W: 第二段：后台用 code 换出身份
+    P->>P: 网页先把 code 从地址栏去掉
+    P->>S: 请求 /api/me?code=CODE
+    S->>W: gettoken：CorpID + Secret
+    W-->>S: access_token
+    S->>W: auth/getuserinfo：access_token + code
+    W-->>S: userid = zhangsan
+    Note over P,W: 第三段：查部门、查数据库，返回结果
+    S->>W: user/get：access_token + userid
+    W-->>S: department = [2]（部门 ID）
+    S->>W: department/get：access_token + 部门 ID
+    W-->>S: name = 销售部
+    rect rgb(255, 224, 178)
+        Note over S: 查 HRDB.dbo.Employee<br/>得到姓名、手机号
+        S-->>P: JSON：登录名、姓名、手机号、部门
+    end
+    Note over P: 网页显示员工信息
 ```
+
+| 步骤 | 做什么 | 本章怎么做 |
+|---|---|---|
+| 查库（第 18、19 步之间的黄框） | 按 userid 查 `HRDB.dbo.Employee`，得到姓名、手机号 | 现在还没有 userid，先让登录名写在网址里：`/api/employees/zhangsan`（2.3–2.6 节） |
+| 19 | 后台把员工信息作为 JSON 返回 | `Results.Ok(匿名对象)` 自动转成 JSON（2.5 节） |
 
 现在还没有 userid，就先让登录名直接写在网址里。到第 5 章，登录名改成从企业微信问来的 userid，查库这段代码原样复用。
 

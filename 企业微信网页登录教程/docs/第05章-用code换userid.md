@@ -8,14 +8,54 @@
 {"loginName":"zhangsan","empName":"张三","mobile":"13800000001"}
 ```
 
-本章把第 2 章（查库）和第 4 章（取 token）接起来，实现第 1 章 1.6.1 节的三个环节：
+本章在完整流程（第 1 章 1.6 节，共 19 步）里的位置，橙色底的是本章负责的步骤：
 
 ```mermaid
-graph TB
-  A["④ 网页把 code 交给后端<br/>本章：GET /api/me?code=..."] --> B["⑤ 取 access_token<br/>第 4 章的写法"]
-  B --> C["⑥ 用 access_token + code 换 userid<br/>本章：auth/getuserinfo"]
-  C --> D["⑦ 按 userid 查 HRDB.dbo.Employee<br/>第 2 章的写法"]
+sequenceDiagram
+    autonumber
+    participant P as 手机企业微信<br/>（App + 网页）
+    participant S as 你的后台服务器<br/>（网站 + SQL Server）
+    participant W as 企业微信服务器<br/>（腾讯）
+    Note over P,W: 第一段：认人，拿到 code
+    P->>S: 点开应用，打开应用主页 https://hr.abc.com/
+    S-->>P: 返回网页 index.html
+    P->>S: 网页发现没有 code，请求 /api/auth-url
+    S-->>P: 返回授权链接 open.weixin.qq.com/...
+    P->>W: 打开授权链接，App 同时带上登录身份
+    Note over W: 认出员工<br/>生成 code
+    W-->>P: 302 跳转：请去 https://hr.abc.com/?code=CODE
+    P->>S: 浏览器自动打开带 code 的网址
+    S-->>P: 再次返回 index.html
+    Note over P,W: 第二段：后台用 code 换出身份
+    P->>P: 网页先把 code 从地址栏去掉
+    rect rgb(255, 224, 178)
+        P->>S: 请求 /api/me?code=CODE
+    end
+    S->>W: gettoken：CorpID + Secret
+    W-->>S: access_token
+    rect rgb(255, 224, 178)
+        S->>W: auth/getuserinfo：access_token + code
+        W-->>S: userid = zhangsan
+    end
+    Note over P,W: 第三段：查部门、查数据库，返回结果
+    S->>W: user/get：access_token + userid
+    W-->>S: department = [2]（部门 ID）
+    S->>W: department/get：access_token + 部门 ID
+    W-->>S: name = 销售部
+    rect rgb(255, 224, 178)
+        Note over S: 查 HRDB.dbo.Employee<br/>得到姓名、手机号
+    end
+    S-->>P: JSON：登录名、姓名、手机号、部门
+    Note over P: 网页显示员工信息
 ```
+
+| 步骤 | 做什么 | 本章怎么做 |
+|---|---|---|
+| 10 | 后台收到网页交来的 code | 新接口 `GET /api/me?code=`（步骤 1）。网页这一侧在第 7 章写 |
+| 11、12 | 取 access_token | 照抄第 4 章的写法 |
+| 13 | 后台带上 access_token + code 调 `auth/getuserinfo` | 5.4 节 |
+| 14 | 企业微信返回 userid（外部人员只有 openid） | 判断有没有 userid（5.3、5.4 节） |
+| 查库 | 按 userid 查 `HRDB.dbo.Employee` | 照抄第 2 章的写法，参数换成 userid |
 
 本章引入 3 个新概念：
 
