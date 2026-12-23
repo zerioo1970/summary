@@ -1,0 +1,3 @@
+echo "######## 正常 html/img"; CH=ch03 TESTS=/projects/sandbox/.tools/t03.sh LOGN=0 CASES='[["html","/?loginName=%3Cb%3E%E7%B2%97%E4%BD%93"],["img","/?loginName=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E"],["innerHTML","/?loginName=%3Cb%3E%E7%B2%97%E4%BD%93"]]' bash /projects/sandbox/.tools/t2.sh
+echo "######## innerHTML"; PRE=/projects/sandbox/.tools/pre/3e.sh CH=ch03 TESTS=/projects/sandbox/.tools/t03.sh LOGN=0 CASES='[["innerHTML","/?loginName=%3Cb%3E%E7%B2%97%E4%BD%93","ch03-05-innerHTML.png"]]' bash /projects/sandbox/.tools/t2.sh
+echo "######## 答案"; PRE=/projects/sandbox/.tools/pre/3ans.sh CH=ch03 TESTS=/projects/sandbox/.tools/tans03.sh LOGN=0 bash /projects/sandbox/.tools/t2.sh
