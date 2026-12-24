@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 12px; align-items: stretch; margin-bottom: 6px; }
+.no { width: 34px; height: 34px; border-radius: 17px; background: #2563eb; color: #fff; font-weight: 700; text-align: center; line-height: 34px; flex: none; margin-top: 6px; }
+.step .box { flex: 1; }
+.box p { font-size: 14px; color: #374151; }
+.box code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #e2e8f0; padding: 0 4px; border-radius: 4px; }
+.res { display: flex; gap: 10px; margin-top: 6px; }
+.res div { flex: 1; font-size: 13.5px; border-radius: 8px; padding: 6px 8px; border: 2px solid; }
+.ok { border-color: #059669; background: #ecfdf5; } .bad { border-color: #dc2626; background: #fef2f2; } .net { border-color: #d97706; background: #fffbeb; }
+.loop { font-size: 14px; color: #475569; margin: 2px 0 8px 46px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">发送程序每次运行做什么</div>
+  <div class="step"><div class="no">1</div><div class="box req"><h3>取 access_token</h3><p>取不到就结束，数据库一行都不动</p></div></div>
+  <div class="step"><div class="no">2</div><div class="box"><h3>读出待发送的通知</h3><p><code>SELECT … FROM dbo.Notice WHERE Status = 0</code>，整个读进 DataTable</p></div></div>
+  <div class="loop">↓ 对每一条通知，按顺序做 3 → 4，每条之间等 2 秒</div>
+  <div class="step"><div class="no">3</div><div class="box"><h3>拼请求体，调 message/send</h3><p>ToUser 不空就加 <code>touser</code>，ToParty 不空就加 <code>toparty</code>；消息类型 text，内容「【标题】+ 换行 + 正文」</p>
+    <div class="res">
+      <div class="ok">errcode = 0<br/>拿到 msgid，可能有 invaliduser</div>
+      <div class="bad">errcode ≠ 0<br/>例如 81013、82001</div>
+      <div class="net">抛 HttpRequestException<br/>没拿到返回，记 -99</div>
+    </div></div></div>
+  <div class="step"><div class="no">4</div><div class="box resp"><h3>一个事务里：写发送记录 + 改状态</h3><p><code>INSERT dbo.NoticeSendLog</code>，再 <code>UPDATE dbo.Notice SET Status = 1 或 2</code>。两句要么都成功，要么都不算</p></div></div>
+  <div class="step"><div class="no">5</div><div class="box"><h3>输出「本次成功 N 条，失败 M 条」</h3><p>失败的（Status = 2）这一章不再管，第 31 章挑出该重发的重发</p></div></div>
+  <div class="note">顺序是「先发送，再记录」：改成 1 一定发生在发送成功之后。程序在第 3、4 步之间崩溃，最坏是「发了没记上」，不会「记成已发、其实没发」。</div>
+</div>
+</body></html>

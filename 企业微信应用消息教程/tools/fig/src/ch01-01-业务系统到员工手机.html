@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; align-items: stretch; gap: 10px; }
+.flow > .box { font-size: 14px; }
+.a { width: 165px; flex: none; }
+.b { width: 185px; flex: none; }
+.c { flex: 1; }
+.ar { display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 13px; color: #475569; width: 62px; flex: none; text-align: center; }
+.ar b { font-size: 26px; color: #64748b; }
+.phone { border: 1px solid #94a3b8; border-radius: 8px; background: #fff; padding: 5px 8px; margin-bottom: 6px; font-size: 13.5px; }
+.phone.no { background: #f1f5f9; color: #94a3b8; }
+.mono { font-size: 12.5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">应用消息：业务系统 → 企业微信服务器 → 每个接收人的应用会话</div>
+  <div class="flow">
+    <div class="box req a">
+      <h3>① 你的 C# 程序</h3>
+      报销系统、合同系统、定时任务……<br/><br/>
+      调接口：<br/><span class="mono">POST message/send</span><br/><br/>
+      告诉服务器：<br/>发给谁、用哪个应用发、发什么
+    </div>
+    <div class="ar"><b>→</b>HTTPS<br/>请求 JSON</div>
+    <div class="box b">
+      <h3>② 企业微信服务器</h3>
+      qyapi.weixin.qq.com<br/><br/>
+      检查凭证、可信 IP<br/>
+      按应用的<b>可见范围</b>算出谁能收到<br/>
+      投递到每个人的应用会话<br/><br/>
+      回一段 JSON：<br/>errcode、invaliduser、msgid
+    </div>
+    <div class="ar"><b>→</b>推送</div>
+    <div class="box resp c">
+      <h3>③ 员工的企业微信</h3>
+      <div class="phone"><b>张三</b>：「通知助手」会话里多了一条</div>
+      <div class="phone"><b>李四</b>：「通知助手」会话里多了一条</div>
+      <div class="phone"><b>王五</b>：「通知助手」会话里多了一条</div>
+      <div class="phone no"><b>孙七</b>：不在可见范围，收不到</div>
+    </div>
+  </div>
+  <div class="note">不需要建群。每个人收到的是一条「单独」的消息，出现在自己和「通知助手」的会话里，互相看不到别人收到了什么。<br/>示意图，实际显示以企业微信为准。</div>
+</div>
+</body></html>

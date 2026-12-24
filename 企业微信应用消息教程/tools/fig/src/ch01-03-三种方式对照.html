@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.three { display: flex; gap: 14px; }
+.three > .box { flex: 1; font-size: 13.5px; line-height: 1.55; }
+.k { color: #475569; }
+.mono { font-size: 12.5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">三种发消息的方式：消息去哪、要准备什么</div>
+  <div class="three">
+    <div class="box req">
+      <h3>应用消息（本书）</h3>
+      <span class="k">接口</span> <span class="mono">message/send</span><br/>
+      <span class="k">消息去哪</span> 每个接收人和应用的单独会话<br/>
+      <span class="k">要建群吗</span> 不用<br/>
+      <span class="k">发给谁</span> 指定成员、部门、标签，或 @all；只限可见范围内<br/>
+      <span class="k">要准备</span> 自建应用、可见范围、可信 IP<br/>
+      <span class="k">凭证</span> access_token
+    </div>
+    <div class="box">
+      <h3>群聊会话</h3>
+      <span class="k">接口</span> <span class="mono">appchat/*</span><br/>
+      <span class="k">消息去哪</span> 应用用接口建的群<br/>
+      <span class="k">要建群吗</span> 要，先用接口建<br/>
+      <span class="k">发给谁</span> 群里的全部成员<br/>
+      <span class="k">要准备</span> 自建应用，可见范围必须是根部门、可信 IP<br/>
+      <span class="k">凭证</span> access_token
+    </div>
+    <div class="box warn">
+      <h3>群机器人（消息推送）</h3>
+      <span class="k">接口</span> <span class="mono">webhook/send?key=…</span><br/>
+      <span class="k">消息去哪</span> 机器人所在的那一个群<br/>
+      <span class="k">要建群吗</span> 群已存在，在群里加机器人<br/>
+      <span class="k">发给谁</span> 那个群里的人<br/>
+      <span class="k">要准备</span> 群成员在群里加机器人，不需要管理后台<br/>
+      <span class="k">凭证</span> webhook 地址里的 key
+    </div>
+  </div>
+  <div class="note">依据官方文档「发送应用消息」「应用推送消息」「消息推送配置说明」整理（内容已转述）。</div>
+</div>
+</body></html>

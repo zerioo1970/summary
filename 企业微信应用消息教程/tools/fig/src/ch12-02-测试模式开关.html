@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:860px}.box p{font-size:14px;margin:6px 0}.code{font-family:"DejaVu Sans Mono",monospace;font-size:14px;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;margin-bottom:14px}</style></head><body>
+<div class="fig">
+  <div class="title">测试模式：一个 bool 变量决定发给谁</div>
+  <div class="code">bool testMode = true;<br>string toUser = testMode ? myUserId : "@all";<br>if (testMode) content = "【测试】" + content;</div>
+  <div class="row">
+    <div class="col box resp">
+      <h3>testMode = true（开发、调试时）</h3>
+      <p>touser = <span class="mono">"zhangsan"</span>（你自己）</p>
+      <p>内容：<b>【测试】</b>本周六 9:00–12:00 机房断电检修…</p>
+      <p><span class="person a">√ 张三</span><span class="person no" style="background:#f1f5f9;color:#94a3b8">其他人不受打扰</span></p>
+      <p>改代码、反复运行都没关系</p>
+    </div>
+    <div class="col box warn">
+      <h3>testMode = false（确认无误后）</h3>
+      <p>touser = <span class="mono">"@all"</span></p>
+      <p>内容：本周六 9:00–12:00 机房断电检修…</p>
+      <p><span class="person a">√ 张三</span><span class="person a">√ 李四</span><span class="person a">√ 王五</span><span class="person a">√ 赵六</span></p>
+      <p>只运行一次。发出去就到了每个人手机上</p>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="box"><p style="font-size:14px">默认值写 <b>true</b>：忘了改，最坏结果是只有你自己收到；默认写 false，忘了改就是全员收到测试消息。发错了只能撤回（第 28 章）。</p></div>
+</div></body></html>

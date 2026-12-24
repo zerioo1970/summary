@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 22px; align-items: flex-start; }
+.card { width: 360px; background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.lab { display: inline-block; font-family: "DejaVu Sans Mono", monospace; font-size: 11.5px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: middle; font-weight: 400; }
+.src { color: #64748b; font-size: 13px; margin-bottom: 8px; }
+.mt { font-size: 17px; font-weight: 700; }
+.md { color: #64748b; font-size: 13px; margin-bottom: 8px; }
+.em { font-size: 30px; font-weight: 700; color: #1f2937; line-height: 1.1; }
+.emd { font-size: 13px; color: #64748b; margin-bottom: 8px; }
+.q { border-left: 3px solid #cbd5e1; background: #f8fafc; padding: 4px 8px; margin-bottom: 8px; font-size: 13px; }
+.sub { color: #475569; margin-bottom: 8px; }
+.kv { display: flex; font-size: 13.5px; margin: 3px 0; }
+.kv .k { width: 72px; color: #64748b; }
+.jump { border-top: 1px solid #e2e8f0; margin-top: 8px; padding-top: 8px; color: #2563eb; }
+.side { flex: 1; font-size: 14px; line-height: 1.7; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">文本通知型卡片：字段显示在哪里（示意图）</div>
+  <div class="wrap">
+    <div class="card">
+      <div class="src">报销系统<span class="lab">source</span></div>
+      <div class="mt">报销审批通过<span class="lab">main_title.title</span></div>
+      <div class="md">单号 BX-2026-1216-007<span class="lab">main_title.desc</span></div>
+      <div class="em">3,280.00</div>
+      <div class="emd">报销金额（元）<span class="lab">emphasis_content</span></div>
+      <div class="q"><b>审批意见</b><br/>张三：费用合理，同意。<span class="lab">quote_area</span></div>
+      <div class="sub">款项预计 3 个工作日内打到工资卡。<span class="lab">sub_title_text</span></div>
+      <div class="kv"><span class="k">申请人</span>李四</div>
+      <div class="kv"><span class="k">费用类型</span>差旅费</div>
+      <div class="kv"><span class="k">审批人</span>张三<span class="lab">horizontal_content_list</span></div>
+      <div class="jump">查看报销单 ›<span class="lab">jump_list</span></div>
+    </div>
+    <div class="side">
+      <table class="rec" style="font-size:13.5px">
+        <tr><th>字段</th><th>必填</th></tr>
+        <tr><td>card_type</td><td>是，写 text_notice</td></tr>
+        <tr><td>main_title.title 和 sub_title_text</td><td>不能都不填</td></tr>
+        <tr><td>card_action</td><td><b>是</b>：点卡片空白处跳转</td></tr>
+        <tr><td>其余</td><td>都可以不填</td></tr>
+      </table>
+      <div class="note">card_action 在卡片上看不见，它决定点卡片时打开什么。<br/>示意图，按官方文档的字段说明绘制，各部分的实际位置、字号、颜色以企业微信为准，⚠ 未实机验证。</div>
+    </div>
+  </div>
+</div>
+</body></html>

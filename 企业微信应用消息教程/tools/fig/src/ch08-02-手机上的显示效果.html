@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.phones { display: flex; gap: 40px; justify-content: center; }
+.phone { width: 300px; border: 3px solid #334155; border-radius: 26px; background: #ededed; overflow: hidden; }
+.bar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px 10px; }
+.list .item { display: flex; gap: 10px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #eee; align-items: center; }
+.list .item.hl { background: #fef9c3; }
+.av { width: 40px; height: 40px; border-radius: 6px; background: #94a3b8; color: #fff; font-size: 13px; text-align: center; line-height: 40px; flex: none; }
+.av.app { background: #2563eb; }
+.nm { font-size: 15px; } .last { font-size: 12.5px; color: #6b7280; margin-top: 2px; }
+.dot { margin-left: auto; background: #ef4444; color: #fff; border-radius: 9px; font-size: 12px; padding: 0 6px; }
+.msgs { padding: 12px 10px 16px; min-height: 260px; }
+.time { text-align: center; font-size: 12px; color: #9ca3af; margin: 4px 0 10px; }
+.msg { display: flex; gap: 8px; margin-bottom: 12px; }
+.bub { background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 14px; line-height: 1.55; max-width: 210px; }
+.input { background: #f7f7f7; border-top: 1px solid #d4d4d4; padding: 8px 10px; font-size: 13px; color: #9ca3af; }
+.cap { text-align: center; font-size: 14px; color: #374151; margin-top: 8px; }
+</style></head><body>
+<div class="fig" style="width:760px">
+  <div class="title">张三的手机上：消息列表和应用会话</div>
+  <div class="phones">
+    <div>
+      <div class="phone">
+        <div class="bar">消息</div>
+        <div class="list">
+          <div class="item hl"><div class="av app">通知</div><div><div class="nm">通知助手</div><div class="last">你的报销单已审批通过。</div></div><div class="dot">1</div></div>
+          <div class="item"><div class="av">销售</div><div><div class="nm">销售部群</div><div class="last">李四：明天几点出发？</div></div></div>
+          <div class="item"><div class="av">李四</div><div><div class="nm">李四</div><div class="last">好的</div></div></div>
+          <div class="item"><div class="av">审批</div><div><div class="nm">审批</div><div class="last">你有 1 条待处理</div></div></div>
+        </div>
+      </div>
+      <div class="cap">① 和单聊、群聊排在一起，名字是应用名</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar">通知助手</div>
+        <div class="msgs">
+          <div class="time">23:44</div>
+          <div class="msg"><div class="av app">通知</div><div class="bub">你的报销单已审批通过。</div></div>
+        </div>
+        <div class="input">能不能在这里回复，见第 1 章 1.3</div>
+      </div>
+      <div class="cap">② 点进去：只有应用发来的消息</div>
+    </div>
+  </div>
+  <div class="note">示意图，按官方文档的说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。应用的名字和头像是第 2 章建应用时设置的；李四、王五等其他人看不到这条消息。</div>
+</div>
+</body></html>

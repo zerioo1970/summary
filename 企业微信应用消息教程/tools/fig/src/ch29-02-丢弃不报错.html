@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { flex:1; border:2px solid #94a3b8; border-radius:10px; padding:12px 14px; background:#f8fafc; }
+.line { font-size:14px; font-family:"DejaVu Sans Mono","Noto Sans SC",monospace; padding:3px 0; }
+.ok { color:#047857; } .drop { color:#b91c1c; } .gap { color:#94a3b8; font-size:14px; }
+.sep { border-top:2px dashed #d97706; margin:6px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一分钟内给张三发 35 条：后 5 条被丢弃，接口照样返回 0</div>
+  <div class="row">
+    <div class="lane"><h3>你的程序看到的返回</h3>
+      <div class="line ok">第 1 条　errcode 0</div><div class="gap">……</div>
+      <div class="line ok">第 30 条 errcode 0</div><div class="sep"></div>
+      <div class="line ok">第 31 条 errcode 0</div><div class="gap">……</div>
+      <div class="line ok">第 35 条 errcode 0</div></div>
+    <div class="lane"><h3>张三的「通知助手」会话</h3>
+      <div class="line ok">第 1 条　收到</div><div class="gap">……</div>
+      <div class="line ok">第 30 条 收到</div><div class="sep"></div>
+      <div class="line drop">第 31 条 没有收到</div><div class="gap">……</div>
+      <div class="line drop">第 35 条 没有收到</div></div>
+  </div>
+  <div class="box warn" style="margin-top:14px;font-size:14.5px;line-height:1.7">errcode、invaliduser、msgid 都正常，程序和发送记录里看不出少了 5 条。<br/>只能从源头控制：合并、排队间隔发送。</div>
+  <div class="note">右边按模拟接口的规则画（同一成员最近 60 秒满 30 条就丢弃）。真实企业按自然分钟还是滑动 60 秒计算，未核实。</div>
+</div>
+</body></html>

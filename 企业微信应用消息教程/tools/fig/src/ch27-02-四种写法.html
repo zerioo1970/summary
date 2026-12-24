@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+</head><body>
+<div class="fig" style="width:820px">
+  <div class="title">四种写法和替换结果</div>
+  <div class="sub">示例企业：李四账号 lisi，没有设置别名；部门 2 是销售部</div>
+  <table class="rec">
+    <tr><th>写在消息里</th><th>换成</th><th>例子的结果</th></tr>
+    <tr><td class="mono">$userName=lisi$</td><td>姓名</td><td>李四</td></tr>
+    <tr><td class="mono">$departmentName=2$</td><td>部门名（ID 是数字）</td><td>销售部</td></tr>
+    <tr><td class="mono">$userAlias=lisi$</td><td>别名；没有别名时不替换</td><td class="mono">$userAlias=lisi$</td></tr>
+    <tr><td class="mono">$userAliasOrName=lisi$</td><td>有别名用别名，否则用姓名</td><td>李四</td></tr>
+  </table>
+  <div class="title" style="font-size:18px;margin-top:20px">这些情况保留原样，不报错</div>
+  <table class="rec">
+    <tr><th>情况</th><th>写在消息里</th><th>接收人看到</th></tr>
+    <tr class="hl"><td>没开 enable_id_trans</td><td class="mono">$userName=lisi$</td><td class="mono">$userName=lisi$</td></tr>
+    <tr class="hl"><td>语法拼错（n 写成小写）</td><td class="mono">$username=lisi$</td><td class="mono">$username=lisi$</td></tr>
+    <tr class="hl"><td>账号不存在</td><td class="mono">$userName=lisi007$</td><td class="mono">$userName=lisi007$</td></tr>
+    <tr class="hl"><td>不在权限范围内</td><td class="mono">$userName=sunqi$</td><td>保留原样（官方说明；「权限范围」怎样算未核实）</td></tr>
+  </table>
+  <div class="note">规则按官方文档「id转译说明」整理。</div>
+</div>
+</body></html>

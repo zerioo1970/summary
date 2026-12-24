@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.dept { border: 2px solid #94a3b8; border-radius: 12px; padding: 12px 14px; background: #f8fafc; }
+.dept .h { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+.vis { border: 3px dashed #2563eb; background: #eff6ff; }
+.sub { margin-top: 10px; }
+.p { display: inline-block; margin: 3px 6px 3px 0; padding: 3px 10px; border-radius: 14px; font-size: 14.5px; }
+.y { background: #bbf7d0; } .no { background: #fecaca; }
+.legend { font-size: 14px; margin-top: 12px; line-height: 1.9; }
+.pill { display: inline-block; width: 14px; height: 14px; border-radius: 7px; vertical-align: -2px; margin-right: 4px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">toparty = "2"：谁收到</div>
+  <div class="dept">
+    <div class="h">部门 1 示例科技有限公司（根部门）</div>
+    <span class="p no">孙七 sunqi</span>
+    <div class="dept vis sub">
+      <div class="h">部门 2 销售部 <span style="font-weight:400;color:#2563eb">← toparty 写的是它；虚线框是「通知助手」的可见范围</span></div>
+      <span class="p y">张三 zhangsan</span><span class="p y">李四 lisi</span>
+      <div class="dept sub" style="background:#fff">
+        <div class="h">部门 3 华东区（销售部的下级部门）</div>
+        <span class="p y">王五 wangwu</span><span class="p y">赵六 zhaoliu</span>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="pill" style="background:#bbf7d0"></span>收到（模拟接口实测：4 人）&nbsp;&nbsp;
+    <span class="pill" style="background:#fecaca"></span>没收到：不在销售部，也不在可见范围<br/>
+    王五、赵六在下级部门华东区，模拟接口按「包含下级部门」投递。<b>官方文档没写下级部门的成员会不会收到，⚠ 未核实。</b>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.win { border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; }
+.bar { background: #e2e8f0; padding: 6px 12px; font-size: 14px; }
+.tabs { display: flex; border-bottom: 1px solid #cbd5e1; }
+.tabs div { padding: 6px 14px; font-size: 14px; border-right: 1px solid #e2e8f0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+.p { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-size: 13.5px; }
+.p h3 { font-size: 14.5px; margin-bottom: 4px; color: #1d4ed8; }
+.p div { margin: 2px 0; }
+.p code { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; background: #fef3c7; padding: 0 3px; }
+.mark { color: #b45309; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">「创建任务」对话框里要改的地方</div>
+  <div class="win">
+    <div class="bar">创建任务</div>
+    <div class="tabs"><div>常规</div><div>触发器</div><div>操作</div><div>条件</div><div>设置</div></div>
+    <div class="grid">
+      <div class="p"><h3>常规</h3>
+        <div>名称：<code>通知助手-发送通知</code></div>
+        <div>运行任务时使用的用户帐户：<code>DOMAIN\svc-wecom</code></div>
+        <div class="mark">● 不管用户是否登录都要运行</div>
+        <div>[ ] 不存储密码（不勾）</div>
+        <div>[ ] 使用最高权限运行（不勾）</div></div>
+      <div class="p"><h3>触发器 → 新建</h3>
+        <div>开始任务：按预定计划</div>
+        <div>● 每天　开始：<code>8:05:00</code></div>
+        <div>每隔 <code>1</code> 天发生一次</div>
+        <div>[√] 已启用</div></div>
+      <div class="p"><h3>操作 → 新建</h3>
+        <div>操作：启动程序</div>
+        <div>程序或脚本：<code>D:\wecom-msg\publish\Ch32Demo\Ch32Demo.exe</code></div>
+        <div>添加参数(可选)：空</div>
+        <div class="mark">起始于(可选)：<code>D:\wecom-msg\publish\Ch32Demo</code></div></div>
+      <div class="p"><h3>条件 / 设置</h3>
+        <div>条件：[ ] 只有在计算机使用交流电源时才启动（笔记本上不勾）</div>
+        <div>设置：[√] 如果任务运行时间超过 <code>1 小时</code>，停止任务</div>
+        <div class="mark">设置：如果此任务已经运行：<code>请勿启动新实例</code></div></div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以 Windows 为准（菜单和选项名称未实机验证）。橙色是最容易漏掉的三项。</div>
+</div>
+</body></html>

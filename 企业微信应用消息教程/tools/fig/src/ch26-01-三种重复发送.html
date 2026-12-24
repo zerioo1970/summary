@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.cause { display:flex; gap:14px; align-items:stretch; margin-bottom:12px; }
+.cause .box { flex:1; font-size:14.5px; line-height:1.65; }
+.cause .num { width:34px; height:34px; border-radius:17px; background:#2563eb; color:#fff; font-weight:700; text-align:center; line-height:34px; margin-top:10px; }
+.phone { border:2px solid #475569; border-radius:14px; padding:10px 12px; background:#f1f5f9; font-size:14px; line-height:1.7; }
+.msg { background:#fff; border-radius:8px; padding:4px 8px; margin:4px 0; border:1px solid #cbd5e1; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同一条通知为什么会发两次</div>
+  <div class="row">
+    <div class="col" style="flex:1.6">
+      <div class="cause"><div class="num">1</div><div class="box"><h3>程序重跑</h3>发完以后程序在写日志时出错退出，你以为没发成功，又手工运行了一次</div></div>
+      <div class="cause"><div class="num">2</div><div class="box"><h3>任务计划程序重复触发</h3>任务设置了「失败后重新启动」，或者同一个任务被建了两份，8:00 跑了两遍</div></div>
+      <div class="cause"><div class="num">3</div><div class="box"><h3>超时后重试</h3>服务器已经投递，返回在路上慢了，程序等不及判定超时，又发了一次</div></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="phone">
+        <b>张三的「通知助手」会话</b>
+        <div class="msg">3 月 5 日 9:00 销售例会，请准时参加。</div>
+        <div class="msg">3 月 5 日 9:00 销售例会，请准时参加。</div>
+        <div style="color:#b91c1c;margin-top:6px">同一条出现两次</div>
+      </div>
+      <div class="box warn" style="margin-top:14px;font-size:14px;line-height:1.65">三种情况的共同点：<br/>两次请求的 JSON <b>一字不差</b></div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准。</div>
+</div>
+</body></html>
