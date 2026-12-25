@@ -98,6 +98,10 @@ def main(n):
         first = blk.strip().splitlines()[0]
         if re.search(r'\b(LR|RL)\b', first): errs.append('Mermaid 不能用 LR/RL：' + first)
         if re.search(r'^\s*direction\b', blk, re.M): errs.append('Mermaid 里不能用 direction')
+        from collections import Counter
+        src = Counter(m.group(1) for m in re.finditer(r'^\s*([A-Za-z0-9_]+)\b[^\n]*?(?:-->|-\.->|==>)', blk, re.M))
+        for k, v in src.items():
+            if v > 2: errs.append(f'Mermaid 节点 {k} 有 {v} 个分支（同层并列最多 2 个）')
         for lab in re.findall(r'\[\"?([^\]\"]+)\"?\]|\{\"?([^}\"]+)\"?\}', blk):
             for part in re.split(r'<br/>', ''.join(lab)):
                 if len(re.sub(r'[A-Za-z0-9 .\-:/\\]', '', part)) > 20:
