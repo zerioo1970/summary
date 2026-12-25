@@ -87,8 +87,8 @@ def link_settings(scope='org', allow_edit=True, block_dl=False, expire='', pwd='
         box = ('<span style="display:inline-block;width:14px;height:14px;border:1px solid #333;vertical-align:middle;'
                f'background:{"#0f6cbd" if on else "#fff"};color:#fff;font-size:11px;line-height:13px;text-align:center">{"✓" if on else ""}</span>')
         return f'<div style="padding:5px 0;color:{c}">{box} {t}</div>'
-    exp = expire or '<span class="muted">设置到期日期</span>'
-    pw = pwd or '<span class="muted">设置密码</span>'
+    exp = f'<span class="small">到期日期：</span>{expire}' if expire else '<span class="muted">设置到期日期</span>'
+    pw = f'<span class="small">密码：</span>{pwd}' if pwd else '<span class="muted">设置密码</span>'
     sn = f'<div class="note" style="margin-top:6px">{scope_note}</div>' if scope_note else ''
     return f'''<div class="dlg" style="width:{width}px;padding:18px 22px">
   <div style="display:flex;align-items:center"><span style="margin-right:10px">←</span><h4 style="flex:1;margin:0">链接设置</h4><span style="font-size:18px">×</span></div>
