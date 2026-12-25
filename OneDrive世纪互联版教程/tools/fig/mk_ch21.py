@@ -20,9 +20,9 @@ write('ch21-02-暂停同步菜单', f'''<div style="position:relative;width:640p
 
 # 21-03 已暂停
 write('ch21-03-已暂停的提示', f'''<div style="position:relative;width:440px;height:380px;background:#f3f5f8;border-radius:8px;padding:20px">
-{flyout(status='<b>同步已暂停</b><div class="small">将在 2 小时后自动恢复</div>', status_icon='i-warn', head_extra='<span class="hl-o" style="padding:2px 6px;margin-right:6px;color:#0f6cbd">▶ 恢复同步</span>', body_rows='<div class="row"><span class="ic i-excel"></span><div>报价单.xlsx<div class="sub">等待上传</div></div></div>')}
+{flyout(status='<b>同步已暂停</b><div class="small">将在 2 小时后自动恢复</div>', status_icon='i-warn', head_extra='<span class="hl-o" style="padding:2px 6px;margin-right:6px;color:#0f6cbd">▶ 继续同步</span>', body_rows='<div class="row"><span class="ic i-excel"></span><div>报价单.xlsx<div class="sub">等待上传</div></div></div>')}
 {TASK.format(icon='<span class="ic i-od-gray hl"></span>')}
-</div>''', note='暂停后，任务栏云朵上出现暂停标记（红框），弹出窗口显示已暂停。点橙框里的恢复按钮或提示，马上恢复同步。按钮的位置和文字以你电脑上的界面为准。')
+</div>''', note='暂停后，任务栏云朵上出现暂停标记（红框），弹出窗口显示已暂停。点橙框里的恢复按钮或提示，马上继续同步。按钮的位置和文字以你电脑上的界面为准。')
 
 # 21-04 高级设置：上传下载速率
 write('ch21-04-限制上传下载速度', settings('sync', '''<h3>同步和备份</h3>

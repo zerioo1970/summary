@@ -48,7 +48,7 @@ ex = explorer('OneDrive - 示例科技', '› OneDrive - 示例科技',
 <tr><td><span class="ic i-excel"></span> 报价单-华东.xlsx <span class="badge b" style="width:18px;height:18px;font-size:11px">4</span></td><td><span class="ic i-st-sync"></span></td><td>2026/12/24 14:05</td><td>41 KB</td></tr>
 <tr><td><span class="ic i-file"></span> 会议纪要?.txt <span class="badge b" style="width:18px;height:18px;font-size:11px">5</span></td><td><span class="ic i-st-err"></span></td><td>2026/12/24 14:06</td><td>2 KB</td></tr>''',
   status='6 个项目')
-W('ch16-03-资源管理器里的状态列', ex, note='橙框是「状态」列。编号 1–6 对应图 16-2 的六种图标：① 仅联机 ② 本地可用 ③ 始终保留 ④ 正在同步 ⑤ 出错 ⑥ 已共享（和同步图标并排）。')
+W('ch16-03-资源管理器里的状态列', ex, note='橙框是「状态」列。编号 1–6 对应图 16-3 的六种图标：① 仅联机 ② 本地可用 ③ 始终保留 ④ 正在同步 ⑤ 出错 ⑥ 已共享（和同步图标并排）。')
 
 # 04 任务栏云朵的状态
 tr = [(tc('blue'), '蓝色云朵', '正常，文件都已同步', '不用管'),
@@ -85,7 +85,7 @@ gm = '''<div style="position:relative;width:440px;height:420px;background:#dfe6e
  <div class="status"><span class="ic lg i-st-ok"></span><b>文件已同步</b></div>
 </div>
 <div class="menu abs" style="left:200px;top:56px;width:220px">
- <div class="mi on">设置</div><div class="mi">暂停同步 ▶</div><div class="mi">发送反馈</div><div class="mi">获取帮助</div><div class="sep"></div><div class="mi hl-o">退出 OneDrive</div>
+ <div class="mi on">设置</div><div class="mi">暂停同步 ▶</div><div class="sep"></div><div class="mi">在线查看</div><div class="mi">回收站</div><div class="sep"></div><div class="mi">获取帮助</div><div class="sep"></div><div class="mi hl-o">退出 OneDrive</div>
 </div></div>'''
 W('ch16-06-齿轮菜单', gm, note='点弹出窗口右上角的齿轮。「设置」在第 21 章详细讲；「退出 OneDrive」会让它停止运行，不再同步，下一次开机才会重新启动。')
 

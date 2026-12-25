@@ -22,7 +22,7 @@
 
 ## 20.1 团队文件放在 SharePoint 文件库，Teams 的"文件"也在这里
 
-**SharePoint 文档库**（document library）是团队在 SharePoint 站点上放文件的地方，像部门共用的文件柜。示例科技销售部的站点是 `https://sample.sharepoint.cn/sites/sales`，里面的文档库叫「文档」。
+**SharePoint 站点**（site）是给一个部门或项目在 SharePoint 上建的团队空间，有自己的网址（第 1 章 1.5 节）。**SharePoint 文档库**（document library）是站点里放文件的地方，像部门共用的文件柜。示例科技销售部的站点是 `https://sample.sharepoint.cn/sites/sales`，里面的文档库叫「文档」。
 
 **Teams 团队的"文件"选项卡，背后就是这个文档库。** 每建一个 Teams 团队，就会自动建一个 SharePoint 站点；团队里每个频道，在文档库里对应一个同名文件夹。
 
@@ -261,7 +261,7 @@ graph TD
 
 **怎样算处理好**：资源管理器左侧出现「示例科技」→「销售部 - 文档」，或者「OneDrive - 示例科技」里出现快捷方式。
 
-**怎样预防**：保持 OneDrive 开机自动启动（第 21 章 21.4 节）；点"同步"后看一眼浏览器有没有弹出提示。
+**怎样预防**：保持勾选 **在我登录到 Windows 时启动 OneDrive**（第 21 章 21.4 节）；点"同步"后看一眼浏览器有没有弹出提示。
 
 ### 问题 2：提示"已在同步"或"无法同步此文件夹"
 
