@@ -16,6 +16,8 @@ let bad = 0;
 for (const f of files) {
   await page.goto(url.pathToFileURL(path.join(src, f)).href);
   await page.evaluate(() => document.fonts.ready);
+  // 自动把 #fig 撑高，包住绝对定位的子元素（避免图例被裁掉）
+  await page.evaluate(() => { const f = document.querySelector('#fig'); if (!f) return; const top = f.getBoundingClientRect().top; let b = 0; f.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) b = Math.max(b, r.bottom - top); }); if (b > f.getBoundingClientRect().height) f.style.height = Math.ceil(b + 2) + 'px'; });
   const el = await page.$('#fig');
   if (!el) { console.log('缺少 #fig：', f); bad++; continue; }
   // 检查：文字是否超出容器（简单检查横向溢出）
