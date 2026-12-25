@@ -53,7 +53,7 @@ HEAD = '<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" 
 
 def write(name, body, ui=True, note='', gray=False):
     cls = 'fig ui' if ui else ('fig gray' if gray else 'fig')
-    n = f'<div class="note" style="margin-top:10px;max-width:780px">{note}</div>' if note else ''
+    n = f'<div class="note" style="margin-top:10px;width:0;min-width:100%">{note}</div>' if note else ''
     with open(os.path.join(HERE, 'src', name + '.html'), 'w', encoding='utf-8') as f:
         f.write(HEAD + STYLE + f'<div class="{cls}">\n{body}\n{n}</div></body></html>\n')
 
