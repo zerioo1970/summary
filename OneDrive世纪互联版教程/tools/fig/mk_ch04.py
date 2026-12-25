@@ -30,7 +30,7 @@ write('ch04-04-选择电话验证', browser('https://mysignins.windowsazure.cn/r
  <div class="small" style="margin:6px 0 10px">你可以通过接听电话或发送短信验证码证明你是谁。你要使用哪个电话号码?</div>
  <div style="display:flex;gap:10px">
    <div class="hl" style="border:1px solid #888;padding:5px 10px;width:170px">中国 (+86) <span style="font-size:10px">▼</span></div>
-   <div class="hl" style="border:1px solid #888;padding:5px 10px;flex:1">138 0000 0000</div>
+   <div class="hl" style="border:1px solid #888;padding:5px 10px;flex:1">13800000000</div>
  </div>
  <div style="margin:12px 0;line-height:2"><div><b>●</b> 向我发送短信验证码</div><div class="muted">○ 给我打电话</div></div>
  <div style="display:flex;justify-content:space-between;align-items:center"><span class="link" style="color:#0067b8">我想设置其他方法</span><span class="btn p hl-o">下一步</span></div>
