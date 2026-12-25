@@ -48,7 +48,7 @@ OneDrive 世纪互联版主要用到的域名（⚠️ 摘自微软文档，清�
 | OneDrive 图标的含义 | https://support.microsoft.com/zh-cn/office/11143026-8000-44f8-aaa9-67c985aa49b3 |
 | 按需文件（文件随选） | https://support.microsoft.com/zh-cn/office/0e6860d3-d9f3-4971-b321-7092438fb38e |
 | 还原已删除的文件 | https://support.microsoft.com/zh-cn/office/949ada80-0026-4db3-a953-c99083e6a84f |
-| 还原 OneDrive | https://support.microsoft.com/zh-cn/office/fa231298-759d-41cf-bcd0-25ac53eb8a15 |
+| 还原你的 OneDrive（第 34 章） | https://support.microsoft.com/zh-cn/office/fa231298-759d-41cf-bcd0-25ac53eb8a15 |
 | 更改 OneDrive 文件夹的位置 | https://support.microsoft.com/zh-cn/office/f386fb81-1461-40a7-be2c-712676b2c4ae |
 | 重置 OneDrive | https://support.microsoft.com/zh-cn/office/34701e00-bf7b-42db-b960-84905399050c |
 | OneDrive 和 SharePoint 中的限制 | https://support.microsoft.com/en-us/office/64883a5d-228e-48f5-b3d2-eb39e07630fa |
