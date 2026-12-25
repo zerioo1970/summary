@@ -27,7 +27,7 @@ for blk in re.split(r'(?m)^## ', d)[1:]:
             toc.append(f'- {num}　{name}')
     toc.append('')
     if title.startswith('附录'):
-        rng = '附录 A–E'; label = '附录'
+        rng = f'附录 {chs[0][0][-1]}–{chs[-1][0][-1]}'; label = '附录'
     else:
         nums = [int(n[1:3]) for n, _ in chs]
         rng = f'第 {nums[0]:02d}–{nums[-1]:02d} 章'
