@@ -60,7 +60,7 @@
 ## 示例数据
 
 - 公司「示例科技」，域名 sample.com.cn。
-- 张三 zhangsan@sample.com.cn（销售部，电脑 ZHANGSAN-PC）；李四 lisi@、王五 wangwu@、赵六 zhaoliu@（销售部）；IT 管理员孙七 sunqi@sample.com.cn。
+- 张三 zhangsan@sample.com.cn（销售部，电脑 ZHANGSAN-PC）；李四 lisi@（销售部经理，团队「销售部」的所有者）、王五 wangwu@、赵六 zhaoliu@（销售部）；王小明 wangxm@（财务部）；IT 管理员孙七 sunqi@sample.com.cn。
 - 团队「销售部」（公开或私有均可，频道：常规、报价、售后）；团队「新产品项目组」（私有，有专用频道「预算」）。
 - 外部公司「合作伙伴公司」partner.com.cn（也用世纪互联版，联系人陈经理 chen@partner.com.cn）；国际版客户「Global Trading」globaltrading.com（联系人 Tom Lee tom.lee@globaltrading.com）。
 - 每周一 9:00「销售部周例会」。
