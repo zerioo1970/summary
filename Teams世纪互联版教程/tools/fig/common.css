@@ -136,3 +136,23 @@ table.t th { background: #f0f0fa; }
 .meet .tilev { background: #3d3d3d; border-radius: 6px; display: flex; align-items: center; justify-content: center; position: relative; }
 .meet .tilev .nm { position: absolute; left: 8px; bottom: 6px; font-size: 12px; background: rgba(0,0,0,.5); padding: 2px 6px; border-radius: 3px; }
 .meet .side { width: 300px; background: #fff; color: #242424; }
+
+/* ---------- 浏览器窗口（Edge）---------- */
+.browser { width: 900px; border: 1px solid #c8c8c8; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.browser .tabbar { height: 36px; background: #e8e8e8; display: flex; align-items: flex-end; padding: 0 10px; gap: 4px; }
+.browser .tabbar .tab { background: #fff; border-radius: 6px 6px 0 0; padding: 7px 14px; font-size: 12px; width: 220px; white-space: nowrap; overflow: hidden; }
+.browser .addrbar { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid #e0e0e0; color: #616161; }
+.browser .addr { flex: 1; height: 28px; border-radius: 14px; background: #f1f1f1; display: flex; align-items: center; padding: 0 14px; font-size: 13px; color: #242424; }
+.browser .addr .lock { display: inline-block; width: 9px; height: 8px; border: 2px solid #616161; border-radius: 2px; margin-right: 10px; position: relative; top: 1px; }
+.browser .page { min-height: 360px; background: #f3f3f3; display: flex; align-items: center; justify-content: center; }
+/* 微软登录框 */
+.signin { width: 440px; background: #fff; padding: 36px 40px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.signin .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #5e5e5e; margin-bottom: 16px; }
+.signin .logo i { display: inline-grid; grid-template-columns: 9px 9px; gap: 2px; }
+.signin .logo i b { width: 9px; height: 9px; display: block; }
+.signin h2 { font-size: 24px; font-weight: 600; margin-bottom: 14px; }
+.signin .field { border: none; border-bottom: 1px solid #666; padding: 6px 0; color: #242424; margin-bottom: 14px; font-size: 15px; }
+.signin .field.ph { color: #777; }
+.signin .lnk { color: #0067b8; font-size: 13px; margin: 6px 0; }
+.signin .go { text-align: right; margin-top: 20px; }
+.signin .go span { background: #0067b8; color: #fff; padding: 6px 30px; font-size: 15px; display: inline-block; }
