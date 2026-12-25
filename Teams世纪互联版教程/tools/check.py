@@ -18,7 +18,7 @@ SRC = os.path.join(ROOT, 'tools', 'fig', 'src')
 
 readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
 titles = {}
-for m in re.finditer(r'^- (第(\d\d)章|附录([A-E]))　(.+)$', readme, re.M):
+for m in re.finditer(r'^- \[?(第(\d\d)章|附录([A-E]))　([^\]\n]+)', readme, re.M):
     titles[m.group(1)] = m.group(4).strip()
 
 EXPECTED = set(k + '-' + re.sub(r'[\s/\\:*?"<>|#]', '', v) + '.md' for k, v in titles.items())
