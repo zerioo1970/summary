@@ -17,6 +17,6 @@ def login_card(inner):
 </div></div>'''
 def write(name, body, ui=True, note=''):
     cls = 'fig ui' if ui else 'fig'
-    n = f'<div class="note" style="margin-top:10px">{note}</div>' if note else ''
+    n = f'<div class="note" style="margin-top:10px;width:0;min-width:100%">{note}</div>' if note else ''
     with open(os.path.join(HERE, 'src', name + '.html'), 'w', encoding='utf-8') as f:
         f.write(HEAD + f'<div class="{cls}">\n{body}\n{n}</div></body></html>\n')
