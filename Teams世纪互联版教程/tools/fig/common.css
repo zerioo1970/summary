@@ -180,3 +180,4 @@ table.t th { background: #f0f0fa; }
 .winset .row { background: #fbfbfb; border: 1px solid #e5e5e5; border-radius: 6px; padding: 12px 16px; margin-bottom: 4px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .winset .row small { color: #616161; display: block; font-size: 12px; }
 .phone .hl { outline-offset: -3px; }
+#fig > .legend:not([style*="width"]) { max-width: 960px; }
