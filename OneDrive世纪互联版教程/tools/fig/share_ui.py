@@ -68,7 +68,7 @@ def radio(on):
     return '●' if on else '○'
 
 def link_settings(scope='org', allow_edit=True, block_dl=False, expire='', pwd='', gray_anyone=False,
-                  hl_scope='', hl_more='', hl_apply='', width=470, scope_note=''):
+                  hl_scope='', hl_more='', hl_apply='', width=470, scope_note='', show_extra=True):
     """链接设置。scope: anyone / org / existing / specific"""
     opts = [('anyone', '任何人', '收到链接的人都能打开，包括转发给的人'),
             ('org', '示例科技 中拥有链接的人员', '公司同事拿到链接都能打开'),
@@ -89,6 +89,8 @@ def link_settings(scope='org', allow_edit=True, block_dl=False, expire='', pwd='
         return f'<div style="padding:5px 0;color:{c}">{box} {t}</div>'
     exp = f'<span class="small">到期日期：</span>{expire}' if expire else '<span class="muted">设置到期日期</span>'
     pw = f'<span class="small">密码：</span>{pwd}' if pwd else '<span class="muted">设置密码</span>'
+    extra = (f'<div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1;border:1px solid #8a8a8a;border-radius:4px;padding:4px 8px">{exp}</div></div>'
+             f'<div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1;border:1px solid #8a8a8a;border-radius:4px;padding:4px 8px">{pw}</div></div>') if show_extra else ''
     sn = f'<div class="note" style="margin-top:6px">{scope_note}</div>' if scope_note else ''
     return f'''<div class="dlg" style="width:{width}px;padding:18px 22px">
   <div style="display:flex;align-items:center"><span style="margin-right:10px">←</span><h4 style="flex:1;margin:0">链接设置</h4><span style="font-size:18px">×</span></div>
@@ -98,8 +100,7 @@ def link_settings(scope='org', allow_edit=True, block_dl=False, expire='', pwd='
     <div class="small" style="margin-bottom:4px">其他设置</div>
     {cb(allow_edit, '允许编辑')}
     {cb(block_dl, '阻止下载', dis=allow_edit)}
-    <div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1;border:1px solid #8a8a8a;border-radius:4px;padding:4px 8px">{exp}</div></div>
-    <div style="display:flex;gap:8px;margin-top:6px"><div style="flex:1;border:1px solid #8a8a8a;border-radius:4px;padding:4px 8px">{pw}</div></div>
+{extra}
   </div>
   <div class="btns"><span class="btn p {hl_apply}">应用</span><span class="btn">取消</span></div>
 </div>'''

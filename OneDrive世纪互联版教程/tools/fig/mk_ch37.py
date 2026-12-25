@@ -3,8 +3,8 @@
 from mk import write
 from share_ui import link_settings, chip
 
-write('ch37-01-最稳妥的链接设置', link_settings(scope='specific', allow_edit=False, block_dl=True, expire='2027/1/31', pwd='••••••', hl_scope='hl', hl_more='hl-o'),
-      note='红框：链接对象选「特定人员」。橙框：取消「允许编辑」、勾选「阻止下载」、设置到期日期和密码（按需要选）。设置后点「应用」，再填写对方的名字或邮箱。')
+write('ch37-01-最稳妥的链接设置', link_settings(scope='specific', allow_edit=False, block_dl=True, hl_scope='hl', hl_more='hl-o', show_extra=False),
+      note='红框：链接对象选「特定人员」。橙框：取消「允许编辑」、勾选「阻止下载」。特定人员链接一般不能设到期日期和密码，用完后到「管理访问权限」里删除对方的权限。设置后点「应用」，再填写对方的名字或邮箱。')
 
 write('ch37-02-链接发到哪里', '''<table class="grid" style="width:840px;background:#fff">
 <tr><th style="width:250px">把链接发到哪里</th><th style="width:80px">行不行</th><th>原因</th></tr>

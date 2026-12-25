@@ -21,7 +21,7 @@ W('ch29-01-在哪里删除影响哪里', t, ui=False)
 ops = [('<span class="ic i-trash"></span> 删除', '按 Delete，或右键 → 删除', N+' 消失', N+' 删除（进回收站）', '文件确实不要了'),
        ('<span class="ic i-st-cloud"></span> 释放空间', '右键 → 释放空间', '只剩名字（蓝色云朵）', Y+' 保留', 'C 盘满了，文件还要留着（第 31 章）'),
        ('<span class="ic i-folder"></span> 取消勾选文件夹', 'OneDrive 设置 → 帐户 → 选择文件夹', '整个文件夹从电脑上隐藏', Y+' 保留', '这台电脑用不到某个文件夹（第 18 章）'),
-       ('<span class="ic i-pc"></span> 移出 OneDrive 文件夹', '剪切或拖到 D 盘等别处', '文件到了新位置，不再同步', N+' 删除（进回收站）', '只想留在电脑上，不要云上的（第 30 章）')]
+       ('<span class="ic i-pc"></span> 移出 OneDrive 文件夹', '剪切到 D 盘等别处（跨盘直接拖动是复制）', '文件到了新位置，不再同步', N+' 删除（进回收站）', '只想留在电脑上，不要云上的（第 30 章）')]
 t = '<table class="grid" style="width:900px;background:#fff"><tr><th style="width:170px">操作</th><th style="width:200px">怎么做</th><th>电脑上</th><th>云上</th><th style="width:220px">什么时候用</th></tr>'
 for r in ops:
     t += '<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>'
