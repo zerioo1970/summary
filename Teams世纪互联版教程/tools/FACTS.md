@@ -75,3 +75,11 @@
 - 对方组织也要做同样的配置。
 - 对方租户强制 MFA 时可能报 AADSTS90072，建议在跨租户访问设置里信任对方的 MFA。
 - Azure Government（GCC High、DoD）不能和 Azure China 建跨云会议连接。
+
+## 补充（第 50–58 章写作时核实）
+
+- 已保存的消息：保存过至少一条后，聊天（或「聊天和频道」）列表顶部出现「已保存」（[在 Microsoft Teams 中保存聊天或频道消息](https://support.microsoft.com/zh-cn/teams/chat/save-a-chat-or-channel-message-in-microsoft-teams)）。
+- 斜杠命令：微软现行列表里没有 /unread、/saved、/mentions；内置命令只在桌面版可用（[使用 Microsoft Teams 中的命令](https://support.microsoft.com/zh-cn/teams/chat/use-commands-in-microsoft-teams)）。
+- 手机通知默认：不管是否在用电脑，手机都弹；「阻止通知 → 在其他设备上处于活动状态时」打开后电脑在用时手机不弹，几分钟不活动后手机弹；来电不受影响（[Microsoft Teams 移动应用中的通知疑难解答](https://support.microsoft.com/zh-cn/office/troubleshoot-notifications-for-teams-mobile-apps-6d125ac2-e440-4fab-8e4c-2227a52d460c)）。
+- 清除缓存：新版 Teams 用 Windows 设置 → 已安装的应用 → Microsoft Teams → 高级选项 → 重置，或删除 %userprofile%\appdata\local\Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams；**消息丢失、聊天记录不加载、团队不显示、未读数不对时官方不建议清缓存**（[清除 Teams 客户端缓存](https://learn.microsoft.com/zh-cn/troubleshoot/microsoftteams/teams-administration/clear-teams-cache)）。
+- 会议转移到其他设备：「转移到此设备」「添加此设备」「在我的所有设备上退出」（[在第二个设备上加入 Microsoft Teams 会议](https://support.microsoft.com/zh-cn/teams/meetings/join-a-microsoft-teams-meeting-on-a-second-device)）。
