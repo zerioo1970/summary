@@ -156,3 +156,9 @@ table.t th { background: #f0f0fa; }
 .signin .lnk { color: #0067b8; font-size: 13px; margin: 6px 0; }
 .signin .go { text-align: right; margin-top: 20px; }
 .signin .go span { background: #0067b8; color: #fff; padding: 6px 30px; font-size: 15px; display: inline-block; }
+
+/* 行内编号：放在被标注的元素里面，不用算坐标 */
+.n.in { position: static; margin: 0 6px; vertical-align: middle; flex: none; }
+/* 图下方的图例说明（推荐代替浮在界面上的 .note）*/
+.legend { margin-top: 10px; background: #fff4ce; border: 1px solid #e3b400; border-radius: 6px; padding: 8px 14px; font-size: 14px; line-height: 1.8; }
+.legend .n { position: static; width: 20px; height: 20px; font-size: 12px; margin-right: 4px; vertical-align: -3px; box-shadow: none; }
