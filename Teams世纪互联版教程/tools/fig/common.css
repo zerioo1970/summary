@@ -1,0 +1,138 @@
+/* Teams 世纪互联版教程：界面示意图公共样式
+   每张图是一个 HTML 文件，根元素 <div id="fig"> 会被截图。
+   图里不用 emoji，勾叉用 √ ×，图标用 .ic 小方块或简单字符。 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Noto Sans SC", sans-serif; font-size: 14px; color: #242424; background: #fff; padding: 16px; }
+#fig { display: inline-block; position: relative; }
+
+/* ---------- 窗口 ---------- */
+.win { width: 960px; border: 1px solid #c8c8c8; border-radius: 8px; overflow: hidden; background: #f5f5f5; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.win.sm { width: 720px; } .win.xs { width: 520px; } .win.lg { width: 1100px; }
+.titlebar { height: 44px; background: #ebebeb; display: flex; align-items: center; padding: 0 12px; gap: 12px; border-bottom: 1px solid #e0e0e0; }
+.titlebar .nav { color: #616161; font-size: 16px; letter-spacing: 6px; }
+.search { flex: 1; max-width: 460px; margin: 0 auto; height: 30px; border-radius: 4px; background: #fff; border: 1px solid #d1d1d1; color: #707070; display: flex; align-items: center; padding: 0 10px; font-size: 13px; }
+.search::before { content: "\2315"; margin-right: 8px; font-size: 15px; }
+.titlebar .more { color: #616161; font-weight: bold; }
+.titlebar .ctl { color: #616161; letter-spacing: 14px; font-size: 13px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: #8764b8; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; position: relative; flex: none; }
+.avatar.b { background: #0f6cbd; } .avatar.g { background: #107c10; } .avatar.o { background: #ca5010; } .avatar.t { background: #038387; } .avatar.r { background: #c50f1f; }
+.avatar.lg { width: 56px; height: 56px; font-size: 20px; } .avatar.sm { width: 24px; height: 24px; font-size: 11px; }
+/* 在线状态小圆点 */
+.avatar .st { position: absolute; right: -2px; bottom: -2px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; background: #6bb700; }
+.st.busy { background: #c50f1f !important; } .st.away { background: #ffaa44 !important; } .st.off { background: #fff !important; border-color: #8a8a8a !important; } .st.dnd { background: #c50f1f !important; }
+
+.body { display: flex; height: 520px; }
+.body.h400 { height: 400px; } .body.h600 { height: 600px; } .body.h300 { height: 300px; }
+
+/* ---------- 左侧应用栏 ---------- */
+.rail { width: 68px; background: #ebebeb; display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 2px; flex: none; }
+.rail .app { width: 60px; padding: 6px 0; text-align: center; font-size: 11px; color: #424242; border-radius: 6px; position: relative; }
+.rail .app .i { display: block; width: 22px; height: 22px; margin: 0 auto 3px; border: 2px solid #616161; border-radius: 5px; }
+.rail .app.on { color: #5b5fc7; background: #fff; font-weight: bold; }
+.rail .app.on .i { border-color: #5b5fc7; background: #e8ebfa; }
+.rail .app.on::before { content: ""; position: absolute; left: -4px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: #5b5fc7; }
+.rail .badge { position: absolute; top: 2px; right: 10px; background: #c4314b; color: #fff; border-radius: 9px; font-size: 10px; min-width: 16px; height: 16px; line-height: 16px; padding: 0 4px; }
+
+/* ---------- 中间列表 ---------- */
+.list { width: 300px; background: #fafafa; border-right: 1px solid #e0e0e0; display: flex; flex-direction: column; flex: none; }
+.list .head { height: 52px; display: flex; align-items: center; padding: 0 14px; font-size: 18px; font-weight: bold; justify-content: space-between; }
+.list .head .tools { font-size: 13px; color: #616161; font-weight: normal; letter-spacing: 8px; }
+.list .sec { font-size: 12px; color: #616161; padding: 8px 14px 4px; }
+.item { display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
+.item.on { background: #fff; box-shadow: inset 3px 0 0 #5b5fc7; }
+.item .txt { flex: 1; min-width: 0; }
+.item .name { font-size: 14px; display: flex; justify-content: space-between; }
+.item .name small { color: #707070; font-size: 11px; }
+.item .prev { font-size: 12px; color: #616161; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item.unread .name, .item.unread .prev { font-weight: bold; color: #242424; }
+.ch { padding: 6px 14px 6px 46px; font-size: 13px; color: #424242; }
+.ch.on { background: #fff; font-weight: bold; box-shadow: inset 3px 0 0 #5b5fc7; }
+.team { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-weight: bold; }
+.tile { width: 28px; height: 28px; border-radius: 5px; background: #5b5fc7; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+
+/* ---------- 右边内容区 ---------- */
+.main { flex: 1; background: #fff; display: flex; flex-direction: column; min-width: 0; }
+.main .head { height: 52px; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; padding: 0 16px; gap: 10px; }
+.main .head .t { font-size: 16px; font-weight: bold; }
+.tabs { display: flex; gap: 18px; margin-left: 14px; font-size: 13px; color: #616161; }
+.tabs span.on { color: #242424; font-weight: bold; border-bottom: 2px solid #5b5fc7; padding-bottom: 12px; margin-bottom: -14px; }
+.main .head .right { margin-left: auto; display: flex; gap: 8px; align-items: center; color: #616161; font-size: 13px; }
+.msgs { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; background: #f5f5f5; }
+.msg { display: flex; gap: 10px; max-width: 80%; }
+.msg .bub { background: #fff; border-radius: 6px; padding: 8px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.msg .who { font-size: 12px; color: #616161; margin-bottom: 3px; }
+.msg.me { align-self: flex-end; }
+.msg.me .bub { background: #e8ebfa; }
+.post { background: #fff; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); padding: 12px 14px; }
+.post .ttl { font-weight: bold; font-size: 15px; margin: 4px 0; }
+.post .reply { border-top: 1px solid #eee; margin-top: 10px; padding-top: 8px; font-size: 13px; color: #5b5fc7; }
+.compose { margin: 10px 16px 14px; border: 1px solid #d1d1d1; border-bottom: 2px solid #5b5fc7; border-radius: 4px; background: #fff; padding: 10px 12px; color: #707070; display: flex; justify-content: space-between; }
+.compose .acts { letter-spacing: 10px; color: #616161; }
+
+/* ---------- 通用控件 ---------- */
+.btn { display: inline-block; padding: 5px 14px; border-radius: 4px; border: 1px solid #d1d1d1; background: #fff; font-size: 13px; color: #242424; }
+.btn.pri { background: #5b5fc7; color: #fff; border-color: #5b5fc7; }
+.btn.red { background: #c4314b; color: #fff; border-color: #c4314b; }
+.input { border: 1px solid #d1d1d1; border-bottom: 1px solid #616161; border-radius: 4px; padding: 6px 10px; background: #fff; color: #242424; font-size: 13px; }
+.input.ph { color: #8a8a8a; }
+.toggle { display: inline-block; width: 40px; height: 20px; border-radius: 10px; background: #5b5fc7; position: relative; vertical-align: middle; }
+.toggle::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.toggle.off { background: #fff; border: 1px solid #616161; }
+.toggle.off::after { left: 3px; right: auto; top: 2px; background: #616161; }
+.radio { display: inline-block; width: 14px; height: 14px; border: 1px solid #616161; border-radius: 50%; vertical-align: -2px; margin-right: 6px; }
+.radio.on { border: 4px solid #5b5fc7; }
+.check { display: inline-block; width: 14px; height: 14px; border: 1px solid #616161; border-radius: 3px; vertical-align: -2px; margin-right: 6px; font-size: 11px; line-height: 12px; text-align: center; color: #fff; }
+.check.on { background: #5b5fc7; border-color: #5b5fc7; }
+.check.on::after { content: "√"; }
+.menu { position: absolute; background: #fff; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.2); padding: 6px 0; min-width: 200px; z-index: 5; font-size: 13px; }
+.menu div { padding: 7px 16px; }
+.menu div.on { background: #f0f0f0; }
+.menu hr { border: none; border-top: 1px solid #e0e0e0; margin: 4px 0; }
+.dialog { background: #fff; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); padding: 22px 24px; width: 480px; }
+.dialog h3 { font-size: 18px; margin-bottom: 14px; }
+.dialog .row { margin: 10px 0; }
+.dialog .foot { text-align: right; margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end; }
+.overlay { position: absolute; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; z-index: 4; }
+.muted { color: #707070; } .small { font-size: 12px; } .b { font-weight: bold; }
+.purple { color: #5b5fc7; } .red { color: #c4314b; } .green { color: #107c10; }
+
+/* ---------- 标注：红框 + 编号圆圈 + 说明文字 ---------- */
+.hl { outline: 3px solid #e3008c; outline-offset: 2px; border-radius: 4px; position: relative; }
+.n { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: #e3008c; color: #fff; font-size: 13px; font-weight: bold; align-items: center; justify-content: center; position: absolute; z-index: 9; box-shadow: 0 0 0 2px #fff; }
+.note { position: absolute; z-index: 9; background: #fff4ce; border: 1px solid #e3b400; border-radius: 6px; padding: 6px 10px; font-size: 13px; max-width: 260px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+
+/* ---------- 原理图（不是界面）---------- */
+.diagram { padding: 20px; background: #fff; font-size: 15px; }
+.box { border: 2px solid #5b5fc7; border-radius: 8px; padding: 10px 14px; background: #f0f0fa; text-align: center; }
+.box.gray { border-color: #8a8a8a; background: #f5f5f5; }
+.box.green { border-color: #107c10; background: #e9f5e9; }
+.box.orange { border-color: #ca5010; background: #fdf1ea; }
+.box.blue { border-color: #0f6cbd; background: #ebf3fc; }
+.box h4 { font-size: 16px; margin-bottom: 6px; }
+.arrow { color: #616161; font-size: 22px; text-align: center; }
+.cap { font-size: 13px; color: #616161; }
+table.t { border-collapse: collapse; font-size: 14px; }
+table.t th, table.t td { border: 1px solid #d1d1d1; padding: 8px 12px; text-align: left; vertical-align: top; }
+table.t th { background: #f0f0fa; }
+
+/* ---------- 手机 ---------- */
+.phone { width: 340px; height: 680px; border: 10px solid #222; border-radius: 36px; background: #fff; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.phone .sbar { height: 28px; font-size: 12px; display: flex; justify-content: space-between; padding: 6px 18px 0; color: #242424; }
+.phone .ph-head { height: 50px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 18px; font-weight: bold; border-bottom: 1px solid #eee; }
+.phone .ph-body { flex: 1; overflow: hidden; background: #fafafa; }
+.phone .tabbar { height: 60px; border-top: 1px solid #e0e0e0; display: flex; justify-content: space-around; align-items: center; font-size: 11px; color: #616161; background: #fff; }
+.phone .tabbar div { text-align: center; position: relative; }
+.phone .tabbar .i { display: block; width: 20px; height: 20px; border: 2px solid #616161; border-radius: 5px; margin: 0 auto 3px; }
+.phone .tabbar .on { color: #5b5fc7; font-weight: bold; }
+.phone .tabbar .on .i { border-color: #5b5fc7; background: #e8ebfa; }
+
+/* ---------- 会议窗口 ---------- */
+.meet { width: 960px; height: 560px; background: #1f1f1f; color: #fff; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.meet .bar { height: 56px; background: #292929; display: flex; align-items: center; padding: 0 14px; gap: 4px; font-size: 12px; }
+.meet .bar .tb { width: 58px; text-align: center; color: #e0e0e0; position: relative; }
+.meet .bar .tb .i { display: block; width: 20px; height: 20px; border: 2px solid #d6d6d6; border-radius: 5px; margin: 0 auto 2px; }
+.meet .bar .leave { margin-left: 10px; background: #c4314b; padding: 7px 16px; border-radius: 4px; font-size: 13px; }
+.meet .stage { flex: 1; display: grid; gap: 8px; padding: 10px; grid-template-columns: 1fr 1fr; }
+.meet .tilev { background: #3d3d3d; border-radius: 6px; display: flex; align-items: center; justify-content: center; position: relative; }
+.meet .tilev .nm { position: absolute; left: 8px; bottom: 6px; font-size: 12px; background: rgba(0,0,0,.5); padding: 2px 6px; border-radius: 3px; }
+.meet .side { width: 300px; background: #fff; color: #242424; }
