@@ -40,7 +40,8 @@
 - 登录页：`https://login.partner.microsoftonline.cn`（界面上显示的登录地址以 partner.microsoftonline.cn 结尾）。
 - Microsoft 365 门户：`https://portal.partner.microsoftonline.cn`（管理中心也从这里进入）。
 - OneDrive / SharePoint：`https://<公司>-my.sharepoint.cn`、`https://<公司>.sharepoint.cn`；示例：`https://sample-my.sharepoint.cn`、`https://sample.sharepoint.cn`。
-- Teams 网页版和 Teams 管理中心的网址：写到第 8 章、第 65 章时查 learn.microsoft.com 的 21Vianet 页面（例如「URLs and IP address ranges for Microsoft 365 operated by 21Vianet」）确认；确认不了就写「从 Microsoft 365 门户左上角的应用启动器进入」。
+- Teams 网页版：`https://teams.microsoftonline.cn`（官方 [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet) 里 Teams 的地址是 `*.teams.microsoftonline.cn, teams.microsoftonline.cn`，2026-07-31 更新）；也可以从 Microsoft 365 门户左上角的应用启动器进入。
+- Teams 管理中心：写第 65 章时查官方文档确认；确认不了就写「从 Microsoft 365 管理中心左边的『所有管理中心』→『Teams』进入」。
 
 ## 统一说法
 
