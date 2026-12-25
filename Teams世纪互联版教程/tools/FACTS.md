@@ -64,3 +64,14 @@
 - 团队「销售部」（公开或私有均可，频道：常规、报价、售后）；团队「新产品项目组」（私有，有专用频道「预算」）。
 - 外部公司「合作伙伴公司」partner.com.cn（也用世纪互联版，联系人陈经理 chen@partner.com.cn）；国际版客户「Global Trading」globaltrading.com（联系人 Tom Lee tom.lee@globaltrading.com）。
 - 每周一 9:00「销售部周例会」。
+
+## 跨云会议（管理员，第 73 章用）
+
+来源：[Meet with people in other Microsoft 365 cloud environments](https://learn.microsoft.com/en-us/microsoftteams/cross-cloud-meetings)（2026-08-07 更新）。
+- 三种跨云入会方式：跨云会议连接（身份验证）、来宾账号、匿名。
+- 跨云会议连接不需要配置外部访问；用 Microsoft Entra 跨租户访问设置里的组织关系。
+- 世纪互联版属于 Microsoft Azure China 云；和国际版（Azure Commercial）跨云，先在 Teams 管理中心「会议」→「会议设置」→「Microsoft 云设置」打开对方的云。
+- 添加连接：「会议」→「会议设置」→「跨云会议」→「添加」，输入对方租户 ID 或域名，开「入站连接」「出站连接」。
+- 对方组织也要做同样的配置。
+- 对方租户强制 MFA 时可能报 AADSTS90072，建议在跨租户访问设置里信任对方的 MFA。
+- Azure Government（GCC High、DoD）不能和 Azure China 建跨云会议连接。
