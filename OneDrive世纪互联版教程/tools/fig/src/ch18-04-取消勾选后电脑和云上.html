@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<style>
+.sw { width: 780px; }
+.sw .sbody { display: flex; min-height: 380px; }
+.sw .snav { width: 190px; background: #f7f7f7; border-right: 1px solid #e5e5e5; padding: 10px 8px; }
+.sw .snav .ni { padding: 8px 10px; border-radius: 6px; display: flex; gap: 10px; align-items: center; margin-bottom: 2px; }
+.sw .snav .ni.on { background: #e5eef8; font-weight: 600; box-shadow: inset 3px 0 0 #0f6cbd; }
+.sw .smain { flex: 1; padding: 16px 22px; }
+.sw .smain h3 { margin: 0 0 12px; font-size: 20px; font-weight: 600; }
+.sw .blk { border: 1px solid #e5e5e5; border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; background: #fff; display: flex; align-items: center; gap: 12px; }
+.sw .blk .tx { flex: 1; }
+.sw .blk .sub { color: #666; font-size: 12px; }
+.sw .sec { font-weight: 600; margin: 14px 0 6px; }
+.tg { display: inline-block; width: 40px; height: 20px; border-radius: 10px; background: #0f6cbd; position: relative; vertical-align: middle; flex: none; }
+.tg::after { content: ""; position: absolute; top: 4px; left: 24px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.tg.off { background: #fff; border: 1px solid #666; }
+.tg.off::after { left: 4px; top: 3px; background: #444; }
+.tg.dis { background: #c8c8c8; }
+.tg.dis.off { background: #f0f0f0; border-color: #bbb; }
+.tg.dis.off::after { background: #bbb; }
+.tgl { font-size: 12px; color: #444; margin-left: 6px; }
+.cb { display: inline-flex; width: 16px; height: 16px; border: 1px solid #555; border-radius: 3px; background: #fff; vertical-align: middle; align-items: center; justify-content: center; font-size: 12px; color: #fff; flex: none; }
+.cb.on { background: #0f6cbd; border-color: #0f6cbd; }
+.cb.part { background: #fff; }
+.cb.part::after { content: ""; width: 8px; height: 8px; background: #0f6cbd; }
+.rb { display: inline-block; width: 14px; height: 14px; border: 1px solid #555; border-radius: 50%; vertical-align: middle; position: relative; flex: none; }
+.rb.on::after { content: ""; position: absolute; left: 3px; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: #0f6cbd; }
+.lnk { color: #0f6cbd; }
+.dis { color: #a0a0a0; }
+.desk { width: 640px; height: 330px; background: linear-gradient(160deg,#2b5f9e,#6fa3d8); border-radius: 8px; position: relative; padding: 14px; }
+.desk .di { width: 84px; display: inline-flex; flex-direction: column; align-items: center; color: #fff; font-size: 12px; margin: 6px; text-align: center; position: relative; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.desk .di .ic.xl { background-color: transparent; }
+.desk .di .ov { position: absolute; left: 14px; top: 30px; width: 18px; height: 18px; background-color: #fff; border-radius: 50%; }
+.ex .tree .n.l3 { padding-left: 60px; }
+</style>
+<div class="fig">
+<div class="row-flex">
+<div class="col-flex"><span class="tag gray">这台电脑：「项目资料」不见了</span><div class="win ex" style="width:520px;position:relative">
+  <div class="tb"><div class="t"><span class="ic i-folder"></span>OneDrive - 示例科技</div><div class="ctl"><span>—</span><span>□</span><span>×</span></div></div>
+  <div class="addrrow"><span>←</span><span>→</span><span>↑</span><div class="path">› OneDrive - 示例科技</div><div class="srch">搜索</div></div>
+  <div class="main">
+    <div class="tree"><div class="n on"><span class="ic i-od-blue"></span>OneDrive - 示例科技</div><div class="n l1 "><span class="ic i-folder"></span>报价</div><div class="n l1 "><span class="ic i-folder"></span>周报</div><div class="n l1 "><span class="ic i-folder"></span>桌面</div></div>
+    <div class="list"><table><tr><th>名称</th><th>状态</th><th>修改日期</th><th>类型</th></tr><tr class=""><td><span class="ic i-folder"></span> 报价</td><td><span class="ic i-st-ok"></span></td><td>2026/12/20 9:30</td><td>文件夹</td></tr><tr class=""><td><span class="ic i-folder"></span> 周报</td><td><span class="ic i-st-cloud"></span></td><td>2026/12/20 9:30</td><td>文件夹</td></tr><tr class=""><td><span class="ic i-folder"></span> 桌面</td><td><span class="ic i-st-ok"></span></td><td>2026/12/20 9:30</td><td>文件夹</td></tr></table></div>
+  </div>
+  <div class="statusbar">3 个项目</div>
+</div></div>
+<div class="col-flex"><span class="tag g">网页上：「项目资料」还在</span><div class="browser" style="width:360px">
+<div class="bar"><div class="addr"><span class="lock"></span><span class="u" style="font-size:11px">sample-my.sharepoint.cn/...</span></div></div>
+<div class="page od" style="width:358px"><div class="hdr" style="height:36px"><span class="app" style="font-size:14px">OneDrive</span></div>
+<div class="crumb" style="font-size:15px">我的文件</div>
+<table class="files"><tr><th>名称</th><th>修改时间</th></tr>
+<tr><td><div class="namecell"><span class="ic i-folder"></span>报价</div></td><td>12月20日</td></tr>
+<tr><td><div class="namecell"><span class="ic i-folder"></span>周报</div></td><td>12月19日</td></tr>
+<tr class="sel"><td><div class="namecell"><span class="ic i-folder"></span><b>项目资料</b></div></td><td>12月15日</td></tr>
+<tr><td><div class="namecell"><span class="ic i-folder"></span>桌面</div></td><td>12月22日</td></tr>
+</table></div></div></div>
+</div>
+</div></body></html>
