@@ -36,4 +36,4 @@ OneDrive 显示错误代码时在这里查。详细讲解见第 56 章；没有�
 2. 在浏览器里搜索"OneDrive 错误代码 + 代码"，**只看微软官方网站**的结果。
 3. 把代码和截图交给 IT（第 57 章）。
 
-> 错误代码的意思参考 [微软帮助：OneDrive 错误代码的含义](https://support.microsoft.com/en-us/onedrive/what-do-the-onedrive-error-codes-mean) 和微软社区的答复，无法在世纪互联版上逐一实机核对。同一个代码在不同情况下原因可能不同。
+> ⚠️ 错误代码的意思参考 [微软帮助：OneDrive 错误代码的含义](https://support.microsoft.com/en-us/onedrive/what-do-the-onedrive-error-codes-mean) 和微软社区的答复，无法在世纪互联版上逐一实机核对。同一个代码在不同情况下原因可能不同。
