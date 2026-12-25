@@ -52,7 +52,7 @@ W('ch13-03-输入工作邮箱', '''<div class="win" style="width:520px">
 
 # 04 允许组织管理设备
 W('ch13-04-允许组织管理设备', '''<div class="win" style="width:560px">
- <div class="tb"><div class="t">Microsoft 帐户</div><div class="ctl"><span>×</span></div></div>
+ <div class="tb"><div class="t">登录</div><div class="ctl"><span>×</span></div></div>
  <div style="padding:28px 40px 26px;line-height:1.8">
   <div style="font-size:21px;font-weight:600;margin-bottom:8px">在所有应用中保持登录状态</div>
   <div class="small">Windows 将记住你的帐户，并自动将你登录到此设备上的应用和网站。这将减少你被要求登录的次数。</div>
