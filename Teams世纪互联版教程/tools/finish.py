@@ -10,6 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
 nn = sys.argv[1]
 key = f'第{int(nn):02d}章' if nn.isdigit() else f'附录{nn}'
+if not [f for f in os.listdir(DOCS) if f.startswith(key + '-')]:
+    print('正文文件还不存在：', key); sys.exit(1)
 for tool in ('check.py', 'linkcheck.py'):
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', tool), key], capture_output=True, text=True, timeout=170)
     print(r.stdout.strip().split('\n')[-1])
