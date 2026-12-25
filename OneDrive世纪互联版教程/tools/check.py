@@ -9,7 +9,20 @@ SRC = os.path.join(ROOT, 'tools', 'fig', 'src')
 NOTE = '示意图，与真实界面可能有细节差异'
 SECTIONS = ['## 这一章解决什么问题', '## 开始之前', '## ⚠ 常见问题', '## 📌 一句话总结', '## 下一章']
 BANNED = ['强大', '优雅', '丝滑', '开箱即用', '赋能', '以此类推', '同理可得', '留给读者', '其余略', '本章我们学习了']
-EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2705\u274C]')
+EMOJI = re.compile('[\U0001F300-\U0001FAFF]')
+
+def missing_glyphs(src):
+    try:
+        sys.path.insert(0, '/projects/sandbox/.tools/pylib')
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return ''
+    global _CMAP
+    if '_CMAP' not in globals():
+        _CMAP = TTFont('/projects/sandbox/.tools/home/.fonts/NotoSansSC.ttf').getBestCmap()
+    body = re.sub(r'<style[\s\S]*?</style>|url\("data:[^)]*\)', '', src)
+    body = re.sub(r'<[^>]+>', '', body)
+    return ''.join(sorted({c for c in body if ord(c) > 127 and ord(c) not in _CMAP}))
 
 def main(n):
     files = glob.glob(os.path.join(DOCS, f'第{n}章-*.md'))
@@ -71,6 +84,8 @@ def main(n):
         src = open(html, encoding='utf-8').read()
         if EMOJI.search(re.sub(r'<style[\s\S]*?</style>', '', src)):
             errs.append(f'{os.path.basename(html)} 里有 emoji（字体不支持）')
+        bad = missing_glyphs(src)
+        if bad: errs.append(f'{os.path.basename(html)} 里有字体缺少的字符：{bad}')
         is_ui = re.search(r'class="fig[^"]*\bui\b', src) is not None
         k = next(i for i, l in enumerate(lines) if rel in l)
         cap = next((l for l in lines[k+1:k+3] if l.strip()), '')
