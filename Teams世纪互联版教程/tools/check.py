@@ -10,6 +10,7 @@
 6. 不残留「待核实」「TODO」等字样；HTML 图里没有 emoji
 """
 import os, re, sys, urllib.parse
+from html import unescape as html_unescape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
@@ -94,12 +95,31 @@ def check(fn):
             errs.append(f'残留「{w}」')
     return errs
 
+def load_cmap():
+    sys.path.insert(0, '/projects/sandbox/.tools/py')
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        return None
+    import glob
+    cm = set()
+    for f in glob.glob('/projects/sandbox/.tools/home/.fonts/*.otf') + glob.glob('/usr/share/fonts/google-noto-vf/NotoSans*.ttf'):
+        cm |= set(TTFont(f).getBestCmap().keys())
+    return cm
+CMAP = load_cmap()
+
 def check_html(prefix):
     errs = []
     for f in sorted(os.listdir(SRC)):
         if prefix and not f.startswith(prefix):
             continue
         t = open(os.path.join(SRC, f), encoding='utf-8').read()
+        if CMAP:
+            vis = re.sub(r'<style.*?</style>|<[^>]+>', '', t, flags=re.S)
+            vis += ''.join(re.findall(r'content:\s*"([^"]*)"', t))
+            miss = sorted(set(c for c in html_unescape(vis) if ord(c) > 127 and ord(c) not in CMAP and not c.isspace()))
+            if miss:
+                errs.append(f'{f} 里有字体不支持的字符（会显示成方框）：{"".join(miss)}')
         if EMOJI.search(t):
             errs.append(f'{f} 里有 emoji：{EMOJI.findall(t)[:5]}')
         if 'id="fig"' not in t:
