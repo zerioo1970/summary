@@ -18,7 +18,7 @@ rows = '''<tr><td><span class="ic i-folder"></span> 报价</td><td><span class="
 ex = explorer('OneDrive - 示例科技', '› OneDrive - 示例科技', tn('OneDrive - 示例科技', 'i-od-blue', 0, 'on'), rows, status='已选择 1 个项目')
 menu = '''<div class="menu abs" style="left:420px;top:150px;width:250px"><div class="mi">打开</div><div class="sep"></div>
 <div class="mi"><span class="ic i-st-share"></span>共享</div><div class="mi"><span class="ic i-st-pin"></span>始终保留在此设备上</div>
-<div class="mi hl"><span class="ic i-st-cloud"></span>释放空间</div><div class="mi">查看联机</div><div class="sep"></div><div class="mi">复制</div><div class="mi">删除</div></div>'''
+<div class="mi hl"><span class="ic i-st-cloud"></span>释放空间</div><div class="mi">在线查看</div><div class="sep"></div><div class="mi">复制</div><div class="mi">删除</div></div>'''
 W('ch31-02-右键释放空间', '<div style="position:relative">' + ex + menu + '</div>',
   note='在文件夹上右键 →「释放空间」（红框）。菜单里没有时，点「显示更多选项」再找。不要点下面的「删除」。')
 

@@ -24,7 +24,7 @@ rows = '''<tr><td><span class="ic i-folder"></span> 报价</td><td><span class="
 <tr><td colspan="4" style="height:240px"></td></tr>'''
 ex = explorer('OneDrive - 示例科技', '› OneDrive - 示例科技', tree, rows, status='2 个项目')
 m = '''<div class="menu abs" style="left:150px;top:120px;width:240px"><div class="mi">在新窗口中打开</div><div class="mi">固定到快速访问</div><div class="sep"></div>
-<div class="mi"><span class="ic i-st-pin"></span>始终保留在此设备上</div><div class="mi hl"><span class="ic i-st-cloud"></span>释放空间</div><div class="mi">查看联机</div><div class="sep"></div><div class="mi">属性</div></div>'''
+<div class="mi"><span class="ic i-st-pin"></span>始终保留在此设备上</div><div class="mi hl"><span class="ic i-st-cloud"></span>释放空间</div><div class="mi">在线查看</div><div class="sep"></div><div class="mi">属性</div></div>'''
 W('ch46-03-整个OneDrive释放空间', '<div style="position:relative">' + ex + m + '</div>',
   note='在资源管理器左侧的「OneDrive - 示例科技」上点右键 →「释放空间」（红框），整个 OneDrive 的文件都变成仅联机。同步的团队库要在公司名「示例科技」下面的库上再做一次。')
 

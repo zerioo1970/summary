@@ -49,7 +49,7 @@ rows = f'''<tr><td><span class="ic i-folder"></span> 报价</td><td><span class=
 <tr><td colspan="4" style="height:250px"></td></tr>'''
 ex = explorer('OneDrive - 示例科技', '› OneDrive - 示例科技', tree, rows, status='已选择 1 个项目')
 m = '''<div class="menu abs" style="left:420px;top:180px;width:240px"><div class="mi">打开</div><div class="sep"></div>
-<div class="mi"><span class="ic i-st-share"></span>共享</div><div class="mi">查看联机</div>
+<div class="mi"><span class="ic i-st-share"></span>共享</div><div class="mi">在线查看</div>
 <div class="mi hl"><span class="ic i-od-blue"></span>删除快捷方式</div><div class="sep"></div><div class="mi">复制</div><div class="mi muted">删除（不要点）</div><div class="sep"></div><div class="mi muted">显示更多选项</div></div>'''
 write('ch39-05-资源管理器里删除快捷方式', '<div style="position:relative">' + ex + m + '</div>',
       note='在带小箭头的「华东项目」上点右键，选「删除快捷方式」（红框）。菜单里没有时，点「显示更多选项」→「OneDrive」→「删除快捷方式」。不要点「删除」。')

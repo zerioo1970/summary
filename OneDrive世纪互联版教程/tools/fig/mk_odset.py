@@ -83,13 +83,13 @@ def flyout(body_rows='', status='你的文件已同步', status_icon='i-st-ok', 
   <div class="fh"><span class="ic i-od-blue"></span><span class="nm">示例科技</span>{head_extra}<span class="ic i-gear {gear_hl}"></span></div>
   <div class="status"><span class="ic {status_icon}"></span><span>{status}</span></div>
   {body_rows}
-  <div class="ff"><span>打开文件夹</span><span>查看联机</span><span>回收站</span></div>{extra}
+  <div class="ff"><span>打开文件夹</span><span>在线查看</span><span>回收站</span></div>{extra}
 </div>'''
 
 
 def gear_menu(hl=None, items=None, style='', sub=''):
     """齿轮（帮助和设置）菜单。hl 是要红框标出的菜单项文字。"""
-    items = items or ['设置', '暂停同步', '|', '查看联机', '回收站', '|', '获取帮助', '退出 OneDrive']
+    items = items or ['设置', '暂停同步', '|', '在线查看', '回收站', '|', '获取帮助', '退出 OneDrive']
     out = []
     for it in items:
         if it == '|':
