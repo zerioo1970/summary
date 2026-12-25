@@ -24,7 +24,7 @@ write('ch15-01-打开OneDrive设置', '<div style="position:relative;width:620px
 write('ch15-02-同步和备份页', settings_win('同步和备份', f'''
 {row('备份重要的电脑文件夹', '<span class="btn hl-b">管理备份</span>', '桌面、文档、图片（15.3 节）')}
 <div class="set-h">首选项</div>
-{row('登录到 Windows 时启动 OneDrive', 'on', '', 'hl-o')}
+{row('在我登录到 Windows 时启动 OneDrive', 'on', '', 'hl-o')}
 {row('当此设备连接到按流量计费的网络时暂停同步', 'on')}
 {row('当此设备处于节电模式时暂停同步', 'on')}
 <div class="set-h hl" style="display:inline-block;padding:2px 6px">高级设置 ▲</div>
@@ -160,7 +160,7 @@ write('ch15-09-网页上看到新文件', browser('https://sample-my.sharepoint.
 write('ch15-10-被锁定的灰色选项', settings_win('同步和备份', f'''
 {row('备份重要的电脑文件夹', '<span class="btn" style="color:#aaa;border-color:#ccc">管理备份</span>', '桌面、文档、图片', 'dim hl')}
 <div class="set-h">首选项</div>
-{row('登录到 Windows 时启动 OneDrive', 'dis', '', 'dim hl-o')}
+{row('在我登录到 Windows 时启动 OneDrive', 'dis', '', 'dim hl-o')}
 {row('当此设备连接到按流量计费的网络时暂停同步', 'on')}
 <div class="note" style="margin-top:12px"><span class="ic i-lockf"></span> 某些设置由你的组织管理。</div>
 ''', width=780, height=330),

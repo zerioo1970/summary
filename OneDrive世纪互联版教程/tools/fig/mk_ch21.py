@@ -43,7 +43,7 @@ write('ch21-04-限制上传下载速度', settings('sync', '''<h3>同步和备�
 write('ch21-05-开机启动和自动暂停', settings('sync', '''<h3>同步和备份</h3>
 <div class="blk"><span class="ic i-pc lg"></span><div class="tx"><b>将重要的电脑文件夹备份到 OneDrive</b></div><span class="btn">管理备份</span></div>
 <div class="sec">首选项</div>
-<div class="blk hl"><span class="badge" style="width:20px;height:20px;font-size:12px">1</span><div class="tx">在我登录 Windows 时启动 OneDrive</div><span class="tg"></span></div>
+<div class="blk hl"><span class="badge" style="width:20px;height:20px;font-size:12px">1</span><div class="tx">在我登录到 Windows 时启动 OneDrive</div><span class="tg"></span></div>
 <div class="blk hl-o"><span class="badge o" style="width:20px;height:20px;font-size:12px">2</span><div class="tx">设备处于按流量计费的网络时暂停同步</div><span class="tg"></span></div>
 <div class="blk hl-o"><span class="badge o" style="width:20px;height:20px;font-size:12px">3</span><div class="tx">设备处于节电模式时暂停同步</div><span class="tg"></span></div>
 <div class="sec">高级设置 <span style="font-size:10px">▼</span></div>'''))
@@ -61,7 +61,7 @@ write('ch21-06-通知选项卡', settings('note', '''<h3>通知</h3>
 write('ch21-07-被公司策略锁定的选项', settings('sync', '''<h3>同步和备份</h3>
 <div class="blk hl"><span class="ic i-lockf"></span><div class="tx dis"><b>将重要的电脑文件夹备份到 OneDrive</b><div class="sub">此设置由你的组织管理</div></div><span class="btn dis" style="border-color:#ccc">管理备份</span></div>
 <div class="sec">首选项</div>
-<div class="blk"><div class="tx">在我登录 Windows 时启动 OneDrive</div><span class="tg"></span></div>
+<div class="blk"><div class="tx">在我登录到 Windows 时启动 OneDrive</div><span class="tg"></span></div>
 <div class="blk hl"><span class="ic i-lockf"></span><div class="tx dis">设备处于按流量计费的网络时暂停同步</div><span class="tg dis off"></span></div>
 <div class="sec">高级设置 <span style="font-size:10px">▲</span></div>
 <div class="blk hl"><span class="ic i-lockf"></span><div class="tx dis"><b>限制上传速率</b><div class="sub">由你的 IT 部门设置</div></div></div>'''),

@@ -16,7 +16,7 @@ write('ch19-01-备份文件夹是什么', '''<div class="row-flex">
 write('ch19-02-同步和备份选项卡', settings('sync', '''<h3>同步和备份</h3>
 <div class="blk hl"><span class="ic i-pc lg"></span><div class="tx"><b>将重要的电脑文件夹备份到 OneDrive</b><div class="sub">桌面、文档和图片等文件夹将在 OneDrive 中受到保护，并可在其他设备上使用。</div></div><span class="btn">管理备份</span></div>
 <div class="sec">首选项</div>
-<div class="blk"><div class="tx">在我登录 Windows 时启动 OneDrive</div><span class="tg"></span></div>
+<div class="blk"><div class="tx">在我登录到 Windows 时启动 OneDrive</div><span class="tg"></span></div>
 <div class="blk"><div class="tx">设备处于按流量计费的网络时暂停同步</div><span class="tg"></span></div>
 <div class="blk"><div class="tx">设备处于节电模式时暂停同步</div><span class="tg"></span></div>
 <div class="sec">高级设置 <span style="font-size:10px">▼</span></div>'''))
