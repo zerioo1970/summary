@@ -58,7 +58,7 @@
 - 官方没写清、又没法实测的内容：写「以你电脑上实际显示为准」或「如果没有这个选项，说明公司 IT 关闭了，或世纪互联版暂不提供」，**不要编造**具体数字和菜单。正文不要留「待核实」字样。
 - 管理员章节：网址、PowerShell 参数、菜单要查官方文档（learn.microsoft.com，优先带 21Vianet / o365-21vianet 的页面）。
 - 示例数据：公司「示例科技」，域名 sample.com.cn；张三 zhangsan@sample.com.cn（销售部，电脑 ZHANGSAN-PC）；李四 lisi@、王五 wangwu@、赵六 zhaoliu@（都在销售部）；IT 管理员 孙七 sunqi@sample.com.cn；团队「销售部」（频道：常规、报价、售后），团队「新产品项目组」（私有，有专用频道「预算」）；外部公司「合作伙伴公司」partner.com.cn（世纪互联版，联系人 陈经理），国际版客户「Global Trading」globaltrading.com（联系人 Tom Lee）。
-- **外部链接必须真实存在**：只用搜索或打开过的页面地址，不要自己拼 support.microsoft.com 的 GUID。写完运行 `python3 tools/linkcheck.py 第NN章`，每个链接都要显示真实的页面标题（显示「Microsoft 365 帮助和学习」说明链接是假的）。
+- **外部链接必须真实存在**：只用搜索或打开过的页面地址，不要自己拼 support.microsoft.com 的 GUID。写完运行 `python3 tools/linkcheck.py 第NN章`，每个链接都要显示真实的页面标题（显示「Microsoft 365 帮助和学习」说明链接是假的），并且链接文字要和页面标题一致。
 - 链接其他章：`[第26章](第26章-在频道里发帖.md)`。中文文件名直接写，不用编码。
 - 不用 Mermaid，统一用 HTML 画图。
 
