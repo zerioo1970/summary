@@ -4,6 +4,8 @@
 
 每一节小节的内容见 [详细目录](详细目录.md)。
 
+**PDF 版**：[OneDrive世纪互联版使用教程.pdf](pdf/OneDrive世纪互联版使用教程.pdf)（全书合成一个文件，带封面、目录、书签和页码，约 575 页）。重新生成：`HOME=/projects/sandbox/.tools/home node tools/pdf/build.mjs`。
+
 ## 版本基线
 
 | 项目 | 说明 |
