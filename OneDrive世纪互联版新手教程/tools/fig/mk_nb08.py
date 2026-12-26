@@ -47,7 +47,7 @@ cards = '''<style>.fig{width:min-content}.two{display:grid;grid-template-columns
 .two .card div{font-size:13px;line-height:1.9}.two .card h5{font-size:16px;margin-bottom:8px}</style>
 <div class="two">
 <div class="card blue"><h5><span class="ic i-od-blue"></span> OneDrive 网页左侧的「收藏夹」</h5>
-<div>· 在哪里：OneDrive 网页<b>左侧导航</b>里，「我的文件」下面</div>
+<div>· 在哪里：OneDrive 网页<b>左侧导航</b>里，「共享」下面（位置以你看到的为准）</div>
 <div>· 收藏的是：<b>文件、文件夹</b></div>
 <div>· 怎么加：文件上右键 → 添加到收藏夹（8.10 节）</div>
 <div>· 换电脑、换浏览器：登录工作账号后还在</div>
