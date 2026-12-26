@@ -3,7 +3,7 @@
 // 用法：cd OneDrive世纪互联版教程 && HOME=/projects/sandbox/.tools/home node tools/pdf/build.mjs
 // 依赖：marked（MARKED 指向，默认 /projects/sandbox/.tools/pdf/node_modules/marked）、
 //       mermaid.min.js、playwright-core、无头 Chromium、Noto Sans SC 字体（放在 $HOME/.fonts）。
-// 输出：pdf/OneDrive世纪互联版使用教程.pdf
+// 输出：pdf/OneDrive世纪互联版新手教程.pdf
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -69,7 +69,7 @@ parts.forEach((p, i) => {
     tocHtml += `<div class="ti lv2"><a href="#${id}">${c.key}　${c.name}${c.star ? '<span class="star">★</span>' : ''}</a><span class="dots"></span><span class="pg" data-id="${id}"></span></div>`;
   }
 });
-tocHtml += '<p class="toc-note">★ 表示最短路径的章节（第 11、12 章按情况选其中一章）。</p></section>';
+tocHtml += (parts.some(p => p.chs.some(c => c.star)) ? '<p class="toc-note">★ 表示最短路径的章节（第 11、12 章按情况选其中一章）。</p>' : '') + '</section>';
 
 // 4. 正文
 let body = '';
@@ -89,20 +89,20 @@ parts.forEach((p, i) => {
 
 const cover = `<section class="cover">
   <div class="band"><div class="cloud"></div></div>
-  <div class="ctitle">OneDrive 世纪互联版<br/>使用教程</div>
-  <div class="csub">从第一天设置、日常使用，到删除恢复、隐私安全和故障处理</div>
+  <div class="ctitle">OneDrive 世纪互联版<br/>新手教程</div>
+  <div class="csub">第一天登录设置 · 日常使用 · 删错找回 · 遇到问题怎么办</div>
   <div class="cline"></div>
   <table class="cmeta">
     <tr><td>适用</td><td>由世纪互联运营的 Microsoft 365 · Windows 11 · Microsoft Edge</td></tr>
     <tr><td>读者</td><td>公司里的普通员工，不懂技术也能看懂</td></tr>
-    <tr><td>内容</td><td>9 部分 57 章 + 附录 A–F，配界面示意图和流程图</td></tr>
+    <tr><td>内容</td><td>15 章 + 附录 A、B，配界面示意图和流程图</td></tr>
   </table>
   <div class="cnote">书中界面图均为示意图，与真实界面可能有细节差异；带 ⚠ 的地方未能实机核对，以你看到的为准。<br/>示例中的公司「示例科技」、员工张三等均为虚构。</div>
   <div class="cdate">${DATE}</div>
 </section>`;
 
 const css = readFileSync(path.join(ROOT, 'tools/pdf/book.css'), 'utf8');
-const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>OneDrive 世纪互联版使用教程</title>
+const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>OneDrive 世纪互联版新手教程</title>
 <style>${css}</style></head><body>${cover}${tocHtml}${intro}${body}</body></html>`;
 const outDir = path.join(ROOT, 'tools/pdf/out'); mkdirSync(outDir, { recursive: true });
 const htmlPath = path.join(outDir, 'book.html');
@@ -121,7 +121,7 @@ const mmErr = await page.evaluate(async () => {
 if (mmErr) console.error('Mermaid 出错', mmErr);
 await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
 const footer = `<div style="width:100%;font-size:8px;color:#888;padding:0 16mm;display:flex;justify-content:space-between;font-family:'Noto Sans SC'">
-<span>OneDrive 世纪互联版使用教程</span><span><span class="pageNumber"></span></span></div>`;
+<span>OneDrive 世纪互联版新手教程</span><span><span class="pageNumber"></span></span></div>`;
 const opts = { format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
   footerTemplate: footer, margin: { top: '16mm', bottom: '16mm', left: '16mm', right: '16mm' }, outline: true, tagged: true };
 
@@ -141,7 +141,7 @@ const missing = await page.evaluate(pg => {
 }, pages);
 if (missing.length) console.error('找不到页码：', missing.join(' '));
 mkdirSync(path.join(ROOT, 'pdf'), { recursive: true });
-const out = path.join(ROOT, 'pdf', 'OneDrive世纪互联版使用教程.pdf');
+const out = path.join(ROOT, 'pdf', 'OneDrive世纪互联版新手教程.pdf');
 await page.pdf({ ...opts, path: out });
 writeFileSync(path.join(outDir, 'outline.json'), JSON.stringify({ pages, parts: parts.map((p, i) => ({ id: 'part' + (i + 1), title: p.title, chs: p.chs.map(c => ({ id: idOf(c.key), title: c.key + '　' + c.name })) })) }));
 await browser.close();
