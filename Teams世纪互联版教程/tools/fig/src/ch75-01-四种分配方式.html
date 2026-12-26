@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram"><table class="t" style="width:880px">
+<tr><th style="width:160px">分配方式</th><th>适合</th><th style="width:270px">在哪里做</th></tr>
+<tr><td>给单个用户</td><td>一两个人，例如新来的经理</td><td>「管理用户」→ 用户 →「策略」→「编辑」</td></tr>
+<tr><td>批量分配</td><td>一次几十到几千人（PowerShell 一批最多 5000 人）</td><td>「管理用户」勾选多人 →「编辑设置」；或 PowerShell</td></tr>
+<tr><td>按组分配（推荐）</td><td>按部门、岗位，人员会变动</td><td>策略页面 →「组策略分配」</td></tr>
+<tr><td>策略包</td><td>同一岗位要一次分配几种策略</td><td>「策略包」</td></tr>
+</table><div class="cap" style="margin-top:10px">按组分配后，有人加入或离开这个组，策略自动跟着变；只对组的直接成员生效，不包括嵌套组的成员</div></div></div></body></html>
