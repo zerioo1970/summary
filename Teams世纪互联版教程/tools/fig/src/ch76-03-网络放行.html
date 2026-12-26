@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram"><table class="t" style="width:880px">
+<tr><th style="width:280px">放行什么</th><th>说明</th></tr>
+<tr><td>*.teams.microsoftonline.cn、teams.microsoftonline.cn</td><td>世纪互联版 Teams 服务地址</td></tr>
+<tr><td>login.partner.microsoftonline.cn 等登录地址</td><td>登录和身份验证</td></tr>
+<tr><td>*.sharepoint.cn</td><td>团队文件、聊天文件（OneDrive）</td></tr>
+<tr><td>会议媒体：UDP 3478～3481 及官方列出的 IP 段</td><td>音视频和共享屏幕；尽量走 UDP，不经过代理</td></tr>
+<tr><td>TCP 80、443</td><td>其他所有流量</td></tr>
+</table><div class="cap" style="margin-top:10px">以微软官方「URLs and IP address ranges for Microsoft 365 operated by 21Vianet」为准，那里列出了完整的网址、IP 段和端口，并会更新。和国际版跨云时，还要放行国际版的地址</div></div></div></body></html>
