@@ -19,12 +19,16 @@ for blk in re.split(r'(?m)^## ', d)[1:]:
     toc.append('### ' + title)
     done = 0
     for num, name in chs:
+        mark = ''
+        if '⭐' in name:
+            name, mark = name.split(' ⭐', 1)
+            mark = ' ⭐' + mark
         f = doc(num)
         if f:
             done += 1
-            toc.append(f'- [{num}　{name}](docs/{f}) ✅')
+            toc.append(f'- [{num}　{name}](docs/{f}) ✅{mark}')
         else:
-            toc.append(f'- {num}　{name}')
+            toc.append(f'- {num}　{name}{mark}')
     toc.append('')
     if title.startswith('附录'):
         rng = f'附录 {chs[0][0][-1]}–{chs[-1][0][-1]}'; label = '附录'
