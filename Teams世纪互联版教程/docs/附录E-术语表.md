@@ -83,6 +83,7 @@
 | CloudType | 注册表项，设为 7 时 Teams 连到世纪互联版 | [第76章](第76章-客户端部署、更新和网络.md) |
 | Gallatin | 微软文档里世纪互联版的代号 | [第76章](第76章-客户端部署、更新和网络.md) |
 | TeamsChina | PowerShell 连接世纪互联版时用的环境名 | [第65章](第65章-Teams管理中心入门.md) |
+
 ## 参考资料
 
 - [Teams operated by 21Vianet - Service Descriptions](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/teams-operated-by-21vianet)（微软官方，世纪互联版功能名称，2026-12 查阅）
