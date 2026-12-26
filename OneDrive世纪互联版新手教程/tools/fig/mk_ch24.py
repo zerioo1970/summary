@@ -8,7 +8,7 @@ def N(t, w=470):
 write('ch24-01-打开链接设置', share_dialog('报价单.xlsx', hl_link='hl', hl_gear='hl-o'),
       note='红框：点「复制链接」下面这行字，打开「链接设置」。这行字说明当前链接谁能打开、能做什么。橙框：有的版本点齿轮进入。')
 
-write('ch24-02-链接设置四个选项', link_settings(scope='org', hl_scope='hl') + N('红框里四选一，决定「谁能用这个链接打开」。「其他设置」决定「打开后能做什么」。选好后点「应用」。'))
+write('ch24-02-链接设置四个选项', link_settings(scope='org', hl_scope='hl', show_extra=False) + N('红框里四选一，决定「谁能用这个链接打开」。「其他设置」决定「打开后能做什么」。选好后点「应用」。这种链接一般没有到期日期和密码可设。'))
 
 def person(t, ok):
     ic = 'i-check' if ok else 'i-x'
@@ -30,7 +30,7 @@ write('ch24-03-每种链接谁能打开', html, ui=False,
 write('ch24-04-可查看阻止下载到期密码', link_settings(scope='anyone', allow_edit=False, block_dl=True,
       expire='2027/1/31', pwd='••••••••', hl_more='hl') + N('示例：「任何人」链接，取消「允许编辑」，勾「阻止下载」，到期日期 2027/1/31，设了密码。到期日期和密码一般只有「任何人」链接才能设。'))
 
-write('ch24-05-任何人选项是灰的', link_settings(scope='org', gray_anyone=True, hl_scope='hl') + N('「任何人」是灰色、点不了：公司管理员关闭了这种链接。这是公司的规定，自己改不了。'))
+write('ch24-05-任何人选项是灰的', link_settings(scope='org', gray_anyone=True, hl_scope='hl', show_extra=False) + N('「任何人」是灰色、点不了：公司管理员关闭了这种链接。这是公司的规定，自己改不了。'))
 
 U = 'https://sample-my.sharepoint.cn/:x:/g/personal/zhangsan_sample_com_cn/...'
 write('ch24-06-打开链接要求输入密码', browser(U, '验证访问权限', login_card('''
