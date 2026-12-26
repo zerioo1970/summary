@@ -1,0 +1,15 @@
+# 工具说明
+
+| 文件 | 作用 |
+|---|---|
+| WRITING.md | 写作规则（每章结构、写法、配图、检查步骤） |
+| fig/common.css | 界面示意图公共样式 |
+| fig/src/*.html | 每张图的 HTML 源文件 |
+| shot.sh / fig/shot.mjs | 把 HTML 截图成 docs/images/*.png：`bash tools/shot.sh ch05` |
+| check.py | 检查正文结构、图片、图注、链接：`python3 tools/check.py 第05章` |
+| linkcheck.py | 检查外部链接是否真实存在：`python3 tools/linkcheck.py 第05章` |
+
+## 环境重建（沙箱重置后）
+
+- 中文字体：把 Noto Sans SC（`NotoSansSC-Regular.otf`、`NotoSansSC-Bold.otf`，来自 github.com/notofonts/noto-cjk 的 Sans/SubsetOTF/SC）放到 `/projects/sandbox/.tools/home/.fonts/`。
+- 浏览器：`/inner_container/opt/playwright/chromium_headless_shell-1232/` 下的 chrome-headless-shell；playwright-core 用全局 `@playwright/mcp` 自带的那份（shot.sh 已写好路径）。

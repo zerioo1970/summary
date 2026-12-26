@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:880px">
+<div class="box"><h4>默认</h4>所有员工都能创建团队（创建团队 = 创建一个 Microsoft 365 组）</div><div class="arrow">↓　想限制时</div>
+<div class="box blue"><h4>1. 建一个安全组「允许创建团队」</h4>把可以建团队的人（例如各部门经理、IT）加进去</div><div class="arrow">↓</div>
+<div class="box green"><h4>2. 用 PowerShell 设置：只有这个组的人能创建 Microsoft 365 组</h4>Microsoft Entra 的组设置 EnableGroupCreation = False，GroupCreationAllowedGroupId = 这个安全组</div><div class="arrow">↓</div>
+<div class="box gray">其他人在 Teams 里看不到「创建团队」，或者创建时提示没有权限；需要团队时向 IT 申请</div>
+</div></div></body></html>

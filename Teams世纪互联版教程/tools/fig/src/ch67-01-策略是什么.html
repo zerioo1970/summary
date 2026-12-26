@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:880px">
+<div class="cap" style="text-align:center;margin-bottom:8px">策略 = 一组开关。每一种策略（会议策略、消息策略、团队策略……），每个人身上只有一个生效</div>
+<div style="display:flex;gap:14px">
+<div class="box" style="flex:1"><h4>全局（组织范围的默认）</h4>自动给所有人<br><span class="cap">改它 = 改全公司的默认</span></div>
+<div class="box blue" style="flex:1"><h4>自定义策略「销售部会议」</h4>分配给销售部的人<br><span class="cap">只影响分配到的人</span></div>
+<div class="box green" style="flex:1"><h4>自定义策略「外部顾问」</h4>分配给少数几个人<br><span class="cap">只影响分配到的人</span></div></div>
+<div class="arrow">↓</div>
+<div class="box gray" style="width:600px;margin:0 auto;text-align:left">张三身上的会议策略是哪一个？<br>1. 直接分配给张三的 → 用它<br>2. 没有直接分配，张三所在的组分配了 → 用排名最高的那个组的<br>3. 都没有 → 用全局</div>
+</div></div></body></html>
