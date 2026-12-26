@@ -1,0 +1,196 @@
+/* OneDrive世纪互联版教程/tools/fig/common.css
+   所有示意图共用的样式。示意图只模仿界面的布局和关键文字，不追求像素级一致。 */
+@font-face { font-family: "NotoSC"; src: local("Noto Sans SC"), local("NotoSansSC"); }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Noto Sans SC", "NotoSC", sans-serif; font-size: 14px; color: #242424; }
+
+/* 整张图的外框：截图只截 .fig */
+.fig { display: inline-block; padding: 18px; background: #fff; }
+.fig.gray { background: #eef1f5; }
+.cap { margin-top: 10px; font-size: 13px; color: #555; text-align: center; }
+
+/* ---------- 标注 ---------- */
+.hl { position: relative; outline: 3px solid #e0301e; outline-offset: 2px; border-radius: 4px; }
+.hl-o { position: relative; outline: 3px solid #f08c00; outline-offset: 2px; border-radius: 4px; }
+.hl-b { position: relative; outline: 3px dashed #1f6feb; outline-offset: 2px; border-radius: 4px; }
+.badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+  background: #e0301e; color: #fff; font-size: 14px; font-weight: 700; vertical-align: middle; flex: none; }
+.badge.o { background: #f08c00; }
+.badge.b { background: #1f6feb; }
+.tag { display: inline-block; background: #e0301e; color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.tag.o { background: #f08c00; }
+.tag.b { background: #1f6feb; }
+.tag.g { background: #2f9e44; }
+.tag.gray { background: #868e96; }
+.abs { position: absolute; z-index: 5; }
+.note { background: #fff8e1; border: 1px solid #f5c542; border-radius: 6px; padding: 8px 12px; font-size: 13px; line-height: 1.6; }
+
+/* ---------- Windows 11 窗口 ---------- */
+.win { background: #fff; border: 1px solid #c8c8c8; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); overflow: hidden; }
+.win .tb { height: 34px; display: flex; align-items: center; padding-left: 12px; background: #f3f3f3; font-size: 12px; color: #333; }
+.win .tb .t { flex: 1; display: flex; align-items: center; gap: 8px; }
+.win .tb .ctl { display: flex; }
+.win .tb .ctl span { width: 44px; text-align: center; font-size: 13px; color: #333; }
+.win .body { padding: 0; }
+
+/* ---------- Edge 浏览器 ---------- */
+.browser { background: #fff; border: 1px solid #c8c8c8; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); overflow: hidden; }
+.browser .tabs { height: 36px; background: #e9e9e9; display: flex; align-items: flex-end; padding-left: 8px; }
+.browser .tab { background: #fff; height: 30px; border-radius: 8px 8px 0 0; padding: 6px 14px; font-size: 12px; min-width: 180px; display: flex; gap: 6px; align-items: center; }
+.browser .bar { height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid #e1e1e1; }
+.browser .nav-btn { color: #666; font-size: 15px; width: 18px; text-align: center; }
+.browser .addr { flex: 1; height: 28px; border-radius: 14px; background: #f1f3f4; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: #333; gap: 6px; }
+.browser .addr .lock { width: 12px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='2' y='5' width='8' height='6' rx='1' fill='%23555'/%3E%3Cpath d='M4 5V3.5a2 2 0 0 1 4 0V5' fill='none' stroke='%23555' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat center/contain; }
+.browser .page { background: #fff; }
+
+/* ---------- 登录页（世纪互联） ---------- */
+.login-bg { background: #f2f2f2; padding: 40px 0; display: flex; justify-content: center; }
+.login-card { width: 440px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); padding: 44px; }
+.login-card .logo { display: flex; gap: 8px; align-items: center; font-size: 15px; color: #5e5e5e; margin-bottom: 16px; }
+.login-card h3 { margin: 0 0 12px; font-size: 24px; font-weight: 600; }
+.login-card .input { border: none; border-bottom: 1px solid #666; padding: 6px 0; margin: 14px 0; color: #333; font-size: 15px; }
+.login-card .input.ph { color: #777; }
+.login-card .link { color: #0067b8; font-size: 13px; margin: 8px 0; }
+.login-card .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.btn { display: inline-block; padding: 5px 20px; font-size: 14px; border: 1px solid #8a8a8a; background: #fff; border-radius: 4px; color: #242424; }
+.btn.p { background: #0067b8; border-color: #0067b8; color: #fff; }
+.btn.d { background: #c50f1f; border-color: #c50f1f; color: #fff; }
+.ms-logo { width: 21px; height: 21px; display: inline-grid; grid-template-columns: 10px 10px; gap: 1px; }
+.ms-logo i { display: block; }
+.ms-logo i:nth-child(1) { background: #f25022; } .ms-logo i:nth-child(2) { background: #7fba00; }
+.ms-logo i:nth-child(3) { background: #00a4ef; } .ms-logo i:nth-child(4) { background: #ffb900; }
+
+/* ---------- OneDrive 网页版 ---------- */
+.od { width: 900px; font-size: 13px; }
+.od .hdr { height: 48px; background: #0f6cbd; color: #fff; display: flex; align-items: center; padding: 0 14px; gap: 14px; }
+.od .hdr .waffle { width: 18px; height: 18px; background-image: radial-gradient(#fff 1.6px, transparent 1.8px); background-size: 6px 6px; }
+.od .hdr .app { font-size: 16px; font-weight: 600; }
+.od .hdr .search { flex: 1; max-width: 420px; margin: 0 auto; height: 30px; background: #fff; border-radius: 4px; color: #777; display: flex; align-items: center; padding: 0 10px; }
+.od .hdr .me { width: 30px; height: 30px; border-radius: 50%; background: #c7e0f4; color: #0f548c; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.od .main { display: flex; min-height: 330px; }
+.od .left { width: 190px; background: #faf9f8; border-right: 1px solid #edebe9; padding: 12px 0; }
+.od .left .who { padding: 4px 16px 12px; font-weight: 600; }
+.od .left .it { padding: 8px 16px; display: flex; align-items: center; gap: 10px; color: #323130; }
+.od .left .it.on { background: #e1effa; font-weight: 600; border-left: 3px solid #0f6cbd; padding-left: 13px; }
+.od .left .sec { padding: 14px 16px 4px; color: #605e5c; font-size: 12px; }
+.od .right { flex: 1; padding: 0; }
+.od .cmd { height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 16px; border-bottom: 1px solid #edebe9; }
+.od .cmd span { display: inline-flex; align-items: center; gap: 6px; color: #323130; }
+.od .cmd .plus { color: #fff; background: #0f6cbd; border-radius: 4px; padding: 4px 12px; }
+.od .crumb { padding: 14px 16px 6px; font-size: 18px; font-weight: 600; }
+.od table.files { width: 100%; border-collapse: collapse; }
+.od table.files th { text-align: left; font-weight: 400; color: #605e5c; padding: 8px 10px; border-bottom: 1px solid #edebe9; font-size: 12px; }
+.od table.files td { padding: 8px 10px; border-bottom: 1px solid #f3f2f1; white-space: nowrap; }
+.od table.files tr.sel td { background: #e1effa; }
+.od .namecell { display: flex; align-items: center; gap: 8px; }
+.od .pane { width: 240px; border-left: 1px solid #edebe9; padding: 14px; }
+
+/* ---------- 文件资源管理器 ---------- */
+.ex { width: 860px; font-size: 13px; }
+.ex .addrrow { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #e5e5e5; }
+.ex .addrrow .path { flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; background: #fff; }
+.ex .addrrow .srch { width: 200px; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px; color: #888; }
+.ex .ribbon { display: flex; gap: 18px; padding: 8px 12px; border-bottom: 1px solid #e5e5e5; color: #333; }
+.ex .main { display: flex; min-height: 280px; }
+.ex .tree { width: 230px; border-right: 1px solid #e5e5e5; padding: 8px 0; }
+.ex .tree .n { padding: 5px 12px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.ex .tree .n.on { background: #cce4f7; }
+.ex .tree .n.l1 { padding-left: 28px; }
+.ex .tree .n.l2 { padding-left: 44px; }
+.ex .list { flex: 1; }
+.ex table { width: 100%; border-collapse: collapse; }
+.ex th { text-align: left; font-weight: 400; color: #555; padding: 6px 10px; border-bottom: 1px solid #e5e5e5; font-size: 12px; }
+.ex td { padding: 6px 10px; white-space: nowrap; }
+.ex tr.sel td { background: #cce4f7; }
+.ex .statusbar { padding: 4px 12px; font-size: 12px; color: #555; border-top: 1px solid #e5e5e5; }
+
+/* ---------- 右键菜单 / 弹出菜单 ---------- */
+.menu { display: inline-block; background: #fff; border: 1px solid #d0d0d0; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.18); padding: 4px 0; min-width: 220px; font-size: 13px; }
+.menu .mi { padding: 7px 16px; display: flex; align-items: center; gap: 10px; }
+.menu .mi.on { background: #e8e8e8; }
+.menu .sep { height: 1px; background: #e5e5e5; margin: 4px 0; }
+.menu .mi .k { margin-left: auto; color: #888; }
+
+/* ---------- 任务栏 ---------- */
+.taskbar { height: 48px; background: #eef0f3; border-top: 1px solid #d5d5d5; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; gap: 14px; font-size: 12px; }
+.taskbar .tray { display: flex; align-items: center; gap: 12px; }
+.taskbar .clock { text-align: right; line-height: 1.3; }
+.taskbar .center { flex: 1; display: flex; justify-content: center; gap: 8px; }
+.taskbar .center i { width: 26px; height: 26px; border-radius: 6px; background: #c9d3de; display: inline-block; }
+.taskbar .center i.start { background: linear-gradient(135deg,#0078d4 0 48%,transparent 48% 52%,#0078d4 52%); }
+
+/* ---------- OneDrive 客户端弹出窗（点任务栏云朵后） ---------- */
+.flyout { width: 360px; background: #fff; border: 1px solid #d0d0d0; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.2); font-size: 13px; overflow: hidden; }
+.flyout .fh { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #eee; }
+.flyout .fh .nm { flex: 1; font-weight: 600; }
+.flyout .fh .gear { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #555; }
+.flyout .status { padding: 14px; display: flex; gap: 10px; align-items: center; }
+.flyout .row { display: flex; gap: 10px; align-items: center; padding: 8px 14px; }
+.flyout .row .sub { color: #666; font-size: 12px; }
+.flyout .ff { display: flex; justify-content: space-between; padding: 10px 14px; border-top: 1px solid #eee; color: #0f6cbd; }
+
+/* ---------- 对话框 ---------- */
+.dlg { width: 460px; background: #fff; border: 1px solid #c8c8c8; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.2); padding: 22px 24px; font-size: 14px; line-height: 1.7; }
+.dlg h4 { margin: 0 0 10px; font-size: 17px; }
+.dlg .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* ---------- 原理图通用 ---------- */
+.row-flex { display: flex; gap: 16px; align-items: stretch; }
+.col-flex { display: flex; flex-direction: column; gap: 12px; }
+.card { border: 2px solid #c9d3de; border-radius: 10px; padding: 12px 14px; background: #fff; }
+.card h5 { margin: 0 0 6px; font-size: 15px; }
+.card.blue { border-color: #4c9be8; background: #eef6ff; }
+.card.green { border-color: #51b06a; background: #effaf2; }
+.card.orange { border-color: #f0a030; background: #fff6e8; }
+.card.red { border-color: #e06666; background: #fff0f0; }
+.card.gray { border-color: #bbb; background: #f6f6f6; }
+.arrow-r { align-self: center; font-size: 26px; color: #4c9be8; }
+.small { font-size: 12px; color: #555; }
+.muted { color: #777; }
+.center { text-align: center; }
+table.grid { border-collapse: collapse; font-size: 13px; }
+table.grid th, table.grid td { border: 1px solid #c9d3de; padding: 7px 10px; text-align: left; vertical-align: top; }
+table.grid th { background: #eef3f8; }
+
+/* ---------- 图标（SVG 数据，不用 emoji） ---------- */
+.ic { display: inline-block; width: 18px; height: 18px; background-repeat: no-repeat; background-position: center; background-size: contain; vertical-align: middle; flex: none; }
+.ic.lg { width: 28px; height: 28px; }
+.ic.xl { width: 44px; height: 44px; }
+.i-folder { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M1 2.5A1.5 1.5 0 0 1 2.5 1h5l2 2h8A1.5 1.5 0 0 1 19 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 13.5z' fill='%23f2c94c'/%3E%3Cpath d='M1 5h18v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 13.5z' fill='%23f7d774'/%3E%3C/svg%3E"); }
+.i-folder-share { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M1 2.5A1.5 1.5 0 0 1 2.5 1h5l2 2h8A1.5 1.5 0 0 1 19 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 13.5z' fill='%23f2c94c'/%3E%3Cpath d='M1 5h18v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 1 13.5z' fill='%23f7d774'/%3E%3Ccircle cx='10' cy='8.5' r='1.8' fill='%23866'/%3E%3Cpath d='M6.8 13a3.2 3.2 0 0 1 6.4 0z' fill='%23866'/%3E%3C/svg%3E"); }
+.i-word { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23185abd'/%3E%3Ctext x='8' y='12' font-size='10' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E"); }
+.i-excel { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23107c41'/%3E%3Ctext x='8' y='12' font-size='10' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E"); }
+.i-ppt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='%23c43e1c'/%3E%3Ctext x='8' y='12' font-size='10' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E"); }
+.i-pdf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1h7l3 3v11H3z' fill='%23d93025'/%3E%3Ctext x='8' y='12' font-size='5' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E"); }
+.i-img { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='14' height='12' rx='1.5' fill='%2300a3a3'/%3E%3Ccircle cx='5' cy='6' r='1.5' fill='white'/%3E%3Cpath d='M2 13l4-4 3 3 2-2 4 3z' fill='white'/%3E%3C/svg%3E"); }
+.i-file { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1h7l3 3v11H3z' fill='%23fff' stroke='%23888'/%3E%3Cpath d='M10 1v3h3' fill='none' stroke='%23888'/%3E%3C/svg%3E"); }
+.i-zip { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1h10v14H3z' fill='%23f2c94c'/%3E%3Cpath d='M8 1v9' stroke='%23866' stroke-dasharray='1.5 1.5' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.i-pc { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Crect x='1' y='1' width='18' height='12' rx='1.5' fill='%2394a3b8'/%3E%3Crect x='2.5' y='2.5' width='15' height='9' fill='%23dbeafe'/%3E%3Crect x='7' y='14' width='6' height='2' fill='%2394a3b8'/%3E%3Crect x='5' y='16' width='10' height='1.5' fill='%2394a3b8'/%3E%3C/svg%3E"); }
+.i-person { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5' r='3' fill='%23555'/%3E%3Cpath d='M2 15a6 6 0 0 1 12 0z' fill='%23555'/%3E%3C/svg%3E"); }
+.i-people { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Ccircle cx='6' cy='5' r='2.6' fill='%23555'/%3E%3Cpath d='M1 15a5 5 0 0 1 10 0z' fill='%23555'/%3E%3Ccircle cx='12.5' cy='5.5' r='2.3' fill='%23888'/%3E%3Cpath d='M9.5 15a4.5 4.5 0 0 1 8 -1.5V15z' fill='%23888'/%3E%3C/svg%3E"); }
+.i-trash { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 4h10l-1 11H4z' fill='none' stroke='%23555' stroke-width='1.3'/%3E%3Cpath d='M2 4h12M6 4V2h4v2' stroke='%23555' stroke-width='1.3' fill='none'/%3E%3C/svg%3E"); }
+.i-lockf { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='2' y='5' width='8' height='6' rx='1' fill='%23555'/%3E%3Cpath d='M4 5V3.5a2 2 0 0 1 4 0V5' fill='none' stroke='%23555' stroke-width='1.3'/%3E%3C/svg%3E"); }
+.i-server { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='1' width='12' height='4' rx='1' fill='%23667'/%3E%3Crect x='2' y='6' width='12' height='4' rx='1' fill='%23667'/%3E%3Crect x='2' y='11' width='12' height='4' rx='1' fill='%23667'/%3E%3Ccircle cx='4.5' cy='3' r='.8' fill='%237f7'/%3E%3Ccircle cx='4.5' cy='8' r='.8' fill='%237f7'/%3E%3Ccircle cx='4.5' cy='13' r='.8' fill='%237f7'/%3E%3C/svg%3E"); }
+.i-teams { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%235b5fc7'/%3E%3Ctext x='8' y='12' font-size='10' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E"); }
+.i-sp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23038387'/%3E%3Ctext x='8' y='12' font-size='10' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"); }
+/* OneDrive 云朵：蓝色 = 工作或学校账号，白色 = 个人账号，灰色 = 未登录或已暂停 */
+.i-od-blue { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 17.6 6.2 4.5 4.5 0 0 1 19 15z' fill='%230f6cbd'/%3E%3C/svg%3E"); }
+.i-od-white { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 17.6 6.2 4.5 4.5 0 0 1 19 15z' fill='white' stroke='%23444' stroke-width='1.2'/%3E%3C/svg%3E"); }
+.i-od-gray { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 17.6 6.2 4.5 4.5 0 0 1 19 15z' fill='%23a0a0a0'/%3E%3C/svg%3E"); }
+/* 文件状态图标 */
+.i-st-cloud { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M6 14a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 17 6.3 4 4 0 0 1 18.5 14z' fill='none' stroke='%230f6cbd' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.i-st-ok { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='white' stroke='%23107c10' stroke-width='1.5'/%3E%3Cpath d='M4.8 8.2l2.2 2.2 4.2-4.4' fill='none' stroke='%23107c10' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.i-st-pin { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23107c10'/%3E%3Cpath d='M4.8 8.2l2.2 2.2 4.2-4.4' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E"); }
+.i-st-sync { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 7a5 5 0 0 1 9-2.5M13 9a5 5 0 0 1-9 2.5' fill='none' stroke='%230f6cbd' stroke-width='1.6'/%3E%3Cpath d='M12.5 1.5v3.3H9.2M3.5 14.5v-3.3h3.3' fill='none' stroke='%230f6cbd' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.i-st-err { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23c50f1f'/%3E%3Cpath d='M5.3 5.3l5.4 5.4M10.7 5.3l-5.4 5.4' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E"); }
+.i-st-share { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Ccircle cx='6' cy='5' r='2.6' fill='%23444'/%3E%3Cpath d='M1 15a5 5 0 0 1 10 0z' fill='%23444'/%3E%3Ccircle cx='12.5' cy='5.5' r='2.3' fill='%23444'/%3E%3Cpath d='M9.5 15a4.5 4.5 0 0 1 8 -1.5V15z' fill='%23444'/%3E%3C/svg%3E"); }
+.i-st-lock { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='2' y='5' width='8' height='6' rx='1' fill='%23c50f1f'/%3E%3Cpath d='M4 5V3.5a2 2 0 0 1 4 0V5' fill='none' stroke='%23c50f1f' stroke-width='1.3'/%3E%3C/svg%3E"); }
+.i-warn { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l7 13H1z' fill='%23f2a900'/%3E%3Cpath d='M8 6v4' stroke='white' stroke-width='1.8'/%3E%3Ccircle cx='8' cy='12' r='1' fill='white'/%3E%3C/svg%3E"); }
+.i-check { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%232f9e44' stroke-width='2.2'/%3E%3C/svg%3E"); }
+.i-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='%23e03131' stroke-width='2.2'/%3E%3C/svg%3E"); }
+.i-cloud-big { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M6 15a5 5 0 0 1-.6-10A6.5 6.5 0 0 1 17.6 6.2 4.5 4.5 0 0 1 19 15z' fill='%23dcebfb' stroke='%230f6cbd' stroke-width='1'/%3E%3C/svg%3E"); }
+.browser .nav-btn.rl { width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 8a5 5 0 1 1-1.5-3.6' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3Cpath d='M12 1.5v3.3H8.7' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/contain; }
+.browser .addr .u { white-space: nowrap; }
+.i-gear { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23444' stroke-width='1.4'%3E%3Ccircle cx='8' cy='8' r='2.3'/%3E%3Cpath d='M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4'/%3E%3Ccircle cx='8' cy='8' r='4.4'/%3E%3C/g%3E%3C/svg%3E"); }
+.i-gear.w { filter: invert(1); }
