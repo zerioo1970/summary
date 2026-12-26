@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.stat{position:absolute;left:8px;bottom:8px;background:#f3f3f3;border:2px solid #d13438;border-radius:4px;padding:4px 10px;font-size:12px;color:#333}
+.cursor{position:absolute;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:20px solid #222;transform:rotate(-30deg)}
+.seg{display:inline-block;padding:3px 8px;border-radius:4px;font-family:Consolas,monospace}
+</style></head><body>
+<div class="fig ui">
+<div class="browser" style="width:820px">
+  <div class="tabs"><div class="tab">邮件 - 张三 - Outlook</div></div>
+  <div class="bar"><span class="nav-btn">←</span><span class="nav-btn">→</span><span class="nav-btn rl"></span><div class="addr"><span class="lock"></span><span class="u">https://partner.outlook.cn/mail/inbox</span></div></div>
+  <div class="page" style="position:relative"><div style="padding:18px 26px 52px;background:#fff">
+  <div style="font-size:18px;font-weight:600;margin-bottom:8px">【重要】您有一份文件待查收，24 小时内有效</div>
+  <div class="small" style="line-height:1.8">发件人：OneDrive 通知 &lt;notice@0nedrive-share.example&gt;<br>收件人：张三 &lt;zhangsan@sample.com.cn&gt;</div>
+  <div style="border-top:1px solid #e5e5e5;margin-top:10px;padding-top:14px;line-height:1.8">尊敬的用户：<br>您有 3 份共享文件待查收，请立即登录验证，否则文件将被删除。<br>
+  <span style="position:relative;display:inline-block;margin-top:8px"><span class="btn p" style="background:#c50f1f;border-color:#c50f1f">立即登录查看</span><span class="badge" style="position:absolute;right:-30px;top:2px">1</span><span class="cursor" style="left:70px;top:22px"></span></span></div>
+  </div>
+  <div class="stat">https://sample.sharepoint.cn.abc.top/login?id=8f3a...<span class="badge" style="margin-left:8px">2</span></div>
+  </div>
+</div>
+<div class="card" style="margin-top:12px;width:780px">
+  <div style="margin-bottom:8px"><b>③ 只看 https:// 后面、第一个 / 前面这一段，再看它的结尾：</b></div>
+  <div><span class="seg" style="background:#eef4fb">sample.sharepoint.cn</span><span class="seg hl" style="background:#fff0f0;color:#c50f1f;font-weight:600">.abc.top</span> <span class="small">→ 结尾是 abc.top，不是 sharepoint.cn，是<b style="color:#c50f1f">假的</b></span></div>
+  <div style="margin-top:6px"><span class="seg" style="background:#eefbf1">sample.sharepoint.cn</span> <span class="small">→ 结尾是 sharepoint.cn，是官方网址</span></div>
+</div>
+<div class="note" style="margin-top:10px;width:0;min-width:100%">① 鼠标停在按钮上，不要点；② 浏览器左下角显示按钮背后的真实地址；③ 前面带着 sample.sharepoint.cn 也没用，要看结尾。（虚构示例）</div>
+</div></body></html>

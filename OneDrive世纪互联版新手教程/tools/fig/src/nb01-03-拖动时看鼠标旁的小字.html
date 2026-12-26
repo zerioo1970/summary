@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.pane{position:relative;width:390px;height:190px;background:#fff;border:1px solid #c9d3de;border-radius:8px;padding:12px 14px}
+.pane h5{margin:0 0 10px;font-size:15px}
+.tgt{position:absolute;left:24px;top:56px;width:150px;padding:8px 10px;border:1px dashed #4c9be8;border-radius:6px;background:#eef6ff;font-size:13px}
+.drag{position:absolute;left:190px;top:92px;padding:6px 10px;background:#fff;border:1px solid #888;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.25);font-size:14px}
+.ptr{position:absolute;left:178px;top:76px;font-size:18px}
+.res{position:absolute;left:14px;bottom:10px;font-size:13px}
+</style></head><body>
+<div class="fig ui" style="width:820px">
+ <div class="row-flex">
+  <div class="pane">
+   <h5>拖到同一个盘（C 盘的桌面）</h5>
+   <div class="tgt"><span class="ic i-folder"></span> 桌面</div>
+   <div class="ptr">↖</div>
+   <div class="drag hl"><b>→ 移动到 桌面</b></div>
+   <div class="res"><span class="badge">1</span> 显示"移动到"：OneDrive 里的那一份会被<b>拿走</b></div>
+  </div>
+  <div class="pane">
+   <h5>拖到另一个盘（D 盘）</h5>
+   <div class="tgt"><span class="ic i-folder"></span> 本地磁盘 (D:)</div>
+   <div class="ptr">↖</div>
+   <div class="drag hl-b"><b>+ 复制到 本地磁盘 (D:)</b></div>
+   <div class="res"><span class="badge">2</span> 显示"复制到"：OneDrive 里的那一份<b>还在</b></div>
+  </div>
+ </div>
+ <div class="note" style="margin-top:12px">松开鼠标之前，先看鼠标旁边的小字。拿不准就按 Esc 取消，改用右键 → 复制、右键 → 粘贴。</div>
+</div></body></html>
