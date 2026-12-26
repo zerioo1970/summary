@@ -4,6 +4,8 @@
 
 每一节小节的内容见 [详细目录](详细目录.md)。
 
+**下载 PDF**：整本教程（带目录和书签）合成了一个 PDF，[点这里下载](https://github.com/zerioo1970/summary/raw/docs/teams-21vianet-tutorial/Teams%E4%B8%96%E7%BA%AA%E4%BA%92%E8%81%94%E7%89%88%E6%95%99%E7%A8%8B/Teams%E4%B8%96%E7%BA%AA%E4%BA%92%E8%81%94%E7%89%88%E6%95%99%E7%A8%8B.pdf)。正文修改后运行 `bash tools/pdf/build.sh` 重新生成。
+
 ## 版本基线
 
 | 项目 | 说明 |
