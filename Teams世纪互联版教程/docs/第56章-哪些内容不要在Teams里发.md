@@ -135,7 +135,7 @@ Teams 用起来像微信一样方便，很多人会顺手把密码、身份证�
 仿冒的登录页可以做得和真的一模一样，**唯一可靠的办法是看地址栏**：
 
 - 世纪互联版的登录地址是 **login.partner.microsoftonline.cn**。
-- 看地址时，看第一个「/」之前的那一段，它的**结尾**必须是 partner.microsoftonline.cn。图中的假地址把真地址放在了中间（`login.partner-microsoftonline.cn.example.com`），结尾却是 example.com，这就是假的。
+- 看地址时，跳过开头的「https://」，看从这里到下一个「/」之前的那一段（叫做域名），它的**结尾**必须是 partner.microsoftonline.cn。图中的假地址把真地址放在了中间（`login.partner-microsoftonline.cn.example.com`），结尾却是 example.com，这就是假的。
 - 平时打开 Teams 网页版，自己在地址栏输入 teams.microsoftonline.cn，或者用收藏夹里的地址，不要从陌生消息、邮件里的链接进去（[第08章](第08章-网页版Teams.md)）。
 
 **不小心在假页面上输了密码**：马上用电脑在真的地址上改密码，并告诉公司 IT。
