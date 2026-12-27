@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>一次 HTTP 请求和响应的原文（curl -v 实测）</h3>
+<div class="row">
+ <div class="box blue" style="flex:1"><div class="title">请求（浏览器 → 后端）</div>
+  <div class="mono"><span class="hl">GET /api/products/2 HTTP/1.1</span>   ← 方法 地址 协议
+Host: localhost:5080           ← 请求头
+User-Agent: curl/8.21.0
+Accept: */*
+                               ← 空行：头结束
+（GET 没有请求体）</div></div>
+ <div class="box green" style="flex:1"><div class="title">响应（后端 → 浏览器）</div>
+  <div class="mono"><span class="hl">HTTP/1.1 200 OK</span>              ← 状态码
+Content-Type: application/json;
+  charset=utf-8                ← 响应头
+Server: Kestrel
+                               ← 空行
+{"id":2,"code":"H001",
+ "name":"主机 B",…}             ← 响应体</div></div>
+</div>
+<div class="note">POST / PUT 时请求也有请求体（第 27 章），这时请求头里的 Content-Type 告诉后端请求体是什么格式。</div>
+</body></html>

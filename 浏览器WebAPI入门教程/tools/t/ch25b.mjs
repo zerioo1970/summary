@@ -1,0 +1,10 @@
+import { launch, open, show, sleep } from '../lib.mjs';
+const b = await launch(); const p = await open(b, '/ch25/answers/retry.html');
+await p.fill('#id', '2');
+await p.route('**/api/products/*', (r) => r.abort('connectionrefused'));
+await p.click('#show'); await sleep(300); const a = [await p.textContent('#message'), await p.evaluate(() => retry.hidden)];
+await p.unroute('**/api/products/*');
+await p.click('#retry'); await sleep(300); show('retry', [a, await p.textContent('#message'), await p.evaluate(() => retry.hidden)]);
+await p.route('**/api/products/*', (r) => r.fulfill({ status: 503, body: '' }));
+await p.click('#show'); await sleep(300); show('503', [await p.textContent('#message'), await p.evaluate(() => retry.hidden)]);
+await b.close();

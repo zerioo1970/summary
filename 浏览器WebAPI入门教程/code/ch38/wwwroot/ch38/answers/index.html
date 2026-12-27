@@ -1,0 +1,40 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch38\answers\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>产品价格管理（练习答案）</title>
+  <link rel="stylesheet" href="/ch38/style.css">
+  <script type="module" src="/ch38/answers/app.js"></script>
+</head>
+<body>
+  <h1>产品价格管理</h1>
+
+  <form id="search" class="toolbar">
+    <input name="keyword" placeholder="名称（边输入边查询）" autocomplete="off">
+    <select name="category">
+      <option value="">全部分类</option>
+      <option value="探头">探头</option>
+      <option value="主机">主机</option>
+      <option value="耗材">耗材</option>
+      <option value="附件">附件</option>
+    </select>
+    <input name="minPrice" type="number" min="0" placeholder="最低价">
+    <button>查询</button>
+    <button type="button" id="clear">清空条件</button>
+  </form>
+
+  <p id="status" class="status"></p>
+  <p id="error" class="error" hidden>
+    <span id="errorText"></span>
+    <button type="button" id="retry">重试</button>
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>编码</th><th>名称</th><th>分类</th><th class="num">价格</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.h { display:flex; gap:6px; align-items:center; margin:4px 0; }
+.it { border:2px solid #9aa0a6; border-radius:6px; padding:3px 8px; font-size:13px; background:#fff; white-space:nowrap; }
+.cur { border-color:#1a73e8; background:#eef4ff; font-weight:bold; } .new { border-color:#188038; background:#e6f4ea; } .gone { border-style:dashed; color:#999; text-decoration:line-through; }
+.lab { width:190px; flex:none; font-size:13.5px; }</style></head><body>
+<h3>每个标签页有一列历史记录，后退、前进就是在这一列里移动</h3>
+<div class="box" style="margin-bottom:10px">
+ <div class="h"><div class="lab">开始</div><div class="it">/ch23/</div><div class="it cur">/ch35/#result（当前）</div></div>
+</div>
+<div class="box green"><div class="title">location.assign('detail.html?id=2')：新增一条</div>
+ <div class="h"><div class="lab">之后</div><div class="it">/ch23/</div><div class="it">/ch35/#result</div><div class="it new cur">detail?id=2（当前）</div></div>
+ <div class="small">history.length 加 1；按后退回到 /ch35/</div></div>
+<div class="box orange" style="margin-top:10px"><div class="title">location.replace('detail.html?id=2')：替换当前这一条</div>
+ <div class="h"><div class="lab">之后</div><div class="it">/ch23/</div><div class="it gone">/ch35/#result</div><div class="it new cur">detail?id=2（当前）</div></div>
+ <div class="small">history.length 不变；按后退回到 /ch23/，/ch35/ 这一条已经没了</div></div>
+<div class="box purple" style="margin-top:10px"><div class="title">location.hash = '#price'：不重新加载页面，但也新增一条</div>
+ <div class="h"><div class="lab">之后</div><div class="it">/ch23/</div><div class="it">/ch35/#result</div><div class="it new cur">/ch35/#price（当前）</div></div>
+ <div class="small">页面里的 JS 变量还在；用户要多按一次后退才能离开这个页面</div></div>
+<div class="note">三种结果都已实测。location.reload() 不改这一列，只重新加载当前这一条。</div>
+</body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>防抖时间线：每次输入都把 300 毫秒的倒计时重新开始</h3>
+<div class="lane"><div class="name">用户输入</div><div class="track">
+ <div class="bar b-run" style="left:2%;width:4%">探</div><div class="bar b-run" style="left:14%;width:4%">头</div><div class="bar b-run" style="left:26%;width:4%">空格</div><div class="bar b-run" style="left:38%;width:4%">A</div></div></div>
+<div class="lane"><div class="name">300 毫秒定时器</div><div class="track">
+ <div class="bar b-bad" style="left:6%;width:8%">清掉</div><div class="bar b-bad" style="left:18%;width:8%">清掉</div><div class="bar b-bad" style="left:30%;width:8%">清掉</div><div class="bar b-ok" style="left:42%;width:30%">没有新输入，等满 300 毫秒</div></div></div>
+<div class="lane"><div class="name">查询接口</div><div class="track"><div class="bar b-ok" style="left:72%;width:20%">只查一次「探头 A」</div></div></div>
+<div class="note">实测：不防抖时输入「探头 A」查了 4 次；只写 setTimeout 不写 clearTimeout 也是 4 次，只是每次都晚 300 毫秒；加上 clearTimeout 后只查 1 次。</div>
+</body></html>

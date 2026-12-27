@@ -1,0 +1,16 @@
+import { launch, open, show, sleep } from '../lib.mjs';
+import fs from 'node:fs';
+const mode = process.env.MODE;
+const b = await launch(); const ctx = await b.newContext();
+const p = await open(ctx, '/ch34/'); await sleep(300);
+await p.click('#login button'); await sleep(300);
+const lastLog = () => fs.readFileSync('/projects/sandbox/.tools/server.log', 'utf8').split('\n').filter((l) => l.includes('收到请求') && l.includes('/api/')).slice(-1)[0];
+show(mode + ' cookie', (await ctx.cookies()).filter((c) => c.name === 'session').map((c) => [c.sameSite, c.secure]));
+const e = await open(ctx, 'http://127.0.0.1:5081/ch34/evil.html'); await sleep(300);
+await e.click('form button', { noWaitAfter: true }); await sleep(800);
+show(mode + ' 跨站 POST', lastLog());
+await p.click('#me'); await sleep(300); show(mode + ' 之后还登录着吗', await p.textContent('#message'));
+const e2 = await open(ctx, 'http://127.0.0.1:5081/ch34/evil.html'); await sleep(300);
+await e2.click('a', { noWaitAfter: true }); await sleep(800);
+show(mode + ' 跨站链接 GET', [e2.url(), (await e2.textContent('body')).slice(0, 60), lastLog()]);
+await b.close();

@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>循环里改 DOM：什么时候真的慢</h3>
+<div class="row">
+ <div class="box green" style="flex:1"><div class="title">① 只 append（实测 2000 行约 2 毫秒）</div>
+  <div class="mono">append 第 1 行
+append 第 2 行
+……
+append 第 2000 行
+<span class="hl">代码运行完</span> → 排版一次 → 画一次</div></div>
+ <div class="box red" style="flex:1"><div class="title">② 每次 append 后读高度（实测约 1675 毫秒）</div>
+  <div class="mono">append 第 1 行 → 读 offsetHeight → <span class="hl">排版</span>
+append 第 2 行 → 读 offsetHeight → <span class="hl">排版</span>
+……
+共排版 2000 次</div></div>
+</div>
+<div class="note">浏览器会把修改攒起来，等这段代码运行完才排版（计算每个元素的位置和大小）和画到屏幕上。读 offsetHeight、getBoundingClientRect 这类尺寸时，浏览器必须马上排版才能回答，所以“改一下、读一下”交替进行就会很慢。</div>
+</body></html>

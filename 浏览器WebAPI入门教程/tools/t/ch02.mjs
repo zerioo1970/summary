@@ -1,0 +1,11 @@
+import { launch, open, show, shot } from '../lib.mjs';
+const b = await launch();
+const p = await open(b, '/ch02/');
+show('ch02 console', p.flush());
+show('url', p.url());
+await shot(p, 'ch02-01-页面');
+const r = await p.evaluate(() => ({ len: products.length, p1: products[1].price * 0.9, proto: location.protocol, origin: location.origin, li: document.querySelectorAll('li').length }));
+show('expr', r);
+const p2 = await open(b, '/ch02/answers/orders.html');
+show('answer2', p2.flush());
+await b.close();

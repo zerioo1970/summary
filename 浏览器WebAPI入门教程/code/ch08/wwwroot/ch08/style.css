@@ -1,0 +1,11 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch08\style.css */
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 4px 10px; }
+
+/* 停产：灰色 + 删除线 */
+.discontinued { color: #999; text-decoration: line-through; }
+
+/* 超预算：红色加粗 */
+.over-budget { color: #d00; font-weight: bold; }
+
+.tip { color: #a60; }

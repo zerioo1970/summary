@@ -1,0 +1,30 @@
+import { launch, open, show, shot, sleep } from '../lib.mjs';
+import { execSync } from 'node:child_process';
+console.log(execSync("curl -s 'http://localhost:5080/api/products?category=%E6%8E%A2%E5%A4%B4&minPrice=5000'; echo; curl -s -o /dev/null -w '%{http_code}\\n' 'http://localhost:5080/api/products?minPrice=abc'").toString());
+const b = await launch();
+let p = await open(b, '/ch26/', { viewport: { width: 640, height: 300 }, responses: true }); await sleep(500);
+const st = async () => [await p.textContent('#url'), await p.evaluate(() => Array.from(rows.children).map((r) => r.cells[1].textContent))];
+show('init', await st()); p.flush();
+await p.fill('[name=keyword]', '探头'); await p.selectOption('[name=category]', '探头'); await p.fill('[name=minPrice]', '5000'); await p.click('form button'); await sleep(400);
+show('3 conditions', [await st(), p.flush()]); await shot(p, 'ch26-01-按条件查询');
+await p.fill('[name=keyword]', '#2'); await p.selectOption('[name=category]', ''); await p.fill('[name=minPrice]', ''); await p.click('form button'); await sleep(400);
+show('#2', await st());
+show('exprs', await p.evaluate(async () => {
+  const r = {};
+  r.concat = (async () => { const k = '#2'; const res = await fetch('/api/products?keyword=' + k); return [res.url, (await res.json()).length]; });
+  const k = '#2'; const res = await fetch('/api/products?keyword=' + k); r.concatUrl = res.url; r.concatLen = (await res.json()).length;
+  const k2 = '探头&category=主机'; const res2 = await fetch('/api/products?keyword=' + k2); r.inject = [res2.url, (await res2.json()).map((x) => x.name)];
+  r.enc = encodeURIComponent('#2 探头&主机');
+  const sp = new URLSearchParams({ keyword: '#2 探头&主机', category: '' }); r.sp = sp.toString();
+  sp.append('tag', 'a'); sp.append('tag', 'b'); r.append = sp.toString(); r.getAll = sp.getAll('tag'); r.get = sp.get('keyword'); r.has = sp.has('none');
+  const u = new URL('/api/products?keyword=探头', location.origin); r.u = [u.href, u.origin, u.pathname, u.search, u.searchParams.get('keyword')];
+  const u2 = new URL('detail.html', 'http://localhost:5080/ch26/'); r.rel = u2.href;
+  try { new URL('/api/products'); } catch (e) { r.noBase = e.name + ': ' + e.message; }
+  r.decode = decodeURIComponent('%E6%8E%A2%E5%A4%B4');
+  r.plus = new URLSearchParams('keyword=a+b').get('keyword');
+  return r;
+}));
+p = await open(b, '/ch26/answers/link.html'); await sleep(200);
+await p.click('button:has-text("附件")'); await sleep(300);
+show('ans', [await p.evaluate(() => Array.from(list.children).map((l) => l.textContent)), await p.textContent('#export')]);
+await b.close();

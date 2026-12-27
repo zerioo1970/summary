@@ -1,0 +1,24 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch07\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 7 章 修改文字</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品备注</h1>
+
+  <p id="note">价格单位：<b>元</b>，<span style="display: none">内部成本 2100</span>含税</p>
+
+  <p>
+    <input id="input" size="50" value="<b>加急</b> 请本周发货">
+  </p>
+  <p>
+    <button id="byText">用 textContent 显示</button>
+    <button id="byHtml">用 innerHTML 显示</button>
+  </p>
+
+  <div id="output">（这里显示备注）</div>
+</body>
+</html>

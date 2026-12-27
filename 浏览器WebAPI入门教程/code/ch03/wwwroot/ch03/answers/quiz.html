@@ -1,0 +1,23 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch03\answers\quiz.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 3 章 练习 2：猜顺序</title>
+  <script type="module">
+    console.log('A');
+  </script>
+  <script>
+    console.log('B');
+    document.addEventListener('DOMContentLoaded', function () {
+      console.log('C');
+    });
+  </script>
+</head>
+<body>
+  <p>打开 Console 看输出顺序</p>
+  <script>
+    console.log('D');
+  </script>
+</body>
+</html>

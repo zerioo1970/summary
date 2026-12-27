@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>FormData 上传时，请求体的原文（实测，上传了 id 和一个文本文件）</h3>
+<div class="row">
+ <div class="box gray" style="flex:1.4"><div class="mono">Content-Type: multipart/form-data;
+  boundary=<span class="hl">----WebKitFormBoundaryCuVGZrMXMmonz70N</span>
+
+<span class="hl">------WebKitFormBoundaryCuVGZrMXMmonz70N</span>
+Content-Disposition: form-data; name="id"
+
+1
+<span class="hl">------WebKitFormBoundaryCuVGZrMXMmonz70N</span>
+Content-Disposition: form-data; name="file"; filename="a.txt"
+Content-Type: text/plain
+
+探头 A 的说明
+<span class="hl">------WebKitFormBoundaryCuVGZrMXMmonz70N--</span></div></div>
+ <div class="col" style="flex:1">
+  <div class="box blue small">① 请求头里的 boundary：浏览器随机生成的分隔符，告诉后端用它来切分请求体</div>
+  <div class="box orange small">② 第一段：普通字段 id，值是 1</div>
+  <div class="box orange small">③ 第二段：文件字段 file，带上原文件名和类型，下面是文件的全部内容（图片就是二进制字节）</div>
+  <div class="box green small">④ 分隔符后面多两个横线 -- 表示结束</div>
+  <div class="box red small">手动写 Content-Type: multipart/form-data 会丢掉 boundary，后端就报 Missing content-type boundary.</div>
+ </div>
+</div>
+</body></html>

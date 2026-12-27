@@ -1,0 +1,15 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch40\style.css */
+body { font-family: sans-serif; margin: 16px 24px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+table { border-collapse: collapse; margin-top: 8px; min-width: 620px; }
+th, td { border: 1px solid #ccc; padding: 4px 10px; }
+th { background: #f3f5f8; }
+.num { text-align: right; }
+.status { color: #555; }
+.error { color: #c00; }
+.message { color: #137333; }
+table.loading { opacity: 0.4; }
+td.empty { text-align: center; color: #888; }
+.panel { border: 1px solid #ccc; background: #fafafa; padding: 4px 16px; margin: 12px 0; max-width: 520px; }
+.panel label { display: inline-block; min-width: 260px; }
+.pager { margin-top: 8px; }

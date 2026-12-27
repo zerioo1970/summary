@@ -1,0 +1,30 @@
+<!-- D:\webapi-study\ch01\hello.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 告诉浏览器文件是 UTF-8 编码，否则中文可能显示成乱码 -->
+  <meta charset="utf-8">
+  <title>第 1 章 产品价格</title>
+</head>
+<body>
+  <h1 id="title">产品价格</h1>
+  <p id="price">探头 A：3800 元</p>
+  <button id="btn">涨价 10%</button>
+
+  <!-- script 放在 body 最后：运行到这里时，上面的元素已经建好了（第 3 章细讲） -->
+  <script>
+    let price = 3800;
+
+    // 下面两行先照抄：意思是“在页面里找到 id 为 price / btn 的元素”（第 4 章细讲）
+    const priceText = document.querySelector('#price');
+    const btn = document.querySelector('#btn');
+
+    // 按钮被点击时运行这个函数（第 13 章细讲）
+    btn.addEventListener('click', function () {
+      price = Math.round(price * 1.1);
+      // 只改内存里的 DOM，hello.html 文件本身不会变
+      priceText.textContent = '探头 A：' + price + ' 元';
+    });
+  </script>
+</body>
+</html>

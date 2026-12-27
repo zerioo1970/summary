@@ -1,0 +1,4 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch12\style.css */
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 4px 10px; }
+td.num { text-align: right; }

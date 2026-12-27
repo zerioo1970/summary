@@ -1,0 +1,9 @@
+export DOTNET_ROOT=/projects/sandbox/.tools/dotnet10
+export PATH=$DOTNET_ROOT:$PATH
+export HOME_REAL=$HOME
+export DOTNET_CLI_HOME=/projects/sandbox/.tools/home
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DOTNET_NOLOGO=1
+export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+export NUGET_PACKAGES=/projects/sandbox/.tools/home/nuget
+export HOME=/projects/sandbox/.tools/home

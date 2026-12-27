@@ -1,0 +1,29 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch20\order.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 20 章 任务和微任务</title>
+  <script type="module">
+    console.log('1 同步代码开始');
+
+    // 任务：排进任务队列，要等当前代码和所有微任务都运行完
+    setTimeout(() => console.log('5 setTimeout 0'), 0);
+
+    // 微任务：排进微任务队列，当前代码一结束就运行
+    Promise.resolve().then(() => console.log('3 then 的回调'));
+
+    async function demo() {
+      console.log('2 async 函数里，await 之前');
+      await null;                                  // 在这里让出，后面的代码作为微任务继续
+      console.log('4 async 函数里，await 之后');
+    }
+    demo();
+
+    console.log('2.5 同步代码结束');
+  </script>
+</head>
+<body>
+  <p>按 F12 看 Console 里的输出顺序</p>
+</body>
+</html>

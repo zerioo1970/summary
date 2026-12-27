@@ -1,0 +1,29 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch28\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 28 章 上传文件</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>上传产品图片</h1>
+  <form id="upload">
+    <p>
+      产品：
+      <select name="id">
+        <option value="1">探头 A</option>
+        <option value="2">主机 B</option>
+      </select>
+    </p>
+    <!-- accept 让选择文件的对话框默认只显示图片；它只是提示，不能代替后端检查 -->
+    <p><input id="file" name="file" type="file" accept="image/*" required></p>
+    <p id="info"></p>
+    <p><img id="preview" alt="预览" hidden></p>
+    <p><button>上传</button></p>
+  </form>
+  <p id="message"></p>
+  <p><img id="uploaded" alt="已上传" hidden></p>
+</body>
+</html>

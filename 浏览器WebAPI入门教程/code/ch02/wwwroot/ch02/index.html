@@ -1,0 +1,35 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch02\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 2 章 开发者工具</title>
+</head>
+<body>
+  <h1>产品价格</h1>
+  <ul id="list">
+    <li>探头 A：3800 元</li>
+    <li>主机 B：52000 元</li>
+    <li>耗材 C：120 元</li>
+  </ul>
+
+  <script>
+    // 方括号是数组，花括号是对象（键: 值，用逗号隔开）
+    const products = [
+      { code: 'P001', name: '探头 A', price: 3800 },
+      { code: 'H001', name: '主机 B', price: 52000 },
+      { code: 'C001', name: '耗材 C', price: 120 },
+    ];
+
+    // console.log 可以一次输出多个值，用逗号隔开
+    console.log('页面地址：', location.href);
+    console.log('第一个产品：', products[0]);
+
+    // 数组里放的是对象时，用表格看最清楚
+    console.table(products);
+
+    console.warn('耗材 C 的价格低于 200 元');
+    console.error('这是一条演示用的错误信息');
+  </script>
+</body>
+</html>

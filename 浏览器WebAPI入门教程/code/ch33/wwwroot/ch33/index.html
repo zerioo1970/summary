@@ -1,0 +1,26 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch33\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 33 章 存对象</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品查询（记住上次的条件）</h1>
+  <form id="search">
+    名称：<input name="keyword">
+    分类：
+    <select name="category">
+      <option value="">全部</option>
+      <option value="探头">探头</option>
+      <option value="主机">主机</option>
+    </select>
+    最低价：<input name="minPrice" type="number" size="8">
+    <label><input name="onlyCheap" type="checkbox"> 只看 1 万以下</label>
+    <button>查询</button>
+  </form>
+  <p>已保存的条件：<code id="saved"></code></p>
+  <ul id="list"></ul>
+</body>
+</html>

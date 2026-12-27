@@ -1,0 +1,20 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch25\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 25 章 两类错误</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>fetch 的错误</h1>
+  <p>
+    <button data-url="/api/products/2">正常：产品 2</button>
+    <button data-url="/api/products/99">404：产品 99</button>
+    <button data-url="/api/error">500：服务器出错</button>
+    <button data-url="http://localhost:5999/api/products">网络失败：连不上</button>
+  </p>
+  <p id="message"></p>
+</body>
+</html>

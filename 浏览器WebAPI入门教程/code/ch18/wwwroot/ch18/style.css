@@ -1,0 +1,4 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch18\style.css */
+/* :invalid 是浏览器自动加上的状态：内容不满足校验规则的输入框 */
+input:invalid, select:invalid { border-color: #d00; }
+pre { background: #f6f6f6; padding: 8px; }

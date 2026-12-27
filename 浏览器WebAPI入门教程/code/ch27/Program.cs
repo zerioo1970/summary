@@ -1,0 +1,120 @@
+// D:\webapi-study\WebApiStudy\Program.cs
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+// 数据放在内存的 List 里，不用数据库；网站重启后恢复成这几条
+var products = new List<Product>
+{
+    new(1, "P001", "探头 A", "探头", 3800),
+    new(2, "H001", "主机 B", "主机", 52000),
+    new(3, "C001", "耗材 C", "耗材", 120),
+    new(4, "P002", "探头 D", "探头", 6500),
+    new(5, "A005", "穿刺架 #2", "附件", 260),
+};
+
+// GET /api/products?keyword=探头&category=探头&minPrice=5000
+// 查询字符串里的参数按名字自动传给同名的参数；没传的是 null，表示不按这个条件筛选
+app.MapGet("/api/products", (string? keyword, string? category, decimal? minPrice) =>
+{
+    var result = products.AsEnumerable();
+    if (!string.IsNullOrEmpty(keyword))
+    {
+        result = result.Where(p => p.Name.Contains(keyword));
+    }
+    if (!string.IsNullOrEmpty(category))
+    {
+        result = result.Where(p => p.Category == category);
+    }
+    if (minPrice is not null)
+    {
+        result = result.Where(p => p.Price >= minPrice);
+    }
+    return result;
+});
+
+// GET /api/products/2：按 id 返回一个产品；找不到返回 404
+app.MapGet("/api/products/{id:int}", (int id) =>
+{
+    var product = products.FirstOrDefault(p => p.Id == id);
+    return product is null ? Results.NotFound() : Results.Ok(product);
+});
+
+// GET /api/error：故意抛出异常，模拟服务器内部出错（500）
+app.MapGet("/api/error", () =>
+{
+    throw new InvalidOperationException("模拟服务器内部错误");
+});
+
+// POST /api/products：新增。请求体是 JSON，框架自动转成 ProductInput
+app.MapPost("/api/products", (ProductInput input) =>
+{
+    var errors = Validate(input);
+    if (errors.Count > 0)
+    {
+        // 400，响应体里带上每个字段的错误信息
+        return Results.ValidationProblem(errors);
+    }
+    var id = products.Count == 0 ? 1 : products.Max(p => p.Id) + 1;
+    var product = new Product(id, input.Code!, input.Name!, input.Category!, input.Price!.Value);
+    products.Add(product);
+    // 201 Created，响应体是新建的产品（带上后端分配的 id）
+    return Results.Created($"/api/products/{id}", product);
+});
+
+// PUT /api/products/2：修改。返回修改后的产品
+app.MapPut("/api/products/{id:int}", (int id, ProductInput input) =>
+{
+    var index = products.FindIndex(p => p.Id == id);
+    if (index < 0)
+    {
+        return Results.NotFound();
+    }
+    var errors = Validate(input);
+    if (errors.Count > 0)
+    {
+        return Results.ValidationProblem(errors);
+    }
+    products[index] = new Product(id, input.Code!, input.Name!, input.Category!, input.Price!.Value);
+    return Results.Ok(products[index]);
+});
+
+// DELETE /api/products/2：删除。成功时返回 204，没有响应体
+app.MapDelete("/api/products/{id:int}", (int id) =>
+{
+    var removed = products.RemoveAll(p => p.Id == id);
+    return removed == 0 ? Results.NotFound() : Results.NoContent();
+});
+
+app.Run();
+
+// 校验：键是字段名（和 JSON 里的属性名一致），值是这个字段的错误信息
+static Dictionary<string, string[]> Validate(ProductInput input)
+{
+    var errors = new Dictionary<string, string[]>();
+    if (string.IsNullOrWhiteSpace(input.Code))
+    {
+        errors["code"] = ["编码必填"];
+    }
+    if (string.IsNullOrWhiteSpace(input.Name))
+    {
+        errors["name"] = ["名称必填"];
+    }
+    if (string.IsNullOrWhiteSpace(input.Category))
+    {
+        errors["category"] = ["分类必填"];
+    }
+    if (input.Price is null || input.Price <= 0)
+    {
+        errors["price"] = ["价格必须大于 0"];
+    }
+    return errors;
+}
+
+// 新增、修改时前端发来的数据：没有 id（id 由后端决定），每一项都可能没填，所以都允许为 null
+record ProductInput(string? Code, string? Name, string? Category, decimal? Price);
+
+// 产品：record 是只读的数据类型，属性名在 JSON 里会变成小写开头（id、code、name……）
+record Product(int Id, string Code, string Name, string Category, decimal Price);

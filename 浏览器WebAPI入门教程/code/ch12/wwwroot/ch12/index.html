@@ -1,0 +1,33 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch12\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 12 章 按数据生成表格</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品价格</h1>
+
+  <p>
+    名称：<input id="name" value="彩超 E">
+    分类：<input id="category" value="主机" size="6">
+    价格：<input id="price" type="number" value="260000">
+    <button id="add">新增</button>
+  </p>
+  <p>
+    <button id="raise">全部涨价 5%</button>
+    <button id="sort">按价格从低到高</button>
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>编码</th><th>名称</th><th>分类</th><th>价格</th><th>操作</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <p id="summary"></p>
+</body>
+</html>

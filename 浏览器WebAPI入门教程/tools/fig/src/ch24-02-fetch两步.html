@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>为什么 fetch 要 await 两次：响应分两段到达</h3>
+<div class="lane"><div class="name">网络上</div><div class="track">
+ <div class="bar b-down" style="left:0;width:28%">请求发出去，等后端处理</div>
+ <div class="bar b-ok" style="left:28%;width:10%">响应头</div>
+ <div class="bar b-down" style="left:38%;width:42%">响应体一段段下载（数据大时要很久）</div>
+ <div class="bar b-ok" style="left:80%;width:8%">下完</div></div></div>
+<div class="lane"><div class="name">await fetch(…)</div><div class="track"><div class="bar b-run" style="left:28%;width:10%">得到 Response</div>
+ <span class="small" style="position:absolute;left:39%;top:6px">此时已知 status、ok、headers</span></div></div>
+<div class="lane"><div class="name">await response.json()</div><div class="track"><div class="bar b-run" style="left:80%;width:20%">解析成数组</div></div></div>
+<div class="note">第一次 await 等的是响应头，第二次等的是响应体并按 JSON 解析。响应体是一段“流”，读完就没了，所以只能读一次。</div>
+</body></html>

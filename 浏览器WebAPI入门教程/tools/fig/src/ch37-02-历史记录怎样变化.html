@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.h { display:flex; gap:6px; align-items:center; margin:5px 0; }
+.it { border:2px solid #9aa0a6; border-radius:6px; padding:3px 8px; font-size:13px; background:#fff; white-space:nowrap; }
+.cur { border-color:#1a73e8; background:#eef4ff; font-weight:bold; } .new { border-color:#188038; background:#e6f4ea; } .rep { border-color:#e37400; background:#fef3e2; }
+.lab { width:250px; flex:none; font-size:13.5px; } .res { font-size:12.5px; color:#555; }</style></head><body>
+<h3>本章页面的历史记录：查询加一条，后退只移动位置，边输入边查只改当前这一条</h3>
+<div class="box">
+ <div class="h"><div class="lab">打开页面</div><div class="it cur">/ch37/</div><div class="res">共 5 条</div></div>
+ <div class="h"><div class="lab">选「探头」点查询：pushState</div><div class="it">/ch37/</div><div class="it new cur">?category=探头</div><div class="res">共 2 条</div></div>
+ <div class="h"><div class="lab">最低价 5000 点查询：pushState</div><div class="it">/ch37/</div><div class="it">?category=探头</div><div class="it new cur">…&amp;minPrice=5000</div><div class="res">共 1 条</div></div>
+ <div class="h"><div class="lab">条件不变再点查询：不改</div><div class="it">/ch37/</div><div class="it">?category=探头</div><div class="it cur">…&amp;minPrice=5000</div><div class="res">没有重复记录</div></div>
+ <div class="h"><div class="lab">按后退：popstate</div><div class="it">/ch37/</div><div class="it cur">?category=探头</div><div class="it">…&amp;minPrice=5000</div><div class="res">共 2 条</div></div>
+ <div class="h"><div class="lab">名称框输入「探头 A」：replaceState</div><div class="it">/ch37/</div><div class="it rep cur">?keyword=探头+A&amp;category=探头</div><div class="it">…&amp;minPrice=5000</div><div class="res">共 1 条，条数不变</div></div>
+</div>
+<div class="row" style="margin-top:10px">
+ <div class="box blue" style="flex:1"><div class="small">每次位置变了（查询、后退、前进、刷新、打开链接），都走同一段代码：<b>网址 → 填表单 → 按网址请求接口</b></div></div>
+ <div class="box gray" style="flex:1"><div class="small">replaceState 只改当前这一条，不增加也不删除记录。在中间位置 pushState 时，当前位置后面的记录会被丢掉，和后退以后再点新链接一样</div></div>
+</div>
+<div class="note">每一步的地址和结果条数与 37.3 的实测表一致。图中只画本章页面的记录，标签页之前访问过的页面省略。</div>
+</body></html>

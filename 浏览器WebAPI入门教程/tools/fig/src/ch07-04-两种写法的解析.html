@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>同一段文字，用两种写法放进页面</h3>
+<div class="row">
+ <div class="box green" style="flex:1"><div class="title">textContent = 文字</div><div class="mono">'&lt;img src=x onerror=…&gt;'
+        ↓ 不解析
+文字节点：&lt;img src=x onerror=…&gt;</div><div class="small">尖括号只是字符，什么也不会运行</div></div>
+ <div class="box red" style="flex:1"><div class="title">innerHTML = 文字</div><div class="mono">'&lt;img src=x onerror=…&gt;'
+        ↓ 按 HTML 解析
+img 元素 → 加载 x 失败 → 运行 onerror</div><div class="small">字符串里的标签变成了真的元素，事件属性里的代码会运行</div></div>
+</div>
+<div class="note">外部数据（用户输入、接口返回）一律走左边。右边只用于完全由自己写死的 HTML。</div>
+</body></html>

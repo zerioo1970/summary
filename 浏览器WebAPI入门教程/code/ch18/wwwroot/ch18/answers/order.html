@@ -1,0 +1,21 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch18\answers\order.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 18 章 练习：订货单</title>
+  <script type="module" src="order.js"></script>
+</head>
+<body>
+  <h1>订货单</h1>
+  <form id="order">
+    <p>医院：<input name="hospital" required maxlength="30"></p>
+    <p>数量：<input name="qty" type="number" required min="1" max="50"></p>
+    <p>交货日期：<input name="date" type="date" required></p>
+    <p>
+      <button>提交</button>
+    </p>
+  </form>
+  <p id="message"></p>
+</body>
+</html>

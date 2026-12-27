@@ -1,0 +1,34 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch08\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 8 章 修改样式</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品价格</h1>
+
+  <p class="toolbar">
+    预算：<input id="budget" type="number" value="5000">
+    <button id="mark">标出超预算</button>
+    <button id="toggleOld">隐藏 / 显示停产产品</button>
+    <button id="bigger">字号放大</button>
+  </p>
+
+  <table id="products">
+    <thead>
+      <tr><th>编码</th><th>名称</th><th>分类</th><th>价格</th></tr>
+    </thead>
+    <tbody>
+      <tr data-code="P001"><td>P001</td><td class="name">探头 A</td><td>探头</td><td class="price">3800</td></tr>
+      <tr data-code="H001" class="discontinued"><td>H001</td><td class="name">主机 B</td><td>主机</td><td class="price">52000</td></tr>
+      <tr data-code="C001"><td>C001</td><td class="name">耗材 C</td><td>耗材</td><td class="price">120</td></tr>
+      <tr data-code="P002"><td>P002</td><td class="name">探头 D</td><td>探头</td><td class="price">6500</td></tr>
+    </tbody>
+  </table>
+
+  <p id="tip" class="tip" hidden>停产产品已隐藏</p>
+</body>
+</html>

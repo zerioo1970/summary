@@ -1,0 +1,33 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch27\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 27 章 提交数据</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>产品维护</h1>
+
+  <form id="edit" novalidate>
+    <h2 id="formTitle">新增产品</h2>
+    <p>编码：<input name="code"> <span class="error" data-for="code"></span></p>
+    <p>名称：<input name="name"> <span class="error" data-for="name"></span></p>
+    <p>分类：<input name="category"> <span class="error" data-for="category"></span></p>
+    <p>价格：<input name="price" type="number"> <span class="error" data-for="price"></span></p>
+    <p>
+      <button>保存</button>
+      <button type="button" id="cancel">取消修改</button>
+    </p>
+    <p id="message"></p>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>编码</th><th>名称</th><th>分类</th><th>价格</th><th>操作</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</body>
+</html>

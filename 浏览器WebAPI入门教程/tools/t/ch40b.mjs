@@ -1,0 +1,11 @@
+import { launch, open, show, sleep } from '../lib.mjs';
+const b = await launch(); const ctx = await b.newContext();
+const p = await open(ctx, '/ch40/answers/index.html'); await sleep(500);
+await p.selectOption('#pageSize', '2'); await sleep(400);
+const st = async () => [decodeURIComponent(p.url().replace('http://localhost:5080', '')), await p.evaluate(() => document.querySelector('.pager').textContent.replace(/\s+/g, ' ').trim().slice(0, 22)), await p.evaluate(() => document.querySelector('#pageSize').value)];
+await p.fill('#jump', '3'); await p.click('#go'); await sleep(400); const a = await st();
+await p.fill('#jump', '99'); await p.click('#go'); await sleep(400); const c = await st();
+await p.selectOption('#search [name=category]', '探头'); await sleep(400);
+await p.click('#resetSettings'); await sleep(600); const d = [await st(), await p.evaluate(() => localStorage.getItem('ch40.settings'))];
+show('ans', [a, c, d]);
+await b.close();

@@ -1,0 +1,32 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch34\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 34 章 cookie</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>cookie</h1>
+
+  <h2>① JS 自己写的 cookie</h2>
+  <p>
+    <button id="setTheme">写入 theme=dark（保存 7 天）</button>
+    <button id="delTheme">删除 theme</button>
+  </p>
+
+  <h2>② 后端写的登录 cookie</h2>
+  <form id="login">
+    工号：<input name="user" value="10086">
+    密码：<input name="password" type="password" value="123456">
+    <button>登录</button>
+  </form>
+  <p>
+    <button id="me">我是谁（GET /api/me）</button>
+    <button id="logout">退出登录</button>
+  </p>
+
+  <p>document.cookie：<code id="cookie"></code></p>
+  <p id="message"></p>
+</body>
+</html>

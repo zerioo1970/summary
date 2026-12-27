@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>countClick 和 countClick()：一个是把函数交出去，一个是马上运行它</h3>
+<div class="row">
+ <div class="col" style="flex:1">
+  <div class="box green"><div class="title">addEventListener('click', countClick)</div></div>
+  <div class="box"><div class="small">页面打开时：浏览器收下<b>函数本身</b>，记在按钮上<br>计数仍是 0</div></div>
+  <div class="arrow">↓ 用户点击</div>
+  <div class="box"><div class="small">浏览器调用 countClick(事件对象)<br>→ 已点击 1 次</div></div>
+  <div class="arrow">↓ 再点击</div>
+  <div class="box"><div class="small">再调用一次 → 已点击 2 次</div></div>
+ </div>
+ <div class="col" style="flex:1">
+  <div class="box red"><div class="title">addEventListener('click', countClick())</div></div>
+  <div class="box"><div class="small">页面打开时：<b>先运行</b> countClick() → 已点击 1 次<br>它没有 return，结果是 undefined<br>浏览器收下 undefined：什么都没登记</div></div>
+  <div class="arrow">↓ 用户点击</div>
+  <div class="box"><div class="small">按钮上没有这个监听，计数不动，仍是 1</div></div>
+  <div class="arrow">↓ 再点击</div>
+  <div class="box"><div class="small">仍是 1，也没有任何报错</div></div>
+ </div>
+</div>
+<div class="note">要传参数时用箭头函数包一层：() =&gt; showProduct(17)。交出去的是这个箭头函数，点击时它才去调用 showProduct(17)。</div>
+</body></html>

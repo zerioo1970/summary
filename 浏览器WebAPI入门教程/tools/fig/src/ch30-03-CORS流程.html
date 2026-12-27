@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>跨域时，拦下响应的是浏览器</h3>
+<div class="row">
+ <div class="box blue" style="flex:1"><div class="title">页面：http://localhost:5081</div><div class="small">fetch('http://localhost:5080/api/products')</div></div>
+ <div class="arrow">→</div>
+ <div class="box orange" style="flex:1.2"><div class="title">浏览器</div><div class="small">① 发请求时带上 Origin: http://localhost:5081<br>④ 检查响应头 Access-Control-Allow-Origin：<br>　有 5081 → 把响应交给页面<br>　没有 → 丢弃响应，fetch 报 Failed to fetch</div></div>
+ <div class="arrow">⇄</div>
+ <div class="box green" style="flex:1"><div class="title">后端：localhost:5080</div><div class="small">② 照常处理，返回数据（实测日志里能看到这次请求）<br>③ 配了 CORS 才加上 Access-Control-Allow-Origin</div></div>
+</div>
+<div class="row" style="margin-top:12px">
+ <div class="box purple" style="flex:1"><div class="title">预检（PUT、DELETE、JSON 的 POST 等）</div><div class="small">浏览器先发 OPTIONS 问：“5081 想用 POST、带 content-type 请求头，行吗？”<br>后端回答允许，浏览器才发真正的 POST；不允许，真正的请求根本不发。</div></div>
+ <div class="box red" style="flex:1"><div class="title">为什么只能改后端</div><div class="small">放行的规则写在<b>响应头</b>里，由接口的主人决定。前端改请求、加 mode: 'no-cors' 都绕不过去。</div></div>
+</div>
+</body></html>

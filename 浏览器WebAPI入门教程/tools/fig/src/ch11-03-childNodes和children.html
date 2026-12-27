@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.cell { border:2px solid #999; border-radius:6px; padding:6px 8px; font-size:13px; text-align:center; min-width:62px; }
+.txt { border-style:dashed; border-color:#9aa0a6; background:#f1f3f4; color:#666; } .el { border-color:#188038; background:#e6f4ea; }
+.code { font-family:"Noto Sans SC", monospace; font-size:13.5px; white-space:pre; line-height:1.6; background:#fff; border:1px solid #ddd; border-radius:6px; padding:6px 10px; }</style></head><body>
+<h3>标签之间的换行和缩进也是节点：childNodes 有 7 个，children 只有 3 个</h3>
+<div class="row">
+ <div class="box" style="flex:1"><div class="title">HTML 原文</div><div class="code">&lt;tbody id="rows"&gt;<span style="color:#d93025">⏎</span>
+<span style="color:#d93025">······</span>&lt;tr&gt;…张经理…&lt;/tr&gt;<span style="color:#d93025">⏎</span>
+<span style="color:#d93025">······</span>&lt;tr&gt;…李总监…&lt;/tr&gt;<span style="color:#d93025">⏎</span>
+<span style="color:#d93025">······</span>&lt;tr&gt;…王总…&lt;/tr&gt;<span style="color:#d93025">⏎</span>
+<span style="color:#d93025">····</span>&lt;/tbody&gt;</div><div class="small" style="margin-top:6px">红色是换行（⏎）和空格（·）。两个标签之间的「换行 + 空格」合起来是一段文字，浏览器把每一段都变成一个 #text 节点</div></div>
+</div>
+<div class="box" style="margin-top:10px"><div class="title">tbody.childNodes（7 个）</div>
+ <div class="row" style="gap:6px"><div class="cell txt">#text<br>换行+空格</div><div class="cell el">TR<br>张经理</div><div class="cell txt">#text</div><div class="cell el">TR<br>李总监</div><div class="cell txt">#text</div><div class="cell el">TR<br>王总</div><div class="cell txt">#text</div></div>
+ <div class="small" style="margin-top:6px">firstChild 是第一个 #text；nextSibling 也会走到 #text</div></div>
+<div class="box green" style="margin-top:10px"><div class="title">tbody.children（3 个，只要元素）</div>
+ <div class="row" style="gap:6px"><div class="cell el">TR 张经理</div><div class="cell el">TR 李总监</div><div class="cell el">TR 王总</div></div>
+ <div class="small" style="margin-top:6px">firstElementChild、nextElementSibling 也只在元素之间走。找元素一律用带 Element 的这一组</div></div>
+</body></html>

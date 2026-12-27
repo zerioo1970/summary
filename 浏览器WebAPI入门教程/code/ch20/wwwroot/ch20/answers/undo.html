@@ -1,0 +1,22 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch20\answers\undo.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 20 章 练习：撤销删除和自动刷新</title>
+  <script type="module" src="undo.js"></script>
+</head>
+<body>
+  <h1>待办</h1>
+  <ul id="todos">
+    <li>核对探头 A 报价 <button class="delete">删除</button></li>
+    <li>联系市第一医院 <button class="delete">删除</button></li>
+  </ul>
+  <p id="undoBar" hidden>已删除 <button id="undo">撤销</button></p>
+
+  <p>
+    <label><input id="auto" type="checkbox"> 每 2 秒自动刷新</label>
+    已刷新 <span id="times">0</span> 次
+  </p>
+</body>
+</html>

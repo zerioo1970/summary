@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>事件委托：只在 tbody 上登记一个监听</h3>
+<div class="row">
+ <div class="box blue" style="flex:1.2"><div class="title">tbody（登记了 1 个 click 监听）</div>
+  <div class="box gray small">tr data-id="1"　探头 A　<span class="tag" style="background:#e37400">涨价 data-action="raise"</span> <span class="tag" style="background:#d93025">删除 data-action="delete"</span></div>
+  <div class="box gray small" style="margin-top:6px">tr data-id="2"　主机 B　<span class="tag" style="background:#e37400">涨价</span> <span class="tag" style="background:#d93025">删除 ← 被点</span></div>
+  <div class="box gray small" style="margin-top:6px">tr data-id="4"　新增的行，同样能响应（监听不在行上）</div>
+ </div>
+ <div class="col" style="flex:1">
+  <div class="box"><div class="small">① 点击从“删除”按钮冒泡到 tbody</div></div>
+  <div class="box"><div class="small">② event.target.closest('button[data-action]')<br>→ 找到按钮，data-action = <b>delete</b>（做什么）</div></div>
+  <div class="box"><div class="small">③ btn.closest('tr').dataset.id<br>→ '2'，Number 后是 <b>2</b>（对谁做）</div></div>
+  <div class="box green"><div class="small">④ 从数组删掉 id 为 2 的产品，render()</div></div>
+ </div>
+</div>
+</body></html>

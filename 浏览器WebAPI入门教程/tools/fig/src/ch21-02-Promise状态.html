@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>Promise 的三种状态，以及 await 怎样“停下来”</h3>
+<div class="row">
+ <div class="col" style="flex:1">
+  <div class="box blue"><div class="title">pending（等待中）</div><div class="small">queryProducts() 刚返回时</div></div>
+  <div class="row"><div class="box green" style="flex:1"><div class="title">fulfilled（成功）</div><div class="small">resolve(结果)<br>then 的回调拿到结果</div></div>
+  <div class="box red" style="flex:1"><div class="title">rejected（失败）</div><div class="small">reject(错误)<br>catch 拿到错误</div></div></div>
+  <div class="note">状态只会从 pending 变成另外两种之一，变了就不再变。then / catch 的回调作为<b>微任务</b>运行。</div>
+ </div>
+ <div class="col" style="flex:1.1">
+  <div class="box orange"><div class="mono">async function search() {
+  status = '查询中……';
+  const rows = <span class="hl">await</span> queryProducts();
+  显示(rows);
+}</div></div>
+  <div class="box"><div class="small">① 运行到 await：search 在这里<b>让出</b>，把“后面的代码”交给这个 Promise 记着<br>② 浏览器继续处理别的点击、定时器，页面不卡<br>③ Promise 成功后，“后面的代码”作为微任务排队，从 await 那一行接着运行，rows 就是结果<br>④ Promise 失败时，在 await 那一行抛出错误，跳到 catch</div></div>
+ </div>
+</div>
+</body></html>

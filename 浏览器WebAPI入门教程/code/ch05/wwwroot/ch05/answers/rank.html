@@ -1,0 +1,25 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch05\answers\rank.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 5 章 练习：序号和高价产品</title>
+  <script type="module" src="rank.js"></script>
+</head>
+<body>
+  <h1>产品价格</h1>
+
+  <table id="products">
+    <thead>
+      <tr><th>编码</th><th>名称</th><th>分类</th><th>价格</th></tr>
+    </thead>
+    <tbody>
+      <tr data-code="P001"><td>P001</td><td class="name">探头 A</td><td>探头</td><td class="price">3800</td></tr>
+      <tr data-code="H001" class="discontinued"><td>H001</td><td class="name">主机 B</td><td>主机</td><td class="price">52000</td></tr>
+      <tr data-code="C001"><td>C001</td><td class="name">耗材 C</td><td>耗材</td><td class="price">120</td></tr>
+    </tbody>
+  </table>
+
+  <p id="expensive"></p>
+</body>
+</html>

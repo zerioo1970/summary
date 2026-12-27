@@ -1,0 +1,35 @@
+<!-- D:\webapi-study\ch01\restore.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 1 章 练习 2：恢复原价</title>
+</head>
+<body>
+  <h1 id="title">产品价格</h1>
+  <p id="price">探头 A：3800 元</p>
+  <button id="btn">涨价 10%</button>
+  <button id="reset">恢复原价</button>
+
+  <script>
+    // 原价单独存一份，恢复时才知道回到多少
+    const originalPrice = 3800;
+    let price = originalPrice;
+
+    const priceText = document.querySelector('#price');
+    const btn = document.querySelector('#btn');
+    const reset = document.querySelector('#reset');
+
+    btn.addEventListener('click', function () {
+      price = Math.round(price * 1.1);
+      priceText.textContent = '探头 A：' + price + ' 元';
+    });
+
+    reset.addEventListener('click', function () {
+      // 变量和页面文字要一起改：只改文字，下次涨价会从旧的 price 接着算
+      price = originalPrice;
+      priceText.textContent = '探头 A：' + price + ' 元';
+    });
+  </script>
+</body>
+</html>

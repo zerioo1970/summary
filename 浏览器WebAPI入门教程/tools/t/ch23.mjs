@@ -1,0 +1,12 @@
+import { launch, open, show, shot, sleep } from '../lib.mjs';
+import { execSync } from 'node:child_process';
+console.log(execSync('bash /projects/sandbox/.tools/t/ch23.sh').toString());
+const b = await launch();
+const p = await open(b, '/ch23/');
+const [req] = await Promise.all([p.waitForRequest('**/api/products'), p.click('a[href="/api/products"]')]);
+const resp = await req.response();
+show('request', [req.method(), req.url(), await req.allHeaders()]);
+show('response', [resp.status(), resp.statusText(), await resp.allHeaders()]);
+await sleep(300); await shot(p, 'ch23-01-浏览器打开接口');
+show('body text', (await p.textContent('body')).slice(0, 200));
+await b.close();

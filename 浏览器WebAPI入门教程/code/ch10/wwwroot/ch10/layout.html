@@ -1,0 +1,35 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch10\layout.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 10 章 布局计算</title>
+  <script type="module">
+    const tbody = document.querySelector('#rows');
+
+    // 往表格里加 2000 行，返回用了多少毫秒；readLayout 为 true 时，每加一行就读一次表格的高度
+    function addRows(readLayout) {
+      tbody.replaceChildren();
+      const start = performance.now();
+      for (let i = 0; i < 2000; i++) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.textContent = '第 ' + i + ' 行';
+        tr.append(td);
+        tbody.append(tr);
+        if (readLayout) {
+          // 读尺寸：浏览器必须先把刚才的修改排版好，才能回答高度是多少
+          tbody.offsetHeight;
+        }
+      }
+      return Math.round(performance.now() - start);
+    }
+
+    console.log('只 append：', addRows(false), '毫秒');
+    console.log('每次 append 后读高度：', addRows(true), '毫秒');
+  </script>
+</head>
+<body>
+  <table><tbody id="rows"></tbody></table>
+</body>
+</html>

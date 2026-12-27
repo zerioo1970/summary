@@ -1,0 +1,17 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch03\head.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 3 章 脚本放在 head 里</title>
+  <script>
+    // 浏览器读到这里就停下来运行脚本，此时下面的 h1 还没建出来
+    const title = document.querySelector('#title');
+    console.log('找到的元素：', title);
+    console.log('标题文字：', title.textContent);
+  </script>
+</head>
+<body>
+  <h1 id="title">产品价格</h1>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>点击图标时，事件在 DOM 树里走的路线</h3>
+<div class="row">
+ <div class="box gray" style="flex:1.2">
+  <div class="title">document</div>
+  <div class="box gray"><div class="title">div#card</div>
+   <div class="box gray"><div class="title">table → tbody → tr#row</div>
+    <div class="box gray"><div class="title">td#cell</div>
+     <div class="box blue"><div class="title">button#btn</div>
+      <div class="box orange"><div class="title">span#icon 编辑图标（被点的元素 = target）</div></div>
+     </div></div></div></div></div>
+ <div class="col" style="flex:1">
+  <div class="box purple"><div class="title">① 捕获阶段（往下）</div><div class="small">document → div → … → button<br>只有 capture: true 的监听在这时运行</div></div>
+  <div class="box orange"><div class="title">② 目标阶段</div><div class="small">到达 span#icon</div></div>
+  <div class="box blue"><div class="title">③ 冒泡阶段（往上）</div><div class="small">button → td → tr → table → div → document<br>addEventListener 默认在这时运行</div></div>
+ </div>
+</div>
+<div class="note">target 从头到尾都是 span#icon；currentTarget 是“现在运行的这个监听登记在谁身上”，每走一层就换一个。</div>
+</body></html>

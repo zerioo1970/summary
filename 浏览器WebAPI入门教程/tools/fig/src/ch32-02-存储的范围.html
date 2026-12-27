@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<h3>localStorage 和 sessionStorage 存在哪一份里（实测）</h3>
+<div class="row">
+ <div class="box blue" style="flex:1"><div class="title">来源 http://localhost:5080</div>
+  <div class="box green"><div class="title">localStorage（这个来源一份）</div><div class="small">pageSize=50、dark=true、visits=3<br>所有标签页共享；关掉浏览器也保留</div></div>
+  <div class="row" style="margin-top:8px">
+   <div class="box orange" style="flex:1"><div class="title">标签页 1</div><div class="small">sessionStorage<br>visits=2</div></div>
+   <div class="box orange" style="flex:1"><div class="title">标签页 2</div><div class="small">sessionStorage<br>visits=1</div></div></div>
+ </div>
+ <div class="box gray" style="flex:0.7"><div class="title">来源 http://localhost:5081</div><div class="small">完全独立的另一份：<br>看不到 5080 存的任何东西<br>（实测每页 10 条、打开过 1 次）</div></div>
+</div>
+</body></html>

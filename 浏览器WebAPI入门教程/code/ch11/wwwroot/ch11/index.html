@@ -1,0 +1,47 @@
+<!-- D:\webapi-study\WebApiStudy\wwwroot\ch11\index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>第 11 章 在元素之间查找</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <h1>审批顺序</h1>
+
+  <table>
+    <thead>
+      <tr><th>审批人</th><th>部门</th><th>操作</th></tr>
+    </thead>
+    <tbody id="rows">
+      <tr>
+        <td class="name">张经理</td>
+        <td>销售部</td>
+        <td>
+          <button class="up"><span class="icon">↑</span> 上移</button>
+          <button class="down"><span class="icon">↓</span> 下移</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">李总监</td>
+        <td>财务部</td>
+        <td>
+          <button class="up"><span class="icon">↑</span> 上移</button>
+          <button class="down"><span class="icon">↓</span> 下移</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">王总</td>
+        <td>总经办</td>
+        <td>
+          <button class="up"><span class="icon">↑</span> 上移</button>
+          <button class="down"><span class="icon">↓</span> 下移</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p id="order"></p>
+</body>
+</html>

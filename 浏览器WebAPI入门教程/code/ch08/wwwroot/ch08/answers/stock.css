@@ -1,0 +1,4 @@
+/* D:\webapi-study\WebApiStudy\wwwroot\ch08\answers\stock.css */
+th, td { border: 1px solid #ccc; padding: 4px 10px; }
+.low { background: #fff3cd; }
+.empty { background: #f8d7da; }
