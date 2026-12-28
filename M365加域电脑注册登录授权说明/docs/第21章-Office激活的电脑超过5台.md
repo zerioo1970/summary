@@ -110,4 +110,4 @@ E3 每人最多可以在 5 台电脑上登录使用桌面版 Office。换过几�
 
 ## 下一章
 
-[附录A　dsregcmd /status 字段速查](附录A-dsregcmdstatus字段速查.md)：把 dsregcmd 的各段字段集中列成一张表。
+[第22章　用本机账户登录 Windows 时 Office 激活不了](第22章-用本机账户登录Windows时Office激活不了.md)：同一台电脑换成本机账户登录后，为什么激活不了。

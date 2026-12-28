@@ -33,6 +33,7 @@ Office 已经装好，账号也能登录，但 Word、Excel 提示找不到许�
 | 激活地址连不上 | 第 4 章测试 `officeclient.microsoft.com`、`activation.sls.microsoft.com` 不通 | IT |
 | 已激活的电脑超过 5 台 | 门户「应用和设备」里已有 5 台电脑 | 员工（第 21 章） |
 | 电脑上残留了旧的激活信息 | 换过账号、从别的版本升级过 | IT |
+| 用本机账户登录 Windows，被公司策略拦截 | `whoami` 显示 `电脑名\账户名`；登录报 AADSTS53000、53001、53003 | 员工改用域账号登录（第 22 章） |
 
 `dsregcmd /status` 里 `AzureAdPrt : YES` 只说明「你是谁」已经确认，**不能**说明有许可证（第 3 章 3.4 节）。
 

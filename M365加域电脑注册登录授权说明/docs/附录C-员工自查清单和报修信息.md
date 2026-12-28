@@ -14,6 +14,7 @@
 
 | 序号 | 检查什么 | 怎么查 | 看到什么算通过 | 不通过看 |
 |---|---|---|---|---|
+| 0 | 用域账号登录了 Windows | 命令提示符运行 `whoami` | 显示 `sample\zhangsan`，不是 `电脑名\账户名` | 第 22 章 |
 | 1 | 能登录门户 | Edge 打开 `https://portal.partner.microsoftonline.cn` | 进入门户，右上角是自己的名字 | 第 5 章 |
 | 2 | 电脑已混合加入 | 普通命令提示符 `dsregcmd /status` | `AzureAdJoined : YES`、`DomainJoined : YES` | 第 14 章 |
 | 3 | 没有双重状态 | 同上，User State 段 | `WorkplaceJoined : NO` | 第 11 章 |
@@ -40,6 +41,7 @@
 | `TenantName` 不是公司名，地址是 `.com` | 第 19 章 |
 | Office 原来正常，突然只能查看不能编辑 | 第 20 章 |
 | 提示已在最大数量的设备上登录 Office | 第 21 章 |
+| 用本机账户登录 Windows 时 Office 激活不了，报 AADSTS53000、53001、53003 | 第 22 章 |
 | 应用弹出「允许我的组织管理我的设备」 | 第 8 章 8.5 节：选「否，仅登录此应用」 |
 | 改密码后各应用要求重新登录 | 第 5 章、第 7 章常见问题 |
 | Test-NetConnection 显示 False | 第 4 章 |
