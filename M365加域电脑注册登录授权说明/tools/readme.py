@@ -24,6 +24,7 @@ rows = {
     '一　整体原理和过程': [f'第{i:02d}章' for i in range(1, 5)],
     '二　每一步的原理和操作': [f'第{i:02d}章' for i in range(5, 11)],
     '三　常见问题和解决办法': [f'第{i:02d}章' for i in range(11, 23)],
+    '四　补充操作': ['第23章'],
     '附录': ['附录' + c for c in 'ABCDEF'],
 }
 for name, keys in rows.items():

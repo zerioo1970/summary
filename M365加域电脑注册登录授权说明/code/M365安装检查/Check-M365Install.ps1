@@ -27,6 +27,9 @@
 .PARAMETER NoNetwork
   跳过网络检查。
 
+.PARAMETER OfflineInstall
+  准备用 Office 部署工具离线安装（说明文档第 23 章）：Office 下载地址和门户连不上只给警告；登录和激活地址仍然必须能连上。
+
 .PARAMETER DsregFile
   只分析保存好的 dsregcmd /status 输出文件（IT 分析员工发来的 dsreg.txt 时用），不检查本机的其他项目。
 
@@ -42,6 +45,7 @@ param(
     [string]$ClientId,
     [string]$TenantId,
     [switch]$NoNetwork,
+    [switch]$OfflineInstall,
     [string]$DsregFile,
     [string]$ReportPath
 )
@@ -53,7 +57,7 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.2'
+$ScriptVersion = '1.3'
 $IsWin = [Environment]::OSVersion.Platform -eq 'Win32NT'
 $Chapter = '（详见说明文档{0}）'
 $FileOnly = [bool]$DsregFile
@@ -463,11 +467,11 @@ function Test-Network {
     if ($NoNetwork) { Add-Result '网络' '跳过' '按要求跳过了网络检查'; return }
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     $targets = @(
-        @{ Url = 'https://officecdn.microsoft.com';                          Use = '下载 Office 安装文件'; Must = $true },
+        @{ Url = 'https://officecdn.microsoft.com';                          Use = '下载 Office 安装文件'; Must = (-not $OfflineInstall) },
         @{ Url = 'https://officeclient.microsoft.com';                       Use = 'Office 配置和激活';     Must = $true },
         @{ Url = 'https://activation.sls.microsoft.com';                     Use = '激活';                 Must = $true },
         @{ Url = 'https://login.partner.microsoftonline.cn';                 Use = '世纪互联版登录';       Must = $true },
-        @{ Url = 'https://portal.partner.microsoftonline.cn';                Use = '门户（下载安装程序）'; Must = $true },
+        @{ Url = 'https://portal.partner.microsoftonline.cn';                Use = '门户（下载安装程序）'; Must = (-not $OfflineInstall) },
         @{ Url = 'https://odc.officeapps.live.com';                          Use = 'Office 客户端服务';     Must = $false },
         @{ Url = 'http://crl.microsoft.com';                                 Use = '证书吊销列表';         Must = $false },
         @{ Url = 'https://enterpriseregistration.windows.net';               Use = '设备注册发现';         Must = $false },
@@ -491,7 +495,7 @@ function Test-Network {
         } else {
             $lvl = if ($t.Must -or $r.Info -like 'HTTP 407*') { '不通过' } else { '警告' }
             Add-Result $name $lvl ('{0}，连不上：{1}' -f $t.Use, $r.Info) `
-                -Reason $(if ($r.Info -like 'HTTP 407*') { '公司代理要求身份验证，Office 和系统账户可能过不了代理，下载、激活或设备注册会失败。' } elseif ($t.Must) { '这个地址连不上，Office 会下载失败或激活失败。' } else { '这个地址连不上，Office 部分功能或混合加入可能失败。' }) `
+                -Reason $(if ($r.Info -like 'HTTP 407*') { '公司代理要求身份验证，Office 和系统账户可能过不了代理，下载、激活或设备注册会失败。' } elseif ($OfflineInstall -and ($t.Url -match 'officecdn|portal\.partner')) { '这个地址连不上。离线安装不需要它，但装好后 Office 自动更新会失败，除非 IT 配置了从共享盘更新（第 23 章 23.6 节）。' } elseif ($t.Must) { '这个地址连不上，Office 会下载失败或激活失败。' } else { '这个地址连不上，Office 部分功能或混合加入可能失败。' }) `
                 -Fix @('确认电脑能上网；在公司外面时先连 VPN。',
                        '把检查报告发给 IT，请 IT 在防火墙和代理上放行这个地址（地址清单见说明文档附录 B）。') `
                 -Ref ($Chapter -f '第 4 章')
@@ -590,7 +594,7 @@ function Write-Report {
         '  Microsoft 365 企业应用版（Office）安装前检查　世纪互联版 E3',
         '====================================================================',
         ('  时间：{0}　电脑：{1}　账户：{2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $pc, $user),
-        ('  准备安装：{0} 位　脚本版本：{1}' -f (Get-BitText $Bitness), $ScriptVersion)
+        ('  准备安装：{0} 位{1}　脚本版本：{2}' -f (Get-BitText $Bitness), $(if ($OfflineInstall) { '（离线安装）' } else { '' }), $ScriptVersion)
     )
     if ($FileOnly) { $head += ('  只分析了文件 {0}；Windows、磁盘、已装 Office、网络等本机项目没有检查' -f $DsregFile) }
     $head += ''

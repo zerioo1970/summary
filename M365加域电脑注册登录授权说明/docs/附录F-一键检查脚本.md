@@ -16,7 +16,7 @@
 | 4 | 已安装的 Office：消费者版（家庭版、个人版等）、2019/2021/2024 批量版、MSI 版（2010/2013/2016）、商店版、32/64 位冲突 | 有冲突装不上；消费者版用工作账号激活不了 | 第 9、15 章 |
 | 5 | 用域账号还是本机账户登录 Windows | 本机账户下 Office 激活不了 | 第 22 章 |
 | 6 | `dsregcmd /status`：混合加入、双重状态、租户、PRT | 能装，但不能自动登录和激活 | 第 11、13、14、19 章 |
-| 7 | 网络：Office 下载和激活地址、世纪互联版登录和门户、设备注册 | 下载或激活失败 | 第 4 章 |
+| 7 | 网络：Office 下载和激活地址、世纪互联版登录和门户、设备注册 | 下载或激活失败（离线安装时见 F.8 节） | 第 4、23 章 |
 | 8 | 许可证（可选，要加参数） | 装上也激活不了 | 第 9、15 章 |
 
 结论有下面几种：
@@ -100,6 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -CheckLicense -
 | `-CheckLicense -ClientId <应用ID> -TenantId <租户ID>` | 自动查询自己账号的许可证：弹出世纪互联版登录窗口，查「Microsoft 365 企业应用版」是否已分配并启用。世纪互联版不能用微软全球注册的 Graph PowerShell 应用，`<应用ID>`、`<租户ID>` 要向 IT 要（IT 按附录 D 的 D.1 节注册应用，并给这个应用授予 `User.Read` 委托权限的管理员同意）。电脑上还要有 `Microsoft.Graph.Authentication` 模块 |
 | `-Bitness x86` | 准备装 32 位 Office 时用（默认按 64 位检查） |
 | `-NoNetwork` | 跳过网络检查 |
+| `-OfflineInstall` | 准备用 Office 部署工具离线安装时用（F.8 节、第 23 章） |
 | `-DsregFile 路径` | IT 用：只分析员工发来的 `dsreg.txt`，不检查 IT 自己电脑的 Windows、磁盘、已装 Office、网络（报告抬头会注明）。这种方式判断不了员工是不是用本机账户登录的，给出 `dsregcmd /leave` 建议前要先确认（第 22 章） |
 | `-ReportPath 路径` | 报告保存到指定位置 |
 
@@ -153,6 +154,22 @@ Install-Module Microsoft.Graph.Authentication -Scope AllUsers
 - 编写和测试环境：PowerShell 7.7.1（Linux）。用 `-DsregFile` 输入多种 dsregcmd 输出（正常、双重状态 + PRT 失败、国际版租户、非加域电脑只添加了工作帐户、UTF-16 编码文件），验证了判断和报告；网络检查实际连接了 9 个地址。
 - 用 PSScriptAnalyzer 按 Windows PowerShell 5.1（Windows 10/11 自带的版本）检查了语法、命令和 .NET 类型的兼容性，没有问题。
 - **没有在真实的 Windows 电脑上运行过**：Windows 版本、管理员组、已装 Office（注册表、商店版）、本机账户判断、`dsregcmd`、`-CheckLicense` 登录这几部分，要在你们的电脑上实际跑一次确认。网络结果也要在公司网络（含代理）里实测。建议 IT 先在下面几种电脑上各跑一次：正常的加域电脑、本机账户登录的电脑、预装家庭版 Office 的新电脑、装有 MSI 版 Office 2016 的旧电脑。
+
+## F.8 离线安装前的检查
+
+用 Office 部署工具离线安装（第 23 章）时，加 `-OfflineInstall` 参数运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -OfflineInstall
+```
+
+| 检查项 | 加了 `-OfflineInstall` 后 |
+|---|---|
+| `officecdn.microsoft.com`（下载安装文件）、`portal.partner.microsoftonline.cn`（门户） | 连不上只给**警告**：离线安装不需要它们，但装好后 Office 自动更新会失败，除非 IT 配置了从共享盘更新 |
+| `login.partner.microsoftonline.cn`（登录）、`officeclient.microsoft.com`、`activation.sls.microsoft.com`（激活） | 和平时一样，连不上就**不通过**：装好后第一次激活必须能连上 |
+| 已安装的 Office、本机账户、dsregcmd、管理员权限等其他项目 | 和平时一样 |
+
+脚本**不检查** Intune 是否同步、Intune 推送的 Office 是否装好，这两件事按第 23 章 23.2、23.3 节在「设置」和 Intune 管理中心里看。报告抬头的「准备安装」一行会写「（离线安装）」。
 
 ## 参考资料
 

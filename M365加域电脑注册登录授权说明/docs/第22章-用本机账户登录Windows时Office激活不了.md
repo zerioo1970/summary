@@ -194,4 +194,4 @@ graph TB
 
 ## 下一章
 
-[附录A　dsregcmd /status 字段速查](附录A-dsregcmdstatus字段速查.md)：把 dsregcmd 的各段字段集中列成一张表。
+[第23章　离线安装 Office 和确认 Intune 推送状态](第23章-离线安装Office和确认Intune推送状态.md)：Intune 是否同步完成怎样确认，以及怎样离线安装 Office。

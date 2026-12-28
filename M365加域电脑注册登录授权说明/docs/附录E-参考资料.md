@@ -8,7 +8,7 @@
 
 | 文档 | 用在 |
 |---|---|
-| [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet) | 第 4、9、15 章，附录 B、F |
+| [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet) | 第 4、9、15、23 章，附录 B、F |
 | [为由世纪互联运营的 Office 365 设置您的组织](https://support.microsoft.com/zh-cn/office/o365-gallatin-adm/set-up-your-organization-for-office-365-operated-by-21vianet) | 第 18 章 |
 | [由世纪互联运营的 Microsoft 365 - Service Descriptions](https://learn.microsoft.com/zh-cn/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-operated-by-21vianet) | 第 1、3、9、16、20、21、22 章 |
 
@@ -43,11 +43,12 @@
 
 | 文档 | 用在 |
 |---|---|
-| [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps) | 第 2、9、15、16、20、21 章，附录 F |
+| [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps) | 第 2、9、15、16、20、21、23 章，附录 F |
 | [Microsoft 365 应用版的共享计算机激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-shared-computer-activation) | 第 9、21、22 章 |
 | [Microsoft Edge 标识支持和配置](https://learn.microsoft.com/zh-cn/deployedge/microsoft-edge-security-identity) | 第 8、12 章 |
 | [Microsoft Entra 身份验证和授权错误代码](https://learn.microsoft.com/zh-cn/entra/identity-platform/reference-error-codes) | 第 22 章，附录 A |
-| [Office 部署工具支持的即点即用产品 ID](https://learn.microsoft.com/zh-cn/troubleshoot/microsoft-365-apps/office-suite-issues/product-ids-supported-office-deployment-click-to-run) | 附录 F |
+| [Office 部署工具支持的即点即用产品 ID](https://learn.microsoft.com/zh-cn/troubleshoot/microsoft-365-apps/office-suite-issues/product-ids-supported-office-deployment-click-to-run) | 第 23 章，附录 F |
+| [Overview of the Office Deployment Tool](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-office-deployment-tool) | 第 23 章 |
 | [排查使用条件访问时的登录问题](https://docs.azure.cn/zh-cn/entra/identity/conditional-access/troubleshoot-conditional-access) | 第 17、22 章 |
 | [重置Microsoft 365 企业应用版的激活状态](https://learn.microsoft.com/zh-cn/office/troubleshoot/activation/reset-office-365-proplus-activation-state) | 第 15、17 章 |
 
@@ -55,9 +56,9 @@
 
 | 文档 | 用在 |
 |---|---|
-| [使用组策略自动注册 Windows 设备](https://learn.microsoft.com/zh-cn/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy) | 第 2、10 章 |
+| [使用组策略自动注册 Windows 设备](https://learn.microsoft.com/zh-cn/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy) | 第 2、10、23 章 |
 | [用于中国部署的网络终结点](https://learn.microsoft.com/zh-cn/intune/fundamentals/endpoints-china) | 第 4、10 章，附录 B |
-| [由世纪互联运营的 Intune](https://learn.microsoft.com/zh-cn/intune/intune-service/fundamentals/china) | 第 10 章 |
+| [由世纪互联运营的 Intune](https://learn.microsoft.com/zh-cn/intune/intune-service/fundamentals/china) | 第 10、23 章 |
 
 ## E.6 Microsoft Graph PowerShell
 

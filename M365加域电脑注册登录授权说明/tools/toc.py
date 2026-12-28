@@ -4,7 +4,7 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, 'docs')
 PARTS = [('第一部分　整体原理和过程', range(1, 5)), ('第二部分　每一步的原理和操作', range(5, 11)),
-         ('第三部分　常见问题和解决办法', range(11, 23))]
+         ('第三部分　常见问题和解决办法', range(11, 23)), ('第四部分　补充操作', range(23, 24))]
 files = sorted(f for f in os.listdir(DOCS) if f.endswith('.md'))
 def section(fn):
     t = open(os.path.join(DOCS, fn), encoding='utf-8').read()

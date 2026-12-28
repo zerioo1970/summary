@@ -1,0 +1,299 @@
+# 第23章　离线安装 Office 和确认 Intune 推送状态
+
+> 所属部分：第四部分　补充操作 ｜ 预计阅读：30 分钟 ｜ 适合：员工、IT 管理员
+
+## 这一章解决什么问题
+
+有两种常见需求，这一章分别讲清楚：
+
+- 域账号登录以后，怎样确认电脑已经和 Intune 同步完成，Intune 推送的 Office 装好了没有。
+- 电脑所在的网络下载慢、不能直接从微软下载安装包时，怎样先把安装文件下载好，再在电脑上**离线安装** Microsoft 365 企业应用版，装好后怎样确认激活。
+
+读完你会知道：这两件事是独立的，「Intune 已同步」不代表「可以离线安装」；离线安装只是安装过程不用联网，**激活仍然要联网**。
+
+## 开始之前
+
+- 先读第 9 章（许可证、安装前 5 项检查）和第 10 章（Intune 注册）。
+- 用**域账号**登录 Windows（第 22 章），`dsregcmd /status` 里 `AzureAdJoined : YES`、`AzureAdPrt : YES`。
+- 离线安装由 IT 操作，需要本机管理员权限，还需要一台能访问 `officecdn.microsoft.com` 的电脑用来下载安装文件。
+- 公司没有用 Intune 时，跳过 23.2、23.3 节。
+
+## 23.1 先分清三件事
+
+```mermaid
+graph TB
+  A["Intune 已同步<br/>电脑领到了公司的策略和应用"]
+  B["Office 已安装<br/>可以在线装，也可以离线装"]
+  C["Office 已激活<br/>要能联网连上登录和激活地址"]
+  A -.->|推送 Office 时才相关| B
+  B -->|装好后第一次打开| C
+```
+
+| 事情 | 需要什么 | 不需要什么 |
+|---|---|---|
+| Intune 同步 | 电脑已注册 Intune，能连上 `*.manage.microsoftonline.cn` | 和 Office 能不能离线装无关 |
+| 离线安装 Office | 事先下载好的安装文件、本机管理员权限、本机条件满足（第 9 章 9.3 节第 ④ 项） | 安装过程不连 Office 下载服务器，也不需要 Intune |
+| 激活 Office | 账号有「Microsoft 365 企业应用版」许可证；电脑能连上世纪互联版登录地址和激活地址；之后至少每 30 天联网一次 | 不需要 Intune |
+
+微软官方说明：Microsoft 365 企业应用版要靠联网激活，**完全不能上网的电脑用不了**。这类电脑见第 20 章常见问题。
+
+![三件事的关系](images/ch23-01-三件事.png)
+
+*原理示意图*
+
+## 23.2 确认 Intune 已同步完成
+
+### 第 1 步：员工在「设置」里确认（谁来做：员工）
+
+1. 「开始」→「设置」→「帐户」→「访问工作或学校帐户」。
+2. 点开「已连接到 SAMPLE AD 域」那一项 →「信息」。
+3. 点「同步」，等它转完。
+
+**看到什么算做对**：页面显示「由 示例科技 管理」，「上次尝试同步时间」是刚才的时间，状态是成功（文字以实际显示为准，见第 10 章 10.4 节的图）。没有「信息」按钮，说明电脑还没注册 Intune，按第 10 章常见问题处理。
+
+### 第 2 步：IT 在 Intune 管理中心确认（谁来做：IT 管理员）
+
+1. 打开 `https://intune.microsoftonline.cn`，进入「设备」→「所有设备」，搜索 `ZHANGSAN-PC`。
+2. 点开这台设备，看「概述」。
+
+![Intune 管理中心里的设备概述](images/ch23-02-Intune设备概述.png)
+
+*示意图，与真实界面可能有细节差异*
+
+**看到什么算做对**：
+
+| 项目 | 应该是 |
+|---|---|
+| 「上次签入时间」 | 刚才员工点「同步」的时间附近 |
+| 「主要用户」 | 张三 |
+| 「合规性」 | 「合规」（公司配置了合规策略时） |
+| 「Microsoft Entra ID 中的联接类型」 | 已加入 Microsoft Entra 混合（不是「已注册」，否则见第 11 章） |
+
+菜单名和字段名以 Intune 管理中心实际显示为准。
+
+## 23.3 确认 Intune 推送的 Office 装好了没有
+
+公司用 Intune 推送 Office 时，按下面的方法确认。具体用哪种应用类型（Microsoft 365 应用、或把 Office 部署工具打包成 Win32 应用），以 IT 的部署方式为准；世纪互联版 Intune 支持哪些应用类型，以 Intune 管理中心实际能选的为准。
+
+### 第 1 步：员工看开始菜单和 Word（谁来做：员工）
+
+1. 开始菜单里搜索 Word，能找到并打开。
+2. Word →「文件」→「帐户」。
+
+**看到什么算做对**：「产品信息」显示「订阅产品」「Microsoft 365 企业应用版」「属于: zhangsan@sample.com.cn」（第 9 章 9.7 节）。
+
+还没出现时，打开公司门户（如果 IT 部署了），在「已安装的应用」或「应用」里看 Office 的状态；显示「正在安装」就等它完成。
+
+### 第 2 步：IT 看应用安装状态（谁来做：IT 管理员）
+
+1. Intune 管理中心 →「应用」→「Windows」→ 点开部署 Office 的那个应用。
+2. 看「设备安装状态」或「用户安装状态」，搜索 `ZHANGSAN-PC`。
+
+**看到什么算做对**：状态是「已安装」。显示「失败」时，点开看错误码；显示「挂起」时，请员工再点一次第 23.2 节的「同步」。
+
+用 Win32 应用方式推送时，员工电脑上的详细日志在 `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension.log`，IT 排查时可以看。
+
+## 23.4 离线安装：用 Office 部署工具下载安装文件
+
+离线安装用微软的 **Office 部署工具**（Office Deployment Tool，ODT）。它是一个命令行工具，只有两个文件：`setup.exe` 和配置文件 `configuration.xml`。分两步：先在能上网的电脑上**下载**（download 模式），再在目标电脑上**安装**（configure 模式）。
+
+![离线安装的两个步骤](images/ch23-03-离线安装两步.png)
+
+*原理示意图*
+
+### 第 1 步：下载 Office 部署工具（谁来做：IT 管理员）
+
+1. 从微软下载中心下载 Office 部署工具（下载地址见本章参考资料《Overview of the Office Deployment Tool》里的链接）。
+2. 运行下载的文件，解压到一个文件夹，例如 `D:\ODT`。
+
+**看到什么算做对**：`D:\ODT` 里有 `setup.exe` 和几个示例配置文件。
+
+### 第 2 步：写下载用的配置文件（谁来做：IT 管理员）
+
+在 `D:\ODT` 里新建文本文件 `download.xml`，内容如下（64 位、简体中文，安装文件下载到共享盘 `\\FS01\Office365`）：
+
+```xml
+<Configuration>
+  <Add SourcePath="\\FS01\Office365" OfficeClientEdition="64" Channel="MonthlyEnterprise">
+    <Product ID="O365ProPlusRetail">
+      <Language ID="zh-cn" />
+    </Product>
+  </Add>
+</Configuration>
+```
+
+| 项目 | 含义 |
+|---|---|
+| `SourcePath` | 安装文件下载到哪里。可以是共享盘，也可以是本地文件夹（例如 `D:\Office365`），以后拷到 U 盘带走 |
+| `OfficeClientEdition` | `64` 或 `32`，要和公司规定的位数一致（第 9 章常见问题） |
+| `Channel` | 更新通道。`MonthlyEnterprise`（每月企业通道）或 `Current`（当前通道），按公司规定选；下载和安装要用同一个通道 |
+| `O365ProPlusRetail` | Microsoft 365 企业应用版的产品 ID，E3 用这个 |
+| `zh-cn` | 简体中文 |
+
+世纪互联版不需要在配置文件里做特别设置：安装文件来自微软的 Office 内容分发网络 `officecdn.microsoft.com`，它在世纪互联版的官方地址清单里（附录 B）；装好后登录和激活走的是世纪互联版的地址。
+
+也可以用微软的 Office 自定义工具（Office Customization Tool，`config.office.com`）在网页上生成配置文件。它是全球服务，世纪互联版租户能不能登录使用以实际为准；用不了时，像上面这样手写即可。
+
+### 第 3 步：在能上网的电脑上下载（谁来做：IT 管理员）
+
+用管理员命令提示符运行：
+
+```text
+C:\Windows\system32> cd /d D:\ODT
+D:\ODT> setup.exe /download download.xml
+```
+
+下载量有几 GB，视网络要几分钟到几十分钟，窗口里没有进度显示，运行结束后回到提示符。
+
+**看到什么算做对**：`\\FS01\Office365` 下出现 `Office` 文件夹，里面有 `Data` 子文件夹和一个版本号命名的文件夹（例如 `16.0.xxxxx.xxxxx`）。出问题时，看 `%temp%` 里以电脑名开头的 `.log` 日志。
+
+## 23.5 离线安装：在员工电脑上安装
+
+### 第 1 步：确认安装前条件（谁来做：员工 / IT 管理员）
+
+1. 按第 9 章 9.3 节确认：账号有许可证（①）、本机条件满足（④）、用域账号登录并且 PRT 正常（⑤）。
+2. 可以运行一键检查脚本，加 `-OfflineInstall` 参数（附录 F 的 F.8 节）：这时 Office 下载地址和门户连不上只给警告，**登录地址和激活地址**仍然必须能连上，否则装好也激活不了。
+
+**看到什么算做对**：许可证、本机条件、账号状态都通过；`login.partner.microsoftonline.cn`、`officeclient.microsoft.com`、`activation.sls.microsoft.com` 能连上。
+
+### 第 2 步：写安装用的配置文件（谁来做：IT 管理员）
+
+在 `D:\ODT`（或共享盘上 `setup.exe` 所在的文件夹）新建 `install.xml`：
+
+```xml
+<Configuration>
+  <Add SourcePath="\\FS01\Office365" OfficeClientEdition="64" Channel="MonthlyEnterprise">
+    <Product ID="O365ProPlusRetail">
+      <Language ID="zh-cn" />
+    </Product>
+  </Add>
+  <RemoveMSI />
+  <Display Level="Full" AcceptEULA="TRUE" />
+</Configuration>
+```
+
+| 项目 | 含义 |
+|---|---|
+| `SourcePath` | 指向第 4 节下载好的文件夹，**位数和通道要和下载时一致** |
+| `<RemoveMSI />` | 安装前自动卸载电脑上的 MSI 版 Office 2010/2013/2016（第 9 章 9.3 节） |
+| `Display Level="Full"` | 显示安装界面；改成 `None` 就是静默安装 |
+| `AcceptEULA="TRUE"` | 自动接受许可条款 |
+
+电脑上装着消费者版（家庭版、个人版等）或 2019/2021/2024 批量版时，`RemoveMSI` 不会卸载它们，要先在「设置」→「应用」→「安装的应用」里手动卸载（第 9 章 9.3 节）。
+
+### 第 3 步：运行安装（谁来做：IT 管理员）
+
+在员工电脑上用管理员命令提示符运行。安装文件在共享盘上时，`setup.exe` 和配置文件都要写完整的网络路径：
+
+```text
+C:\Windows\system32> \\FS01\ODT\setup.exe /configure \\FS01\ODT\install.xml
+```
+
+安装文件在 U 盘或本地文件夹时，先进入那个文件夹再运行：
+
+```text
+C:\Windows\system32> cd /d E:\ODT
+E:\ODT> setup.exe /configure install.xml
+```
+
+**看到什么算做对**：出现 Office 安装界面，装完后命令提示符显示 `Products configured successfully.`（官方文档写的结果），开始菜单里出现 Word、Excel、PowerPoint、Outlook。
+
+![离线安装完成](images/ch23-04-安装完成.png)
+
+*示意图，与真实界面可能有细节差异*
+
+### 第 4 步：确认装的是企业应用版（谁来做：员工）
+
+可以用命令确认（普通命令提示符）：
+
+```text
+C:\Users\zhangsan> reg query HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration /v ProductReleaseIds
+```
+
+**看到什么算做对**：输出里 `ProductReleaseIds` 的值是 `O365ProPlusRetail`。
+
+## 23.6 装好后第一次激活
+
+### 第 1 步：联网后打开 Word（谁来做：员工）
+
+1. 确认电脑联网（在公司外面时先连 VPN），能打开 `https://portal.partner.microsoftonline.cn`。
+2. 打开 Word。用域账号登录 Windows 且 PRT 正常时，Word 会自动登录工作账号并激活；弹出登录框时，输入 `zhangsan@sample.com.cn` 登录。弹出「保持登录到你的所有应用」时选「否，仅登录此应用」（第 8 章 8.5 节）。
+
+### 第 2 步：确认激活（谁来做：员工）
+
+Word →「文件」→「帐户」。
+
+**看到什么算做对**：「产品信息」显示「订阅产品」「Microsoft 365 企业应用版」「属于: zhangsan@sample.com.cn」；顶部没有「需要激活」之类的提示。显示需要激活时，按第 15 章处理。
+
+### 第 3 步：以后保持联网复查（谁来做：员工）
+
+激活后，电脑至少每 30 天要联网一次，否则 Office 进入功能受限模式（第 20 章）。离线安装的 Office 默认从微软的内容分发网络自动更新；公司要让它从共享盘更新时，IT 在 `install.xml` 里加 `<Updates Enabled="TRUE" UpdatePath="\\FS01\Office365" />`，并定期重新下载新版本到这个文件夹。
+
+## ⚠ 常见问题
+
+### 运行 setup.exe /configure 报错，或者一闪就结束了
+
+**现象**：运行后马上回到提示符，没有出现安装界面；或者弹出错误。
+
+**原因**：常见的有：没用管理员命令提示符；配置文件里 `SourcePath` 写错或员工电脑访问不了共享盘；`OfficeClientEdition`、`Channel` 和下载时不一致；配置文件里有中文引号等格式错误；电脑上有冲突的 Office（位数不同、消费者版、批量版）。
+
+**处理步骤**：
+
+1. 确认用的是管理员命令提示符（提示符是 `C:\Windows\system32>`）。
+2. 在员工电脑上打开文件资源管理器，地址栏输入 `\\FS01\Office365`，确认能打开并看到 `Office` 文件夹。
+3. 用记事本打开 `install.xml`，确认引号是英文的 `"`，位数和通道和 `download.xml` 一致。
+4. 打开 `%temp%`，找最新的以电脑名开头的 `.log` 文件，搜索 `error` 查看原因。
+5. 先运行一键检查脚本（附录 F），处理「已安装的 Office」一项里的冲突。
+
+**怎样算处理好**：重新运行后显示 `Products configured successfully.`。
+
+**怎样预防**：下载和安装用同一套位数、通道设置；IT 先在一台测试电脑上跑通再批量使用。
+
+### 离线装好了，打开 Word 一直提示需要激活
+
+**现象**：安装顺利，打开 Word 提示需要登录或激活，登录后仍然不行。
+
+**原因**：激活要联网：电脑连不上登录地址或激活地址；或者账号没有许可证、登录的是个人账号、用本机账户登录了 Windows。
+
+**处理步骤**：
+
+1. 按第 4 章 4.3 节测试 `login.partner.microsoftonline.cn`、`officeclient.microsoft.com`、`activation.sls.microsoft.com`。
+2. 用 `whoami` 确认是域账号登录（第 22 章）。
+3. 按第 15 章检查 Word 里的账号和许可证。
+
+**怎样算处理好**：Word 显示订阅产品，属于工作账号。
+
+**怎样预防**：离线安装前就按 23.5 节第 1 步确认激活地址能连上。
+
+### Intune 显示已同步，但 Office 一直没有推送下来
+
+**现象**：「信息」页同步成功，等了很久开始菜单里还是没有 Word。
+
+**原因**：Office 应用没有分配给这台电脑或这个用户所在的组；分配方式是「可用」（要员工在公司门户里自己点安装），不是「必需」；或者安装失败了。
+
+**处理步骤**：
+
+1. 员工打开公司门户（如果有），看 Office 是否在「应用」里等待你点「安装」。
+2. IT 按 23.3 节第 2 步看这台设备的安装状态和错误码，确认分配的组包含张三或 `ZHANGSAN-PC`。
+3. 推送一直失败、又急着用时，可以改用 23.4、23.5 节的离线安装。
+
+**怎样算处理好**：Office 装好并激活。
+
+**怎样预防**：IT 把需要 Office 的员工或电脑都加到「必需」分配的组里。
+
+## 📌 一句话总结
+
+Intune 是否同步看「设置」里的「信息」页和 Intune 管理中心的上次签入时间；离线安装用 Office 部署工具先下载、再用同样的位数和通道安装，但激活仍要联网连上世纪互联版登录地址和激活地址。
+
+## 参考资料
+
+- [Overview of the Office Deployment Tool](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-office-deployment-tool)（2026-12 查阅）
+- [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps)（2026-12 查阅）
+- [Office 部署工具支持的即点即用产品 ID](https://learn.microsoft.com/zh-cn/troubleshoot/microsoft-365-apps/office-suite-issues/product-ids-supported-office-deployment-click-to-run)（2026-12 查阅）
+- [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
+- [使用组策略自动注册 Windows 设备](https://learn.microsoft.com/zh-cn/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy)（2026-12 查阅）
+- [由世纪互联运营的 Intune](https://learn.microsoft.com/zh-cn/intune/intune-service/fundamentals/china)（2026-12 查阅）
+
+## 下一章
+
+[附录A　dsregcmd /status 字段速查](附录A-dsregcmdstatus字段速查.md)：把 dsregcmd 的各段字段集中列成一张表。

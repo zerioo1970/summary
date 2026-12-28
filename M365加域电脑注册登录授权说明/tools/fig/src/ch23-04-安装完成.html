@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="cmd"><div class="cbar">管理员: 命令提示符<span class="ctl">— □ ×</span></div>
+<pre>C:\Windows\system32&gt; \\FS01\ODT\setup.exe /configure \\FS01\ODT\install.xml
+<span class="g hl2">Products configured successfully.</span>
+
+C:\Windows\system32&gt; reg query HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration /v ProductReleaseIds
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Office\ClickToRun\Configuration
+    ProductReleaseIds    REG_SZ    <span class="hl2">O365ProPlusRetail</span>
+
+C:\Windows\system32&gt; </pre></div>
+<div class="legend" style="width:900px">安装界面结束后显示 Products configured successfully.；ProductReleaseIds 是 O365ProPlusRetail，说明装的是企业应用版。接下来联网打开 Word 激活。</div></div></body></html>
