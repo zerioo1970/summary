@@ -18,9 +18,9 @@
 | 1 | 能登录门户 | Edge 打开 `https://portal.partner.microsoftonline.cn` | 进入门户，右上角是自己的名字 | 第 5 章 |
 | 2 | 电脑已混合加入 | 普通命令提示符 `dsregcmd /status` | `AzureAdJoined : YES`、`DomainJoined : YES` | 第 14 章 |
 | 3 | 没有双重状态 | 同上，User State 段 | `WorkplaceJoined : NO` | 第 11 章 |
-| 4 | 租户正确 | 同上，Tenant Details 段 | `TenantName` 是公司名，地址以 `.cn` 结尾 | 第 19 章 |
+| 4 | 租户正确 | 同上，Tenant Details 段 | `TenantName` 是公司名，`AuthCodeUrl` 的域名是 `login.partner.microsoftonline.cn` | 第 19 章 |
 | 5 | 拿到 PRT | 同上，SSO State 段 | `AzureAdPrt : YES`，更新时间最近 | 第 13 章 |
-| 6 | Edge 能自动列出工作账号 | 打开 Edge | 欢迎页「选择帐户」或头像菜单里有工作账号 | 第 12 章 |
+| 6 | 应用自动登录 | 打开 Outlook、Teams；用 Edge 打开门户 | 都不要求输入密码；Edge 欢迎页「选择帐户」里一般会列出工作账号 | 第 12、17 章 |
 | 7 | Office 已激活 | Word →「文件」→「帐户」 | 订阅产品，属于工作账号 | 第 15、20 章 |
 | 8 | 只有一条工作或学校连接 | 「设置」→「帐户」→「访问工作或学校帐户」 | 只有「已连接到 … AD 域」 | 第 11 章 |
 | 9 | Intune 已注册（公司启用时） | 同上，点开域那一项 | 有「信息」按钮 | 第 10 章 |
@@ -35,12 +35,14 @@
 | 执行 `dsregcmd /leave` 后 `AzureAdJoined` 一直是 NO | 第 14 章 |
 | 新加域、重装后不能混合加入 | 第 14 章 |
 | Office 提示找不到许可证、需要激活 | 第 15 章 |
-| 门户里没有「安装应用」按钮 | 第 16 章 |
+| 门户里没有「安装应用」或「安装 Office」按钮 | 第 16 章 |
 | Outlook、Teams、OneDrive 反复要求输入密码 | 第 17 章 |
 | `whoami /upn` 显示 `@xxx.local`，云端登录名和 Windows 不一样 | 第 18 章 |
 | `TenantName` 不是公司名，地址是 `.com` | 第 19 章 |
 | Office 原来正常，突然只能查看不能编辑 | 第 20 章 |
-| 提示已在最大数量的设备上登录 Office | 第 21 章 |
+| 很久没用的旧电脑上 Office 突然只能查看；门户设备列表里电脑太多 | 第 20、21 章 |
+| Word 提示「再创建和编辑 5 天」「购买 Microsoft 365」「开始免费试用」，登录的是 QQ 邮箱等个人账号 | 第 15 章常见问题 |
+| 新电脑预装了家庭版、个人版 Office | 第 9 章 9.3 节、第 15 章 |
 | 用本机账户登录 Windows 时 Office 激活不了，报 AADSTS53000、53001、53003 | 第 22 章 |
 | 应用弹出「允许我的组织管理我的设备」 | 第 8 章 8.5 节：选「否，仅登录此应用」 |
 | 改密码后各应用要求重新登录 | 第 5 章、第 7 章常见问题 |
@@ -51,8 +53,8 @@
 | 信息 | 怎么收集 |
 |---|---|
 | 账号和电脑名 | 账号：`zhangsan@sample.com.cn`；电脑名：普通命令提示符运行 `hostname` |
-| dsregcmd 输出 | 普通命令提示符：`dsregcmd /status > %USERPROFILE%\Desktop\dsreg.txt`，把桌面上的 `dsreg.txt` 发给 IT |
-| 加入失败时的诊断 | 管理员命令提示符：`dsregcmd /status > %USERPROFILE%\Desktop\dsreg-admin.txt` |
+| dsregcmd 输出 | 普通命令提示符：`C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\dsreg.txt`，把 `C:\Users\zhangsan\dsreg.txt` 发给 IT |
+| 加入失败时的诊断 | 管理员命令提示符：`C:\Windows\system32> dsregcmd /status > C:\Users\Public\dsreg-admin.txt`（存在公共目录，用 IT 的管理员账号提权时也能找到） |
 | 登录名 | `whoami /upn` |
 | 网络测试结果 | 第 4 章 4.3 节第 2 步的输出截图 |
 | 代理设置 | `netsh winhttp show proxy` |

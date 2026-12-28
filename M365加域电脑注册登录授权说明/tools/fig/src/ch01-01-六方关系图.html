@@ -5,10 +5,10 @@
    <div class="box gray"><h4><span class="n in">1</span>域控制器 DC01</h4>域账号 SAMPLE\zhangsan、密码<br/>加域电脑 ZHANGSAN-PC、组策略</div>
    <div class="arrow">↑ 读取</div>
    <div class="box gray"><h4><span class="n in">2</span>同步服务器 SYNC01</h4>Microsoft Entra Connect<br/>每 30 分钟把变化抄到云端</div>
-   <div class="arrow">↕</div>
+   <div class="arrow">&nbsp;</div>
    <div class="box orange"><h4><span class="n in">3</span>员工电脑 ZHANGSAN-PC</h4>Windows 11，已加入域<br/>张三用域账号登录</div>
   </div></div>
- <div><div class="cap b" style="font-size:15px;margin-bottom:8px">世纪互联云</div>
+ <div><div class="cap b" style="font-size:15px;margin-bottom:8px">云端</div>
   <div class="flow">
    <div class="box blue"><h4><span class="n in">4</span>Microsoft Entra ID</h4>云端账号目录：认人、认电脑<br/>login.partner.microsoftonline.cn</div>
    <div class="arrow">&nbsp;</div>
@@ -17,5 +17,5 @@
    <div class="box"><h4><span class="n in">6</span>Intune（公司启用时）</h4>下发设置、安装软件<br/>检查电脑是否合规</div>
   </div></div>
 </div>
-<div class="legend" style="max-width:none"><span class="n">2</span>同步服务器 → <span class="n">4</span>：把账号和电脑写到云端　　<span class="n">3</span>员工电脑 → <span class="n">4</span><span class="n">5</span><span class="n">6</span>：设备注册、登录、检查许可证、领取策略<br/>所有连接都是从公司内部主动连到云端（HTTPS 443），云端不会主动连进公司网络</div>
+<div class="legend" style="max-width:none"><span class="n">2</span>同步服务器 → <span class="n">4</span>：把账号和电脑写到云端　　<span class="n">3</span>员工电脑 → <span class="n">1</span>：域登录　<span class="n">3</span>员工电脑 → <span class="n">4</span><span class="n">5</span><span class="n">6</span>：设备注册、登录、检查许可证、领取策略<br/>和云端之间的连接都由公司内部发起（HTTPS 443），云端不会主动连进公司网络</div>
 </div></div></body></html>

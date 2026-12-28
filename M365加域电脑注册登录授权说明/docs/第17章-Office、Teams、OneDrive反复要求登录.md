@@ -33,6 +33,7 @@
 | 混合加入没完成 | `AzureAdJoined : NO` | 第 14 章 |
 | 刚改过密码 | 改密码后开始出现 | 第 7 章常见问题 |
 | 登录名后缀不一致 | Windows 登录名和云端登录名不同（如 `.local`） | 第 18 章 |
+| 用本机账户登录了 Windows | `whoami` 显示 `电脑名\账户名` | 第 22 章 |
 | 应用里登录了别的账号，或缓存的凭据损坏 | 应用里显示的账号不对，或其他都正常 | 本章第 3–5 步 |
 | 公司的条件访问要求定期重新验证或多重身份验证 | 弹出的是验证码、手机验证，不是密码错误 | 正常，按提示完成 |
 
@@ -44,7 +45,7 @@ graph TB
   B["不正常：先按第 11、13、14 章处理"]
   C["② 注销 Windows 重新登录"]
   D["③ 应用里注销再登录"]
-  E["④ 清理旧凭据和其他帐户"]
+  E["④ 清理旧凭据和其他账号"]
   F["⑤ 重置 Teams 或交给 IT"]
   A -->|不正常| B
   A -->|正常| C --> D --> E --> F
@@ -52,7 +53,11 @@ graph TB
 
 ### 第 1 步：检查电脑状态（谁来做：员工）
 
-普通命令提示符运行 `dsregcmd /status`：
+在普通命令提示符里运行：
+
+```text
+C:\Users\zhangsan> dsregcmd /status
+```
 
 **看到什么算做对**：`AzureAdJoined : YES`、`DomainJoined : YES`、`WorkplaceJoined : NO`、`AzureAdPrt : YES`。有一项不对，先按 17.2 节表里对应的章处理，那里修好了，这个问题通常也就好了。
 
@@ -76,7 +81,7 @@ graph TB
 
 **看到什么算做对**：应用里显示的是工作账号，关闭再打开不再要求登录。
 
-### 第 4 步：清理旧凭据和其他帐户（谁来做：员工）
+### 第 4 步：清理旧凭据和其他账号（谁来做：员工）
 
 1. 「开始」→「设置」→「帐户」→「电子邮件和帐户」：「其他应用使用的帐户」里如果有旧的工作账号、个人账号，选中 →「管理」或「删除」（只删不再使用的）。
 2. 「控制面板」→「凭据管理器」→「Windows 凭据」：找到以 `MicrosoftOffice16_Data` 开头的条目，点开 →「删除」。
@@ -97,7 +102,10 @@ graph TB
 2. 点「重置」（会清除 Teams 的本地缓存，不会删除聊天记录，聊天记录保存在云端）。
 3. 重新打开 Teams 登录。
 
-仍然不行，把 `dsregcmd /status` 输出、出问题的应用、弹窗截图发给 IT。IT 在 Entra 管理中心「用户」→ 张三 →「登录日志」里查看失败原因（例如条件访问拦截、需要多重身份验证、凭据错误）。
+仍然不行，把 `dsregcmd /status` 输出、出问题的应用、弹窗截图发给 IT。IT 可以：
+
+1. 在 Entra 管理中心「标识」→「用户」→ 张三 →「登录日志」（或「监视和运行状况」→「登录日志」）里查看失败原因（例如条件访问拦截、需要多重身份验证、凭据错误）。
+2. 必要时按微软《重置 Microsoft 365 企业应用版的激活状态》运行 `signoutofwamaccounts.ps1`，清除 WAM 里与 Office 关联的账号缓存（第 15 章第 6 步）。
 
 ## 17.4 怎样算处理好
 
@@ -151,6 +159,8 @@ graph TB
 
 - [了解 Microsoft Entra ID 中的主刷新令牌（PRT）](https://docs.azure.cn/zh-cn/entra/identity/devices/concept-primary-refresh-token)（2026-12 查阅）
 - [使用 dsregcmd 命令对设备进行故障排除](https://docs.azure.cn/zh-cn/entra/identity/devices/troubleshoot-device-dsregcmd)（2026-12 查阅）
+- [重置Microsoft 365 企业应用版的激活状态](https://learn.microsoft.com/zh-cn/office/troubleshoot/activation/reset-office-365-proplus-activation-state)（2026-12 查阅）
+- [排查使用条件访问时的登录问题](https://docs.azure.cn/zh-cn/entra/identity/conditional-access/troubleshoot-conditional-access)（2026-12 查阅）
 
 ## 下一章
 

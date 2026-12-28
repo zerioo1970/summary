@@ -49,22 +49,24 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 
 *原理示意图*
 
-下面这些检查（许可证除外）可以用[附录F　一键检查脚本](附录F-一键检查脚本.md)自动完成：双击运行，约 1 分钟给出结论。
+[附录F　一键检查脚本](附录F-一键检查脚本.md)可以自动检查第 ③④⑤ 项（包括已装的是不是消费者版 Office），第 ① 项许可证要加参数才查，第 ② 项要自己在门户里看。双击运行，约 1 分钟给出结论。
 
 | 检查项 | 谁查 | 怎么查 | 看到什么算通过 |
 |---|---|---|---|
 | ① 许可证 | 员工 / IT | 9.4、9.5 节 | 有 E3，且「Microsoft 365 企业应用版」已打开 |
 | ② 允许自己安装 | 员工 | 门户首页有没有「安装应用」 | 能看到安装按钮；看不到见第 16 章 |
-| ③ 网络 | 员工 | 第 4 章 4.3 节 | `officecdn.microsoft.com`、`officeclient.microsoft.com`、`activation.sls.microsoft.com` 能连上 |
+| ③ 网络 | 员工 | 第 4 章 4.3 节 | `officecdn.microsoft.com`、`officeclient.microsoft.com`、`activation.sls.microsoft.com`、`login.partner.microsoftonline.cn` 能连上 |
 | ④ 本机条件 | 员工 | 见下表 | 都满足 |
-| ⑤ 账号身份 | 员工 | `dsregcmd /status` | `TenantName` 是示例科技，`AzureAdPrt : YES`，`WorkplaceJoined : NO` |
+| ⑤ 账号身份 | 员工 | `whoami`、`dsregcmd /status` | 用域账号登录 Windows（第 22 章）；`TenantName` 是示例科技，`AzureAdPrt : YES`，`WorkplaceJoined : NO` |
 
 第 ④ 项本机条件：
 
 | 条件 | 怎么确认 |
 |---|---|
-| 有本地管理员权限，或 IT 统一推送 | 安装时弹出管理员确认窗口，能输入管理员账号 |
-| 没有旧的批量版 Office（2016、2019 MSI 版） | 「设置」→「应用」→「安装的应用」里搜索 Office |
+| 有本地管理员权限，或 IT 统一推送 | 安装程序会弹出管理员确认窗口，能点「是」或输入管理员账号 |
+| 没有旧的 MSI 版 Office、Visio、Project（2010、2013、2016） | 「设置」→「应用」→「安装的应用」里搜索 Office。即点即用版的名称后面带语言代码，例如「Microsoft 365 企业应用版 - zh-cn」；MSI 版没有语言后缀，例如「Microsoft Office Professional Plus 2016」。IT 可以用 Office 部署工具（ODT）的 `RemoveMSI` 卸载 |
+| 没有预装的消费者版 Office | 新电脑常预装「Microsoft 365 家庭版 / 个人版」「Office 家庭和学生版」等。打开 Word →「文件」→「帐户」→「关于 Word」看产品名称。消费者版只能用个人 Microsoft 账号激活，工作账号激活不了，要先卸载 |
+| 没有 Office 2019、2021、2024 批量版（即点即用，产品 ID 形如 `ProPlus2021Volume`） | 同上，看产品名称；有的话请 IT 先卸载 |
 | 不混装 32 位和 64 位 | 已装的 Office 组件（如 Visio、Project）位数要和新装的一致 |
 | C 盘至少 4 GB 可用空间 | 「此电脑」里看 C 盘 |
 
@@ -109,14 +111,16 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 
 ### 第 2 步：用 PowerShell 查看（谁来做：IT 管理员）
 
+在管理员自己的电脑上运行（`<应用ID>`、`<租户ID>` 换成 IT 按附录 D 的 D.1 节准备好的值。世纪互联版不能直接用微软全球注册的 Graph PowerShell 应用，要用公司自己注册的应用。）：
+
 ```powershell
-PS C:\Users\sunqi> Connect-MgGraph -Environment China -Scopes "User.Read.All"
-PS C:\Users\sunqi> (Get-MgUserLicenseDetail -UserId zhangsan@sample.com.cn).ServicePlans |
+Connect-MgGraph -Environment China -ClientId <应用ID> -TenantId <租户ID> -Scopes "User.Read.All"
+(Get-MgUserLicenseDetail -UserId zhangsan@sample.com.cn).ServicePlans |
     Where-Object ServicePlanName -eq "OFFICESUBSCRIPTION" |
     Select-Object ServicePlanName, ProvisioningStatus
 ```
 
-**看到什么算做对**：`ProvisioningStatus` 是 `Success`。`Disabled` 表示这一项被关掉了。`OFFICESUBSCRIPTION` 是 Microsoft 365 企业应用版的服务计划名，如果查不到，去掉 `Where-Object` 那一行看完整列表。
+**看到什么算做对**：`ProvisioningStatus` 是 `Success`。`Disabled` 表示这一项被关掉了；`PendingProvisioning`、`PendingInput` 等 `Pending` 开头的值表示正在开通，微软建议在部署前 24 小时分配许可证。`OFFICESUBSCRIPTION` 是 Microsoft 365 企业应用版的服务计划名，如果查不到，去掉 `Where-Object` 那一行看完整列表。
 
 ## 9.6 激活过程
 
@@ -153,7 +157,13 @@ graph TB
 - 「用户信息」里是 `zhangsan@sample.com.cn`。
 - 「产品信息」下显示「订阅产品」和「Microsoft 365 企业应用版」，并写着「属于: zhangsan@sample.com.cn」。
 
-如果显示「需要激活」「找不到许可证」或红色提示，见第 15 章。
+常见的不对的情况（提示文字以实际显示为准）：
+
+| 看到 | 说明 | 见 |
+|---|---|---|
+| 「用户信息」是 QQ 邮箱、outlook.com 等个人账号；出现「再创建和编辑 N 天」「购买 Microsoft 365」「开始免费试用」 | Word 用个人 Microsoft 账号找许可证，个人账号没有订阅 | 第 15 章常见问题 |
+| 「关于 Word」里产品名称是家庭版、个人版、家庭和学生版 | 装的是消费者版，工作账号激活不了 | 第 15 章 |
+| 「需要激活」「找不到许可证」或红色提示 | 账号没有许可证，或没登录上工作账号 | 第 15 章 |
 
 ## 9.8 激活后的定期复查
 
@@ -163,7 +173,7 @@ graph TB
 | 联网要求 | 至少每 30 天能连上一次许可证服务 |
 | 超过 30 天连不上 | 进入功能受限模式：能打开和打印文档，不能编辑和新建（第 20 章） |
 | 许可证被收回 | 下次复查时发现，同样进入功能受限模式 |
-| 安装数量 | 每人最多 5 台 PC 或 Mac、5 台平板、5 部手机（第 21 章） |
+| 安装数量 | 每人最多在 5 台 PC 或 Mac、5 台平板、5 部手机上安装。1910 版及以后，在新电脑上激活不需要先停用旧电脑；激活超过 10 台时，最久没用的那台会被自动停用，进入功能受限模式（第 21 章） |
 
 ## ⚠ 常见问题
 
@@ -171,13 +181,14 @@ graph TB
 
 **现象**：Office 安装完成，打开 Word 后顶部出现黄色或红色提示，要求登录或激活。
 
-**原因**：常见三种：PRT 不可用，Word 没能自动登录；Word 登录的是别的账号；账号没有分配 Microsoft 365 企业应用版。
+**原因**：常见四种：PRT 不可用，Word 没能自动登录；Word 登录的是别的账号（例如个人 Microsoft 账号）；装的是消费者版 Office；账号没有分配 Microsoft 365 企业应用版。
 
 **处理步骤**：
 
 1. 运行 `dsregcmd /status`，确认 `AzureAdPrt : YES`，不是则先看第 13 章。
 2. 在 Word「文件」→「帐户」里看「用户信息」，不是工作账号就点「注销」，再用 `zhangsan@sample.com.cn` 登录。
-3. 仍然不行，按 9.4 节第 1 步查看订阅，没有就找 IT 分配许可证（第 15 章）。
+3. 「文件」→「帐户」→「关于 Word」看产品名称，是家庭版、个人版等消费者版时，请 IT 卸载后安装企业应用版。
+4. 仍然不行，按 9.4 节第 1 步查看订阅，没有就找 IT 分配许可证（第 15 章）。
 
 **怎样算处理好**：Word 帐户页显示订阅产品，属于工作账号。
 
@@ -208,7 +219,8 @@ graph TB
 - [由世纪互联运营的 Microsoft 365 - Service Descriptions](https://learn.microsoft.com/zh-cn/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-operated-by-21vianet)（2026-12 查阅）
 - [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps)（2026-12 查阅）
 - [Microsoft 365 应用版的共享计算机激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-shared-computer-activation)（2026-12 查阅）
-- [由世纪互联运营的 Microsoft 365 运营的 由世纪互联运营的 Microsoft 365 的 URL 和 IP 地址范围](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
+- [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
+- [Use Microsoft Graph PowerShell authentication commands](https://learn.microsoft.com/zh-cn/powershell/microsoftgraph/authentication-commands)（2026-12 查阅）
 
 ## 下一章
 

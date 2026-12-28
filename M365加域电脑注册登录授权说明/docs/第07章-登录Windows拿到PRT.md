@@ -84,7 +84,7 @@ C:\Users\zhangsan> dsregcmd /status
 
                 AzureAdPrt : YES
       AzureAdPrtUpdateTime : 2026-12-28 01:15:33.000 UTC
-      AzureAdPrtExpiryTime : 2027-03-28 01:15:32.000 UTC
+      AzureAdPrtExpiryTime : 2027-01-11 01:15:32.000 UTC
        AzureAdPrtAuthority : https://login.partner.microsoftonline.cn/aaaabbbb-0000-cccc-1111-dddd2222eeee
              EnterprisePrt : NO
     EnterprisePrtAuthority :
@@ -100,7 +100,7 @@ C:\Users\zhangsan> dsregcmd /status
 |---|---|---|
 | `AzureAdPrt` | `YES` | 已拿到 PRT |
 | `AzureAdPrtUpdateTime` | 最近几小时内 | **UTC 时间**，加 8 小时是北京时间。例如 `01:15 UTC` 是北京时间 09:15 |
-| `AzureAdPrtExpiryTime` | 未来的时间 | 不续订的话什么时候过期 |
+| `AzureAdPrtExpiryTime` | 未来的时间 | 不续订的话什么时候过期。这个时间会随续订不断往后推，不一定是 90 天后，具体以电脑上显示为准 |
 | `AzureAdPrtAuthority` | 以 `login.partner.microsoftonline.cn` 开头 | 说明 PRT 来自世纪互联版 |
 | `EnterprisePrt` | 使用 AD FS 的公司可能是 `YES`，其他公司是 `NO` | 来自公司 AD FS 的 PRT，两种情况都正常 |
 
@@ -115,13 +115,16 @@ C:\Users\zhangsan> dsregcmd /status
             Attempt Status : 0xc000006d
              User Identity : zhangsan@sample.com.cn
            Credential Type : Password
+            Correlation ID : aaaa0000-bb11-2222-33cc-444444dddddd
               Endpoint URI : https://login.partner.microsoftonline.cn/aaaabbbb-0000-cccc-1111-dddd2222eeee/oauth2/token/
+               HTTP Method : POST
+                HTTP Error : 0x0
                HTTP status : 400
          Server Error Code : invalid_grant
   Server Error Description : AADSTS50126: Error validating credentials due to invalid username or password.
 ```
 
-`Server Error Description` 是最有用的一行，它直接说明了失败原因。上面的例子是密码不对（`AADSTS50126`）。处理办法见第 13 章。
+`Server Error Description` 是最有用的一行，它直接说明了失败原因。上面的例子是密码不对（`AADSTS50126`）。`HTTP Error` 不是 `0x0` 时，多半是网络或代理问题。报修时把 `Correlation ID` 和 `Server Error Description` 一起发给 IT，IT 可以用它在登录日志里找到这次失败。处理办法见第 13 章。
 
 ## 7.6 什么情况下 PRT 会失效
 
@@ -133,7 +136,7 @@ C:\Users\zhangsan> dsregcmd /status
 |---|---|---|
 | 改了密码 | 用旧密码拿的 PRT 失效 | 用新密码重新登录 Windows |
 | 账号在云端被禁用或删除 | PRT 失效，应用都不能自动登录 | 找 IT |
-| 设备在云端被禁用或删除 | 电脑上所有令牌失效；能登录域，但不能单点登录云服务 | 找 IT（第 11、14 章） |
+| 设备在云端被禁用或删除 | 电脑上所有令牌失效；能登录域，但不能单点登录云服务 | 找 IT（第 13、14 章） |
 | TPM 故障 | 电脑证明不了自己持有密钥，所有 PRT 失效 | 混合加入的电脑会自动静默恢复、重新注册；不行再找 IT |
 | 超过 90 天没用 | PRT 过期 | 联网后重新登录 Windows |
 

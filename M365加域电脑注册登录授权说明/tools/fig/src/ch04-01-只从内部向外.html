@@ -7,7 +7,7 @@
  </div>
  <div style="text-align:center">
   <div class="arrow">→ → →</div><div class="cap">出站 HTTPS 443<br/>（部分地址 80）</div>
-  <div class="arrow" style="margin-top:14px">← ← ←</div><div class="cap">只有 AD FS 需要<br/>被外部访问</div>
+  <div class="cap" style="margin-top:14px">例外：用 AD FS 时，<br/>公司外的员工电脑<br/>要能连进来访问 AD FS</div>
  </div>
  <div class="flow">
   <div class="box blue">世纪互联版 Entra ID<br/><span class="small">login.partner.microsoftonline.cn</span></div>
@@ -15,5 +15,5 @@
   <div class="box">Intune<br/><span class="small">*.manage.microsoftonline.cn</span></div>
  </div>
 </div>
-<div class="legend" style="max-width:none">防火墙只需允许出站；不需要开放入站端口（使用 AD FS 联合登录的公司除外）。<br/>代理服务器不要对设备注册和登录地址做 SSL 检查。</div>
+<div class="legend" style="max-width:none">防火墙只需允许出站；不需要开放入站端口（使用 AD FS 时，AD FS 要通过 Web 应用程序代理发布给公司外的员工电脑）。<br/>代理服务器不要对设备注册和登录地址做 SSL 检查。</div>
 </div></div></body></html>

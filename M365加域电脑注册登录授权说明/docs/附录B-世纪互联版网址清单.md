@@ -21,7 +21,7 @@
 | Microsoft Entra 管理中心 | `https://entra.microsoftonline.cn` |
 | Microsoft Intune 管理中心 | `https://intune.microsoftonline.cn` |
 | Azure 门户（世纪互联版） | `https://portal.azure.cn` |
-| Graph PowerShell 连接 | `Connect-MgGraph -Environment China` |
+| Graph PowerShell 连接 | `Connect-MgGraph -Environment China -ClientId <应用ID> -TenantId <租户ID>`（要用公司自己注册的应用，见附录 D 的 D.1 节） |
 | 地址清单 Web 服务 | `https://endpoints.office.com/endpoints/China?clientrequestid=<GUID>` |
 
 ## B.3 设备混合加入和登录
@@ -52,6 +52,11 @@
 | `*.msauth.cn`、`*.msftauth.cn`、`*.msauthimages.cn`、`*.msftauthimages.cn`、`login.microsoftonline.com` | 登录页资源和发现 |
 | `*.auth.microsoft.cn`、`login.partner.microsoftonline.cn`、`microsoftgraph.chinacloudapi.cn` | 登录、Graph |
 | `*.partner.microsoftonline.cn`、`*.microsoftonline.cn` | 门户和通用服务 |
+| `*.chinacloudapi.cn`（含 dsregcmd 里 `Idp` 的 `login.chinacloudapi.cn`）、`*.windowsazure.cn` 等 | 通用服务（官方清单 ID 7） |
+| `*.onmschina.cn` | 通用服务（ID 8） |
+| `*.partner.microsoftonline-p.cn` | 通用服务（ID 9） |
+
+上表只摘了和本说明有关的部分，防火墙配置请下载官方完整清单（JSON）。
 | `*.partner.office365.cn`、`*.sovcloud.cn`、`*.sovcloud-static.cn`、`*.sovcloud-usercontent.cn` | 通用服务 |
 
 ## B.5 各应用
@@ -73,10 +78,14 @@
 | `https://enterpriseregistration.partner.microsoftonline.cn` | 设备注册 |
 | `https://login.chinacloudapi.cn/` | 身份验证 |
 | `https://microsoftgraph.chinacloudapi.cn` | Graph |
-| `*.wns.windows.com` 等 Windows 推送通知服务 | 设备操作推送 |
+| Windows 推送通知服务（WNS），按微软《支持 WNS 流量的企业防火墙和代理配置》放行 | 设备操作推送 |
+| `imeswdsc-afd-pri.manage.microsoft.com`、`imeswdsc-afd-sec.manage.microsoft.com`、`imeswdsc-afd-hotfix.manage.microsoft.com` | 用 Intune 推送 Win32 应用和 PowerShell 脚本（注意是 `.com`） |
+| `https://syncservice.partner.microsoftonline.cn`、`https://mooncake.ecs.office.com` | Intune 依赖的合作伙伴服务 |
+
+官方还说明：代理要同时支持 HTTP 80 和 HTTPS 443，部分任务要求不经身份验证就能访问 `manage.microsoft.com`。
 
 ## 参考资料
 
-- [由世纪互联运营的 Microsoft 365 运营的 由世纪互联运营的 Microsoft 365 的 URL 和 IP 地址范围](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
+- [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
 - [Microsoft Entra 混合加入的手动配置](https://docs.azure.cn/zh-cn/entra/identity/devices/hybrid-join-manual)（2026-12 查阅）
 - [用于中国部署的网络终结点](https://learn.microsoft.com/zh-cn/intune/fundamentals/endpoints-china)（2026-12 查阅）

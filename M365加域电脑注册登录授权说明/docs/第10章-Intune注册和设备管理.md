@@ -121,11 +121,11 @@ graph TB
 
 如果找不到这个策略，从微软下载对应 Windows 版本的管理模板（ADMX），复制到中央存储。
 
-**看到什么算做对**：员工电脑 `gpupdate /force` 并重新登录后，在 Intune 管理中心「设备」→「所有设备」里出现这台电脑。
+**看到什么算做对**：员工在电脑上运行 `gpupdate /force`（`C:\Users\zhangsan> gpupdate /force`）并注销重新登录，通常 5–30 分钟后，Intune 管理中心「设备」→「所有设备」里出现这台电脑。
 
 ### 第 3 步：确认放行 Intune 地址（谁来做：IT 管理员）
 
-按官方《用于中国部署的网络终结点》，至少放行 `*.manage.microsoftonline.cn`（HTTP 80 和 HTTPS 443）、`enterpriseregistration.partner.microsoftonline.cn`，以及 Windows 推送通知服务 `*.wns.windows.com`。
+按官方《用于中国部署的网络终结点》，至少放行 `*.manage.microsoftonline.cn`（HTTP 80 和 HTTPS 443）、`enterpriseregistration.partner.microsoftonline.cn`，以及 Windows 推送通知服务（WNS，按微软《支持 WNS 流量的企业防火墙和代理配置》放行）。用 Intune 推送 Win32 应用或 PowerShell 脚本时（例如推送 Office），还要放行 `imeswdsc-afd-pri.manage.microsoft.com`、`imeswdsc-afd-sec.manage.microsoft.com`、`imeswdsc-afd-hotfix.manage.microsoft.com`，注意这几个是 `.com`。代理要允许所有用户访问，部分任务要求不经身份验证就能访问 `manage.microsoft.com`。
 
 ## 10.6 世纪互联版 Intune 的主要差异
 
@@ -137,9 +137,10 @@ graph TB
 | 和 Configuration Manager 共同管理 | 支持 | 已有 SCCM 的公司可以共同管理 |
 | Windows Autopilot | **没有** | 新电脑不能开箱自动完成公司配置，要靠加域 + 自动注册 |
 | Windows 功能更新、质量更新策略、Autopatch | **没有** | 系统更新用 WSUS、组策略等其他方式 |
-| 远程协助（Remote Help）、终结点特权管理等高级功能 | **没有** | |
+| 远程协助（Remote Help）、终结点权限管理等高级功能 | **没有** | |
+| 修正（Remediations）、Win32 应用的传递优化、Windows 订阅激活 | **没有** | 用 Intune 推送大型应用时，下载不能用传递优化节省带宽 |
 | Windows 公司门户 | 支持，但要用 WinGet 下载后作为业务线应用部署 | 不能从应用商店直接装 |
-| 安卓设备 | 国内没有 Google 服务，不支持 Android Enterprise，部分任务最长 8 小时 | |
+| 安卓设备 | 国内没有 Google 服务，不支持 Android Enterprise；Android 公司门户的部分任务最长要 8 小时才完成 | |
 
 ## ⚠ 常见问题
 
@@ -152,7 +153,7 @@ graph TB
 **处理步骤**：
 
 1. 问 IT 公司是否用 Intune 管理加域电脑。用的话继续下面的步骤。
-2. 打开普通命令提示符，运行 `gpupdate /force`，然后注销重新登录。
+2. 打开普通命令提示符，运行 `C:\Users\zhangsan> gpupdate /force`，然后注销重新登录。
 3. 等 30 分钟后再看「信息」按钮。
 4. 仍然没有，把 `dsregcmd /status` 的输出发给 IT。
 

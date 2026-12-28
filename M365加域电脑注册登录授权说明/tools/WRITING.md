@@ -32,7 +32,12 @@
 ## 3. 写法
 
 - 中文，短句，一句一件事。按钮、菜单名用「」。
-- 每个命令标明执行位置：员工电脑命令提示符 `C:\Users\zhangsan>`；需要管理员权限时 `C:\Windows\system32>`；管理员 PowerShell `PS C:\Users\sunqi>`。
+- 每个命令标明执行位置：员工电脑命令提示符 `C:\Users\zhangsan>`；需要管理员权限时 `C:\Windows\system32>`；员工 PowerShell `PS C:\Users\zhangsan>`。
+- `powershell` 代码块里**不带提示符**（读者要直接复制），在哪台电脑、以谁的身份运行写在代码块上方；命令和输出分成两个代码块（输出用 `text`）。
+- 术语：正文统一用「账号」；引用 Windows、Office 界面文字时照抄界面（「帐户」「工作或学校帐户」「Web 帐户管理器」）；「本机账户」「系统账户（SYSTEM）」是固定说法。「凭据」不写「凭证」。弹窗名统一写「保持登录到你的所有应用」。
+- 判断注册在哪套云：看 `AuthCodeUrl`、`JoinSrvUrl`、`AzureAdPrtAuthority` 的域名，不要写「看到 .com 就是国际版」。
+- 员工保存输出：普通命令提示符存 `%USERPROFILE%\dsreg.txt`；管理员命令提示符存 `C:\Users\Public\dsreg-admin.txt`（不要写桌面路径，桌面可能被 OneDrive 重定向，提权后 %USERPROFILE% 指向管理员）。
+- Graph PowerShell 连世纪互联版必须用自己注册的应用：`Connect-MgGraph -Environment China -ClientId <应用ID> -TenantId <租户ID>`（附录 D 的 D.1）。
 - `dsregcmd /status` 要用**普通（不提升）**命令提示符运行，才能看到当前用户的 User State 和 SSO State（官方文档要求）；`dsregcmd /leave` 要用管理员命令提示符。
 - 命令输出按官方文档格式整理，字段名不改；文中说明「具体数值是示例」。
 - 世纪互联版事实以官方文档为准（见下面「已核实事实」）。查不到、又不能实测的界面细节，写「以你电脑上实际显示为准」，不编造。
@@ -67,7 +72,7 @@
 |---|---|
 | 混合加入需要电脑能访问 `enterpriseregistration.windows.net`、`enterpriseregistration.partner.microsoftonline.cn`、`login.partner.microsoftonline.cn`、`device.login.partner.microsoftonline.cn`；无缝 SSO 另需 `autologon.hybridauth.microsoft.cn`；联合域还需公司的 AD FS | docs.azure.cn《Microsoft Entra 混合加入的手动配置》 |
 | 代理服务器做 SSL 检查时，要排除上面这些地址，否则设备注册会出问题 | 同上 |
-| SCP 包含 `azureADid:<租户ID>` 和 `azureADName:<已验证域名>`；AD FS 信赖方标识 `urn:federation:partner.microsoftonline.cn` | 同上 |
+| SCP 包含 `azureADId:<租户ID>` 和 `azureADName:<已验证域名>`；AD FS 信赖方标识 `urn:federation:partner.microsoftonline.cn` | 同上 |
 | 世纪互联版 Entra Connect 文档列出的登录方式：密码哈希同步、AD FS 联合（未列直通身份验证） | docs.azure.cn《什么是 Microsoft Entra Connect》 |
 | Entra Connect 默认每 30 分钟同步一次，`Start-ADSyncSyncCycle -PolicyType Delta` 手动同步 | docs.azure.cn《Microsoft Entra Connect 同步：计划程序》 |
 | `dsregcmd /status` 以域用户身份运行；Device State 四种组合；WorkplaceJoined 在 User State；SSO State 字段 AzureAdPrt / AzureAdPrtUpdateTime / AzureAdPrtExpiryTime / AzureAdPrtAuthority；世纪互联版 Idp 显示 `login.chinacloudapi.cn`，JoinSrvUrl 是 `https://enterpriseregistration.partner.microsoftonline.cn/EnrollmentServer/device/`；MdmUrl 有值不代表已注册 MDM；同步加入失败常见 `0x801c03f2 DirectoryError`，同步完成后就能加入 | docs.azure.cn《使用 dsregcmd 命令对设备进行故障排除》 |
@@ -80,3 +85,15 @@
 | 组策略「计算机配置 > 管理模板 > Windows 组件 > MDM > 使用默认 Microsoft Entra 凭据启用自动 MDM 注册」；计划任务每 5 分钟运行、持续一天；验证：设置 > 帐户 > 访问工作或学校帐户 > 选择域帐户 >「信息」 | learn.microsoft.com《使用组策略自动注册 Windows 设备》 |
 | 世纪互联版 Intune 没有 Autopilot、Windows 更新策略、Autopatch、远程协助等；Windows 公司门户要用 WinGet 下载后作为业务线应用部署 | learn.microsoft.com《Intune operated by 21Vianet in China》 |
 | Graph PowerShell 连世纪互联版：`Connect-MgGraph -Environment China` | docs.azure.cn |
+| 客户端 SCP 注册表 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CDJ\AAD`（`TenantId`、`TenantName`）有值时优先于 AD 里的 SCP | docs.azure.cn《Microsoft Entra 混合联接的目标部署》 |
+| 不可路由 UPN + 托管域（PHS）：混合加入不支持；不可路由 + 联合：1803 起支持 | docs.azure.cn《规划 Microsoft Entra 混合连接部署》 |
+| 本机账户下的 Entra 注册状态不会自动清除（自动清除只针对域账号） | 同上 |
+| `WamDefaultId` 始终是 `https://login.microsoft.com`；Diagnostic Data 在普通和管理员命令提示符都会出现，管理员下以 SYSTEM 运行最准；`WamDefaultSet` 在提升的命令提示符里可能显示错误 | docs.azure.cn《使用 dsregcmd 命令对设备进行故障排除》 |
+| Edge 文档：目前仅支持全局云或 GCC 主权云的 Entra 账号；世纪互联版以实际为准（实际环境中欢迎页可以列出工作账号） | learn.microsoft.com《Microsoft Edge 标识支持和配置》 |
+| 1910 版及以后：新设备激活不提示停用旧设备；超过 10 台时最久没用的 Windows 设备自动停用进入功能受限模式；门户注销也进入功能受限模式；建议提前 24 小时分配许可证；完全断网的电脑建议用 Office LTSC 2021 + KMS | learn.microsoft.com《Overview of licensing and activation in Microsoft 365 Apps》 |
+| MSI 版 Office 只到 2016（2019 起只有即点即用）；ODT 的 RemoveMSI 卸载 2010/2013/2016 | learn.microsoft.com《为 IT 专业人员部署 Office 2019》 |
+| 产品 ID：企业版 `O365ProPlusRetail`；消费者版 `O365HomePremRetail`、`HomeStudent*Retail`、`Personal*Retail` 等；批量版 `ProPlus2019Volume` 等 | learn.microsoft.com《Office 部署工具支持的即点即用产品 ID》 |
+| 全球注册的应用不会复制到 Azure China，Graph PowerShell 要用自己注册的应用；主权云登录卡住可 `Set-MgGraphOption -DisableLoginByWAM $true` | learn.microsoft.com《Use Microsoft Graph PowerShell authentication commands》 |
+| 删除设备的委托权限只能是 `Directory.AccessAsUser.All`（角色：Intune 管理员、Windows 365 管理员、云设备管理员）；列出 subscribedSkus 要 `LicenseAssignment.Read.All` 等 | learn.microsoft.com Graph API《删除设备》《列出 subscribedSkus》 |
+| Intune 推送 Win32 应用和脚本要放行 `imeswdsc-afd-pri/sec/hotfix.manage.microsoft.com`；需要未经身份验证访问 manage.microsoft.com | learn.microsoft.com《用于中国部署的网络终结点》 |
+| AADSTS53000 设备不合规；53001 设备未加入域（要求混合加入）；53003 被条件访问阻止 | learn.microsoft.com《Microsoft Entra 身份验证和授权错误代码》 |

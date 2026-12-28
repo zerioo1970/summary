@@ -9,7 +9,7 @@
 ## 开始之前
 
 - 先读第 7 章，知道 PRT 怎样产生。
-- 用**普通**命令提示符运行 `dsregcmd /status`。用管理员命令提示符运行时，看到的是系统账户的状态，SSO State 不准确。
+- 用**普通**命令提示符运行 `dsregcmd /status`。用管理员命令提示符运行时，User State 和 SSO State 可能不准确。
 - 准备好在公司内网操作，或者连上 VPN。
 
 ## 13.1 现象
@@ -65,7 +65,7 @@ graph TB
 | 显示 | 含义 | 怎么办 |
 |---|---|---|
 | `SUCCESS` | 设备在云端存在并已启用 | 继续第 3 步 |
-| `FAILED. Device is either disabled or deleted` | 云端记录被禁用或删除 | 找 IT：在 Entra 管理中心启用设备；已删除时，在管理员命令提示符运行 `dsregcmd /leave`，重启后重新注册 |
+| `FAILED. Device is either disabled or deleted` | 云端记录被禁用或删除 | 找 IT：在 Entra 管理中心启用设备；已删除时，在管理员命令提示符运行 `dsregcmd /leave`，重启后重新注册，要等同步完成（第 14 章） |
 | `FAILED. ERROR` | 检查没能运行，一般是网络问题 | 按第 4 章检查网络 |
 
 ### 第 3 步：看 PRT 诊断信息（谁来做：员工）
@@ -78,7 +78,7 @@ graph TB
 
 | 看到 | 原因 | 处理 |
 |---|---|---|
-| `AADSTS50126`（invalid username or password） | 密码不对。常见于刚改密码、云端还没同步到新密码 | 等 5 分钟后注销，用新密码重新登录；仍不行找 IT 查同步 |
+| `AADSTS50126`（invalid username or password） | 密码不对。使用密码哈希同步时，常见于刚改密码、云端还没同步到新密码 | 使用密码哈希同步：等 5 分钟后注销，用新密码重新登录；仍不行找 IT 查同步。使用 AD FS：多半就是密码输错了 |
 | `AADSTS50034`（account does not exist） | 云端找不到这个账号 | 找 IT：账号没同步，或 UPN 后缀不对（第 5 章、第 18 章） |
 | `AADSTS50057`（account is disabled） | 云端账号被禁用 | 找 IT |
 | `AADSTS50053`（account is locked） | 输错密码次数太多，被锁定 | 等一段时间再试，或找 IT 解锁 |
@@ -97,24 +97,24 @@ graph TB
 
 ### 第 5 步：仍然不行，把信息交给 IT（谁来做：员工）
 
-在普通命令提示符里运行，把结果保存到桌面：
+在普通命令提示符里运行，把结果保存到 `C:\Users\你的用户名\dsreg.txt`：
 
 ```text
-C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\Desktop\dsreg.txt
+C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\dsreg.txt
 ```
 
-把桌面上的 `dsreg.txt` 发给 IT，并说明问题从什么时候开始、之前做过什么（例如改过密码、执行过 `dsregcmd /leave`）。
+把 `C:\Users\zhangsan\dsreg.txt` 发给 IT，并说明问题从什么时候开始、之前做过什么（例如改过密码、执行过 `dsregcmd /leave`）。
 
 ### 第 6 步：IT 排查（谁来做：IT 管理员）
 
 1. 在 Entra 管理中心「设备」里确认这台电脑只有一条混合记录，并且已启用。
-2. 在 Entra 管理中心「用户」→ 张三 →「登录日志」里，用 dsreg.txt 中的时间和 `Correlation ID` 查找失败记录，看详细原因。
+2. 在 Entra 管理中心「标识」→「用户」→ 张三 →「登录日志」（或「监视和运行状况」→「登录日志」）里，用 dsreg.txt 中的时间和 `Correlation ID` 查找失败记录，看详细原因。
 3. 使用 AD FS 时，检查 `usernamemixed`、`windowstransport` 等 WS-Trust 端点是否启用。
 
 ## 13.4 怎样算处理好
 
 - `AzureAdPrt : YES`，更新时间是最近的。
-- Office、Teams、OneDrive 不再要求输入密码；Edge 欢迎页或头像菜单能自动列出工作账号。
+- Office、Teams、OneDrive 不再要求输入密码；用 Edge 打开门户不要求输入密码。
 
 ## 13.5 怎样预防
 

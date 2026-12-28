@@ -2,21 +2,22 @@
 <pre style="font-size:12.5px"><span class="c">====================================================================
   Microsoft 365 企业应用版（Office）安装前检查　世纪互联版 E3
 ====================================================================
-  时间：2026-12-28 15:10　电脑：ZHANGSAN-PC　账号：zhangsan@sample.com.cn
-  准备安装：64 位　脚本版本：1.0</span>
+  时间：2026-12-28 15:10　电脑：ZHANGSAN-PC　账户：sample\zhangsan
+  准备安装：64 位　脚本版本：1.1</span>
 
 <span class="g">[√] Windows 版本：Microsoft Windows 11 专业版（版本号 26100，64 位）
 [√] 系统盘可用空间：C: 可用 118.6 GB
 [√] 管理员权限：当前账号在本机管理员组里，安装时点「是」即可
 [√] 已安装的 Office：没有发现已安装的 Office，也没有冲突的旧版本
+[√] 登录 Windows 的账户：域账号：sample\zhangsan
 [√] 设备混合加入：AzureAdJoined : YES，DomainJoined : YES（域 SAMPLE）</span>
 <span class="y hl2">[!] 双重状态：WorkplaceJoined : YES</span>
 <span class="g">[√] 注册的租户：TenantName : 示例科技（世纪互联版）
 [√] 登录凭据 PRT：AzureAdPrt : YES，上次更新 2026-12-28 01:15:33.000 UTC
-[√] 网络：officecdn.microsoft.com：下载 Office 安装文件，HTTP 400（有回应，网络是通的）
-[√] 网络：officeclient.microsoft.com：Office 配置和激活，HTTP 404（有回应，网络是通的）
+[√] 网络：officecdn.microsoft.com：下载 Office 安装文件，HTTP 400（服务器有回应，网络是通的）
+[√] 网络：officeclient.microsoft.com：Office 配置和激活，HTTP 404（服务器有回应，网络是通的）
     ……</span>
-[-] 许可证：没有自动检查（运行时加 -CheckLicense 可以自动查）
+[-] 许可证：没有自动检查（需要加 -CheckLicense 等参数）
 
 <span class="c">-------------------- 原因和解决办法 --------------------</span>
 
@@ -33,6 +34,6 @@
 <span class="y">  注意：许可证没有自动检查，请按上面「许可证」一项的办法在门户里确认。</span>
 <span class="c">====================================================================</span>
 
-报告已保存：C:\Users\zhangsan\Desktop\M365安装检查报告.txt
+报告已保存：C:\Users\zhangsan\M365安装检查报告.txt
 请按任意键继续. . .</pre></div>
 <div class="legend" style="width:1060px">绿色 [√] 通过，黄色 [!] 需要注意，红色 [×] 不通过，灰色 [-] 跳过。中间省略了部分行。最后的「结论」说明能不能装。</div></div></body></html>

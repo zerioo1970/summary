@@ -9,6 +9,9 @@
 | check.py | 检查正文结构、图片、图注、链接、缺字：`python3 tools/check.py 第05章` |
 | mm.sh / mmcheck.mjs | 检查 Mermaid 图能否渲染、宽度是否超过 700：`bash tools/mm.sh docs/第05章-*.md` |
 | linkcheck.py | 检查外部链接是否真实存在：`python3 tools/linkcheck.py 第05章` |
+| readme.py | 更新 README 目录链接和进度表 |
+| toc.py | 按正文标题重新生成 详细目录.md |
+| apxE.py | 按各章实际引用重新生成附录 E |
 
 ## 环境重建（沙箱重置后）
 

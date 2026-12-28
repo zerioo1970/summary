@@ -23,8 +23,8 @@
 
 | 代码 | 含义 |
 |---|---|
-| `AADSTS53000` | 设备需要受管理或合规，当前设备不满足 |
-| `AADSTS53001` | 设备必须加入域，当前设备不满足 |
+| `AADSTS53000` | 条件访问要求设备合规（在 Intune 里注册并符合合规策略），当前设备不满足 |
+| `AADSTS53001` | 条件访问要求混合加入（加域）的设备。用本机账户登录时，请求里带不上设备身份，所以即使电脑已经加域也会报这个错 |
 | `AADSTS53003` | 被条件访问策略阻止 |
 | 提示组织不允许此设备注册 | 点了「允许我的组织管理我的设备」后，注册被阻止 |
 
@@ -65,7 +65,7 @@ PRT 只在用**同步到云端的账号**（域账号）登录 Windows 时发放
 
 ### 原因二：公司的条件访问要求「公司电脑」，手动登录证明不了
 
-条件访问（Conditional Access）是 Entra ID 的一项功能，可以规定「只有满足条件的设备才能访问 Office、邮件等服务」，例如要求设备已混合加入或已标记为合规。它需要 Microsoft Entra ID P1；世纪互联版 Microsoft 365 E3 包含 P1（第 9 章 9.2 节），所以公司用这类策略很常见。
+条件访问（Conditional Access）是 Entra ID 的一项功能，可以规定「只有满足条件的设备才能访问 Office、邮件等服务」，例如要求设备已混合加入或已标记为合规。它需要 Microsoft Entra ID P1；世纪互联版 Microsoft 365 E3 包含 P1（第 9 章 9.2 节），所以公司用这类策略很常见。公司用的是 Office 365 E3（不含 P1）时，就没有条件访问，主要是原因一和原因三。
 
 在本机账户下手动登录时，没有 PRT，登录请求里带不上「这是一台混合加入的公司电脑」的证明。云端把它当作不明设备，按策略拒绝，Office 就激活不了。报错代码通常是 `AADSTS53000`、`AADSTS53001` 或 `AADSTS53003`。
 
@@ -78,7 +78,9 @@ PRT 只在用**同步到云端的账号**（域账号）登录 Windows 时发放
 | 勾着「允许我的组织管理我的设备」点「确定」 | Windows 尝试把这台电脑 Entra 注册。公司下发了 `BlockAADWorkplaceJoin`，或 Intune 禁止注册，就会报错；即使没被拦住，也会产生第 11 章的双重状态 |
 | 点「否，仅登录此应用」 | 不注册，但仍然证明不了设备身份，又会被原因二的条件访问拦住 |
 
-之前 IT 说的「基于咱们的策略，激活 Office 时应该会报错」，指的就是这种情况。
+公司下发了 `BlockAADWorkplaceJoin`，或者有要求公司设备的条件访问时，这一步报错是预期结果。
+
+另外要注意：在本机账户下产生的「已注册」状态，Windows 不会自动清除（自动清除只针对域账号）。要在本机账户下按第 11 章 11.3 节第 2 步手动断开，再请 IT 删除云端记录。
 
 ### 补充：激活是按 Windows 用户分开的
 
@@ -103,7 +105,7 @@ graph TB
 
 1. 「开始」→ 头像 →「注销」。
 2. 在登录界面点左下角「其他用户」，输入 `SAMPLE\zhangsan`（或 `zhangsan@sample.com.cn`）和域密码。
-3. 不在公司内网、又是第一次在这台电脑上用这个域账号登录时，要先连 VPN，否则电脑没有缓存的凭据，登录不了。
+3. 不在公司内网、又是第一次在这台电脑上用这个域账号登录时，电脑没有缓存的凭据，连不上域控制器就登录不了。这时要用支持在登录前连接的 VPN（见本章常见问题），否则回公司完成第一次登录。
 
 **看到什么算做对**：`whoami` 显示 `sample\zhangsan`。
 
@@ -121,7 +123,7 @@ graph TB
 
 ### 第 4 步：IT 查登录日志（谁来做：IT 管理员）
 
-1. Entra 管理中心 `https://entra.microsoftonline.cn` →「用户」→ 张三 →「登录日志」。
+1. Entra 管理中心 `https://entra.microsoftonline.cn` →「标识」→「用户」→ 张三 →「登录日志」（或「监视和运行状况」→「登录日志」）。
 2. 按时间或关联 ID 找到这次失败的登录，打开「条件访问」页，看是哪条策略、因为什么条件拦截的。
 3. 按公司规定决定：
    - 保持现状，要求员工用域账号登录（推荐）。
@@ -187,6 +189,8 @@ graph TB
 - [规划 Microsoft Entra 混合连接部署](https://docs.azure.cn/zh-cn/entra/identity/devices/hybrid-join-plan)（2026-12 查阅）
 - [由世纪互联运营的 Microsoft 365 - Service Descriptions](https://learn.microsoft.com/zh-cn/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-operated-by-21vianet)（2026-12 查阅）
 - [Microsoft 365 应用版的共享计算机激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-shared-computer-activation)（2026-12 查阅）
+- [Microsoft Entra 身份验证和授权错误代码](https://learn.microsoft.com/zh-cn/entra/identity-platform/reference-error-codes)（2026-12 查阅）
+- [排查使用条件访问时的登录问题](https://docs.azure.cn/zh-cn/entra/identity/conditional-access/troubleshoot-conditional-access)（2026-12 查阅）
 
 ## 下一章
 

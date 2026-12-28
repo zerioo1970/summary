@@ -10,7 +10,7 @@
 
 - 先读第 6 章 6.1、6.2 节，知道混合加入的五个步骤和为什么要等同步。
 - 在公司内网操作，或者连上公司 VPN。
-- 本章第 3 步要用**管理员**命令提示符运行 `dsregcmd /status`，这样看到的诊断信息最接近真实的加入过程（加入是以系统账户运行的）。
+- 本章第 3 步是一个例外：为了看 Diagnostic Data（诊断数据），要用**管理员**命令提示符运行 `dsregcmd /status`。这时诊断以系统账户运行，最接近真实的加入过程（加入是以系统账户进行的）。普通命令提示符里也会显示这一段，只是不如管理员命令提示符准确。
 
 ## 14.1 现象
 
@@ -48,7 +48,7 @@ graph TB
 
 ### 第 1 步：先等待，再重启一次（谁来做：员工）
 
-`dsregcmd /leave` 之后，电脑重新注册时会生成新的设备密钥，写回 AD 里的计算机对象，要等 Entra Connect 下一次同步（默认最多约 30 分钟）带到云端，加入才能完成。
+`dsregcmd /leave` 之后，电脑重新注册时会生成新的设备密钥，写回 AD 里计算机对象的 `userCertificate` 属性，要等 Entra Connect 下一次同步（默认最多约 30 分钟）带到云端，加入才能完成。
 
 1. 保持电脑开机并连着公司网络，等 1 小时左右。
 2. 重启电脑，用域账号登录。
@@ -126,7 +126,7 @@ C:\Windows\system32> dsregcmd /status
 | `AD Configuration Test : FAIL`，`0x801c001d` | 读不到 SCP | IT 按第 6 章 6.5 节检查 SCP |
 | `DRS Discovery Test` / `DRS Connectivity Test : FAIL` | 连不上设备注册服务 | 员工按第 4 章测网络；IT 检查代理（系统账户能否出网、是否做了 SSL 检查） |
 | `Token acquisition Test : FAIL`（使用 AD FS 时） | AD FS 获取令牌失败 | IT 检查 AD FS；`Fallback to Sync-Join : ENABLED` 时会退回同步方式，等同步也能完成 |
-| 没有 Diagnostic Data 段 | 用普通命令提示符运行的，或者已经加入成功 | 用管理员命令提示符重新运行 |
+| 没有 Diagnostic Data 段 | 多半是已经加入成功（看 `AzureAdJoined`）。这一段只在「已加域但没能混合加入」时出现 | `AzureAdJoined : NO` 却没有这一段时，用管理员命令提示符重新运行 |
 
 `Client ErrorCode` 的其他值可以在 `www.microsoft.com/aadjerrors` 查询，或者交给 IT。
 
@@ -135,8 +135,10 @@ C:\Windows\system32> dsregcmd /status
 把管理员命令提示符里的完整输出保存下来，发给 IT：
 
 ```text
-C:\Windows\system32> dsregcmd /status > %USERPROFILE%\Desktop\dsreg-admin.txt
+C:\Windows\system32> dsregcmd /status > C:\Users\Public\dsreg-admin.txt
 ```
+
+文件保存在 `C:\Users\Public\dsreg-admin.txt`（用 IT 的管理员账号提权时，也会存在这个公共位置，员工能找到）。
 
 ### 第 6 步：IT 检查同步（谁来做：IT 管理员）
 
@@ -165,7 +167,7 @@ C:\Windows\system32> dsregcmd /status > %USERPROFILE%\Desktop\dsreg-admin.txt
 
 **处理步骤**：
 
-1. 员工：把 `dsreg-admin.txt` 发给 IT，说明电脑名 `ZHANGSAN-PC`。
+1. 员工：把 `C:\Users\Public\dsreg-admin.txt` 发给 IT，说明电脑名 `ZHANGSAN-PC`。
 2. IT：检查 OU 筛选和同步日志（Synchronization Service Manager 里的导出错误），修复后手动同步。
 3. 员工：IT 通知同步完成后重启电脑。
 

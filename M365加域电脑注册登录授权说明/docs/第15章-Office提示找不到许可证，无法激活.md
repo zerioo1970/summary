@@ -28,10 +28,10 @@ Office 已经装好，账号也能登录，但 Word、Excel 提示找不到许�
 | 原因 | 怎么判断 | 谁处理 |
 |---|---|---|
 | 账号没有分配 E3，或 E3 里「Microsoft 365 企业应用版」被关掉了 | 门户「订阅」里没有对应项（第 9 章 9.4 节） | IT |
-| Word 登录的不是工作账号（例如个人 Microsoft 账户、别的公司账号） | 「文件」→「帐户」→「用户信息」里不是 `zhangsan@sample.com.cn` | 员工 |
-| 许可证刚分配，还没生效 | IT 刚分配不久 | 等一会儿 |
+| Word 登录的不是工作账号（例如 QQ 邮箱、outlook.com 等个人 Microsoft 账号，或别的公司账号） | 「文件」→「帐户」→「用户信息」里不是 `zhangsan@sample.com.cn`；常伴有「再创建和编辑 N 天」「购买 Microsoft 365」「开始免费试用」的提示 | 员工（本章常见问题） |
+| 装的是消费者版 Office（家庭版、个人版、家庭和学生版，多为新电脑预装） | 「文件」→「帐户」→「关于 Word」里产品名称不是 Microsoft 365 企业应用版 | IT 卸载后安装企业应用版（第 9 章） |
+| 许可证刚分配，还没生效 | IT 刚分配不久；IT 用 PowerShell 查到 `Pending` 开头的状态（第 9 章 9.5 节） | 等待，最长可能要 24 小时 |
 | 激活地址连不上 | 第 4 章测试 `officeclient.microsoft.com`、`activation.sls.microsoft.com` 不通 | IT |
-| 已激活的电脑超过 5 台 | 门户「应用和设备」里已有 5 台电脑 | 员工（第 21 章） |
 | 电脑上残留了旧的激活信息 | 换过账号、从别的版本升级过 | IT |
 | 用本机账户登录 Windows，被公司策略拦截 | `whoami` 显示 `电脑名\账户名`；登录报 AADSTS53000、53001、53003 | 员工改用域账号登录（第 22 章） |
 
@@ -94,7 +94,15 @@ graph TB
 
 ### 第 6 步：重置激活状态（谁来做：IT 管理员）
 
-如果以上都正常仍然激活不了，可能是电脑上残留了旧的激活信息。按微软官方《重置 Microsoft 365 企业应用版的激活状态》的方法清理（官方提供 OLicenseCleanup 等脚本），然后让员工重新打开 Office 登录。
+如果以上都正常仍然激活不了，可能是电脑上残留了旧的激活信息。按微软官方《重置 Microsoft 365 企业应用版的激活状态》清理，然后让员工重新打开 Office 登录。官方给出的方法：
+
+| 方法 | 说明 |
+|---|---|
+| Microsoft 支持和恢复助手企业版，或「获取帮助」里的 Microsoft 365 激活疑难解答 | 推荐，自动完成 |
+| 脚本 `OLicenseCleanup.vbs` 和 `signoutofwamaccounts.ps1` | 用管理员权限运行，清除 Office 许可证、缓存的账号和 WAM 里与 Office 关联的账号 |
+| 脚本 `WPJCleanUp.cmd` | 只在电脑「已加入工作区」（Entra 注册）时才需要。混合加入的电脑不要随意运行，先按第 11 章处理双重状态 |
+
+清理会注销 Office 里的所有账号，员工要重新登录。
 
 ## 15.4 怎样算处理好
 
@@ -105,25 +113,27 @@ graph TB
 
 - 安装 Office 前完成第 9 章 9.3 节的 5 项检查，特别是第 ① 项许可证。
 - IT 给新员工分配 E3 时，确认「Microsoft 365 企业应用版」没有被关掉。
-- Office 里不要登录个人 Microsoft 账户或别的公司账号。
+- Office 里不要登录个人 Microsoft 账号或别的公司账号。
 
 ## ⚠ 常见问题
 
-### Word 里同时登录了个人账户和工作账号
+### Word 登录了个人账号，提示「再创建和编辑 5 天」
 
-**现象**：「文件」→「帐户」→「切换帐户」里同时有个人邮箱和工作账号，激活时用的是个人邮箱。
+**现象**：Word 顶部提示「Word 未激活。若要无中断地继续使用 Word，请在某日期之前激活」；弹窗写着「再创建和编辑 5 天」「已经以 xxx@qq.com 身份登录」，下面有「购买 Microsoft 365」「开始免费试用」「我有产品密钥」（文字以实际显示为准）。「文件」→「帐户」→「用户信息」里是 QQ 邮箱、outlook.com 等个人账号。
 
-**原因**：以前在这台电脑上用个人 Microsoft 账户登录过 Office。
+**原因**：Word 用个人 Microsoft 账号去找许可证。公司的 E3 许可证在工作账号上，个人账号没有订阅。Word 先给几天可以编辑的宽限期，到期后只能查看和打印（功能受限模式，第 20 章）。弹窗里的购买和试用是给个人账号的，和公司无关。
 
 **处理步骤**：
 
-1. 「切换帐户」里选工作账号。
-2. 「帐户」页「注销」个人账户。
-3. 关闭所有 Office 程序后重新打开。
+1. 关掉弹窗，**不要**点「购买 Microsoft 365」「开始免费试用」，也不用输入产品密钥。
+2. Word →「文件」→「帐户」→「用户信息」下点「注销」，注销个人账号。
+3. 如果「设置」→「帐户」→「电子邮件和帐户」里也有这个个人账号，选中它 →「删除」（第 17 章第 4 步），否则下次打开 Office 可能又自动用它登录。
+4. 关闭所有 Office 程序（包括 Outlook、Excel），重新打开 Word，用工作账号登录。
+5. 「文件」→「帐户」→「关于 Word」看产品名称。如果是家庭版、个人版、家庭和学生版，说明装的是消费者版，请 IT 卸载后安装企业应用版（第 9 章 9.3 节）。
 
-**怎样算处理好**：「用户信息」和「属于:」都是工作账号。
+**怎样算处理好**：「产品信息」显示「订阅产品　Microsoft 365 企业应用版」「属于: zhangsan@sample.com.cn」，不再出现购买、试用、剩余天数的提示。
 
-**怎样预防**：公司电脑上的 Office 只登录工作账号。
+**怎样预防**：公司电脑上的 Office、Teams、OneDrive 只登录工作账号，不要登录个人的 QQ 邮箱、outlook.com 等 Microsoft 账号。
 
 ### IT 已经分配了许可证，Office 还是提示找不到
 
@@ -148,7 +158,7 @@ graph TB
 
 - [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps)（2026-12 查阅）
 - [重置Microsoft 365 企业应用版的激活状态](https://learn.microsoft.com/zh-cn/office/troubleshoot/activation/reset-office-365-proplus-activation-state)（2026-12 查阅）
-- [由世纪互联运营的 Microsoft 365 运营的 由世纪互联运营的 Microsoft 365 的 URL 和 IP 地址范围](https://learn.microsoft.com/zh-cn/microsoft-365/enterprise/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
+- [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
 
 ## 下一章
 
