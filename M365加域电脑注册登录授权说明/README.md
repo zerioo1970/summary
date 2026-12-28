@@ -76,10 +76,10 @@
 - [第11章　同一台电脑既有混合加入又有已注册记录](docs/第11章-同一台电脑既有混合加入又有已注册记录.md)
 - [第12章　Edge 没有「选择帐户」，要求手动输入账号](docs/第12章-Edge没有「选择帐户」，要求手动输入账号.md)
 - [第13章　AzureAdPrt 显示 NO](docs/第13章-AzureAdPrt显示NO.md)
-- 第14章　执行 dsregcmd /leave 后 AzureAdJoined 一直是 NO
-- 第15章　Office 提示找不到许可证，无法激活
-- 第16章　门户里找不到「安装 Office」按钮
-- 第17章　Office、Teams、OneDrive 反复要求登录
+- [第14章　执行 dsregcmd /leave 后 AzureAdJoined 一直是 NO](docs/第14章-执行dsregcmdleave后AzureAdJoined一直是NO.md)
+- [第15章　Office 提示找不到许可证，无法激活](docs/第15章-Office提示找不到许可证，无法激活.md)
+- [第16章　门户里找不到「安装 Office」按钮](docs/第16章-门户里找不到「安装Office」按钮.md)
+- [第17章　Office、Teams、OneDrive 反复要求登录](docs/第17章-Office、Teams、OneDrive反复要求登录.md)
 - 第18章　登录名后缀是 .local，云端不认
 - 第19章　电脑注册到了错误的租户或国际版
 - 第20章　Office 进入功能受限模式

@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="cmd"><div class="cbar">管理员: 命令提示符<span class="ctl">— □ ×</span></div>
+<pre>| Diagnostic Data                                                      |
+
+     Diagnostics Reference : www.microsoft.com/aadjerrors
+              User Context : SYSTEM
+      AD Connectivity Test : <span class="g">PASS</span>    <span class="y">&lt;- 能连上域控制器</span>
+     AD Configuration Test : <span class="g">PASS</span>    <span class="y">&lt;- 读到了 SCP</span>
+        DRS Discovery Test : <span class="g">PASS</span>    <span class="y">&lt;- 找到了设备注册服务</span>
+     DRS Connectivity Test : <span class="g">PASS</span>    <span class="y">&lt;- 能连上设备注册服务</span>
+    Token acquisition Test : <span class="g">PASS</span>
+     Fallback to Sync-Join : ENABLED
+
+     Previous Registration : 2026-12-28 02:16:43.000 UTC
+         Registration Type : sync
+               Error Phase : <span class="hl2">join</span>
+          Client ErrorCode : <span class="r hl2">0x801c03f2</span>
+          Server ErrorCode : <span class="r hl2">DirectoryError</span>   <span class="y">&lt;- 云端还没有这台电脑：等同步</span>
+            Server Message : The device object by the given id (...) isn't found.</pre></div>
+<div class="legend" style="width:900px">哪一项测试是 FAIL，就按本章第 4 步的表处理那一项。全部 PASS 只有 DirectoryError 时，通常是在等同步。</div></div></body></html>
