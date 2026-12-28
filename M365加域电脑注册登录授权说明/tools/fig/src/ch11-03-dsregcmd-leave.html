@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="cmd"><div class="cbar">管理员: 命令提示符<span class="ctl">— □ ×</span></div>
+<pre>C:\Windows\system32&gt; dsregcmd /leave
+
+C:\Windows\system32&gt; dsregcmd /leave
+
+C:\Windows\system32&gt; dsregcmd /status
+
++----------------------------------------------------------------------+
+| Device State                                                         |
++----------------------------------------------------------------------+
+
+             AzureAdJoined : <span class="hl2">NO</span>    <span class="y">&lt;- 已退出云端注册</span>
+          EnterpriseJoined : NO
+              DomainJoined : <span class="g hl2">YES</span>   <span class="y">&lt;- 仍在公司域里，没有退域</span>
+                DomainName : SAMPLE</pre></div>
+<div class="legend" style="width:900px">窗口标题是「管理员: 命令提示符」，提示符是 C:\Windows\system32&gt;。dsregcmd /leave 成功时通常没有输出。然后重启电脑。</div></div></body></html>

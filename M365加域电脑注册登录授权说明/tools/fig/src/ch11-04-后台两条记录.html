@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="browser" style="width:1000px"><div class="tabbar"><div class="tab">设备 - Microsoft Entra 管理中心</div></div>
+<div class="addrbar">← →<div class="addr"><span class="lock"></span>entra.microsoftonline.cn</div></div>
+<div style="padding:16px 18px;min-height:260px">
+  <div style="font-size:20px;font-weight:600;margin-bottom:10px">设备 | 所有设备</div>
+  <div style="display:flex;gap:10px;margin-bottom:10px"><span class="input" style="width:280px">ZHANGSAN-PC</span><span class="btn">禁用</span><span class="btn hl">删除 <span class="n in">2</span></span></div>
+  <table class="t" style="width:100%;font-size:13px">
+  <tr><th style="width:30px"></th><th>名称</th><th>已启用</th><th>联接类型</th><th>MDM</th><th>活动</th></tr>
+  <tr style="background:#e9f5e9"><td><span class="check"></span></td><td>ZHANGSAN-PC</td><td>是</td><td><b>已加入 Microsoft Entra 混合</b>　<span class="tag g">保留</span></td><td>无</td><td>2026/12/28</td></tr>
+  <tr style="background:#fde7e9"><td><span class="check on"></span></td><td>ZHANGSAN-PC</td><td>是</td><td class="hl"><b>已注册 Microsoft Entra</b> <span class="n in">1</span>　<span class="tag r">删除</span></td><td>Microsoft Intune</td><td>2026/12/20</td></tr>
+  </table>
+</div></div>
+<div class="legend" style="width:1000px"><span class="n">1</span>多出来的「已注册」记录（如果在 Intune 里有对应设备，先在 Intune 停用或删除）　<span class="n">2</span>只删这一条，不要删「混合」那条。界面以实际为准。</div></div></body></html>
