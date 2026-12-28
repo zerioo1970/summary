@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<div class="grid2" style="gap:30px">
+ <div class="box blue" style="text-align:left"><h4 style="text-align:center">注册到 Entra ID：管「身份」</h4>
+ · 这台电脑是谁？可不可信？<br/>· 结果：能拿到 PRT，应用自动登录<br/>· 记录在：Entra 管理中心 →「设备」<br/>· 加域电脑的正确类型：<b>已加入 Microsoft Entra 混合</b></div>
+ <div class="box" style="text-align:left"><h4 style="text-align:center">注册到 Intune：管「设备」</h4>
+ · 这台电脑按公司规定配置了吗？<br/>· 结果：IT 能下发策略、推送软件<br/>· 记录在：Intune 管理中心 →「设备」<br/>· 要先有 Entra 身份，才能注册</div>
+</div>
+<div class="arrow" style="margin:10px 0">↓ 正常加域电脑</div>
+<div class="box green">ZHANGSAN-PC：Entra 里一条「混合加入」记录 → 这条记录注册到 Intune</div>
+<div class="arrow" style="margin:10px 0">↓ 有问题的加域电脑</div>
+<div class="box orange">ZHANGSAN-PC：Entra 里「混合加入」+「已注册」两条记录，其中「已注册」那条也注册到了 Intune</div>
+</div></div></body></html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<table class="t" style="width:860px">
+<tr><th style="width:150px">时间</th><th style="width:270px">发生了什么</th><th>员工能感觉到的</th></tr>
+<tr><td><span class="tag o">登录之前</span><br/>IT 建好账号后</td><td><b>环节一 账号同步</b><br/>SYNC01 把张三的账号写到云端</td><td class="muted">感觉不到</td></tr>
+<tr><td><span class="tag o">登录之前</span><br/>电脑加入域后</td><td><b>环节二 设备混合加入</b><br/>ZHANGSAN-PC 在云端登记</td><td class="muted">感觉不到（要等同步，可能几十分钟）</td></tr>
+<tr><td><span class="tag">登录时</span><br/>Ctrl+Alt+Del</td><td><b>环节三 拿到 PRT</b><br/>CloudAP 在后台向 Entra ID 换回 PRT</td><td>输完密码就进桌面，PRT 稍后拿到</td></tr>
+<tr><td><span class="tag g">登录后</span><br/>打开应用</td><td><b>环节四 应用自动登录</b><br/>WAM 用 PRT 换令牌</td><td>Edge、Teams、OneDrive 不要求输密码</td></tr>
+<tr><td><span class="tag g">登录后</span><br/>首次打开 Word</td><td><b>环节五 许可证授权</b><br/>Word 向许可证服务确认</td><td>Word 显示已激活</td></tr>
+<tr><td><span class="tag g">登录后</span><br/>后台定期</td><td><b>环节六 Intune 管理</b><br/>电脑注册到 Intune，定期领取策略</td><td>可能多出公司门户等 IT 推送的软件</td></tr>
+</table></div></div></body></html>

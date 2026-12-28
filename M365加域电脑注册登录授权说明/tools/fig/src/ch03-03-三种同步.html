@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<div class="grid3">
+ <div class="box gray"><h4>账号同步</h4>本地 AD → 云端 Entra ID<br/><span class="small">同步服务器后台进行<br/>员工不用操作</span></div>
+ <div class="box blue"><h4>Edge 数据同步</h4>收藏夹、密码、历史 ↔ 云端<br/><span class="small">在 Edge 用工作账号登录<br/>并打开同步后</span></div>
+ <div class="box green"><h4>OneDrive 文件同步</h4>OneDrive 文件夹 ↔ 云端<br/><span class="small">登录 OneDrive 客户端后<br/>持续进行</span></div>
+</div>
+<div class="legend" style="max-width:none">后两种同步都要先完成用户登录；用户登录又要先完成账号同步。所以账号同步出问题，后两种也做不了。</div>
+</div></div></body></html>

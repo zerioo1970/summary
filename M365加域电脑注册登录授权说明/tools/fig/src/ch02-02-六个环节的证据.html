@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<div class="flow">
+ <div class="grid2" style="grid-template-columns:240px 1fr"><div class="box gray" style="display:flex;align-items:center;justify-content:center;font-weight:bold">环节一 账号同步</div><div class="box gray" style="text-align:left">门户 portal.partner.microsoftonline.cn 能用 zhangsan@sample.com.cn 登录</div></div>
+ <div class="grid2" style="grid-template-columns:240px 1fr"><div class="box gray" style="display:flex;align-items:center;justify-content:center;font-weight:bold">环节二 设备混合加入</div><div class="box gray" style="text-align:left">dsregcmd：AzureAdJoined : <b class="green">YES</b>，DomainJoined : <b class="green">YES</b></div></div>
+ <div class="grid2" style="grid-template-columns:240px 1fr"><div class="box blue" style="display:flex;align-items:center;justify-content:center;font-weight:bold">环节三 拿到 PRT</div><div class="box blue" style="text-align:left">dsregcmd：AzureAdPrt : <b class="green">YES</b></div></div>
+ <div class="grid2" style="grid-template-columns:240px 1fr"><div class="box blue" style="display:flex;align-items:center;justify-content:center;font-weight:bold">环节四 应用自动登录</div><div class="box blue" style="text-align:left">Edge「选择帐户」里列出工作账号，不要求输密码</div></div>
+ <div class="grid2" style="grid-template-columns:240px 1fr"><div class="box green" style="display:flex;align-items:center;justify-content:center;font-weight:bold">环节五 许可证授权</div><div class="box green" style="text-align:left">Word →「文件」→「帐户」：订阅产品，属于 zhangsan@sample.com.cn</div></div>
+ <div class="grid2" style="grid-template-columns:240px 1fr"><div class="box" style="display:flex;align-items:center;justify-content:center;font-weight:bold">环节六 Intune 管理</div><div class="box" style="text-align:left">设置 → 帐户 → 访问工作或学校帐户：域账号那一项有「信息」按钮</div></div>
+</div>
+<div class="legend" style="max-width:none">从上往下逐行确认：<b>第一个看不到证据的环节，就是出问题的地方</b>。</div>
+</div></div></body></html>
