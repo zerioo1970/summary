@@ -15,7 +15,7 @@ def link(m):
     if f in docs:
         return f'- [{key}　{title}](docs/{f}){rest}'
     return f'- {key}　{title}{rest}'
-t = re.sub(r'^- \[?(第\d\d章|附录[A-E])　([^\]\n：]+)(?:\]\([^)]*\))?(：[^\n]*)?$', link, t, flags=re.M)
+t = re.sub(r'^- \[?(第\d\d章|附录[A-F])　([^\]\n：]+)(?:\]\([^)]*\))?(：[^\n]*)?$', link, t, flags=re.M)
 
 def done(keys):
     have = [k for k in keys if any(d.startswith(k + '-') for d in docs)]
@@ -24,7 +24,7 @@ rows = {
     '一　整体原理和过程': [f'第{i:02d}章' for i in range(1, 5)],
     '二　每一步的原理和操作': [f'第{i:02d}章' for i in range(5, 11)],
     '三　常见问题和解决办法': [f'第{i:02d}章' for i in range(11, 22)],
-    '附录': ['附录' + c for c in 'ABCDE'],
+    '附录': ['附录' + c for c in 'ABCDEF'],
 }
 for name, keys in rows.items():
     t = re.sub(r'^(\| ' + re.escape(name) + r' \| [^|]+ \| )[^|]+( \|)$', lambda m: m.group(1) + done(keys) + m.group(2), t, flags=re.M)
