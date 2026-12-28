@@ -37,6 +37,8 @@
   powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -CheckLicense -ClientId <应用ID> -TenantId <租户ID>
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -OfflineInstall
 #>
 [CmdletBinding()]
 param(
@@ -57,7 +59,7 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.3'
+$ScriptVersion = '1.4'
 $IsWin = [Environment]::OSVersion.Platform -eq 'Win32NT'
 $Chapter = '（详见说明文档{0}）'
 $FileOnly = [bool]$DsregFile
@@ -492,10 +494,24 @@ function Test-Network {
                 -Reason '请求经过公司代理，返回了拒绝访问，可能是代理没有放行这个地址。' `
                 -Fix @('把检查报告发给 IT，请 IT 确认代理放行了这个地址（地址清单见说明文档附录 B）。') `
                 -Ref ($Chapter -f '第 4 章')
+        } elseif ($OfflineInstall -and ($t.Url -match 'officecdn|portal\.partner') -and ($r.Info -notlike 'HTTP 407*')) {
+            # 离线安装时这两个地址不影响安装和激活，单独给原因和办法
+            if ($t.Url -match 'officecdn') {
+                $why = '离线安装不需要这个地址；但装好后 Office 默认从这个地址更新，连不上就收不到更新，除非 IT 配置了从共享盘更新。'
+                $fix = @('可以继续离线安装，不影响安装和激活。',
+                         '需要 Office 自动更新时，请 IT 放行 officecdn.microsoft.com，或按第 23 章 23.6 节第 3 步配置从共享盘更新。')
+                $ref = '第 23 章 23.6 节'
+            } else {
+                $why = '离线安装不需要这个地址；但在门户里查看订阅、注销设备会受影响。'
+                $fix = @('可以继续离线安装，不影响安装和激活。',
+                         '需要用门户时，换一台能上网的电脑打开门户，或请 IT 放行这个地址。')
+                $ref = '第 4 章'
+            }
+            Add-Result $name '警告' ('{0}，连不上：{1}' -f $t.Use, $r.Info) -Reason $why -Fix $fix -Ref ($Chapter -f $ref)
         } else {
             $lvl = if ($t.Must -or $r.Info -like 'HTTP 407*') { '不通过' } else { '警告' }
             Add-Result $name $lvl ('{0}，连不上：{1}' -f $t.Use, $r.Info) `
-                -Reason $(if ($r.Info -like 'HTTP 407*') { '公司代理要求身份验证，Office 和系统账户可能过不了代理，下载、激活或设备注册会失败。' } elseif ($OfflineInstall -and ($t.Url -match 'officecdn|portal\.partner')) { '这个地址连不上。离线安装不需要它，但装好后 Office 自动更新会失败，除非 IT 配置了从共享盘更新（第 23 章 23.6 节）。' } elseif ($t.Must) { '这个地址连不上，Office 会下载失败或激活失败。' } else { '这个地址连不上，Office 部分功能或混合加入可能失败。' }) `
+                -Reason $(if ($r.Info -like 'HTTP 407*') { '公司代理要求身份验证，Office 和系统账户可能过不了代理，下载、激活或设备注册会失败。' } elseif ($t.Must) { '这个地址连不上，Office 会下载失败或激活失败。' } else { '这个地址连不上，Office 部分功能或混合加入可能失败。' }) `
                 -Fix @('确认电脑能上网；在公司外面时先连 VPN。',
                        '把检查报告发给 IT，请 IT 在防火墙和代理上放行这个地址（地址清单见说明文档附录 B）。') `
                 -Ref ($Chapter -f '第 4 章')
@@ -572,7 +588,15 @@ function Get-Verdict {
     }
     if ($fail.Count) { return @{ Text = '暂时不能安装：有 {0} 项不通过，请先按下面的办法处理。' -f $fail.Count; Color = 'Red' } }
     $adminWarn = @($warn | Where-Object { $_.Name -eq '管理员权限' })
-    if ($warn.Count -and $adminWarn.Count -eq $warn.Count) { return @{ Text = '条件都满足，但你不是本机管理员：请 IT 安装或推送 Office。'; Color = 'Yellow' } }
+    # 离线安装时，officecdn 和门户的警告不影响安装和激活
+    $offWarn = @($warn | Where-Object { $OfflineInstall -and $_.Name -match 'officecdn|portal\.partner' })
+    if ($warn.Count -and ($adminWarn.Count + $offWarn.Count) -eq $warn.Count) {
+        $t = '条件满足，可以离线安装'
+        if (-not $offWarn.Count) { $t = '条件都满足' }
+        if ($adminWarn.Count) { $t += '，但你不是本机管理员：请 IT 安装或推送 Office' }
+        if ($offWarn.Count) { $t += '；装好后 Office 的自动更新要由 IT 安排（第 23 章 23.6 节）' }
+        return @{ Text = $t + '。'; Color = 'Yellow' }
+    }
     if ($warn.Count) { return @{ Text = '可以安装，但有 {0} 项需要注意：不处理的话，Office 可能不能自动登录或激活。' -f $warn.Count; Color = 'Yellow' } }
     return @{ Text = '可以安装。'; Color = 'Green' }
 }

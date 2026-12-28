@@ -86,7 +86,7 @@ Word →「文件」→「帐户」→「注销」，关闭所有 Office 程序�
 **处理步骤**：
 
 1. 请 IT 为这台电脑放行激活地址（附录 B）。
-2. 确实不能联网时，按微软的建议，请 IT 评估改装 Office LTSC 专业增强版 2021，用 KMS 或 Active Directory 等传统方式激活（需要另外购买对应的批量许可）。
+2. 确实不能联网时，按微软的建议，请 IT 评估改装 Office LTSC 专业增强版 2024，用 KMS 或 Active Directory 等传统方式激活（需要另外购买对应的批量许可；Office LTSC 2021 已于 2026 年 10 月结束支持，新装的电脑收不到安全更新，不要再选）。
 
 **怎样算处理好**：电脑能定期连上许可证服务，或者换用了不需要联网激活的 Office 版本。
 
@@ -115,6 +115,8 @@ Word →「文件」→「帐户」→「注销」，关闭所有 Office 程序�
 
 - [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps)（2026-12 查阅）
 - [由世纪互联运营的 Microsoft 365 - Service Descriptions](https://learn.microsoft.com/zh-cn/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-operated-by-21vianet)（2026-12 查阅）
+- [Office LTSC 2024 - Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024)（2026-12 查阅）
+- [Office LTSC 2021 - Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021)（2026-12 查阅）
 
 ## 下一章
 

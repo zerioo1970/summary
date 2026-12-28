@@ -28,7 +28,7 @@ Intune 注册（Intune enrollment）是把电脑交给公司的 Intune 服务**�
 | 能做什么 | 拿 PRT，应用自动登录 | 推送策略和软件、检查合规、远程锁定或擦除 |
 | 顺序 | 先完成 | 之后才能注册（要用登录用户的身份） |
 
-一台电脑可以只混合加入而不注册 Intune：自动登录照常，只是 IT 不能通过 Intune 管它。
+一台电脑可以只混合加入而不注册 Intune：自动登录照常，只是 IT 不能通过 Intune 管它。但公司的条件访问如果要求「设备合规」，没注册 Intune 的电脑打开邮件、文件时会被拒绝（错误 AADSTS53000，第 22 章）。
 
 ## 10.2 加域电脑怎样自动注册到 Intune
 
@@ -44,9 +44,9 @@ graph TB
 
 要点：
 
-- 组策略位置：「计算机配置」→「管理模板」→「Windows 组件」→「MDM」→「使用默认 Microsoft Entra 凭据启用自动 MDM 注册」。
-- 这个计划任务由注册客户端创建，名字类似「Schedule created by enrollment client for automatically enrolling in MDM from Microsoft Entra ID」，可以在任务计划程序里看到。
-- 注册用的是登录用户的身份，所以要求混合加入已经完成、用户在 Intune 的注册范围内。
+- 组策略位置：「计算机配置」→「管理模板」→「Windows 组件」→「MDM」→「使用默认 Microsoft Entra 凭据启用自动 MDM 注册」。在域控制器的组策略管理编辑器里，路径中间多一层「策略」（10.5 节第 2 步）。
+- 这个计划任务由注册客户端创建，名字类似「Schedule created by enrollment client for automatically enrolling in MDM from Microsoft Entra ID」。查看方法：打开「任务计划程序」→「任务计划程序库」→「Microsoft」→「Windows」→「EnterpriseMgmt」，看这个任务的「上次运行结果」；「历史记录」选项卡里有日志。
+- 注册用的是登录用户的身份，所以要求混合加入已经完成、用户在 Intune 的注册范围内，并且账号分配了包含 Intune 的许可证（E3 里的 Intune 这一项没被关掉）。
 - 如果云端要求多重身份验证，会弹出通知让你完成验证。
 
 ## 10.3 注册后 IT 能做什么、看不到什么
@@ -148,14 +148,15 @@ graph TB
 
 **现象**：「访问工作或学校帐户」里点开域那一项，只有「断开连接」之类的按钮，没有「信息」。
 
-**原因**：电脑没有注册到 Intune。可能是公司没有启用 Intune、订阅是 Office 365 E3、组策略没有下发到这台电脑，或者你的账号不在 MDM 用户范围内。
+**原因**：电脑没有注册到 Intune。可能是公司没有启用 Intune、订阅是 Office 365 E3、组策略没有下发到这台电脑、你的账号不在 MDM 用户范围内，或者账号没有 Intune 许可证。
 
 **处理步骤**：
 
 1. 问 IT 公司是否用 Intune 管理加域电脑。用的话继续下面的步骤。
 2. 打开普通命令提示符，运行 `C:\Users\zhangsan> gpupdate /force`，然后注销重新登录。
 3. 等 30 分钟后再看「信息」按钮。
-4. 仍然没有，把 `dsregcmd /status` 的输出发给 IT。
+4. 仍然没有，在普通命令提示符运行 `C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\dsreg.txt`，把 `C:\Users\zhangsan\dsreg.txt` 发给 IT。
+5. IT：在员工电脑上按 10.2 节的方法看 EnterpriseMgmt 任务的「上次运行结果」。`0x80180026` 表示组策略「禁用 MDM 注册」被打开了，要关掉；其他错误按微软《诊断 MDM 注册》排查，并确认账号有 Intune 许可证。
 
 **怎样算处理好**：出现「信息」按钮，显示由示例科技管理。
 

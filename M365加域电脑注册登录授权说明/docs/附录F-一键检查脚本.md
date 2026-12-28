@@ -97,7 +97,7 @@ powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -CheckLicense -
 
 | 参数 | 作用 |
 |---|---|
-| `-CheckLicense -ClientId <应用ID> -TenantId <租户ID>` | 自动查询自己账号的许可证：弹出世纪互联版登录窗口，查「Microsoft 365 企业应用版」是否已分配并启用。世纪互联版不能用微软全球注册的 Graph PowerShell 应用，`<应用ID>`、`<租户ID>` 要向 IT 要（IT 按附录 D 的 D.1 节注册应用，并给这个应用授予 `User.Read` 委托权限的管理员同意）。电脑上还要有 `Microsoft.Graph.Authentication` 模块 |
+| `-CheckLicense -ClientId <应用ID> -TenantId <租户ID>` | 自动查询自己账号的许可证：弹出世纪互联版登录窗口，查「Microsoft 365 企业应用版」是否已分配并启用。世纪互联版不能用微软全球注册的 Graph PowerShell 应用，`<应用ID>`、`<租户ID>` 要向 IT 要（IT 按附录 D 的 D.1 节注册的「M365 安装检查（员工）」应用，只有 `User.Read` 委托权限，已授予管理员同意，并添加了 WAM 重定向 URI）。登录窗口报错或卡住时，请 IT 先确认这条重定向 URI 已添加。电脑上还要有 `Microsoft.Graph.Authentication` 模块 |
 | `-Bitness x86` | 准备装 32 位 Office 时用（默认按 64 位检查） |
 | `-NoNetwork` | 跳过网络检查 |
 | `-OfflineInstall` | 准备用 Office 部署工具离线安装时用（F.8 节、第 23 章） |
@@ -131,7 +131,7 @@ Install-Module Microsoft.Graph.Authentication -Scope AllUsers
 | 双重状态 | `WorkplaceJoined : NO` | `WorkplaceJoined : YES`（本机账户下不建议 `dsregcmd /leave`，按第 22 章处理） | |
 | 租户 | `AuthCodeUrl` 的域名是 `login.partner.microsoftonline.cn` | 无法判断时 | 域名是国际版 `login.microsoftonline.com` |
 | PRT | `AzureAdPrt : YES` | `AzureAdPrt : NO`（按诊断信息给办法） | |
-| 网络 | 目标服务器有回应（任何 HTTP 状态码都算通） | 证书校验失败（多为代理 SSL 检查）；经过代理返回 403；非必需地址（Office 客户端服务、证书吊销列表、设备注册）不通 | Office 下载、激活、登录、门户地址连不上；任何地址代理返回 407（要求身份验证） |
+| 网络 | 目标服务器有回应（任何 HTTP 状态码都算通） | 证书校验失败（多为代理 SSL 检查）；经过代理返回 403；非必需地址（Office 客户端服务、证书吊销列表、设备注册）不通 | Office 下载、激活、登录、门户地址连不上（加 `-OfflineInstall` 时下载和门户只给警告，见 F.8 节）；任何地址代理返回 407（要求身份验证） |
 | 许可证（加参数时） | 企业应用版状态 Success | 状态 Pending…（正在开通） | 没有分配，或企业应用版被关闭 |
 
 网络检查走系统的代理设置（「Internet 选项」里的代理）。经过代理时，407、403 这类回应来自代理本身，程序按上表单独判断；代理环境下的结果仍建议在公司网络里实测确认。
@@ -151,13 +151,13 @@ Install-Module Microsoft.Graph.Authentication -Scope AllUsers
 
 ## F.7 验证情况
 
-- 编写和测试环境：PowerShell 7.7.1（Linux）。用 `-DsregFile` 输入多种 dsregcmd 输出（正常、双重状态 + PRT 失败、国际版租户、非加域电脑只添加了工作帐户、UTF-16 编码文件），验证了判断和报告；网络检查实际连接了 9 个地址。
+- 编写和测试环境：PowerShell 7.7.1（Linux）。用 `-DsregFile` 输入多种 dsregcmd 输出（正常、双重状态 + PRT 失败、国际版租户、非加域电脑只添加了工作帐户、UTF-16 编码文件），验证了判断和报告；网络检查实际连接了 9 个地址。`-OfflineInstall` 用改成不存在域名的地址模拟连不上，验证过判定级别、原因和结论文字。
 - 用 PSScriptAnalyzer 按 Windows PowerShell 5.1（Windows 10/11 自带的版本）检查了语法、命令和 .NET 类型的兼容性，没有问题。
 - **没有在真实的 Windows 电脑上运行过**：Windows 版本、管理员组、已装 Office（注册表、商店版）、本机账户判断、`dsregcmd`、`-CheckLicense` 登录这几部分，要在你们的电脑上实际跑一次确认。网络结果也要在公司网络（含代理）里实测。建议 IT 先在下面几种电脑上各跑一次：正常的加域电脑、本机账户登录的电脑、预装家庭版 Office 的新电脑、装有 MSI 版 Office 2016 的旧电脑。
 
 ## F.8 离线安装前的检查
 
-用 Office 部署工具离线安装（第 23 章）时，加 `-OfflineInstall` 参数运行：
+用 Office 部署工具离线安装（第 23 章）时，加 `-OfflineInstall` 参数运行。要在**准备安装的那台员工电脑上**、由员工本人在自己登录的会话里运行，不要用管理员窗口（否则 dsregcmd 一项不准，F.3 节）。在「M365安装检查」文件夹空白处右键「在终端中打开」，运行下面的命令，或者运行 `.\双击运行检查.cmd -OfflineInstall`：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -OfflineInstall
@@ -165,7 +165,7 @@ powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -OfflineInstall
 
 | 检查项 | 加了 `-OfflineInstall` 后 |
 |---|---|
-| `officecdn.microsoft.com`（下载安装文件）、`portal.partner.microsoftonline.cn`（门户） | 连不上只给**警告**：离线安装不需要它们，但装好后 Office 自动更新会失败，除非 IT 配置了从共享盘更新 |
+| `officecdn.microsoft.com`（下载安装文件）、`portal.partner.microsoftonline.cn`（门户） | 连不上只给**警告**：离线安装不需要它们。officecdn 连不上时，装好后 Office 收不到更新，除非 IT 按第 23 章 23.6 节第 3 步配置从共享盘更新；门户连不上时，员工在门户里查看订阅、注销设备会受影响。代理返回 407 时仍判**不通过**（F.5 节） |
 | `login.partner.microsoftonline.cn`（登录）、`officeclient.microsoft.com`、`activation.sls.microsoft.com`（激活） | 和平时一样，连不上就**不通过**：装好后第一次激活必须能连上 |
 | 已安装的 Office、本机账户、dsregcmd、管理员权限等其他项目 | 和平时一样 |
 

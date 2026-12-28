@@ -59,6 +59,8 @@
 
 上表只摘了和本说明有关的部分，防火墙配置请下载官方完整清单（JSON）。
 
+离线安装（第 23 章）时：下载电脑要能打开微软下载中心和 `officecdn.microsoft.com`；员工电脑可以连不上 `officecdn.microsoft.com`（但装好后收不到更新，除非 IT 配置了从共享盘更新），`officeclient.microsoft.com`、`activation.sls.microsoft.com` 和登录地址必须放行。
+
 ## B.5 各应用
 
 | 应用 | 地址 |

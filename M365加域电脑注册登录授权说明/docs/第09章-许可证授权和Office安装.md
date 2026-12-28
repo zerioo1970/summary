@@ -13,13 +13,13 @@
 
 ## 开始之前
 
-- 前四个环节正常：能用工作账号登录门户，`AzureAdPrt : YES`。
+- 前四个环节正常时，Office 能自动登录并激活：能用工作账号登录门户，`AzureAdPrt : YES`。PRT 不正常时也可以手动输入账号激活，除非公司的条件访问要求公司电脑（第 22 章原因二）。
 - 安装 Office 需要本机管理员权限，或者由 IT 统一推送。
 - 第 3 章 3.4 节讲过：`AzureAdPrt : YES` 只说明身份验证通过，**不能**说明有 Office 许可证。
 
 ## 9.1 许可证挂在云端账号上
 
-许可证是 IT 在管理中心分配给**账号**的，不是分配给电脑的。一个 E3 许可证里包含很多项服务（官方叫「服务计划」），决定能不能用桌面版 Office 的是其中一项：**Microsoft 365 企业应用版**（Microsoft 365 Apps for enterprise）。
+许可证是 IT 在管理中心分配给**账号**的，不是分配给电脑的。一个 E3 许可证里包含很多项服务（官方叫服务计划 Service plan，是许可证里每一项服务各自的开关），决定能不能用桌面版 Office 的是其中一项：**Microsoft 365 企业应用版**（Microsoft 365 Apps for enterprise）。
 
 ![许可证和服务计划的关系](images/ch09-01-许可证结构.png)
 
@@ -41,7 +41,7 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 | 每人可在 5 台 PC 或 Mac 上安装 | 有 | 有 |
 | 共享计算机激活（多人共用一台电脑） | 有 | 服务说明的功能表没有单列，以 IT 向世纪互联确认的为准 |
 
-两种 E3 都能用桌面版 Office。区别主要在 Intune 和 Entra ID P1：只有 Office 365 E3 时，第 10 章的 Intune 部分不适用。
+两种 E3 都能用桌面版 Office。区别主要在 Intune 和 Entra ID P1：只有 Office 365 E3 时，第 10 章（Intune）和第 22 章原因二（条件访问，要 Entra ID P1）不适用。
 
 ## 9.3 安装前的 5 项检查
 
@@ -57,7 +57,7 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 | ② 允许自己安装 | 员工 | 门户首页有没有「安装应用」 | 能看到安装按钮；看不到见第 16 章 |
 | ③ 网络 | 员工 | 第 4 章 4.3 节 | `officecdn.microsoft.com`、`officeclient.microsoft.com`、`activation.sls.microsoft.com`、`login.partner.microsoftonline.cn` 能连上 |
 | ④ 本机条件 | 员工 | 见下表 | 都满足 |
-| ⑤ 账号身份 | 员工 | `whoami`、`dsregcmd /status` | 用域账号登录 Windows（第 22 章）；`TenantName` 是示例科技，`AzureAdPrt : YES`，`WorkplaceJoined : NO` |
+| ⑤ 账号身份 | 员工 | 普通命令提示符（开始菜单搜索 `cmd`）运行 `whoami`：显示 `sample\zhangsan` 是域账号，显示 `zhangsan-pc\…` 是本机账户（第 22 章）；再运行 `dsregcmd /status` 看右边三个字段 | 用域账号登录 Windows（第 22 章）；`TenantName` 是示例科技，`AzureAdPrt : YES`，`WorkplaceJoined : NO` |
 
 第 ④ 项本机条件：
 
@@ -82,7 +82,7 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 
 *示意图，与真实界面可能有细节差异*
 
-**看到什么算做对**：列表里有 Microsoft 365 E3 或 Office 365 E3，下面包含「Microsoft 365 企业应用版」或 Office 相关的项。
+**看到什么算做对**：列表里有 Microsoft 365 E3 或 Office 365 E3，下面包含「Microsoft 365 企业应用版」或 Office 相关的项。IT 关掉某一项服务计划后，这里是否还会显示，以实际为准；最终以 IT 在管理中心（9.5 节）看到的为准。
 
 ### 第 2 步：安装（谁来做：员工，公司允许自己安装时）
 
@@ -92,6 +92,8 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 4. 安装程序自动下载并安装，完成后显示「一切就绪！」之类的提示。
 
 **看到什么算做对**：开始菜单里出现 Word、Excel、PowerPoint、Outlook。
+
+**不对时**：安装程序报错或进度很久不动，记下错误代码（例如 `30xx-xxxx` 这种格式）并截图；先按第 4 章 4.3 节测试 `officecdn.microsoft.com`，不通或仍报错，就交给 IT。
 
 如果公司由 IT 统一推送 Office（例如通过 Intune 或 SCCM），门户里可能没有「安装应用」按钮，这是正常的，等推送或问 IT。怎样确认 Intune 推送的 Office 装好了，见第 23 章 23.3 节。
 
@@ -141,7 +143,7 @@ graph TB
 
 - 第二步就是第 8 章讲的自动登录。PRT 正常时，激活过程不用你输入密码。
 - 第四步只看云端账号的许可证，和电脑的注册状态无关。
-- 许可证保存在电脑上，之后 Office 会定期在后台复查。
+- 保存在电脑上的是一个许可证令牌（licensing token）文件，按 Windows 用户分别存放在 `%localappdata%\Microsoft\Office\Licenses`，有有效期。Office 定期联网续订它；长时间续订不上会进入功能受限模式（9.8 节、第 20 章）；换账号或重装后残留的旧令牌，按第 15 章第 6 步清理。
 
 ## 9.7 员工：在 Word 里确认已激活
 
@@ -187,10 +189,10 @@ graph TB
 
 **处理步骤**：
 
-1. 运行 `dsregcmd /status`，确认 `AzureAdPrt : YES`，不是则先看第 13 章。
+1. 打开普通命令提示符（不要以管理员身份运行），运行 `dsregcmd /status`，在 SSO State 段确认 `AzureAdPrt : YES`，不是则先看第 13 章。
 2. 在 Word「文件」→「帐户」里看「用户信息」，不是工作账号就点「注销」，再用 `zhangsan@sample.com.cn` 登录。
-3. 「文件」→「帐户」→「关于 Word」看产品名称，是家庭版、个人版等消费者版时，请 IT 卸载后安装企业应用版。
-4. 仍然不行，按 9.4 节第 1 步查看订阅，没有就找 IT 分配许可证（第 15 章）。
+3. 按 9.4 节第 1 步查看订阅，没有就找 IT 分配许可证（第 15 章）。
+4. 「文件」→「帐户」→「关于 Word」看产品名称，是家庭版、个人版等消费者版时，请 IT 卸载后安装企业应用版。
 
 **怎样算处理好**：Word 帐户页显示订阅产品，属于工作账号。
 

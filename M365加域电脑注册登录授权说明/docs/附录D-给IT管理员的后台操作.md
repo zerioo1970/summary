@@ -12,35 +12,52 @@
 
 ### 第 1 步：注册自己的应用（谁来做：IT 管理员，一次即可）
 
-微软《Use Microsoft Graph PowerShell authentication commands》说明：全球注册的应用不会复制到 Azure China，连接时必须用自己注册的应用。所以世纪互联版要先在 Entra 里注册一个应用，给 Graph PowerShell 使用：
+微软《Use Microsoft Graph PowerShell authentication commands》说明：全球注册的应用不会复制到 Azure China，连接时必须用自己注册的应用。所以世纪互联版要先在 Entra 里注册应用，给 Graph PowerShell 使用。
 
-1. Entra 管理中心 `https://entra.microsoftonline.cn` →「标识」→「应用程序」→「应用注册」→「新注册」。
-2. 名称填「Graph PowerShell（IT）」，支持的帐户类型选「仅此组织目录中的帐户」。
+建议注册**两个**应用，把高权限和员工自查分开：
+
+| 应用 | 给谁用 | 权限 | 需要分配 |
+|---|---|---|---|
+| Graph PowerShell（IT） | IT 管理员，用于 D.2–D.6 和正文里 IT 的 Graph 命令 | 下面权限表的前三行 | 是，只分配给 IT |
+| M365 安装检查（员工） | 全体员工，用于附录 F 的 `-CheckLicense` | 只有 `User.Read` | 否 |
+
+只注册一个应用、又给全体员工用时，所有员工都能用这个带高权限同意的应用登录（实际能做的事仍受各自角色限制），微软建议高权限应用开启「需要分配」，只让指定的人使用。
+
+两个应用的注册步骤相同，名称和权限不同：
+
+1. Entra 管理中心 `https://entra.microsoftonline.cn` →「Entra ID」（旧版界面叫「标识」）→「应用程序」→「应用注册」→「新注册」。
+2. 名称填「Graph PowerShell（IT）」（第二个填「M365 安装检查（员工）」），支持的帐户类型选「仅此组织目录中的帐户」。
 3. 重定向 URI 选「公共客户端/本机(移动和桌面)」，填 `http://localhost`，点「注册」。
 4. 记下「应用程序(客户端) ID」和「目录(租户) ID」。
-5. 「API 权限」→「添加权限」→「Microsoft Graph」→「委托的权限」，添加下面表里要用的权限，然后点「代表 示例科技 授予管理员同意」。
+5. 左侧「身份验证」→「添加重定向 URI」（或「添加平台」）→「移动和桌面应用程序」，填 `ms-appx-web://Microsoft.AAD.BrokerPlugin/<第 4 步记下的应用程序 ID>`，点「配置」。这一条供 Windows 的 WAM 登录窗口使用，少了它，登录窗口可能报错或卡住。
+6. 「API 权限」→「添加权限」→「Microsoft Graph」→「委托的权限」，添加下面表里要用的权限，然后点「代表 示例科技 授予管理员同意」。
+7. 只对 IT 应用做：「企业应用程序」→ 选刚创建的「Graph PowerShell（IT）」→「属性」→「需要分配」设为「是」→「保存」；再到「用户和组」→「添加用户/组」，把 IT 管理员加进去 →「分配」。
 
-| 用途 | 委托权限 | 登录账号需要的角色 |
-|---|---|---|
-| 查看设备（D.2） | `Device.Read.All` | 能读取目录的角色 |
-| 查看用户和许可证（D.4、D.5） | `User.Read.All`、`LicenseAssignment.Read.All` | 能读取目录的角色 |
-| 禁用、删除设备（D.3、D.6） | `Directory.AccessAsUser.All` | 云设备管理员、Intune 管理员或 Windows 365 管理员 |
-| 员工用检查脚本自查许可证（附录 F 的 `-CheckLicense`） | `User.Read` | 员工本人 |
+委托权限（Delegated permission）是应用「代表登录的人」调用 Graph：能做的事是「应用被授予的权限」和「登录账号自己的角色」两者都允许的部分。所以下表除了权限，还列了登录账号需要的角色。另一种是应用权限（Application permission），程序以自己的身份运行、不需要人登录，本附录不用。
+
+| 用途 | 应用 | 委托权限 | 登录账号需要的角色 |
+|---|---|---|---|
+| 查看设备（D.2） | IT | `Device.Read.All` | 能读取目录的角色 |
+| 查看用户和许可证（D.4、D.5） | IT | `User.Read.All`、`LicenseAssignment.Read.All` | 能读取目录的角色 |
+| 禁用、删除设备（D.3、D.6） | IT | `Directory.AccessAsUser.All` | 云设备管理员、Intune 管理员或 Windows 365 管理员 |
+| 员工用检查脚本自查许可证（附录 F 的 `-CheckLicense`） | 员工 | `User.Read` | 员工本人 |
 
 按 Graph API 参考，删除设备的委托权限只能用 `Directory.AccessAsUser.All`；`Device.ReadWrite.All` 只适用于应用权限，委托方式下用它删除会报权限不足。
 
 菜单名以 Entra 管理中心实际显示为准，详细步骤见《如何在 Microsoft Entra ID 中注册应用》。
 
-**看到什么算做对**：应用注册完成，API 权限一栏显示「已授予 示例科技」。
+**看到什么算做对**：两个应用都注册完成，API 权限一栏显示「已授予 示例科技」；「身份验证」里有 `http://localhost` 和 `ms-appx-web://Microsoft.AAD.BrokerPlugin/...` 两条重定向 URI；IT 应用的「需要分配」是「是」。把员工应用的应用程序 ID 和租户 ID 发给员工，用于附录 F。
 
 ### 第 2 步：安装模块并连接（谁来做：IT 管理员）
 
+本附录只用到三个子模块，不用装完整的 `Microsoft.Graph`（它有 40 多个子模块，下载量大，国内网络下容易中断）：`Get-MgDevice`、`Update-MgDevice`、`Remove-MgDevice`、`Get-MgSubscribedSku` 在 DirectoryManagement 里，`Get-MgUser`、`Get-MgUserLicenseDetail` 在 Users 里。
+
 ```powershell
-Install-Module Microsoft.Graph -Scope CurrentUser
+Install-Module Microsoft.Graph.Authentication, Microsoft.Graph.Identity.DirectoryManagement, Microsoft.Graph.Users -Scope CurrentUser
 Connect-MgGraph -Environment China -ClientId <应用ID> -TenantId <租户ID> -Scopes "Device.Read.All","User.Read.All","LicenseAssignment.Read.All"
 ```
 
-`<应用ID>`、`<租户ID>` 换成第 1 步记下的值。登录窗口卡住或超时时，先运行 `Set-MgGraphOption -DisableLoginByWAM $true` 改用浏览器登录（官方针对主权云的排障建议）。
+`<应用ID>`、`<租户ID>` 换成第 1 步记下的 IT 应用的值。登录窗口卡住或超时时，先运行 `Set-MgGraphOption -DisableLoginByWAM $true` 改用浏览器登录（官方针对主权云的排障建议）。
 
 **看到什么算做对**：运行 `Get-MgContext`，`Account` 是你的管理员账号，`Scopes` 里有刚才申请的权限。
 
@@ -96,7 +113,7 @@ Remove-MgDevice -DeviceId <Workplace 那一行的 Id>
 
 `Remove-MgDevice` 不会提示确认，执行前核对 Id。参数 `-DeviceId` 填的是对象的 `Id`，不是 dsregcmd 里的 `DeviceId`。
 
-6. **不要**删除 `ServerAd` 记录。只在云端删除仍在 AD 里的 Windows 10/11 混合设备，Entra Connect 会把它重新同步成「挂起」状态，电脑要重新注册。
+6. **不要**删除 `ServerAd` 记录。只在云端删除仍在 AD 里的 Windows 10/11 混合设备，Entra Connect 会把它重新同步成「待定」状态（旧界面叫「挂起」），电脑要重新注册。
 
 **看到什么算做对**：再运行第 3 步的 `Get-MgDevice`，只剩一行，`TrustType` 是 `ServerAd`，`AccountEnabled` 是 `True`。
 
@@ -125,7 +142,7 @@ Get-MgSubscribedSku | Select-Object SkuPartNumber, ConsumedUnits,
 
 ## D.5 查看同步状态、手动同步
 
-在同步服务器 SYNC01 上打开 PowerShell：
+在同步服务器 SYNC01 上，右键 Windows PowerShell →「以管理员身份运行」（登录账号要在 ADSyncAdmins 组里）：
 
 ```powershell
 Get-ADSyncScheduler
@@ -141,7 +158,7 @@ Get-MgUser -UserId zhangsan@sample.com.cn -Property OnPremisesSyncEnabled,OnPrem
     Select-Object OnPremisesSyncEnabled, OnPremisesLastSyncDateTime
 ```
 
-**看到什么算做对**：`OnPremisesSyncEnabled` 是 `True`，`OnPremisesLastSyncDateTime` 在最近 30 分钟左右（UTC 时间）。
+**看到什么算做对**：`OnPremisesSyncEnabled` 是 `True`。`OnPremisesLastSyncDateTime` 是 UTC 时间；刚改过这个用户的属性并手动同步后，它是最近的时间。长期没改过的用户这个时间可能比较早，不能单凭它判断同步停了，以 `Get-ADSyncScheduler` 和同步服务管理器里的运行记录为准。
 
 ## D.6 批量清理旧设备
 
@@ -156,7 +173,7 @@ Get-MgUser -UserId zhangsan@sample.com.cn -Property OnPremisesSyncEnabled,OnPrem
 | 混合加入的设备 | 在本地 AD 里禁用或删除，让 Entra Connect 同步到云端 |
 | BitLocker | 删除前确认恢复密钥不再需要 |
 
-导出 90 天未活动的设备（没有活动时间的设备，例如刚同步上来、还是「挂起」状态的，另外导出、单独判断，不要混进陈旧清单）：
+导出 90 天未活动的设备（没有活动时间的设备，例如刚同步上来、还是「待定」状态的，另外导出、单独判断，不要混进陈旧清单）：
 
 ```powershell
 $dt = (Get-Date).AddDays(-90)
@@ -172,7 +189,7 @@ $all | Where-Object { -not $_.ApproximateLastSignInDateTime } |
 **看到什么算做对**：`C:\Users\你的用户名\` 下生成 `stale-devices.csv` 和 `no-activity-devices.csv`。按上面的原则逐条确认后：
 
 - `TrustType` 是 `Workplace` 或 `AzureAd` 的，用 D.3 第 4、5 步的命令先禁用、再删除。
-- `TrustType` 是 `ServerAd`（混合加入）的，**不要**用 Graph 删除，在本地 AD 里禁用或删除对应的计算机对象，让 Entra Connect 同步到云端；只在云端删除会被同步回「挂起」状态。
+- `TrustType` 是 `ServerAd`（混合加入）的，**不要**用 Graph 删除，在本地 AD 里禁用或删除对应的计算机对象，让 Entra Connect 同步到云端；只在云端删除会被同步回「待定」状态。
 
 ## D.7 预防措施汇总
 

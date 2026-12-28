@@ -33,6 +33,7 @@
 | 网络连不上登录地址 | 诊断信息里 `HTTP Error` 不是 `0x0`，例如 `0x2ee2`（超时）、`0x2efd`（无法连接） |
 | 登录 Windows 时没联网 | 没有诊断信息，`AzureAdPrtUpdateTime` 很旧或没有 |
 | 使用 AD FS 时 AD FS 有问题 | 诊断信息里的 `Endpoint URI` 是公司的 AD FS 地址 |
+| TPM 被清除或出故障（更新过 BIOS、清除过 TPM、修过主板） | `DeviceAuthStatus` 可能是 FAILED，或诊断信息里有和密钥、TPM 有关的错误；找 IT，通常要在管理员命令提示符运行 `dsregcmd /leave` 后重新加入（第 14 章） |
 
 ## 13.3 处理步骤
 
@@ -65,7 +66,7 @@ graph TB
 | 显示 | 含义 | 怎么办 |
 |---|---|---|
 | `SUCCESS` | 设备在云端存在并已启用 | 继续第 3 步 |
-| `FAILED. Device is either disabled or deleted` | 云端记录被禁用或删除 | 找 IT：在 Entra 管理中心启用设备；已删除时，在管理员命令提示符运行 `dsregcmd /leave`，重启后重新注册，要等同步完成（第 14 章） |
+| `FAILED. Device is either disabled or deleted` | 云端记录被禁用或删除 | 找 IT：先看本地 AD 里 `ZHANGSAN-PC` 计算机对象有没有被禁用，是的话在 AD 里启用并等同步（混合加入设备的启用状态以本地 AD 为准，只在云端启用，下次同步又会被改回）；只在云端被禁用的，在 Entra 管理中心启用。已删除时，在管理员命令提示符运行 `dsregcmd /leave`，重启后重新注册，要等同步完成（第 14 章） |
 | `FAILED. ERROR` | 检查没能运行，一般是网络问题 | 按第 4 章检查网络 |
 
 ### 第 3 步：看 PRT 诊断信息（谁来做：员工）
@@ -90,7 +91,7 @@ graph TB
 ### 第 4 步：重新登录一次（谁来做：员工）
 
 1. 确认电脑已经联网，能打开 `https://portal.partner.microsoftonline.cn`。
-2. 注销 Windows，用域账号和密码重新登录（不要用 PIN，先用密码试一次）。
+2. 注销 Windows，用域账号和密码重新登录（不要用 PIN，先用密码试一次。刚改过密码或 PIN 有问题时，用密码登录能让 Windows 用新密码重新向云端申请 PRT）。
 3. 等 1–2 分钟，再运行 `dsregcmd /status`。
 
 **看到什么算做对**：`AzureAdPrt : YES`，`AzureAdPrtUpdateTime` 是刚才的时间（UTC，加 8 小时是北京时间）。
@@ -108,7 +109,7 @@ C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\dsreg.txt
 ### 第 6 步：IT 排查（谁来做：IT 管理员）
 
 1. 在 Entra 管理中心「设备」里确认这台电脑只有一条混合记录，并且已启用。
-2. 在 Entra 管理中心「标识」→「用户」→ 张三 →「登录日志」（或「监视和运行状况」→「登录日志」）里，用 dsreg.txt 中的时间和 `Correlation ID` 查找失败记录，看详细原因。
+2. 在 Entra 管理中心「Entra ID」（旧版界面叫「标识」）→「用户」→ 张三 →「登录日志」（或「监视和运行状况」→「登录日志」）里，用 dsreg.txt 中的时间和 `Correlation ID` 查找失败记录，看详细原因。「交互式用户登录」和「非交互式用户登录」两个选项卡都要看，登录 Windows 时申请 PRT 的记录可能在非交互式里；没有 Entra ID P1 的租户只能查最近几天的记录（保留天数以实际为准）。
 3. 使用 AD FS 时，检查 `usernamemixed`、`windowstransport` 等 WS-Trust 端点是否启用。
 
 ## 13.4 怎样算处理好

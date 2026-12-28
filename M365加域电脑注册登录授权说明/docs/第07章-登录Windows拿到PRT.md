@@ -56,7 +56,7 @@ graph TB
 | 会话密钥 | 由 TPM 芯片保护 | 每次用 PRT 时，用它签名证明「是这台电脑在用」 |
 | 设备私钥 | 由 TPM 芯片保护 | 证明设备身份 |
 
-即使有人把 PRT 文件复制走，没有这台电脑 TPM 里的会话密钥，也签不出有效的请求。这就是 PRT 比「记住的密码」安全的地方。
+即使有人设法复制了 PRT，没有这台电脑 TPM 里的会话密钥，也签不出有效的请求。这就是 PRT 比「记住的密码」安全的地方。电脑没有可用的 TPM（`TpmProtected : NO`）时，密钥由软件保护，这层保护会弱一些。
 
 ## 7.4 PRT 的有效期和续期
 
@@ -70,6 +70,8 @@ graph TB
 ## 7.5 员工：查看 PRT 状态
 
 ### 第 1 步：运行 dsregcmd /status（谁来做：员工）
+
+点「开始」，输入 `cmd`，点「命令提示符」（不要选「以管理员身份运行」），提示符是 `C:\Users\zhangsan>`，然后运行：
 
 ```text
 C:\Users\zhangsan> dsregcmd /status
@@ -99,7 +101,7 @@ C:\Users\zhangsan> dsregcmd /status
 | 字段 | 应该是 | 怎么理解 |
 |---|---|---|
 | `AzureAdPrt` | `YES` | 已拿到 PRT |
-| `AzureAdPrtUpdateTime` | 最近几小时内 | **UTC 时间**，加 8 小时是北京时间。例如 `01:15 UTC` 是北京时间 09:15 |
+| `AzureAdPrtUpdateTime` | 一般在 4 小时以内（电脑开着、联网时 CloudAP 每 4 小时续订）；电脑睡眠或断网过，可能更早，联网并重新登录后会更新 | **UTC 时间**，加 8 小时是北京时间。例如 `01:15 UTC` 是北京时间 09:15 |
 | `AzureAdPrtExpiryTime` | 未来的时间 | 不续订的话什么时候过期。这个时间会随续订不断往后推，不一定是 90 天后，具体以电脑上显示为准 |
 | `AzureAdPrtAuthority` | 以 `login.partner.microsoftonline.cn` 开头 | 说明 PRT 来自世纪互联版 |
 | `EnterprisePrt` | 使用 AD FS 的公司可能是 `YES`，其他公司是 `NO` | 来自公司 AD FS 的 PRT，两种情况都正常 |
@@ -125,6 +127,17 @@ C:\Users\zhangsan> dsregcmd /status
 ```
 
 `Server Error Description` 是最有用的一行，它直接说明了失败原因。上面的例子是密码不对（`AADSTS50126`）。`HTTP Error` 不是 `0x0` 时，多半是网络或代理问题。报修时把 `Correlation ID` 和 `Server Error Description` 一起发给 IT，IT 可以用它在登录日志里找到这次失败。处理办法见第 13 章。
+
+这一长串 GUID 不要手抄，保存完整输出发给 IT：在同一个窗口运行：
+
+```text
+C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\dsreg.txt
+C:\Users\zhangsan> notepad %USERPROFILE%\dsreg.txt
+```
+
+记事本打开后确认内容完整，把 `C:\Users\zhangsan\dsreg.txt` 这个文件发给 IT。
+
+**看到什么算做对**：`AzureAdPrt : YES` 时没有这段诊断，不用做这一步；是 `NO` 时，已经把 `dsreg.txt` 发给 IT，并按第 13 章处理。
 
 ## 7.6 什么情况下 PRT 会失效
 

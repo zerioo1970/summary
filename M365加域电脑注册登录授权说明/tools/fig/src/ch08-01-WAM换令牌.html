@@ -3,7 +3,7 @@
  <div class="flow"><div class="box gray">Outlook</div><div class="box gray">Teams</div><div class="box gray">OneDrive</div><div class="box gray">Edge</div></div>
  <div style="display:flex;flex-direction:column;justify-content:center;gap:10px">
   <div class="arrow">→ 要令牌</div>
-  <div class="box"><h4>WAM</h4>手里有 PRT<br/>（会话密钥在 TPM）</div>
+  <div class="box"><h4>WAM</h4>用 PRT（存在 CloudAP 里）<br/>会话密钥在 TPM</div>
   <div class="arrow">← 访问令牌</div>
  </div>
  <div style="display:flex;flex-direction:column;justify-content:center;gap:10px">
@@ -12,5 +12,5 @@
   <div class="arrow">← 访问令牌、刷新令牌</div>
  </div>
 </div>
-<div class="legend" style="max-width:none">应用只拿到访问令牌（约 1 小时有效，到期 WAM 自动换新）；PRT 和刷新令牌由 WAM 加密保存，应用拿不到。</div>
+<div class="legend" style="max-width:none">应用只拿到访问令牌（约 1 小时有效，到期 WAM 自动换新）；刷新令牌由 WAM 加密保存，PRT 存在 CloudAP 里，应用都拿不到。</div>
 </div></div></body></html>

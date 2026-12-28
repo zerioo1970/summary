@@ -41,24 +41,35 @@ Office 已经装好，账号也能登录，但 Word、Excel 提示找不到许�
 
 ```mermaid
 graph TB
-  A["① Word 里确认登录的是工作账号"]
+  A["① 确认 Word 账号和产品<br/>确认用域账号登录 Windows"]
   B["② 门户里确认有许可证"]
   Q{"门户里有<br/>企业应用版吗"}
   R1["③ IT 分配许可证<br/>分配后重开 Office"]
-  C["④ 测试激活地址"]
-  D["⑤ 注销 Office 再登录"]
+  C["④ 注销 Office 再登录"]
+  D["⑤ 测试激活地址"]
   E["⑥ 仍不行交给 IT<br/>重置激活状态"]
   A --> B --> Q
   Q -->|没有| R1
   Q -->|有| C --> D --> E
 ```
 
-### 第 1 步：确认 Word 登录的是工作账号（谁来做：员工）
+### 第 1 步：确认账号、产品和 Windows 登录方式（谁来做：员工）
 
-1. 打开 Word →「文件」→「帐户」。
-2. 看「用户信息」。
+1. 打开 Word →「文件」→「帐户」，看「用户信息」。
+2. 在同一页点「关于 Word」，看最上面的产品名称。
+3. 点「开始」，输入 `cmd`，点「命令提示符」，运行：
 
-**看到什么算做对**：是 `zhangsan@sample.com.cn`。不是的话，点「注销」，关闭所有 Office 程序，重新打开 Word，用工作账号登录。
+```text
+C:\Users\zhangsan> whoami
+```
+
+**看到什么算做对**：
+
+| 检查项 | 应该是 | 不是时 |
+|---|---|---|
+| 用户信息 | `zhangsan@sample.com.cn` | 点「注销」，关闭所有 Office 程序，重新打开 Word，用工作账号登录（本章常见问题） |
+| 产品名称 | Microsoft 365 企业应用版（Microsoft 365 Apps for enterprise） | 家庭版、个人版等消费者版：请 IT 卸载后安装企业应用版（第 9 章 9.3 节） |
+| `whoami` 显示 | `sample\zhangsan`（域账号） | 显示 `zhangsan-pc\…` 是本机账户，见第 22 章 |
 
 ### 第 2 步：确认账号有许可证（谁来做：员工）
 
@@ -70,21 +81,11 @@ graph TB
 
 1. Microsoft 365 管理中心 →「用户」→「活动用户」→ 张三 →「许可证和应用」。
 2. 勾选 E3，展开「应用」，确认「Microsoft 365 企业应用版」已勾选，点「保存更改」。
-3. 用 PowerShell 确认（第 9 章 9.5 节）：`OFFICESUBSCRIPTION` 的 `ProvisioningStatus` 为 `Success`。
+3. 用 PowerShell 确认（第 9 章 9.5 节）：`OFFICESUBSCRIPTION` 的 `ProvisioningStatus`。
 
-**看到什么算做对**：`ProvisioningStatus` 为 `Success`。之后请员工关闭所有 Office 程序，过一会儿重新打开。
+**看到什么算做对**：`ProvisioningStatus` 为 `Success`。刚分配时可能显示 `PendingProvisioning` 等 `Pending` 开头的状态，属于正在开通，等一段时间（最长 24 小时）再查。`Success` 后请员工关闭所有 Office 程序重新打开。
 
-### 第 4 步：测试激活地址（谁来做：员工）
-
-按第 4 章 4.3 节运行测试，重点看：
-
-- `officeclient.microsoft.com`
-- `activation.sls.microsoft.com`
-- `login.partner.microsoftonline.cn`
-
-**看到什么算做对**：都是 `True`。有 `False` 时，把结果发给 IT 检查防火墙和代理。
-
-### 第 5 步：注销 Office 再登录（谁来做：员工）
+### 第 4 步：注销 Office 再登录（谁来做：员工）
 
 1. Word →「文件」→「帐户」→「注销」。
 2. 关闭所有 Office 程序（包括 Outlook、Teams 里打开的 Office 文件）。
@@ -92,14 +93,24 @@ graph TB
 
 **看到什么算做对**：「产品信息」下显示「订阅产品」「Microsoft 365 企业应用版」「属于: zhangsan@sample.com.cn」。
 
+### 第 5 步：测试激活地址（谁来做：员工）
+
+按第 4 章 4.3 节运行测试，重点看：
+
+- `officeclient.microsoft.com`
+- `activation.sls.microsoft.com`
+- `login.partner.microsoftonline.cn`
+
+**看到什么算做对**：都是 `True`。有 `False` 时，如果公司上网要走代理，先按第 4 章 4.3 节第 3 步用浏览器测试（`Test-NetConnection` 不走代理，`False` 不一定是真的不通）；浏览器也打不开，再把结果发给 IT 检查防火墙和代理。
+
 ### 第 6 步：重置激活状态（谁来做：IT 管理员）
 
 如果以上都正常仍然激活不了，可能是电脑上残留了旧的激活信息。按微软官方《重置 Microsoft 365 企业应用版的激活状态》清理，然后让员工重新打开 Office 登录。官方给出的方法：
 
 | 方法 | 说明 |
 |---|---|
-| Microsoft 支持和恢复助手企业版，或「获取帮助」里的 Microsoft 365 激活疑难解答 | 推荐，自动完成 |
-| 脚本 `OLicenseCleanup.vbs` 和 `signoutofwamaccounts.ps1` | 用管理员权限运行，清除 Office 许可证、缓存的账号和 WAM 里与 Office 关联的账号 |
+| Microsoft 支持和恢复助手企业版，或「获取帮助」里的 Microsoft 365 激活疑难解答 | 官方推荐，自动完成。世纪互联版账号是否支持以实际为准，不支持时用下面的脚本 |
+| 脚本 `OLicenseCleanup.vbs` 和 `signoutofwamaccounts.ps1` | 从官方文章下载 `OLicenseCleanup.zip` 和 `signoutofwamaccounts.zip`，解压到同一个文件夹，在员工电脑上以管理员身份运行 `OLicenseCleanup.vbs`（同一文件夹里的 `signoutofwamaccounts.ps1` 会被自动执行）。清除 Office 许可证、缓存的账号和 WAM 里与 Office 关联的账号。官方说明 `signoutofwamaccounts.ps1` 在混合加入的电脑上不影响单点登录和设备状态 |
 | 脚本 `WPJCleanUp.cmd` | 只在电脑「已加入工作区」（Entra 注册）时才需要。混合加入的电脑不要随意运行，先按第 11 章处理双重状态 |
 
 清理会注销 Office 里的所有账号，员工要重新登录。

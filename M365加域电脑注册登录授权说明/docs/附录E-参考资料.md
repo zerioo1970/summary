@@ -43,12 +43,15 @@
 
 | 文档 | 用在 |
 |---|---|
+| [Configuration options for the Office Deployment Tool](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/office-deployment-tool-configuration-options) | 第 23 章 |
 | [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps) | 第 2、9、15、16、20、21、23 章，附录 F |
 | [Microsoft 365 应用版的共享计算机激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-shared-computer-activation) | 第 9、21、22 章 |
 | [Microsoft Edge 标识支持和配置](https://learn.microsoft.com/zh-cn/deployedge/microsoft-edge-security-identity) | 第 8、12 章 |
 | [Microsoft Entra 身份验证和授权错误代码](https://learn.microsoft.com/zh-cn/entra/identity-platform/reference-error-codes) | 第 22 章，附录 A |
 | [Office 部署工具支持的即点即用产品 ID](https://learn.microsoft.com/zh-cn/troubleshoot/microsoft-365-apps/office-suite-issues/product-ids-supported-office-deployment-click-to-run) | 第 23 章，附录 F |
 | [Overview of the Office Deployment Tool](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/overview-office-deployment-tool) | 第 23 章 |
+| [Overview of update channels for Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/updates/overview-update-channels) | 第 23 章 |
+| [Upgrade Office MSI versions to Microsoft 365 Apps](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/upgrade-from-msi-version) | 第 23 章 |
 | [排查使用条件访问时的登录问题](https://docs.azure.cn/zh-cn/entra/identity/conditional-access/troubleshoot-conditional-access) | 第 17、22 章 |
 | [重置Microsoft 365 企业应用版的激活状态](https://learn.microsoft.com/zh-cn/office/troubleshoot/activation/reset-office-365-proplus-activation-state) | 第 15、17 章 |
 
@@ -69,6 +72,13 @@
 | [删除设备](https://learn.microsoft.com/zh-cn/graph/api/device-delete?view=graph-rest-1.0) | 附录 D |
 | [如何在 Microsoft Entra ID 中注册应用](https://docs.azure.cn/zh-cn/entra/identity-platform/quickstart-register-app) | 附录 D |
 | [更新设备](https://learn.microsoft.com/zh-cn/graph/api/device-update?view=graph-rest-1.0) | 附录 D |
+
+## E.7 其他
+
+| 文档 | 用在 |
+|---|---|
+| [Office LTSC 2021 - Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021) | 第 20 章 |
+| [Office LTSC 2024 - Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024) | 第 20 章 |
 
 ## 参考资料
 

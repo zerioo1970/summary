@@ -90,8 +90,8 @@
 | 本机账户下的 Entra 注册状态不会自动清除（自动清除只针对域账号） | 同上 |
 | `WamDefaultId` 始终是 `https://login.microsoft.com`；Diagnostic Data 在普通和管理员命令提示符都会出现，管理员下以 SYSTEM 运行最准；`WamDefaultSet` 在提升的命令提示符里可能显示错误 | docs.azure.cn《使用 dsregcmd 命令对设备进行故障排除》 |
 | Edge 文档：目前仅支持全局云或 GCC 主权云的 Entra 账号；世纪互联版以实际为准（实际环境中欢迎页可以列出工作账号） | learn.microsoft.com《Microsoft Edge 标识支持和配置》 |
-| 1910 版及以后：新设备激活不提示停用旧设备；超过 10 台时最久没用的 Windows 设备自动停用进入功能受限模式；门户注销也进入功能受限模式；建议提前 24 小时分配许可证；完全断网的电脑建议用 Office LTSC 2021 + KMS | learn.microsoft.com《Overview of licensing and activation in Microsoft 365 Apps》 |
-| MSI 版 Office 只到 2016（2019 起只有即点即用）；ODT 的 RemoveMSI 卸载 2010/2013/2016 | learn.microsoft.com《为 IT 专业人员部署 Office 2019》 |
+| 1910 版及以后：新设备激活不提示停用旧设备；超过 10 台时最久没用的 Windows 设备自动停用进入功能受限模式；门户注销也进入功能受限模式；建议提前 24 小时分配许可证；完全断网的电脑建议用 Office LTSC + KMS（LTSC 2021 支持到 2026-10-14 已结束，用 LTSC 2024，支持到 2029-10-10，learn.microsoft.com 生命周期页） | learn.microsoft.com《Overview of licensing and activation in Microsoft 365 Apps》 |
+| MSI 版 Office 只到 2016（2019 起只有即点即用）；ODT 的 RemoveMSI 卸载 2007/2010/2013/2016 的 MSI 版 Office、Visio、Project 及语言包、校对工具，用 IgnoreProduct 保留指定产品（《Upgrade Office MSI versions to Microsoft 365 Apps》） | learn.microsoft.com《为 IT 专业人员部署 Office 2019》 |
 | 产品 ID：企业版 `O365ProPlusRetail`；消费者版 `O365HomePremRetail`、`HomeStudent*Retail`、`Personal*Retail` 等；批量版 `ProPlus2019Volume` 等 | learn.microsoft.com《Office 部署工具支持的即点即用产品 ID》 |
 | 全球注册的应用不会复制到 Azure China，Graph PowerShell 要用自己注册的应用；主权云登录卡住可 `Set-MgGraphOption -DisableLoginByWAM $true` | learn.microsoft.com《Use Microsoft Graph PowerShell authentication commands》 |
 | 删除设备的委托权限只能是 `Directory.AccessAsUser.All`（角色：Intune 管理员、Windows 365 管理员、云设备管理员）；列出 subscribedSkus 要 `LicenseAssignment.Read.All` 等 | learn.microsoft.com Graph API《删除设备》《列出 subscribedSkus》 |

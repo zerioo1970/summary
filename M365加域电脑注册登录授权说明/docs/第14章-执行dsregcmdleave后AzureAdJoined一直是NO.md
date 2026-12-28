@@ -18,7 +18,7 @@
 |---|---|
 | 普通命令提示符 `dsregcmd /status` | `AzureAdJoined : NO`、`DomainJoined : YES` |
 | 使用中 | Office、Teams、OneDrive 要求手动登录；Edge 没有「选择帐户」 |
-| IT 后台 | 设备记录是「挂起」状态，或者找不到这台电脑 |
+| IT 后台 | 设备记录是「待定」状态（旧界面叫「挂起」），或者找不到这台电脑 |
 
 ## 14.2 原因
 
@@ -48,7 +48,7 @@ graph TB
 
 ### 第 1 步：先等待，再重启一次（谁来做：员工）
 
-`dsregcmd /leave` 之后，电脑重新注册时会生成新的设备密钥，写回 AD 里计算机对象的 `userCertificate` 属性，要等 Entra Connect 下一次同步（默认最多约 30 分钟）带到云端，加入才能完成。
+`dsregcmd /leave` 之后，电脑重新注册时会生成新的设备密钥，写回 AD 里计算机对象的 `userCertificate` 属性，要等 Entra Connect 下一次同步（默认最多约 30 分钟）带到云端，加入才能完成。这是密码哈希同步（托管域）的情况。使用 AD FS 联合时，电脑用 AD FS 给的令牌直接注册，通常重启登录后就能完成，不用等同步；`Token acquisition Test` 失败、退回同步方式时才要等。
 
 1. 保持电脑开机并连着公司网络，等 1 小时左右。
 2. 重启电脑，用域账号登录。
@@ -58,7 +58,7 @@ graph TB
 
 ### 第 2 步：手动运行加入任务（谁来做：员工，需要管理员权限）
 
-混合加入由计划任务「Automatic-Device-Join」执行，可以手动触发一次：
+混合加入由计划任务「Automatic-Device-Join」执行，可以手动触发一次。没有管理员权限的员工跳过这一步：重启电脑、用域账号登录也会触发这个任务，然后做第 3 步时请 IT 远程协助。
 
 1. 右键「命令提示符」→「以管理员身份运行」。
 2. 运行：
@@ -72,7 +72,7 @@ C:\Windows\system32> schtasks /run /tn "\Microsoft\Windows\Workplace Join\Automa
 
 **看到什么算做对**：命令提示「成功」。然后做第 3 步看结果。
 
-也可以打开「任务计划程序」→「任务计划程序库」→「Microsoft」→「Windows」→「Workplace Join」，右键「Automatic-Device-Join」→「运行」，看「上次运行结果」。
+也可以打开「任务计划程序」→「任务计划程序库」→「Microsoft」→「Windows」→「Workplace Join」，右键「Automatic-Device-Join」→「运行」，看「上次运行结果」。「操作成功完成。(0x0)」只说明任务运行了，加入是否成功仍以第 3 步为准。
 
 ![任务计划程序里的 Automatic-Device-Join](images/ch14-02-加入任务.png)
 
@@ -126,7 +126,7 @@ C:\Windows\system32> dsregcmd /status
 | `AD Configuration Test : FAIL`，`0x801c001d` | 读不到 SCP | IT 按第 6 章 6.5 节检查 SCP |
 | `DRS Discovery Test` / `DRS Connectivity Test : FAIL` | 连不上设备注册服务 | 员工按第 4 章测网络；IT 检查代理（系统账户能否出网、是否做了 SSL 检查） |
 | `Token acquisition Test : FAIL`（使用 AD FS 时） | AD FS 获取令牌失败 | IT 检查 AD FS；`Fallback to Sync-Join : ENABLED` 时会退回同步方式，等同步也能完成 |
-| 没有 Diagnostic Data 段 | 多半是已经加入成功（看 `AzureAdJoined`）。这一段只在「已加域但没能混合加入」时出现 | `AzureAdJoined : NO` 却没有这一段时，用管理员命令提示符重新运行 |
+| 没有 Diagnostic Data 段 | 多半是已经加入成功（看 `AzureAdJoined`）。这一段只在「已加域但没能混合加入」时出现 | 先确认窗口标题是「管理员: 命令提示符」；已经是管理员窗口仍没有这一段，按第 5 步把输出交给 IT |
 
 `Client ErrorCode` 的其他值可以在 `www.microsoft.com/aadjerrors` 查询，或者交给 IT。
 
@@ -142,14 +142,19 @@ C:\Windows\system32> dsregcmd /status > C:\Users\Public\dsreg-admin.txt
 
 ### 第 6 步：IT 检查同步（谁来做：IT 管理员）
 
-1. 在 AD 里找到 `ZHANGSAN-PC` 的计算机对象，确认它所在 OU 在 Entra Connect 的同步范围内。
-2. 在 SYNC01 上运行 `Start-ADSyncSyncCycle -PolicyType Delta`。
-3. 在 Entra 管理中心搜索 `ZHANGSAN-PC`：出现「挂起」状态的混合记录，说明同步已到云端，等电脑下次运行加入任务（或请员工重启）即可完成。
+1. 在「Active Directory 用户和计算机」里打开「查看」→「高级功能」，找到 `ZHANGSAN-PC` 的计算机对象，确认它所在 OU 在 Entra Connect 的同步范围内；再打开它的属性 →「属性编辑器」，确认 `userCertificate` 有值（电脑已写入新的设备密钥）。
+2. 在 SYNC01 上以管理员身份打开 PowerShell，运行：
+
+```powershell
+Start-ADSyncSyncCycle -PolicyType Delta
+```
+
+3. 在 Entra 管理中心搜索 `ZHANGSAN-PC`：出现「待定」状态的混合记录，说明同步已到云端，等电脑下次运行加入任务（或请员工重启）即可完成。
 
 ## 14.4 怎样算处理好
 
 - 普通命令提示符：`AzureAdJoined : YES`、`DomainJoined : YES`、`WorkplaceJoined : NO`、`AzureAdPrt : YES`。
-- IT 后台：`ZHANGSAN-PC` 有一条已启用、非挂起的「已加入 Microsoft Entra 混合」记录。
+- IT 后台：`ZHANGSAN-PC` 有一条已启用、不是「待定」的「已加入 Microsoft Entra 混合」记录。
 
 ## 14.5 怎样预防
 
@@ -192,7 +197,7 @@ C:\Windows\system32> dsregcmd /status > C:\Users\Public\dsreg-admin.txt
 
 ## 📌 一句话总结
 
-`/leave` 之后重新混合加入要等 Entra Connect 同步，先等一小时再重启；仍不行就手动运行加入任务，用管理员命令提示符看 Diagnostic Data，哪一项测试失败就处理哪一项，一直 `DirectoryError` 时由 IT 检查同步。
+`/leave` 之后重新混合加入，密码哈希同步的公司要等 Entra Connect 同步，先等一小时再重启（AD FS 联合一般不用等）；仍不行就手动运行加入任务，用管理员命令提示符看 Diagnostic Data，哪一项测试失败就处理哪一项，一直 `DirectoryError` 时由 IT 检查同步。
 
 ## 参考资料
 

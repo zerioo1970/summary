@@ -91,7 +91,7 @@
 | 字段 | 含义 | 失败时 |
 |---|---|---|
 | `AD Connectivity Test` | 能否连上域控制器 | 回公司内网或连 VPN |
-| `AD Configuration Test` | 能否读到 SCP | IT 检查 SCP（第 6 章） |
+| `AD Configuration Test` | 能否读到 SCP（服务连接点：IT 写在 AD 里的一条配置，告诉电脑该注册到哪个租户，第 6 章） | IT 检查 SCP（第 6 章） |
 | `DRS Discovery Test` | 能否发现设备注册服务 | 网络、代理（第 4 章） |
 | `DRS Connectivity Test` | 能否连上设备注册服务 | 网络、代理 |
 | `Token acquisition Test` | 联合域能否从 AD FS 拿到令牌 | IT 检查 AD FS |
