@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\Check-M365Install.ps1 -CheckLicense -
 | `-CheckLicense -ClientId <应用ID> -TenantId <租户ID>` | 自动查询自己账号的许可证：弹出世纪互联版登录窗口，查「Microsoft 365 企业应用版」是否已分配并启用。世纪互联版不能用微软全球注册的 Graph PowerShell 应用，`<应用ID>`、`<租户ID>` 要向 IT 要（IT 按附录 D 的 D.1 节注册应用，并给这个应用授予 `User.Read` 委托权限的管理员同意）。电脑上还要有 `Microsoft.Graph.Authentication` 模块 |
 | `-Bitness x86` | 准备装 32 位 Office 时用（默认按 64 位检查） |
 | `-NoNetwork` | 跳过网络检查 |
-| `-DsregFile 路径` | IT 用：只分析员工发来的 `dsreg.txt`，不检查 IT 自己电脑的 Windows、磁盘、已装 Office、网络（报告抬头会注明） |
+| `-DsregFile 路径` | IT 用：只分析员工发来的 `dsreg.txt`，不检查 IT 自己电脑的 Windows、磁盘、已装 Office、网络（报告抬头会注明）。这种方式判断不了员工是不是用本机账户登录的，给出 `dsregcmd /leave` 建议前要先确认（第 22 章） |
 | `-ReportPath 路径` | 报告保存到指定位置 |
 
 双击运行时也可以带参数：在同一文件夹里打开命令提示符，运行 `双击运行检查.cmd -NoNetwork` 之类。
@@ -124,13 +124,13 @@ Install-Module Microsoft.Graph.Authentication -Scope AllUsers
 | Windows | Windows 11 24H2 及以后（版本号 26100 以上） | 较早的 Windows 11；Windows 10 22H2（19045，已结束常规支持） | 更旧的版本；32 位系统装 64 位 |
 | C 盘 | ≥ 4 GB | | < 4 GB |
 | 管理员 | 当前账号在本机管理员组 | 不在（要 IT 安装或推送） | |
-| 已装 Office | 没装；或已装企业应用版（`O365ProPlusRetail` 等）且位数一致 | 只有 Visio、Project、语言包；装的是商业应用版（`O365BusinessRetail`） | 消费者版（`O365HomePremRetail`、`HomeStudent*`、`Personal*` 等）；`ProPlus*Volume`、`Standard*Volume` 批量版；MSI 版；商店版；已装的位数和要装的不同 |
+| 已装 Office | 没装；或已装企业应用版（`O365ProPlusRetail` 等）且位数一致 | 只有 Visio、Project、语言包；装的是商业应用版（`O365BusinessRetail`） | 消费者版和零售永久版（`O365HomePremRetail`、`Home2024Retail`、`HomeStudent*Retail`、`Personal*Retail`、单个应用的 `*Retail` 等）；批量版（`ProPlus2021Volume` 等，Visio、Project 除外）；MSI 版；商店版；已装的位数和要装的不同 |
 | 登录账户 | 域账号 | | 本机账户 |
-| 混合加入 | `AzureAdJoined`、`DomainJoined` 都是 YES | 只有 `DomainJoined : YES`；都不是 YES | |
+| 混合加入 | `AzureAdJoined`、`DomainJoined` 都是 YES；或只有 `AzureAdJoined : YES`（Entra 加入） | 只有 `DomainJoined : YES`；都不是 YES | |
 | 双重状态 | `WorkplaceJoined : NO` | `WorkplaceJoined : YES`（本机账户下不建议 `dsregcmd /leave`，按第 22 章处理） | |
 | 租户 | `AuthCodeUrl` 的域名是 `login.partner.microsoftonline.cn` | 无法判断时 | 域名是国际版 `login.microsoftonline.com` |
 | PRT | `AzureAdPrt : YES` | `AzureAdPrt : NO`（按诊断信息给办法） | |
-| 网络 | 目标服务器有回应（任何 HTTP 状态码都算通） | 证书校验失败（多为代理 SSL 检查）；经过代理返回 403；非必需地址不通 | Office 下载、激活、登录、门户地址连不上；代理返回 407（要求身份验证） |
+| 网络 | 目标服务器有回应（任何 HTTP 状态码都算通） | 证书校验失败（多为代理 SSL 检查）；经过代理返回 403；非必需地址（Office 客户端服务、证书吊销列表、设备注册）不通 | Office 下载、激活、登录、门户地址连不上；任何地址代理返回 407（要求身份验证） |
 | 许可证（加参数时） | 企业应用版状态 Success | 状态 Pending…（正在开通） | 没有分配，或企业应用版被关闭 |
 
 网络检查走系统的代理设置（「Internet 选项」里的代理）。经过代理时，407、403 这类回应来自代理本身，程序按上表单独判断；代理环境下的结果仍建议在公司网络里实测确认。
@@ -140,6 +140,7 @@ Install-Module Microsoft.Graph.Authentication -Scope AllUsers
 | 现象 | 原因 | 办法 |
 |---|---|---|
 | 窗口里出现红字「……因为在此系统上禁止运行脚本」 | 公司用组策略禁止运行 PowerShell 脚本，命令行里的 `-ExecutionPolicy Bypass` 不起作用 | 请 IT 运行，或请 IT 放行这个脚本 |
+| 窗口里出现红字「……未进行数字签名」 | 公司把执行策略设成了 RemoteSigned 或 AllSigned，文件又带着「来自网上」的标记 | 回到 F.2 第 2 步解除锁定后重新解压；仍不行找 IT |
 | 窗口提示「公司策略限制了 PowerShell（受限语言模式）」 | 公司用 AppLocker、WDAC 限制了 PowerShell | 请 IT 运行 |
 | 提示找不到 `Check-M365Install.ps1` | 在压缩包里直接双击了 `.cmd`，没有解压 | 按 F.2 第 3 步先解压，再到解压出来的文件夹里双击 |
 | 窗口里中文是乱码 | 文件被重新保存成了其他编码 | 重新下载 zip 解压，不要用记事本另存脚本 |

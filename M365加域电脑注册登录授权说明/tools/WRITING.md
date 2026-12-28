@@ -26,7 +26,7 @@
 ## 下一章
 ```
 
-- 第三部分每章一个问题，正文小节固定为 N.1 现象、N.2 原因、N.3 处理步骤、N.4 怎样算处理好、N.5 怎样预防；`## ⚠ 常见问题` 放 2 个相关的补充问题。
+- 第三部分每章一个问题，正文小节固定为 N.1 现象、N.2 原因、N.3 处理步骤、N.4 怎样算处理好、N.5 怎样预防；`## ⚠ 常见问题` 放 2–3 个相关的补充问题。
 - 附录：`# 附录X　标题` → `## 这个附录有什么用` → 正文 → `## 参考资料`。
 
 ## 3. 写法
@@ -84,7 +84,7 @@
 | Office 激活和安装地址：`officecdn.microsoft.com`、`officeclient.microsoft.com`、`activation.sls.microsoft.com`、`crl.microsoft.com`、`odc.officeapps.live.com`；登录 `login.partner.microsoftonline.cn`、`*.microsoftonline.cn` 等 | learn.microsoft.com《URLs and IP address ranges for Microsoft 365 operated by 21Vianet》（2026-07-31 更新） |
 | 组策略「计算机配置 > 管理模板 > Windows 组件 > MDM > 使用默认 Microsoft Entra 凭据启用自动 MDM 注册」；计划任务每 5 分钟运行、持续一天；验证：设置 > 帐户 > 访问工作或学校帐户 > 选择域帐户 >「信息」 | learn.microsoft.com《使用组策略自动注册 Windows 设备》 |
 | 世纪互联版 Intune 没有 Autopilot、Windows 更新策略、Autopatch、远程协助等；Windows 公司门户要用 WinGet 下载后作为业务线应用部署 | learn.microsoft.com《Intune operated by 21Vianet in China》 |
-| Graph PowerShell 连世纪互联版：`Connect-MgGraph -Environment China` | docs.azure.cn |
+| Graph PowerShell 连世纪互联版：`Connect-MgGraph -Environment China -ClientId <应用ID> -TenantId <租户ID>`（要用自己注册的应用） | docs.azure.cn、learn.microsoft.com |
 | 客户端 SCP 注册表 `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CDJ\AAD`（`TenantId`、`TenantName`）有值时优先于 AD 里的 SCP | docs.azure.cn《Microsoft Entra 混合联接的目标部署》 |
 | 不可路由 UPN + 托管域（PHS）：混合加入不支持；不可路由 + 联合：1803 起支持 | docs.azure.cn《规划 Microsoft Entra 混合连接部署》 |
 | 本机账户下的 Entra 注册状态不会自动清除（自动清除只针对域账号） | 同上 |

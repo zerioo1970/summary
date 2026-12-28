@@ -55,9 +55,9 @@
 | `*.chinacloudapi.cn`（含 dsregcmd 里 `Idp` 的 `login.chinacloudapi.cn`）、`*.windowsazure.cn` 等 | 通用服务（官方清单 ID 7） |
 | `*.onmschina.cn` | 通用服务（ID 8） |
 | `*.partner.microsoftonline-p.cn` | 通用服务（ID 9） |
+| `*.partner.office365.cn`、`*.sovcloud.cn`、`*.sovcloud-static.cn`、`*.sovcloud-usercontent.cn` | 通用服务 |
 
 上表只摘了和本说明有关的部分，防火墙配置请下载官方完整清单（JSON）。
-| `*.partner.office365.cn`、`*.sovcloud.cn`、`*.sovcloud-static.cn`、`*.sovcloud-usercontent.cn` | 通用服务 |
 
 ## B.5 各应用
 

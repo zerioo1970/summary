@@ -66,7 +66,7 @@
 | [Use Microsoft Graph PowerShell authentication commands](https://learn.microsoft.com/zh-cn/powershell/microsoftgraph/authentication-commands) | 第 5、6、9 章，附录 D、F |
 | [列出 subscribedSkus](https://learn.microsoft.com/zh-cn/graph/api/subscribedsku-list?view=graph-rest-1.0) | 附录 D |
 | [删除设备](https://learn.microsoft.com/zh-cn/graph/api/device-delete?view=graph-rest-1.0) | 附录 D |
-| [如何在 Microsoft Entra ID 中注册应用”](https://docs.azure.cn/zh-cn/entra/identity-platform/quickstart-register-app) | 附录 D |
+| [如何在 Microsoft Entra ID 中注册应用](https://docs.azure.cn/zh-cn/entra/identity-platform/quickstart-register-app) | 附录 D |
 | [更新设备](https://learn.microsoft.com/zh-cn/graph/api/device-update?view=graph-rest-1.0) | 附录 D |
 
 ## 参考资料

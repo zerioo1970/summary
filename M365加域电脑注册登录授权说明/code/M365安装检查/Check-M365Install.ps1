@@ -53,7 +53,7 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.1'
+$ScriptVersion = '1.2'
 $IsWin = [Environment]::OSVersion.Platform -eq 'Win32NT'
 $Chapter = '（详见说明文档{0}）'
 $FileOnly = [bool]$DsregFile
@@ -178,9 +178,11 @@ function Get-OfficeKind {
     if ($Id -match '^(Visio|Project)') { return 'VisioProject' }
     if ($Id -match '^O365ProPlus(EEANoTeams)?Retail$') { return 'Enterprise' }
     if ($Id -match '^O365Business(EEANoTeams)?Retail$') { return 'Business' }
-    if ($Id -match '^(O365HomePrem|HomeStudent\d*|HomeBusiness\d*|Personal\d*|Professional\d*)Retail$') { return 'Consumer' }
-    if ($Id -match '^(ProPlus|Standard)\d+Volume$') { return 'Volume' }
     if ($Id -match 'LanguagePack|ProofingTools|AccessRuntime') { return 'Addon' }
+    # 其余零售版（家庭版 Home2024Retail、家庭和学生版、个人版、专业版、单个应用的零售版等）都是消费者版或零售永久版
+    if ($Id -match 'Retail$') { return 'Consumer' }
+    # 其余批量版（ProPlus2021Volume、Standard2024Volume、单个应用的批量版等）
+    if ($Id -match 'Volume$') { return 'Volume' }
     return 'Other'
 }
 
@@ -205,13 +207,13 @@ function Test-ExistingOffice {
 
         if ($consumer.Count) {
             Add-Result '已安装的 Office' '不通过' $text `
-                -Reason ('{0} 是家庭版、个人版或零售版（消费者版），只能用个人 Microsoft 账号激活，公司的工作账号激活不了。' -f ($consumer -join '、')) `
+                -Reason ('{0} 是家庭版、个人版、家庭和学生版等消费者版或零售永久版，只能用个人 Microsoft 账号或产品密钥激活，公司的工作账号激活不了，也不能和企业应用版同时安装。' -f ($consumer -join '、')) `
                 -Fix @('请 IT 先卸载这个版本（「设置」→「应用」→「安装的应用」），再安装 Microsoft 365 企业应用版。',
                        '不要在这个版本里点「购买」或「免费试用」。') `
                 -Ref ($Chapter -f '第 9 章 9.3 节、第 15 章')
         } elseif ($volume.Count) {
             Add-Result '已安装的 Office' '不通过' $text `
-                -Reason ('{0} 是 Office 2019/2021/2024 专业增强版或标准版的批量版，和 Microsoft 365 企业应用版不能同时安装。' -f ($volume -join '、')) `
+                -Reason ('{0} 是 Office 2019/2021/2024 的批量版，和 Microsoft 365 企业应用版不能同时安装。' -f ($volume -join '、')) `
                 -Fix @('请 IT 先卸载批量版，再安装 Microsoft 365 企业应用版。') `
                 -Ref ($Chapter -f '第 9 章 9.3 节')
         } elseif ($plat -ne $Bitness) {
@@ -234,16 +236,8 @@ function Test-ExistingOffice {
         }
     }
 
-    # MSI 版 Office 2010/2013/2016：看 Office 安装目录登记和卸载项（不依赖 SystemComponent）
+    # MSI 版 Office 2010/2013/2016：看「卸载」注册表里的 Office1x.* 条目和 Office 产品 GUID 条目（不依赖 SystemComponent）
     $msiNames = @()
-    foreach ($ver in '14.0', '15.0', '16.0') {
-        foreach ($base in 'HKLM:\SOFTWARE\Microsoft\Office', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Office') {
-            $root = Get-ItemProperty "$base\$ver\Common\InstallRoot" -ErrorAction SilentlyContinue
-            if ($root -and $root.Path -and ($root.Path -notmatch '\\root\\')) {
-                $msiNames += ('Office {0}（安装目录 {1}）' -f @{ '14.0' = '2010'; '15.0' = '2013'; '16.0' = '2016' }[$ver], $root.Path)
-            }
-        }
-    }
     $exclude = 'Viewer|Web Components|Compatibility Pack|Access database engine|Runtime|Interop|Primary Interop|Proof|MUI|Language|Shared|Click-to-Run|校对|共享|语言'
     $msiNames += Get-UninstallEntries | Where-Object {
         ($_.PSChildName -match '^Office1[456]\.' -or ($_.PSChildName -match '^\{9\d{4}0000-.+-0000000FF1CE\}$' -and $_.WindowsInstaller -eq 1)) -and
@@ -376,6 +370,9 @@ function Test-DeviceState {
                    '按 IT 的要求用管理员命令提示符运行 dsregcmd /leave，重启后等待重新加入。',
                    '请 IT 在后台删除多余的「已注册」记录。') `
             -Ref ($Chapter -f '第 11 章')
+        if ($FileOnly) {
+            $Results[$Results.Count - 1].Fix += '注意：如果员工是用本机账户（电脑名\账户名）登录 Windows 的，不要运行 dsregcmd /leave，改按第 22 章处理（分析文件时脚本判断不了登录账户）。'
+        }
     } elseif ($wp -eq 'YES') {
         Add-Result '已注册的工作帐户' '警告' 'WorkplaceJoined : YES（不是加域电脑，添加了工作帐户）' `
             -Reason '这台电脑不在公司域里，只是添加了工作帐户，不是标准的公司电脑。' `
@@ -492,9 +489,9 @@ function Test-Network {
                 -Fix @('把检查报告发给 IT，请 IT 确认代理放行了这个地址（地址清单见说明文档附录 B）。') `
                 -Ref ($Chapter -f '第 4 章')
         } else {
-            $lvl = if ($t.Must) { '不通过' } else { '警告' }
+            $lvl = if ($t.Must -or $r.Info -like 'HTTP 407*') { '不通过' } else { '警告' }
             Add-Result $name $lvl ('{0}，连不上：{1}' -f $t.Use, $r.Info) `
-                -Reason $(if ($t.Must) { '这个地址连不上，Office 会下载失败或激活失败。' } else { '这个地址连不上，Office 部分功能或混合加入可能失败。' }) `
+                -Reason $(if ($r.Info -like 'HTTP 407*') { '公司代理要求身份验证，Office 和系统账户可能过不了代理，下载、激活或设备注册会失败。' } elseif ($t.Must) { '这个地址连不上，Office 会下载失败或激活失败。' } else { '这个地址连不上，Office 部分功能或混合加入可能失败。' }) `
                 -Fix @('确认电脑能上网；在公司外面时先连 VPN。',
                        '把检查报告发给 IT，请 IT 在防火墙和代理上放行这个地址（地址清单见说明文档附录 B）。') `
                 -Ref ($Chapter -f '第 4 章')
@@ -581,11 +578,18 @@ function Write-Report {
     $color = @{ '通过' = 'Green'; '警告' = 'Yellow'; '不通过' = 'Red'; '跳过' = 'Gray' }
     $lines = New-Object System.Collections.Generic.List[string]
     $user = if ($IsWin) { (whoami 2>$null | Out-String).Trim() } else { $env:USER }
+    $pc = $env:COMPUTERNAME
+    if ($FileOnly) {
+        $dn = ''
+        if ($script:DsregText -and ($script:DsregText -match '(?m)^\s*Device Name\s+:\s*(\S+)')) { $dn = $Matches[1] }
+        $pc = $(if ($dn) { $dn + '（来自 dsreg 文件）' } else { '（dsreg 文件里没有电脑名）' })
+        $user = '（分析人：' + $user + '）'
+    }
     $head = @(
         '====================================================================',
         '  Microsoft 365 企业应用版（Office）安装前检查　世纪互联版 E3',
         '====================================================================',
-        ('  时间：{0}　电脑：{1}　账户：{2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $env:COMPUTERNAME, $user),
+        ('  时间：{0}　电脑：{1}　账户：{2}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $pc, $user),
         ('  准备安装：{0} 位　脚本版本：{1}' -f (Get-BitText $Bitness), $ScriptVersion)
     )
     if ($FileOnly) { $head += ('  只分析了文件 {0}；Windows、磁盘、已装 Office、网络等本机项目没有检查' -f $DsregFile) }

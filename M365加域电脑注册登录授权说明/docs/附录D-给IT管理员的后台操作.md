@@ -25,6 +25,7 @@
 | 查看设备（D.2） | `Device.Read.All` | 能读取目录的角色 |
 | 查看用户和许可证（D.4、D.5） | `User.Read.All`、`LicenseAssignment.Read.All` | 能读取目录的角色 |
 | 禁用、删除设备（D.3、D.6） | `Directory.AccessAsUser.All` | 云设备管理员、Intune 管理员或 Windows 365 管理员 |
+| 员工用检查脚本自查许可证（附录 F 的 `-CheckLicense`） | `User.Read` | 员工本人 |
 
 按 Graph API 参考，删除设备的委托权限只能用 `Directory.AccessAsUser.All`；`Device.ReadWrite.All` 只适用于应用权限，委托方式下用它删除会报权限不足。
 
@@ -168,7 +169,10 @@ $all | Where-Object { -not $_.ApproximateLastSignInDateTime } |
     Export-Csv "$env:USERPROFILE\no-activity-devices.csv" -NoTypeInformation -Encoding UTF8
 ```
 
-**看到什么算做对**：`C:\Users\你的用户名\` 下生成 `stale-devices.csv` 和 `no-activity-devices.csv`。按上面的原则逐条确认后，用 D.3 第 4、5 步的命令先禁用、再删除。
+**看到什么算做对**：`C:\Users\你的用户名\` 下生成 `stale-devices.csv` 和 `no-activity-devices.csv`。按上面的原则逐条确认后：
+
+- `TrustType` 是 `Workplace` 或 `AzureAd` 的，用 D.3 第 4、5 步的命令先禁用、再删除。
+- `TrustType` 是 `ServerAd`（混合加入）的，**不要**用 Graph 删除，在本地 AD 里禁用或删除对应的计算机对象，让 Entra Connect 同步到云端；只在云端删除会被同步回「挂起」状态。
 
 ## D.7 预防措施汇总
 
@@ -185,7 +189,7 @@ $all | Where-Object { -not $_.ApproximateLastSignInDateTime } |
 ## 参考资料
 
 - [Use Microsoft Graph PowerShell authentication commands](https://learn.microsoft.com/zh-cn/powershell/microsoftgraph/authentication-commands)（2026-12 查阅）
-- [如何在 Microsoft Entra ID 中注册应用”](https://docs.azure.cn/zh-cn/entra/identity-platform/quickstart-register-app)（2026-12 查阅）
+- [如何在 Microsoft Entra ID 中注册应用](https://docs.azure.cn/zh-cn/entra/identity-platform/quickstart-register-app)（2026-12 查阅）
 - [删除设备](https://learn.microsoft.com/zh-cn/graph/api/device-delete?view=graph-rest-1.0)（2026-12 查阅）
 - [更新设备](https://learn.microsoft.com/zh-cn/graph/api/device-update?view=graph-rest-1.0)（2026-12 查阅）
 - [列出 subscribedSkus](https://learn.microsoft.com/zh-cn/graph/api/subscribedsku-list?view=graph-rest-1.0)（2026-12 查阅）

@@ -30,7 +30,7 @@
 | `C:\Users\zhangsan>` | 员工电脑上的普通命令提示符 |
 | `C:\Windows\system32>` | 以管理员身份运行的命令提示符 |
 | `PS C:\Users\zhangsan>` | 员工电脑上的 PowerShell |
-| 代码块标着 `powershell` | IT 管理员在 PowerShell 里运行。代码块里不带提示符，可以直接复制；在哪台电脑上运行写在代码块上方 |
+| 代码块标着 `powershell` | 在 PowerShell 里运行。代码块里不带提示符，可以直接复制；谁在哪台电脑上运行，写在代码块上方 |
 
 ## 写法
 
