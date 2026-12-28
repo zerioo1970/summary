@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<div class="grid3" style="grid-template-columns:1fr 200px 1fr;align-items:center">
+ <div class="flow">
+  <div class="box gray">同步服务器 SYNC01</div>
+  <div class="box orange">员工电脑 ZHANGSAN-PC</div>
+  <div class="box gray small">（联合登录时）AD FS 服务器<br/>经 Web 应用程序代理发布</div>
+ </div>
+ <div style="text-align:center">
+  <div class="arrow">→ → →</div><div class="cap">出站 HTTPS 443<br/>（部分地址 80）</div>
+  <div class="arrow" style="margin-top:14px">← ← ←</div><div class="cap">只有 AD FS 需要<br/>被外部访问</div>
+ </div>
+ <div class="flow">
+  <div class="box blue">世纪互联版 Entra ID<br/><span class="small">login.partner.microsoftonline.cn</span></div>
+  <div class="box green">Office 安装和许可证<br/><span class="small">officecdn / officeclient / activation.sls</span></div>
+  <div class="box">Intune<br/><span class="small">*.manage.microsoftonline.cn</span></div>
+ </div>
+</div>
+<div class="legend" style="max-width:none">防火墙只需允许出站；不需要开放入站端口（使用 AD FS 联合登录的公司除外）。<br/>代理服务器不要对设备注册和登录地址做 SSL 检查。</div>
+</div></div></body></html>
