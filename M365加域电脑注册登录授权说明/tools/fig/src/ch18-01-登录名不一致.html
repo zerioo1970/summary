@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<div class="grid3" style="grid-template-columns:1fr 160px 1fr;align-items:center;margin-bottom:16px">
+ <div class="box gray">本地 AD 的 UPN<br/><b>zhangsan@corp.local</b><br/><span class="small">.local 无法在云端验证</span></div>
+ <div style="text-align:center"><div class="arrow">→</div><div class="cap">同步时被改写</div></div>
+ <div class="box orange">云端登录名<br/><b>zhangsan@sample.partner.onmschina.cn</b><br/><span class="small">× 和 Windows 登录名不一致</span></div>
+</div>
+<div class="grid3" style="grid-template-columns:1fr 160px 1fr;align-items:center">
+ <div class="box green">本地 AD 的 UPN<br/><b>zhangsan@sample.com.cn</b><br/><span class="small">已在云端验证的域名</span></div>
+ <div style="text-align:center"><div class="arrow">→</div><div class="cap">原样同步</div></div>
+ <div class="box green">云端登录名<br/><b>zhangsan@sample.com.cn</b><br/><span class="small">√ 一致，自动登录顺利</span></div>
+</div></div></div></body></html>
