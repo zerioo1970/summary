@@ -54,7 +54,7 @@ Edge 在混合加入的电脑上，会向 Windows 要「默认工作账号」。
 ```mermaid
 graph TB
   A["① dsregcmd /status"]
-  Q{"四个字段都正常吗<br/>见第 1 步的表"}
+  Q{"AzureAdJoined、DomainJoined 是 YES<br/>WorkplaceJoined 是 NO<br/>AzureAdPrt 是 YES 吗"}
   B["先按第 11、13、14 章<br/>修好电脑状态"]
   C["② 检查 edge://policy"]
   D["③ 清理 Edge 里<br/>旧的个人资料"]
