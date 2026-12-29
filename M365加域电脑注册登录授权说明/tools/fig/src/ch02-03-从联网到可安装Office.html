@@ -1,61 +1,85 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
-.sf { width: 1120px; font-size: 14px; }
-.sf .hd { display: grid; grid-template-columns: 330px 470px 1fr; gap: 0 14px; color: #555; font-weight: bold; padding: 0 0 6px; }
-.sf .st { display: grid; grid-template-columns: 330px 470px 1fr; gap: 0 14px; align-items: stretch; }
-.sf .c1 { border: 2px solid; border-radius: 8px; padding: 9px 12px; background: #fff; display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 15px; }
-.sf .c1 small { display: block; font-weight: normal; font-size: 12.5px; color: #555; margin-top: 2px; }
-.sf .c2 { border: 1px solid #d6d6d6; border-radius: 8px; padding: 8px 12px; background: #fafafa; line-height: 1.5; display: flex; align-items: center; }
-.sf .c3 { border: 1px solid #d6d6d6; border-radius: 8px; padding: 8px 12px; background: #fafafa; color: #555; display: flex; align-items: center; font-size: 13px; line-height: 1.45; }
+.sf { width: 1240px; font-size: 14px; }
+.sf .title { font-size: 19px; font-weight: bold; margin-bottom: 10px; }
+.sf .grid { display: grid; grid-template-columns: 300px 330px 1fr 190px; gap: 8px 12px; }
+.sf .hd { color: #555; font-weight: bold; font-size: 13px; padding: 0 2px; }
+.sf .grp { grid-column: 1 / -1; border-radius: 8px; padding: 8px 14px; margin-top: 6px; display: flex; align-items: baseline; gap: 14px; }
+.sf .grp b { font-size: 16px; }
+.sf .grp span { font-size: 13px; color: #333; }
+.sf .g1 { background: #e9f5e9; border-left: 6px solid #107c10; } .sf .g1 b { color: #107c10; }
+.sf .g2 { background: #ebf3fc; border-left: 6px solid #0f6cbd; } .sf .g2 b { color: #0f6cbd; }
+.sf .g3 { background: #f3effa; border-left: 6px dashed #8764b8; } .sf .g3 b { color: #8764b8; }
+.sf .c1 { border: 2px solid; border-radius: 8px; padding: 8px 12px; background: #fff; display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 15px; }
+.sf .c1 small { display: block; font-weight: normal; font-size: 12.5px; color: #555; margin-top: 2px; line-height: 1.4; }
+.sf .cw, .sf .c2, .sf .c3 { border: 1px solid #d6d6d6; border-radius: 8px; padding: 8px 12px; background: #fafafa; line-height: 1.5; display: flex; align-items: center; }
+.sf .cw { background: #fffdf3; }
+.sf .c3 { color: #555; font-size: 13px; }
 .sf .k { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; color: #fff; align-items: center; justify-content: center; font-size: 14px; flex: none; }
-.sf .ar { height: 22px; margin-left: 150px; width: 30px; position: relative; }
-.sf .ar::before { content: ''; position: absolute; left: 13px; top: 0; height: 13px; border-left: 3px solid #9a9a9a; }
-.sf .ar::after { content: ''; position: absolute; left: 7px; top: 12px; border: 8px solid transparent; border-top: 10px solid #9a9a9a; border-bottom: 0; }
-.sf code { white-space: nowrap;  font-family: "Noto Sans Mono", "Noto Sans SC", monospace; font-size: 13px; background: #eef0f3; padding: 0 4px; border-radius: 3px; }
+.sf code { white-space: nowrap; font-family: "Noto Sans Mono", "Noto Sans SC", monospace; font-size: 13px; background: #eef0f3; padding: 0 4px; border-radius: 3px; }
 .sf .y { color: #107c10; font-weight: bold; }
 .sf .opt { border-style: dashed !important; }
-.sf .end { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 2px; }
-.sf .end div { border: 2px solid #107c10; background: #e9f5e9; border-radius: 8px; padding: 10px 14px; line-height: 1.5; }
-.sf .end b { color: #107c10; font-size: 15px; }
-.sf .side { margin-top: 12px; border: 1px solid #e3b400; background: #fff4ce; border-radius: 8px; padding: 8px 14px; line-height: 1.6; }
+.sf .end { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.sf .end div { border: 2px solid #5b5fc7; background: #f0f0fa; border-radius: 8px; padding: 10px 14px; line-height: 1.55; }
+.sf .end b { font-size: 15px; }
+.sf .end .ok { border-color: #107c10; background: #e9f5e9; } .sf .end .ok b { color: #107c10; }
+.sf .end .no { border-color: #ca5010; background: #fdf1ea; } .sf .end .no b { color: #ca5010; }
+.sf .lbl { font-weight: bold; color: #555; margin: 14px 0 0; }
 </style></head><body><div id="fig"><div class="sf">
 
-<div class="hd"><div>按顺序要完成的事</div><div>怎么确认已经完成</div><div>不对时看</div></div>
+<div class="title">从域账号登录到装好 Office、自动激活：要满足哪些条件</div>
 
-<div class="st"><div class="c1" style="border-color:#6b6b6b"><span class="k" style="background:#6b6b6b">1</span><div>电脑联网<small>在公司内网，或在外面先连 VPN</small></div></div>
-<div class="c2"><span>能打开 <code>https://portal.partner.microsoftonline.cn</code></span></div><div class="c3">第 4 章（网络和代理）</div></div>
-<div class="ar"></div>
+<div class="grid">
+<div class="hd">条件</div><div class="hd">为什么需要</div><div class="hd">怎么确认已经满足</div><div class="hd">不满足时看</div>
 
-<div class="st"><div class="c1" style="border-color:#6b6b6b"><span class="k" style="background:#6b6b6b">2</span><div>账号已同步到云端<small>IT 建好账号后，最多约 30 分钟</small></div></div>
-<div class="c2"><span>门户能用 <code>zhangsan@sample.com.cn</code> 和域密码登录</span></div><div class="c3">第 5 章、第 18 章</div></div>
-<div class="ar"></div>
+<div class="grp g1"><b>A　安装需要</b><span>缺了任何一项，Office 装不上，或装上也激活不了</span></div>
 
-<div class="st"><div class="c1" style="border-color:#ca5010"><span class="k" style="background:#ca5010">3</span><div>用域账号登录 Windows<small>不是本机账户</small></div></div>
-<div class="c2"><span><code>whoami</code> 显示 <code>sample\zhangsan</code></span></div><div class="c3">第 22 章</div></div>
-<div class="ar"></div>
+<div class="c1" style="border-color:#107c10"><span class="k" style="background:#107c10">1</span><div>电脑联网<small>在公司内网；在外面先连 VPN</small></div></div>
+<div class="cw"><span>下载安装文件、第一次激活，都要连到微软和世纪互联的地址</span></div>
+<div class="c2"><span>能打开 <code>https://portal.partner.microsoftonline.cn</code></span></div>
+<div class="c3"><span>第 4 章</span></div>
 
-<div class="st"><div class="c1" style="border-color:#ca5010"><span class="k" style="background:#ca5010">4</span><div>电脑完成混合加入<small>新加域的电脑可能要等几十分钟、重启一两次</small></div></div>
-<div class="c2"><span><code>dsregcmd /status</code>：<code>AzureAdJoined : <span class="y">YES</span></code>、<code>DomainJoined : <span class="y">YES</span></code>、<code>WorkplaceJoined : <span class="y">NO</span></code></span></div><div class="c3">第 6、14 章；双重状态见第 11 章</div></div>
-<div class="ar"></div>
+<div class="c1" style="border-color:#107c10"><span class="k" style="background:#107c10">2</span><div>账号有 Office 许可证<small>IT 分配；新账号要先同步到云端（约 30 分钟）</small></div></div>
+<div class="cw"><span>许可证挂在账号上，没有它，门户里没有安装入口，装上也激活不了</span></div>
+<div class="c2"><span>门户 → 头像 →「查看帐户」→「订阅」里有「Microsoft 365 企业应用版」</span></div>
+<div class="c3"><span>第 5 章、第 9 章 9.4 节、第 15 章</span></div>
 
-<div class="st"><div class="c1" style="border-color:#0f6cbd"><span class="k" style="background:#0f6cbd">5</span><div>拿到 PRT<small>登录 Windows 时自动拿到</small></div></div>
-<div class="c2"><span><code>dsregcmd /status</code>：<code>AzureAdPrt : <span class="y">YES</span></code>；Edge 打开门户不要求输入密码</span></div><div class="c3">第 7、13 章</div></div>
-<div class="ar"></div>
+<div class="c1" style="border-color:#107c10"><span class="k" style="background:#107c10">3</span><div>电脑本身的条件<small>由 IT 安装时，权限不用员工管</small></div></div>
+<div class="cw"><span>Windows 版本、磁盘空间、本机管理员权限够了才能装；旧的 Office 会冲突</span></div>
+<div class="c2"><span>运行一键检查脚本（附录 F），或按第 9 章 9.3 节第 ④ 项逐项看</span></div>
+<div class="c3"><span>第 9 章 9.3 节</span></div>
 
-<div class="st"><div class="c1" style="border-color:#107c10"><span class="k" style="background:#107c10">6</span><div>账号有 Office 许可证<small>IT 在管理中心分配</small></div></div>
-<div class="c2"><span>门户 → 头像 →「查看帐户」→「订阅」里有「Microsoft 365 企业应用版」</span></div><div class="c3">第 9 章 9.4 节、第 15 章</div></div>
-<div class="ar"></div>
+<div class="grp g2"><b>B　装好后自动登录、自动激活需要</b><span>缺了也能装，但 Word 要手动输入账号；公司有条件访问策略时，手动登录可能被拒</span></div>
 
-<div class="st"><div class="c1 opt" style="border-color:#8764b8"><span class="k" style="background:#8764b8">7</span><div>Intune 注册并同步完成<small>只有公司用 Intune 推送 Office 时才需要</small></div></div>
-<div class="c2"><span>「设置」→「帐户」→「访问工作或学校帐户」→ 域那一项 →「信息」→「同步」，上次同步时间是刚才</span></div><div class="c3">第 10 章、第 23 章 23.2 节</div></div>
-<div class="ar"></div>
+<div class="c1" style="border-color:#0f6cbd"><span class="k" style="background:#0f6cbd">4</span><div>用域账号登录 Windows<small>不是本机账户</small></div></div>
+<div class="cw"><span>只有用同步到云端的域账号登录，Windows 才能替你向云端拿到 PRT</span></div>
+<div class="c2"><span><code>whoami</code> 显示 <code>sample\zhangsan</code></span></div>
+<div class="c3"><span>第 22 章</span></div>
 
-<div class="end">
-<div><b>可以安装：自己装</b><br/>门户首页 →「安装应用」→「Microsoft 365 应用」（第 9 章 9.4 节）。没有这个按钮见第 16 章</div>
-<div><b>可以安装：等 IT 推送</b><br/>公司用 Intune 推送时，第 7 步完成后等推送；确认装好了没有见第 23 章 23.3 节</div>
+<div class="c1" style="border-color:#0f6cbd"><span class="k" style="background:#0f6cbd">5</span><div>电脑已混合加入<small>已加入的电脑开机就是这个状态；新加域的电脑在头一两次登录时完成</small></div></div>
+<div class="cw"><span>云端要先认得这台公司电脑，才会给登录的人发 PRT</span></div>
+<div class="c2"><span><code>dsregcmd /status</code>：<code>AzureAdJoined : <span class="y">YES</span></code>、<code>DomainJoined : <span class="y">YES</span></code>、<code>WorkplaceJoined : <span class="y">NO</span></code></span></div>
+<div class="c3"><span>第 6、14 章；双重状态见第 11 章</span></div>
+
+<div class="c1" style="border-color:#0f6cbd"><span class="k" style="background:#0f6cbd">6</span><div>拿到 PRT<small>登录 Windows 时自动拿到</small></div></div>
+<div class="cw"><span>Word、Teams 等凭它自动登录工作账号，Word 登录后就自动激活</span></div>
+<div class="c2"><span><code>AzureAdPrt : <span class="y">YES</span></code>；用 Edge 打开门户不要求输入密码</span></div>
+<div class="c3"><span>第 7、13 章</span></div>
+
+<div class="grp g3"><b>C　只有 IT 用 Intune 推送 Office 时需要</b><span>员工自己从门户安装，或公司不用 Intune 时，跳过这一项</span></div>
+
+<div class="c1 opt" style="border-color:#8764b8"><span class="k" style="background:#8764b8">7</span><div>Intune 注册并同步完成<small>要用到第 4–6 项的登录身份</small></div></div>
+<div class="cw"><span>电脑注册到 Intune 以后，才能收到 IT 推送的 Office</span></div>
+<div class="c2"><span>「设置」→「帐户」→「访问工作或学校帐户」→ 域那一项 →「信息」→「同步」，上次同步时间是刚才</span></div>
+<div class="c3"><span>第 10 章、第 23 章 23.2 节</span></div>
 </div>
 
-<div class="side">另外还要满足<b>本机条件</b>：Windows 版本、磁盘空间、本机管理员权限（或由 IT 安装）、电脑上没有冲突的旧 Office（第 9 章 9.3 节第 ④ 项）。<br/>
-装好后第一次打开 Word，联网自动激活；之后至少每 30 天联网一次（第 9 章 9.6 节、第 20 章）。一键检查脚本可以自动检查第 1、3、4、5 步和本机条件（附录 F）。</div>
+<div class="lbl">满足以后</div>
+<div class="end">
+<div><b>安装：自己装</b><br/>A 组都满足：门户首页 →「安装应用」→「Microsoft 365 应用」（第 9 章 9.4 节；没有这个按钮见第 16 章）</div>
+<div><b>安装：等 IT 推送</b><br/>A 组和第 7 项都满足：等推送完成，确认装好了没有见第 23 章 23.3 节</div>
+<div class="ok"><b>第一次打开 Word：B 组都满足</b><br/>自动登录工作账号、自动激活，不用输入密码</div>
+<div class="no"><b>第一次打开 Word：B 组有一项不满足</b><br/>要在 Word 里手动输入工作账号；公司有要求公司电脑的条件访问策略时会被拒，激活不了（第 22 章）</div>
+</div>
 
-<div class="legend" style="max-width:none;margin-top:10px">从上往下逐步确认，第一个确认不了的步骤就是要先处理的地方。第 7 步是虚线框：公司不用 Intune，或者让员工自己从门户安装时，可以跳过。</div>
+<div class="legend" style="max-width:none;margin-top:12px">编号 1–7 只表示检查顺序：从上往下看，第一项不满足的就是要先处理的。A、B 两组互不依赖，可以分别检查。装好、激活以后，Office 至少每 30 天要联网一次（第 20 章）。</div>
 </div></div></body></html>
