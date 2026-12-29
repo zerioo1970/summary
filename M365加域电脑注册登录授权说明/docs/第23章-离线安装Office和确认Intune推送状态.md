@@ -19,6 +19,7 @@
 - 用共享文件夹时，IT 先在文件服务器 FS01 上建两个共享：`\\FS01\Office365`（放安装文件）和 `\\FS01\ODT`（放 `setup.exe` 和配置文件）。权限：IT 管理员组可写（下载时要往里写文件）；`Domain Users` 和 `Domain Computers` 只读。用 Intune 等方式以系统账户（SYSTEM）安装时，访问共享盘的是电脑本身的计算机账户，所以要给 `Domain Computers` 读权限。
 - 在员工电脑上提权运行安装时，要用 IT 的**域账号**（这个域账号要是这台电脑的本机管理员），不要用本机管理员账户（例如 `ZHANGSAN-PC\admin`）：本机账户访问不了域里的共享盘。
 - 公司没有用 Intune 时，跳过 23.2、23.3 节。
+- 手上已经有离线安装包、只想照着做：直接用 23.7 节的一页清单（可以打印）。
 
 ## 23.1 先分清三件事
 
@@ -270,6 +271,64 @@ Word →「文件」→「帐户」。
 3. Office 自动更新以系统服务运行，从共享盘更新时访问共享盘的是计算机账户，`Domain Computers` 要有读权限（本章「开始之前」）。
 
 共享盘和 `officecdn.microsoft.com` 都连不上时，Office 不会更新，会缺安全补丁。
+
+## 23.7 离线安装一页清单（可以打印）
+
+适用于：已经有用 Office 部署工具下载好的离线安装包，放在 U 盘 `E:\Office365`（里面有 `setup.exe` 和 `Office` 文件夹）。用共享盘时，把路径换成 `\\FS01\Office365`，配置文件按 23.5 节第 2 步写。每一项做完在 □ 里打勾，有一项不通过就先停下，按「不通过时」一列处理。
+
+### 一、安装前检查（员工本人，在自己的账号下做）
+
+| □ | 检查 | 怎么做 | 通过 | 不通过时 |
+|---|---|---|---|---|
+| □ | 1 一键检查 | 在「M365安装检查」文件夹空白处右键 →「在终端中打开」，运行 `.\双击运行检查.cmd -OfflineInstall`。**不要**以管理员身份运行 | 结论是「可以安装」或「条件满足，可以离线安装」 | 按报告里的办法处理（附录 F） |
+| □ | 2 许可证 | 打开门户 `https://portal.partner.microsoftonline.cn` → 头像 →「查看帐户」→「订阅」 | 有「Microsoft 365 企业应用版」 | 找 IT 分配（第 15 章） |
+| □ | 3 用域账号登录 | 普通命令提示符运行 `whoami` | 显示 `sample\zhangsan` | 改用域账号登录 Windows（第 22 章） |
+| □ | 4 激活地址能连上 | 一键检查报告里的「网络」各项 | `login.partner.microsoftonline.cn`、`officeclient.microsoft.com`、`activation.sls.microsoft.com` 都通过 | 第 4 章；不通也能装，但装好激活不了 |
+
+一键检查已经包括 Windows 版本、磁盘空间、已装的 Office 有没有冲突、`dsregcmd` 状态。报告里出现旧的 MSI 版 Visio、Project 时，先问清还要不要用，再找 IT（23.5 节第 2 步）。
+
+### 二、准备安装包（装的人做）
+
+| □ | 检查 | 怎么做 | 通过 |
+|---|---|---|---|
+| □ | 5 安装包完整 | 打开 `E:\Office365\Office\Data\` | 有一个版本号文件夹（例如 `16.0.xxxxx.xxxxx`）和 `v64.cab` 之类的文件 |
+| □ | 6 位数和通道 | 问清下载时 `download.xml` 写的 `OfficeClientEdition`、`Channel` | 下面的 `install-usb.xml` 写成一样的值 |
+| □ | 7 配置文件 | 在 `E:\Office365` 用记事本新建 `install-usb.xml`（内容见下），「保存类型」选「所有文件」 | 文件资源管理器勾选「文件扩展名」后，文件名不是 `.xml.txt` |
+| □ | 8 管理员权限 | 右键「命令提示符」→「以管理员身份运行」，运行 `net session` | 窗口标题是「管理员: 命令提示符」，没有提示「拒绝访问」 |
+
+`install-usb.xml` 的内容（64 位、每月企业通道；不写 `SourcePath`，部署工具会在 `setup.exe` 所在的文件夹里找安装文件）：
+
+```xml
+<Configuration>
+  <Add OfficeClientEdition="64" Channel="MonthlyEnterprise">
+    <Product ID="O365ProPlusRetail">
+      <Language ID="zh-cn" />
+    </Product>
+  </Add>
+  <Display Level="Full" AcceptEULA="TRUE" />
+</Configuration>
+```
+
+### 三、安装（在第 8 项打开的管理员命令提示符里）
+
+| □ | 做什么 | 命令或操作 | 看到什么算做对 |
+|---|---|---|---|
+| □ | 9 运行安装 | `cd /d E:\Office365`，再运行 `setup.exe /configure install-usb.xml` | 出现安装界面，装完显示 `Products configured successfully.` |
+| □ | 10 确认装的是企业应用版 | `reg query HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration /v ProductReleaseIds` | 值是 `O365ProPlusRetail` |
+
+第 9 项马上结束或报错：在同一个窗口运行 `explorer %temp%`，打开最新的以电脑名开头的 `.log` 文件搜索 `error`（本章常见问题）。
+
+### 四、激活（员工本人）
+
+| □ | 做什么 | 怎么做 | 看到什么算做对 |
+|---|---|---|---|
+| □ | 11 联网 | 在公司外面先连 VPN | 能打开门户 |
+| □ | 12 打开 Word | 自动登录时不用操作；弹出登录框就输入 `zhangsan@sample.com.cn`；弹出「保持登录到你的所有应用」选「否，仅登录此应用」 | 不再提示登录 |
+| □ | 13 确认激活 | Word →「文件」→「帐户」 | 显示「订阅产品」「Microsoft 365 企业应用版」「属于: zhangsan@sample.com.cn」，顶部没有「需要激活」 |
+
+第 13 项不对：按第 15 章处理；手动登录报 `AADSTS53000`、`53001`、`53003` 时见第 22 章。
+
+装好以后：电脑至少每 30 天联网一次，否则进入功能受限模式（第 20 章）；连不上 `officecdn.microsoft.com` 的电脑收不到更新，请 IT 配置从共享盘更新（23.6 节第 3 步）。
 
 ## ⚠ 常见问题
 
