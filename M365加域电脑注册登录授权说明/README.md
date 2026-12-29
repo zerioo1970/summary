@@ -12,15 +12,20 @@
 
 **只想知道这台电脑能不能装 Office**：用[附录F　一键检查脚本](docs/附录F-一键检查脚本.md)，双击运行，约 1 分钟给出结论、原因和解决办法。
 
-## 版本基线
+## 这份说明适用于什么环境
 
-> 云服务：世纪互联运营的 Microsoft 365（Microsoft 365 operated by 21Vianet），许可证 Microsoft 365 E3 或 Office 365 E3（两者区别见第 9 章）
-> 身份：本地 Active Directory + Microsoft Entra Connect 同步到世纪互联版 Microsoft Entra ID
-> 电脑：Windows 11，已加入公司域，并完成 Microsoft Entra 混合加入
-> 应用：Microsoft 365 应用（Word、Excel、Outlook 等）、Microsoft Edge、新版 Teams、OneDrive
-> 设备管理：Intune operated by 21Vianet（公司启用时）
-> 注意：Office 365 E3 不含 Intune 和 Microsoft Entra ID P1，用它的公司第 10 章（Intune）和第 22 章原因二（条件访问）不适用
-> 依据：微软官方文档（docs.azure.cn 的世纪互联版 Entra 文档、learn.microsoft.com 的 21Vianet 服务说明和地址清单），2026-12 查阅
+| 项目 | 内容 |
+|---|---|
+| 云服务 | 世纪互联运营的 Microsoft 365（Microsoft 365 operated by 21Vianet） |
+| 许可证 | Microsoft 365 E3 或 Office 365 E3（两者区别见第 9 章） |
+| 身份 | 本地 Active Directory，用 Microsoft Entra Connect 同步到世纪互联版 Microsoft Entra ID |
+| 电脑 | Windows 11，已加入公司域，并完成 Microsoft Entra 混合加入 |
+| 应用 | Microsoft 365 应用（Word、Excel、Outlook 等）、Microsoft Edge、新版 Teams、OneDrive |
+| 设备管理 | Intune operated by 21Vianet（公司启用时） |
+| 注意 | Office 365 E3 不含 Intune 和 Microsoft Entra ID P1，用它的公司，第 10 章（Intune）和第 22 章原因二（条件访问）不适用 |
+| 依据 | 微软官方文档（docs.azure.cn 的世纪互联版 Entra 文档、learn.microsoft.com 的 21Vianet 服务说明和地址清单），2026-12 查阅 |
+
+你们公司的情况和这里不一样时，先问 IT。
 
 ## 写给谁
 
