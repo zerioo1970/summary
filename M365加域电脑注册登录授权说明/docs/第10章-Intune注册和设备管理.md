@@ -1,6 +1,6 @@
 # 第10章　Intune 注册和设备管理
 
-> 所属部分：第二部分　每一步的原理和操作 ｜ 预计阅读：25 分钟 ｜ 适合：员工、IT 管理员
+> 所属部分：第二部分　每一步的原理和操作 ｜ 预计阅读：30 分钟 ｜ 适合：员工、IT 管理员
 
 ## 这一章解决什么问题
 
@@ -45,7 +45,7 @@ graph TB
 要点：
 
 - 组策略位置：「计算机配置」→「管理模板」→「Windows 组件」→「MDM」→「使用默认 Microsoft Entra 凭据启用自动 MDM 注册」。在域控制器的组策略管理编辑器里，路径中间多一层「策略」（10.5 节第 2 步）。
-- 这个计划任务由注册客户端创建，名字类似「Schedule created by enrollment client for automatically enrolling in MDM from Microsoft Entra ID」。查看方法：打开「任务计划程序」→「任务计划程序库」→「Microsoft」→「Windows」→「EnterpriseMgmt」，看这个任务的「上次运行结果」；「历史记录」选项卡里有日志。
+- 这个计划任务由注册客户端创建，名字类似「Schedule created by enrollment client for automatically enrolling in MDM from Microsoft Entra ID」。查看方法：以管理员身份打开「任务计划程序」（普通用户看不到这个任务）→「任务计划程序库」→「Microsoft」→「Windows」→「EnterpriseMgmt」，看这个任务的「上次运行结果」；注册成功与否以事件日志为准（本章常见问题「设置里没有『信息』按钮」）。
 - 注册用的是登录用户的身份，所以要求混合加入已经完成、用户在 Intune 的注册范围内，并且账号分配了包含 Intune 的许可证（E3 里的 Intune 这一项没被关掉）。
 - 如果云端要求多重身份验证，会弹出通知让你完成验证。
 
@@ -156,9 +156,25 @@ graph TB
 2. 打开普通命令提示符，运行 `C:\Users\zhangsan> gpupdate /force`，然后注销重新登录。
 3. 等 30 分钟后再看「信息」按钮。
 4. 仍然没有，在普通命令提示符运行 `C:\Users\zhangsan> dsregcmd /status > %USERPROFILE%\dsreg.txt`，把 `C:\Users\zhangsan\dsreg.txt` 发给 IT。
-5. IT：在员工电脑上按 10.2 节的方法看 EnterpriseMgmt 任务的「上次运行结果」。`0x80180026` 表示组策略「禁用 MDM 注册」被打开了，要关掉；其他错误按微软《诊断 MDM 注册》排查，并确认账号有 Intune 许可证。
+5. IT：在员工电脑上按 10.2 节的方法看 EnterpriseMgmt 任务的「上次运行结果」。`0x80180026` 是「设备管理被阻止」，微软说明可能是启用了组策略「禁用 MDM 注册」导致的，先检查并关掉这一项（也可能有其他原因，按下面的事件日志查）；其他错误按微软《诊断 MDM 注册》排查，并确认账号有 Intune 许可证。
 
-**怎样算处理好**：出现「信息」按钮，显示由示例科技管理。
+6. IT：在员工电脑上看事件日志，按下面的方法判断注册是失败了还是根本没触发。
+
+**IT 用事件查看器排查**（微软《诊断 MDM 注册》）：
+
+1. 在员工电脑上打开「事件查看器」（「开始」→ 输入 `eventvwr`）。
+2. 左侧依次展开「应用程序和服务日志」→「Microsoft」→「Windows」→「DeviceManagement-Enterprise-Diagnostics-Provider」→「Admin」。
+3. 右侧点「筛选当前日志」，事件 ID 填 `75,76`。
+
+| 看到 | 含义 | 下一步 |
+|---|---|---|
+| 事件 75 | 自动注册成功 | 等一会儿再看「信息」按钮；仍然没有，在 Intune 管理中心搜索这台电脑 |
+| 事件 76 | 自动注册失败 | 看事件里的错误代码（例如 `0x80180026`、`0x80180018` 许可证错误），按微软《Troubleshooting Windows device enrollment problems in Microsoft Intune》查 |
+| 75、76 都没有 | 注册根本没有触发 | 看「应用程序和服务日志」→「Microsoft」→「Windows」→「TaskScheduler」→「Operational」里，EnterpriseMgmt 下的注册任务有没有运行（事件 107 表示触发、102 表示运行完；102 不代表注册成功）。没有运行，多半是组策略没下发：运行 `gpupdate /force`，再查 AD 和组策略 |
+
+注意：EnterpriseMgmt 任务只有用管理员身份打开「任务计划程序」才看得到。
+
+**怎样算处理好**：出现「信息」按钮，显示由示例科技管理；事件日志里有事件 75。
 
 **怎样预防**：IT 把自动注册 GPO 链接到所有加域电脑所在的 OU。
 
@@ -187,6 +203,8 @@ Intune 注册管「设备」，在混合加入之后由组策略触发、用登�
 - [由世纪互联运营的 Intune](https://learn.microsoft.com/zh-cn/intune/intune-service/fundamentals/china)（2026-12 查阅）
 - [用于中国部署的网络终结点](https://learn.microsoft.com/zh-cn/intune/fundamentals/endpoints-china)（2026-12 查阅）
 - [使用 dsregcmd 命令对设备进行故障排除](https://docs.azure.cn/zh-cn/entra/identity/devices/troubleshoot-device-dsregcmd)（2026-12 查阅）
+- [Diagnose MDM enrollment failures](https://learn.microsoft.com/en-us/windows/client-management/mdm-diagnose-enrollment)（2026-12 查阅）
+- [Troubleshooting Windows device enrollment problems in Microsoft Intune](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/troubleshoot-windows-enrollment-errors)（2026-12 查阅）
 
 ## 下一章
 

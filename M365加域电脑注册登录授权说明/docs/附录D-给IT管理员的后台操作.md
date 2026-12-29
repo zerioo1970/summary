@@ -87,6 +87,29 @@ $dual | ForEach-Object { $_.Group } |
 
 ## D.3 处理一台电脑的重复记录
 
+### 删除前的安全检查
+
+禁用或删除设备记录之前，逐项确认下面几点。有任何一项说不清，先停下来，不要删除：
+
+| 检查项 | 怎么看 | 为什么 |
+|---|---|---|
+| 哪条记录在用 | 员工电脑上 `dsregcmd /status` 的 `DeviceId`，和 Entra 里各条记录的「设备 ID」对照；对上的那一条就是电脑正在用的。再看「活动」时间（`ApproximateLastSignInDateTime`）是不是最近的 | 删错了在用的记录，员工马上拿不到 PRT |
+| 设备 ID 和对象 ID | 「设备 ID」（`DeviceId`）是电脑注册时生成的，dsregcmd 里能看到；「对象 ID」（Graph 里的 `Id`）是这条记录在目录里的编号。Graph 的 `Update-MgDevice`、`Remove-MgDevice` 用的是对象 ID | 两个都是 GUID，很容易填错 |
+| 是否被 Intune 管理 | Entra 设备列表的「MDM」列；或 Intune 管理中心里搜索电脑名，看「Microsoft Entra 设备 ID」对应哪一条 | 删掉 Intune 管的记录，策略和推送的应用会失效，要先在 Intune 里处理 |
+| BitLocker 恢复密钥 | Entra 管理中心 → 这条设备记录 →「BitLocker 密钥」（菜单名以实际为准）；公司把密钥备份到本地 AD 时，在「Active Directory 用户和计算机」里看计算机对象的「BitLocker 恢复」选项卡。也可以请员工以管理员身份运行 `manage-bde -protectors -get C:`，记下「数字密码」的 ID 来核对 | 删除记录时，存在这条记录下的恢复密钥会一起删除，以后电脑要求恢复密钥时就找不到了。先把密钥另存或确认另有备份 |
+| 员工本机已经清理 | 员工电脑上 `WorkplaceJoined : NO`、`AzureAdJoined : YES` | 本机还没清理就删云端记录，电脑会反复出现问题 |
+
+出了问题怎样恢复：
+
+- **只禁用、还没删除**：把 `accountEnabled` 改回 `$true` 就恢复了（下面第 4 步的命令把 `$false` 换成 `$true`）。所以一定先禁用、观察几天，再删除。
+- **误删了「已注册」记录**：一般不用恢复，这正是要清理的那条。
+- **误删了混合加入记录**：Entra 里删除的设备记录不能还原。电脑对象还在 AD 里时，Entra Connect 会把它重新同步成「待定」状态；员工电脑以管理员身份运行 `dsregcmd /leave` 后重启，重新混合加入（第 14 章）。BitLocker 密钥要在电脑重新加入后重新备份。
+- **误删了 Intune 设备**：开了自动 MDM 注册的加域电脑会重新注册（第 10 章），但要重新下发策略和应用。
+
+员工什么时候必须停手、联系 IT：出现「将删除你的设备管理」「组织将不再管理这台设备」这类本说明没写到的提示；`DomainJoined` 变成 `NO`；电脑要求输入 BitLocker 恢复密钥。
+
+### 处理步骤
+
 按第 11 章的顺序：
 
 1. 通知员工完成本机清理（断开多余的工作帐户、`dsregcmd /leave`、重启），确认 `WorkplaceJoined : NO`、`AzureAdJoined : YES`。

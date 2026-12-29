@@ -82,7 +82,7 @@ graph TB
 | `AADSTS50126`（invalid username or password） | 密码不对。使用密码哈希同步时，常见于刚改密码、云端还没同步到新密码 | 使用密码哈希同步：等 5 分钟后注销，用新密码重新登录；仍不行找 IT 查同步。使用 AD FS：多半就是密码输错了 |
 | `AADSTS50034`（account does not exist） | 云端找不到这个账号 | 找 IT：账号没同步，或 UPN 后缀不对（第 5 章、第 18 章） |
 | `AADSTS50057`（account is disabled） | 云端账号被禁用 | 找 IT |
-| `AADSTS50053`（account is locked） | 输错密码次数太多，被锁定 | 等一段时间再试，或找 IT 解锁 |
+| `AADSTS50053`（account is locked） | 两种可能：输错账号或密码次数太多被临时锁定；或者登录请求来自有恶意活动记录的 IP 地址，被云端拦截 | 等一段时间再试；仍不行找 IT，在登录日志里看是哪一种（换了网络后才出现的，多半是 IP 被拦截） |
 | `AADSTS50155`、`AADSTS135011`（设备验证失败、设备被禁用） | 云端设备记录有问题 | 找 IT，按第 2 步处理 |
 | `HTTP Error` 不是 `0x0` | 电脑连不上 `Endpoint URI` 里的地址 | 按第 4 章测试网络；公司有代理时请 IT 检查 |
 | `Endpoint URI` 是公司 AD FS 地址 | AD FS 服务器或它的 WS-Trust 端点有问题 | 找 IT 检查 AD FS |

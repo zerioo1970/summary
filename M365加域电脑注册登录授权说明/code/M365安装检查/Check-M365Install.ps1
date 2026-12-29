@@ -59,7 +59,7 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.4'
+$ScriptVersion = '1.5'
 $IsWin = [Environment]::OSVersion.Platform -eq 'Win32NT'
 $Chapter = '（详见说明文档{0}）'
 $FileOnly = [bool]$DsregFile
@@ -242,20 +242,21 @@ function Test-ExistingOffice {
         }
     }
 
-    # MSI 版 Office 2010/2013/2016：看「卸载」注册表里的 Office1x.* 条目和 Office 产品 GUID 条目（不依赖 SystemComponent）
+    # MSI 版 Office 2007/2010/2013/2016：看「卸载」注册表里的 Office1x.* 条目和 Office 产品 GUID 条目（不依赖 SystemComponent）
     $msiNames = @()
     $exclude = 'Viewer|Web Components|Compatibility Pack|Access database engine|Runtime|Interop|Primary Interop|Proof|MUI|Language|Shared|Click-to-Run|校对|共享|语言'
     $msiNames += Get-UninstallEntries | Where-Object {
-        ($_.PSChildName -match '^Office1[456]\.' -or ($_.PSChildName -match '^\{9\d{4}0000-.+-0000000FF1CE\}$' -and $_.WindowsInstaller -eq 1)) -and
+        ($_.PSChildName -match '^Office1[2456]\.' -or ($_.PSChildName -match '^\{9\d{4}0000-.+-0000000FF1CE\}$' -and $_.WindowsInstaller -eq 1)) -and
         $_.DisplayName -match '^Microsoft (Office|Visio|Project)' -and $_.DisplayName -notmatch $exclude
     } | ForEach-Object { '{0}（{1}）' -f $_.DisplayName, $_.Bits }
     $msiNames = @($msiNames | Sort-Object -Unique)
     if ($msiNames.Count) {
         $found = $true
         Add-Result '旧的 MSI 版 Office' '不通过' ($msiNames -join '；') `
-            -Reason '电脑上有 Windows Installer（MSI）方式安装的旧 Office（2010/2013/2016），和 Microsoft 365 企业应用版冲突。' `
-            -Fix @('请 IT 先卸载这些旧版本（可以用 Office 部署工具的 RemoveMSI），再安装。') `
-            -Ref ($Chapter -f '第 9 章 9.3 节第 ④ 项')
+            -Reason '电脑上有 Windows Installer（MSI）方式安装的旧 Office、Visio 或 Project（2007–2016），和 Microsoft 365 企业应用版冲突。' `
+            -Fix @('先问清上面列出的哪些还要用（特别是 Visio、Project）。',
+                   '请 IT 再决定怎样卸载：Office 部署工具的 RemoveMSI 会把列出的 MSI 产品连同语言包一起卸载，要保留的产品要另外写 IgnoreProduct。') `
+            -Ref ($Chapter -f '第 23 章 23.5 节第 2 步')
     }
 
     # 商店版（部分电脑厂商预装的旧 Office）
@@ -558,7 +559,9 @@ function Test-License {
             Add-Result '许可证' '通过' ('已分配：{0}；Microsoft 365 企业应用版：已启用' -f $sku)
         } elseif (@($status | Where-Object { $_ -like 'Pending*' }).Count) {
             Add-Result '许可证' '警告' ('已分配：{0}；Microsoft 365 企业应用版状态 {1}' -f $sku, ($status -join '、')) `
-                -Reason '许可证正在开通，还没完成。' -Fix @('等待一段时间（最长可能 24 小时）后再检查。') -Ref ($Chapter -f '第 9 章 9.5 节')
+                -Reason $(if ($status -contains 'PendingActivation') { '许可证已开通，但要管理员手动激活，等待不会自己变好。' } else { '许可证还没开通完成。' }) `
+                -Fix $(if ($status -contains 'PendingActivation') { @('请 IT 按说明文档第 9 章 9.5 节的表处理（PendingActivation 要管理员手动激活）。') } else { @('等待一段时间（最长可能 24 小时）后再检查。', '超过 24 小时仍没变成 Success，请 IT 按说明文档第 9 章 9.5 节的表处理。') }) `
+                -Ref ($Chapter -f '第 9 章 9.5 节')
         } elseif ($office.Count) {
             Add-Result '许可证' '不通过' ('已分配：{0}；但 Microsoft 365 企业应用版状态是 {1}' -f $sku, ($status -join '、')) `
                 -Reason 'E3 已分配，但其中的「Microsoft 365 企业应用版」被关掉了，激活不了。' `

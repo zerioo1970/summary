@@ -64,7 +64,7 @@ IT 分配 E3 时可以单独关掉其中某一项。分配了 E3、却关掉了�
 | 条件 | 怎么确认 |
 |---|---|
 | 有本地管理员权限，或 IT 统一推送 | 安装程序会弹出管理员确认窗口，能点「是」或输入管理员账号 |
-| 没有旧的 MSI 版 Office、Visio、Project（2010、2013、2016） | 「设置」→「应用」→「安装的应用」里搜索 Office。即点即用版的名称后面带语言代码，例如「Microsoft 365 企业应用版 - zh-cn」；MSI 版没有语言后缀，例如「Microsoft Office Professional Plus 2016」。IT 可以用 Office 部署工具（ODT）的 `RemoveMSI` 卸载 |
+| 没有旧的 MSI 版 Office、Visio、Project（2007–2016） | 「设置」→「应用」→「安装的应用」里搜索 Office。即点即用版的名称后面带语言代码，例如「Microsoft 365 企业应用版 - zh-cn」；MSI 版没有语言后缀，例如「Microsoft Office Professional Plus 2016」。有的话先问清员工还要不要用，IT 再决定是否用 Office 部署工具（ODT）的 `RemoveMSI` 卸载（第 23 章 23.5 节第 2 步，它会连 MSI 版 Visio、Project 一起卸载） |
 | 没有预装的消费者版 Office | 新电脑常预装「Microsoft 365 家庭版 / 个人版」「Office 家庭和学生版」等。打开 Word →「文件」→「帐户」→「关于 Word」看产品名称。消费者版只能用个人 Microsoft 账号激活，工作账号激活不了，要先卸载 |
 | 没有 Office 2019、2021、2024 批量版（即点即用，产品 ID 形如 `ProPlus2021Volume`） | 同上，看产品名称；有的话请 IT 先卸载 |
 | 不混装 32 位和 64 位 | 已装的 Office 组件（如 Visio、Project）位数要和新装的一致 |
@@ -124,7 +124,17 @@ Connect-MgGraph -Environment China -ClientId <应用ID> -TenantId <租户ID> -Sc
     Select-Object ServicePlanName, ProvisioningStatus
 ```
 
-**看到什么算做对**：`ProvisioningStatus` 是 `Success`。`Disabled` 表示这一项被关掉了；`PendingProvisioning`、`PendingInput` 等 `Pending` 开头的值表示正在开通，微软建议在部署前 24 小时分配许可证。`OFFICESUBSCRIPTION` 是 Microsoft 365 企业应用版的服务计划名，如果查不到，去掉 `Where-Object` 那一行看完整列表。
+**看到什么算做对**：`ProvisioningStatus` 是 `Success`。其他值的含义（Graph 官方定义）：
+
+| 值 | 含义 | 怎么办 |
+|---|---|---|
+| `Success` | 已开通 | 不用处理 |
+| `Disabled` | 这一项被关掉了 | 在管理中心打开「Microsoft 365 企业应用版」（9.5 节第 1 步） |
+| `PendingInput` | 还没开通，在等服务确认 | 一般等一段时间再查（微软建议在使用前 24 小时分配许可证）；超过 24 小时仍是这个值，联系世纪互联支持 |
+| `PendingActivation` | 已开通，但要管理员手动激活 | 管理员要去对应服务里激活，**等待不会自己变好** |
+| `PendingProvisioning` | 微软给这个产品新加了一项服务，租户里还没启用 | 和 Office 能不能用一般无关；`OFFICESUBSCRIPTION` 显示这个值时联系世纪互联支持 |
+| `Error` | 开通出错 | 联系世纪互联支持 |
+`OFFICESUBSCRIPTION` 是 Microsoft 365 企业应用版的服务计划名，如果查不到，去掉 `Where-Object` 那一行看完整列表。
 
 ## 9.6 激活过程
 

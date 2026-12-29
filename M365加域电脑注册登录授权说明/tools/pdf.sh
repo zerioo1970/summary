@@ -17,8 +17,13 @@ for id_, title in json.load(open(sys.argv[2])):
     for i, t in enumerate(toc):
         if i not in used and norm(t[1]) == norm(title.replace('<br/>', '')):
             pages[id_] = t[2]; used.add(i); break
-    else:
-        print('没找到页码：', title)
+order = json.load(open(sys.argv[2]))
+# 部分标题（第一部分…、附录）和后面第一章在同一页
+for k, (id_, title) in enumerate(order):
+    if id_ not in pages and k + 1 < len(order) and order[k + 1][0] in pages:
+        pages[id_] = pages[order[k + 1][0]]
+for id_, title in order:
+    if id_ not in pages: print('没找到页码：', title)
 json.dump(pages, open(sys.argv[3], 'w'))
 print('目录页码', len(pages), '项')
 PY

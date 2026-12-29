@@ -1,6 +1,6 @@
 # 第15章　Office 提示找不到许可证，无法激活
 
-> 所属部分：第三部分　常见问题和解决办法 ｜ 预计阅读：15 分钟 ｜ 适合：员工、IT 管理员
+> 所属部分：第三部分　常见问题和解决办法 ｜ 预计阅读：20 分钟 ｜ 适合：员工、IT 管理员
 
 ## 这一章解决什么问题
 
@@ -30,7 +30,7 @@ Office 已经装好，账号也能登录，但 Word、Excel 提示找不到许�
 | 账号没有分配 E3，或 E3 里「Microsoft 365 企业应用版」被关掉了 | 门户「订阅」里没有对应项（第 9 章 9.4 节） | IT |
 | Word 登录的不是工作账号（例如 QQ 邮箱、outlook.com 等个人 Microsoft 账号，或别的公司账号） | 「文件」→「帐户」→「用户信息」里不是 `zhangsan@sample.com.cn`；常伴有「再创建和编辑 N 天」「购买 Microsoft 365」「开始免费试用」的提示 | 员工（本章常见问题） |
 | 装的是消费者版 Office（家庭版、个人版、家庭和学生版，多为新电脑预装） | 「文件」→「帐户」→「关于 Word」里产品名称不是 Microsoft 365 企业应用版 | IT 卸载后安装企业应用版（第 9 章） |
-| 许可证刚分配，还没生效 | IT 刚分配不久；IT 用 PowerShell 查到 `Pending` 开头的状态（第 9 章 9.5 节） | 等待，最长可能要 24 小时 |
+| 许可证刚分配，还没生效 | IT 刚分配不久；IT 用 PowerShell 查到 `PendingInput` 等状态（第 9 章 9.5 节） | 多数情况等待，最长可能要 24 小时；`PendingActivation` 要管理员手动处理（第 9 章 9.5 节的表） |
 | 激活地址连不上 | 第 4 章测试 `officeclient.microsoft.com`、`activation.sls.microsoft.com` 不通 | IT |
 | 电脑上残留了旧的激活信息 | 换过账号、从别的版本升级过 | IT |
 | 用本机账户登录 Windows，被公司策略拦截 | `whoami` 显示 `电脑名\账户名`；登录报 AADSTS53000、53001、53003 | 员工改用域账号登录（第 22 章） |
@@ -83,7 +83,7 @@ C:\Users\zhangsan> whoami
 2. 勾选 E3，展开「应用」，确认「Microsoft 365 企业应用版」已勾选，点「保存更改」。
 3. 用 PowerShell 确认（第 9 章 9.5 节）：`OFFICESUBSCRIPTION` 的 `ProvisioningStatus`。
 
-**看到什么算做对**：`ProvisioningStatus` 为 `Success`。刚分配时可能显示 `PendingProvisioning` 等 `Pending` 开头的状态，属于正在开通，等一段时间（最长 24 小时）再查。`Success` 后请员工关闭所有 Office 程序重新打开。
+**看到什么算做对**：`ProvisioningStatus` 为 `Success`。刚分配时可能显示 `PendingInput`，属于正在开通，等一段时间（最长 24 小时）再查；显示 `PendingActivation`、`Error` 等其他值时，按第 9 章 9.5 节的表处理，不要只是等。`Success` 后请员工关闭所有 Office 程序重新打开。
 
 ### 第 4 步：注销 Office 再登录（谁来做：员工）
 
@@ -109,7 +109,7 @@ C:\Users\zhangsan> whoami
 
 | 方法 | 说明 |
 |---|---|
-| Microsoft 支持和恢复助手企业版，或「获取帮助」里的 Microsoft 365 激活疑难解答 | 官方推荐，自动完成。世纪互联版账号是否支持以实际为准，不支持时用下面的脚本 |
+| Windows「获取帮助」应用里的 Microsoft 365 激活疑难解答，或它的命令行版 `GetHelpCmd.exe` | 自动完成。原来的「Microsoft 支持和恢复助手」（SaRA）已经弃用，2026 年 3 月 10 日起的 Windows 更新里已经移除，不要再找它。世纪互联版账号是否支持以实际为准，不支持时用下面的脚本 |
 | 脚本 `OLicenseCleanup.vbs` 和 `signoutofwamaccounts.ps1` | 从官方文章下载 `OLicenseCleanup.zip` 和 `signoutofwamaccounts.zip`，解压到同一个文件夹，在员工电脑上以管理员身份运行 `OLicenseCleanup.vbs`（同一文件夹里的 `signoutofwamaccounts.ps1` 会被自动执行）。清除 Office 许可证、缓存的账号和 WAM 里与 Office 关联的账号。官方说明 `signoutofwamaccounts.ps1` 在混合加入的电脑上不影响单点登录和设备状态 |
 | 脚本 `WPJCleanUp.cmd` | 只在电脑「已加入工作区」（Entra 注册）时才需要。混合加入的电脑不要随意运行，先按第 11 章处理双重状态 |
 
@@ -169,6 +169,8 @@ C:\Users\zhangsan> whoami
 
 - [Microsoft 365 应用版中的许可和激活概述](https://learn.microsoft.com/zh-cn/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps)（2026-12 查阅）
 - [重置Microsoft 365 企业应用版的激活状态](https://learn.microsoft.com/zh-cn/office/troubleshoot/activation/reset-office-365-proplus-activation-state)（2026-12 查阅）
+- [Command line version of Get Help](https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-command-line-overview)（2026-12 查阅）
+- [Microsoft Support and Recovery Assistant (SaRA) command-line utility removal from Windows](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/03/microsoft-support-and-recovery-assistant-sara-command-line-utility-removal-from-windows)（2026-12 查阅）
 - [URLs and IP address ranges for Microsoft 365 operated by 21Vianet](https://learn.microsoft.com/en-us/microsoft-365/networking/urls-and-ip-address-ranges-21vianet)（2026-12 查阅）
 
 ## 下一章

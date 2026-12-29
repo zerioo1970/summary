@@ -102,7 +102,7 @@ C:\Users\zhangsan> dsregcmd /status
 |---|---|---|
 | `AzureAdPrt` | `YES` | 已拿到 PRT |
 | `AzureAdPrtUpdateTime` | 一般在 4 小时以内（电脑开着、联网时 CloudAP 每 4 小时续订）；电脑睡眠或断网过，可能更早，联网并重新登录后会更新 | **UTC 时间**，加 8 小时是北京时间。例如 `01:15 UTC` 是北京时间 09:15 |
-| `AzureAdPrtExpiryTime` | 未来的时间 | 不续订的话什么时候过期。这个时间会随续订不断往后推，不一定是 90 天后，具体以电脑上显示为准 |
+| `AzureAdPrtExpiryTime` | 未来的时间 | 不续订的话什么时候过期，会随续订不断往后推。上面示例是更新时间之后 14 天，很多电脑上显示的就是这样；官方文档写的 PRT 有效期是 90 天（7.4 节），微软没有说明这两个时间的对应关系。判断时只看它是不是未来的时间 |
 | `AzureAdPrtAuthority` | 以 `login.partner.microsoftonline.cn` 开头 | 说明 PRT 来自世纪互联版 |
 | `EnterprisePrt` | 使用 AD FS 的公司可能是 `YES`，其他公司是 `NO` | 来自公司 AD FS 的 PRT，两种情况都正常 |
 

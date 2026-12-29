@@ -34,11 +34,16 @@ const order = [];
 const li = (id, text, cls = '') => { order.push([id, text]); return `<li${cls ? ` class="${cls}"` : ''}><a href="#${id}"><span>${text.replace(/<[^>]+>/g, '')}</span><span class="pg">${PAGES[id] || ''}</span></a></li>`; };
 for (const [i, f] of files.entries()) {
   let md = readFileSync(f.path, 'utf8');
+  if (i === 0) {
+    // README 里只给仓库读者看的部分，PDF 里去掉
+    for (const sec of ['文件命名', '进度', '目录']) md = md.replace(new RegExp(`\\n## ${sec}\\n[\\s\\S]*?(?=\\n## |$)`), '\n');
+    md = md.replace(/\n\*\*整份打印或离线阅读\*\*[^\n]*\n/, '\n').replace(/每一节小节的内容见 \[详细目录\]\(详细目录\.md\)。\n/, '');
+  }
   const title = (md.match(/^# (.+)$/m) || [, f.name])[1];
   const ch = +(f.name.match(/^第(\d+)章/) || [])[1];
   const part = parts.find(p => p[0] === ch);
-  if (part) { body += `<div class="part" id="p${ch}"><h1 class="parttitle">${part[1]}</h1></div>`; toc += li('p' + ch, part[1], 'tp'); }
-  if (f.name === docs.find(d => d.startsWith('附录'))) { body += `<div class="part" id="papx"><h1 class="parttitle">附录</h1></div>`; toc += li('papx', '附录', 'tp'); }
+  if (part) { body += `<div class="part" id="p${ch}"><div class="parttitle">${part[1]}</div></div>`; toc += li('p' + ch, part[1], 'tp'); }
+  if (f.name === docs.find(d => d.startsWith('附录'))) { body += `<div class="part" id="papx"><div class="parttitle">附录</div></div>`; toc += li('papx', '附录', 'tp'); }
   toc += li(idOf.get(f.name), i === 0 ? title : title); order[order.length - 1][1] = title;
 
   // Mermaid 代码块先换成占位，渲染时再画
@@ -55,7 +60,8 @@ for (const [i, f] of files.entries()) {
     const rel = resolve('/', f.dir, decodeURI(href)).slice(1);
     return `<a href="${GH}${encodeURI(rel)}"`;
   });
-  body += `<section class="doc" id="${idOf.get(f.name)}">${html}</section>`;
+  const afterPart = part || f.name === docs.find(d => d.startsWith('附录'));
+  body += `<section class="doc${afterPart ? ' nobreak' : ''}" id="${idOf.get(f.name)}">${html}</section>`;
   n++;
 }
 
@@ -67,17 +73,19 @@ h2 { font-size: 14.5pt; color: #2b579a; margin-top: 1.4em; border-bottom: 1px so
 h3 { font-size: 12pt; margin-top: 1.2em; }
 h2, h3, h4 { break-after: avoid; }
 section.doc { break-before: page; }
-.part { break-before: page; height: 230mm; display: flex; align-items: center; justify-content: center; }
-.parttitle { border: none; font-size: 26pt; text-align: center; }
+.part { break-before: page; }
+section.doc.nobreak { break-before: avoid; }
+.parttitle { font-size: 13pt; font-weight: bold; color: #fff; background: #2b579a; padding: 6px 12px; margin-bottom: 10px; border-radius: 3px; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; }
 th, td { border: 1px solid #c9d1de; padding: 4px 6px; vertical-align: top; text-align: left; word-break: break-word; }
 th { background: #eef2f8; }
 tr { break-inside: avoid; }
-code { font-family: "Noto Sans Mono", "Noto Sans SC", monospace; font-size: 9pt; background: #f3f4f6; padding: 0 3px; border-radius: 3px; word-break: break-all; }
-pre { background: #f6f8fa; border: 1px solid #e1e4e8; padding: 8px 10px; white-space: pre-wrap; word-break: break-all; font-size: 8.8pt; break-inside: avoid; }
+code { font-family: "Noto Sans Mono", "Noto Sans SC", monospace; font-size: 9pt; background: #f3f4f6; padding: 0 3px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { background: #f6f8fa; border: 1px solid #e1e4e8; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: break-word; font-size: 8pt; break-inside: avoid; }
+pre code { overflow-wrap: break-word; }
 pre code { background: none; padding: 0; }
 pre.mermaid { background: none; border: none; text-align: center; }
-pre.mermaid svg { max-width: 100%; height: auto; max-height: 200mm; }
+pre.mermaid svg { max-width: 100%; height: auto; max-height: 150mm; }
 img { max-width: 100%; display: block; margin: 6px auto; break-inside: avoid; }
 blockquote { border-left: 4px solid #9fb3d1; margin: 8px 0; padding: 4px 12px; color: #444; background: #f7f9fc; }
 a { color: #1f5fbf; text-decoration: none; }

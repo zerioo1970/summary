@@ -181,7 +181,6 @@ D:\ODT> setup.exe /download download.xml
       <Language ID="zh-cn" />
     </Product>
   </Add>
-  <RemoveMSI />
   <Display Level="Full" AcceptEULA="TRUE" />
 </Configuration>
 ```
@@ -189,9 +188,14 @@ D:\ODT> setup.exe /download download.xml
 | 项目 | 含义 |
 |---|---|
 | `SourcePath` | 指向 23.4 节第 3 步下载好的文件夹（`Office` 文件夹的上一级），**位数和通道要和下载时一致** |
-| `<RemoveMSI />` | 安装前自动卸载电脑上 MSI 方式安装的 Office、Visio、Project（2007/2010/2013/2016 版），以及它们的语言包和校对工具（第 9 章 9.3 节）。要保留 MSI 版 Visio 或 Project 时，写成 `<RemoveMSI><IgnoreProduct ID="VisPro" /></RemoveMSI>`（产品 ID 见官方文档《从 MSI 版本升级》） |
 | `Display Level="Full"` | 显示安装界面；改成 `None` 就是静默安装 |
 | `AcceptEULA="TRUE"` | 自动接受许可条款 |
+
+上面的配置文件**没有**写 `<RemoveMSI />`，不会自动卸载任何软件。电脑上有旧的 MSI 版 Office 时，按下面的顺序决定：
+
+1. 先在员工电脑上「设置」→「应用」→「安装的应用」里，列出所有 Office、Visio、Project 和它们的版本，问清员工哪些还要用。也可以运行一键检查脚本（附录 F），看「已安装的 Office」一项。
+2. 确认可以全部卸载时，在 `</Add>` 后面加一行 `<RemoveMSI />`。它会在安装前卸载 MSI 方式安装的 Office、Visio、Project（2007/2010/2013/2016 版），**连同它们的语言包和校对工具**。
+3. 员工还要用 MSI 版 Visio 或 Project 时，不要只写 `<RemoveMSI />`，否则装完它们就没了。改写成 `<RemoveMSI><IgnoreProduct ID="VisPro" /></RemoveMSI>` 这类形式保留指定产品；哪些产品能保留、ID 怎么写、保留后能不能和企业应用版共存，以官方文档《Upgrade Office MSI versions to Microsoft 365 Apps》为准，先在测试电脑上验证。
 
 电脑上装着消费者版（家庭版、个人版等）或 2019/2021/2024 批量版时，`RemoveMSI` 不会卸载它们，要先在「设置」→「应用」→「安装的应用」里手动卸载（第 9 章 9.3 节）。
 
@@ -273,11 +277,11 @@ Word →「文件」→「帐户」。
 
 **现象**：运行后马上回到提示符，没有出现安装界面；或者弹出错误。
 
-**原因**：常见的有：没用管理员命令提示符；配置文件名实际是 `install.xml.txt`；配置文件里 `SourcePath` 写错或员工电脑访问不了共享盘（用本机管理员账户提权时访问不了域里的共享盘）；`OfficeClientEdition`、`Channel` 和下载时不一致；配置文件里有中文引号等格式错误；电脑上有冲突的 Office（位数不同、消费者版、批量版）。
+**原因**：常见的有：没用管理员命令提示符；配置文件名实际是 `install.xml.txt`；配置文件里 `SourcePath` 写错或员工电脑访问不了共享盘（用本机管理员账户提权时访问不了域里的共享盘）；`OfficeClientEdition`、`Channel` 和下载时不一致；配置文件里有中文引号等格式错误；电脑上有冲突的 Office（位数不同、消费者版、批量版、没卸载的 MSI 版）。
 
 **处理步骤**：
 
-1. 确认用的是管理员命令提示符（提示符是 `C:\Windows\system32>`），并且提权时用的是 IT 的域账号。
+1. 确认用的是管理员命令提示符（窗口标题是「管理员: 命令提示符」，或者运行 `net session` 没有提示「拒绝访问」），并且提权时用的是 IT 的域账号。
 2. 在员工电脑上打开文件资源管理器，地址栏输入 `\\FS01\Office365`，确认能打开并看到 `Office` 文件夹。在文件资源管理器里勾选「查看」→「显示」→「文件扩展名」，确认配置文件不是 `.xml.txt`。
 3. 用记事本打开 `install.xml`，确认引号是英文的 `"`，位数和通道和 `download.xml` 一致。
 4. 在**运行安装的那个命令提示符窗口**里输入 `explorer %temp%` 打开临时文件夹（`%temp%` 是运行 `setup.exe` 的那个账号的临时文件夹，IT 用自己的账号提权时在 `C:\Users\<IT 账号>\AppData\Local\Temp`，员工自己的临时文件夹里找不到；用 Intune 推送时看 `C:\Windows\Temp`），按修改时间排序，打开最新的以电脑名开头的 `.log` 文件，搜索 `error` 查看原因。

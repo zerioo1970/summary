@@ -92,6 +92,12 @@
 | Edge 文档：目前仅支持全局云或 GCC 主权云的 Entra 账号；世纪互联版以实际为准（实际环境中欢迎页可以列出工作账号） | learn.microsoft.com《Microsoft Edge 标识支持和配置》 |
 | 1910 版及以后：新设备激活不提示停用旧设备；超过 10 台时最久没用的 Windows 设备自动停用进入功能受限模式；门户注销也进入功能受限模式；建议提前 24 小时分配许可证；完全断网的电脑建议用 Office LTSC + KMS（LTSC 2021 支持到 2026-10-14 已结束，用 LTSC 2024，支持到 2029-10-10，learn.microsoft.com 生命周期页） | learn.microsoft.com《Overview of licensing and activation in Microsoft 365 Apps》 |
 | MSI 版 Office 只到 2016（2019 起只有即点即用）；ODT 的 RemoveMSI 卸载 2007/2010/2013/2016 的 MSI 版 Office、Visio、Project 及语言包、校对工具，用 IgnoreProduct 保留指定产品（《Upgrade Office MSI versions to Microsoft 365 Apps》） | learn.microsoft.com《为 IT 专业人员部署 Office 2019》 |
+| AADSTS50053：输错次数过多被锁定，或登录来自有恶意活动的 IP 被拦截 | docs.azure.cn《Microsoft Entra 身份验证和授权错误代码》 |
+| SaRA（支持和恢复助手）已弃用，2026-03-10 起的 Windows 更新移除命令行版，改用「获取帮助」/ GetHelpCmd.exe | support.microsoft.com SaRA 移除公告；learn.microsoft.com《Command line version of Get Help》 |
+| provisioningStatus：PendingInput 等服务确认、PendingActivation 要管理员手动激活、PendingProvisioning 是 SKU 新加服务未启用 | Graph《servicePlanInfo resource type》 |
+| Intune 自动注册：事件查看器 DeviceManagement-Enterprise-Diagnostics-Provider/Admin，事件 75 成功、76 失败；都没有说明没触发；0x80180026 可能是「禁用 MDM 注册」策略 | learn.microsoft.com《Diagnose MDM enrollment failures》 |
+| 组策略设置的执行策略优先于 -ExecutionPolicy Bypass；AllSigned 要求可信签名，解除锁定无用 | PowerShell about_Execution_Policies |
+| 写法：判断「应用自动登录」以 Edge 打开门户不要求密码为准；Edge 配置文件登录（头像、选择帐户）只作参考，世纪互联版可能报 20、17、0；判断管理员看窗口标题「管理员:」，不看提示符；dsregcmd /leave 两次是公司 IT 的要求，官方只要求一次 | 第三轮外部审阅（2026-12） |
 | 产品 ID：企业版 `O365ProPlusRetail`；消费者版 `O365HomePremRetail`、`HomeStudent*Retail`、`Personal*Retail` 等；批量版 `ProPlus2019Volume` 等 | learn.microsoft.com《Office 部署工具支持的即点即用产品 ID》 |
 | 全球注册的应用不会复制到 Azure China，Graph PowerShell 要用自己注册的应用；主权云登录卡住可 `Set-MgGraphOption -DisableLoginByWAM $true` | learn.microsoft.com《Use Microsoft Graph PowerShell authentication commands》 |
 | 删除设备的委托权限只能是 `Directory.AccessAsUser.All`（角色：Intune 管理员、Windows 365 管理员、云设备管理员）；列出 subscribedSkus 要 `LicenseAssignment.Read.All` 等 | learn.microsoft.com Graph API《删除设备》《列出 subscribedSkus》 |

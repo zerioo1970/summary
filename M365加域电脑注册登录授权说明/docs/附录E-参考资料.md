@@ -59,6 +59,8 @@
 
 | 文档 | 用在 |
 |---|---|
+| [Diagnose MDM enrollment failures](https://learn.microsoft.com/en-us/windows/client-management/mdm-diagnose-enrollment) | 第 10 章 |
+| [Troubleshooting Windows device enrollment problems in Microsoft Intune](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/troubleshoot-windows-enrollment-errors) | 第 10 章 |
 | [使用组策略自动注册 Windows 设备](https://learn.microsoft.com/zh-cn/windows/client-management/enroll-a-windows-10-device-automatically-using-group-policy) | 第 2、10、23 章 |
 | [用于中国部署的网络终结点](https://learn.microsoft.com/zh-cn/intune/fundamentals/endpoints-china) | 第 4、10 章，附录 B |
 | [由世纪互联运营的 Intune](https://learn.microsoft.com/zh-cn/intune/intune-service/fundamentals/china) | 第 10、23 章 |
@@ -77,6 +79,8 @@
 
 | 文档 | 用在 |
 |---|---|
+| [Command line version of Get Help](https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-command-line-overview) | 第 15 章 |
+| [Microsoft Support and Recovery Assistant (SaRA) command-line utility removal from Windows](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/03/microsoft-support-and-recovery-assistant-sara-command-line-utility-removal-from-windows) | 第 15 章 |
 | [Office LTSC 2021 - Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021) | 第 20 章 |
 | [Office LTSC 2024 - Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2024) | 第 20 章 |
 
