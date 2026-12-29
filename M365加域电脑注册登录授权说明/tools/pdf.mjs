@@ -18,7 +18,8 @@ const OUT = join(ROOT, 'M365加域电脑注册登录授权说明.pdf');
 const GH = 'https://github.com/zerioo1970/summary/blob/docs/m365-hybrid-join-guide/M365%E5%8A%A0%E5%9F%9F%E7%94%B5%E8%84%91%E6%B3%A8%E5%86%8C%E7%99%BB%E5%BD%95%E6%8E%88%E6%9D%83%E8%AF%B4%E6%98%8E/';
 
 const docs = readdirSync(join(ROOT, 'docs')).filter(f => f.endsWith('.md'))
-  .sort((a, b) => (a.startsWith('附录') - b.startsWith('附录')) || a.localeCompare(b, 'zh'));
+  .sort((a, b) => key(a) - key(b) || a.localeCompare(b, 'zh'));
+function key(f) { const m = f.match(/^第(\d+)章/); return m ? +m[1] : f.startsWith('第三部分导读') ? 10.5 : 100; }
 const files = [{ name: 'README.md', path: join(ROOT, 'README.md'), dir: '' },
   ...docs.map(f => ({ name: f, path: join(ROOT, 'docs', f), dir: 'docs/' }))];
 const idOf = new Map(files.map((f, i) => [f.name, 'f' + i]));
@@ -40,8 +41,9 @@ for (const [i, f] of files.entries()) {
     md = md.replace(/\n\*\*整份打印或离线阅读\*\*[^\n]*\n/, '\n').replace(/每一节小节的内容见 \[详细目录\]\(详细目录\.md\)。\n/, '');
   }
   const title = (md.match(/^# (.+)$/m) || [, f.name])[1];
-  const ch = +(f.name.match(/^第(\d+)章/) || [])[1];
-  const part = parts.find(p => p[0] === ch);
+  const ch = f.name.startsWith('第三部分导读') ? 11 : +(f.name.match(/^第(\d+)章/) || [])[1];
+  const firstOfPart = !(ch === 11 && f.name.startsWith('第11章'));
+  const part = firstOfPart ? parts.find(p => p[0] === ch) : undefined;
   if (part) { body += `<div class="part" id="p${ch}"><div class="parttitle">${part[1]}</div></div>`; toc += li('p' + ch, part[1], 'tp'); }
   if (f.name === docs.find(d => d.startsWith('附录'))) { body += `<div class="part" id="papx"><div class="parttitle">附录</div></div>`; toc += li('papx', '附录', 'tp'); }
   toc += li(idOf.get(f.name), i === 0 ? title : title); order[order.length - 1][1] = title;

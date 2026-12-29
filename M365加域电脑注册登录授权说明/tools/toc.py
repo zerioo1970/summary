@@ -26,6 +26,8 @@ lines = ['# 详细目录', '', '[← 返回 README](README.md)', '',
 for name, rng in PARTS:
     lines += ['## ' + name, '']
     for n in rng:
+        if n == 11:
+            lines += section(next(f for f in files if f.startswith('第三部分导读-')))
         for fn in files:
             if fn.startswith(f'第{n:02d}章-'):
                 lines += section(fn)

@@ -33,7 +33,7 @@
 | [了解 Microsoft Entra ID 中的主刷新令牌（PRT）](https://docs.azure.cn/zh-cn/entra/identity/devices/concept-primary-refresh-token) | 第 1、2、7、8、11、12、13、17、22 章 |
 | [什么是Microsoft Entra ID 中的设备标识？](https://docs.azure.cn/zh-cn/entra/identity/devices/overview) | 第 1 章 |
 | [什么是Microsoft Entra注册的设备？](https://docs.azure.cn/zh-cn/entra/identity/devices/concept-device-registration) | 第 3 章 |
-| [使用 dsregcmd 命令对设备进行故障排除](https://docs.azure.cn/zh-cn/entra/identity/devices/troubleshoot-device-dsregcmd) | 第 3、6、7、10、11、13、14、17、19 章，附录 A、C、F |
+| [使用 dsregcmd 命令对设备进行故障排除](https://docs.azure.cn/zh-cn/entra/identity/devices/troubleshoot-device-dsregcmd) | 第 3、6、7、10、11、13、14、17、19 章，第三部分导读，附录 A、C、F |
 | [如何在 Microsoft Entra ID 中管理陈旧设备](https://docs.azure.cn/zh-cn/entra/identity/devices/manage-stale-devices) | 第 6、11 章，附录 D |
 | [排查 Microsoft Entra 混合联接设备问题](https://docs.azure.cn/zh-cn/entra/identity/devices/troubleshoot-hybrid-join-windows-current) | 第 13、14 章，附录 A |
 | [规划 Microsoft Entra 混合连接部署](https://docs.azure.cn/zh-cn/entra/identity/devices/hybrid-join-plan) | 第 3、6、8、11、18、19、22 章，附录 D |

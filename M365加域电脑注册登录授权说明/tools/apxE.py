@@ -22,10 +22,12 @@ for fn in sorted(os.listdir(DOCS)):
         links.setdefault(url, [title, set()])[1].add(key)
 
 def fmt(keys):
-    ch = sorted(int(k[1:3]) for k in keys if k.startswith('第'))
+    ch = sorted(int(k[1:3]) for k in keys if k.startswith('第') and k[1:3].isdigit())
+    guide = any(k == '第三部分导读' for k in keys)
     ap = sorted(k[2] for k in keys if k.startswith('附录'))
     parts = []
     if ch: parts.append('第 ' + '、'.join(str(c) for c in ch) + ' 章')
+    if guide: parts.append('第三部分导读')
     if ap: parts.append('附录 ' + '、'.join(ap))
     return '，'.join(parts)
 

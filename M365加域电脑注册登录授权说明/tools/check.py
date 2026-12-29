@@ -18,7 +18,7 @@ SRC = os.path.join(ROOT, 'tools', 'fig', 'src')
 
 readme = open(os.path.join(ROOT, 'README.md'), encoding='utf-8').read()
 titles = {}
-for m in re.finditer(r'^- \[?(第(\d\d)章|附录([A-F]))　([^\]\n：]+)', readme, re.M):
+for m in re.finditer(r'^- \[?(第(\d\d)章|附录([A-F])|第三部分导读)　([^\]\n：]+)', readme, re.M):
     titles[m.group(1)] = m.group(4).strip()
 
 EXPECTED = set(k + '-' + re.sub(r'[\s/\\:*?"<>|#]', '', v) + '.md' for k, v in titles.items())
@@ -45,7 +45,7 @@ def check(fn):
         if fn != exp_fn:
             errs.append(f'文件名应为 {exp_fn}')
     h2 = [l[3:].strip() for l in lines if l.startswith('## ')]
-    req = REQ_APX if key.startswith('附录') else REQ
+    req = REQ_APX if key.startswith('附录') else (['这一部分怎样用', '⚠ 常见问题', '📌 一句话总结', '参考资料', '下一章'] if key == '第三部分导读' else REQ)
     pos = []
     for r in req:
         if r not in h2:

@@ -15,7 +15,7 @@ def link(m):
     if f in docs:
         return f'- [{key}　{title}](docs/{f}){rest}'
     return f'- {key}　{title}{rest}'
-t = re.sub(r'^- \[?(第\d\d章|附录[A-F])　([^\]\n：]+)(?:\]\([^)]*\))?(：[^\n]*)?$', link, t, flags=re.M)
+t = re.sub(r'^- \[?(第\d\d章|附录[A-F]|第三部分导读)　([^\]\n：]+)(?:\]\([^)]*\))?(：[^\n]*)?$', link, t, flags=re.M)
 
 def done(keys):
     have = [k for k in keys if any(d.startswith(k + '-') for d in docs)]
