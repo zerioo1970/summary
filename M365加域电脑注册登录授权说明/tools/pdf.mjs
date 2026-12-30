@@ -122,6 +122,14 @@ const r = await pg.evaluate(async () => {
   mermaid.initialize({ startOnLoad: false, theme: 'default', flowchart: { htmlLabels: true } });
   await mermaid.run({ querySelector: 'pre.mermaid' });
   await document.fonts.ready;
+  // 很高的图（例如整页的流程总图）：把它所在小节的标题挪到新的一页，避免上一页留下大片空白
+  for (const im of document.images) {
+    if (!im.complete) await new Promise(r => { im.onload = im.onerror = r; });
+    const w = Math.min(im.naturalWidth, 680), h = im.naturalHeight * w / (im.naturalWidth || 1);
+    if (h < 700) continue;
+    let e = im.closest('p') || im;
+    for (let k = 0; k < 4 && e; k++) { e = e.previousElementSibling; if (e && /^H[23]$/.test(e.tagName)) { e.style.breakBefore = 'page'; break; } }
+  }
   const imgs = [...document.images];
   await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
   return { mm: document.querySelectorAll('pre.mermaid svg').length, mmAll: document.querySelectorAll('pre.mermaid').length,
