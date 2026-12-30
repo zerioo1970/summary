@@ -68,7 +68,7 @@
 
 ### 第二部分　第一次使用
 - [第04章　在网页上登录OneDrive](docs/%E7%AC%AC04%E7%AB%A0-%E5%9C%A8%E7%BD%91%E9%A1%B5%E4%B8%8A%E7%99%BB%E5%BD%95OneDrive.md) ✅
-- 第05章　在电脑上登录OneDrive
+- [第05章　在电脑上登录OneDrive](docs/%E7%AC%AC05%E7%AB%A0-%E5%9C%A8%E7%94%B5%E8%84%91%E4%B8%8A%E7%99%BB%E5%BD%95OneDrive.md) ✅
 - 第06章　看懂状态图标和任务栏云朵
 - 第07章　备份桌面、文档和图片文件夹
 
