@@ -69,7 +69,7 @@
 ### 第二部分　第一次使用
 - [第04章　在网页上登录OneDrive](docs/%E7%AC%AC04%E7%AB%A0-%E5%9C%A8%E7%BD%91%E9%A1%B5%E4%B8%8A%E7%99%BB%E5%BD%95OneDrive.md) ✅
 - [第05章　在电脑上登录OneDrive](docs/%E7%AC%AC05%E7%AB%A0-%E5%9C%A8%E7%94%B5%E8%84%91%E4%B8%8A%E7%99%BB%E5%BD%95OneDrive.md) ✅
-- 第06章　看懂状态图标和任务栏云朵
+- [第06章　看懂状态图标和任务栏云朵](docs/%E7%AC%AC06%E7%AB%A0-%E7%9C%8B%E6%87%82%E7%8A%B6%E6%80%81%E5%9B%BE%E6%A0%87%E5%92%8C%E4%BB%BB%E5%8A%A1%E6%A0%8F%E4%BA%91%E6%9C%B5.md) ✅
 - 第07章　备份桌面、文档和图片文件夹
 
 ### 第三部分　日常存文件
