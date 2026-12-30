@@ -12,15 +12,57 @@
 
 ---
 
-## 5.1 最小可运行代码
+## 5.1 官方接口格式
 
-在 `D:\wecom-py` 里新建 `get_token.py`，把开头的 `CORP_ID`、`SECRET` 两行换成你在第 3 章拿到的值：
+先看官方文档 [获取access_token](https://developer.work.weixin.qq.com/document/path/91039) 规定的格式（内容已转述，示例值换成了本书的示例企业）。后面的代码就是照着它写的。
+
+**请求**
+
+```text
+GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=自建应用的Secret
+```
+
+| 项 | 内容 |
+|---|---|
+| 请求方式 | GET（HTTPS） |
+| 请求地址 | `https://qyapi.weixin.qq.com/cgi-bin/gettoken` |
+| 请求体 | **没有**。GET 是「向服务器要东西」，要告诉服务器的只有两个短参数，直接写在网址 `?` 后面 |
+
+| 参数 | 放在哪 | 必填 | 说明 |
+|---|---|---|---|
+| `corpid` | 网址后面 | 是 | 企业 ID |
+| `corpsecret` | 网址后面 | 是 | 自建应用的 Secret，应用必须是启用状态 |
+
+**返回**（成功时）
+
+```json
+{"errcode": 0, "errmsg": "ok", "access_token": "accesstoken000001", "expires_in": 7200}
+```
+
+| 字段 | 说明 |
+|---|---|
+| `errcode` | 0 表示成功，其他数字表示出错 |
+| `errmsg` | 对 errcode 的文字说明 |
+| `access_token` | 调用凭证，最长 512 字节 |
+| `expires_in` | 有效时间（秒），正常是 7200 |
+
+**格式和代码的对应**
+
+| 官方格式 | Python 代码 |
+|---|---|
+| GET + 请求地址 | `requests.get("https://qyapi.weixin.qq.com/cgi-bin/gettoken", ...)` |
+| 网址后面的 `corpid`、`corpsecret` | `params={"corpid": CORP_ID, "corpsecret": SECRET}` |
+| 返回的 JSON | `resp.json()` 变成字典，再用 `result["errcode"]` 取值 |
+
+## 5.2 最小可运行代码
+
+在 `D:\wecom-py` 里新建 `get_token.py`（它就是把 5.1 节的请求发出去），把开头的 `CORP_ID`、`SECRET` 两行换成你在第 3 章拿到的值：
 
 ```python
 {{code/wecom-py/get_token.py}}
 ```
 
-## 5.2 运行，看到什么算做对
+## 5.3 运行，看到什么算做对
 
 ```text
 PS D:\wecom-py> python get_token.py
@@ -41,7 +83,7 @@ PS D:\wecom-py> python get_token.py
 
 看到这一行说明代码本身没问题，是企业 ID 还没换成你自己的。
 
-## 5.3 拆解
+## 5.4 拆解
 
 | 代码 | 作用 | 为什么这样写 |
 |---|---|---|
@@ -55,7 +97,7 @@ PS D:\wecom-py> python get_token.py
 
 **access_token 要不要存起来反复用？** 官方建议缓存，不要频繁调 `gettoken`，否则会被频率限制拦截。本书的程序都是「运行一次、发几条消息就结束」，每次运行取一次 token，次数很少，不需要缓存。如果你写的是一个常驻运行、每分钟都发消息的服务，才需要把 token 存起来，过期前再换新的。
 
-## 5.4 改坏一处试试
+## 5.5 改坏一处试试
 
 ### 改坏 1：Secret 留空
 
@@ -70,7 +112,7 @@ PS D:\wecom-py> python get_token.py
 
 ### 改坏 2：企业 ID 写错
 
-把 `CORP_ID` 改错一位，得到的就是 5.2 节的 `40013`（✅ 真实服务器实测）。改完记得恢复。
+把 `CORP_ID` 改错一位，得到的就是 5.3 节的 `40013`（✅ 真实服务器实测）。改完记得恢复。
 
 ### 取 token 时的常见错误码
 

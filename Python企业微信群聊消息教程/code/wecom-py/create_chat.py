@@ -30,7 +30,7 @@ body = {
 resp = requests.post(
     "https://qyapi.weixin.qq.com/cgi-bin/appchat/create",
     params={"access_token": token},
-    # ensure_ascii=False：中文原样发出，不转成 \uXXXX（6.3 节讲为什么）
+    # ensure_ascii=False：中文原样发出，不转成 \uXXXX（6.4 节讲为什么）
     data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
     headers={"Content-Type": "application/json; charset=utf-8"},
     timeout=10,
