@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .code { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; line-height: 1.8; white-space: pre; }
+  .o { background: #bfdbfe; } .a { background: #bbf7d0; } .v { background: #fde68a; }
+  table.rec td { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">JsonObject 放字段，JsonArray 放数组元素</div>
+  <div class="row">
+    <div class="col"><div class="box req">
+      <h3>C# 代码</h3>
+<div class="code">var body = <span class="o">new JsonObject</span>
+    { ["userid"] = <span class="v">"lisi"</span> };
+body["position"] = <span class="v">"销售主管"</span>;
+
+var departments = <span class="a">new JsonArray()</span>;
+foreach (var d in newDepartments)
+    departments.Add(<span class="v">d</span>);
+body["department"] = departments;</div>
+    </div></div>
+    <div class="col" style="flex:0 0 300px"><div class="box resp">
+      <h3>body.ToJsonString()</h3>
+<div class="code"><span class="o">{</span>
+  "userid": <span class="v">"lisi"</span>,
+  "position": <span class="v">"销售主管"</span>,
+  "department": <span class="a">[</span><span class="v">2</span>, <span class="v">4</span><span class="a">]</span>
+<span class="o">}</span></div>
+    </div></div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>JSON</th><th>C# 类型</th><th>怎样加内容</th></tr>
+    <tr><td><span class="o">{ … }</span> 对象</td><td class="mono">JsonObject</td><td class="mono">body["字段名"] = 值;</td></tr>
+    <tr><td><span class="a">[ … ]</span> 数组</td><td class="mono">JsonArray</td><td class="mono">arr.Add(值);</td></tr>
+    <tr><td><span class="v">"lisi"</span>、<span class="v">2</span> 值</td><td class="mono">JsonValue</td><td>string、int 等自动转换，不用自己 new</td></tr>
+  </table>
+  <div class="note">三个类型都继承自第 6 章的 JsonNode。读返回时用 JsonNode 取值，组装请求体时用 JsonObject、JsonArray 往里放。</div>
+</div>
+</body></html>

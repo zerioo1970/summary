@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+td.stop { background:#fecaca; font-weight:700; }
+td.go { background:#bbf7d0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">删除保护：要删的人太多，企业微信中止整个导入</div>
+  <div class="row">
+    <div class="col box warn">
+      <h3>情形 1：要删除的人多于 50</h3>
+      <div style="font-size:15px">而且多于现有人数的 <b>20%</b> → 中止</div>
+    </div>
+    <div class="col box warn">
+      <h3>情形 2：要删除的人少于 50</h3>
+      <div style="font-size:15px">而且多于现有人数的 <b>80%</b> → 中止</div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>现有人数</th><th>要删除</th><th>比例</th><th>结果</th></tr>
+    <tr><td>5（示例企业）</td><td>1（孙七）</td><td>20%</td><td class="go">少于 50，不到 80%：照常导入</td></tr>
+    <tr><td>5</td><td>5（文件里只有新人）</td><td>100%</td><td class="stop">少于 50，超过 80%：中止（45026）</td></tr>
+    <tr><td>2000</td><td>300</td><td>15%</td><td class="go">多于 50，不到 20%：照常导入</td></tr>
+    <tr><td>2000</td><td>500（文件少了一个部门）</td><td>25%</td><td class="stop">多于 50，超过 20%：中止（45026）</td></tr>
+  </table>
+  <div class="note">规则依据官方文档「全量覆盖成员」；错误码 45026「触发删除用户数的保护」来自全局错误码（内容已转述）。正好 50 人、正好 20% 或 80% 时怎样算，文档没写，⚠️ 未核实。<br>删除保护只能挡住「大面积误删」：删 300 人照样会执行，所以自己的预览和确认不能省。</div>
+</div>
+</body></html>

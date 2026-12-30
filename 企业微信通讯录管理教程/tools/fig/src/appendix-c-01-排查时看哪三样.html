@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 14px; align-items: stretch; }
+.num { flex: 0 0 34px; height: 34px; border-radius: 17px; background: #334155; color: #fff; font-weight: 700; font-size: 18px; text-align: center; line-height: 34px; margin-top: 10px; }
+.step .box { flex: 1; }
+.box p { font-size: 14.5px; line-height: 1.7; }
+.line { font-size: 13px; line-height: 1.8; word-break: break-all; margin: 6px 0; padding: 6px 8px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 6px; }
+.seg { padding: 1px 4px; border-radius: 4px; }
+.s1 { background: #fde68a; } .s2 { background: #bfdbfe; } .s3 { background: #c7f0d8; } .s4 { background: #e9d5ff; }
+.how { font-size: 13.5px; color: #374151; }
+</style></head><body>
+<div class="fig">
+  <div class="title">排查一次报错，按顺序看三样东西</div>
+  <div class="step">
+    <div class="num">1</div>
+    <div class="box req">
+      <h3>你发了什么：方法、网址、请求体</h3>
+      <div class="mono line">POST https://qyapi.weixin.qq.com/cgi-bin/user/update?access_token=…<br/>{"userid":"lisi","position":"\u9500\u552E\u4E3B\u7BA1"}</div>
+      <p class="how">怎样看：只打印不发送的小程序；本书的模拟接口加 SHOWMOCK=1。检查接口名、参数名拼写、字段是不是数组</p>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="step">
+    <div class="num">2</div>
+    <div class="box resp">
+      <h3>服务器回了什么：HTTP 状态码和原始 JSON</h3>
+      <div class="mono line">HTTP 200<br/>{"errcode":40014,"errmsg":"invalid access_token, hint: …"}</div>
+      <p class="how">怎样看：GetAsync 看 StatusCode；GetStringAsync 看原文；ToJsonString() 打印整个返回。状态码不是 200 先查网址，是 200 再看 errcode</p>
+    </div>
+  </div>
+  <div class="arrow">↓</div>
+  <div class="step">
+    <div class="num">3</div>
+    <div class="box warn">
+      <h3>errmsg 里的线索</h3>
+      <div class="mono line"><span class="seg s1">invalid access_token</span>, <span class="seg s2">hint: [1797436277609664085647604]</span>, <span class="seg s3">from ip: 44.201.86.56</span>, <span class="seg s4">more info at https://open.work.weixin.qq.com/devtool/query?e=40014</span></div>
+      <table class="rec">
+        <tr><td><span class="seg s1">错误说明</span></td><td>给人看的原因，不要拿来做字符串比较</td></tr>
+        <tr><td><span class="seg s2">hint</span></td><td>请求编号，提问时附上</td></tr>
+        <tr><td><span class="seg s3">from ip</span></td><td>企业微信看到的公网 IP，报 60020 时加进可信IP</td></tr>
+        <tr><td><span class="seg s4">more info</span></td><td>错误码查询页，要扫码登录；不登录就查全局错误码文档</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">第 2 步的返回是用假 access_token 调 user/update 的真实服务器返回格式（第 18 章实测）。请求体里的 \u9500\u552E\u4E3B\u7BA1 是「销售主管」，默认序列化会这样转义中文。</div>
+</div>
+</body></html>

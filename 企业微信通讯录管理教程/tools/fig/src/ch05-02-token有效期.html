@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .line { position: relative; height: 120px; margin: 10px 0 0 0; }
+  .bar { position: absolute; top: 46px; height: 22px; border-radius: 6px; }
+  .tick { position: absolute; top: 30px; width: 2px; height: 54px; background: #475569; }
+  .lab { position: absolute; font-size: 14px; white-space: nowrap; }
+</style></head><body>
+<div class="fig">
+  <div class="title">expires_in = 7200：从拿到 token 起算，2 小时内有效</div>
+  <div class="line">
+    <div class="bar" style="left:0; width:560px; background:#a7f3d0"></div>
+    <div class="bar" style="left:560px; width:136px; background:#fecaca"></div>
+    <div class="tick" style="left:0"></div>
+    <div class="tick" style="left:560px"></div>
+    <div class="lab" style="left:0; top:6px">09:00:00</div>
+    <div class="lab" style="left:530px; top:6px">11:00:00</div>
+    <div class="lab" style="left:130px; top:48px">这段时间里调接口都带同一个 token</div>
+    <div class="lab" style="left:0; top:92px">调 gettoken，拿到 token</div>
+    <div class="lab" style="left:520px; top:92px">过期，再用返回 42001</div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>情况</th><th>结果</th></tr>
+    <tr><td>每调一个接口都先调一次 gettoken</td><td>不要这样做，官方文档说频繁调用 gettoken 会被拦截（第 12 章）</td></tr>
+    <tr><td>程序只运行几秒（本教程的控制台程序）</td><td>开头取一次，用完就结束，不需要管过期</td></tr>
+    <tr><td>程序一直运行（服务、定时任务）</td><td>过期或失效时重新取（第 10 章）</td></tr>
+  </table>
+  <div class="note">expires_in 是「剩余秒数」，不是一个时刻。官方文档提醒，企业微信也可能提前让 token 失效。</div>
+</div>
+</body></html>

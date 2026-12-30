@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td { vertical-align: top; font-size: 14px; }
+table.rec td:first-child { width: 150px; font-weight: 700; }
+.mono { font-size: 12.5px; word-break: break-all; }
+.need { white-space: nowrap; }
+</style></head><body>
+<div class="fig">
+  <div class="title">官方的查询和调试工具：先查文档，再用工具</div>
+  <table class="rec">
+    <tr><th>工具</th><th>地址</th><th>用来做什么</th><th class="need">要登录吗</th></tr>
+    <tr><td>全局错误码文档</td><td class="mono">developer.work.weixin.qq.com/document/path/90313</td><td>按错误码列出说明和排查方法，常见的码有「查看帮助」</td><td><span class="tag g">不用</span></td></tr>
+    <tr><td>错误码查询工具</td><td class="mono">developer.work.weixin.qq.com/devtool/query?e=错误码</td><td>errmsg 里 more info 链接打开的就是它</td><td><span class="tag o">要</span></td></tr>
+    <tr><td>服务端 API 调试工具</td><td class="mono">developer.work.weixin.qq.com/resource/devtool</td><td>在网页上调接口，和自己程序的结果对照</td><td><span class="tag o">要</span></td></tr>
+    <tr><td>服务端 API 频率解封工具</td><td class="mono">open.work.weixin.qq.com/devtool/checkCorpSpamBlock</td><td>调用被频率限制拦截后查询、解封</td><td><span class="tag o">⚠ 未核实</span></td></tr>
+  </table>
+  <div class="note">地址取自全局错误码页面顶部的工具链接（2026-12-16 核对）。「要」是不登录时打开会跳转到开发者中心登录页（curl 实测）。频率解封工具不登录也返回页面，是否要登录未核实。登录后的页面内容和用法都未实机验证，以实际页面为准。</div>
+</div>
+</body></html>

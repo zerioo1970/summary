@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.kv { font-size: 15px; line-height: 1.9; }
+.kv b { display: inline-block; width: 78px; color: #475569; font-weight: 600; }
+.old { text-decoration: line-through; color: #94a3b8; }
+.new { color: #dc2626; font-weight: 700; }
+ul { padding-left: 18px; font-size: 14px; line-height: 1.7; }
+</style></head><body>
+<div class="fig">
+  <div class="title">tag/update：只换名称，tagid 和标签里的人都不动</div>
+  <div class="box req">
+    <h3>请求体</h3>
+    <div class="mono">{ "tagid": 2, "tagname": "华东区重点项目组" }</div>
+    <p class="note" style="margin-top:6px">tagid 用来找到标签，tagname 是新名称。接口里没有别的字段，改不了成员。</p>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col">
+      <div class="box">
+        <h3>改名前</h3>
+        <div class="kv"><b>tagid</b><span class="mono">2</span></div>
+        <div class="kv"><b>tagname</b>华东区项目组</div>
+        <div class="kv"><b>成员</b><span class="person">zhaoliu 赵六</span></div>
+        <div class="kv"><b>部门</b><span class="person">3 华东区</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>改名后</h3>
+        <div class="kv"><b>tagid</b><span class="mono">2</span>（不变）</div>
+        <div class="kv"><b>tagname</b><span class="old">华东区项目组</span> <span class="new">华东区重点项目组</span></div>
+        <div class="kv"><b>成员</b><span class="person">zhaoliu 赵六</span>（不变）</div>
+        <div class="kv"><b>部门</b><span class="person">3 华东区</span>（不变）</div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col">
+      <div class="box resp">
+        <h3>按 tagid 找标签的程序：不受影响</h3>
+        <ul><li>第 36–38 章读成员、加人、去人都用 tagid</li><li>发应用消息时 totag 填的也是 tagid</li></ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box warn">
+        <h3>按名称找标签的程序：会找不到</h3>
+        <ul><li>程序里写死了「华东区项目组」</li><li>Excel 里填的是旧名称</li><li>改名后要同步改这些地方</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tree { font-size: 15px; line-height: 2.1; }
+.tree .n { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e2e8f0; }
+.tree .mv { background: #bfdbfe; }
+.tree .p { font-size: 13px; color: #475569; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin: 6px 0 12px; text-align: center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">改一个 parentid，整支部门和里面的人一起移动</div>
+  <div class="mono2">department/update　{"id": 3, "parentid": 2}</div>
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <h3>移动前</h3>
+        <div class="tree">
+          <span class="n">示例科技有限公司（1）</span><br>
+          &nbsp;&nbsp;├ <span class="n">销售部（2）</span><br>
+          &nbsp;&nbsp;└ <span class="n mv">华东区（3）</span> <span class="p">王五、赵六</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ <span class="n mv">销售部（4）</span> <span class="p">赵六</span>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>移动后</h3>
+        <div class="tree">
+          <span class="n">示例科技有限公司（1）</span><br>
+          &nbsp;&nbsp;└ <span class="n">销售部（2）</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ <span class="n mv">华东区（3）</span> <span class="p">王五、赵六</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ <span class="n mv">销售部（4）</span> <span class="p">赵六</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th></th><th>变了</th><th>没变</th></tr>
+    <tr><td>部门 3</td><td>parentid：1 → 2</td><td>ID、名称、order、里面的人</td></tr>
+    <tr><td>部门 4</td><td>层级变深了一层</td><td>parentid 还是 3，一个字段都没改</td></tr>
+    <tr><td>王五、赵六</td><td>—</td><td>所在部门不变：王五在 3，赵六在 3 和 4</td></tr>
+  </table>
+  <div class="note">成员记的是部门 ID，部门 ID 没变，所以人不用动。依据官方文档「更新部门」（90206）绘制，内容已转述；移动结果为模拟接口实测。</div>
+</div>
+</body></html>

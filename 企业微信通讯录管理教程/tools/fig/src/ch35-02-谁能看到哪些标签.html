@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td.c, table.rec th.c { text-align: center; }
+.y { color: #059669; font-weight: 700; }
+.n { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">tag/list 看得到，不等于改得了</div>
+  <div class="sub">示例：企业里有 3 个标签，分别由通讯录同步、超级管理员（后台）、自建应用 A 建的。</div>
+  <table class="rec">
+    <tr><th>用哪个 Secret 调</th><th class="c">tag/list 返回</th><th class="c">能改、能删的（第 33、34 章）</th></tr>
+    <tr><td>通讯录同步</td><td class="c y">3 个全部</td><td class="c">自己建的 + 后台建的</td></tr>
+    <tr><td>自建应用 A</td><td class="c y">3 个全部</td><td class="c">只有 A 自己建的</td></tr>
+    <tr class="hl2"><td>第三方应用（本教程不涉及）</td><td class="c n">只有自己建的</td><td class="c">只有自己建的</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px">
+    <div class="col">
+      <div class="box resp">
+        <h3>读：两种 Secret 一样</h3>
+        <p style="font-size:14px;line-height:1.7">tag/list 不在 2022 年通讯录同步停用的接口名单里。用通讯录同步的 Secret，从新加的可信 IP 也能调。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box warn">
+        <h3>写：看创建者</h3>
+        <p style="font-size:14px;line-height:1.7">列表里不标注创建者。拿 tag/list 里的 tagid 去改、删、加人时，可能遇到无权限的报错。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">来源：官方文档「获取标签列表」「通讯录同步接口调整」、全局错误码 81011，内容已转述。两种 Secret 返回范围相同来自文档，未实机验证。</div>
+</div>
+</body></html>

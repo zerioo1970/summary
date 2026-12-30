@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.bits { border-collapse: collapse; font-size: 16px; margin-top: 6px; }
+table.bits td, table.bits th { border:1px solid #cbd5e1; padding:6px 14px; text-align:center; }
+table.bits th { background:#e2e8f0; }
+.on { background:#fde68a; font-weight:700; }
+.mono { font-family: "DejaVu Sans Mono", monospace; }
+</style></head><body>
+<div class="fig">
+  <div class="title">action 是几个开关拼成的数字：按位或</div>
+  <table class="bits">
+    <tr><th>二进制位</th><th>8</th><th>4</th><th>2</th><th>1</th><th>合起来</th></tr>
+    <tr><th>含义</th><td>修改排序</td><td>移动部门</td><td>更改名称</td><td>新建部门</td><td></td></tr>
+    <tr><th>部门 3</th><td class="on">1</td><td>0</td><td class="on">1</td><td>0</td><td class="mono">8 + 2 = <b>10</b></td></tr>
+    <tr><th>部门 5</th><td>0</td><td>0</td><td>0</td><td class="on">1</td><td class="mono"><b>1</b></td></tr>
+    <tr><th>部门 1、2</th><td>0</td><td>0</td><td>0</td><td>0</td><td class="mono"><b>0</b>（模拟接口：没有变化）</td></tr>
+  </table>
+  <div class="box" style="margin-top:16px">
+    <h3>C# 里判断某一位</h3>
+    <div class="mono" style="font-size:14px">(action &amp; 2) != 0　　// 10 &amp; 2 = 2，改了名称<br>(action &amp; 4) != 0　　// 10 &amp; 4 = 0，没有移动</div>
+  </div>
+  <div class="note">取值依据官方文档「获取异步任务结果」的 replace_party 结果说明。没有任何变化的部门是否出现在 result 里、action 是不是 0，文档没写，⚠️ 未核实。</div>
+</div>
+</body></html>

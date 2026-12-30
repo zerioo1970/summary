@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+  <div class="title">一个成员可以有两个邮箱，email_type 决定查哪一个</div>
+  <div class="box resp mono" style="margin-bottom:14px">
+    user/get 返回的张三：<br>
+    "email": <b>"zhangsan@example.com"</b>,　　← 个人邮箱<br>
+    "biz_mail": <b>""</b>　　　　　　　　　　　← 企业邮箱（企业没开通企业邮箱，是空的）
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>email_type = 1（不传时默认）</h3>
+        <p>在 <span class="mono">biz_mail</span> 里找</p>
+        <p class="mono" style="margin-top:6px">→ 46004 查无此人</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box req">
+        <h3>email_type = 2</h3>
+        <p>在 <span class="mono">email</span> 里找</p>
+        <p class="mono" style="margin-top:6px">→ "userid": "zhangsan"</p>
+      </div>
+    </div>
+  </div>
+  <div class="note">企业邮箱是企业开通「企业微信邮箱 / 腾讯企业邮」后分配的；个人邮箱是新增或修改成员时填的 email 字段。人事系统里记的通常是个人邮箱，所以要明确传 email_type = 2。依据：官方文档「邮箱获取userid」「创建成员」，内容已转述。</div>
+</div>
+</body></html>

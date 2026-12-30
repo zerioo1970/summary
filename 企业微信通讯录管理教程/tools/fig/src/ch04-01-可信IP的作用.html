@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.who { font-size: 14px; }
+.ip { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+.gate { text-align: center; }
+.gate .list { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px; margin: 6px 0; }
+.res { font-size: 14px; margin-top: 6px; }
+.okc { color: #047857; font-weight: 700; } .bad { color: #b91c1c; font-weight: 700; }
+.line { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+.line .box { flex: 1; }
+.line .arr { font-size: 22px; color: #64748b; }
+</style></head><body>
+<div class="fig">
+  <div class="title">企业可信IP：Secret 泄露了，别人也用不了</div>
+  <div class="row">
+    <div class="col">
+      <div class="line">
+        <div class="box resp who">你们公司的服务器<br/>公网 IP <span class="ip">203.0.113.10</span><br/>带着正确的 Secret / token</div>
+        <div class="arr">→</div>
+      </div>
+      <div class="line">
+        <div class="box warn who">拿到泄露 Secret 的人<br/>公网 IP <span class="ip">198.51.100.77</span><br/>也带着正确的 Secret / token</div>
+        <div class="arr">→</div>
+      </div>
+    </div>
+    <div class="box req gate" style="width:250px">
+      <h3>企业微信服务器</h3>
+      <div>先看请求从哪个 IP 来</div>
+      <div class="list">企业可信IP：<br/>203.0.113.10</div>
+      <div class="res"><span class="okc">203.0.113.10 在名单里 → 照常处理</span></div>
+      <div class="res"><span class="bad">198.51.100.77 不在 → 返回 60020</span></div>
+    </div>
+  </div>
+  <div class="note">企业微信认的是「请求从哪个公网 IP 来」，不是「请求里带了什么」。Secret 和 token 被人拿走，只要他不在你们的服务器上发请求，就调不通通讯录接口。图里的 IP 是文档专用的示例地址。</div>
+</div>
+</body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.box p { font-size: 14px; line-height: 1.7; }
+.mono { font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">标签导出文件：人是人，部门只给 ID</div>
+  <div class="box"><h3>标签 2「华东区项目组」解密后的内容</h3>
+    <p class="mono">{"tagname":"华东区项目组", "userlist":[{"userid":"zhaoliu","name":"赵六"}], "partylist":[3]}</p></div>
+  <div class="arrow">↓</div>
+  <div class="row">
+    <div class="col box req"><h3>userlist：直接加进标签的人</h3>
+      <p><span class="person a">zhaoliu 赵六</span></p>
+      <p>有账号和姓名，可以直接用</p></div>
+    <div class="col box warn"><h3>partylist：加进标签的部门</h3>
+      <p><span class="tag o">3</span> 只有部门 ID</p>
+      <p>部门 3 里有谁，文件里<b>没有</b>，要另外查</p></div>
+  </div>
+  <div class="arrow">↓</div><div style="text-align:center;font-size:15px;color:#334155;margin-bottom:6px">用第 46 章导出的成员，找 department 里有 3 的人</div>
+  <div class="box resp"><h3>展开以后（练习 1）</h3>
+    <p><span class="person a">zhaoliu 赵六</span>直接加入，也在部门 3 里　<span class="person b">wangwu 王五</span>在部门 3 里</p>
+    <p>去重后 2 人。赵六出现了两次，不去重就会多算</p></div>
+  <div class="note">数据是示例企业在模拟接口上的实测结果。部门 3 的子部门（部门 4）里的人算不算标签成员，官方文档没有写，未核实。</div>
+</div>
+</body></html>

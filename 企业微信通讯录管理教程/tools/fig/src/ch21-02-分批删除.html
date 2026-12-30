@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.bar { display: flex; height: 34px; border-radius: 6px; overflow: hidden; font-size: 13px; margin: 4px 0 2px; }
+.bar div { display: flex; align-items: center; justify-content: center; color: #fff; border-right: 2px solid #fff; }
+.c1 { background: #2563eb; } .c2 { background: #059669; } .c3 { background: #d97706; }
+.lbl { font-size: 14px; margin-top: 10px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">超过 200 个：Chunk(200) 切成几份，每份调一次</div>
+  <div class="box">
+    <h3>450 个测试账号 → 3 批（模拟接口实测）</h3>
+    <div class="bar">
+      <div class="c1" style="width:44.4%">第 1 批 200 个<br></div>
+      <div class="c2" style="width:44.4%">第 2 批 200 个</div>
+      <div class="c3" style="width:11.2%">50 个</div>
+    </div>
+    <div class="note mono">toDelete.Chunk(200) → string[200], string[200], string[50]</div>
+    <div class="lbl">2000 人的企业（全删也只要 10 批）：1995 个测试账号 → 9 批 200 个 + 1 批 195 个（模拟接口实测）</div>
+    <div class="bar">
+      <div class="c1" style="width:10%">200</div><div class="c2" style="width:10%">200</div><div class="c1" style="width:10%">200</div><div class="c2" style="width:10%">200</div><div class="c1" style="width:10%">200</div>
+      <div class="c2" style="width:10%">200</div><div class="c1" style="width:10%">200</div><div class="c2" style="width:10%">200</div><div class="c1" style="width:10%">200</div><div class="c3" style="width:10%">195</div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="col box warn">
+      <h3>一次传 450 个</h3>
+      <p class="note">返回 40032「不合法的UserID列表长度」，一个都不删（模拟接口实测；全局错误码说明里写明批量删除成员最多 200 人）。</p>
+    </div>
+    <div class="col box warn">
+      <h3>每批之间互不影响</h3>
+      <p class="note">第 2 批失败，第 1 批已经删掉的人回不来。批与批之间没有「整体回滚」，所以每批都要检查 errcode。</p>
+    </div>
+  </div>
+</div>
+</body></html>

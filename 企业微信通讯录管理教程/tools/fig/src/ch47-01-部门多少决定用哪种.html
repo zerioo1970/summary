@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.box p { font-size: 14px; line-height: 1.7; }
+.mono { font-size: 13px; }
+table.rec td.n { text-align: right; font-family: "DejaVu Sans Mono", monospace; }
+</style></head><body>
+<div class="fig">
+  <div class="title">部门少时两种做法差不多，部门多时导出省请求</div>
+  <div class="row">
+    <div class="col box req"><h3>第 25、26 章：逐个读</h3>
+      <p><span class="mono">department/simplelist</span> 1 次<br/><span class="mono">department/get</span> 每个部门 1 次</p>
+      <p>请求数 = 1 + 部门数</p></div>
+    <div class="col box resp"><h3>本章：导出</h3>
+      <p><span class="mono">export/department</span> 1 次<br/><span class="mono">export/get_result</span> 轮询几次<br/>下载 1 个文件</p>
+      <p>请求数 = 2 + 轮询次数，和部门数无关</p></div>
+  </div>
+  <div style="margin-top:16px">
+  <table class="rec">
+    <tr><th>部门数</th><th>逐个读</th><th>导出（假设轮询 3 次）</th></tr>
+    <tr class="hl"><td>4（示例企业）</td><td class="n">5</td><td class="n">5</td></tr>
+    <tr><td>30</td><td class="n">31</td><td class="n">5</td></tr>
+    <tr><td>100</td><td class="n">101</td><td class="n">5</td></tr>
+  </table>
+  </div>
+  <div class="note">都不含 gettoken。示例企业的两个 5 是模拟接口实测的请求数；轮询次数在真实企业里取决于任务多久完成，未实测。逐个读要两个 Secret（第 25、26 章），导出只要自建应用一个。</div>
+</div>
+</body></html>

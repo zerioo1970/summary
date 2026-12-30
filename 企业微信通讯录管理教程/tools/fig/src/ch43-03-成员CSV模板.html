@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec { font-size: 13px; }
+table.rec td, table.rec th { padding: 4px 6px; white-space: nowrap; }
+.used th { background:#bfdbfe; }
+.mark { background:#fde68a; font-weight:700; }
+.wrap { overflow:hidden; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">成员 CSV：官方模板的列，和本章用到的列</div>
+  <div class="sub">官方模板 batch_user_sample.csv 的表头（15 列，带 BOM 的 UTF-8）。蓝色是本章写进文件的 5 列：</div>
+  <div class="wrap">
+  <table class="rec">
+    <tr><th style="background:#bfdbfe">姓名</th><th style="background:#bfdbfe">账号</th><th style="background:#bfdbfe">手机号</th><th>邮箱</th><th>企业邮箱</th><th style="background:#bfdbfe">所在部门</th><th style="background:#bfdbfe">职位</th><th>性别</th><th>是否部门内领导</th><th>排序</th><th>别名</th><th>地址</th><th>座机</th><th>禁用</th></tr>
+    <tr><td>李四</td><td>lisi</td><td>18913112121</td><td>lisi@…</td><td>lisi@…</td><td class="mark">6;7</td><td>工程师</td><td>女</td><td class="mark">0;1</td><td class="mark">1000;10</td><td>si li</td><td></td><td></td><td>0</td></tr>
+  </table>
+  </div>
+  <div class="sub" style="margin-top:6px">上面一行是模板里的示例数据（摘录）。最后还有一列「禁用项说明：(0-启用;1-禁用)」，只是说明，不用写。</div>
+  <div class="row" style="margin-top:10px">
+    <div class="col box req">
+      <h3>写法规则</h3>
+      <div style="font-size:14px;line-height:1.7">
+      · 所在部门写<b>部门 ID</b>，不是名称；多个用<b>分号</b>分隔<br>
+      · 是否部门内领导、排序也用分号，和部门按位置对应<br>
+      · 性别写「男」「女」；禁用写 0 或 1<br>
+      · 文件必须是 UTF-8（模板带 BOM）
+      </div>
+    </div>
+    <div class="col box resp">
+      <h3>本章生成的 members.csv</h3>
+      <div class="mono" style="font-size:13px;line-height:1.6;white-space:pre">姓名,账号,手机号,所在部门,职位
+周八,zhouba,13900000006,2,销售员
+吴九,wujiu,13900000007,<span class="mark">3;4</span>,销售员
+李四,lisi,13800000002,2,销售主管
+郑十,zhengshi,13800000001,2,销售员</div>
+    </div>
+  </div>
+  <div class="note">模板文件下载自官方文档「增量更新成员」页面的链接（2026 年 12 月下载）。只写部分列是否被真实服务器接受，⚠️ 未实机验证；文档的说法是「文件中没指定的字段，不更新」。</div>
+</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display:grid; grid-template-columns: 120px 1fr; gap: 8px 14px; align-items:center; font-size:15px; }
+.who { font-weight:700; text-align:right; color:#374151; }
+.msg { border:2px solid #94a3b8; border-radius:8px; padding:7px 10px; background:#f8fafc; }
+.msg.req { border-color:#2563eb; background:#eff6ff; }
+.msg.resp { border-color:#059669; background:#ecfdf5; }
+.msg.wait { border-color:#d97706; background:#fffbeb; }
+.mono { font-size:13px; }
+.gap { font-size:13px; color:#6b7280; padding-left:4px; }
+.cmp { margin-top:16px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">异步任务：先交给企业微信，过一会儿再来问结果</div>
+  <div class="lane">
+    <div class="who">你的程序</div><div class="msg req">POST batch/syncuser　{"media_id": "…"}</div>
+    <div class="who">企业微信</div><div class="msg resp">马上回答：收到了，任务编号 <span class="mono">jobid = MOCK_JOB_0001_…</span><br>这时一个人都还没导入</div>
+    <div></div><div class="gap">…… 企业微信在后台逐行处理文件，你的程序等 2 秒</div>
+    <div class="who">你的程序</div><div class="msg req">GET batch/getresult?jobid=…</div>
+    <div class="who">企业微信</div><div class="msg wait">status = 1 任务开始，percentage = 0，result 为空</div>
+    <div></div><div class="gap">…… 再等 2 秒</div>
+    <div class="who">企业微信</div><div class="msg wait">status = 2 进行中，percentage = 50</div>
+    <div></div><div class="gap">…… 再等 2 秒</div>
+    <div class="who">企业微信</div><div class="msg resp">status = 3 已完成，percentage = 100<br>result：每一行的 userid、errcode、errmsg</div>
+  </div>
+  <div class="box cmp">
+    <h3>和前面各章的区别</h3>
+    <div style="font-size:15px">第 17 章 <b>user/create</b>：一问一答，返回时人已经建好了。<br>
+    本章 <b>batch/syncuser</b>：返回的只是任务编号，结果要用 <b>batch/getresult</b> 另外去问。</div>
+  </div>
+  <div class="note">图中 status 的变化是模拟接口的行为（第 1、2 次查询未完成，第 3 次完成）。真实企业要查几次、每次隔多久才完成，取决于文件大小，⚠️ 未实机验证。status 含义依据官方文档「获取异步任务结果」。</div>
+</div>
+</body></html>

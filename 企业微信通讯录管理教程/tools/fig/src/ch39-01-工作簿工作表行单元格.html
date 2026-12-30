@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.xl { border-collapse: collapse; font-size: 14px; }
+.xl td, .xl th { border: 1px solid #cbd5e1; padding: 4px 8px; white-space: nowrap; }
+.xl th { background: #e2e8f0; color: #475569; font-weight: 400; text-align: center; }
+.xl td.rn { background: #e2e8f0; color: #475569; text-align: center; }
+.xl tr.head td:not(.rn) { background: #fee2e2; color: #991b1b; text-decoration: line-through; }
+.xl td.num { text-align: right; background: #dbeafe; }
+.xl td.txt { background: #dcfce7; }
+.xl td.blank { background: #fef9c3; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #f1f5f9; border-radius: 6px; padding: 2px 6px; }
+.map td { font-size: 14px; padding: 4px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.fig { width: 900px; }
+.map td:first-child { white-space: nowrap; }
+.tabs { margin-top: 4px; font-size: 13px; }
+.tabs span { display: inline-block; padding: 2px 10px; border: 1px solid #cbd5e1; border-top: none; background: #f8fafc; }
+.tabs span.on { background: #fff; font-weight: 700; border-bottom: 2px solid #059669; }
+</style></head><body>
+<div class="fig">
+  <div class="title">员工.xlsx 在 ClosedXML 里怎样一层层取到</div>
+  <div class="row">
+    <div>
+      <table class="xl">
+        <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+        <tr class="head"><td class="rn">1</td><td>员工ID</td><td>姓名</td><td>手机号</td><td>部门名称</td></tr>
+        <tr><td class="rn">2</td><td>zhangsan</td><td>张三</td><td class="num">13800000001</td><td>示例科技有限公司/销售部</td></tr>
+        <tr><td class="rn">3</td><td>lisi</td><td>李四</td><td class="num">13900000002</td><td>示例科技有限公司/销售部</td></tr>
+        <tr><td class="rn">4</td><td>wangwu</td><td>王五</td><td class="txt">13800000003</td><td>华东区</td></tr>
+        <tr><td class="rn">5</td><td>zhaoliu</td><td>赵六</td><td class="num">13800000004</td><td>华东区/销售部</td></tr>
+        <tr><td class="rn">6</td><td>sunqi</td><td>孙七</td><td class="blank"></td><td>示例科技有限公司</td></tr>
+        <tr><td class="rn">7</td><td>zhouba</td><td>周八</td><td class="num">13900000006</td><td>华东区/销售部</td></tr>
+        <tr><td class="rn">8</td><td></td><td></td><td></td><td></td></tr>
+      </table>
+      <div class="tabs"><span class="on">Sheet1</span><span>Sheet2</span></div>
+    </div>
+    <div class="col">
+      <table class="map">
+        <tr><td><span class="code">new XLWorkbook(path)</span></td><td>整个文件（工作簿）</td></tr>
+        <tr><td><span class="code">.Worksheet(1)</span></td><td>第一个工作表，编号从 1 开始</td></tr>
+        <tr><td><span class="code">.RowsUsed()</span></td><td>第 1–7 行。第 8 行没有内容，不返回</td></tr>
+        <tr><td><span class="code">.Skip(1)</span></td><td>去掉第 1 行标题（红色）</td></tr>
+        <tr><td><span class="code">row.Cell(3)</span></td><td>这一行的 C 列，列号也从 1 开始</td></tr>
+        <tr><td><span class="code">.GetString()</span></td><td>不管存的是什么，都给字符串</td></tr>
+      </table>
+      <p class="note">C 列底色：<span style="background:#dbeafe;padding:0 4px">蓝</span> 数字单元格，<span style="background:#dcfce7;padding:0 4px">绿</span> 文本单元格，<span style="background:#fef9c3;padding:0 4px">黄</span> 空单元格。Excel 里看起来都是一串数字，存法不一样（39.6）。</p>
+    </div>
+  </div>
+</div>
+</body></html>

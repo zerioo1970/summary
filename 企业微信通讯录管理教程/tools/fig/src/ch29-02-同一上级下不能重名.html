@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.ok { color: #059669; font-weight: 700; }
+.ng { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">部门名称只在「同一个上级下面」不能重复</div>
+  <div class="sub">示例企业里已经有两个「销售部」：ID 2 在公司下面，ID 4 在华东区下面。它们上级不同，所以可以同名。</div>
+  <table class="rec">
+    <tr><th>请求体</th><th>同一上级下已有</th><th>结果</th></tr>
+    <tr><td class="mono">name 华南区，parentid 1</td><td>销售部、华东区</td><td class="ok">成功，返回新 ID</td></tr>
+    <tr class="hl"><td class="mono">name 销售部，parentid 1</td><td><b>销售部（2）</b>、华东区</td><td class="ng">60008 部门已存在</td></tr>
+    <tr class="hl"><td class="mono">name 销售部，parentid 3</td><td><b>销售部（4）</b></td><td class="ng">60008 部门已存在</td></tr>
+    <tr><td class="mono">name 销售部，parentid 2</td><td>（销售部下面还没有部门）</td><td class="ok">成功：「销售部」下面的「销售部」</td></tr>
+    <tr class="hl2"><td class="mono">id 2，name 上海办事处，parentid 3</td><td>ID 2 已经被占用</td><td class="ng">60008 部门已存在</td></tr>
+  </table>
+  <div class="note">全局错误码 60008 的说明是「部门ID或者部门名称已存在」，名称重复和指定的 id 重复都报它，只看错误码分不出是哪一种。表中结果是模拟接口实测；真实服务器返回的错误码 ⚠ 未实测。依据官方文档「创建部门」（90205）、「全局错误码」（90313），内容已转述。</div>
+</div>
+</body></html>

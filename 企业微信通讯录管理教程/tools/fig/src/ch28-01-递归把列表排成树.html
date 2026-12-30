@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.call { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.9; }
+.call .c { color: #6b7280; font-family: "Noto Sans SC", sans-serif; font-size: 13px; }
+.l1 { margin-left: 22px; } .l2 { margin-left: 44px; }
+.out { font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 15px; line-height: 1.9; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px; }
+.arrow { font-size: 17px; margin: 8px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">Print(id, 层级)：先输出自己，再按 order 输出下级</div>
+  <div class="row">
+    <div class="col">
+      <div class="box resp">
+        <h3>depts（simplelist 的结果）</h3>
+        <table class="rec mono">
+          <tr><th>Id</th><th>ParentId</th><th>Order</th></tr>
+          <tr><td>1</td><td>0</td><td>100000000</td></tr>
+          <tr class="hl"><td>2</td><td>1</td><td>99999000</td></tr>
+          <tr class="hl"><td>3</td><td>1</td><td>99998000</td></tr>
+          <tr class="hl2"><td>4</td><td>3</td><td>99997000</td></tr>
+        </table>
+        <p class="note">找下级：Where(d =&gt; d.ParentId == id)<br>排先后：OrderByDescending(d =&gt; d.Order)</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box req">
+        <h3>调用过程</h3>
+        <div class="call">
+          <div>Print(1, 0) <span class="c">下级：2、3（2 的 order 大）</span></div>
+          <div class="l1">Print(2, 1) <span class="c">下级：无</span></div>
+          <div class="l1">Print(3, 1) <span class="c">下级：4</span></div>
+          <div class="l2">Print(4, 2) <span class="c">下级：无</span></div>
+        </div>
+      </div>
+      <div class="arrow">↓ 层级 × 2 个空格</div>
+      <div class="out"><div>示例科技有限公司</div><div style="margin-left:2em">销售部</div><div style="margin-left:2em">华东区</div><div style="margin-left:4em">销售部</div></div>
+    </div>
+  </div>
+  <div class="note">两个「销售部」一个在第 1 层（上级是公司），一个在第 2 层（上级是华东区）。只看名称分不出来，排成树一眼就能看出。</div>
+</div>
+</body></html>

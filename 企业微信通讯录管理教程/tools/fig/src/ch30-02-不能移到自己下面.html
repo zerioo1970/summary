@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tree { font-size: 15px; line-height: 2.1; }
+.tree .n { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e2e8f0; }
+.tree .bad { background: #fecaca; }
+.ng { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">不能把部门移到它自己或它的下级下面</div>
+  <div class="row">
+    <div class="col">
+      <div class="box warn">
+        <h3>想做的：{"id": 3, "parentid": 4}</h3>
+        <div class="tree">
+          <span class="n">华东区（3）</span><br>
+          &nbsp;&nbsp;└ <span class="n">销售部（4）</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ <span class="n bad">华东区（3）？</span>
+        </div>
+        <div class="note">3 的上级是 4，4 的上级又是 3。往上找上级永远找不到根部门，这棵树就断了</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <h3>哪些 parentid 不能填</h3>
+        <table class="rec">
+          <tr><th>移动部门 3 时 parentid 填</th><th>结果</th></tr>
+          <tr><td>3（自己）</td><td class="ng">60010</td></tr>
+          <tr><td>4（自己的下级）</td><td class="ng">60010</td></tr>
+          <tr><td>99（不存在）</td><td class="ng">60004</td></tr>
+          <tr><td>2（别的部门）</td><td>成功</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note">全局错误码 60010「部门存在循环关系」：创建和更新部门时，parentid 不能是部门自己的 ID 或子部门的 ID。表中结果是模拟接口实测，真实服务器 ⚠ 未实测。依据官方文档「全局错误码」（90313），内容已转述。</div>
+</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.gate { display: flex; gap: 14px; margin-bottom: 10px; align-items: stretch; }
+.gate .n { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 6px; }
+.gate .box { flex: 1; font-size: 14px; }
+.gate .box h3 { font-size: 15px; margin-bottom: 4px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一个人被禁用之前，要过四道关</div>
+  <div class="gate"><div class="n">1</div><div class="box warn"><h3>表格读到人了吗？</h3>一个员工ID 都没读到（文件、工作表、列不对），名单就是全公司。直接停，不往下走。</div></div>
+  <div class="gate"><div class="n">2</div><div class="box"><h3>是不是受保护的人？</h3>运行程序的管理员本人、企业创建人，写在 protectedIds 里，永远不禁用。接口查不出谁是创建人，只能自己写；创建人本来也禁用不了（第 19 章）。</div></div>
+  <div class="gate"><div class="n">3</div><div class="box"><h3>已经是禁用了吗？</h3>用自建应用的 token 调 user/get 读 status，等于 2 就不再禁用。名单上也能看到姓名，确认时认得出是谁。</div></div>
+  <div class="gate"><div class="n">4</div><div class="box req"><h3>你输入 y 了吗？</h3>名单先全部列出来。只有输入 y（或 Y）才禁用；回车、n、yes、没有输入，都算取消。</div></div>
+  <div class="box resp" style="margin-left:60px;font-size:14px"><h3>都过了：user/update，enable = 0</h3>禁用后再读一次 status，等于 2 才算成功。禁用可以用 enable = 1 恢复，资料都还在（第 19 章），所以选禁用，不选删除。</div>
+</div>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.fig { width: 900px; }
+.tree { font-size: 15px; line-height: 2; }
+.tree .n { display: inline-block; padding: 0 10px; border-radius: 8px; background: #e2e8f0; }
+.tree .s { background: #fde68a; }
+.tree .s2 { background: #bfdbfe; }
+.ind1 { margin-left: 28px; } .ind2 { margin-left: 56px; }
+table.rec td.ok { color: #065f46; }
+table.rec td.bad { color: #991b1b; background: #fee2e2; }
+</style></head><body>
+<div class="fig">
+  <div class="title">表格里的「部门名称」怎样变成部门 ID</div>
+  <div class="row">
+    <div class="box" style="width:300px">
+      <h3>示例企业的部门（第 28 章）</h3>
+      <div class="tree">
+        <div><span class="n">示例科技有限公司</span> ID 1（根部门）</div>
+        <div class="ind1"><span class="n s">销售部</span> ID 2</div>
+        <div class="ind1"><span class="n">华东区</span> ID 3</div>
+        <div class="ind2"><span class="n s2">销售部</span> ID 4</div>
+      </div>
+      <p class="note">两个部门都叫「销售部」，上级不同。按名称建字典会键重复（第 28 章 28.5 改坏 3），所以字典的键用完整路径。</p>
+    </div>
+    <div class="col">
+      <table class="rec">
+        <tr><th>表格里写</th><th>程序怎么处理</th></tr>
+        <tr><td>华东区/销售部</td><td class="ok">完整路径，查到 ID 4</td></tr>
+        <tr><td>示例科技有限公司/销售部</td><td class="ok">开头是公司名，去掉后是「销售部」，ID 2</td></tr>
+        <tr><td>华东区</td><td class="ok">一级部门，ID 3</td></tr>
+        <tr><td>示例科技有限公司</td><td class="ok">根部门，ID 1</td></tr>
+        <tr><td>销售部</td><td class="bad">只写一个名字，二级部门里也有「销售部」：分不清，<b>跳过这一行</b></td></tr>
+        <tr><td>华东区/客服部</td><td>华东区有，客服部没有：在 ID 3 下面<b>新建</b>「客服部」</td></tr>
+        <tr><td>华南区/销售部/一组</td><td>三级都没有：从上往下<b>建 3 个</b>部门</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">只写一个名字时，程序不知道你要的是一级的「销售部」，还是忘了写上级「华东区/」。猜错了，人会被放进别的部门而且不报错，所以不猜。一级部门和下级部门重名时，一级部门在前面加上公司名。</div>
+</div>
+</body></html>

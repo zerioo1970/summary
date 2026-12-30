@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.bytes { font-family: "DejaVu Sans Mono", monospace; font-size: 16px; margin: 6px 0; }
+.b { display:inline-block; padding: 3px 7px; margin-right: 4px; border-radius: 4px; background:#e2e8f0; }
+.b.bom { background:#fde68a; font-weight:700; }
+.lbl { font-size: 13px; color:#4b5563; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同样的 CSV，差在文件开头的 3 个字节</div>
+  <div class="box resp">
+    <h3>new UTF8Encoding(true)：有 BOM</h3>
+    <div class="bytes"><span class="b bom">EF</span><span class="b bom">BB</span><span class="b bom">BF</span><span class="b">E8</span><span class="b">B4</span><span class="b">A6</span> …</div>
+    <div class="lbl">黄色 3 个字节是 BOM（字节顺序标记），后面 E8 B4 A6 是「账」字的 UTF-8 编码。Excel 看到 BOM，按 UTF-8 读，中文正常。</div>
+  </div>
+  <div class="arrow"></div>
+  <div class="box warn">
+    <h3>new UTF8Encoding(false) 或不指定编码：没有 BOM</h3>
+    <div class="bytes"><span class="b">E8</span><span class="b">B4</span><span class="b">A6</span><span class="b">E5</span><span class="b">8F</span><span class="b">B7</span> …</div>
+    <div class="lbl">直接从「账号」开始。中文 Windows 上的 Excel 双击打开时，会按系统默认的 GBK 编码读，中文变成乱码。</div>
+  </div>
+  <div class="note">字节是程序实测输出（练习参考答案）。Excel 的打开效果沙箱里无法验证，按 Excel 处理 CSV 编码的常见行为描述。</div>
+</div>
+</body></html>

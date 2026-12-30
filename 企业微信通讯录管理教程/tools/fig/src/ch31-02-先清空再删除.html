@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { font-size: 15px; line-height: 1.7; }
+.num { display: inline-block; width: 26px; height: 26px; border-radius: 13px; background: #2563eb; color: #fff; text-align: center; line-height: 26px; font-weight: 700; margin-right: 6px; }
+.tree { font-size: 15px; line-height: 2.1; }
+.tree .n { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e2e8f0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">删不掉怎么办：先清空，再从下往上删</div>
+  <div class="row">
+    <div class="col">
+      <div class="box warn">
+        <h3>部门里还有人（60005）</h3>
+        <div class="step"><span class="num">1</span>user/list_id 找出部门 4 里的人：赵六</div>
+        <div class="step"><span class="num">2</span>user/update 把赵六的 department<br>从 [3, 4] 改成 [3]（整体替换，第 18 章）</div>
+        <div class="step"><span class="num">3</span>department/delete?id=4 → deleted</div>
+        <div class="note">只在这一个部门的人，先给他找一个新部门（练习 1 放到根部门），不要传空的 department</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box req">
+        <h3>部门下还有子部门（60006）</h3>
+        <div class="tree">
+          <span class="n">华南区（5）</span> ④ 最后删<br>
+          &nbsp;&nbsp;├ <span class="n">广州办事处（6）</span> ② <br>
+          &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└ <span class="n">天河小组（7）</span> ① 最先删<br>
+          &nbsp;&nbsp;└ <span class="n">深圳办事处（8）</span> ③
+        </div>
+        <div class="note">先删完下级，再删自己。和第 28 章输出树的顺序正好相反：输出是「先自己后下级」</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">删除前每个部门都要先没有成员。操作顺序为模拟接口实测（练习 1、练习 2）。</div>
+</div>
+</body></html>

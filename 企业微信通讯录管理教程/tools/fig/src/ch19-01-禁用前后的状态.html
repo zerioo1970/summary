@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.st { border-radius: 10px; padding: 10px 12px; text-align: center; font-size: 15px; border: 2px solid #94a3b8; background: #f8fafc; }
+.st b { font-size: 20px; display: block; }
+.st.ok { border-color: #059669; background: #ecfdf5; }
+.st.off { border-color: #dc2626; background: #fef2f2; }
+.st.na { border-color: #64748b; background: #f1f5f9; }
+.edge { text-align: center; font-size: 14px; color: #374151; margin: 4px 0; }
+.edge .mono { background: #e2e8f0; padding: 1px 6px; border-radius: 4px; }
+ul { padding-left: 18px; font-size: 14px; line-height: 1.65; }
+</style></head><body>
+<div class="fig">
+  <div class="title">禁用和启用：只改 enable，user/get 里看 status</div>
+  <div class="row">
+    <div class="col" style="flex:0 0 300px">
+      <div class="row" style="gap:12px">
+        <div class="col st ok"><b>status 1</b>已激活<br><span class="note">张三</span></div>
+        <div class="col st na"><b>status 4</b>未激活<br><span class="note">李四</span></div>
+      </div>
+      <div class="edge">↓ <span class="mono">enable = 0</span>　　↑ <span class="mono">enable = 1</span></div>
+      <div class="st off"><b>status 2</b>已禁用</div>
+      <p class="note">启用后回到禁用前的状态：已激活的回到 1；未激活的回到 4（模拟接口这样实现，⚠️ 真实企业未实机验证）。<br>user/get 不返回 enable 字段。</p>
+    </div>
+    <div class="col">
+      <div class="box off" style="border-color:#dc2626;background:#fef2f2">
+        <h3>禁用以后（帮助中心的说明）</h3>
+        <ul>
+          <li>不能登录这家企业的企业微信，进入时提示「你的账号已被禁用，请联系该公司的管理员」</li>
+          <li>成员信息和日志<b>保留</b></li>
+          <li>同事单聊或在群里 @ 他时，提示「对方账号暂不可用，无法接收消息」</li>
+          <li>管理员可以随时在后台点「启用」或用接口传 enable = 1 恢复</li>
+          <li>创建人不能被禁用；后台不支持批量禁用；手机端不支持禁用</li>
+        </ul>
+      </div>
+      <div class="box warn" style="margin-top:10px">
+        <h3>⚠️ 官方没写清的</h3>
+        <ul>
+          <li>是否还占用「可使用人数」名额（文档只说删除会释放）</li>
+          <li>通讯录里同事看到的是什么样子</li>
+          <li>企业邮箱、客户、全员群怎样处理</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="note">来源：企业微信帮助中心「如何删除和禁用成员」「通讯录人数和可使用人数上限」，官方文档「读取成员」「更新成员」，内容已转述。</div>
+</div>
+</body></html>

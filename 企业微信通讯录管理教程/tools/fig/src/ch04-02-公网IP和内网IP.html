@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; align-items: center; gap: 8px; }
+.flow .arr { font-size: 22px; color: #64748b; }
+.pc { font-size: 13.5px; margin: 4px 0; padding: 6px 8px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; }
+.ip { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; }
+.lan { width: 230px; }
+.router { width: 190px; text-align: center; }
+.srv { width: 200px; text-align: center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">内网 IP 和公网 IP：企业微信只看得到公网 IP</div>
+  <div class="flow">
+    <div class="box lan">
+      <h3>办公室里（内网）</h3>
+      <div class="pc">你的电脑 <span class="ip">192.168.1.23</span></div>
+      <div class="pc">同事的电脑 <span class="ip">192.168.1.57</span></div>
+      <div class="pc">机房服务器 <span class="ip">10.0.0.8</span></div>
+      <div class="note">ipconfig 看到的是这些</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="box warn router">
+      <h3>路由器 / 出口防火墙</h3>
+      <div>把内网地址换成</div>
+      <div class="ip" style="margin:6px 0">203.0.113.10</div>
+      <div class="note">公司只有这一个公网 IP，大家共用</div>
+    </div>
+    <div class="arr">→</div>
+    <div class="box req srv">
+      <h3>企业微信服务器</h3>
+      <div>看到的来源：</div>
+      <div class="ip" style="margin:6px 0">203.0.113.10</div>
+      <div class="note">errmsg 里的 from ip 就是它</div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th></th><th>内网 IP（私有地址）</th><th>公网 IP</th></tr>
+    <tr><td>常见的样子</td><td>10.x.x.x、172.16–31.x.x、192.168.x.x</td><td>其他地址，由运营商或云服务商分配</td></tr>
+    <tr><td>在哪里看到</td><td>本机 ipconfig、网卡属性</td><td>企业微信报错里的 from ip、IP 查询网站、云服务器控制台</td></tr>
+    <tr><td>可信IP 填哪个</td><td>不行，填了也没用</td><td><b>填这个</b></td></tr>
+  </table>
+  <div class="note">图里的地址是示例。云服务器（阿里云、腾讯云等）一般在控制台直接显示「公网 IP」，服务器网卡上看到的通常是内网 IP。</div>
+</div>
+</body></html>

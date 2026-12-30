@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display:flex; align-items:center; gap:14px; }
+.step .box { flex:1; }
+.who { width:110px; font-size:14px; color:#475569; text-align:right; }
+.st { display:inline-block; padding:2px 10px; border-radius:6px; font-weight:700; font-size:15px; }
+.s4 { background:#fde68a; }
+.s1 { background:#bbf7d0; }
+.s2 { background:#e2e8f0; }
+.s5 { background:#fecaca; }
+.small { font-size:14px; color:#4b5563; margin-top:4px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">「激活」是成员本人完成的，接口只负责发邀请</div>
+  <div class="step"><div class="who">你的程序</div>
+    <div class="box req"><h3>① user/create 新增李四（第 17 章）</h3>
+      <div>通讯录里有了李四，状态是 <span class="st s4">status 4 未激活</span></div>
+      <div class="small">这时李四还不知道自己被加进了企业，也没登录过企业微信</div></div></div>
+  <div class="arrow">↓</div>
+  <div class="step"><div class="who">你的程序</div>
+    <div class="box req"><h3>② batch/invite 邀请李四（本章）</h3>
+      <div>企业微信通过微信或邮件给李四发通知；返回 errcode 0</div>
+      <div class="small">状态<b>还是</b> <span class="st s4">4 未激活</span>。没装企业微信的人 3 天内每天收到一次通知</div></div></div>
+  <div class="arrow">↓</div>
+  <div class="step"><div class="who">李四本人</div>
+    <div class="box resp"><h3>③ 下载企业微信，登录，进入企业</h3>
+      <div>状态变成 <span class="st s1">status 1 已激活</span></div>
+      <div class="small">这一步程序替不了。李四一直不登录，就一直是 4</div></div></div>
+  <div class="box warn" style="margin-top:16px">
+    <h3>user/get 返回的 status 一共四种（官方文档 90196）</h3>
+    <span class="st s1">1 已激活</span>&nbsp; <span class="st s2">2 已禁用</span>&nbsp; <span class="st s4">4 未激活</span>&nbsp; <span class="st s5">5 退出企业</span>
+    <div class="small">邀请是给 4 未激活的人用的。对 1、2、5 的人调用会怎样，文档没有写</div>
+  </div>
+</div>
+</body></html>

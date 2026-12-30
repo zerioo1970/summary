@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.axis { position: relative; height: 34px; margin: 6px 0 30px 120px; border-bottom: 2px solid #64748b; }
+.tick { position: absolute; top: 40px; font-size: 13px; color: #475569; transform: translateX(-50%); white-space: nowrap; }
+.tick::before { content: ""; position: absolute; left: 50%; top: -14px; width: 2px; height: 10px; background: #64748b; }
+.lane { display: flex; align-items: center; margin-top: 30px; }
+.lane .name { width: 120px; font-size: 14px; font-weight: 700; }
+.track { position: relative; flex: 1; height: 34px; }
+.bar { position: absolute; height: 30px; top: 2px; border-radius: 6px; font-size: 13px; padding: 5px 8px; white-space: nowrap; overflow: hidden; }
+.t1 { background: #bfdbfe; border: 1px solid #2563eb; }
+.t2 { background: #c7f0d8; border: 1px solid #059669; }
+.run { background: #fde68a; border: 1px solid #d97706; height: 12px; top: 11px; padding: 0; }
+.mark { position: absolute; top: -4px; font-size: 13px; transform: translateX(-50%); white-space: nowrap; }
+.x { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">access_token 有效 7200 秒：短程序用不完，长程序会遇到过期</div>
+  <div class="axis">
+    <span class="tick" style="left:0%">0 秒</span>
+    <span class="tick" style="left:40%">7200 秒（2 小时）</span>
+    <span class="tick" style="left:80%">14400 秒</span>
+  </div>
+  <div class="lane">
+    <div class="name">token</div>
+    <div class="track">
+      <div class="bar t1" style="left:0%;width:40%">第 1 个 token（expires_in = 7200）</div>
+      <div class="bar t2" style="left:40%;width:40%">重新取的第 2 个 token</div>
+    </div>
+  </div>
+  <div class="lane">
+    <div class="name">程序 A<br/><span style="font-weight:400;font-size:12px">读 5 个人，几秒</span></div>
+    <div class="track"><div class="bar run" style="left:0%;width:1%"></div><span class="mark" style="left:2%;transform:none;top:6px"><span class="tag g">正常</span> 几秒就结束，用不到过期</span></div>
+  </div>
+  <div class="lane">
+    <div class="name">程序 B<br/><span style="font-weight:400;font-size:12px">批量处理，3 小时</span></div>
+    <div class="track">
+      <div class="bar run" style="left:0%;width:60%"></div>
+      <span class="mark" style="left:40%;top:-28px;transform:translateX(-12px)"><span class="x">↓ 42001</span>　重新取 token，重试后继续</span>
+    </div>
+  </div>
+  <div class="note" style="margin-top:26px">本教程的程序每次运行都先取一次 token，大多数几秒到几分钟就结束，在 token 有效期内。只有运行超过 2 小时的程序（或企业微信提前让 token 失效时）才会遇到 42001 / 40014，这时重新取一次 token，把失败的那次调用再做一遍。</div>
+</div>
+</body></html>

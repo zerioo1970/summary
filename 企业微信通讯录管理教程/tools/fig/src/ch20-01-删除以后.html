@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+ul { padding-left: 18px; font-size: 14px; line-height: 1.7; }
+.url { font-size: 13px; word-break: break-all; background: #fff; border: 1px dashed #2563eb; border-radius: 6px; padding: 6px 8px; }
+.url b { color: #dc2626; }
+</style></head><body>
+<div class="fig">
+  <div class="title">user/delete：一个 GET 请求，删掉的东西找不回来</div>
+  <div class="box req">
+    <h3>请求：GET，账号放在网址里，没有请求体</h3>
+    <div class="url mono">https://qyapi.weixin.qq.com/cgi-bin/user/delete?access_token=ACCESS_TOKEN&amp;<b>userid=lisi</b></div>
+    <p class="note" style="margin-top:6px">返回 <span class="mono">{"errcode":0,"errmsg":"deleted"}</span>。接口不会再问你一次，所以「确认」要由你的程序来做。</p>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="col">
+      <div class="box" style="border-color:#dc2626;background:#fef2f2">
+        <h3>删除后没有了</h3>
+        <ul>
+          <li>成员的所有信息和日志，<b>不可恢复</b></li>
+          <li>他的企业微信消息记录，完全清除</li>
+          <li>全员群，自动退出</li>
+          <li>绑定的腾讯企业邮账号，同时删除</li>
+          <li>user/get 读他返回 60111</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>删除后还留着或可补救</h3>
+        <ul>
+          <li>他添加的客户和客户群留在企业，可用「离职继承」分给别人</li>
+          <li>企业邮箱进邮箱回收站，30 天内可重新分配</li>
+          <li>打卡日报/月报保留 90 天；审批、汇报记录不删就一直在</li>
+          <li>可使用人数的名额被释放</li>
+          <li>重新邀请他加入 = 一个新成员，看不到原来的记录</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="note">来源：官方文档「删除成员」，企业微信帮助中心「如何删除和禁用成员」「通讯录人数和可使用人数上限」，内容已转述。参加了「数据保障计划」的企业可能找回记录，本教程不涉及。</div>
+</div>
+</body></html>

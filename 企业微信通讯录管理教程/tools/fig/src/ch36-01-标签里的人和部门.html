@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.dept { border: 2px dashed #64748b; border-radius: 10px; padding: 8px 12px; margin-top: 8px; background: #fff; }
+.dept .dept { margin-left: 18px; }
+.dname { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.q { color: #b45309; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">标签 2「华东区项目组」：tag/get 只返回加进去的东西</div>
+  <div class="row">
+    <div class="col">
+      <div class="box resp">
+        <h3>tag/get?tagid=2 的返回</h3>
+        <pre class="mono">"userlist": [
+  {"userid":"zhaoliu",
+   "name":"赵六"}
+],
+"partylist": [3]</pre>
+        <p class="note">userlist：直接加进标签的人。<br>partylist：加进标签的部门，只有部门 ID。<br><b>部门里的人不会展开到 userlist 里。</b></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box req">
+        <h3>部门 3 里实际有谁（第 13 章 user/list_id 查）</h3>
+        <div class="dept">
+          <div class="dname">部门 3 华东区 <span class="tag g">在 partylist 里</span></div>
+          <span class="person a">wangwu 王五</span><span class="person a">zhaoliu 赵六</span>
+          <div class="dept">
+            <div class="dname">部门 4 销售部（华东区的子部门）</div>
+            <span class="person">zhaoliu 赵六</span>
+            <div class="note" style="margin-top:4px"><span class="q">算不算标签成员？⚠️ 文档没写</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">直接加的人：赵六。通过部门 3 覆盖到的直属成员：王五、赵六。合并去重后标签覆盖 2 人（练习 1）。<br>赵六既是直接加的，又在部门 3 里，所以去重很重要。子部门的人算不算在内，官方文档没有说明，未核实。</div>
+</div>
+</body></html>

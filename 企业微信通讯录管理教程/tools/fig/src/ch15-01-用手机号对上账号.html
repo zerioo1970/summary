@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+  <div class="title">人事系统只有手机号：用手机号当「连接键」对上企业微信账号</div>
+  <div class="row">
+    <div class="col">
+      <div class="box">
+        <h3>人事系统（SQL Server）</h3>
+        <table class="rec">
+          <tr><th>工号</th><th>姓名</th><th>手机号</th></tr>
+          <tr class="hl"><td>E001</td><td>张三</td><td class="mono">13800000001</td></tr>
+          <tr class="hl2"><td>E002</td><td>李四</td><td class="mono">13800000002</td></tr>
+          <tr><td>E006</td><td>周八</td><td class="mono">13900000006</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>企业微信通讯录</h3>
+        <table class="rec">
+          <tr><th>账号 userid</th><th>手机号</th></tr>
+          <tr class="hl"><td class="mono">zhangsan</td><td class="mono">13800000001</td></tr>
+          <tr class="hl2"><td class="mono">lisi</td><td class="mono">13800000002</td></tr>
+          <tr><td class="mono">wangwu</td><td class="mono">13800000003</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="box req" style="margin-top:16px">
+    <h3>每个手机号调一次 user/getuserid</h3>
+    <div class="mono">POST {"mobile":"13800000001"} → {"errcode":0, "userid":"zhangsan"}</div>
+    <div class="mono">POST {"mobile":"13900000006"} → {"errcode":46004, ...}　查无此人</div>
+  </div>
+  <div class="note">企业微信里同一个企业的手机号不能重复（错误码 60104），所以一个手机号最多对上一个人。查错太多次会被限制：出错次数超过企业人数上限的 20%，1 天内不能再调这个接口（官方文档「手机号获取userid」，内容已转述）。</div>
+</div>
+</body></html>

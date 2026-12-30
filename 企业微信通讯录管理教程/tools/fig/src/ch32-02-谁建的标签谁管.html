@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.ok { color: #059669; font-weight: 700; }
+.ng { color: #dc2626; font-weight: 700; }
+.q { color: #d97706; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">标签归创建它的应用：谁建的，谁才能改</div>
+  <div class="sub">用通讯录同步的 Secret 建了「消防安全员」，这个标签就属于通讯录同步。</div>
+  <table class="rec">
+    <tr><th>操作「消防安全员」</th><th>通讯录同步的 Secret</th><th>自建应用的 Secret</th><th>文档依据</th></tr>
+    <tr><td>改名、删除（第 33、34 章）</td><td class="ok">可以</td><td class="ng">不行</td><td>调用的应用必须是标签的创建者</td></tr>
+    <tr><td>加人、去人（第 37、38 章）</td><td class="ok">可以</td><td class="ng">不行，报 60011</td><td>同上；60011 的说明举的就是这个例子</td></tr>
+    <tr><td>列出全部标签（第 35 章）</td><td class="ok">可以</td><td class="ok">可以</td><td>自建应用或通讯录同步都能取所有标签</td></tr>
+    <tr><td>查看标签里的人（第 36 章）</td><td class="ok">可以（新 IP 可能拿不到姓名，⚠ 未核实）</td><td>可以，只返回可见范围里的人</td><td>无限制，但只含可见范围的成员</td></tr>
+  </table>
+  <div class="arrow">↓</div>
+  <div class="box warn">
+    <h3>文档没说清的两件事（⚠ 未核实）</h3>
+    <table class="rec">
+      <tr><td>自建应用能不能调 tag/create 建自己的标签</td><td class="q">创建标签的文档说标签属于创建它的应用；通讯录概述又说自建应用只能读通讯录、不能编辑。本书不用自建应用建标签</td></tr>
+      <tr><td>管理员在后台手工建的标签，通讯录同步能不能改</td><td class="q">文档没写。按 60011 的说明推断，改不了时报 60011</td></tr>
+    </table>
+  </div>
+  <div class="note">依据官方文档「创建标签」（90210）、「更新标签名字」（90211）、「增加标签成员」（90214）、「获取标签列表」（90216）、「获取标签成员」（90213）、「通讯录管理概述」（90193）、「全局错误码」（90313）整理，内容已转述。表中权限都未实机验证。</div>
+</div>
+</body></html>

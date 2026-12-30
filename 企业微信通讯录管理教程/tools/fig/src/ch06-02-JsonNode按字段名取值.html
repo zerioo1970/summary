@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+  .json { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; line-height: 1.9; white-space: pre; }
+  .s { background: #bfdbfe; } .n { background: #fde68a; } .a { background: #bbf7d0; }
+  table.rec td { font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">JsonNode：像字典一样按字段名取值，再转成 C# 类型</div>
+  <div class="row">
+    <div class="col" style="flex:0 0 280px">
+      <div class="box resp">
+        <h3>user/get 返回（节选）</h3>
+<div class="json">{
+  "errcode": <span class="n">0</span>,
+  "name": <span class="s">"张三"</span>,
+  "mobile": <span class="s">"13800000001"</span>,
+  "department": <span class="a">[1, 2]</span>,
+  "main_department": <span class="n">2</span>
+}</div>
+      </div>
+    </div>
+    <div class="col">
+      <table class="rec">
+        <tr><th>C# 写法</th><th>得到</th></tr>
+        <tr><td class="mono">(string)user["name"]!</td><td><span class="s">字符串</span> "张三"</td></tr>
+        <tr><td class="mono">(int)user["main_department"]!</td><td><span class="n">数字</span> 2</td></tr>
+        <tr><td class="mono">user["department"]!.AsArray()</td><td><span class="a">数组</span>，可以 foreach</td></tr>
+        <tr><td class="mono">(int)user["department"]![0]!</td><td>数组第 1 个元素 1</td></tr>
+        <tr><td class="mono">(string?)user["nickname"]</td><td>没有这个字段：null</td></tr>
+        <tr><td class="mono">(int)user["mobile"]!</td><td>抛异常：字符串不能转 int</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">user["name"] 取出来的还是 JSON 节点，不是 C# 的 string；要用 (string)、(int) 转一下。JSON 里带引号的是字符串，"13800000001" 虽然全是数字，也只能转成 string。</div>
+</div>
+</body></html>

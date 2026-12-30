@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+td.y { background: #bbf7d0; text-align: center; }
+td.n { background: #fecaca; text-align: center; }
+</style></head><body>
+<div class="fig">
+  <div class="title">谁能给哪个标签加人、减人</div>
+  <div class="sub">标签有「创建者」。能不能改标签成员，看你用的 Secret 和标签是谁建的。</div>
+  <table class="rec">
+    <tr><th>标签是谁建的 →<br>用哪个 Secret 调 ↓</th><th>通讯录同步的 Secret<br>调 tag/create 建的</th><th>管理员在后台建的<br>（超级管理组）</th><th>别的应用建的<br>（比如第三方应用）</th></tr>
+    <tr><td>通讯录同步</td><td class="y">能</td><td class="y">能</td><td class="n">不能</td></tr>
+    <tr><td>自建应用</td><td class="n" colspan="3">不能。通讯录概述 90193：自建应用只能读通讯录，不能编辑</td></tr>
+  </table>
+  <div class="row" style="margin-top:16px">
+    <div class="col"><div class="box warn"><h3>不能改时返回什么</h3>
+      <p class="mono">60011 指定的成员/部门/标签参数无权限</p>
+      <p class="mono">81011 无权限操作标签</p>
+      <p class="note">两个错误码的说明里都提到了这种情况，实际返回哪个 ⚠️ 未实测。</p></div></div>
+    <div class="col"><div class="box req"><h3>本书的做法</h3>
+      <p>标签在第 32 章用<b>通讯录同步</b>的 Secret 建，第 37、38 章也用它加人、减人。</p></div></div>
+  </div>
+  <div class="note">依据：创建标签 90210、增加标签成员 90214、全局错误码 90313（60011、81011 的说明）、通讯录管理概述 90193，内容已转述。</div>
+</div>
+</body></html>

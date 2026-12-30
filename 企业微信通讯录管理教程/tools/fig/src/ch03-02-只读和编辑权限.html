@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.op { display: inline-block; margin: 3px 4px 3px 0; padding: 2px 9px; border-radius: 6px; font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #e2e8f0; }
+.op.ok { background: #bbf7d0; }
+.op.no { background: #fecaca; text-decoration: line-through; }
+.op.stop { background: #e5e7eb; color: #6b7280; text-decoration: line-through; }
+.legend span { margin-right: 14px; font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同一个通讯录同步 Secret：权限设成只读和编辑的区别</div>
+  <div class="row">
+    <div class="col box">
+      <h3>仅读取通讯录</h3>
+      <div class="sub" style="margin-bottom:6px">读 ID 列表</div>
+      <span class="op ok">user/list_id</span><span class="op ok">department/simplelist</span><span class="op ok">tag/list</span>
+      <div class="sub" style="margin:10px 0 6px">写操作</div>
+      <span class="op no">user/create</span><span class="op no">user/update</span><span class="op no">user/delete</span><span class="op no">department/create</span><span class="op no">tag/addtagusers</span><span class="op no">batch/syncuser</span>
+    </div>
+    <div class="col box warn">
+      <h3>API 编辑通讯录</h3>
+      <div class="sub" style="margin-bottom:6px">读 ID 列表</div>
+      <span class="op ok">user/list_id</span><span class="op ok">department/simplelist</span><span class="op ok">tag/list</span>
+      <div class="sub" style="margin:10px 0 6px">写操作</div>
+      <span class="op ok">user/create</span><span class="op ok">user/update</span><span class="op ok">user/delete</span><span class="op ok">department/create</span><span class="op ok">tag/addtagusers</span><span class="op ok">batch/syncuser</span>
+    </div>
+  </div>
+  <div class="box" style="margin-top:12px">
+    <h3>两种权限都调不了（2022-08-15 以后新增的 IP）</h3>
+    <span class="op stop">user/get</span><span class="op stop">user/list</span><span class="op stop">department/list</span><span class="op stop">department/get</span><span class="op stop">export/user</span><span class="op stop">export/department</span>
+    <div class="note" style="margin-top:6px">这些是读详情的接口，通讯录同步 Secret 在新 IP 上已停用，要读姓名、部门名称等详情需要用自建应用。</div>
+  </div>
+  <div class="legend note"><span>绿色：可以调用</span><span>红色划线：没有权限</span><span>灰色划线：已对新 IP 停用</span></div>
+  <div class="note">只列了部分接口做例子。按官方文档「通讯录管理概述」「通讯录同步接口调整」整理；只读权限调用写接口时的具体错误码未实测。</div>
+</div>
+</body></html>

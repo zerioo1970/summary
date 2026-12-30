@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tree { font-size: 15px; line-height: 2.1; }
+.tree .n { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e2e8f0; }
+.tree .p { font-size: 13px; color: #475569; }
+.lbl { display: inline-block; padding: 2px 10px; border-radius: 14px; font-size: 14px; margin: 3px 4px 3px 0; }
+.l1 { background: #fde68a; } .l2 { background: #bfdbfe; } .l3 { background: #bbf7d0; border: 1px dashed #059669; }
+.who { font-size: 15px; line-height: 2; }
+</style></head><body>
+<div class="fig">
+  <div class="title">部门是一棵树，标签是贴在人身上的「便签」</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3>部门：按汇报关系分层</h3>
+        <div class="tree">
+          <span class="n">示例科技有限公司</span> <span class="p">张三、孙七</span><br>
+          &nbsp;&nbsp;├ <span class="n">销售部</span> <span class="p">李四、张三</span><br>
+          &nbsp;&nbsp;└ <span class="n">华东区</span> <span class="p">王五、赵六</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ <span class="n">销售部</span> <span class="p">赵六</span>
+        </div>
+        <div class="note">有上下级；每个部门有自己的位置</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>标签：按某个共同点归类</h3>
+        <div class="who">
+          张三　<span class="lbl l1">管理层</span><span class="lbl l3">消防安全员</span><br>
+          王五　<span class="lbl l1">管理层</span><br>
+          赵六　<span class="lbl l2">华东区项目组</span><br>
+          孙七　<span class="lbl l3">消防安全员</span><br>
+          李四　（没有标签）
+        </div>
+        <div class="note">没有上下级；一个人可以有好几个标签，也可以一个都没有</div>
+      </div>
+    </div>
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th></th><th>部门</th><th>标签</th></tr>
+    <tr><td>层级</td><td>有，最多 15 层</td><td>没有，所有标签是平的</td></tr>
+    <tr><td>重名</td><td>同一上级下不能重名</td><td>全企业不能重名</td></tr>
+    <tr><td>能放进去的</td><td>成员、子部门</td><td>成员，也可以放整个部门</td></tr>
+    <tr><td>谁能改</td><td>通讯录同步（全公司）</td><td>创建这个标签的应用</td></tr>
+    <tr><td>常见用途</td><td>组织架构、汇报关系</td><td>按人群发消息、设应用可见范围</td></tr>
+  </table>
+  <div class="note">「消防安全员」是本章新建的标签，示例企业原有「管理层」「华东区项目组」两个。依据官方文档「创建标签」（90210）、「增加标签成员」（90214）、「基本概念介绍」（90665），内容已转述。</div>
+</div>
+</body></html>

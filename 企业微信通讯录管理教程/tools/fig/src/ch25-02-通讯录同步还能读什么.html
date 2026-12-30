@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td.ok { color: #047857; font-weight: 700; }
+table.rec td.no { color: #b91c1c; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">2022 年 8 月以后，通讯录同步的新 IP 只能读 ID</div>
+  <div class="sub">「通讯录同步」的 Secret，从新加的企业可信 IP 调用时（官方说法：过去 90 天没用过的 IP）</div>
+  <table class="rec">
+    <tr><th>接口</th><th>返回什么</th><th>新 IP 能不能调</th><th>本书章节</th></tr>
+    <tr class="hl"><td class="mono">user/list_id</td><td>全部账号 + 所在部门 ID</td><td class="ok">能</td><td>第 13 章</td></tr>
+    <tr class="hl"><td class="mono">department/simplelist</td><td>全部部门 ID + 上级 ID + order</td><td class="ok">能</td><td>第 25 章（本章）</td></tr>
+    <tr><td class="mono">user/get</td><td>一个人的姓名、手机号……</td><td class="no">不能</td><td>第 14 章，改用自建应用</td></tr>
+    <tr><td class="mono">department/get</td><td>一个部门的名称、负责人</td><td class="no">不能</td><td>第 26 章，改用自建应用</td></tr>
+    <tr><td class="mono">user/simplelist、user/list、department/list</td><td>一次给出一批详情</td><td class="no">不能</td><td>本书不用</td></tr>
+    <tr><td class="mono">export/simple_user、export/user、export/department</td><td>异步导出详情</td><td class="no">不能</td><td>第 46、47 章</td></tr>
+    <tr><td>新增、修改、删除类接口</td><td>写入通讯录</td><td class="ok">能</td><td>第 17–21、29–31 章</td></tr>
+  </table>
+  <div class="note">依据官方文档「通讯录同步接口调整」（document/path/96079）整理，内容已转述。被停用的接口改用自建应用的 Secret 调用，可以读到应用可见范围内的数据。</div>
+</div>
+</body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.line { display:flex; align-items:center; gap:10px; margin: 10px 0 4px; }
+.step { flex:1; border:2px solid #94a3b8; border-radius:10px; padding:10px 12px; background:#f8fafc; font-size:15px; }
+.step b { display:block; margin-bottom:4px; }
+.ar { font-size:24px; color:#64748b; }
+.bar { display:flex; height:30px; border-radius:6px; overflow:hidden; margin-top:6px; font-size:14px; }
+.bar div { display:flex; align-items:center; justify-content:center; color:#fff; }
+.ok { background:#059669; flex:3; }
+.bad { background:#9ca3af; flex:1.2; }
+</style></head><body>
+<div class="fig">
+  <div class="title">media_id：先把文件交给企业微信，再拿「取件号」去用</div>
+  <div class="line">
+    <div class="step req"><b>① media/upload</b>上传 members.csv<br>（本章）</div>
+    <div class="ar">→</div>
+    <div class="step resp"><b>② 得到 media_id</b>MOCK_MEDIA_0001_…<br>一串字符，不是文件本身</div>
+    <div class="ar">→</div>
+    <div class="step warn"><b>③ 别的接口用它</b>batch/syncuser 等<br>（第 43–45 章）</div>
+  </div>
+  <div class="sub" style="margin-top:18px">有效期：从上传时刻（返回里的 created_at）起 3 天</div>
+  <div class="bar"><div class="ok">第 1 天　　第 2 天　　第 3 天：可以用</div><div class="bad">3 天以后：失效，重新上传</div></div>
+  <div class="note">media_id 在同一企业的应用之间可以共享。它是临时素材：只用来把文件交给紧接着的那个接口，不要把它存进数据库长期使用。<br>依据官方文档「上传临时素材」（内容已转述）。</div>
+</div>
+</body></html>

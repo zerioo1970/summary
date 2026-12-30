@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.seg { display: inline-block; padding: 3px 6px; border-radius: 5px; margin: 2px 0; }
+.s1 { background: #fde68a; } .s2 { background: #bfdbfe; } .s3 { background: #c7f0d8; } .s4 { background: #e9d5ff; } .s0 { background: #fecaca; }
+.line { font-size: 13.5px; line-height: 2; word-break: break-all; }
+table.rec td:first-child { width: 120px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">真实服务器返回的错误，每一段是什么意思</div>
+  <div class="box mono line">
+    {"errcode":<span class="seg s0">40014</span>,"errmsg":"<span class="seg s1">invalid access_token</span>, <span class="seg s2">hint: [1797436277609664085647604]</span>, <span class="seg s3">from ip: 44.201.86.56</span>, <span class="seg s4">more info at https://open.work.weixin.qq.com/devtool/query?e=40014</span>"}
+  </div>
+  <table class="rec" style="margin-top:14px">
+    <tr><th>部分</th><th>是什么</th><th>你怎么用</th></tr>
+    <tr><td><span class="seg s0">errcode</span></td><td>错误码，数字。0 表示成功</td><td>程序只按它判断成败</td></tr>
+    <tr><td><span class="seg s1">错误说明</span></td><td>errmsg 开头的英文短语</td><td>给人看，帮你猜原因；不要拿来做字符串比较</td></tr>
+    <tr><td><span class="seg s2">hint</span></td><td>这次请求的编号，每次都不同</td><td>找企业微信客服或在社区提问时附上</td></tr>
+    <tr><td><span class="seg s3">from ip</span></td><td>企业微信看到的你的公网 IP</td><td>报 60020 时，把这个 IP 加进企业可信IP（第 4 章）</td></tr>
+    <tr><td><span class="seg s4">more info</span></td><td>官方错误码查询页的链接</td><td>在浏览器打开，看官方的排查说明</td></tr>
+  </table>
+  <div class="note">上面是用假 access_token 调 user/get 的真实返回（2026-12-16 实测）。官方说明 errmsg 的内容可能调整，程序应该根据 errcode 判断，不要依赖 errmsg。</div>
+</div>
+</body></html>

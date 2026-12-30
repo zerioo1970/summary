@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.layer { border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+.l1 { border: 2px solid #2563eb; background: #eff6ff; }
+.l2 { border: 2px solid #059669; background: #ecfdf5; margin-top: 8px; }
+.l2.bad { border-color: #d97706; background: #fffbeb; }
+.cap { font-size: 14px; color: #4b5563; margin-bottom: 6px; }
+.big { font-weight: 700; font-size: 16px; }
+pre { white-space: pre; font-size: 12.5px; }
+.foot { text-align:center; font-size: 14px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">HTTP 状态码管「送到没有」，errcode 管「办成没有」</div>
+  <div class="row">
+    <div class="col">
+      <div class="layer l1">
+        <div class="cap">外层：HTTP 回答</div>
+        <div class="big mono">HTTP 200 OK</div>
+        <div class="layer l2">
+          <div class="cap">里层：JSON 正文</div>
+          <pre class="mono">{"errcode":0,
+ "errmsg":"ok",
+ "name":"张三", ...}</pre>
+        </div>
+      </div>
+      <div class="foot"><span class="tag g">成功</span> 两层都没问题</div>
+    </div>
+    <div class="col">
+      <div class="layer l1">
+        <div class="cap">外层：HTTP 回答</div>
+        <div class="big mono">HTTP 200 OK</div>
+        <div class="layer l2 bad">
+          <div class="cap">里层：JSON 正文</div>
+          <pre class="mono">{"errcode":40013,
+ "errmsg":
+ "invalid corpid, ..."}</pre>
+        </div>
+      </div>
+      <div class="foot"><span class="tag o">出错</span> HTTP 200，业务出错</div>
+    </div>
+    <div class="col">
+      <div class="layer l1" style="border-color:#dc2626;background:#fef2f2">
+        <div class="cap">外层：HTTP 回答</div>
+        <div class="big mono">HTTP 404 Not Found</div>
+        <div class="layer l2" style="border-style:dashed;border-color:#94a3b8;background:#fff">
+          <div class="cap">里层：没有正文</div>
+          <pre class="mono">（0 个字符）</pre>
+        </div>
+      </div>
+      <div class="foot"><span class="tag" style="background:#dc2626">出错</span> 地址写错，没到接口</div>
+    </div>
+  </div>
+  <div class="note">企业微信把「企业 ID 不对」「token 无效」「账号不存在」这类业务错误都放在 JSON 的 errcode 里，HTTP 状态码照样是 200。所以每次调用后都要判断 errcode 是不是 0。只有地址写错这类情况，HTTP 状态码才不是 200（右图是真实服务器把 gettoken 写成 gettokn 的实测结果）。</div>
+</div>
+</body></html>

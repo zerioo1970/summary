@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.api { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
+.api span { font-family: "Noto Sans SC", sans-serif; color: #4b5563; font-size: 13px; margin-left: 6px; }
+.tok { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; font-weight: 700; }
+.src { font-size: 13px; color: #4b5563; margin-bottom: 8px; }
+.row { align-items: stretch; }
+.col.box { display: flex; flex-direction: column; }
+.bad { margin-top: auto; padding-top: 10px; font-size: 13px; color: #b91c1c; }
+</style></head><body>
+<div class="fig">
+  <div class="title">哪个接口用哪个 token</div>
+  <div class="row">
+    <div class="col box warn">
+      <h3>通讯录同步 token <span class="tok">syncToken</span></h3>
+      <div class="src">用 syncSecret（「通讯录同步」页面）换来</div>
+      <div class="api">user/list_id<span>成员账号</span></div>
+      <div class="api">department/simplelist<span>部门 ID</span></div>
+      <div class="api">user/create、update、delete…<span>所有写入</span></div>
+      <div class="api">department/create、update、delete</div>
+      <div class="api">batch/syncuser、replaceuser…<span>异步导入</span></div>
+      <div class="api">tag/create、addtagusers…<span>标签管理</span></div>
+      <div class="bad">拿它调右边的读详情接口 → 48009（新 IP）</div>
+    </div>
+    <div class="col box resp">
+      <h3>自建应用 token <span class="tok">appToken</span></h3>
+      <div class="src">用 appSecret（应用详情页）换来</div>
+      <div class="api">user/get<span>成员姓名、职务等</span></div>
+      <div class="api">department/get<span>部门名称</span></div>
+      <div class="api">tag/get<span>标签成员和姓名</span></div>
+      <div class="api">export/simple_user、user<span>导出成员</span></div>
+      <div class="api">export/department、taguser<span>导出</span></div>
+            <div class="bad">拿它调左边的写入接口 → 48002</div>
+    </div>
+  </div>
+  <div class="note">按官方《通讯录同步接口调整》（96079）、全局错误码（90313）和本书第 3 章 3.4 的表整理。tag/get 两种 token 都能调，本书要显示姓名时用自建应用（第 36 章）。真实服务器在这两种情况下的 errmsg 原文未核实。</div>
+</div>
+</body></html>

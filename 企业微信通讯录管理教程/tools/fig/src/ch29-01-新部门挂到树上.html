@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tree { font-size: 15px; line-height: 2; }
+.tree .n { display: inline-block; padding: 0 8px; border-radius: 6px; background: #e2e8f0; }
+.tree .new { background: #bbf7d0; border: 1px dashed #059669; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin-top: 8px; white-space: pre; }
+</style></head><body>
+<div class="fig">
+  <div class="title">department/create：新部门靠 parentid 挂到树上</div>
+  <div class="row">
+    <div class="col">
+      <div class="box req">
+        <h3><span class="tag">你发出的请求体</span></h3>
+        <div class="mono2">{
+  "name": "华南区",
+  "parentid": 1
+}</div>
+        <div class="note">name：新部门叫什么<br>parentid：挂在哪个部门下面<br>id、order 不传：由企业微信决定</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="box resp">
+        <h3><span class="tag g">企业微信的返回</span></h3>
+        <div class="mono2">{"errcode":0,"errmsg":"created","id":5}</div>
+        <div class="note">id 是新部门的 ID，记下来，后面改名、删除、加人都用它</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box">
+        <h3>组织架构的变化</h3>
+        <div class="tree">
+          <span class="n">示例科技有限公司（1）</span><br>
+          &nbsp;&nbsp;├ <span class="n">销售部（2）</span><br>
+          &nbsp;&nbsp;├ <span class="n">华东区（3）</span><br>
+          &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└ <span class="n">销售部（4）</span><br>
+          &nbsp;&nbsp;└ <span class="n new">华南区（5）新建</span>
+        </div>
+        <table class="rec" style="margin-top:10px">
+          <tr><th>id</th><th>parentid</th><th>order</th></tr>
+          <tr><td>2</td><td>1</td><td>99999000</td></tr>
+          <tr><td>3</td><td>1</td><td>99998000</td></tr>
+          <tr class="hl"><td>5</td><td>1</td><td>0（模拟接口）</td></tr>
+        </table>
+        <div class="note">simplelist 里多了一行。order 最小，排在同级最后</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">依据官方文档「创建部门」（90205）绘制，内容已转述。自动生成的 ID 是 5、不传 order 时是 0，都是模拟接口的结果，真实企业以返回为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.meter { margin: 6px 0 14px; }
+.meter .lbl { font-size: 14px; margin-bottom: 4px; }
+.meter .bg { height: 22px; background: #e2e8f0; border-radius: 6px; position: relative; }
+.meter .fg { height: 22px; border-radius: 6px; position: absolute; left: 0; top: 0; }
+.meter .val { position: absolute; top: 2px; font-size: 13px; white-space: nowrap; }
+.tl { display: flex; margin-top: 8px; font-size: 13px; }
+.tl div { padding: 8px 6px; text-align: center; border-right: 2px solid #fff; }
+</style></head><body>
+<div class="fig">
+  <div class="title">每个企业调用单个接口：每分钟 1 万次以内</div>
+  <div class="sub">一个程序按顺序逐个读 2000 人的详情，每分钟发多少次 user/get？</div>
+  <div class="meter">
+    <div class="lbl">官方基础频率：每企业调用单个接口不超过 10000 次/分</div>
+    <div class="bg"><div class="fg" style="width:100%;background:#fecaca"></div><span class="val" style="right:8px">10000 次/分</span></div>
+  </div>
+  <div class="meter">
+    <div class="lbl">每读一人等 100 毫秒，最快也只有</div>
+    <div class="bg"><div class="fg" style="width:6%;background:#fbbf24"></div><span class="val" style="left:7%">≤ 600 次/分（模拟接口实测约 587 次/分）</span></div>
+  </div>
+  <div class="meter">
+    <div class="lbl">从沙箱连真实服务器，每次请求约 0.24 秒，再加 100 毫秒等待</div>
+    <div class="bg"><div class="fg" style="width:1.8%;background:#34d399"></div><span class="val" style="left:3%">约 176 次/分，2000 人约 11 分钟</span></div>
+  </div>
+  <div class="box warn" style="margin-top:10px">
+    <h3>超过限制会怎样</h3>
+    <div class="tl">
+      <div style="flex:3;background:#dbeafe">第 1 分钟：调用正常</div>
+      <div style="flex:1;background:#fecaca">超限 → 45009</div>
+      <div style="flex:3;background:#fde68a">被拦截 60 秒，这段时间调用都返回 45009</div>
+      <div style="flex:2;background:#c7f0d8">解除，重试成功</div>
+    </div>
+  </div>
+  <div class="note">数字来源：企业微信官方「访问频率限制」文档（90312），后台可能根据运营情况调整。单个程序按顺序调用很难超限；几个程序同时跑、多线程并发，或网址里带了 debug=1（每分钟只有 5 次）时才容易遇到 45009。</div>
+</div>
+</body></html>

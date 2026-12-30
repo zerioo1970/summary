@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.line { position:relative; height:96px; margin:10px 6px 0; }
+.axis { position:absolute; left:0; right:0; top:44px; height:4px; background:#94a3b8; }
+.zone { position:absolute; top:34px; height:24px; border-radius:6px; }
+.ok { background:#bbf7d0; border:2px solid #059669; }
+.no { background:#fecaca; border:2px solid #dc2626; }
+.today { background:#fde68a; border:2px solid #d97706; }
+.lb { position:absolute; font-size:13px; text-align:center; width:160px; margin-left:-80px; white-space:nowrap; }
+.fmt td { font-family:"DejaVu Sans Mono",monospace; font-size:12px; white-space:nowrap; padding:5px 6px; }
+.fmt th { font-size:13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">date 只能是 30 天以内的某一天，格式 yyyy-MM-dd</div>
+  <div class="sub">以 2026-12-16 运行程序为例（官方文档：最长支持获取 30 天前的数据）</div>
+  <div class="line">
+    <div class="axis"></div>
+    <div class="zone no" style="left:0;width:120px"></div>
+    <div class="zone ok" style="left:124px;width:500px"></div>
+    <div class="zone today" style="left:628px;width:60px"></div>
+    <div class="lb" style="left:60px;top:0">31 天以前</div>
+    <div class="lb" style="left:60px;top:66px">查不到</div>
+    <div class="lb" style="left:184px;top:0">11-16（30 天前）</div>
+    <div class="lb" style="left:384px;top:66px">能查：11-16 ～ 12-15</div>
+    <div class="lb" style="left:574px;top:0">12-15 昨天</div>
+    <div class="lb" style="left:658px;top:22px">　</div>
+    <div class="lb" style="left:658px;top:66px">12-16 今天，没过完</div>
+  </div>
+  <div class="row" style="margin-top:24px">
+    <div class="col"><div class="box resp"><h3>C# 写法</h3>
+      <table class="rec fmt">
+        <tr><th>代码</th><th>得到</th></tr>
+        <tr><td>DateTime.Today</td><td>2026-12-16 00:00</td></tr>
+        <tr><td>.AddDays(-1)</td><td>2026-12-15 00:00</td></tr>
+        <tr class="hl"><td>.ToString("yyyy-MM-dd")</td><td>"2026-12-15"</td></tr>
+      </table></div></div>
+    <div class="col"><div class="box warn"><h3>常见写错</h3>
+      <table class="rec fmt">
+        <tr><th>写法</th><th>得到</th></tr>
+        <tr><td>"yyyy-mm-dd"</td><td>"2026-00-15"</td></tr>
+        <tr><td>.ToString()</td><td>"2026/12/15 …"</td></tr>
+        <tr><td>直接传 DateTime</td><td>"2026-12-15T00:00:00<br/>+08:00"</td></tr>
+      </table>
+      <div class="note">mm 是分钟；不带格式的 ToString() 随电脑的区域设置变化；直接传 DateTime 会带上时间和时区。</div></div></div>
+  </div>
+  <div class="note">图中「30 天」的边界按文档字面画出；第 30 天当天能不能查、今天能不能查，都没有实机验证。</div>
+</div>
+</body></html>
