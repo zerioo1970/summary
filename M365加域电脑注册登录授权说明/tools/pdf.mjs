@@ -14,12 +14,16 @@ const chrome = process.env.CHROME ||
   '/inner_container/opt/playwright/chromium_headless_shell-1232/chrome-headless-shell-linux64/chrome-headless-shell';
 
 const ROOT = resolve(process.argv[2] || '.');
-const OUT = join(ROOT, 'M365加域电脑注册登录授权说明.pdf');
+// 简化版等其他文档：在文档目录里放 pdf.json，覆盖下面的默认值
+import { existsSync } from 'node:fs';
+const CFG = existsSync(join(ROOT, 'pdf.json')) ? JSON.parse(readFileSync(join(ROOT, 'pdf.json'), 'utf8')) : {};
+const OUT = join(ROOT, CFG.out || 'M365加域电脑注册登录授权说明.pdf');
+const PREFIX = CFG.prefix || '';
 const GH = 'https://github.com/zerioo1970/summary/blob/docs/m365-hybrid-join-guide/M365%E5%8A%A0%E5%9F%9F%E7%94%B5%E8%84%91%E6%B3%A8%E5%86%8C%E7%99%BB%E5%BD%95%E6%8E%88%E6%9D%83%E8%AF%B4%E6%98%8E/';
 
 const docs = readdirSync(join(ROOT, 'docs')).filter(f => f.endsWith('.md'))
   .sort((a, b) => key(a) - key(b) || a.localeCompare(b, 'zh'));
-function key(f) { const m = f.match(/^第(\d+)章/); return m ? +m[1] : f.startsWith('第三部分导读') ? 10.5 : 100; }
+function key(f) { let m = f.match(/^第(\d+)章/); if (m) return +m[1]; m = f.match(/^故障(\d+)/); if (m) return 10 + +m[1]; return f.startsWith('第三部分导读') ? 10.5 : 100; }
 const files = [{ name: 'README.md', path: join(ROOT, 'README.md'), dir: '' },
   ...docs.map(f => ({ name: f, path: join(ROOT, 'docs', f), dir: 'docs/' }))];
 const idOf = new Map(files.map((f, i) => [f.name, 'f' + i]));
@@ -37,14 +41,16 @@ for (const [i, f] of files.entries()) {
   let md = readFileSync(f.path, 'utf8');
   if (i === 0) {
     // README 里只给仓库读者看的部分，PDF 里去掉
-    for (const sec of ['文件命名', '进度', '目录']) md = md.replace(new RegExp(`\\n## ${sec}\\n[\\s\\S]*?(?=\\n## |$)`), '\n');
+    for (const sec of ['文件命名', '进度', '目录', '文件说明']) md = md.replace(new RegExp(`\\n## ${sec}\\n[\\s\\S]*?(?=\\n## |$)`), '\n');
     md = md.replace(/\n\*\*整份打印或离线阅读\*\*[^\n]*\n/, '\n').replace(/每一节小节的内容见 \[详细目录\]\(详细目录\.md\)。\n/, '');
   }
   const title = (md.match(/^# (.+)$/m) || [, f.name])[1];
   const ch = f.name.startsWith('第三部分导读') ? 11 : +(f.name.match(/^第(\d+)章/) || [])[1];
   const firstOfPart = !(ch === 11 && f.name.startsWith('第11章'));
-  const part = firstOfPart ? parts.find(p => p[0] === ch) : undefined;
-  if (part) { body += `<div class="part" id="p${ch}"><div class="parttitle">${part[1]}</div></div>`; toc += li('p' + ch, part[1], 'tp'); }
+  const part = CFG.parts ? (CFG.parts.find(p => f.name.startsWith(p[0])) ? [f.name, CFG.parts.find(p => f.name.startsWith(p[0]))[1]] : undefined)
+    : firstOfPart ? parts.find(p => p[0] === ch) : undefined;
+  const pid = 'p' + (CFG.parts ? i : ch);
+  if (part) { body += `<div class="part" id="${pid}"><div class="parttitle">${part[1]}</div></div>`; toc += li(pid, part[1], 'tp'); }
   if (f.name === docs.find(d => d.startsWith('附录'))) { body += `<div class="part" id="papx"><div class="parttitle">附录</div></div>`; toc += li('papx', '附录', 'tp'); }
   toc += li(idOf.get(f.name), i === 0 ? title : title); order[order.length - 1][1] = title;
 
@@ -59,7 +65,7 @@ for (const [i, f] of files.entries()) {
     const target = decodeURI(href).split('/').pop();
     if (idOf.has(target)) return `<a href="#${idOf.get(target)}"`;
     if (target === '详细目录.md') return '<a href="#toc"';
-    const rel = resolve('/', f.dir, decodeURI(href)).slice(1);
+    const rel = resolve('/', PREFIX, f.dir, decodeURI(href)).slice(1);
     return `<a href="${GH}${encodeURI(rel)}"`;
   });
   const afterPart = part || f.name === docs.find(d => d.startsWith('附录'));
@@ -105,8 +111,8 @@ td:first-child, th:first-child { min-width: 4.5em; }
 `;
 const today = new Date().toISOString().slice(0, 10);
 const page = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>${css}</style></head><body>
-<div class="cover"><h1>世纪互联版 Microsoft 365 E3<br/>加域电脑的注册、登录与授权说明</h1>
-<p>读者：公司员工、IT 管理员</p><p>第 1–23 章 + 附录 A–F</p><p>生成日期：${today}</p>
+<div class="cover"><h1>${CFG.title || '世纪互联版 Microsoft 365 E3<br/>加域电脑的注册、登录与授权说明'}</h1>
+<p>读者：公司员工、IT 管理员</p><p>${CFG.scope || '第 1–23 章 + 附录 A–F'}</p><p>生成日期：${today}</p>
 <p style="font-size:10pt">在线版（含检查脚本下载）：github.com/zerioo1970/summary，分支 docs/m365-hybrid-join-guide</p></div>
 <div id="toc"><h1>目录</h1><ol>${toc}</ol></div>
 ${body}</body></html>`;
@@ -138,7 +144,7 @@ const r = await pg.evaluate(async () => {
 console.log('文件', n, '个；Mermaid', r.mm, '/', r.mmAll, '；图片', r.img, '张，坏图', r.broken.length, r.broken.slice(0, 5));
 await pg.pdf({ path: OUT, format: 'A4', printBackground: true, outline: true, tagged: true,
   displayHeaderFooter: true, margin: { top: '18mm', bottom: '18mm', left: '16mm', right: '16mm' },
-  headerTemplate: '<div style="font-size:8px;width:100%;text-align:right;padding-right:16mm;color:#888;font-family:Noto Sans SC">世纪互联版 M365 加域电脑注册登录授权说明</div>',
+  headerTemplate: '<div style="font-size:8px;width:100%;text-align:right;padding-right:16mm;color:#888;font-family:Noto Sans SC">' + (CFG.header || '世纪互联版 M365 加域电脑注册登录授权说明') + '</div>',
   footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#888;font-family:Noto Sans SC"><span class="pageNumber"></span> / <span class="totalPages"></span></div>' });
 await browser.close();
 console.log('已生成', OUT);
