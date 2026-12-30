@@ -30,6 +30,9 @@
 .PARAMETER OfflineInstall
   准备用 Office 部署工具离线安装（说明文档第 23 章）：Office 下载地址和门户连不上只给警告；登录和激活地址仍然必须能连上。
 
+.PARAMETER NoBrowser
+  检查完以后不自动用 Edge 打开门户（默认会打开，方便员工确认许可证和网页自动登录）。
+
 .PARAMETER DsregFile
   只分析保存好的 dsregcmd /status 输出文件（IT 分析员工发来的 dsreg.txt 时用），不检查本机的其他项目。
 
@@ -48,6 +51,7 @@ param(
     [string]$TenantId,
     [switch]$NoNetwork,
     [switch]$OfflineInstall,
+    [switch]$NoBrowser,
     [string]$DsregFile,
     [string]$ReportPath
 )
@@ -59,7 +63,7 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.5'
+$ScriptVersion = '1.6'
 $IsWin = [Environment]::OSVersion.Platform -eq 'Win32NT'
 $Chapter = '（详见说明文档{0}）'
 $FileOnly = [bool]$DsregFile
@@ -677,11 +681,37 @@ function Write-Report {
     }
     try {
         [System.IO.File]::WriteAllText($ReportPath, ($lines -join "`r`n"), (New-Object System.Text.UTF8Encoding($true)))
+        $script:ReportPathUsed = $ReportPath
         Write-Host ''; Write-Host ('报告已保存：' + $ReportPath) -ForegroundColor Cyan
         Write-Host '需要 IT 帮忙时，把这个文件发给 IT（里面有电脑和账号信息，不要发到外部群里）。'
     } catch {
         Write-Host ('报告保存失败：' + $_.Exception.Message) -ForegroundColor Red
     }
+}
+
+# ---------------------------------------------------------------- 检查完后打开门户
+$PortalUrl = 'https://portal.partner.microsoftonline.cn'
+function Open-Portal {
+    # 只打开网页，不读取网页内容，也不修改任何设置
+    if ($NoBrowser -or $FileOnly -or -not $IsWin) { return }
+    $msg = @(
+        '',
+        '-------------------- 最后一步：在门户里确认（约 30 秒）--------------------',
+        ('已经用 Edge 打开 ' + $PortalUrl + '，请看两件事：'),
+        '  1. 打开时有没有要求输入密码：不要求、直接进门户，说明网页自动登录正常（PRT 能用）。',
+        '     要求输入密码时，先输入工作账号和域密码登录，再看上面「登录凭据 PRT」一项。',
+        '  2. 点右上角头像 →「查看帐户」→「订阅」：有「Microsoft 365 企业应用版」，说明许可证没问题。',
+        '上面的检查都通过，再加上这两件事都正常，就可以安装 Office，并且装好后会自动登录、自动激活。',
+        '（不想自动打开 Edge 时，运行时加 -NoBrowser）'
+    )
+    try {
+        Start-Process -FilePath 'msedge.exe' -ArgumentList $PortalUrl -ErrorAction Stop
+    } catch {
+        try { Start-Process -FilePath $PortalUrl -ErrorAction Stop; $msg[2] = '没有找到 Edge，已经用默认浏览器打开 ' + $PortalUrl + '，请看两件事：' }
+        catch { $msg[2] = '没能自动打开浏览器，请自己用 Edge 打开 ' + $PortalUrl + '，看两件事：' }
+    }
+    foreach ($m in $msg) { Write-Host $m -ForegroundColor Cyan }
+    if ($script:ReportPathUsed) { try { [System.IO.File]::AppendAllText($ReportPathUsed, ("`r`n" + ($msg -join "`r`n")), (New-Object System.Text.UTF8Encoding($false))) } catch { } }
 }
 
 # ---------------------------------------------------------------- 主流程
@@ -700,3 +730,4 @@ if (-not $FileOnly) {
 }
 Write-Host ''
 Write-Report
+Open-Portal
