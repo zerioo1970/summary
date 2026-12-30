@@ -6,6 +6,8 @@
 
 每一章有哪些小节、讲哪些常见问题，见 [详细目录](详细目录.md)。
 
+**PDF 版**：[OneDrive新手入门教程.pdf](pdf/OneDrive新手入门教程.pdf)（带封面、目录、书签和页码，共 292 页）。重新生成：`HOME=/projects/sandbox/.tools/home PYTHONPATH=/projects/sandbox/.tools/pylib node tools/pdf/build.mjs`。
+
 > 仓库里另有两套 OneDrive 教程：《OneDrive世纪互联版教程》（完整版，57 章）和《OneDrive世纪互联版新手教程》（15 章）。本书是另起的一套入门教程，章更短、更多，可以单独阅读。
 
 ## 版本基线
