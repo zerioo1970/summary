@@ -50,4 +50,4 @@
 
 ## 7. 每章写完
 
-`python3 tools/finish.py NN`：运行 check.py 和 mmcheck.mjs，更新 README 目录链接和进度，提交并推送。
+`python3 tools/finish.py NN`：运行 check.py 和 mmcheck.mjs，更新 README 目录链接和进度，提交并推送。改了章节的小节或常见问题后，再运行 `python3 tools/toc.py` 重写详细目录。第五部分的「做之前 / 做之后」对照图由 `tools/fig/mk_ba.py` 生成。
