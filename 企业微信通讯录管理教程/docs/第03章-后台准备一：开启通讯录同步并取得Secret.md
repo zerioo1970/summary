@@ -11,8 +11,9 @@
   - 第 2 章：corpid + Secret 只用来换 access_token；通讯录同步 Secret 管全公司、能写，自建应用 Secret 只能读可见范围。
 - 需要的环境：
   - Windows + VS 2026 + .NET 10 SDK；
-  - 一个企业微信企业，和这个企业的**管理员**账号（官方文档说只有管理员能看到「通讯录同步」，分级管理员没有操作权限）；
+  - 一个企业微信企业，和这个企业的**管理员**账号（官方文档说只有管理员能看到「通讯录同步」，分级管理员没有操作权限。分级管理员是只被授权管理部分部门或部分功能的管理员）；
   - 管理员的手机或电脑上装了企业微信客户端，查看 Secret 时要在客户端里确认。
+- 用哪个 Secret：本章的程序只用通讯录同步的 Secret 调 `gettoken`。自建应用的 Secret 在第 4A 章再取。
 - 本章预计用时：30 分钟（后台操作 10 分钟，验证程序 20 分钟）。
 
 本章的新概念有两个：**API 接口同步**、**只读和编辑权限**。
@@ -100,6 +101,8 @@ graph TB
 
 **和权限无关、两种设置都读不到的东西**：官方文档写明，从 2022 年 8 月 15 日起，用通讯录同步 Secret 调接口时，新的 IP（过去 90 天没用过通讯录同步的 IP）不再能调用读取详情的接口，包括读取成员（`user/get`）、获取部门成员和部门成员详情、获取部门列表、获取单个部门详情、导出成员、导出成员详情、导出部门。官方建议「通讯录同步」只用来把外部通讯录写入企业微信，要读姓名等信息用自建应用（来源：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)，内容已转述）。
 
+**「新 IP」和「历史 IP」怎么区分**：官方文档同时给了两种说法，意思一致。受影响的「新 IP」是过去 90 天通讯录同步没用过的 IP；不受影响的「历史 IP」，官方的具体定义是 2022 年 8 月 15 日以前已经配在通讯录同步「企业可信IP」里的 IP（当时没配可信 IP 的企业，系统把过去 90 天调用过的 IP 自动配了进去）。你现在新加的 IP 都算新 IP。官方还说针对历史 IP 的调整会另行通知，所以本书一律按新 IP 写（同一来源，内容已转述）。
+
 ### 哪些章节用哪种 Secret、要不要编辑权限
 
 按第 13–48 章代码里实际用的 Secret 整理。「通讯录同步」一列只对用通讯录同步 Secret 的接口有意义；用自建应用 Secret 的接口看的是应用的可见范围。自建应用怎样新建、Secret 怎样取得、可见范围怎样设，见 [第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)。
@@ -156,13 +159,14 @@ Secret 不对（模拟接口按官方错误码返回）：
 
 ```
 PS D:\wecom-study> dotnet new console -n Ch03Demo
+PS D:\wecom-study> cd Ch03Demo
 ```
 
-或者在 VS 2026 里按第 1 章 1.7 节的步骤建，项目名称 `Ch03Demo`。
+或者在 VS 2026 里按第 1 章 1.7 节的步骤建，项目名称 `Ch03Demo`。改好代码后在 `D:\wecom-study\Ch03Demo` 里运行 `dotnet run`，或者在 VS 里按 `Ctrl+F5`。
 
 ### 代码
 
-`Program.cs` 整个替换成下面的代码，把 `corpId`、`secret` 这两行换成你在后台复制的企业 ID 和 Secret：
+`Program.cs` 整个替换成下面的代码，把 `corpId`、`secret` 这两行换成你在后台复制的企业 ID 和 Secret（「通讯录同步」页面里的那个，不是某个应用的）。两个值都写在双引号里面，引号不要删：
 
 ```csharp
 // Ch03Demo\Program.cs（第 1 步：验证企业 ID 和通讯录同步 Secret 是不是对的）
@@ -234,7 +238,7 @@ string secret = "wrong";               // 模拟少复制了一位的 Secret
 {"errcode":40001,"errmsg":"invalid credential, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=40001"}
 ```
 
-40001 `invalid credential`：企业 ID 对，Secret 不对。⚠️ 真实服务器的 40001 需要真实的企业 ID 才能触发，未实测。
+40001 `invalid credential`：企业 ID 对，Secret 不对。⚠️ 真实服务器的 40001 需要真实的企业 ID 才能触发，未实测。如果你已经换成了自己的企业 ID，可以直接删掉真 Secret 的最后一位连真实服务器试。
 
 ### 改坏 2：Secret 忘了粘贴
 
@@ -379,7 +383,7 @@ PS D:\wecom-study\Ch03Demo> dotnet run
 
 ### 练习 1 参考答案
 
-思路：`Environment.GetEnvironmentVariable` 读环境变量，没有设置时返回 `null`。用 `string.IsNullOrEmpty` 同时挡住「没设置」和「设成了空」两种情况。
+思路：`Environment.GetEnvironmentVariable` 读环境变量，没有设置时返回 `null`，所以变量类型写成 `string?`（带 `?` 表示可以是 null，[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md)）。用 `string.IsNullOrEmpty` 同时挡住「没设置」和「设成了空」两种情况。
 
 ```csharp
 // Ch03Demo\Program.cs（练习 1 参考答案：Secret 从环境变量读，不写在代码里）

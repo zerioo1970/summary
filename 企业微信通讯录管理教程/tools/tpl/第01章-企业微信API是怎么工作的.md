@@ -16,6 +16,11 @@
 
 每章只讲一个功能点，每章的程序都能单独运行。
 
+## 怎么读这本书
+
+- 标 ⚠️ 的说明（未实机验证的操作、特殊情况、官方没写清楚的地方）第一遍可以跳过，先把每章的主线跑通，遇到问题再回来看。
+- 运行结果标「✅ 真实服务器」的，是连企业微信服务器实测的；标「模拟接口实测」的，是写书时用本地的模拟接口（按官方文档格式返回数据的小程序，见 README「怎样验证的」）跑出来的。你不需要自己搭模拟接口，对照输出看就行。
+
 ## 这一章解决什么问题
 
 调用任何一个企业微信接口，背后都是同一件事：**你的程序发一个请求，企业微信服务器回一段 JSON**。这一章不写业务代码，只把这一问一答看清楚：请求由哪几部分组成，回答由哪几部分组成，JSON 怎么读。后面 47 章的每个接口都是这个过程，只是地址和参数不同。
@@ -33,6 +38,8 @@
 | 一个企业微信企业，和这个企业的**管理员**账号 | 第 3 章开始要在管理后台开启通讯录同步、查看 Secret。没有的话，可以到企业微信官网免费注册一个测试企业 | 不用 |
 | 能上网的电脑 | 要连 `qyapi.weixin.qq.com` | 用 |
 
+- 全书的练习都放在 `D:\wecom-study` 文件夹里，先在 D 盘建好这个文件夹（放别的盘也行，后面的命令里把路径换掉）。
+- 这一章不需要真的 Secret。代码里的 `ww1234567890abcdef` 和 `通讯录同步的Secret` 都是占位的假值，Secret 是什么第 2 章讲；全书要用两个 Secret，见 README「先看这里：两个 Secret」。
 - 本章预计用时：40 分钟。
 
 本章的新概念有三个：**请求**、**响应**、**errcode**。
@@ -168,6 +175,8 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 
 不写代码，先用命令行工具 curl 发一个请求。Windows 10（1803 版以后）和 Windows 11 自带 `curl.exe`。
 
+打开 PowerShell（开始菜单里搜「PowerShell」），先输入 `cd D:\wecom-study` 进入练习文件夹。下面命令前面的 `PS D:\wecom-study>` 是 PowerShell 的提示符，表示当前在哪个目录，不用输入，从 `curl.exe` 开始输入。
+
 在 PowerShell 里**一定要写 `curl.exe`**，只写 `curl` 的话，Windows PowerShell 5.1 会把它当成自己的 `Invoke-WebRequest` 命令，输出格式完全不同。
 
 ```
@@ -256,7 +265,7 @@ PS D:\wecom-study> curl.exe -s -X POST -H "Content-Type: application/json" -d "@
 1. 菜单「文件」→「新建」→「项目」。
 2. 搜索「控制台应用」，选 C# 的那一个，点「下一步」。
 3. 项目名称填 `Ch01Demo`，位置选 `D:\wecom-study`，点「下一步」。
-4. 框架选「.NET 10.0」，「不使用顶级语句」**不要勾**，点「创建」。
+4. 框架选「.NET 10.0」，「不使用顶级语句」**不要勾**，点「创建」。不勾时生成的 `Program.cs` 没有 `class Program` 和 `Main`，直接从上往下写代码，这种写法叫顶级语句，[第 5 章 5.4 节](第05章-第一次调用：取得access_token.md)细讲。
 
 ⚠️ 以上 VS 界面操作未实机验证（沙箱里没有 VS）。也可以用命令行建项目，效果一样：
 
@@ -264,9 +273,11 @@ PS D:\wecom-study> curl.exe -s -X POST -H "Content-Type: application/json" -d "@
 PS D:\wecom-study> dotnet new console -n Ch01Demo
 ```
 
+命令会在 `D:\wecom-study` 下建一个 `Ch01Demo` 文件夹，`Program.cs` 就在里面。后面运行时要先 `cd Ch01Demo` 进入这个文件夹。
+
 ### 代码
 
-把 `Program.cs` 的内容整个替换成：
+把 `Program.cs` 的内容整个替换成下面的代码。企业 ID 和 Secret 保持假值不用改，这一章要看的就是假值换来的报错：
 
 ```csharp
 {{code/ch01/Step1-FirstRequest/Program.cs}}
@@ -366,6 +377,8 @@ Unhandled exception. System.Net.Http.HttpRequestException: Response status code 
    at Program.<Main>$(String[] args) in /tmp/wecomrun.OiwE/Program.cs:line 12
    at Program.<Main>(String[] args)
 ```
+
+堆栈里的 `/tmp/wecomrun.OiwE/Program.cs` 是写书时沙箱里的路径，在你的电脑上显示的是你自己的项目路径。
 
 接口不存在时，服务器回的是状态码 404，没有 JSON。`GetStringAsync` 遇到不是 2xx 的状态码会直接抛异常。
 

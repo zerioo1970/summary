@@ -7,7 +7,7 @@
 ## 开始之前
 
 - 第 32–38 章你学完了标签，最后一章（[第 38 章](第38章-给成员去掉标签.md)）是给成员去掉标签。从本章开始进入第五部分「批量处理」：先把人事给的文件读进来，再批量写进企业微信。
-- 本章不需要 access_token，也不需要模拟接口，只要一个 Excel 文件。
+- 本章不调企业微信接口，所以不用任何 Secret，也不需要 access_token 和模拟接口，只要一个 Excel 文件。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。电脑上**不需要装 Excel** 也能读（39.2）。
 - 本章预计用时：50 分钟。
 
@@ -70,7 +70,7 @@ graph TB
 
 ## 39.3 安装 ClosedXML
 
-ClosedXML 不在 .NET 自带的类库里，要从 NuGet（微软的 .NET 类库仓库，相当于 .NET 的「应用商店」）安装。本教程固定用 **0.105.1** 版。
+ClosedXML 不在 .NET 自带的类库里，要从 NuGet（微软的 .NET 类库仓库，相当于 .NET 的「应用商店」）安装。本教程固定用 **0.105.1** 版：本章表格里的结果都是用这个版本实测的，换别的版本，个别方法的名字和行为可能不同。安装要从 nuget.org 下载，电脑要能上网。
 
 ### 建项目
 
@@ -78,7 +78,7 @@ ClosedXML 不在 .NET 自带的类库里，要从 NuGet（微软的 .NET 类库�
 PS D:\wecom-study> dotnet new console -n Ch39Demo
 ```
 
-VS 2026 里的建法见第 13 章 13.5。⚠️ VS 界面操作未实机验证。
+VS 2026 里的建法见 [第 13 章 13.5 节](第13章-读取全部成员的账号.md#135-第-1-步先看看返回了什么)。⚠️ VS 界面操作未实机验证。建好后先 `cd Ch39Demo` 进入项目文件夹，下面的 `dotnet add package` 和 `dotnet run` 都在这里运行。
 
 ### 方法一：VS 里的「管理 NuGet 程序包」
 
@@ -103,7 +103,7 @@ info : Writing assets file to disk. Path: …/obj/project.assets.json
 log  : Restored …/Ch39Demo.csproj (in 912 ms).
 ```
 
-两种方法的效果一样：`Ch39Demo.csproj` 里多了一行 `PackageReference`。ClosedXML 依赖的 DocumentFormat.OpenXml 等几个包会自动一起装上，不用你管。
+两种方法的效果一样：`Ch39Demo.csproj` 里多了一行 `<PackageReference Include="ClosedXML" Version="0.105.1" />`，看到这一行就算装好了。ClosedXML 依赖的 DocumentFormat.OpenXml 等几个包会自动一起装上，不用你管。装好以后，代码第一行写 `using ClosedXML.Excel;` 才能用 `XLWorkbook` 这些类，本章的代码都已经写好了这一行。
 
 ### 让 VS 运行时找得到 员工.xlsx
 
@@ -114,7 +114,7 @@ log  : Restored …/Ch39Demo.csproj (in 912 ms).
 | 在项目文件夹里 `dotnet run` | 项目文件夹 `D:\wecom-study\Ch39Demo` |
 | VS 里按 `Ctrl+F5` | 输出文件夹 `D:\wecom-study\Ch39Demo\bin\Debug\net10.0`（⚠️ 未实机验证） |
 
-为了两种都能找到，把 `员工.xlsx` 放进项目文件夹，再让编译时把它复制到输出文件夹。VS 里的做法：在「解决方案资源管理器」里选中 `员工.xlsx`，「属性」窗口里「复制到输出目录」选「如果较新则复制」（⚠️ 未实机验证）。效果等于在 `.csproj` 里加下面第二个 `ItemGroup`。完整的 `Ch39Demo.csproj`：
+为了两种都能找到，把 `员工.xlsx` 放进项目文件夹（39.4 节准备这个文件），再让编译时把它复制到输出文件夹。VS 里的做法：在「解决方案资源管理器」里选中 `员工.xlsx`，「属性」窗口里「复制到输出目录」选「如果较新则复制」（⚠️ 未实机验证）。这一步要等文件放进项目文件夹以后才能选中它。效果等于在 `.csproj` 里加下面第二个 `ItemGroup`，也可以直接改 `.csproj`：VS 里双击项目名 `Ch39Demo` 打开它（⚠️ 未实机验证），或者用记事本打开 `D:\wecom-study\Ch39Demo\Ch39Demo.csproj`。第一个 `ItemGroup` 是装包时自动加的，你只需要补第二个。完整的 `Ch39Demo.csproj`：
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -142,7 +142,7 @@ log  : Restored …/Ch39Demo.csproj (in 912 ms).
 
 ## 39.4 准备示例文件 员工.xlsx
 
-在 Excel 里新建一个工作簿，在第一个工作表 `Sheet1` 里照下表输入，保存到项目文件夹，文件名 `员工.xlsx`。也可以直接用本教程 `code/ch39/员工.xlsx`。
+在 Excel 里新建一个工作簿，在第一个工作表 `Sheet1` 里照下表输入，保存到项目文件夹 `D:\wecom-study\Ch39Demo`（和 `Ch39Demo.csproj` 在同一个文件夹，不是 `bin` 里），文件名 `员工.xlsx`。也可以直接把本教程的 `code/ch39/员工.xlsx` 复制到这个文件夹。
 
 | 行 | A 员工ID | B 姓名 | C 手机号 | D 部门名称 |
 |---|---|---|---|---|
@@ -159,6 +159,10 @@ log  : Restored …/Ch39Demo.csproj (in 912 ms).
 - 手机号**直接敲数字**，这是大多数人的习惯，Excel 会把它存成**数字**。
 - 王五的手机号**先敲一个英文单引号 `'` 再敲数字**，Excel 会把它存成**文本**，单引号本身不会存进去。（先把这一格的「设置单元格格式」改成「文本」再输入，效果一样。）
 - 孙七的手机号空着。
+
+保存时注意：「另存为」对话框的「保存类型」选「Excel 工作簿(*.xlsx)」，不要选「Excel 97-2003 工作簿(*.xls)」或「CSV」，这两种 ClosedXML 读不了（39.1 节）；第 1 行的标题照表里的文字输入，练习 1 会逐字核对。保存后**关掉 Excel**，否则程序打不开这个文件（39.7 节）。⚠️ 以上 Excel 界面名称按常见版本写，未实机验证。
+
+李四的手机号和示例企业里的不同、周八是企业里还没有的人，这是给第 40 章准备的（李四换了手机号、周八是新员工），照表输入即可。
 
 这样一个文件里就有数字、文本、空三种手机号，39.6 节逐个看它们读出来是什么。「部门名称」为什么写成 `示例科技有限公司/销售部` 这样，第 40 章再讲，本章只当普通文字读。
 
@@ -380,6 +384,7 @@ catch (IOException ex)
 |---|---|
 | `catch (FileNotFoundException)` | 文件不存在。它是 `IOException` 的子类，**必须写在 `catch (IOException)` 前面**。顺序反了，C# 编译器会报错，因为后面那个 catch 永远到不了 |
 | `catch (IOException ex)` | 其他读写文件的错误，最常见的就是被占用 |
+| `try` 里的 `using var workbook` | `using var` 写在 `try` 的大括号里，离开这对大括号时就释放文件，不用等到程序结束 |
 | `ex.Message` | 原始消息照样打出来，万一是别的原因（比如没有权限），也有据可查 |
 
 网上常见的另一种办法是自己用 `new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)` 打开，再把流传给 `new XLWorkbook(流)`，据说 Excel 开着也能读。在沙箱里用 `FileShare.None` 模拟时这样做照样报同一个 `IOException`（实测）；在 Windows 上对真正的 Excel 有没有用，⚠️ 未实机验证。本教程的建议很简单：**关掉 Excel 再运行**，读到的一定是保存过的最新内容。
@@ -528,7 +533,9 @@ Unhandled exception. System.InvalidCastException: Specified cast is not valid.
 - 用 `员工.xlsx` 运行，只提示孙七手机号为空，格式不对的 0 行；
 - 用 `code/ch39/员工-手机号有错.xlsx`（改名成 `员工.xlsx`）运行，找出李四（10 位，数字单元格）和王五（中间有空格，文本单元格）两行；赵六的手机号前后有空格，`Trim()` 以后是对的，不报。
 
-提示：判断全是数字可以用 `mobile.All(char.IsAsciiDigit)`。
+提示：判断全是数字可以用 `mobile.All(char.IsAsciiDigit)`。`string` 可以当作一串 `char` 用 LINQ，`All` 检查每个字符是不是都满足条件。
+
+换文件做练习前，先把原来的 `员工.xlsx` 改名留一份（例如 `员工-原始.xlsx`），做完再改回来，第 40、41 章还要用它。在 VS 里运行时，「如果较新则复制」可能因为换上的文件修改时间较早而不覆盖 `bin\Debug\net10.0` 里的旧文件（⚠️ 未实测），所以练习时在项目文件夹里用 `dotnet run` 运行最稳。
 
 卡住了看文末参考答案。
 

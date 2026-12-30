@@ -2,7 +2,7 @@
 
 ## 这一章解决什么问题
 
-前两章你在管理后台拿到了 Secret，也配好了企业可信IP。这一章写第一个程序：在 VS 2026 里建一个控制台项目，调 `gettoken` 接口，用企业 ID 和 Secret 换回 access_token。后面每一章的程序开头都是这几行代码。
+第 3、4、4A 章你在管理后台拿到了两个 Secret，也配好了两处企业可信IP。这一章写第一个程序：在 VS 2026 里建一个控制台项目，调 `gettoken` 接口，用企业 ID 和 Secret 换回 access_token。后面每一章的程序开头都是这几行代码。
 
 ## 开始之前
 
@@ -13,7 +13,7 @@
   - 第 4A 章：建了一个自建应用，取得自建应用的 Secret，也给它配了可信 IP（[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)）。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：40 分钟。
-- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)的自建应用 Secret。
+- 关于 Secret：本章示例为了简单只用一个 Secret，就是通讯录同步的 Secret，换来的是通讯录同步的 token；在真实企业里读成员详情（`user/get`）要用[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)的自建应用 Secret。
 
 本章的新概念有两个：**access_token 的有效期**、**顶级语句**（top-level statements，不写 `class Program` 和 `Main`，直接写代码）。`HttpClient` 和 `JsonNode` 这一章只用不细讲，每行都有注释，第 6 章再讲清楚。
 
@@ -76,7 +76,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 | 参数 | 位置 | 必填 | 说明 |
 |---|---|---|---|
 | corpid | 网址 | 是 | 企业 ID，在管理后台「我的企业」页面最下方 |
-| corpsecret | 网址 | 是 | 应用的 Secret。本教程用「通讯录同步」的 Secret |
+| corpsecret | 网址 | 是 | 通讯录同步的 Secret 或某个自建应用的 Secret。本章用「通讯录同步」的 Secret |
 
 注意参数名是 `corpsecret`，不是 `secret`。
 
@@ -369,7 +369,7 @@ access_token 很像 SQL Server 的**登录会话**：
 
 ### 练习 1 参考答案
 
-思路：`expires_in` 是「从现在起还能用多少秒」，在发请求前记下当前时间，加上这个秒数就是过期时间。
+思路：`expires_in` 是「从现在起还能用多少秒」，在发请求前记下当前时间，加上这个秒数就是过期时间。`{requestTime:yyyy-MM-dd HH:mm:ss}` 是在字符串插值里带格式（第 2 章 2.7 节）。
 
 ```csharp
 {{code/ch05/Answer1-ExpireTime/Program.cs}}

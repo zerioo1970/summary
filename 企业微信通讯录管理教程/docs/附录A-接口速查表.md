@@ -98,6 +98,8 @@
 | `export/taguser` | POST | 提交「导出标签成员」任务，文件里是 `tagname`、`userlist`、`partylist` | 自建应用（和第 36 章一致；不在停用名单里） | `tagid`、`encoding_aeskey`、`block_size`（人数加部门数） | [第 48 章](第48章-导出标签成员.md) |
 | `export/get_result` | GET | 查导出结果；`status` 2 是完成，`data_list[].url` 2 小时内有效 | 和提交任务**同一个应用**的 token | `jobid` | [第 46 章](第46章-导出全部成员.md)；[第 47](第47章-导出全部部门.md)、[48](第48章-导出标签成员.md) 章 |
 
+**两个「查结果」接口的 status 不一样**：导入用的 `batch/getresult` 是 1 任务开始、2 进行中、**3 完成**；导出用的 `export/get_result` 是 0 未处理、1 处理中、**2 完成、3 失败**（[第 43 章](第43章-异步增量导入成员.md) 43.5、[第 46 章](第46章-导出全部成员.md) 46.5）。从导入的代码改成导出时，轮询的判断条件要跟着改。
+
 `data_list[].url` 指向的加密文件、`corp/get_join_qrcode` 返回的二维码图片，下载时都**不带** access_token，不是企业微信的接口调用，出错时不返回 errcode，只会抛 `HttpRequestException`（第 23、46 章）。
 
 ## A.9 第 24 章的 user/get_active_stat 已从现行官方文档移除

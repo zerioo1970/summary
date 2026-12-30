@@ -11,7 +11,7 @@
   - 第 6 章：用 `GetFromJsonAsync` 发 GET 请求，用 `JsonNode` 按字段名取值。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。
 - 本章预计用时：50 分钟。
-- 关于 Secret：本章示例为了简单只用一个 Secret；在真实企业里读成员详情（`user/get`）要用[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)的自建应用 Secret。
+- 关于 Secret：本章只调 `gettoken` 和 `user/getuserid`，用**通讯录同步的 Secret** 取 token 就行（和第 15 章一致，见 [第 3 章 3.4 节的对照表](第03章-后台准备一：开启通讯录同步并取得Secret.md)）。读成员详情的 `user/get` 才要换成[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)的自建应用 Secret，本章用不到。
 
 本章的新概念有三个：**请求体**（request body，POST 请求里网址以外的那部分数据）、**匿名对象序列化**、**扩展方法**（extension method，写在静态类里、看起来像是别的类自带的方法）。
 
@@ -157,7 +157,9 @@ POST /cgi-bin/user/getuserid?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 | `http.PostAsJsonAsync(地址, new { mobile = "13800000001" })` | 把匿名对象序列化成 `{"mobile":"13800000001"}`，作为请求体发 POST 请求 |
 | `var resp = await …` | 得到 `HttpResponseMessage`（HTTP 响应），里面有状态码和内容，还不是 JSON |
 | `await resp.Content.ReadFromJsonAsync<JsonNode>()` | 把响应内容读出来，解析成 `JsonNode`。和 `GetFromJsonAsync` 一样，按字段名取值不区分大小写（实测） |
-| `result!.ToJsonString()` | 先打印原始返回 |
+| `result!.ToJsonString()` | 先打印原始返回。`ReadFromJsonAsync` 返回的是 `JsonNode?`，所以要写 `!`（第 6 章 6.6 节） |
+
+这一步有两个 `await`，每个 `…Async` 方法前面都要有一个。`await` 是什么、为什么需要，见 [第 6 章 6.5 节](第06章-C＃发GET请求并读取JSON.md) 拆解后面的说明；去掉会怎样，见本章 7.6 节改坏 3。
 
 和 GET 的差别：`GetFromJsonAsync` 一步就拿到 `JsonNode`；POST 要两步，先 `PostAsJsonAsync` 拿到响应，再 `ReadFromJsonAsync` 读内容。还有一点：`GetFromJsonAsync` 遇到 HTTP 403、404 会抛异常，`PostAsJsonAsync` 不会。实测把地址里的 `cgi-bin/` 去掉再 POST，`resp.StatusCode` 是 403，接着 `ReadFromJsonAsync` 抛出 `System.Text.Json.JsonException: '<' is an invalid start of a value.`，因为返回的是 HTML 页面，第一个字符是 `<`。HTTP 状态码的检查放在第 9 章讲。
 
@@ -257,6 +259,8 @@ using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
 | 同步还是异步 | 同步，`GetResponse()` 等待时线程被占着 | 异步，`await` 等待时线程可以去做别的事 |
 | 第三方包 | 要装 Newtonsoft.Json | 不用，.NET 自带 |
 | 属性名 `Mobile` 首字母大写时 | Newtonsoft 默认原样输出 `"Mobile"` | Web 设置改成 `"mobile"`（见改坏 1） |
+
+旧写法里的 `using (var stream = …) { … }` 你很熟：块结束时自动 `Dispose()`。第 39 章会用到它的简写 `using var 变量 = …;`，不写大括号，变量在所在代码块结束时自动 `Dispose()`，那一章再讲。
 
 `HttpWebRequest` 在 .NET 10 里还能用，但微软文档已经标注不建议在新代码里使用，推荐 `HttpClient`。
 

@@ -84,6 +84,8 @@ https://qyapi.weixin.qq.com/cgi-bin    + gettoken?corpid=ID   = https://qyapi.we
 https://qyapi.weixin.qq.com/cgi-bin    + /gettoken?corpid=ID  = https://qyapi.weixin.qq.com/gettoken?corpid=ID
 ```
 
+**`$"…"` 是什么**：字符串插值（string interpolation），字符串前面加 `$`，`{}` 里写变量或表达式，运行时换成它的值，相当于 `string.Format("{0} + {1}", b, r)` 的简写。本教程拼网址（`$"gettoken?corpid={corpId}…"`）和打印结果都用它，参数直接写在要出现的位置，不用数 `{0}`、`{1}` 的顺序。`{b,-38}` 里逗号后面的 `-38` 表示占 38 个字符宽、左对齐，只是为了让输出排成整齐的列；冒号后面还可以写格式，例如第 12 章的 `{秒数:F1}` 表示保留 1 位小数，规则和 `string.Format` 一样。去掉开头的 `$`，`{b,-38}` 会被当成普通文字原样打印出来，不会换成值。
+
 只有第一行对，另外三行的 `cgi-bin` 都丢了：
 
 ![BaseAddress 拼接规则](images/ch06-01-BaseAddress拼接规则.png)
@@ -216,6 +218,10 @@ GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef&useri
 
 `(string)`、`(int)` 是 `JsonNode` 定义的**显式转换**（explicit conversion，写了括号才转换）。它在运行时检查 JSON 的类型：字符串只能转 `string`，数字只能转 `int`、`long` 等，类型不对就抛异常（改坏 2）。这和 `SqlDataReader` 的 `GetInt32()` 在列不是整数时报错是一样的道理。
 
+为什么一定要写 `(string)`、`(int)`：`user["name"]` 得到的是 JSON 节点（`JsonNode`），不是 C# 的 `string`，就像 `row["Name"]` 得到的是 `object`，要转一下才能赋给 `string` 变量。去掉 `(string)` 写成 `string name = user["name"]!;`，编译不通过，因为 `JsonNode` 不能自动（隐式）转成 `string`（⚠️ 这一条按编译规则写，未单独实测）。`(string)` 和 `(string?)` 遇到 null 节点时都得到 null，不抛异常，区别只是写给编译器和读代码的人看的「这里可能没有值」（6.6）；`(int)` 遇到 null 节点会抛异常（改坏 1）。
+
+**`await` 是什么**：`GetFromJsonAsync` 这类名字以 `Async` 结尾的方法不直接返回结果，先返回一个「将来会完成的任务」（`Task<JsonNode?>`）。`await` 等这个任务完成，再把里面的 `JsonNode?` 取出来赋给变量。为什么这里需要：`GetFromJsonAsync`、`PostAsJsonAsync` 只有异步版本，等网络回答时不占着线程（第 7 章 7.5 节的新旧写法对照表）。去掉 `await`，变量拿到的是 `Task` 而不是 `JsonNode`，后面取字段时编译报错；不接返回值的调用还能编译通过，但请求可能根本没发出去，两种情况的实测见 [第 7 章 7.6 节改坏 3](第07章-C＃发POST请求.md)。顶级语句里能直接写 `await`，原因见第 5 章 5.5 节的拆解。
+
 ## 6.6 `!` 和 `?` 是什么意思
 
 项目文件里 `Nullable` 是 `enable`（第 5 章），编译器会检查「这个值可能是 null 吗」。`user["name"]` 的类型是 `JsonNode?`，带 `?` 表示**可能是 null**：字段可能不存在，编译器不知道 JSON 里有什么。
@@ -227,7 +233,18 @@ GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef&useri
 | `user["xx"]?["yy"]` | `?.`、`?[]`：左边是 null 就不往下取，整个结果是 null | 左边为 null 时跳过，不抛异常 |
 | `a ?? "默认值"` | 左边是 null 就用右边的值 | 用在字段可能不存在的地方（练习 2） |
 
-为什么代码里到处是 `!`：取 `name`、`errcode` 这些一定存在的字段时，写 `!` 让编译器不再给出「可能为 null」的警告。去掉 `!` 程序照样能编译运行，只是多一堆警告。`!` 不会帮你检查，字段名写错了它也不会报错。
+为什么代码里到处是 `!`：取 `name`、`errcode` 这些一定存在的字段时，写 `!` 让编译器不再给出「可能为 null」的警告。去掉 `!` 程序照样能编译运行，只是多一堆警告（第 9 章 9.8 节改坏 1 能看到其中一条 CS8602）。`!` 不会帮你检查，字段名写错了它也不会报错。
+
+`tokenJson!["errcode"]!` 里有两个 `!`，各管一处：第一个说 `tokenJson` 本身不是 null（`GetFromJsonAsync` 返回的是 `JsonNode?`），第二个说取出来的 `errcode` 节点不是 null。
+
+**`?.` 和 `??` 什么时候需要、去掉会怎样**：
+
+| 写法 | 为什么需要 | 去掉会怎样 |
+|---|---|---|
+| `Console.ReadLine()?.Trim()` | `ReadLine()` 在输入结束时返回 null，`?.` 让整个表达式得到 null，不抛异常（第 20 章确认删除时用这个写法） | 写成 `Console.ReadLine().Trim()`，遇到 null 抛 `NullReferenceException` |
+| `(string?)user["english_name"] ?? "（无）"` | 字段可能不存在，`??` 把 null 换成默认值（练习 2） | 变量里是 null，打印出来是空的，看不出是「没有这个字段」 |
+
+两个也常连着用：`Console.ReadLine()?.Trim() ?? ""`（第 41 章），先防 null 出错，再把 null 换成空字符串。
 
 **本教程的约定**：
 

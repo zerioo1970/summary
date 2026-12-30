@@ -128,7 +128,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 
 ## 10.5 第 1 步：看看 token 过期后会怎样
 
-真实的 token 要等 2 小时才过期。模拟接口有一个开关 `MOCK_TOKEN_TTL`，可以把有效期改成 3 秒，用来演示过期。
+真实的 token 要等 2 小时才过期。模拟接口有一个开关 `MOCK_TOKEN_TTL`，可以把有效期改成 3 秒，用来演示过期。模拟接口是本书实测用的本地服务（README「怎样验证的」），`MOCK_…` 开关是启动它时设的环境变量，你的 C# 代码不用改；你连真实企业时没有这些开关，看本书给出的实测输出即可。第 11、12 章的 `MOCK_DELAY`、`MOCK_RATE_LIMIT` 等开关也是这样。
 
 ### 建项目
 
@@ -172,7 +172,7 @@ PS D:\wecom-study\Ch10Demo> dotnet run
 
 | 代码 / 现象 | 说明 |
 |---|---|
-| `tokenJson["expires_in"]` | 有效秒数。真实服务器正常是 7200 |
+| `tokenJson["expires_in"]` | 有效秒数。真实服务器正常是 7200。只是打印，所以直接放进插值，不用 `(int)` 转换（第 9 章 9.6 节） |
 | `await Task.Delay(TimeSpan.FromSeconds(5))` | 让程序等 5 秒，不占 CPU。用来模拟「程序跑了很久」 |
 | 第 2 次读取得到 42001 | 同一个 token，3 秒前能用，现在不能用了。程序在第 9 章的标准判断那里停下 |
 
@@ -222,7 +222,10 @@ GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0003_0123456789abcdef&useri
 
 | 代码 | 作用 |
 |---|---|
-| `async Task<string?> GetToken()` | 本地函数（local function，写在方法里面的函数），可以直接用外面的 `http`、`corpId`、`secret`。取失败时打印返回并返回 `null` |
+| `async Task<string?> GetToken()` | 本地函数（local function，写在方法里面的函数），可以直接用外面的 `http`、`corpId`、`secret`。取失败时打印返回并返回 `null`。写在文件末尾，前面照样能调用 |
+| `async`、`Task<string?>` | 函数里面用了 `await`，函数前面就要加 `async`；返回类型写成 `Task<string?>`，调用时 `await GetToken()` 取出里面的 `string?`。顶级语句不用自己写 `async`（第 5 章），自己写的函数要写。`await` 见第 6 章 6.5 节 |
+| `string? token` | 取失败时是 `null`，所以声明成 `string?`（第 6 章 6.6 节） |
+| `["zhangsan", "lisi", …]` | C# 12 的集合表达式（collection expression），给数组赋值时和 `{ "zhangsan", … }` 效果一样 |
 | `if (token == null) return;` | 取 token 失败就结束程序，不再重试（10.1「什么时候不该用重试」） |
 | `errcode == 42001 \|\| errcode == 40014` | 按数字判断，不按 `errmsg` 的文字判断（第 9 章） |
 | `token = await GetToken();` | **把新 token 存回 `token` 变量**，后面的人都用新的。漏了赋值见 10.7 改坏 1 |

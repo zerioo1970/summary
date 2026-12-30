@@ -28,6 +28,9 @@
 - 代码逻辑（成功返回、批量处理）用一个按官方文档格式返回数据的**模拟接口**实测，脚本在 `tools/mock_wecom.py`、`tools/run.sh`。
 - 真实服务器的报错用**假企业 ID、假 access_token** 实测，正文标「✅ 真实服务器」。
 - 需要真实企业才能看到的成功输出、后台界面操作，标「⚠️ 未实机验证」。
+- 正文里的 `SHOWMOCK=1`、`MOCK_DELAY=…` 这类写法，是作者启动模拟接口时用的测试开关（例如让模拟接口打印收到的请求、故意变慢）。你的程序不用改，也不用设置它们；连真实企业时对照书里的实测输出看就行。
+- 标 ⚠ 的说明（未实测、特殊情况、官方没写清的地方）第一遍可以跳过，先把每章主线跑通。
+- 每章的完整项目和练习用的 Excel 文件在 GitHub 的 [code 文件夹](https://github.com/zerioo1970/summary/tree/docs/wecom-contacts-tutorial/%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1%E9%80%9A%E8%AE%AF%E5%BD%95%E7%AE%A1%E7%90%86%E6%95%99%E7%A8%8B/code)。下载的 ZIP 只含正文和配图，不含 code。
 
 ## 先看这里：两个 Secret
 
@@ -145,7 +148,7 @@
 企业微信通讯录管理教程/
 ├── README.md              # 本文件
 ├── docs/
-│   ├── chNN-<英文slug>.md  # 每章一个文件
+│   ├── 第NN章-<标题>.md    # 每章一个文件，附录为 附录X-<标题>.md
 │   └── images/            # 配图
 ├── code/
 │   └── chNN/              # 每章的完整项目：StepN-…（正文步骤）、AnswerN-…（练习答案）

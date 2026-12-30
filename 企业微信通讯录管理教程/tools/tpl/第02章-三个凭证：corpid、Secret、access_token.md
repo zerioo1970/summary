@@ -9,6 +9,7 @@
 - 前面你已经会了：
   - 第 1 章：一次调用就是一问一答；请求由方法、地址、查询字符串、请求体组成；回答先看 `errcode`。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。这一章的程序用假企业 ID 也能运行，还不需要企业微信管理员账号，第 3 章开始需要。
+- 用哪个 Secret：本章的程序调 `gettoken` 和 `department/simplelist`，用的是通讯录同步的 Secret（代码里的变量 `secret`）。现在还没有真的 Secret，保持代码里的假值运行即可，第 3 章拿到以后再换。
 - 本章预计用时：40 分钟。
 
 本章的新概念有三个：**corpid**、**Secret**、**access_token**。
@@ -134,7 +135,10 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 
 ```
 PS D:\wecom-study> dotnet new console -n Ch02Demo
+PS D:\wecom-study> cd Ch02Demo
 ```
+
+改好 `Program.cs` 后，在 `D:\wecom-study\Ch02Demo` 里运行 `dotnet run`，或者在 VS 里按 `Ctrl+F5`（第 1 章 1.7 节）。
 
 ### 代码
 
@@ -144,7 +148,7 @@ PS D:\wecom-study> dotnet new console -n Ch02Demo
 {{code/ch02/Step1-GetToken/Program.cs}}
 ```
 
-这一章开始用 `GetFromJsonAsync<JsonNode>` 直接把回答解析成 JSON，再用 `tokenJson["access_token"]` 按字段名取值。它的用法第 6 章细讲，现在你只要知道：`(string)` 和 `(int)` 把 JSON 里的值转成 C# 的字符串和整数。
+这一章开始用 `GetFromJsonAsync<JsonNode>` 直接把回答解析成 JSON，再用 `tokenJson["access_token"]` 按字段名取值。它的用法第 6 章细讲，现在你只要知道：`(string)` 和 `(int)` 把 JSON 里的值转成 C# 的字符串和整数。代码里跟在变量或 `]` 后面的 `!` 是告诉编译器「这里不会是 null，别给警告」，运行时什么也不做（[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md)细讲）。`if` 里的 `return;` 在顶级语句里就是结束整个程序。
 
 ### 运行结果
 
@@ -172,6 +176,8 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 | `if ((int)tokenJson!["errcode"]! != 0)` | 先看 errcode（第 1 章 1.4 节）。不是 0 就打印整个返回，结束程序 |
 | `(string)tokenJson["access_token"]!` | 取出 access_token |
 | `(int)tokenJson["expires_in"]!` | 取出有效秒数。不要在程序里写死 7200，以返回值为准 |
+
+最后一行的 `{DateTime.Now.AddSeconds(expiresIn):HH:mm:ss}` 是在字符串插值里带格式，冒号后面是格式串，效果等于 `.ToString("HH:mm:ss")`。
 
 ## 2.8 第 2 步：用 access_token 调一个业务接口
 
@@ -364,7 +370,7 @@ corpid 和 Secret 只用来换 access_token，业务接口一律带 access_token
 
 ### 练习 1 参考答案
 
-思路：写一个小函数 `Mask`，用范围写法 `s[..4]` 取开头 4 个字符，后面拼上 `****` 和长度。顶级语句的程序里，本地函数写在文件最后。
+思路：写一个小函数 `Mask`，用范围写法 `s[..4]` 取开头 4 个字符，后面拼上 `****` 和长度。顶级语句的程序里，本地函数写在文件最后。`=>` 后面的表达式就是函数的返回值，等于写 `{ return …; }`。
 
 ```csharp
 {{code/ch02/Answer1-MaskToken/Program.cs}}

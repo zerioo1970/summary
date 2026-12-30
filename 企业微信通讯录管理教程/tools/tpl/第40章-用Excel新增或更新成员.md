@@ -12,16 +12,17 @@
 
 | 章 | 用到什么 | 用哪个 Secret |
 |---|---|---|
-| 第 13 章 | `user/list_id`：全部账号，以及每个人现在在哪些部门 | 通讯录同步 |
-| 第 17 章 | `user/create`：新增成员；部门 ID 写错会自动建部门 | 通讯录同步 |
-| 第 18 章 | `user/update`：只改传了的字段；部门整体替换；已激活成员的手机号改不了 | 通讯录同步 |
-| 第 25、26 章 | `department/simplelist` 取部门 ID 和上级，`department/get` 读部门名称 | 通讯录同步 / 自建应用 |
-| 第 28 章 | 练习 1：部门的完整路径，如「华东区/销售部」 | |
-| 第 29 章 | `department/create`：新增部门 | 通讯录同步 |
-| 第 39 章 | ClosedXML 读 Excel，一律用 `GetString()` | |
+| [第 13 章](第13章-读取全部成员的账号.md) | `user/list_id`：全部账号，以及每个人现在在哪些部门 | 通讯录同步 |
+| [第 17 章](第17章-新增成员.md) | `user/create`：新增成员；部门 ID 写错会自动建部门 | 通讯录同步 |
+| [第 18 章](第18章-修改成员.md) | `user/update`：只改传了的字段；部门整体替换；已激活成员的手机号改不了 | 通讯录同步 |
+| [第 25](第25章-读取全部部门ID.md)、[26 章](第26章-读取一个部门的详细信息.md) | `department/simplelist` 取部门 ID 和上级（通讯录同步），`department/get` 读部门名称（自建应用） | 通讯录同步 / 自建应用 |
+| [第 28 章](第28章-输出组织架构树.md) | 练习 1：部门的完整路径，如「华东区/销售部」 | |
+| [第 29 章](第29章-新增部门.md) | `department/create`：新增部门 | 通讯录同步 |
+| [第 39 章](第39章-用C＃读取Excel.md) | ClosedXML 读 Excel，一律用 `GetString()` | |
 
-- 两个 Secret 各换一个 access_token，和第 27 章一样：读部门名称用自建应用的；取 ID、所有写入用通讯录同步的（官方文档 [通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 写明，通讯录同步 Secret 在新 IP 上只能读 ID，写入接口不受影响，内容已转述）。
-- 需要的环境：Windows + VS 2026 + .NET 10 SDK，项目里装好 ClosedXML 0.105.1（第 39 章 39.3）。
+- 两个 Secret 各换一个 access_token，和[第 27 章](第27章-组合：取出全部员工的账号、姓名、部门名称、手机号.md)一样：读部门名称用自建应用的（代码里叫 `appToken`）；取 ID、所有写入用通讯录同步的（代码里叫 `syncToken`）。官方文档 [通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 写明，通讯录同步 Secret 在新 IP 上只能读 ID，写入接口不受影响（内容已转述）。一个程序取两个 token 的写法见 [第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)。
+- 需要的环境：Windows + VS 2026 + .NET 10 SDK，项目里装好 ClosedXML 0.105.1（[第 39 章 39.3 节](第39章-用C＃读取Excel.md#393-安装-closedxml)）。
+- 需要一份 `员工.xlsx`：第 39 章已经建过（[39.4 节](第39章-用C＃读取Excel.md#394-准备示例文件-员工xlsx)），本章 40.6 节说明放在哪里。
 - 本章预计用时：90 分钟。
 
 本章的新概念有两个：**按完整路径找部门**，**Upsert**（update + insert，有就改、没有就加）。
@@ -53,7 +54,7 @@
 
 ## 40.2 原理一：为什么部门要写完整路径
 
-企业微信的接口只认部门 ID，人事的表格只写部门名称。最直接的想法是建一个「名称 → ID」字典，可是示例企业里部门 2 和部门 4 都叫「销售部」（一个在公司下面，一个在华东区下面），第 28 章 28.5 改坏 3 已经看到，按名称建字典会报键重复。部门名称只在**同一个上级下面**不能重复（官方文档 [创建部门](https://developer.work.weixin.qq.com/document/path/90205)：同一个层级的部门名称不能重复，内容已转述），全公司范围内可以重名。
+企业微信的接口只认部门 ID，人事的表格只写部门名称。最直接的想法是建一个「名称 → ID」字典，可是示例企业里部门 2 和部门 4 都叫「销售部」（一个在公司下面，一个在华东区下面），[第 28 章 28.5 节](第28章-输出组织架构树.md#285-改坏一处试试)改坏 3 已经看到，按名称建字典会报键重复。部门名称只在**同一个上级下面**不能重复（官方文档 [创建部门](https://developer.work.weixin.qq.com/document/path/90205)：同一个层级的部门名称不能重复，内容已转述），全公司范围内可以重名。
 
 所以表格里的部门名称写成**从一级部门开始的完整路径**，用 `/` 分隔，和第 28 章练习 1 的输出一样：
 
@@ -87,9 +88,9 @@
 
 每建一个，就把它的路径放进字典。后面的行再写 `华南区/销售部`，直接查到，不会重复建。
 
-为什么不让 `user/create` 自己建？第 17 章 17.6 改坏 3 讲过：`user/create` 里写了不存在的部门 ID，企业微信会把新部门建在「其他（待设置部门）」下面，名字也不是你要的。本章传给 `user/create`、`user/update` 的部门 ID，**全都来自 `department/simplelist` 或刚刚 `department/create` 返回的 ID**，不会出现不存在的 ID。
+为什么不让 `user/create` 自己建？[第 17 章 17.6 节](第17章-新增成员.md#176-改坏一处试试)改坏 3 讲过：`user/create` 里写了不存在的部门 ID，企业微信会把新部门建在「其他（待设置部门）」下面，名字也不是你要的。本章传给 `user/create`、`user/update` 的部门 ID，**全都来自 `department/simplelist` 或刚刚 `department/create` 返回的 ID**，不会出现不存在的 ID。
 
-官方文档建议「创建的部门和对应部门成员是串行化处理」（[创建部门](https://developer.work.weixin.qq.com/document/path/90205)，内容已转述），也就是先等部门建好，再往里加人。本章的程序一行一行 `await`，天然是串行的。
+官方文档建议「创建的部门和对应部门成员是串行化处理」（[创建部门](https://developer.work.weixin.qq.com/document/path/90205)，内容已转述），也就是先等部门建好，再往里加人。本章的程序一行一行 `await`（等上一个请求返回才发下一个，[第 6 章 6.5 节](第06章-C＃发GET请求并读取JSON.md#65-第-2-步读取张三的信息)拆解后面的说明），天然是串行的。
 
 ## 40.3 原理二：账号有没有，怎么知道
 
@@ -103,11 +104,11 @@
 | 部门变没变 | 现在的集合和表格要的集合比较（`HashSet.SetEquals`） |
 | 表格里没有的人有几个 | 字典里的账号减去表格里出现过的账号（第 41 章就从这里开始） |
 
-**账号不区分大小写**（第 17 章：已有 `lisi` 时 `LiSi` 也算重复）。表格里写成 `ZhaoLiu`，企业微信里是 `zhaoliu`，应该算同一个人，所以字典和「出现过的账号」集合都用 `StringComparer.OrdinalIgnoreCase`。40.7 改坏 1 看不这样做的后果。
+**账号不区分大小写**（第 17 章：已有 `lisi` 时 `LiSi` 也算重复）。表格里写成 `ZhaoLiu`，企业微信里是 `zhaoliu`，应该算同一个人，所以字典和「出现过的账号」集合都用 `StringComparer.OrdinalIgnoreCase`（按字符逐个比较、忽略大小写的比较器，建 `Dictionary`、`HashSet` 时传进去，查找键时就不分大小写）。40.7 改坏 1 看不这样做的后果。
 
 ### 部门没变就不传 department
 
-第 18 章 18.5 讲过：`department` 是整体替换，而且只传 `department`、不传 `is_leader_in_dept` 时，负责人标记会被清成 0（模拟接口实测）。表格里没有「是不是负责人」这一列，每次都传 `department` 的话，王五每同步一次就丢一次华东区负责人的身份。
+[第 18 章 18.5 节](第18章-修改成员.md#185-第-2-步部门是整体替换)讲过：`department` 是整体替换，而且只传 `department`、不传 `is_leader_in_dept`（成员在每个部门是不是负责人，1 是、0 不是，和 `department` 按位置对应，[第 14 章 14.4 节](第14章-读取一个成员的详细信息.md#144-原理几个数组按位置对应)）时，负责人标记会被清成 0（模拟接口实测）。表格里没有「是不是负责人」这一列，每次都传 `department` 的话，王五每同步一次就丢一次华东区负责人的身份。
 
 所以：**表格里的部门和现在一样，请求体里就不放 `department`**。只有部门真的变了才放。手机号也一样，表格里空着就不放 `mobile`（第 18 章练习 2 的「有值才传」），请求体用 `JsonObject` 组装。
 
@@ -154,14 +155,22 @@ PS D:\wecom-study> cd Ch40Demo
 PS D:\wecom-study\Ch40Demo> dotnet add package ClosedXML --version 0.105.1
 ```
 
-第 1 步还用不到 ClosedXML，第 2 步才用，先装上。⚠️ VS 界面操作未实机验证，步骤见第 39 章 39.3。
+第 1 步还用不到 ClosedXML，第 2 步才用，先装上。⚠️ VS 界面操作未实机验证，步骤见 [第 39 章 39.3 节](第39章-用C＃读取Excel.md#393-安装-closedxml)。
 
 ### 代码
+
+开头取两个 token，后面分 5 段：① `simplelist` 取每个部门的 ID 和上级；② `department/get` 逐个读名称；③ 本地函数 `FullPath` 往上找，拼出完整路径；④ 建「完整路径 → ID」字典并打印；⑤ 找出二级以下部门的名称（40.2 说的「分不清」要用）。
 
 `Program.cs` 整个替换成：
 
 ```csharp
 {{code/ch40/Step1-DeptPaths/Program.cs}}
+```
+
+运行前把 `corpId`、`syncSecret`、`appSecret` 换成你自己的（[第 3 章](第03章-后台准备一：开启通讯录同步并取得Secret.md)、[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)），然后在项目文件夹里运行：
+
+```
+PS D:\wecom-study\Ch40Demo> dotnet run
 ```
 
 ### 运行结果（模拟接口实测）
@@ -188,15 +197,16 @@ PS D:\wecom-study\Ch40Demo> dotnet add package ClosedXML --version 0.105.1
 | `parentOf` | 「部门 ID → 上级 ID」字典，往上找路径用 |
 | 读名称失败就 `return` | 第 27 章遇到读不到的部门会显示「部门4」接着走。这里不行：少一个部门的名称，它和它下面所有部门的路径都拼不出来，表格里写这些路径的行都会被当成「部门不存在」去新建，造成重复部门。所以宁可停下 |
 | `rootId` | `parentid` 是 0 的部门就是根部门。用通讯录同步的 Secret 取 `simplelist`，一定能取到根部门 |
-| `FullPath(id)` | 第 28 章练习 1 的写法：上级是根部门时，路径就是自己的名字；否则是「上级的路径/自己的名字」 |
-| `pathToId[rootName + "/" + …]` | 每个部门存两个键：不带公司名的和带公司名的。表格里两种写法都能查到 |
+| `FullPath(id)` | 第 28 章练习 1 的写法：上级是根部门时，路径就是自己的名字；否则是「上级的路径/自己的名字」。它是一个调用自己的本地函数（写在顶级语句里的小函数，[第 28 章 28.3 节](第28章-输出组织架构树.md#283-第-1-步输出部门树)拆解），`=>` 后面的表达式就是返回值 |
+| `pathToId[rootName + "/" + …]` | 每个部门存两个键：不带公司名的和带公司名的。表格里两种写法都能查到。`new Dictionary<string, int> { [rootName] = rootId }` 是建字典时顺便放进第一项 |
+| `foreach (var (path, id) in …)` | 把字典的每一项拆成键 `path` 和值 `id` 两个变量，和[第 18 章 18.6 节](第18章-修改成员.md#186-第-3-步已激活成员的手机号改不了)拆字典的写法一样 |
 | `deepNames` | 二级以下部门的名称。表格里只写一个名字、而这个名字在 `deepNames` 里，就是 40.2 说的「分不清」 |
 
 ## 40.6 第 2 步：完整程序
 
 ### 示例文件
 
-用第 39 章的 `员工.xlsx`（本教程的 `code/ch40/员工.xlsx` 是同一份）：
+用第 39 章的 `员工.xlsx`（本教程的 `code/ch40/员工.xlsx` 是同一份）。两份都没有的话，照 [第 39 章 39.4 节](第39章-用C＃读取Excel.md#394-准备示例文件-员工xlsx) 在 Excel 里新建：第 1 行是标题 `员工ID、姓名、手机号、部门名称`，下面照这张表输入：
 
 | 行 | 员工ID | 姓名 | 手机号 | 部门名称 |
 |---|---|---|---|---|
@@ -209,7 +219,7 @@ PS D:\wecom-study\Ch40Demo> dotnet add package ClosedXML --version 0.105.1
 
 和企业微信里现在的数据比：张三现在在部门 1、2，表里只写了部门 2；李四换了手机号；赵六现在在部门 3、4，表里只写了部门 4；周八是新员工。
 
-把 `员工.xlsx` 放进项目文件夹，`.csproj` 里加上「复制到输出目录」（第 39 章 39.3），完整的 `Ch40Demo.csproj`：
+把 `员工.xlsx` 放进项目文件夹 `D:\wecom-study\Ch40Demo`（和 `Program.cs` 放在一起），`.csproj` 里加上「复制到输出目录」，这样 `dotnet run` 和 VS 里按 `Ctrl+F5` 都找得到它（原因见 [第 39 章 39.3 节](第39章-用C＃读取Excel.md#让-vs-运行时找得到-员工xlsx)「让 VS 运行时找得到 员工.xlsx」）。完整的 `Ch40Demo.csproj`：
 
 ```xml
 {{code/ch40/Step2-Upsert/Ch40Demo.csproj}}
@@ -217,13 +227,28 @@ PS D:\wecom-study\Ch40Demo> dotnet add package ClosedXML --version 0.105.1
 
 ### 代码
 
-`Program.cs` 整个替换成下面的代码。程序比较长，第 ① 段就是第 1 步，后面每一段的编号和 40.4 流程图的方框对应：
+`Program.cs` 整个替换成下面的代码。程序比较长（170 多行），先看各段做什么、对应 40.4 流程图的哪个方框，读代码时按注释里的 ①–⑧ 找：
+
+| 段 | 做什么 | 40.4 流程图 |
+|---|---|---|
+| ① 之前 | 两个 Secret 各换一个 token | 第 1 个方框 |
+| ① | 读部门，建「完整路径 → ID」字典，和第 1 步相同 | 第 2 个方框 |
+| ② | `user/list_id`，建「账号 → 部门集合」字典 `currentDepts` | 第 3 个方框 |
+| ③ | 打开 `员工.xlsx`，核对标题行 | 第 4 个方框 |
+| ④ | 逐行循环：取四列，检查必填和员工ID 重复 | 「还有下一行？」和「必填、重复、重名检查」 |
+| ⑤ | 只写一个名字、又和二级以下部门重名时跳过 | 同上，重名检查 |
+| ⑥ | 调文件末尾的 `ResolveDept`，把路径换成部门 ID，缺的部门一级一级建 | 「路径换成部门 ID」 |
+| ⑦ | 组装请求体，调 `user/update` 或 `user/create`，输出这一行的结果 | 「账号存在？」到「输出这一行的结果」 |
+| ⑧ | 汇总 | 最后一个方框 |
+| 文件末尾 | 本地函数 `ResolveDept`，40.2「一级一级建」的表格就是它的执行过程 | |
 
 ```csharp
 {{code/ch40/Step2-Upsert/Program.cs}}
 ```
 
 ### 运行
+
+和第 1 步一样，先把 `corpId` 和两个 Secret 换成你自己的，再运行：
 
 ```
 PS D:\wecom-study\Ch40Demo> dotnet run
@@ -267,12 +292,17 @@ POST user/create {"userid":"zhouba","name":"\u5468\u516B","mobile":"13900000006"
 | 代码 | 作用 |
 |---|---|
 | `currentDepts` | 第 ② 段：`user/list_id` 的每条「人-部门」记录，按账号归到一个 `HashSet<int>` 里。张三是 `{1, 2}` |
+| `((string?)page["next_cursor"] ?? "") != ""` | 第 ② 段：`next_cursor` 不为空表示还有记录没取到（[第 13 章 13.3 节](第13章-读取全部成员的账号.md#133-接口的原始格式)）。`(string?)` 和 `??` 把「没有这个字段」也当成空字符串，写法见 [第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md#66--和--是什么意思) |
+| `using var workbook = …` | 第 ③ 段：程序结束时自动关闭文件（[第 39 章 39.5 节](第39章-用C＃读取Excel.md#395-第-1-步逐行读出四列)拆解） |
 | `StringComparer.OrdinalIgnoreCase` | 字典和 `seen` 判断账号时不区分大小写（40.3） |
 | `header.SequenceEqual(expected)` | 第 ③ 段：标题行不对就停，防止列的顺序被人改过（第 39 章练习 1） |
 | `seen.Add(userId)` | `HashSet.Add` 加进去返回 `true`，已经有了返回 `false`。同一个员工ID 第二次出现就跳过 |
 | `deptPath.Contains('/')`、`deepNames.Contains(deptPath)` | 第 ⑤ 段：只写一个名字而且和二级以下部门重名，跳过（40.2） |
-| `var (deptId, deptError) = await ResolveDept(deptPath);` | 第 ⑥ 段：本地函数返回一个元组，解构成两个变量。`deptId` 是 0 表示新建部门失败 |
-| `nowDepts!.SetEquals(new[] { deptId })` | 现在的部门集合和 `{deptId}` 元素完全相同才算没变，和顺序无关 |
+| `k.Split('/')[^1]` | 第 ⑤ 段：路径按 `/` 拆开后取最后一段，也就是部门自己的名字。`^1` 是「倒数第 1 个」（[第 21 章 21.6 节](第21章-批量删除成员.md#216-第-3-步删除全部测试账号)拆解） |
+| `var (deptId, deptError) = await ResolveDept(deptPath);` | 第 ⑥ 段：本地函数返回一个元组（[第 15 章 15.5 节](第15章-用手机号查账号.md#155-第-2-步给人事系统的员工逐个对上账号)讲过命名元组），解构成两个变量。`deptId` 是 0 表示新建部门失败。函数里有 `await`，所以声明成 `async Task<(int Id, string Error)>`，调用时也要 `await`（[第 29 章](第29章-新增部门.md)练习 1 参考答案） |
+| `currentDepts.TryGetValue(userId, out var nowDepts)` | 第 ⑦ 段：查到返回 `true`，同时把部门集合放进 `nowDepts`；查不到返回 `false`，`nowDepts` 是 null |
+| `nowDepts!.SetEquals(new[] { deptId })` | 现在的部门集合和 `{deptId}` 元素完全相同才算没变，和顺序无关。`!` 告诉编译器这里不是 null（[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md#66--和--是什么意思)）：`!exists ||` 在账号不存在时已经得出结果，右边不会执行，所以走到右边时 `nowDepts` 一定有值 |
+| `await (await http.PostAsJsonAsync(…)).Content.ReadFromJsonAsync<JsonNode>()` | 里面的 `await` 等 POST 返回响应，外面的 `await` 等把响应读成 JSON。就是 [第 7 章 7.4 节](第07章-C＃发POST请求.md#74-第-1-步用手机号查账号) 的两行 `await` 写成了一行 |
 | `new JsonObject { … }`、`body["mobile"] = mobile` | 第 ⑦ 段：有值才放字段（第 8 章） |
 | `body["to_invite"] = false` | 新增时不发邀请（第 17 章），测试时不会给真实手机号发短信 |
 | `((string)r["errmsg"]!).Split(',')[0]` | `errmsg` 后面带着 `hint`、`from ip`、链接，很长。取第一个逗号前面的部分，比如 `mobile existed` |
@@ -282,14 +312,14 @@ POST user/create {"userid":"zhouba","name":"\u5468\u516B","mobile":"13900000006"
 
 ### 已激活成员的手机号
 
-汇总里那句提示是有原因的。在程序最后临时加几行，用自建应用的 token 调 `user/get` 读张三（已激活）和王五，看看实际数据（模拟接口实测，用的是 40.6 的 `员工.xlsx`）：
+汇总里那句提示是有原因的。在程序最后临时加几行，用自建应用的 token 调 `user/get` 读张三（已激活）和王五，看看实际数据（模拟接口实测，用的是 40.6 的 `员工.xlsx`）。这几行没有收进 `code/`，写法就是 [第 14 章 14.6 节](第14章-读取一个成员的详细信息.md#146-第-2-步按字段名取出常用字段)：用 `appToken` 调 `user/get?userid=zhangsan`，打印 `status`、`mobile`、`department`、`is_leader_in_dept` 四个字段：
 
 ```
 核对 zhangsan：status=1 mobile=13800000001 department=[2] is_leader_in_dept=[0]
 核对 wangwu：status=1 mobile=13800000003 department=[3] is_leader_in_dept=[1]
 ```
 
-换成后面 40.8 的 `员工-手机号重复.xlsx`（表里把张三的手机号改成了 13900000001），程序输出 `已修改`，读出来张三的手机号**还是 13800000001**。这就是第 18 章 18.6 讲的：已激活成员的手机号要本人在企业微信里改，接口忽略这个参数，也不报错。
+换成后面 40.8 的 `员工-手机号重复.xlsx`（表里把张三的手机号改成了 13900000001），程序输出 `已修改`，读出来张三的手机号**还是 13800000001**。这就是 [第 18 章 18.6 节](第18章-修改成员.md#186-第-3-步已激活成员的手机号改不了) 讲的：已激活成员的手机号要本人在企业微信里改，接口忽略这个参数，也不报错。
 
 本章的程序不知道谁已激活（那要逐个调 `user/get`，40.3 说了不这样做），所以只在汇总里提示一句。要核对，对「修改」的人用第 14 章的程序读一次。
 
@@ -299,7 +329,7 @@ POST user/create {"userid":"zhouba","name":"\u5468\u516B","mobile":"13900000006"
 
 ### 改坏 1：判断账号时区分大小写
 
-把第 ② 段的 `new Dictionary<string, HashSet<int>>(StringComparer.OrdinalIgnoreCase)` 改成 `new Dictionary<string, HashSet<int>>()`。用第 41 章的 `员工-在职.xlsx`（里面赵六的账号写成了 `ZhaoLiu`）运行，前后对比（模拟接口实测）：
+把第 ② 段的 `new Dictionary<string, HashSet<int>>(StringComparer.OrdinalIgnoreCase)` 改成 `new Dictionary<string, HashSet<int>>()`。用第 41 章的 `员工-在职.xlsx`（只有王五、`ZhaoLiu`、周八三行，赵六的账号写成了大小写混合的 `ZhaoLiu`，内容见 [第 41 章 41.2 节](第41章-以表格为准：表格里没有的人自动禁用.md#412-原理集合差)）复制到项目文件夹、改名为 `员工.xlsx` 后运行，前后对比（模拟接口实测）：
 
 | 写法 | 第 3 行的结果 |
 |---|---|
@@ -339,7 +369,9 @@ POST user/create {"userid":"zhouba","name":"\u5468\u516B","mobile":"13900000006"
 
 ## 40.8 多种表格实测
 
-本教程 `code/ch40/` 下准备了几份表格，每份测一种情况。运行时把它复制成 `员工.xlsx`。全部是模拟接口实测，每次模拟接口都从初始数据开始。
+本教程 `code/ch40/` 下准备了几份表格，每份测一种情况。运行时把它复制到项目文件夹 `D:\wecom-study\Ch40Demo`、改名为 `员工.xlsx`（覆盖原来那份），再 `dotnet run`；编译时会自动复制到输出文件夹。手上没有这些文件，就照每一节的表格在 Excel 里新建，第 1 行写标题 `员工ID、姓名、手机号、部门名称`。
+
+全部是模拟接口实测，每次模拟接口都从初始数据开始。在真实企业里，上一次运行做的修改会留下来（比如周八已经新增过），再运行时结果会和下面不同。
 
 ### 重名：员工-重名.xlsx
 
@@ -431,6 +463,8 @@ POST user/create {"userid":"zhouba","name":"\u5468\u516B","mobile":"13900000006"
 | 6 | zhouba | 周八 | 13900000006 | | 没有部门 |
 | 8–27 | | | | | 只设了黄色底色，没有内容 |
 
+自己建这份文件时，第 3 行整行不填；第 8–27 行选中后设一个填充颜色，不输入内容。
+
 ```
 第 2 行 lisi 李四：已修改，部门不变
 第 4 行  某某：跳过，员工ID、姓名、部门名称都要填
@@ -441,7 +475,7 @@ POST user/create {"userid":"zhouba","name":"\u5468\u516B","mobile":"13900000006"
 企业微信里有、表格里没有的 4 人没有改动（第 41 章处理）
 ```
 
-- 第 3 行整行空，`RowsUsed()` 不返回，结果里没有它，也不算跳过；第 8–27 行只有底色，同样不返回（第 39 章 39.2）。
+- 第 3 行整行空，`RowsUsed()` 不返回，结果里没有它，也不算跳过；第 8–27 行只有底色，同样不返回（[第 39 章 39.2 节](第39章-用C＃读取Excel.md#392-原理xlsx-文件里装的是什么)）。
 - 第 5 行如果不跳过，李四会先被放进部门 2、再被挪进部门 4，结果取决于行的顺序。一个人要在两个部门，写在同一格里用分号隔开（本章练习），不要写两行。
 - 新员工不写部门，`user/create` 会把他放进「其他（待设置部门）」（第 17 章），所以部门名称必填。
 

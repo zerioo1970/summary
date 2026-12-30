@@ -16,7 +16,7 @@
   - Windows + VS 2026 + .NET 10 SDK；
   - 企业微信管理员账号，和装了企业微信客户端的手机或电脑（查看 Secret 时要用）。
 - 本章预计用时：40 分钟（后台操作 15 分钟，程序 25 分钟）。
-- 本章的程序第一次在一个程序里取两个 token。代码的写法第 5–7 章细讲，这里照抄即可。
+- 本章的程序第一次在一个程序里取两个 token：`syncSecret`（通讯录同步的 Secret）换 `syncToken`，`appSecret`（自建应用的 Secret）换 `appToken`。代码的写法第 5–7 章细讲，这里照抄即可。
 
 本章的新概念有三个：**自建应用**、**AgentId**、**可见范围**。
 
@@ -29,7 +29,7 @@
 | 规定 | 具体内容 |
 |---|---|
 | 影响谁 | 管理后台「管理工具」→「通讯录同步」的 Secret。自建应用、代开发应用、第三方应用不受影响 |
-| 影响哪些 IP | 新的 IP：过去 90 天通讯录同步没用过的 IP。2022 年 8 月 15 日开始灰度，8 月 22 日全量 |
+| 影响哪些 IP | 新的 IP：过去 90 天通讯录同步没用过的 IP。2022 年 8 月 15 日开始灰度（先对一部分企业生效），8 月 22 日全量（对所有企业生效） |
 | 新 IP 上还能做什么 | 读 ID（成员账号、部门 ID，用 `user/list_id`、`department/simplelist`）；新增、修改、删除这些写入接口不受影响 |
 | 新 IP 上停用了什么 | 读取成员、获取部门成员、获取部门成员详情、获取部门列表、获取单个部门详情、导出成员、导出成员详情、导出部门 |
 | 官方的建议 | 通讯录同步只用来把外部通讯录写进企业微信；要读姓名等信息，通过企业自建应用实现 |
@@ -141,7 +141,7 @@ graph TB
 
 填的 IP 和第 4 章一样，是企业微信看到的公网 IP（第 4 章 4.4、4.7 的办法）。两处都要填，少填一处，用那个 Secret 调接口就会报 60020。
 
-自建应用可信 IP 的位置和第 4 章 4.5 一样，来自开发者社区的回答，不是官方文档；官方全局错误码对 60020 的说明里也提到要配置到「应用详情的企业可信IP」（内容已转述）。开发者社区有人反映配置前要先设置可信域名，⚠️ 未核实。⚠️ 以上后台操作未实机验证。
+自建应用可信 IP 的位置和第 4 章 4.5 一样，来自开发者社区的回答，不是官方文档；官方全局错误码对 60020 的说明里也提到要配置到「应用详情的企业可信IP」（内容已转述）。开发者社区有人反映配置前要先设置可信域名（应用网页使用的域名，本书不做网页，只是按后台要求填写），⚠️ 未核实。⚠️ 以上后台操作未实机验证。
 
 ## 4A.6 2022 年 6 月 20 日以后新建的应用读不到手机号
 
@@ -194,6 +194,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=企业ID&corpsecret=自�
 
 ```
 PS D:\wecom-study> dotnet new console -n Ch04ADemo
+PS D:\wecom-study> cd Ch04ADemo
 ```
 
 ### 代码
@@ -235,6 +236,8 @@ appToken 调 user/get：zhangsan 张三 销售经理
 | `user/get?access_token={appToken}` | 读详情用自建应用的 token |
 | 每个接口后面的 `errcode` 判断 | 用错 token 时，错误出现在调接口这一步，不是 `gettoken` 这一步。`gettoken` 只核对企业 ID 和 Secret 配不配对（第 3 章 3.5） |
 
+第 ② 步里的 `PostAsJsonAsync` 和 `new { limit = 10000 }`（匿名对象，变成请求体 `{"limit":10000}`）是 [第 7 章](第07章-C＃发POST请求.md) 的内容；`.Select(x => (string)x!["userid"]!).Distinct().ToList()` 是 LINQ，取出每一项的 userid 再去掉重复的（为什么会重复见 [第 13 章](第13章-读取全部成员的账号.md)）。
+
 ## 4A.10 改坏一处试试
 
 ### 改坏 1：用 syncToken 调 user/get
@@ -252,7 +255,7 @@ syncToken 调 user/list_id：5 个账号 zhangsan、lisi、wangwu、zhaoliu、su
 user/get 失败：{"errcode":48009,"errmsg":"api forbidden, mock: contact sync secret cannot read details from new ip, hint: [mock], from ip: 127.0.0.1, more info at https://open.work.weixin.qq.com/devtool/query?e=48009"}
 ```
 
-通讯录同步的 token 能取账号，读详情时被拒绝。⚠️ 真实服务器：如果你的 IP 是 2022 年 8 月 15 日以前就在用的历史 IP，这样写也能读到（4A.1）；新 IP 上返回什么未实测，按全局错误码应是 48009。
+通讯录同步的 token 能取账号，读详情时被拒绝。⚠️ 真实服务器：如果你的 IP 是历史 IP（2022 年 8 月 15 日以前就配在通讯录同步可信 IP 里的，定义见[第 3 章 3.4 节](第03章-后台准备一：开启通讯录同步并取得Secret.md#34-只读和api-编辑通讯录的区别)），这样写也能读到；新 IP 上返回什么未实测，按全局错误码应是 48009。
 
 ### 改坏 2：用 appToken 新增成员
 
@@ -442,7 +445,7 @@ token 本身不对时，企业微信先报 40014，轮不到检查这是哪种 t
 
 ### 练习 2 参考答案
 
-思路：只换一个 token，`user/get` 只读不写，用 `switch` 表达式把错误码翻译成提示。
+思路：只换一个 token，`user/get` 只读不写，用 `switch` 表达式把错误码翻译成提示。`code switch { 0 => …, 48009 => …, _ => … }` 按 `code` 的值选出一个结果，`_` 表示其他所有值，作用相当于 `switch` 语句的 `default`。
 
 ```csharp
 {{code/ch04A/Answer2-CheckSecrets/Program.cs}}
