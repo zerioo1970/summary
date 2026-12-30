@@ -16,20 +16,7 @@ else:
 if subprocess.run(['timeout', '170', 'node', f'{ROOT}/tools/mmcheck.mjs', f], env=env).returncode: sys.exit('Mermaid 有错')
 name = os.path.basename(f)
 title = open(f, encoding='utf-8').readline().strip('# \n')
-rd = f'{ROOT}/README.md'
-t = open(rd, encoding='utf-8').read()
-t = re.sub(rf'^- (?:\[)?{label}　[^\n]*$', f'- [{title}](docs/{urllib.parse.quote(name)}) ✅', t, flags=re.M)
-# 进度表：一个部分的章都有链接了就标完成，有一部分就标进行中
-def part_status(m):
-    a, b = m.group(2), m.group(3)
-    nums = range(int(a), int(b) + 1) if a.isdigit() else [a, b]
-    done = [bool(re.search(rf'^- \[(第{str(x).zfill(2)}章|附录{x})　', t, re.M)) for x in nums] if a.isdigit() else \
-           [bool(re.search(rf'^- \[附录{x}　', t, re.M)) for x in 'AB']
-    st = '✅ 已完成' if all(done) else ('✍ 编写中' if any(done) else '⏳ 未开始')
-    return f'{m.group(1)}{st} |'
-t = re.sub(r'^(\| [^|]+ \| (?:第 )?(\w+)[–-](\w+) 章? *\| )[^|]+\|$', lambda m: part_status(m), t, flags=re.M)
-t = re.sub(r'^(\| 附录 \| 附录 (A)–(B) \| )[^|]+\|$', lambda m: part_status(m), t, flags=re.M)
-open(rd, 'w', encoding='utf-8').write(t)
+subprocess.run(['python3', f'{ROOT}/tools/toc.py'], check=True)   # 重写 README 进度、目录和详细目录
 os.chdir(ROOT)
 subprocess.run(['git', 'add', '-A', '.'], check=True)
 subprocess.run(['git', 'commit', '-qm', f'OneDrive新手入门教程：{title}'], check=True)
