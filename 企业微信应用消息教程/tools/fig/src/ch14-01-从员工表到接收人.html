@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.fig{width:900px} td,th{font-size:14px}.gray td{color:#94a3b8;text-decoration:line-through}</style></head><body>
+<div class="fig">
+  <div class="title">从员工表到接收人：查出账号 → 拼 touser → 看返回</div>
+  <div class="box req"><h3>① SELECT UserId FROM dbo.Employee WHERE DeptName = @DeptName AND IsActive = 1</h3><div class="mono">@DeptName = N'销售部'</div></div>
+  <table class="rec" style="margin-top:10px">
+    <tr><th style="width:110px">UserId</th><th style="width:70px">姓名</th><th style="width:80px">部门</th><th style="width:70px">在职</th><th>查出来吗 / 企业微信的结果</th></tr>
+    <tr><td>zhangsan</td><td>张三</td><td>销售部</td><td>1</td><td>√ 查出 → <span class="tag g">收到</span></td></tr>
+    <tr class="hl2"><td>LiSi</td><td>李四</td><td>销售部</td><td>1</td><td>√ 查出 → <span class="tag g">收到</span>（账号不区分大小写，返回里写成 lisi）</td></tr>
+    <tr class="hl"><td>zhouba</td><td>周八</td><td>销售部</td><td>1</td><td>√ 查出 → invaliduser（企业微信里已删除，HR 表没改）</td></tr>
+    <tr class="gray"><td>qianjiu</td><td>钱九</td><td>销售部</td><td>0</td><td>× 离职，WHERE IsActive = 1 过滤掉</td></tr>
+    <tr class="gray"><td>wangwu、zhaoliu</td><td></td><td>华东区</td><td>1</td><td>× 部门名不是「销售部」，没查出来（练习 1）</td></tr>
+  </table>
+  <div class="arrow" style="font-size:16px">↓ ② string.Join("|", 账号)，超过 1000 人用 Chunk(1000) 分批</div>
+  <div class="box"><div class="mono">touser = "LiSi|zhangsan|zhouba"</div></div>
+  <div class="arrow" style="font-size:16px">↓ ③ 返回</div>
+  <div class="box resp"><div class="mono">errcode 0，invaliduser "zhouba"  →  回写 Remark（练习 2）</div></div>
+  <div class="note">模拟接口 + 沙箱 SQL Server 2022 实测</div>
+</div></body></html>

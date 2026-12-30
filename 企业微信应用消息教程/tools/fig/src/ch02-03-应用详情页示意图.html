@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.ui { border: 2px solid #cbd5e1; border-radius: 8px; background: #f1f5f9; padding: 14px; font-size: 14px; }
+.page { background: #fff; border-radius: 6px; padding: 10px 16px; }
+.head { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+.logo { width: 48px; height: 48px; border-radius: 8px; background: #2563eb; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.item { display: flex; align-items: center; border-bottom: 1px solid #e2e8f0; padding: 8px 0; }
+.item .l { width: 120px; color: #475569; }
+.v { flex: 1; }
+.mono { font-family: "DejaVu Sans Mono", monospace; }
+.btnl { display: inline-block; border: 1px solid #2563eb; color: #2563eb; border-radius: 4px; padding: 0 8px; margin-left: 8px; font-size: 13px; }
+.mark { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #dc2626; color: #fff; text-align: center; line-height: 22px; font-weight: 700; font-size: 13px; margin-right: 6px; }
+.sec { color: #64748b; font-size: 13px; margin: 12px 0 2px; }
+.stamp { float: right; border: 2px solid #d97706; color: #d97706; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+.tip { border: 1px solid #d97706; background: #fffbeb; border-radius: 6px; padding: 6px 10px; margin-top: 6px; font-size: 13.5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">应用详情页：要记下的两样东西 <span class="stamp">示意图，不是截图</span></div>
+  <div class="ui">
+    <div class="page">
+      <div class="head"><div class="logo">通知<br/>助手</div><div><b style="font-size:16px">通知助手</b><br/><span style="color:#64748b">已启用</span></div></div>
+      <div class="item"><span class="l"><span class="mark">1</span>AgentId</span><span class="v mono">1000002</span></div>
+      <div class="item"><span class="l"><span class="mark">2</span>Secret</span><span class="v">•••••••••••• <span class="btnl">查看</span></span></div>
+      <div class="tip">点「查看」后，Secret 发送到管理员的企业微信，在客户端收到的消息里看到并复制</div>
+      <div class="item"><span class="l">可见范围</span><span class="v">销售部 <span class="btnl">编辑</span>（第 3 章）</span></div>
+      <div class="sec">开发者接口</div>
+      <div class="item"><span class="l">企业可信IP</span><span class="v" style="color:#94a3b8">未配置 <span class="btnl">配置</span>（第 4 章）</span></div>
+    </div>
+  </div>
+  <div class="note">企业 ID 不在这一页，在「我的企业 › 企业信息」页面最下方。<br/>示意图，按官方文档和开发者社区的描述绘制，实际界面以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

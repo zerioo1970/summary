@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { vertical-align: top; font-size: 14.5px; padding: 8px 10px; }
+table.rec td.m { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; }
+.e { color: #dc2626; font-weight: 700; }
+.step { display: flex; gap: 10px; align-items: center; margin: 14px 0 4px; font-size: 14.5px; }
+.chip { border: 2px solid #94a3b8; border-radius: 8px; padding: 6px 10px; background: #f8fafc; text-align: center; }
+.chip.a { border-color: #2563eb; background: #eff6ff; }
+.chip.b { border-color: #d97706; background: #fffbeb; }
+.chip.c { border-color: #059669; background: #ecfdf5; }
+.ar { color: #64748b; font-size: 20px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">换行和双引号，在三个地方各写成什么样</div>
+  <div class="step">
+    <div class="chip a">① 你写的 C# 源代码</div><div class="ar">→</div>
+    <div class="chip b">② PostAsJsonAsync 发出的 JSON</div><div class="ar">→</div>
+    <div class="chip c">③ 手机上显示</div>
+  </div>
+  <table class="rec" style="margin-top:10px">
+    <tr><th style="width:120px">内容</th><th>① C# 源代码</th><th>② JSON 文本</th><th style="width:150px">③ 手机上</th></tr>
+    <tr><td>换行</td><td class="m">"第一行<span class="e">\n</span>第二行"<br/><span style="font-family:'Noto Sans SC';color:#4b5563">或者原始字符串里直接回车</span></td><td class="m">"第一行<span class="e">\n</span>第二行"<br/><span style="font-family:'Noto Sans SC';color:#4b5563">反斜杠 + n 两个字符，<br/>序列化自动写出</span></td><td>第一行<br/>第二行</td></tr>
+    <tr><td>Windows 源文件里的回车</td><td class="m">原始字符串里的回车<br/>= <span class="e">\r\n</span> 两个字符</td><td class="m">"第一行<span class="e">\r\n</span>第二行"</td><td>官方要求 \n，<br/>\r 怎样显示 ⚠ 未实机验证</td></tr>
+    <tr><td>href 的双引号</td><td class="m">"&lt;a href=<span class="e">\"</span>https://…<span class="e">\"</span>&gt;"<br/><span style="font-family:'Noto Sans SC';color:#4b5563">原始字符串里直接写 "</span></td><td class="m">"&lt;a href=<span class="e">\"</span>https://…<span class="e">\"</span>&gt;"</td><td><span style="color:#2563eb">蓝色链接文字</span></td></tr>
+    <tr><td>&lt; &gt; 和中文</td><td class="m">&lt;a&gt;、审批</td><td class="m">用本书的 json 设置：原样<br/>默认设置：<span class="e">\u003C</span>a<span class="e">\u003E</span>、<span class="e">\u5BA1\u6279</span></td><td>本书一律原样发送，<br/>避开 40033</td></tr>
+  </table>
+  <div class="note">① 和 ② 都是本章程序实测打印出来的；③ 按官方文档绘制（⚠ 手机显示未实机验证）。</div>
+</div>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.sets { display: flex; gap: 18px; align-items: stretch; }
+.s { flex: 1; border-radius: 12px; padding: 12px 14px; border: 2px solid; font-size: 15px; }
+.su { border-color: #2563eb; background: #eff6ff; } .sp { border-color: #d97706; background: #fffbeb; } .sr { border-color: #059669; background: #ecfdf5; }
+.mono2 { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; }
+.p { display: inline-block; margin: 4px 6px 2px 0; padding: 3px 10px; border-radius: 14px; background: #e2e8f0; font-size: 14.5px; }
+.both { background: #fde68a; }
+.op { font-size: 28px; color: #64748b; align-self: center; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">touser 和 toparty 同时写：合在一起，重复的只算一次</div>
+  <div class="sets">
+    <div class="s su"><b>touser</b><br/><span class="mono2">"zhangsan|wangwu"</span><br/><span class="p">张三</span><span class="p both">王五</span></div>
+    <div class="op">+</div>
+    <div class="s sp"><b>toparty</b><br/><span class="mono2">"3"</span> 华东区<br/><span class="p both">王五</span><span class="p">赵六</span></div>
+    <div class="op">=</div>
+    <div class="s sr"><b>实际接收人（3 人）</b><br/>模拟接口实测<br/><span class="p">张三</span><span class="p both">王五</span><span class="p">赵六</span></div>
+  </div>
+  <div class="note">黄色的王五两边都选中了，只收到一条。官方文档没写同一个人被几种方式同时选中时收到几条，「只收一条」是模拟接口的规则（⚠ 未核实）。<br/>接收人只能越加越多：没有「发给销售部、但不发给某某」这种写法。</div>
+</div>
+</body></html>

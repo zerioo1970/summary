@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.two { display: flex; gap: 20px; }
+.tree { flex: 1.1; font-size: 14px; }
+.n { border: 1px solid #94a3b8; border-radius: 6px; padding: 5px 10px; margin: 6px 0; background: #fff; }
+.in { background: #fde68a; border-color: #d97706; }
+.l1 { margin-left: 26px; }
+.l2 { margin-left: 52px; }
+.side { flex: 1; font-size: 14px; }
+.mono { font-size: 13px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">本书示例：「通知助手」的可见范围 = 销售部（含华东区）</div>
+  <div class="two">
+    <div class="tree">
+      <div class="n">部门 1　示例科技有限公司（根部门）<br/><span class="person">孙七 sunqi</span> 行政专员</div>
+      <div class="n in l1">部门 2　销售部<br/><span class="person a">张三 zhangsan</span><span class="person a">李四 lisi</span></div>
+      <div class="n in l2">部门 3　华东区（销售部的下级）<br/><span class="person a">王五 wangwu</span><span class="person a">赵六 zhaoliu</span></div>
+    </div>
+    <div class="side">
+      <table class="rec">
+        <tr><th>成员</th><th>在范围内吗</th></tr>
+        <tr class="hl"><td>张三、李四</td><td>是：在销售部</td></tr>
+        <tr class="hl"><td>王五、赵六</td><td>是：华东区是销售部的下级</td></tr>
+        <tr><td><b>孙七</b></td><td><b>否</b>：在根部门，没被选中</td></tr>
+      </table>
+      <table class="rec" style="margin-top:12px">
+        <tr><th>标签</th><th>成员</th></tr>
+        <tr><td>1 值班人员</td><td>李四、赵六</td></tr>
+        <tr><td>2 管理层</td><td>张三、王五、<b>孙七</b></td></tr>
+      </table>
+      <div class="note">黄色 = 在可见范围内。选的是「销售部」这个部门，不是根部门，所以孙七不在里面。<br/>后面各章都用孙七演示「收不到」。</div>
+    </div>
+  </div>
+</div>
+</body></html>

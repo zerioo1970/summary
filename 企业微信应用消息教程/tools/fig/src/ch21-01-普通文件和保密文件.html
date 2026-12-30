@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 26px; }
+.phone { width: 340px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 16px; background: #f1f5f9; position: relative; overflow: hidden; }
+.bar { text-align: center; font-weight: 700; font-size: 15px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; margin-bottom: 10px; }
+.msg { display: flex; gap: 8px; margin: 10px 0; }
+.av { width: 34px; height: 34px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 13px; text-align: center; line-height: 34px; flex: none; }
+.who { font-size: 12.5px; color: #64748b; margin-bottom: 3px; }
+.filecard { width: 230px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.ico { width: 34px; height: 42px; border-radius: 4px; color: #fff; font-size: 12px; text-align: center; line-height: 42px; flex: none; }
+.x { background: #059669; } .p { background: #dc2626; }
+.small { font-size: 12px; color: #64748b; }
+.menu { margin-top: 12px; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 10px; line-height: 1.8; }
+.no { color: #94a3b8; text-decoration: line-through; }
+.wm { position: absolute; left: -20px; top: 80px; transform: rotate(-24deg); font-size: 15px; color: rgba(100,116,139,.28); line-height: 3.2; white-space: nowrap; pointer-events: none; }
+</style></head><body>
+<div class="fig" style="width:800px">
+  <div class="title">普通文件消息和保密文件消息（示意图）</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">通知助手　<span class="tag g">safe = 0</span></div>
+      <div class="msg"><div class="av">通知</div><div>
+        <div class="who">通知助手</div>
+        <div class="filecard"><div class="ico x">XLS</div><div>销售日报.xlsx<div class="small">1.6KB</div></div></div>
+      </div></div>
+      <div class="menu">长按：转发　收藏　保存到手机　用其他应用打开</div>
+    </div>
+    <div class="phone">
+      <div class="wm">张三 zhangsan　张三 zhangsan　张三<br/>张三 zhangsan　张三 zhangsan　张三<br/>张三 zhangsan　张三 zhangsan　张三<br/>张三 zhangsan　张三 zhangsan　张三</div>
+      <div class="bar">通知助手　<span class="tag o">safe = 1</span></div>
+      <div class="msg"><div class="av">通知</div><div>
+        <div class="who">通知助手</div>
+        <div class="filecard"><div class="ico p">PDF</div><div>工资条-张三-2026年11月.pdf<div class="small">保密消息</div></div></div>
+      </div></div>
+      <div class="menu"><span class="no">转发</span>　<span class="no">保存到手机</span>　<span class="no">用其他应用打开</span><br/>打开后内容上显示水印</div>
+    </div>
+  </div>
+  <div class="note">官方文档对 safe = 1 的说明只有一句：不能分享，内容显示水印（90236，内容已转述）。<br/>哪些菜单项变灰、水印显示什么文字，图里是推测，⚠ 未核实、⚠ 未实机验证。示意图，实际界面以企业微信为准。</div>
+</div>
+</body></html>

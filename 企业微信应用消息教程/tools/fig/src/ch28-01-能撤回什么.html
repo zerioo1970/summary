@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>.ok{color:#047857;font-weight:700}.no{color:#b91c1c;font-weight:700}</style></head><body>
+<div class="fig">
+  <div class="title">message/recall 能撤回什么</div>
+  <div class="row">
+    <div class="col box req"><h3>只需要一样东西</h3><div class="mono" style="font-size:15px">{"msgid": "发送时返回的 msgid"}</div>
+      <div style="font-size:14px;margin-top:8px;line-height:1.6">没有接收人、没有 agentid。<br/>msgid 丢了就撤回不了。</div></div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>情况</th><th>能不能撤回</th></tr>
+    <tr><td>24 小时以内发的</td><td class="ok">√ 能</td></tr>
+    <tr><td>超过 24 小时</td><td class="no">× 返回 42052</td></tr>
+    <tr><td>接收人在企业微信里看到的那一份</td><td class="ok">√ 能</td></tr>
+    <tr><td>接收人在微信插件（微信里关注的企业）看到的那一份</td><td class="no">× 不支持</td></tr>
+    <tr><td>一次发给 3 个人，只撤回其中 1 个人的</td><td class="no">× 一个 msgid 撤回全部</td></tr>
+  </table>
+  <div class="note">按官方文档「撤回应用消息」整理。撤回后接收人那边怎样显示，未实机验证。</div>
+</div>
+</body></html>

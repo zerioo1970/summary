@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.req2 { font-size:13.5px; line-height:1.6; white-space:pre; font-family:"DejaVu Sans Mono","Noto Sans SC",monospace; }
+.diff { background:#fde68a; }
+.line3 { display:flex; gap:14px; margin-bottom:14px; align-items:center; }
+.line3 .box { flex:1; }
+.line3 .res { flex:none; width:200px; font-size:14.5px; line-height:1.6; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">重复检查比的是整个请求 JSON</div>
+  <div class="sub">前提：两次都带 "enable_duplicate_check": 1，第二次在间隔（默认 1800 秒）之内</div>
+  <div class="line3">
+    <div class="box req"><h3>第 1 次请求</h3><div class="req2">{"touser":"zhangsan","msgtype":"text",
+ "text":{"content":"3 月 5 日 9:00 销售例会…"},
+ "enable_duplicate_check":1, …}</div></div>
+    <div class="res box resp"><b>投递</b><br/>张三收到</div>
+  </div>
+  <div class="line3">
+    <div class="box req"><h3>第 2 次：一字不差</h3><div class="req2">{"touser":"zhangsan","msgtype":"text",
+ "text":{"content":"3 月 5 日 9:00 销售例会…"},
+ "enable_duplicate_check":1, …}</div></div>
+    <div class="res box warn"><b>不投递</b><br/>张三不会再收到</div>
+  </div>
+  <div class="line3">
+    <div class="box req"><h3>第 3 次：改了一个字</h3><div class="req2">{"touser":"zhangsan","msgtype":"text",
+ "text":{"content":"3 月 <span class="diff">6</span> 日 9:00 销售例会…"},
+ "enable_duplicate_check":1, …}</div></div>
+    <div class="res box resp"><b>投递</b><br/>算一条新消息</div>
+  </div>
+  <div class="note">接收人、内容、其他参数任何一处不同，都算不同的请求。内容里带「发送时间」时，每次都不一样，重复检查就拦不住。</div>
+</div>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; gap: 12px; align-items: stretch; }
+.flow .box { flex: 1; font-size: 14px; line-height: 1.7; }
+.ar { align-self: center; text-align: center; font-size: 13px; color: #64748b; width: 70px; }
+.ar b { display: block; font-size: 24px; }
+.mid { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; background: #fde68a; border-radius: 4px; padding: 1px 5px; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">图片、文件要分两步：先上传换 media_id，再拿 media_id 去发消息</div>
+  <div class="flow">
+    <div class="box"><h3>你电脑上的文件</h3>sales-chart.png<br/>price-notice.txt<br/><span style="color:#6b7280">JSON 里装不下字节</span></div>
+    <div class="ar"><b>→</b>① 上传</div>
+    <div class="box req"><h3>media/upload</h3>地址带 <span class="mono">type=image</span><br/>请求体 multipart/form-data<br/>文件部分名叫 <b>media</b></div>
+    <div class="ar"><b>→</b>返回</div>
+    <div class="box warn"><h3>media_id</h3><span class="mid">MOCK_MEDIA_0001_…</span><br/>临时素材的编号<br/><b>3 天内有效</b></div>
+  </div>
+  <div class="arrow" style="font-size:16px;margin:10px 0">↓ ② 发送：JSON 里只写 media_id</div>
+  <div class="box resp" style="font-size:14px;line-height:1.8">
+    <h3>message/send</h3>
+    <span class="mono">"msgtype": "image", "image": { "media_id": "MOCK_MEDIA_0001_…" }</span><br/>
+    图片 image（第 20 章）、文件 file（第 21 章）、语音 voice 和视频 video（第 22 章）、mpnews 的封面 thumb_media_id（第 23 章）都这样用
+  </div>
+  <div class="note">media_id 在同一企业内的应用之间可以共享（官方文档，内容已转述）。用 media_id 发消息时显示的文件名，由上传时的 filename 决定。</div>
+</div>
+</body></html>

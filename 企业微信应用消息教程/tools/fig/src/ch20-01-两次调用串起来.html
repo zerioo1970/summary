@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 18px; align-items: stretch; }
+.step .box { flex: 1; font-size: 14.5px; line-height: 1.6; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin-top: 6px; line-height: 1.5; }
+.hl { background: #fde68a; padding: 0 3px; border-radius: 3px; }
+.mid { width: 60px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #64748b; }
+</style></head><body>
+<div class="fig">
+  <div class="title">发图片 = 两次调用：第 1 次的返回值是第 2 次的参数</div>
+  <div class="step">
+    <div class="box req">
+      <h3>① 上传 media/upload?type=image</h3>
+      请求：multipart，name="media"<br/>文件：sales-chart.png（567 字节）
+    </div>
+    <div class="mid">→</div>
+    <div class="box resp">
+      <h3>返回</h3>
+      <div class="k">"type": "image",<br/>"media_id": "<span class="hl">MOCK_MEDIA_0001_…</span>"</div>
+    </div>
+  </div>
+  <div class="arrow">↓ 把 media_id 放进发送请求</div>
+  <div class="step">
+    <div class="box req">
+      <h3>② 发送 message/send</h3>
+      <div class="k">"toparty": "2",<br/>"msgtype": "image",<br/>"agentid": 1000002,<br/>"image": { "media_id": "<span class="hl">MOCK_MEDIA_0001_…</span>" }</div>
+    </div>
+    <div class="mid">→</div>
+    <div class="box resp">
+      <h3>销售部（含华东区）收到图片</h3>
+      <span class="person">张三</span><span class="person">李四</span><span class="person">王五</span><span class="person">赵六</span>
+      <div class="k">"errcode": 0, "msgid": "…"</div>
+    </div>
+  </div>
+  <div class="note">两次调用用同一个 access_token。上传失败（errcode 不是 0）就没有 media_id，第 ② 步不做。<br/>media_id 3 天内有效（官方文档 90253，内容已转述）。</div>
+</div>
+</body></html>

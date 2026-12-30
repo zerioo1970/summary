@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { text-align: center; font-size: 14px; }
+table.rec td:first-child, table.rec th:first-child { text-align: left; }
+.y { color: #059669; font-weight: 700; }
+.x { color: #dc2626; font-weight: 700; }
+.mono { font-size: 12.5px; }
+.grp th { background: #cbd5e1; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同样两条消息，换一种可见范围，收到的人就不一样</div>
+  <div class="sub">消息 A：touser = zhangsan|wangwu|sunqi　　消息 B：touser = @all</div>
+  <table class="rec">
+    <tr class="grp"><th rowspan="2">可见范围</th><th colspan="3">消息 A（指定 3 人）</th><th rowspan="2">A 的 invaliduser</th><th colspan="5">消息 B（@all）</th></tr>
+    <tr class="grp"><th>张三</th><th>王五</th><th>孙七</th><th>张三</th><th>李四</th><th>王五</th><th>赵六</th><th>孙七</th></tr>
+    <tr class="hl"><td>① 销售部（本书默认）</td><td class="y">√</td><td class="y">√</td><td class="x">×</td><td class="mono">sunqi</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="x">×</td></tr>
+    <tr><td>② 根部门（全公司）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="mono">（空）</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td><td class="y">√</td></tr>
+    <tr><td>③ 华东区 + 成员孙七</td><td class="x">×</td><td class="y">√</td><td class="y">√</td><td class="mono">zhangsan</td><td class="x">×</td><td class="x">×</td><td class="y">√</td><td class="y">√</td><td class="y">√</td></tr>
+    <tr><td>④ 标签「值班人员」</td><td class="x">×</td><td class="x">×</td><td class="x">×</td><td class="mono">整条失败 81013</td><td class="x">×</td><td class="y">√</td><td class="x">×</td><td class="y">√</td><td class="x">×</td></tr>
+  </table>
+  <div class="note">模拟接口实测（规则按官方文档：不在可见范围的接收人列进 invaliduser，全部无效返回 81013，@all 发给应用的全部成员）。<br/>程序一行没改，只改了后台的可见范围。真实企业里谁收到要在手机上看（⚠ 未实机验证）。</div>
+</div>
+</body></html>

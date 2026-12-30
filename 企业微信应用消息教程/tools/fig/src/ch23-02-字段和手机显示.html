@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wrap { display: flex; gap: 22px; align-items: flex-start; }
+.phone { width: 320px; border: 3px solid #334155; border-radius: 26px; padding: 14px 12px 16px; background: #f1f5f9; }
+.bar { text-align: center; font-weight: 700; font-size: 15px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; margin-bottom: 10px; }
+.card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+.card img { display: block; width: 100%; }
+.card .t { font-weight: 700; padding: 8px 10px 2px; font-size: 15px; }
+.card .d { padding: 0 10px 10px; font-size: 13px; color: #64748b; }
+.page { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; line-height: 1.6; }
+.page h4 { font-size: 16px; margin-bottom: 4px; }
+.au { font-size: 12.5px; color: #64748b; margin-bottom: 8px; }
+.src { margin-top: 10px; font-size: 13px; color: #2563eb; }
+.lab { display: inline-block; font-size: 11.5px; color: #fff; background: #d97706; border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: middle; font-weight: 400; }
+</style></head><body>
+<div class="fig" style="width:740px">
+  <div class="title">mpnews 各字段显示在哪里（示意图）</div>
+  <div class="wrap">
+    <div class="phone">
+      <div class="bar">通知助手：会话里的卡片</div>
+      <div class="card">
+        <img src="../../../code/ch23/Step1-SendMpnews/cover.jpg"/>
+        <div class="t">差旅费报销制度修订通知<span class="lab">title</span></div>
+        <div class="d">市内交通改为包干，报销时限缩短为 15 天…<span class="lab">digest</span></div>
+      </div>
+      <div class="note" style="margin-top:6px">封面：<b>thumb_media_id</b></div>
+    </div>
+    <div class="phone">
+      <div class="bar">点开后：正文页</div>
+      <div class="page">
+        <h4>差旅费报销制度修订通知</h4>
+        <div class="au">财务部 <span class="lab">author</span></div>
+        各位同事：<br/>为规范出差费用报销，公司修订了《差旅费报销制度》……<br/><b>主要变化</b>：市内交通每天包干 80 元……
+        <div><span class="lab">content</span></div>
+        <div class="src">阅读原文 <span class="lab">content_source_url</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准。digest 显示在卡片上、author 显示在正文页，⚠ 未实机验证；不填 digest 时卡片上显示什么 ⚠ 未核实。</div>
+</div>
+</body></html>

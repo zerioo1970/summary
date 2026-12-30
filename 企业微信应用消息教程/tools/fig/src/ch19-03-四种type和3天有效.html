@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.tl { display: flex; margin: 14px 0 6px; font-size: 13.5px; }
+.tl div { flex: 1; text-align: center; padding: 8px 4px; border-right: 1px solid #fff; }
+.ok { background: #bbf7d0; } .gone { background: #fecaca; flex: 0.8 !important; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">四种 type 的限制，以及 media_id 只管 3 天</div>
+  <table class="rec">
+    <tr><th>type（地址参数）</th><th>放什么</th><th>大小上限</th><th>格式</th><th>发送在哪一章</th></tr>
+    <tr><td class="mono">image</td><td>图片</td><td>10MB</td><td>JPG、PNG</td><td>第 20 章；mpnews 封面第 23 章</td></tr>
+    <tr><td class="mono">voice</td><td>语音</td><td>2MB，播放不超过 60 秒</td><td>只支持 AMR</td><td>第 22 章</td></tr>
+    <tr><td class="mono">video</td><td>视频</td><td>10MB</td><td>MP4</td><td>第 22 章</td></tr>
+    <tr><td class="mono">file</td><td>普通文件：Excel、PDF、Word、txt…</td><td>20MB</td><td>不限</td><td>第 21 章</td></tr>
+    <tr class="hl"><td colspan="5">所有文件都必须<b>大于 5 个字节</b>；type 写别的值（png、pdf）是不合法的 type</td></tr>
+  </table>
+  <div class="tl">
+    <div class="ok">上传（created_at）</div><div class="ok">第 1 天</div><div class="ok">第 2 天</div><div class="ok">第 3 天</div><div class="gone">之后：失效</div>
+  </div>
+  <div class="note">按官方文档「上传临时素材」整理（内容已转述）。按 72 小时还是按自然日算，官方没写（⚠ 未核实）。全局错误码 45001 的说明写的是「图片不可超过 5M」，和上表的 10MB 不一致（⚠ 未核实以哪个为准）。</div>
+</div>
+</body></html>

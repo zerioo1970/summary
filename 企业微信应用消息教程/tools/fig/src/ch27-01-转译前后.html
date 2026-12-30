@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.phone { border:2px solid #475569; border-radius:14px; padding:12px 14px; background:#f1f5f9; font-size:15px; line-height:1.7; }
+.msg { background:#fff; border-radius:8px; padding:6px 10px; margin-top:6px; border:1px solid #cbd5e1; }
+.k { background:#fde68a; }
+.mid { width:150px; text-align:center; font-size:14px; color:#475569; padding-top:40px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">id 转译：请求里写账号，接收人看到姓名</div>
+  <div class="row">
+    <div class="col box req">
+      <h3>你的程序发出的 text.content</h3>
+      <div class="mono" style="line-height:1.8"><span class="k">$userName=lisi$</span>（<span class="k">$departmentName=2$</span>）<br/>提交了报销单 BX20260305，<br/>等你审批。</div>
+      <div style="margin-top:10px;font-size:14px">请求体最外层：<span class="mono">"enable_id_trans": 1</span></div>
+    </div>
+    <div class="mid">企业微信服务器<br/>查通讯录<br/>替换<div class="arrow">→</div></div>
+    <div class="col">
+      <div class="phone"><b>张三的「通知助手」会话</b>
+        <div class="msg"><span class="k">李四</span>（<span class="k">销售部</span>）提交了报销单 BX20260305，等你审批。</div>
+      </div>
+    </div>
+  </div>
+  <div class="box warn" style="margin-top:16px;font-size:14.5px;line-height:1.7">
+    替换发生在企业微信那边：你的程序不用查员工表，也不知道替换成了什么。<br/>
+    姓名以企业微信通讯录为准，你的员工表不用另存一份姓名。
+  </div>
+  <div class="note">示意图，实际界面以企业微信为准。手机上的显示效果未实机验证。</div>
+</div>
+</body></html>

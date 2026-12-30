@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 26px; align-items: flex-start; }
+.phone { width: 320px; border: 3px solid #334155; border-radius: 26px; background: #ededed; overflow: hidden; }
+.bar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px 10px; }
+.msgs { padding: 12px 12px 18px; }
+.card { background: #fff; border-radius: 8px; overflow: hidden; font-size: 14px; }
+.big { height: 130px; background: linear-gradient(135deg, #60a5fa, #1e3a8a); position: relative; }
+.big span { position: absolute; left: 10px; right: 10px; bottom: 8px; color: #fff; font-weight: 700; font-size: 15px; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-top: 1px solid #e5e7eb; }
+.thumb { width: 44px; height: 44px; border-radius: 4px; background: linear-gradient(135deg, #fcd34d, #d97706); flex: none; margin-left: 8px; }
+.rules { flex: 1; font-size: 14.5px; line-height: 1.9; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">一条图文消息可以带 1 到 8 条图文</div>
+  <div class="lane">
+    <div class="phone">
+      <div class="bar">通知助手</div>
+      <div class="msgs">
+        <div class="card">
+          <div class="big"><span>2026 年度销售大会日程公布</span></div>
+          <div class="item"><span>华东区 12 月业绩排名</span><div class="thumb"></div></div>
+          <div class="item"><span>春节值班安排征集意见</span><div class="thumb"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="box req" style="margin-bottom:12px">
+        <h3>articles 数组的规则（官方文档）</h3>
+        1 到 8 条；9 条返回 45008（模拟接口实测）<br/>
+        每条都要有 title<br/>
+        每条都要有 url，或者 appid + pagepath（小程序）<br/>
+        建议图片尺寸：大图 1068×455，小图 150×150
+      </div>
+      <div class="box warn">
+        <h3>多条时怎样显示</h3>
+        第一条显示大图，后面几条显示成一行标题加右侧小图，description 一般不显示（⚠ 未实机验证，官方文档只给了尺寸建议）。<br/>
+        每一条各有自己的 url，点哪条打开哪条。
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，实际排版以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.t { border: 2px solid #2563eb; border-radius: 10px; overflow: hidden; }
+.t.g { border-color: #059669; }
+.t h3 { background: #2563eb; color: #fff; font-size: 16px; padding: 6px 12px; }
+.t.g h3 { background: #059669; }
+.t div { font-size: 14px; padding: 3px 12px; border-top: 1px solid #e2e8f0; }
+.t div b { font-family: "DejaVu Sans Mono", monospace; font-weight: 600; }
+.t div span { color: #6b7280; font-size: 13px; }
+.mid { width: 110px; text-align: center; font-size: 14px; color: #475569; padding-top: 70px; }
+.mid .a { font-size: 28px; color: #64748b; }
+.st { display: flex; gap: 10px; margin-top: 18px; }
+.st div { flex: 1; text-align: center; border-radius: 8px; padding: 6px 4px; font-size: 14px; border: 2px solid; }
+.st b { display: block; font-size: 18px; font-family: "DejaVu Sans Mono", monospace; }
+.s0 { border-color: #2563eb; background: #eff6ff; } .s1 { border-color: #059669; background: #ecfdf5; }
+.s2 { border-color: #dc2626; background: #fef2f2; } .s3 { border-color: #6b7280; background: #f3f4f6; }
+</style></head><body>
+<div class="fig">
+  <div class="title">通知表和发送记录表：一条通知，可以有多条发送记录</div>
+  <div class="row">
+    <div class="col t">
+      <h3>dbo.Notice（通知）</h3>
+      <div><b>NoticeId</b> <span>主键，自增</span></div>
+      <div><b>Title</b> / <b>Content</b> <span>标题、内容</span></div>
+      <div><b>ToUser</b> <span>成员账号，zhangsan|lisi，可为 NULL</span></div>
+      <div><b>ToParty</b> <span>部门 ID，2|3，可为 NULL</span></div>
+      <div><b>Status</b> <span>0 待发送 1 已发送 2 失败 3 已撤回</span></div>
+      <div><b>CreateTime</b> <span>业务系统写入的时间</span></div>
+      <div style="background:#eff6ff">谁写：业务系统 INSERT；发送程序只改 Status</div>
+    </div>
+    <div class="mid"><div class="a">1 → 多</div>NoticeId<br/>每发一次<br/>写一行</div>
+    <div class="col t g">
+      <h3>dbo.NoticeSendLog（发送记录）</h3>
+      <div><b>LogId</b> <span>主键，自增</span></div>
+      <div><b>NoticeId</b> <span>哪条通知</span></div>
+      <div><b>SendTime</b> <span>什么时候发的</span></div>
+      <div><b>ErrCode</b> / <b>ErrMsg</b> <span>接口返回；-99 = 没拿到返回</span></div>
+      <div><b>MsgId</b> <span>成功时才有，撤回要用</span></div>
+      <div><b>InvalidUser</b> / <b>InvalidParty</b> <span>没收到的人、部门</span></div>
+      <div><b>InvalidTag</b> / <b>UnlicensedUser</b> <span>没收到的标签、没有许可的人</span></div>
+      <div style="background:#ecfdf5">谁写：只有发送程序 INSERT，从不 UPDATE</div>
+    </div>
+  </div>
+  <div class="st">
+    <div class="s0"><b>0</b>待发送</div>
+    <div class="s1"><b>1</b>已发送<br/>errcode = 0</div>
+    <div class="s2"><b>2</b>发送失败<br/>errcode ≠ 0 或网络错误</div>
+    <div class="s3"><b>3</b>已撤回<br/>第 31 章</div>
+  </div>
+  <div class="note">「errcode = 0 但有人没收到」算已发送（1），没收到的人记在 InvalidUser 等四列里，要人去查可见范围（第 3 章）。</div>
+</div>
+</body></html>

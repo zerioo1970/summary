@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.n { font-size: 14px; } .n code { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; }
+.n div { margin: 3px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">相对路径跟着「当前目录」走，AppContext.BaseDirectory 跟着 exe 走</div>
+  <div class="box n" style="margin-bottom:12px">exe 在 <code>D:\wecom-msg\publish\Ch32Demo\</code>；任务没填「起始于」，当前目录变成了别处（例如 <code>C:\Windows\System32</code>，未实机验证）</div>
+  <div class="row">
+    <div class="col box warn n"><h3>× <code>string logDir = "logs";</code></h3>
+      <div>日志写到 <code>当前目录\logs\</code></div>
+      <div>= <code>C:\Windows\System32\logs\</code></div>
+      <div>普通账号没有写权限 → 程序崩溃；有权限 → 日志跑到你想不到的地方</div>
+      <div>沙箱实测：在 other 文件夹里运行，日志出现在 <code>other/logs/</code></div></div>
+    <div class="col box resp n"><h3>√ <code>Path.Combine(AppContext.BaseDirectory, "logs")</code></h3>
+      <div>日志写到 <code>exe 所在文件夹\logs\</code></div>
+      <div>= <code>D:\wecom-msg\publish\Ch32Demo\logs\</code></div>
+      <div>不管从哪里启动、填没填「起始于」都一样</div>
+      <div>沙箱实测：在 other 文件夹里运行，日志仍在 <code>publish/Ch32Demo/logs/</code></div></div>
+  </div>
+  <div class="note">本章程序的配置来自环境变量，不读文件，所以只有日志路径和「起始于」有关。「起始于」仍然建议填上：schtasks.exe 建的任务填不了它，靠的就是右边这种写法。</div>
+</div>
+</body></html>

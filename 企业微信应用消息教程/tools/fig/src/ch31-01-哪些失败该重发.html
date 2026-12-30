@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { border-radius: 10px; border: 2px solid; padding: 10px 12px; }
+.k h3 { font-size: 17px; margin-bottom: 6px; }
+.k p { font-size: 14px; margin: 3px 0; }
+.k code { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; font-weight: 700; }
+.y { border-color: #059669; background: #ecfdf5; } .t { border-color: #2563eb; background: #eff6ff; } .n { border-color: #dc2626; background: #fef2f2; }
+.why { font-size: 13px; color: #4b5563; margin-top: 6px; border-top: 1px dashed #94a3b8; padding-top: 6px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">发送失败以后：等一会儿重发、换 token 再发、不要重发</div>
+  <div class="row">
+    <div class="col k y"><h3>√ 等一会儿重发</h3>
+      <p><code>-1</code> 系统繁忙</p>
+      <p><code>-99</code> 网络错误、超时（本程序约定）</p>
+      <p><code>45009</code> 接口调用超过限制</p>
+      <div class="why">问题在服务器或网络，过一会儿自己会好。请求本身没错，原样再发一次就行</div></div>
+    <div class="col k t"><h3>√ 先换 token，再发</h3>
+      <p><code>42001</code> access_token 已过期</p>
+      <p><code>40014</code> 不合法的 access_token</p>
+      <div class="why">请求内容没错，错的是地址里的 token。原样重发还是同样的错，要先调 gettoken 取一个新的</div></div>
+    <div class="col k n"><h3>× 不要重发</h3>
+      <p><code>81013</code> 接收人全部无效</p>
+      <p><code>82001</code> 接收人全部为空</p>
+      <p><code>40035</code> <code>44004</code> 参数不对</p>
+      <p><code>40056</code> <code>60020</code> 配置不对</p>
+      <div class="why">数据或配置有问题，重发多少次结果都一样，只会白白占用次数。要人去改</div></div>
+  </div>
+  <div class="note">全局错误码文档对 -1 的建议：稍候重试，重试次数不超过 3 次。本章最多重发 3 次，次数从 dbo.NoticeSendLog 里数。</div>
+</div>
+</body></html>

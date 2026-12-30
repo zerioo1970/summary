@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td { vertical-align: top; padding: 8px 10px; font-size: 14.5px; }
+.y { color: #059669; font-weight: 700; } .x { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">文本、markdown、文本卡片怎样选</div>
+  <table class="rec">
+    <tr><th style="width:170px"></th><th>text（第 15 章）</th><th>markdown（第 16 章）</th><th>textcard（本章）</th></tr>
+    <tr><td>长度</td><td>2048 字节</td><td>2048 字节</td><td>标题 128 字符，描述 512 字符</td></tr>
+    <tr><td>格式</td><td>只有换行</td><td>标题、加粗、引用、3 种颜色</td><td>标题 + 灰/黑/高亮 3 种颜色</td></tr>
+    <tr><td>链接</td><td>文字里的 A 标签</td><td>[文字](地址)</td><td><b>整张卡片一个地址</b>，带按钮</td></tr>
+    <tr><td>微工作台（微信插件）</td><td class="y">能看</td><td class="x">不支持</td><td>⚠ 官方没写</td></tr>
+    <tr><td>id 转译</td><td class="y">支持 content</td><td class="x">没列</td><td class="y">支持 title、description</td></tr>
+    <tr><td>适合</td><td>短通知、兼容性第一</td><td>突出几个数字和状态</td><td>一张单据：点开看详情、去处理</td></tr>
+  </table>
+  <div class="note">依据官方文档「发送应用消息」各消息类型的参数说明和附录（内容已转述）。</div>
+</div>
+</body></html>

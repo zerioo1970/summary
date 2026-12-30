@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lv { border: 2px solid #94a3b8; border-radius: 10px; padding: 10px 14px; background: #f8fafc; margin: 0 auto; }
+.lv h3 { font-size: 16px; margin-bottom: 6px; }
+.lv .t { font-size: 14px; color: #374151; }
+.out { font-size: 14px; color: #92400e; background: #fffbeb; border: 1px dashed #d97706; border-radius: 8px; padding: 4px 10px; margin-top: 6px; }
+.out.g { color: #374151; background: #f1f5f9; border-color: #94a3b8; }
+.dn { text-align: center; color: #64748b; font-size: 15px; margin: 4px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">确认接收人：请求里写的人，一层层筛到真正收到的人</div>
+  <div class="lv req"><h3>① 请求里写的接收人</h3>
+    <div class="t">touser：zhangsan|lisi|sunqi|nobody　toparty：3　totag：2　（或 touser："@all"）</div></div>
+  <div class="dn">↓ 账号存在吗？部门、标签存在吗？</div>
+  <div class="lv"><h3>② 在可见范围里吗（第 3 章）</h3>
+    <div class="t">本书默认范围：销售部（含华东区）。孙七在根部门，不在范围里</div>
+    <div class="out">点名写的人、部门、标签不行 → 列进 invaliduser / invalidparty / invalidtag（errcode 仍是 0；全部不行 → 81013）</div>
+    <div class="out g">标签、部门里范围外的人；用 @all 时范围外的人 → 收不到，返回里也看不出来（模拟接口的规则，真实服务器未实测）</div></div>
+  <div class="dn">↓</div>
+  <div class="lv"><h3>③ 有基础接口许可吗（第 13 章）</h3>
+    <div class="out">没有 → unlicenseduser</div></div>
+  <div class="dn">↓</div>
+  <div class="lv warn"><h3>④ 投递时还会丢的（第 26、29 章）</h3>
+    <div class="t">同一成员每分钟超过 30 条、每小时超过 1000 条被丢弃；开了重复检查、内容一样的被挡掉</div>
+    <div class="out g">返回里看不出来，只能查发送记录</div></div>
+  <div class="dn">↓</div>
+  <div class="lv resp"><h3>⑤ 收到的人 = 写的人 − 无效名单 − 看不出来的那几种</h3>
+    <div class="t">返回里没有「收到的人」名单，只能用排除法；真实企业里到手机上确认</div></div>
+</div>
+</body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td { vertical-align: middle; padding: 8px 10px; }
+td.m { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; }
+.info { color: #16a34a; } .comment { color: #9ca3af; } .warning { color: #ea580c; }
+.q { border-left: 4px solid #d1d5db; padding-left: 8px; color: #4b5563; }
+code.c { font-family: "DejaVu Sans Mono", monospace; background: #f1f5f9; border-radius: 4px; padding: 1px 5px; color: #be123c; font-size: 13px; }
+.no td { background: #fef2f2; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">应用消息的 markdown 只支持一个子集</div>
+  <table class="rec">
+    <tr><th style="width:130px">语法</th><th>在 content 里写</th><th style="width:250px">手机上大致的样子</th></tr>
+    <tr><td>标题 1–6 级</td><td class="m"># 标题一 … ###### 标题六<br/><span style="font-family:'Noto Sans SC';color:#dc2626"># 和文字之间要有空格</span></td><td><b style="font-size:18px">报销审批结果</b></td></tr>
+    <tr><td>加粗</td><td class="m">**单号**</td><td><b>单号</b></td></tr>
+    <tr><td>链接</td><td class="m">[查看审批详情](https://oa.example.com/…)</td><td><span style="color:#2563eb">查看审批详情</span></td></tr>
+    <tr><td>行内代码</td><td class="m">`我的报销`<br/><span style="font-family:'Noto Sans SC';color:#4b5563">不支持跨行</span></td><td><code class="c">我的报销</code></td></tr>
+    <tr><td>引用</td><td class="m">&gt; 申请人：张三</td><td><div class="q">申请人：张三</div></td></tr>
+    <tr><td>字体颜色<br/>只有 3 种</td><td class="m">&lt;font color="info"&gt;已通过&lt;/font&gt;<br/>&lt;font color="comment"&gt;10:15&lt;/font&gt;<br/>&lt;font color="warning"&gt;1,280.00 元&lt;/font&gt;</td><td><span class="info">已通过</span>（绿色）<br/><span class="comment">10:15</span>（灰色）<br/><span class="warning">1,280.00 元</span>（橙红色）</td></tr>
+    <tr class="no"><td>不在子集里</td><td class="m">| 表格 |、![图片](…)、- 列表、*斜体*、&lt;font color="red"&gt;</td><td>官方没说怎样显示，⚠ 未实机验证（16.5）</td></tr>
+  </table>
+  <div class="note">语法清单按官方文档「附录：支持的 markdown 语法」整理（内容已转述）；右列是示意，实际样式以企业微信为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

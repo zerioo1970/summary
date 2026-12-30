@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 14px; vertical-align: top; }
+.m { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 6px; padding: 6px 9px; margin-bottom: 12px; word-break: break-all; }
+.y { color: #047857; font-weight: 700; }
+.n { color: #b91c1c; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">一次发送，逐个看返回字段：谁收到了，谁没收到，为什么</div>
+  <div class="k">请求：touser = "zhangsan|sunqi|nobody"，toparty = "3|99"，totag = "1|9"<br/>（可见范围：销售部，含华东区；赵六没有基础接口许可）</div>
+  <table class="rec">
+    <tr><th>写在请求里的</th><th>是谁</th><th>结果</th><th>出现在哪个返回字段</th></tr>
+    <tr><td class="m">zhangsan</td><td>张三，销售部</td><td class="y">√ 收到</td><td>不出现</td></tr>
+    <tr class="hl"><td class="m">sunqi</td><td>孙七，根部门，不在可见范围</td><td class="n">× 没收到</td><td class="m">invaliduser</td></tr>
+    <tr class="hl"><td class="m">nobody</td><td>账号不存在</td><td class="n">× 没收到</td><td class="m">invaliduser</td></tr>
+    <tr><td class="m">部门 3</td><td>华东区：王五、赵六</td><td>王五 <span class="y">√</span>；赵六 <span class="n">×</span></td><td>部门不出现；赵六进 <span class="m">unlicenseduser</span></td></tr>
+    <tr class="hl"><td class="m">部门 99</td><td>部门不存在</td><td class="n">× 没有人</td><td class="m">invalidparty</td></tr>
+    <tr><td class="m">标签 1</td><td>值班人员：李四、赵六</td><td>李四 <span class="y">√</span>；赵六同上</td><td>标签不出现</td></tr>
+    <tr class="hl"><td class="m">标签 9</td><td>标签不存在</td><td class="n">× 没有人</td><td class="m">invalidtag</td></tr>
+  </table>
+  <div class="k" style="margin-top:12px;background:#ecfdf5;border-color:#6ee7b7">返回：{"errcode":0, "invaliduser":"sunqi|nobody", "invalidparty":"99", "invalidtag":"9", "unlicenseduser":"zhaoliu", "msgid":"MOCK_MSG_000001_…"}</div>
+  <div class="note">收到的人：张三、王五、李四（模拟接口日志）。errcode 是 0，四个 invalid 字段却都不是空的。真实企业里谁收到了，要在手机上看，未实机验证。</div>
+</div>
+</body></html>

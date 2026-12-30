@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.step { display: flex; gap: 14px; align-items: stretch; margin-bottom: 8px; }
+.step .box { flex: 1; }
+.step .fail { width: 300px; border: 2px solid #dc2626; background: #fef2f2; border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.6; }
+.code { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; color: #b91c1c; }
+.down { text-align: left; padding-left: 160px; font-size: 22px; color: #64748b; line-height: 1; margin: 2px 0 6px; }
+.box { font-size: 15px; line-height: 1.6; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">一条 message/send 请求要过的几道检查</div>
+  <div class="step"><div class="box req"><b>1. access_token 对不对</b><br/>地址里有没有、是不是真的、过没过期</div>
+    <div class="fail">不对：<span class="code">41001</span> 缺少、<span class="code">40014</span> 不合法<br/>真实服务器实测：先查这一道</div></div>
+  <div class="down">↓</div>
+  <div class="step"><div class="box req"><b>2. agentid 对不对</b><br/>有没有写；是不是 token 所属的那个应用</div>
+    <div class="fail"><span class="code">41011</span> 没写、<span class="code">40056</span> 不合法、<span class="code">301002</span> 别的应用</div></div>
+  <div class="down">↓</div>
+  <div class="step"><div class="box req"><b>3. msgtype 和内容字段</b><br/>类型认不认识；同名字段在不在、内容空不空</div>
+    <div class="fail"><span class="code">40008</span> 类型不认识、<span class="code">44004</span> 内容为空</div></div>
+  <div class="down">↓</div>
+  <div class="step"><div class="box warn"><b>4. 接收人有没有效</b><br/>账号存在吗？在「通知助手」的可见范围内吗？</div>
+    <div class="fail">一个有效的都没有：<span class="code">81013</span><br/>部分无效：照常发，列进 invaliduser</div></div>
+  <div class="down">↓</div>
+  <div class="step"><div class="box resp"><b>全部通过：errcode 0，返回 msgid</b>，消息投递到每个有效接收人的应用会话</div></div>
+  <div class="note">第 1 道的顺序用真实服务器实测过（假 token 且不写 agentid，返回 40014）。第 2–4 道的先后顺序是模拟接口的写法，真实服务器 ⚠ 未实测。</div>
+</div>
+</body></html>

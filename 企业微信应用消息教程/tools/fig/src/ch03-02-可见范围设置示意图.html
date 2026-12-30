@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.dlg { border: 2px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 14px; }
+.dh { padding: 8px 14px; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
+.body { display: flex; }
+.left { flex: 1.2; padding: 10px 14px; border-right: 1px solid #e2e8f0; }
+.right { flex: 1; padding: 10px 14px; background: #f8fafc; }
+.tabs .tb { display: inline-block; padding: 2px 12px; border: 1px solid #cbd5e1; border-radius: 4px; margin-right: 6px; font-size: 13px; }
+.tabs .tb.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+.t { margin: 4px 0; }
+.l1 { margin-left: 22px; }
+.l2 { margin-left: 44px; }
+.cb { display: inline-block; width: 15px; height: 15px; border: 1.5px solid #64748b; border-radius: 3px; vertical-align: -2px; margin-right: 6px; text-align: center; line-height: 12px; font-size: 12px; }
+.cb.on { background: #2563eb; border-color: #2563eb; color: #fff; }
+.cb.half { background: #bfdbfe; border-color: #2563eb; }
+.chip { display: inline-block; background: #dbeafe; border-radius: 12px; padding: 1px 10px; margin: 3px 4px 3px 0; }
+.foot { padding: 8px 14px; border-top: 1px solid #e2e8f0; text-align: right; }
+.btn { display: inline-block; background: #2563eb; color: #fff; border-radius: 4px; padding: 2px 14px; margin-left: 8px; }
+.btn.g { background: #e2e8f0; color: #334155; }
+.mark { display: inline-block; width: 22px; height: 22px; border-radius: 11px; background: #dc2626; color: #fff; text-align: center; line-height: 22px; font-weight: 700; font-size: 13px; margin-right: 6px; }
+.stamp { float: right; border: 2px solid #d97706; color: #d97706; padding: 2px 10px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+.path { font-size: 14px; margin-bottom: 10px; color: #334155; }
+</style></head><body>
+<div class="fig">
+  <div class="title">设置可见范围：按部门、成员、标签选 <span class="stamp">示意图，不是截图</span></div>
+  <div class="path"><span class="mark">1</span>应用管理 › 应用 › 通知助手 › 可见范围 ›「编辑」</div>
+  <div class="dlg">
+    <div class="dh">选择可见范围</div>
+    <div class="body">
+      <div class="left">
+        <div class="tabs"><span class="mark">2</span><span class="tb on">组织架构</span><span class="tb">标签</span></div>
+        <div class="t" style="margin-top:8px"><span class="cb half"></span>示例科技有限公司（根部门）</div>
+        <div class="t l1"><span class="cb on">√</span>销售部 <span style="color:#64748b">（勾选后包含下级部门）</span></div>
+        <div class="t l2"><span class="cb on">√</span>华东区</div>
+        <div class="t l2"><span class="cb on">√</span>王五　<span class="cb on">√</span>赵六</div>
+        <div class="t l1"><span class="cb on">√</span>张三　<span class="cb on">√</span>李四</div>
+        <div class="t l1"><span class="cb"></span>孙七</div>
+      </div>
+      <div class="right">
+        <div><span class="mark">3</span>已选择</div>
+        <div style="margin-top:6px"><span class="chip">销售部</span></div>
+        <div style="color:#64748b;font-size:13px;margin-top:10px">也可以在这里同时选单个成员、<br/>或切到「标签」页选标签</div>
+      </div>
+    </div>
+    <div class="foot"><span class="btn g">取消</span><span class="btn"><span class="mark" style="background:#fff;color:#dc2626">4</span>确定</span></div>
+  </div>
+  <div class="note">选部门 = 部门下所有子部门和成员都在范围内；选标签 = 标签里的成员和部门都在范围内（官方「基本概念介绍」，内容已转述）。<br/>示意图，按官方文档描述绘制，按钮和页签名称以企业微信后台为准（⚠ 未实机验证）。</div>
+</div>
+</body></html>

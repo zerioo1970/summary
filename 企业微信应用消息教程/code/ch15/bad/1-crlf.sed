@@ -1,0 +1,2 @@
+/ReplaceLineEndings/d
+s/$/\r/

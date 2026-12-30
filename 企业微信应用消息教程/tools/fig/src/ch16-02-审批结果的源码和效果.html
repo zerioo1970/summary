@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.lane { display: flex; gap: 22px; align-items: flex-start; }
+.src { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; line-height: 1.85; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 14px; width: 470px; }
+.src .h { color: #93c5fd; } .src .t { color: #fca5a5; } .src .s { color: #fde68a; }
+.phone { width: 310px; border: 3px solid #334155; border-radius: 26px; background: #ededed; overflow: hidden; }
+.bar { background: #f7f7f7; border-bottom: 1px solid #d4d4d4; text-align: center; font-size: 15px; font-weight: 700; padding: 12px 6px 10px; }
+.msgs { padding: 12px 10px 16px; }
+.time { text-align: center; font-size: 12px; color: #9ca3af; margin: 4px 0 10px; }
+.card { background: #fff; border-radius: 6px; padding: 10px 12px; font-size: 14px; line-height: 1.7; }
+.q { border-left: 4px solid #d1d5db; padding-left: 8px; color: #4b5563; margin: 4px 0; }
+.info { color: #16a34a; } .comment { color: #9ca3af; } .warning { color: #ea580c; }
+code.c { font-family: "DejaVu Sans Mono", monospace; background: #f1f5f9; border-radius: 4px; padding: 1px 4px; color: #be123c; font-size: 12.5px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">第 1 步的 markdown 源码，和它在手机上的样子</div>
+  <div class="lane">
+    <div class="src">
+      <span class="h">## 报销审批结果</span><br/>
+      <span class="t">**</span>单号<span class="t">**</span>：BX20261216-008<br/>
+      <span class="t">&gt;</span> 申请人：张三<br/>
+      <span class="t">&gt;</span> 金额：<span class="t">&lt;font color="warning"&gt;</span>1,280.00 元<span class="t">&lt;/font&gt;</span><br/>
+      <span class="t">&gt;</span> 状态：<span class="t">&lt;font color="info"&gt;</span>已通过<span class="t">&lt;/font&gt;</span><br/>
+      <span class="t">&gt;</span> 审批时间：<span class="t">&lt;font color="comment"&gt;</span><br/>
+      &nbsp;&nbsp;2026-12-16 10:15<span class="t">&lt;/font&gt;</span><br/>
+      <span style="color:#64748b">（空行）</span><br/>
+      可以在 <span class="t">`</span>我的报销<span class="t">`</span> 里查看，或者点击：<br/>
+      <span class="t">[</span>查看审批详情<span class="t">](</span><span class="s">https://oa.example.com/…</span><span class="t">)</span>
+      <div style="margin-top:10px;color:#94a3b8;font-family:'Noto Sans SC';font-size:13px">红色的是 markdown 记号，362 字节（实测）</div>
+    </div>
+    <div class="phone">
+      <div class="bar">通知助手</div>
+      <div class="msgs">
+        <div class="time">10:16</div>
+        <div class="card">
+          <div style="font-size:17px;font-weight:700">报销审批结果</div>
+          <b>单号</b>：BX20261216-008
+          <div class="q">申请人：张三<br/>金额：<span class="warning">1,280.00 元</span><br/>状态：<span class="info">已通过</span><br/>审批时间：<span class="comment">2026-12-16 10:15</span></div>
+          可以在 <code class="c">我的报销</code> 里查看，或者点击：<span style="color:#2563eb">查看审批详情</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">示意图，按官方文档的语法说明绘制，实际界面以企业微信为准（⚠ 未实机验证）。markdown 消息只能在企业微信里看，微工作台（微信插件）不支持。</div>
+</div>
+</body></html>

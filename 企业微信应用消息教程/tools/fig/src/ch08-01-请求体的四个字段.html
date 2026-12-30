@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.json { font-family: "DejaVu Sans Mono", monospace; font-size: 15px; line-height: 2; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 16px 18px; width: 400px; }
+.json .k { color: #93c5fd; } .json .s { color: #fde68a; } .json .d { color: #86efac; }
+.n { display: inline-block; width: 22px; height: 22px; border-radius: 11px; color: #fff; text-align: center; font-size: 13px; line-height: 22px; font-family: "Noto Sans SC", sans-serif; margin-right: 6px; }
+.n1 { background: #2563eb; } .n2 { background: #d97706; } .n3 { background: #059669; } .n4 { background: #7c3aed; } .n5 { background: #64748b; }
+table.rec td { vertical-align: top; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">message/send 请求体：四个字段各管一件事</div>
+  <div class="row">
+    <div>
+      <div class="json">
+        <span style="color:#94a3b8">POST …/message/send?access_token=</span><span class="n n5">0</span><br/>
+        {<br/>
+        &nbsp;&nbsp;<span class="n n1">1</span><span class="k">"touser"</span>: <span class="s">"zhangsan"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n2">2</span><span class="k">"msgtype"</span>: <span class="s">"text"</span>,<br/>
+        &nbsp;&nbsp;<span class="n n3">3</span><span class="k">"agentid"</span>: <span class="d">1000002</span>,<br/>
+        &nbsp;&nbsp;<span class="n n4">4</span><span class="k">"text"</span>: {<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"content"</span>: <span class="s">"你的报销单已审批通过。"</span><br/>
+        &nbsp;&nbsp;}<br/>
+        }
+      </div>
+    </div>
+    <div class="col">
+      <table class="rec">
+        <tr><th style="width:64px">编号</th><th>管什么</th></tr>
+        <tr><td><span class="n n5">0</span></td><td>用哪个应用的凭证。access_token 由「通知助手」的 Secret 换来</td></tr>
+        <tr><td><span class="n n1">1</span></td><td>发给谁：成员的<b>账号</b>，不是姓名、不是手机号</td></tr>
+        <tr><td><span class="n n2">2</span></td><td>哪种消息：决定内容放在哪个字段里</td></tr>
+        <tr><td><span class="n n3">3</span></td><td>用哪个应用发：必须和 <span class="n n5">0</span> 是同一个应用，整数</td></tr>
+        <tr><td><span class="n n4">4</span></td><td>和 msgtype 同名的字段，装这种消息的内容</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">touser、toparty、totag 三选一或组合，本章只用 touser。toparty 见第 10 章，totag 见第 11 章。</div>
+</div>
+</body></html>

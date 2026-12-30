@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.flow { display: flex; gap: 8px; align-items: stretch; }
+.flow .box { flex: 1; font-size: 14px; }
+.flow .box h3 { font-size: 15px; }
+.ar { align-self: center; font-size: 24px; color: #64748b; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; }
+</style></head><body>
+<div class="fig">
+  <div class="title">撤回发错的通知：从通知编号找到 msgid</div>
+  <div class="flow">
+    <div class="box"><h3>① 输入通知编号</h3><code>dotnet run -- 6</code></div>
+    <div class="ar">→</div>
+    <div class="box req"><h3>② 查 msgid</h3>dbo.Notice 的 Status 要是 1；<br/>dbo.NoticeSendLog 里 ErrCode = 0 的最后一条的 MsgId</div>
+    <div class="ar">→</div>
+    <div class="box"><h3>③ message/recall</h3><code>{"msgid":"…"}</code><br/>24 小时内有效</div>
+    <div class="ar">→</div>
+    <div class="box resp"><h3>④ 记结果</h3>发送记录写一行「撤回：…」；成功时 Status 改成 3</div>
+  </div>
+  <table class="rec" style="margin-top:16px">
+    <tr><th>情况</th><th>程序怎样做</th><th>实测</th></tr>
+    <tr><td>Status = 1，24 小时内</td><td>撤回，errcode 0，Status 改成 3</td><td>模拟接口</td></tr>
+    <tr><td>Status = 0 / 2（没发出去）</td><td>不调接口，提示「只有已发送的才能撤回」</td><td>模拟接口</td></tr>
+    <tr><td>Status = 3（已经撤回过）</td><td>不调接口，同上</td><td>模拟接口</td></tr>
+    <tr><td>超过 24 小时</td><td>接口返回 42052，记下来，Status 保持 1</td><td>模拟接口</td></tr>
+  </table>
+  <div class="note">撤回只能撤企业微信里的消息，微信插件端收到的撤不回（官方文档）。撤回以后接收人会话里看到什么，未实机验证。</div>
+</div>
+</body></html>

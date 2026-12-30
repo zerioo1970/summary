@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.bytes { display: flex; gap: 3px; margin: 8px 0 4px; flex-wrap: wrap; }
+.b { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 5px; background: #f8fafc; }
+.b.k { background: #dbeafe; border-color: #93c5fd; }
+.b.x { background: #fee2e2; border-color: #f87171; }
+.ch { display: flex; gap: 3px; font-size: 15px; }
+.cut { border-left: 3px dashed #dc2626; padding-left: 6px; color: #dc2626; font-size: 14px; }
+.cols { display: flex; gap: 20px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">2048 是字节数：中文一个字 3 字节，截断可能落在一个字的中间</div>
+  <div class="cols">
+    <div class="box" style="width:300px">
+      <h3>每个字符占几个字节（第 3 步实测）</h3>
+      <table class="rec">
+        <tr><th>字符</th><th>Length</th><th>UTF-8 字节</th></tr>
+        <tr><td>A、8、\n</td><td>1</td><td>1</td></tr>
+        <tr><td>好、，</td><td>1</td><td>3</td></tr>
+        <tr><td>表情符号（U+1F600）</td><td>2</td><td>4</td></tr>
+      </table>
+      <div class="note">2048 字节约等于 682 个汉字。<br/>判断长度用 <b>Encoding.UTF8.GetByteCount</b>，不要用 Length。</div>
+    </div>
+    <div class="box warn" style="flex:1">
+      <h3>40 行日报 2610 字节，第 2048 字节落在哪里</h3>
+      <div style="font-size:14px;margin:6px 0">前 31 行完整（2025 字节），第 32 行：</div>
+      <div class="bytes">
+        <span class="b">第 32 行：</span><span class="b">华 3</span><span class="b">东 3</span><span class="b">区 3</span>
+        <span class="b x">今的第 1 字节</span><span class="cut">第 2048 字节到此为止</span>
+      </div>
+      <div style="font-size:14px;line-height:1.8;margin-top:10px">
+        <b>服务器截断</b>（官方：超过将截断）：留下「第 32 行：华东区」和半个「今」。<br/>
+        　模拟接口丢掉半个字；真实服务器怎样处理半个字 ⚠ 未实测<br/>
+        <b>自己先截断</b>（练习 2）：按完整的字累加，留 3 字节给「…」，<br/>
+        　结果是「第 32 行：华东…」，共 2047 字节，不会出现半个字
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

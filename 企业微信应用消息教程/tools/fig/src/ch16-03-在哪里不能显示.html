@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.three { display: flex; gap: 16px; }
+.three .box { flex: 1; min-height: 210px; font-size: 14.5px; line-height: 1.75; }
+.big { font-size: 26px; font-weight: 700; }
+.ok { color: #059669; } .bad { color: #dc2626; } .unk { color: #d97706; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">同一条 markdown，在哪里能正常显示</div>
+  <div class="three">
+    <div class="box resp">
+      <h3>企业微信 App</h3>
+      <div class="big ok">√</div>
+      官方列出的子集（标题、加粗、链接、行内代码、引用、三种颜色）正常显示。<br/>
+      <span style="color:#4b5563">⚠ 手机上的样子未实机验证；电脑版是否完全一致 ⚠ 未核实</span>
+    </div>
+    <div class="box" style="border-color:#dc2626;background:#fef2f2">
+      <h3>微工作台（原企业号，微信插件）</h3>
+      <div class="big bad">×</div>
+      官方原话的意思：微工作台不支持展示 markdown 消息。<br/>
+      在个人微信里收企业消息的员工看不到这条内容（具体显示成什么 ⚠ 未实机验证）。<br/>
+      <b>要兼顾这些人，改发文本消息</b>
+    </div>
+    <div class="box warn">
+      <h3>子集以外的语法</h3>
+      <div class="big unk">?</div>
+      表格 <span class="mono">| a | b |</span>、图片 <span class="mono">![]()</span>、列表、斜体……<br/>
+      官方没写会怎样显示。一般 markdown 渲染器会把不认识的记号<b>按原文字显示</b>（⚠ 未实机验证）。<br/>
+      接口照样返回成功（模拟接口实测）
+    </div>
+  </div>
+  <div class="note">依据官方文档「发送应用消息 → markdown 消息」的说明（内容已转述）。</div>
+</div>
+</body></html>

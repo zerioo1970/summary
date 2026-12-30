@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-top: 6px; line-height: 1.6; white-space: pre; }
+.box { margin-bottom: 12px; font-size: 14.5px; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">数组里的匿名对象：字段不一样时怎么写</div>
+  <div class="box resp"><h3>√ 每项字段完全相同：new[] 能推断出一个类型</h3>
+<div class="k">new[] { new { keyname = "申请人", value = "李四" },
+        new { keyname = "审批人", value = "张三" } }</div></div>
+  <div class="box warn"><h3>× 字段不同：编译报错 CS0826（找不到隐式类型数组的最佳类型）</h3>
+<div class="k">new[] { new { keyname = "申请人", value = "李四" },
+        new { type = 1, keyname = "报销单", value = "点击查看", url = detailUrl } }</div></div>
+  <div class="row">
+    <div class="col box req"><h3>解决 1：声明成 object[]</h3>
+<div class="k">new object[] { new { … }, new { type = 1, … } }</div>
+      每个元素按自己的实际类型序列化，<br/>写法改动最小（第 2 步）</div>
+    <div class="col box req"><h3>解决 2：JsonArray + JsonObject</h3>
+<div class="k">var item = new JsonObject { ["keyname"] = k };
+if (url != null) item["url"] = url;</div>
+      字段按条件增减，适合从数据生成（练习 2）</div>
+  </div>
+  <div class="note">字段名相同但顺序不同、或者同名字段类型不同（一个 int、一个 string），也是不同的匿名类型，同样报 CS0826。</div>
+</div>
+</body></html>

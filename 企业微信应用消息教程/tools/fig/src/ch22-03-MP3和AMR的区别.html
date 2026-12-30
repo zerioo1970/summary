@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.col .box { font-size: 14.5px; line-height: 1.7; }
+.k { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">同一段 3 秒提示音：MP3 和 AMR 的区别</div>
+  <div class="row">
+    <div class="col">
+      <div class="box warn">
+        <h3>notice.mp3（24493 字节）</h3>
+        文件开头：<div class="k">49 44 33 …　即 "ID3"</div>
+        44.1kHz 双声道，64kbit/s<br/>
+        模拟接口默认：<b>上传成功</b>（只检查大小）<br/>
+        MOCK_MEDIA_FORMAT=1：<b>40004</b>
+      </div>
+    </div>
+    <div class="col">
+      <div class="box resp">
+        <h3>notice.amr（4838 字节）</h3>
+        文件开头：<div class="k">23 21 41 4D 52 0A　即 "#!AMR\n"</div>
+        8kHz 单声道，12.2kbit/s<br/>
+        每 20 毫秒一帧，每帧 32 字节<br/>
+        (4838 − 6) ÷ 32 × 0.02 ≈ <b>3.0 秒</b>
+      </div>
+    </div>
+  </div>
+  <div class="note">只改扩展名不会改变内容：把 notice.mp3 改名成 notice.amr，开头仍是 "ID3"。<br/>真实服务器怎样判断格式（看文件头还是扩展名）⚠ 未实测。12.2kbit/s 以外的 AMR 每帧字节数不同，估算时长会不准。</div>
+</div>
+</body></html>

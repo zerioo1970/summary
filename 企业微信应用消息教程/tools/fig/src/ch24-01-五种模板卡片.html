@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 14.5px; }
+.y { color: #059669; font-weight: 700; }
+.n { color: #dc2626; font-weight: 700; }
+</style></head><body>
+<div class="fig">
+  <div class="title">模板卡片的五种 card_type</div>
+  <table class="rec">
+    <tr><th>card_type</th><th>中文名</th><th>卡片上能做什么</th><th>要回调地址吗</th><th>本书</th></tr>
+    <tr class="hl2"><td class="mono">text_notice</td><td>文本通知型</td><td>看文字，点卡片跳转</td><td class="y">不要</td><td>第 24 章</td></tr>
+    <tr class="hl2"><td class="mono">news_notice</td><td>图文展示型</td><td>看大图或左图右文，点卡片跳转</td><td class="y">不要</td><td>第 25 章</td></tr>
+    <tr><td class="mono">button_interaction</td><td>按钮交互型</td><td>点「同意」「驳回」等按钮</td><td class="n">要</td><td>附录 D</td></tr>
+    <tr><td class="mono">vote_interaction</td><td>投票选择型</td><td>单选、多选后提交</td><td class="n">要</td><td>附录 D</td></tr>
+    <tr><td class="mono">multiple_interaction</td><td>多项选择型</td><td>多个下拉框选择后提交</td><td class="n">要</td><td>附录 D</td></tr>
+  </table>
+  <div class="note">文本通知型、图文展示型填了 action_menu（右上角菜单）后也变成要回调的卡片，本书不用。<br/>官方文档写明：没有配置回调接口的应用不可发送支持回调的卡片（90236，内容已转述）。<br/>客户端版本：文本通知型、图文展示型、按钮交互型要 3.1.6 及以上，投票、多项选择要 3.1.12 及以上；微工作台不显示模板卡片。</div>
+</div>
+</body></html>

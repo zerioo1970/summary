@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td { vertical-align: middle; padding: 8px 10px; }
+td.m { font-family: "DejaVu Sans Mono", monospace; font-size: 13.5px; }
+.gray { color: #9ca3af; } .hl { color: #2563eb; }
+.no td { background: #fef2f2; }
+</style></head><body>
+<div class="fig" style="width:820px">
+  <div class="title">description 里能用的写法：三种颜色和换行</div>
+  <table class="rec">
+    <tr><th style="width:160px">想要的效果</th><th>description 里写</th><th style="width:200px">卡片上</th></tr>
+    <tr><td>灰色（日期、次要信息）</td><td class="m">&lt;div class="gray"&gt;2026年12月16日&lt;/div&gt;</td><td class="gray">2026年12月16日</td></tr>
+    <tr><td>默认黑色（正文）</td><td class="m">&lt;div class="normal"&gt;合同号：HT-2026-0158&lt;/div&gt;</td><td>合同号：HT-2026-0158</td></tr>
+    <tr><td>高亮（要对方做的事）</td><td class="m">&lt;div class="highlight"&gt;请在 12 月 25 日前续签&lt;/div&gt;</td><td class="hl">请在 12 月 25 日前续签</td></tr>
+    <tr><td>同一块里换行</td><td class="m">客户：示例客户&lt;br&gt;到期日：2026-12-31</td><td>客户：示例客户<br/>到期日：2026-12-31</td></tr>
+    <tr><td>每个 div 自成一行</td><td class="m">&lt;/div&gt;&lt;div …&gt; 之间不用加 &lt;br&gt;</td><td>自动分行</td></tr>
+    <tr class="no"><td>不在说明里的写法</td><td class="m">\n 换行、&lt;b&gt;、&lt;font color&gt;、class="red"</td><td>官方没写，⚠ 未实机验证</td></tr>
+  </table>
+  <div class="note">按官方文档「文本卡片消息 → 特殊说明」整理（内容已转述）：支持用 br 标签或空格换行，div 的 class 内置 gray、highlight、normal 三种颜色。卡片上的样子是示意，⚠ 未实机验证。</div>
+</div>
+</body></html>

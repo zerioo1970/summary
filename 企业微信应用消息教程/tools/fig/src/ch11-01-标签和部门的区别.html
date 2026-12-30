@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.dept { border: 2px solid #94a3b8; border-radius: 12px; padding: 10px 14px; background: #f8fafc; }
+.dept .h { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.sub { margin-top: 10px; background: #fff; }
+.p { display: inline-block; margin: 3px 6px 3px 0; padding: 3px 10px; border-radius: 14px; font-size: 14.5px; background: #e2e8f0; border: 2px solid transparent; }
+.t1 { background: #fde68a; } .t2 { border-color: #7c3aed; }
+.legend { font-size: 14.5px; margin-top: 12px; line-height: 1.9; }
+.sw { display: inline-block; width: 30px; height: 16px; border-radius: 8px; vertical-align: -3px; margin-right: 4px; }
+</style></head><body>
+<div class="fig" style="width:900px">
+  <div class="title">部门是一棵树，标签是贴在人身上的签</div>
+  <div class="row">
+    <div class="col">
+      <div class="dept">
+        <div class="h">1 示例科技有限公司</div>
+        <span class="p t2">孙七</span>
+        <div class="dept sub">
+          <div class="h">2 销售部</div>
+          <span class="p t2">张三</span><span class="p t1">李四</span>
+          <div class="dept sub">
+            <div class="h">3 华东区</div>
+            <span class="p t2">王五</span><span class="p t1">赵六</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="width:340px">
+      <table class="rec">
+        <tr><th style="width:70px;white-space:nowrap"></th><th>部门</th><th>标签</th></tr>
+        <tr><td>结构</td><td>上下级的树</td><td>平的，没有上下级</td></tr>
+        <tr><td style="white-space:nowrap">一个人</td><td>在一个或几个部门</td><td>可以有很多个标签</td></tr>
+        <tr><td style="white-space:nowrap">跨部门</td><td>不能</td><td>能</td></tr>
+        <tr><td>代表</td><td>组织结构</td><td>一类人</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="sw" style="background:#fde68a"></span>标签 1「值班人员」：李四、赵六，分别在销售部和华东区<br/>
+    <span class="sw" style="border:2px solid #7c3aed"></span>标签 2「管理层」：张三、王五、孙七，三个人在三个不同的部门
+  </div>
+  <div class="note">成员调到别的部门，身上的标签不跟着变。标签里也可以放整个部门（11.3 节），本书示例的两个标签只放了成员。</div>
+</div>
+</body></html>

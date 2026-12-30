@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.wire { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; line-height: 1.9; border-radius: 10px; overflow: hidden; border: 2px solid #94a3b8; }
+.wire div { padding: 2px 14px; }
+.h { background: #e0e7ff; } .b { background: #fde68a; } .p { background: #dbeafe; } .d { background: #dcfce7; } .e { background: #f1f5f9; }
+.lane { display: flex; gap: 18px; }
+.lbl { font-size: 14px; line-height: 1.9; width: 290px; }
+.lbl div { padding: 2px 0; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; border: 1px solid #94a3b8; }
+</style></head><body>
+<div class="fig" style="width:880px">
+  <div class="title">第 2 步实际发出的请求（模拟接口实测记录）</div>
+  <div class="lane">
+    <div class="wire" style="flex:1">
+      <div class="h">POST /cgi-bin/media/upload?access_token=…&amp;type=file</div>
+      <div class="h">Content-Type: multipart/form-data; boundary=----WeComBoundary8df5bd…</div>
+      <div class="e">（空行，下面是请求体）</div>
+      <div class="b">------WeComBoundary8df5bd…</div>
+      <div class="p">Content-Disposition: form-data; name="media";</div>
+      <div class="p">&nbsp;&nbsp;filename="price-notice.txt"; filelength=138</div>
+      <div class="p">Content-Type: application/octet-stream</div>
+      <div class="e">（空行）</div>
+      <div class="d">2027 年产品价格调整通知</div>
+      <div class="d">自 2027-01-01 起，A 系列产品单价上调 5%，…</div>
+      <div class="d">详情请咨询销售部张三。</div>
+      <div class="b">------WeComBoundary8df5bd…--</div>
+    </div>
+    <div class="lbl">
+      <div><span class="sw" style="background:#e0e7ff"></span><b>请求头</b>：type 在地址上；boundary 说明分隔线是什么</div>
+      <div><span class="sw" style="background:#fde68a"></span><b>分隔线</b>：前面多两个减号；最后一条末尾再加两个减号表示结束</div>
+      <div><span class="sw" style="background:#dbeafe"></span><b>文件部分的头</b>：name 必须是 media；filename 决定接收人看到的文件名</div>
+      <div><span class="sw" style="background:#dcfce7"></span><b>文件内容</b>：原样的字节，不转码。图片就是 PNG 的二进制</div>
+      <div style="margin-top:10px;color:#4b5563">分隔线、空行、结束线都由 MultipartFormDataContent 生成，你只放「头 + 内容」这一部分。</div>
+    </div>
+  </div>
+</div>
+</body></html>

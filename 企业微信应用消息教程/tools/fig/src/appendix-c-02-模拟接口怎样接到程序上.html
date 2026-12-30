@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+.win { border: 2px solid #334155; border-radius: 8px; overflow: hidden; }
+.win .bar { background: #334155; color: #fff; font-size: 14px; padding: 5px 10px; }
+.win .body { background: #0f172a; color: #e2e8f0; font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 12.5px; padding: 10px; line-height: 1.6; min-height: 150px; word-break: break-all; }
+.g { color: #86efac; } .y { color: #fde68a; }
+.chg { margin-top: 14px; }
+.arrow { font-size: 16px; margin: 10px 0 0; }
+</style></head><body>
+<div class="fig">
+  <div class="title">在自己电脑上跑模拟接口：两个窗口，改一处地址</div>
+  <div class="row">
+    <div class="col"><div class="win"><div class="bar">窗口 1：模拟接口（不要关）</div><div class="body">
+      PS D:\wecom-msg&gt; py tools\mock_wecom.py<br>
+      <span class="y">GET /cgi-bin/gettoken?corpid=ww…</span><br>
+      <span class="y">POST /cgi-bin/message/send?access_token=MOCK_…</span> {"touser":"zhangsan",…}<br>
+      <span class="g">[收到] zhangsan 张三  text  …</span>
+    </div></div></div>
+    <div class="col"><div class="win"><div class="bar">窗口 2：你的程序</div><div class="body">
+      PS D:\wecom-msg\AppCDemo&gt; dotnet run<br>
+      gettoken  HTTP 200  {"errcode": 0, …}<br>
+      HTTP 200，返回原文：{"errcode": 0, … "msgid": "MOCK_MSG_000001_…"}<br>
+      已发送
+    </div></div></div>
+  </div>
+  <div class="arrow">⇄　http://127.0.0.1:18080（只在本机）</div>
+  <table class="rec chg">
+    <tr><th>Program.cs 里只改这一处</th><th>练完改回去</th></tr>
+    <tr class="hl"><td class="mono">new Uri("http://127.0.0.1:18080/cgi-bin/")</td><td class="mono">new Uri("https://qyapi.weixin.qq.com/cgi-bin/")</td></tr>
+  </table>
+  <div class="note">企业 ID 以 ww 开头、Secret 不为空就能取到 token。可见范围、频率限制等用 MOCK_* 环境变量在启动前设置，改了要重启。</div>
+</div>
+</body></html>

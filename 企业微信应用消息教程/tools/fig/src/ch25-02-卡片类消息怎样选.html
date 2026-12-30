@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css">
+<style>
+table.rec td, table.rec th { font-size: 13.5px; vertical-align: top; }
+table.rec th:first-child { width: 96px; }
+</style></head><body>
+<div class="fig" style="width:860px">
+  <div class="title">文本卡片、图文消息、模板卡片怎样选</div>
+  <table class="rec">
+    <tr><th></th><th>textcard<br/>文本卡片（第 17 章）</th><th>news / mpnews<br/>图文消息（第 18、23 章）</th><th>text_notice<br/>文本通知型（第 24 章）</th><th>news_notice<br/>图文展示型（本章）</th></tr>
+    <tr><td>图片</td><td>没有</td><td>picurl 网址 / 先上传封面</td><td>没有（只有来源小图标）</td><td>大图或左图右文，网址</td></tr>
+    <tr><td>关键数字放大</td><td>没有，只能高亮文字</td><td>没有</td><td>emphasis_content</td><td>没有</td></tr>
+    <tr><td>键值列表</td><td>没有</td><td>没有</td><td>最多 6 项</td><td>最多 6 项</td></tr>
+    <tr><td>跳转</td><td>1 个 url + 按钮文字</td><td>每篇 1 个 url；mpnews 是正文页</td><td>card_action + jump_list 最多 3 个</td><td>同左</td></tr>
+    <tr><td>一次几篇</td><td>1</td><td>1–8 篇</td><td>1</td><td>1</td></tr>
+    <tr><td>保密 safe</td><td>没有</td><td>news 没有 / mpnews 0、1、2</td><td>没有</td><td>没有</td></tr>
+    <tr><td>客户端要求</td><td>都能显示</td><td>都能显示</td><td colspan="2">3.1.6 及以上；微工作台不显示</td></tr>
+    <tr class="hl2"><td>适合</td><td>一句话通知 + 一个链接，要求兼容性最好</td><td>文章、几篇新闻一起发；正文要存在企业微信用 mpnews</td><td>审批结果、到期提醒、告警：一个数字 + 几行明细</td><td>新品、活动、海报类通知：一张图 + 几段说明</td></tr>
+  </table>
+  <div class="note">来源：发送应用消息 90236 各消息类型的参数表（内容已转述）。各卡片在手机上的实际样子 ⚠ 未实机验证。</div>
+</div>
+</body></html>
