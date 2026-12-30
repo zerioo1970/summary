@@ -3,16 +3,16 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "自建应用的Secret";       // 读取成员要用哪个 Secret，见 14.2
+string appSecret = "自建应用的Secret";    // 读取成员要用哪个 Secret，见 14.2
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 string userId = "zhangsan";
-var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={userId}");
+var u = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={appToken}&userid={userId}");
 if ((int)u!["errcode"]! != 0) { Console.WriteLine(u.ToJsonString()); return; }
 
 // ① 普通字符串字段。敏感字段可能整个不返回，(string?) 取到 null，所以用 ?? 给个说明

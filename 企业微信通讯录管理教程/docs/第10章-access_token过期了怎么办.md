@@ -146,24 +146,24 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
+string syncSecret = "通讯录同步的Secret"; // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token，顺便看看有效期 expires_in
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
-Console.WriteLine($"取得 access_token，有效期 {tokenJson["expires_in"]} 秒");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
+Console.WriteLine($"取得 access_token，有效期 {syncJson["expires_in"]} 秒");
 
 // ② 马上用它读一个成员
-var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid=zhangsan");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
 Console.WriteLine($"第 1 次读取：{user["name"]}");
 
 // ③ 等 5 秒，再用同一个 token 读一次
 await Task.Delay(TimeSpan.FromSeconds(5));
-user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid=zhangsan");
+user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid=zhangsan");
 if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
 Console.WriteLine($"5 秒后第 2 次读取：{user["name"]}");
 ```
@@ -196,7 +196,7 @@ PS D:\wecom-study\Ch10Demo> dotnet run
 
 | 代码 / 现象 | 说明 |
 |---|---|
-| `tokenJson["expires_in"]` | 有效秒数。真实服务器正常是 7200。只是打印，所以直接放进插值，不用 `(int)` 转换（第 9 章 9.6 节） |
+| `syncJson["expires_in"]` | 有效秒数。真实服务器正常是 7200。只是打印，所以直接放进插值，不用 `(int)` 转换（第 9 章 9.6 节） |
 | `await Task.Delay(TimeSpan.FromSeconds(5))` | 让程序等 5 秒，不占 CPU。用来模拟「程序跑了很久」 |
 | 第 2 次读取得到 42001 | 同一个 token，3 秒前能用，现在不能用了。程序在第 9 章的标准判断那里停下 |
 
@@ -212,28 +212,28 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
+string syncSecret = "通讯录同步的Secret"; // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 程序开始时取一次 token
-string? token = await GetToken();
-if (token == null) return;
+string? syncToken = await GetToken();
+if (syncToken == null) return;
 
 // ② 逐个读成员。读的时候 token 可能过期
 string[] userIds = ["zhangsan", "lisi", "wangwu", "zhaoliu", "sunqi"];
 foreach (var id in userIds)
 {
-    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     int errcode = (int)user!["errcode"]!;
 
     // ③ 42001 过期、40014 无效：重新取一次 token，用新 token 把这个人再读一次
     if (errcode == 42001 || errcode == 40014)
     {
         Console.WriteLine($"{id}：token 不能用了（{errcode}），重新取 token 后重试");
-        token = await GetToken();
-        if (token == null) return;
-        user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+        syncToken = await GetToken();
+        if (syncToken == null) return;
+        user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     }
 
     // ④ 重试以后还不是 0，就不是 token 的问题了，按第 9 章的写法结束
@@ -246,10 +246,10 @@ foreach (var id in userIds)
 // 取 token 的几行写成本地函数，因为开头和重试时都要用
 async Task<string?> GetToken()
 {
-    var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-    if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return null; }
-    Console.WriteLine($"取得 access_token，有效期 {tokenJson["expires_in"]} 秒");
-    return (string)tokenJson["access_token"]!;
+    var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+    if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return null; }
+    Console.WriteLine($"取得 access_token，有效期 {syncJson["expires_in"]} 秒");
+    return (string)syncJson["access_token"]!;
 }
 ```
 
@@ -289,13 +289,13 @@ GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0003_0123456789abcdef&useri
 
 | 代码 | 作用 |
 |---|---|
-| `async Task<string?> GetToken()` | 本地函数（local function，写在方法里面的函数），可以直接用外面的 `http`、`corpId`、`secret`。取失败时打印返回并返回 `null`。写在文件末尾，前面照样能调用 |
+| `async Task<string?> GetToken()` | 本地函数（local function，写在方法里面的函数），可以直接用外面的 `http`、`corpId`、`syncSecret`。取失败时打印返回并返回 `null`。写在文件末尾，前面照样能调用 |
 | `async`、`Task<string?>` | 函数里面用了 `await`，函数前面就要加 `async`；返回类型写成 `Task<string?>`，调用时 `await GetToken()` 取出里面的 `string?`。顶级语句不用自己写 `async`（第 5 章），自己写的函数要写。`await` 见第 6 章 6.5 节 |
-| `string? token` | 取失败时是 `null`，所以声明成 `string?`（第 6 章 6.6 节） |
+| `string? syncToken` | 取失败时是 `null`，所以声明成 `string?`（第 6 章 6.6 节） |
 | `["zhangsan", "lisi", …]` | C# 12 的集合表达式（collection expression），给数组赋值时和 `{ "zhangsan", … }` 效果一样 |
-| `if (token == null) return;` | 取 token 失败就结束程序，不再重试（10.1「什么时候不该用重试」） |
+| `if (syncToken == null) return;` | 取 token 失败就结束程序，不再重试（10.1「什么时候不该用重试」） |
 | `errcode == 42001 \|\| errcode == 40014` | 按数字判断，不按 `errmsg` 的文字判断（第 9 章） |
-| `token = await GetToken();` | **把新 token 存回 `token` 变量**，后面的人都用新的。漏了赋值见 10.7 改坏 1 |
+| `syncToken = await GetToken();` | **把新 token 存回 `syncToken` 变量**，后面的人都用新的。漏了赋值见 10.7 改坏 1 |
 | 重试后再判断一次 `errcode` | 重试只做一次。重试后还不是 0，说明不是 token 的问题 |
 | `await Task.Delay(...)` 那一行 | 只是为了演示过期，正式程序删掉 |
 
@@ -305,7 +305,7 @@ GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0003_0123456789abcdef&useri
 
 ### 改坏 1：重新取了 token，但没存回变量
 
-把 `token = await GetToken();` 改成 `await GetToken();`：
+把 `syncToken = await GetToken();` 改成 `await GetToken();`：
 
 ```csharp
         await GetToken();
@@ -339,10 +339,10 @@ lisi  李四
 
 ### 改坏 3：token 一开始就是错的
 
-在 ① 下面那行 `if (token == null) return;` 后面加一行（循环里的那一行不动），模拟 token 复制错了或被作废：
+在 ① 下面那行 `if (syncToken == null) return;` 后面加一行（循环里的那一行不动），模拟 token 复制错了或被作废：
 
 ```csharp
-token = "abc123";
+syncToken = "abc123";
 ```
 
 运行结果（模拟接口实测，默认有效期）：
@@ -390,7 +390,7 @@ access_token 很像 ASP.NET 的 **Session**。用户登录后服务器给一个�
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
 | 程序跑了两个多小时后停在 42001 | 只在开头取了一次 token | 遇到 42001 / 40014 时重新取一次再试（10.6） |
-| 重新取了 token，还是 42001 | 新 token 没存回变量 | `token = await GetToken();`（10.7 改坏 1） |
+| 重新取了 token，还是 42001 | 新 token 没存回变量 | `syncToken = await GetToken();`（10.7 改坏 1） |
 | 写成 `while` 循环一直重试，日志刷满 45009 | Secret 错了或接口被拦截，重试不会好 | 只重试一次，重试后还失败就结束 |
 | 每次调接口前都调一次 `gettoken`「保证不过期」 | 官方明确说不能频繁调 `gettoken`，会被频率拦截 | 开头取一次，过期时再取 |
 | 按 `errmsg.Contains("expired")` 判断过期 | 40014 的 errmsg 里没有 expired，会漏掉；errmsg 也可能调整 | 按 `errcode` 判断 42001 和 40014 |
@@ -465,25 +465,25 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
+string syncSecret = "通讯录同步的Secret"; // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-string? token = await GetToken();
-if (token == null) return;
+string? syncToken = await GetToken();
+if (syncToken == null) return;
 
 int refreshCount = 0;   // 重新取 token 的次数，不算开头那一次
 string[] userIds = ["zhangsan", "lisi", "wangwu", "zhaoliu", "sunqi"];
 foreach (var id in userIds)
 {
-    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     int errcode = (int)user!["errcode"]!;
     if (errcode == 42001 || errcode == 40014)
     {
-        token = await GetToken();
-        if (token == null) return;
+        syncToken = await GetToken();
+        if (syncToken == null) return;
         refreshCount++;
-        user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+        user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     }
     if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
     Console.WriteLine($"{user["userid"]}  {user["name"]}");
@@ -494,9 +494,9 @@ Console.WriteLine($"读完 {userIds.Length} 人，中途重新取了 {refreshCou
 
 async Task<string?> GetToken()
 {
-    var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-    if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return null; }
-    return (string)tokenJson["access_token"]!;
+    var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+    if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return null; }
+    return (string)syncJson["access_token"]!;
 }
 ```
 

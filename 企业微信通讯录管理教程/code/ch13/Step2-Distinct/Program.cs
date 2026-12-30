@@ -3,17 +3,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 必须是「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 一次最多取 10000 条记录，2000 人以内的企业一次就能取完
-var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var resp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
 

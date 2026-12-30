@@ -10,9 +10,9 @@ string appSecret = "自建应用的Secret";    // 读成员详情（user/get）�
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 只有两列。姓名、手机号、部门这些列文件里没有，企业微信不会去改
 var sb = new StringBuilder();
@@ -30,12 +30,12 @@ string boundary = "----WeComBoundary" + DateTime.Now.Ticks.ToString("x");
 using var form = new MultipartFormDataContent(boundary);
 form.Headers.ContentType = MediaTypeHeaderValue.Parse($"multipart/form-data; boundary={boundary}");
 form.Add(file);
-var upResp = await http.PostAsync($"media/upload?access_token={token}&type=file", form);
+var upResp = await http.PostAsync($"media/upload?access_token={syncToken}&type=file", form);
 var up = await upResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)up!["errcode"]! != 0) { Console.WriteLine(up.ToJsonString()); return; }
 
 // ③ 提交并轮询
-var resp = await http.PostAsJsonAsync($"batch/syncuser?access_token={token}", new { media_id = (string)up["media_id"]!, to_invite = false });
+var resp = await http.PostAsJsonAsync($"batch/syncuser?access_token={syncToken}", new { media_id = (string)up["media_id"]!, to_invite = false });
 var job = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)job!["errcode"]! != 0) { Console.WriteLine(job.ToJsonString()); return; }
 string jobId = (string)job["jobid"]!;
@@ -43,7 +43,7 @@ string jobId = (string)job["jobid"]!;
 JsonNode result;
 for (int i = 1; ; i++)
 {
-    result = (await http.GetFromJsonAsync<JsonNode>($"batch/getresult?access_token={token}&jobid={jobId}"))!;
+    result = (await http.GetFromJsonAsync<JsonNode>($"batch/getresult?access_token={syncToken}&jobid={jobId}"))!;
     if ((int)result["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
     if ((int)result["status"]! == 3) break;
     if (i == 30) { Console.WriteLine($"1 分钟还没完成，稍后用 jobid {jobId} 再查"); return; }

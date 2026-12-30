@@ -3,13 +3,13 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // simplelist、list_id 用通讯录同步的 Secret 就能调（第 13、25 章）
+string syncSecret = "通讯录同步的Secret"; // simplelist、list_id 用通讯录同步的 Secret 就能调（第 13、25 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 以它为准的组织架构。部门 4「华东区/销售部」撤销了，不在里面；排序 0 表示不改排序
 var depts = new[]
@@ -21,13 +21,13 @@ var depts = new[]
 };
 
 // ② 企业微信里现在的部门（第 25 章）：只有 ID、上级、排序，没有名称
-var sl = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={token}");
+var sl = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={syncToken}");
 if ((int)sl!["errcode"]! != 0) { Console.WriteLine(sl.ToJsonString()); return; }
 var current = sl["department_id"]!.AsArray()
     .ToDictionary(d => (int)d!["id"]!, d => (ParentId: (int)d!["parentid"]!, Order: (int)d["order"]!));
 
 // ③ 每个部门有几个人（第 13 章的 dept_user，按部门数记录条数）
-var lr = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var lr = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var list = await lr.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)list!["errcode"]! != 0) { Console.WriteLine(list.ToJsonString()); return; }
 var members = list["dept_user"]!.AsArray().GroupBy(x => (int)x!["department"]!).ToDictionary(g => g.Key, g => g.Count());

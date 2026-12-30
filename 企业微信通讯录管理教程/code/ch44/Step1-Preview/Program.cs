@@ -3,13 +3,13 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";
+string syncSecret = "通讯录同步的Secret";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 以它为准的名单（来自人事系统）。孙七已经离职，人事系统里没有他
 var people = new[]
@@ -22,7 +22,7 @@ var people = new[]
 };
 
 // ② 企业微信里现在有谁（第 13 章，去重）。账号比较忽略大小写
-var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var list = await listResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)list!["errcode"]! != 0) { Console.WriteLine(list.ToJsonString()); return; }
 var current = list["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();

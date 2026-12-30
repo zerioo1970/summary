@@ -39,7 +39,7 @@
 | 能上网的电脑 | 要连 `qyapi.weixin.qq.com` | 用 |
 
 - 全书的练习都放在 `D:\wecom-study` 文件夹里，先在 D 盘建好这个文件夹（放别的盘也行，后面的命令里把路径换掉）。
-- 这一章不需要真的 Secret。代码里的 `ww1234567890abcdef` 和 `通讯录同步的Secret` 都是占位的假值，Secret 是什么第 2 章讲；全书要用两个 Secret，见 README「先看这里：两个 Secret」。
+- 这一章不需要真的 Secret。代码里的 `ww1234567890abcdef` 和 `通讯录同步的Secret` 都是占位的假值，Secret 是什么第 2 章讲；全书要用两个 Secret，见 README「先看这里：两个 Secret」。变量名 `syncSecret` 的 sync 指「通讯录同步」；全书凡是通讯录同步的都叫 `syncSecret`、`syncToken`，自建应用的都叫 `appSecret`、`appToken`，看变量名就知道用的是哪个。
 - 本章预计用时：40 分钟。
 
 本章的新概念有三个：**请求**、**响应**、**errcode**。
@@ -282,12 +282,12 @@ PS D:\wecom-study> dotnet new console -n Ch01Demo
 ```csharp
 // Ch01Demo\Program.cs（第 1 步：发一个请求，看企业微信怎么回答）
 string corpId = "ww1234567890abcdef";   // 假的企业 ID，第 3 章以后换成你自己的
-string secret = "通讯录同步的Secret";     // 假的 Secret，这一章不需要真的
+string syncSecret = "通讯录同步的Secret"; // 假的 Secret，这一章不需要真的
 
 var http = new HttpClient();
 
 // ① 拼出请求地址：? 前面是接口地址，? 后面是查询字符串，参数之间用 & 隔开
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={syncSecret}";
 Console.WriteLine($"问：GET {url}");
 
 // ② 发出 GET 请求，等服务器回答。回答的正文是一段 JSON 文本，先原样打印
@@ -328,7 +328,7 @@ errcode 是 0，多了 `access_token` 和 `expires_in` 两个字段。⚠️ 真
 | 代码 | 作用 |
 |---|---|
 | `new HttpClient()` | .NET 自带的 HTTP 客户端，负责发请求、收回答。不需要装任何 NuGet 包 |
-| `$"…gettoken?corpid={corpId}&corpsecret={secret}"` | 用字符串插值拼出地址和查询字符串，和你拼 SQL 语句的写法很像 |
+| `$"…gettoken?corpid={corpId}&corpsecret={syncSecret}"` | 用字符串插值拼出地址和查询字符串，和你拼 SQL 语句的写法很像 |
 | `http.GetStringAsync(url)` | 方法是 GET，把回答的正文当成字符串返回 |
 | `await` | 等服务器回答。网络请求要花时间（几十到几百毫秒），`await` 让程序等结果回来再往下走 |
 
@@ -349,10 +349,10 @@ GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E9%80%9A%E8%AE%AF%E5
 ```csharp
 // Ch01Demo\Program.cs（第 2 步：把回答拆开看）
 string corpId = "ww1234567890abcdef";   // 假的企业 ID
-string secret = "通讯录同步的Secret";     // 假的 Secret
+string syncSecret = "通讯录同步的Secret"; // 假的 Secret
 
 var http = new HttpClient();
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={syncSecret}";
 
 // ① GetAsync 返回整个回答（HttpResponseMessage），不只是正文
 var resp = await http.GetAsync(url);
@@ -394,7 +394,7 @@ Console.WriteLine($"正文：{body}");
 把第 1 步程序地址里的 `gettoken` 写成 `gettokn`：
 
 ```csharp
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettokn?corpid={corpId}&corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettokn?corpid={corpId}&corpsecret={syncSecret}";
 ```
 
 运行结果（✅ 真实服务器）：
@@ -569,12 +569,12 @@ X-W-No: 6
 
 ```csharp
 // Ch01Demo\Program.cs（练习 1 参考答案：查询字符串里少一个参数）
-string secret = "通讯录同步的Secret";     // 假的 Secret
+string syncSecret = "通讯录同步的Secret"; // 假的 Secret
 
 var http = new HttpClient();
 
 // 故意不写 corpid 参数，只留 corpsecret
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpsecret={syncSecret}";
 Console.WriteLine($"问：GET {url}");
 
 string body = await http.GetStringAsync(url);
@@ -597,10 +597,10 @@ Console.WriteLine($"答：{body}");
 ```csharp
 // Ch01Demo\Program.cs（练习 2 参考答案：打印全部响应头）
 string corpId = "ww1234567890abcdef";   // 假的企业 ID
-string secret = "通讯录同步的Secret";     // 假的 Secret
+string syncSecret = "通讯录同步的Secret"; // 假的 Secret
 
 var http = new HttpClient();
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={syncSecret}";
 var resp = await http.GetAsync(url);
 
 Console.WriteLine($"状态码：{(int)resp.StatusCode}");

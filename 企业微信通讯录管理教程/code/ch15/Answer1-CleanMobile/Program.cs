@@ -3,13 +3,13 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";
+string syncSecret = "通讯录同步的Secret";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // 人事系统里各种写法的手机号
 string[] raw = { "138 0000 0003", "138-0000-0004", "+86 13800000005", "8613800000002", "1380000000" };
@@ -28,7 +28,7 @@ foreach (var m in raw)
         continue;
     }
 
-    var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { mobile = digits });
+    var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { mobile = digits });
     var r = await resp.Content.ReadFromJsonAsync<JsonNode>();
     int errcode = (int)r!["errcode"]!;
     if (errcode == 0)

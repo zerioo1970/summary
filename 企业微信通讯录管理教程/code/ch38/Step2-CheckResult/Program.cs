@@ -3,19 +3,19 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 写入接口用通讯录同步的 Secret
+string syncSecret = "通讯录同步的Secret"; // 写入接口用通讯录同步的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① wangwu 在标签 1 里；nobody 不存在；lisi 存在但本来就不在标签 1 里；部门 99 不存在
 int tagId = 1;
 string[] users = { "wangwu", "nobody", "lisi" };
 int[] parties = { 99 };
-var resp = await http.PostAsJsonAsync($"tag/deltagusers?access_token={token}",
+var resp = await http.PostAsJsonAsync($"tag/deltagusers?access_token={syncToken}",
     new { tagid = tagId, userlist = users, partylist = parties });
 var r = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(r!.ToJsonString());

@@ -3,18 +3,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 这个接口不在通讯录同步的停用名单里，新 IP 能否调用未实机验证，见 15.3
+string syncSecret = "通讯录同步的Secret"; // 这个接口不在通讯录同步的停用名单里，新 IP 能否调用未实机验证，见 15.3
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② POST，手机号放在请求体里（不是网址里）
 string mobile = "13800000003";
-var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { mobile });
+var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { mobile });
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 

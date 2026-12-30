@@ -4,38 +4,38 @@
 
 ## A.1 怎样用这张表
 
-- 「接口路径」都省略了前缀 `https://qyapi.weixin.qq.com/cgi-bin/`。完整地址是前缀加路径，再加 `?access_token=ACCESS_TOKEN`（`gettoken` 除外）。程序里把前缀写在 `BaseAddress` 里，相对地址开头不带 `/`（第 6 章）。
-- 「方法」是 GET 时，参数全在网址里；是 POST 时，`access_token` 在网址里，其他参数是 JSON 请求体（第 7 章）。`media/upload` 例外，请求体是 multipart（第 42 章）。
-- 「用哪个 Secret」只有两个值：**通讯录同步**、**自建应用**。规则在 A.2，依据是官方 [通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 和各章的结论（内容已转述）。用错 Secret 时看到的错误码见 [附录 B](附录B-错误码速查.md)。
+- 「接口路径」都省略了前缀 `https://qyapi.weixin.qq.com/cgi-bin/`。完整地址是前缀加路径，再加 `?access_token=ACCESS_TOKEN`（`gettoken` 除外）。程序里把前缀写在 `BaseAddress` 里，相对地址开头不带 `/`（[第 6 章](第06章-C＃发GET请求并读取JSON.md)）。
+- 「方法」是 GET 时，参数全在网址里；是 POST 时，`access_token` 在网址里，其他参数是 JSON 请求体（[第 7 章](第07章-C＃发POST请求.md)）。`media/upload` 例外，请求体是 multipart（[第 42 章](第42章-上传文件到企业微信.md)）。
+- 「用哪个 Secret」只有两个值：**通讯录同步**、**自建应用**。规则在 [A.2](#a2-两个-secret-各能做什么)，依据是官方 [通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 和各章的结论（内容已转述）。用错 Secret 时看到的错误码见 [附录 B](附录B-错误码速查.md)。
 - 「关键参数」只列本书用到的，不含 `access_token`。完整参数以各章的「接口的原始格式」和官方文档为准。
 - 「章节」里第一个链接是详细讲这个接口的那一章，后面是另外用到它的章节。
-- 所有接口都要先把电脑的公网 IP 加进**对应 Secret** 的企业可信IP：通讯录同步在「通讯录同步」页面配，自建应用在应用详情页配（[第 4 章](第04章-后台准备二：配置企业可信IP.md)、[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md) 4A.5）。
+- 所有接口都要先把电脑的公网 IP 加进**对应 Secret** 的企业可信IP：通讯录同步在「通讯录同步」页面配，自建应用在应用详情页配（[第 4 章](第04章-后台准备二：配置企业可信IP.md)、[第 4A 章 4A.5](第04A章-后台准备三：创建自建应用并取得Secret.md#4a5-应用自己的企业可信ip)）。
 
 ## A.2 两个 Secret 各能做什么
 
 | | 通讯录同步 Secret | 自建应用 Secret |
 |---|---|---|
-| 在后台哪里 | 「管理工具」→「通讯录同步」（第 3 章） | 「应用管理」→「应用」→ 点进自建应用（[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)） |
+| 在后台哪里 | 「管理工具」→「通讯录同步」（[第 3 章](第03章-后台准备一：开启通讯录同步并取得Secret.md)） | 「应用管理」→「应用」→ 点进自建应用（[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)） |
 | 范围 | 全公司 | 应用的可见范围。要读全公司，可见范围设成根部门 |
 | 写通讯录（增删改成员、部门、标签，异步导入） | **能**，权限要设成「API 编辑通讯录」 | 不能（「通讯录管理概述」写明自建应用只能读通讯录；标签见下面「标签」一行） |
 | 读 ID：`user/list_id`、`department/simplelist` | 能。`user/list_id` **只能**用它 | `simplelist` 能，只返回可见范围里的部门；`user/list_id` 不能 |
 | 读详情：读取成员、获取部门成员、获取部门成员详情、获取部门列表、获取单个部门详情、导出成员、导出成员详情、导出部门 | 2022 年 8 月 15 日以后**新加的可信 IP** 上停用（过去 90 天用过的 IP 暂时不受影响）。全局错误码 48009 说的就是这种情况（⚠ 未实测） | 能，只返回可见范围里的数据 |
-| 不在停用名单里的读接口：`user/getuserid`、`user/get_userid_by_email`、`tag/list`、`tag/get`、`export/taguser`、`batch/getresult` | 能调。`tag/get` 返回的 `name` 会不会有，⚠ 未核实（第 36 章 36.2） | 能，只返回可见范围里的人 |
-| 敏感字段（手机、邮箱、性别、头像、地址、个人二维码） | 新 IP 上读详情的接口都停用了 | 2022 年 6 月 20 日以后创建的应用读不到（第 14 章 14.2） |
-| 标签 | 能管理自己建的和后台（超级管理组）建的标签（全局错误码 81011 的说明） | 能不能用 `tag/create` 建标签 ⚠ 未核实：「创建标签」和「通讯录管理概述」两处说法对不上（第 32 章）；就算能建，也只能管理自己建的标签 |
+| 不在停用名单里的读接口：`user/getuserid`、`user/get_userid_by_email`、`tag/list`、`tag/get`、`export/taguser`、`batch/getresult` | 能调。`tag/get` 返回的 `name` 会不会有，⚠ 未核实（[第 36 章 36.2](第36章-查看标签里有哪些人.md#362-原理用哪个-secret-读标签)） | 能，只返回可见范围里的人 |
+| 敏感字段（手机、邮箱、性别、头像、地址、个人二维码） | 新 IP 上读详情的接口都停用了 | 2022 年 6 月 20 日以后创建的应用读不到（[第 14 章 14.2](第14章-读取一个成员的详细信息.md#142-原理用哪个-secret-读结果不一样)） |
+| 标签 | 能管理自己建的和后台（超级管理组）建的标签（全局错误码 81011 的说明） | 能不能用 `tag/create` 建标签 ⚠ 未核实：「创建标签」和「通讯录管理概述」两处说法对不上（[第 32 章](第32章-标签是什么，新建一个标签.md)）；就算能建，也只能管理自己建的标签 |
 | 本书怎样用 | 取 ID、所有写入、标签管理、异步导入 | 读成员详情、部门详情、标签成员姓名、异步导出 |
 
-依据：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)、[通讯录管理概述](https://developer.work.weixin.qq.com/document/path/90193)、[基本概念介绍](https://developer.work.weixin.qq.com/document/path/90665)，以及第 2、3、4A、14、25、32、36 章（内容已转述）。怎样新建自建应用、取得 Secret，以及一个程序里同时用两个 token 的写法，见 [第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)。⚠ 两个 Secret 在真实企业里的实际表现都没有实机验证，表中是按文档整理的。
+依据：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079)、[通讯录管理概述](https://developer.work.weixin.qq.com/document/path/90193)、[基本概念介绍](https://developer.work.weixin.qq.com/document/path/90665)，以及[第 2 章](第02章-三个凭证：corpid、Secret、access_token.md)、[第 3 章](第03章-后台准备一：开启通讯录同步并取得Secret.md)、[第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)、[第 14 章](第14章-读取一个成员的详细信息.md)、[第 25 章](第25章-读取全部部门ID.md)、[第 32 章](第32章-标签是什么，新建一个标签.md)、[第 36 章](第36章-查看标签里有哪些人.md)（内容已转述）。怎样新建自建应用、取得 Secret，以及一个程序里同时用两个 token 的写法，见 [第 4A 章](第04A章-后台准备三：创建自建应用并取得Secret.md)。⚠ 两个 Secret 在真实企业里的实际表现都没有实机验证，表中是按文档整理的。
 
-一句话记住：**通讯录同步负责取 ID 和写，自建应用负责读详情。** 标签的管理和增删成员统一用通讯录同步；只有要读成员姓名的 `tag/get`（第 36 章）和 `export/taguser`（第 48 章）用自建应用。
+一句话记住：**通讯录同步负责取 ID 和写，自建应用负责读详情。** 标签的管理和增删成员统一用通讯录同步；只有要读成员姓名的 `tag/get`（[第 36 章](第36章-查看标签里有哪些人.md)）和 `export/taguser`（[第 48 章](第48章-导出标签成员.md)）用自建应用。
 
 ## A.3 基础
 
 | 接口路径 | 方法 | 用途 | 用哪个 Secret | 关键参数 | 章节 |
 |---|---|---|---|---|---|
-| `gettoken` | GET | 用企业 ID 和 Secret 换 access_token，有效期 7200 秒 | 两个都行。用哪个 Secret 换，token 就有哪个的权限 | `corpid`、`corpsecret`（参数名不是 `secret`） | [第 5 章](第05章-第一次调用：取得access_token.md)；格式见 [第 1 章](第01章-企业微信API是怎么工作的.md)，凭证见 [第 2 章](第02章-三个凭证：corpid、Secret、access_token.md)，验证 Secret 见 [第 3 章](第03章-后台准备一：开启通讯录同步并取得Secret.md)，查公网 IP 见 [第 4 章](第04章-后台准备二：配置企业可信IP.md)，过期见 [第 10 章](第10章-access_token过期了怎么办.md)；第 13 章以后每个程序开头都调一次 |
+| `gettoken` | GET | 用企业 ID 和 Secret 换 access_token，有效期 7200 秒 | 两个都行。用哪个 Secret 换，token 就有哪个的权限 | `corpid`、`corpsecret`（参数名不是 `secret`） | [第 5 章](第05章-第一次调用：取得access_token.md)；格式见 [第 1 章](第01章-企业微信API是怎么工作的.md)，凭证见 [第 2 章](第02章-三个凭证：corpid、Secret、access_token.md)，验证 Secret 见 [第 3 章](第03章-后台准备一：开启通讯录同步并取得Secret.md)，查公网 IP 见 [第 4 章](第04章-后台准备二：配置企业可信IP.md)，过期见 [第 10 章](第10章-access_token过期了怎么办.md)；[第 13 章](第13章-读取全部成员的账号.md)以后每个程序开头都调一次 |
 
-第 6–12 章没有新接口，用 `user/get`、`user/getuserid`、`user/update`、`user/list_id` 做演示，它们列在 A.4。
+[第 6 章](第06章-C＃发GET请求并读取JSON.md)–[第 12 章](第12章-调用频率限制.md)没有新接口，用 `user/get`、`user/getuserid`、`user/update`、`user/list_id` 做演示，它们列在 [A.4](#a4-成员)。
 
 ## A.4 成员
 
@@ -52,9 +52,9 @@
 | `user/batchdelete` | POST | 批量删除成员；名单里有一个无效账号整批失败 | 通讯录同步 | `useridlist`，最多 200 个 | [第 21 章](第21章-批量删除成员.md) |
 | `batch/invite` | POST | 邀请成员激活企业微信；errcode 0 时还要看 `invaliduser` 等数组 | 通讯录同步（自建应用能不能调 ⚠ 未核实） | `user` ≤1000、`party` ≤100、`tag` ≤100，不能三个都不传 | [第 22 章](第22章-邀请成员激活企业微信.md) |
 | `corp/get_join_qrcode` | GET | 取加入企业二维码的图片网址，链接有效期 7 天 | 通讯录同步（文档写明） | `size_type`，1～4 | [第 23 章](第23章-获取加入企业二维码.md) |
-| `user/get_active_stat` | POST | 查某一天的活跃成员数。**已从现行官方文档移除**，见 A.9 | 通讯录同步（按 2022 年存档） | `date`，`yyyy-MM-dd`，最多 30 天前 | [第 24 章](第24章-查询活跃成员数.md) |
+| `user/get_active_stat` | POST | 查某一天的活跃成员数。**已从现行官方文档移除**，见 [A.9](#a9-第-24-章第24章-查询活跃成员数md的-userget_active_stat-已从现行官方文档移除) | 通讯录同步（按 2022 年存档） | `date`，`yyyy-MM-dd`，最多 30 天前 | [第 24 章](第24章-查询活跃成员数.md) |
 
-`user/update` 占两行，因为第 18、19 章分别讲它的两种用法，接口本身是同一个，计数时只算一个。
+`user/update` 占两行，因为[第 18 章](第18章-修改成员.md)、[第 19 章](第19章-禁用和启用成员.md)分别讲它的两种用法，接口本身是同一个，计数时只算一个。
 
 ## A.5 部门
 
@@ -74,7 +74,7 @@
 | `tag/update` | POST | 改标签名称 | 通讯录同步（必须是标签的创建者，后台建的也行） | `tagid`、`tagname` | [第 33 章](第33章-修改标签名称.md) |
 | `tag/delete` | GET | 删除标签，成员和部门本身不受影响 | 通讯录同步（同上） | `tagid` | [第 34 章](第34章-删除标签.md) |
 | `tag/list` | GET | 列出全部标签的 `tagid` 和 `tagname` | 通讯录同步（自建应用也能取到全部） | 无 | [第 35 章](第35章-列出全部标签.md)；第 32–34、36、38 章用来核对 |
-| `tag/get` | GET | 读一个标签里的成员（`userlist`）和部门（`partylist`） | 要姓名用自建应用（第 36 章）；只核对账号可以用通讯录同步（第 37、38 章） | `tagid` | [第 36 章](第36章-查看标签里有哪些人.md)；[第 34](第34章-删除标签.md)、[37](第37章-给成员加标签.md)、[38](第38章-给成员去掉标签.md) 章 |
+| `tag/get` | GET | 读一个标签里的成员（`userlist`）和部门（`partylist`） | 要姓名用自建应用（[第 36 章](第36章-查看标签里有哪些人.md)）；只核对账号可以用通讯录同步（[第 37 章](第37章-给成员加标签.md)、[第 38 章](第38章-给成员去掉标签.md)） | `tagid` | [第 36 章](第36章-查看标签里有哪些人.md)；[第 34](第34章-删除标签.md)、[37](第37章-给成员加标签.md)、[38](第38章-给成员去掉标签.md) 章 |
 | `tag/addtagusers` | POST | 给成员、部门加标签；全部无效时 40070，部分无效时 errcode 0 加 `invalidlist` | 通讯录同步 | `tagid`；`userlist` ≤1000、`partylist` ≤100，不能同时为空 | [第 37 章](第37章-给成员加标签.md) |
 | `tag/deltagusers` | POST | 去掉标签里的成员、部门；全部无效时 40031；成功时 errmsg 是 `deleted` | 通讯录同步 | 同 `tag/addtagusers` | [第 38 章](第38章-给成员去掉标签.md) |
 
@@ -95,20 +95,20 @@
 | `export/simple_user` | POST | 提交「导出成员」任务（账号、姓名、部门），返回 `jobid` | 自建应用（通讯录同步在新 IP 上停用） | `encoding_aeskey`（43 个字母数字）、`block_size`（可选，10⁴～10⁶） | [第 46 章](第46章-导出全部成员.md)；[第 47](第47章-导出全部部门.md)、[48](第48章-导出标签成员.md) 章对照 |
 | `export/user` | POST | 提交「导出成员详情」任务 | 自建应用（同上） | 同 `export/simple_user` | [第 46 章](第46章-导出全部成员.md) |
 | `export/department` | POST | 提交「导出部门」任务，文件里是 `department` 数组 | 自建应用（同上） | `encoding_aeskey`、`block_size`（每个文件的部门数） | [第 47 章](第47章-导出全部部门.md) |
-| `export/taguser` | POST | 提交「导出标签成员」任务，文件里是 `tagname`、`userlist`、`partylist` | 自建应用（和第 36 章一致；不在停用名单里） | `tagid`、`encoding_aeskey`、`block_size`（人数加部门数） | [第 48 章](第48章-导出标签成员.md) |
+| `export/taguser` | POST | 提交「导出标签成员」任务，文件里是 `tagname`、`userlist`、`partylist` | 自建应用（和[第 36 章](第36章-查看标签里有哪些人.md)一致；不在停用名单里） | `tagid`、`encoding_aeskey`、`block_size`（人数加部门数） | [第 48 章](第48章-导出标签成员.md) |
 | `export/get_result` | GET | 查导出结果；`status` 2 是完成，`data_list[].url` 2 小时内有效 | 和提交任务**同一个应用**的 token | `jobid` | [第 46 章](第46章-导出全部成员.md)；[第 47](第47章-导出全部部门.md)、[48](第48章-导出标签成员.md) 章 |
 
-**两个「查结果」接口的 status 不一样**：导入用的 `batch/getresult` 是 1 任务开始、2 进行中、**3 完成**；导出用的 `export/get_result` 是 0 未处理、1 处理中、**2 完成、3 失败**（[第 43 章](第43章-异步增量导入成员.md) 43.5、[第 46 章](第46章-导出全部成员.md) 46.5）。从导入的代码改成导出时，轮询的判断条件要跟着改。
+**两个「查结果」接口的 status 不一样**：导入用的 `batch/getresult` 是 1 任务开始、2 进行中、**3 完成**；导出用的 `export/get_result` 是 0 未处理、1 处理中、**2 完成、3 失败**（[第 43 章 43.5](第43章-异步增量导入成员.md#435-接口的原始格式)、[第 46 章 46.5](第46章-导出全部成员.md#465-接口的原始格式)）。从导入的代码改成导出时，轮询的判断条件要跟着改。
 
-`data_list[].url` 指向的加密文件、`corp/get_join_qrcode` 返回的二维码图片，下载时都**不带** access_token，不是企业微信的接口调用，出错时不返回 errcode，只会抛 `HttpRequestException`（第 23、46 章）。
+`data_list[].url` 指向的加密文件、`corp/get_join_qrcode` 返回的二维码图片，下载时都**不带** access_token，不是企业微信的接口调用，出错时不返回 errcode，只会抛 `HttpRequestException`（[第 23 章](第23章-获取加入企业二维码.md)、[第 46 章](第46章-导出全部成员.md)）。
 
 ## A.9 第 24 章的 user/get_active_stat 已从现行官方文档移除
 
-第 24 章开头写明：`user/get_active_stat`（获取企业活跃成员数）在现在的官方文档目录里已经找不到，文档编号 92714 的页面打开是空白（2026 年 12 月核对）。第 24 章的接口格式依据的是 [2022 年 5 月的网页存档](http://web.archive.org/web/20220526181947/https://developer.work.weixin.qq.com/document/path/92714)。编写本附录时又核对了一次：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 页面左侧的「通讯录管理 → 成员管理」目录里同样没有这一篇。
+[第 24 章](第24章-查询活跃成员数.md)开头写明：`user/get_active_stat`（获取企业活跃成员数）在现在的官方文档目录里已经找不到，文档编号 92714 的页面打开是空白（2026 年 12 月核对）。[第 24 章](第24章-查询活跃成员数.md)的接口格式依据的是 [2022 年 5 月的网页存档](http://web.archive.org/web/20220526181947/https://developer.work.weixin.qq.com/document/path/92714)。编写本附录时又核对了一次：[通讯录同步接口调整](https://developer.work.weixin.qq.com/document/path/96079) 页面左侧的「通讯录管理 → 成员管理」目录里同样没有这一篇。
 
 | 问题 | 情况 |
 |---|---|
-| 真实服务器还能不能调 | ⚠ 未实机验证。用假 access_token 测不出来，因为服务器先检查 token（第 24 章 24.3） |
+| 真实服务器还能不能调 | ⚠ 未实机验证。用假 access_token 测不出来，因为服务器先检查 token（[第 24 章 24.3](第24章-查询活跃成员数.md#243-接口的原始格式)） |
 | 下线了会报什么 | 全局错误码里有 48005「API 接口已废弃」，这个接口是否返回它 ⚠ 不确定 |
 | 怎样处理 | 在真实企业里调一次。返回 48005 之类的错误就不要再用；需要活跃情况时到管理后台看 |
 
@@ -116,7 +116,7 @@
 
 | 接口 | 为什么不用 | 在哪一章说明 |
 |---|---|---|
-| `user/list`（获取部门成员详情） | 在通讯录同步对新 IP 停用的名单里；取账号改用 `user/list_id`，读详情用 `user/get` | [第 13 章](第13章-读取全部成员的账号.md) 13.2 |
-| `department/list`（获取部门列表） | 官方说性能较低，而且在停用名单里；改用 `department/simplelist` + `department/get` | [第 25 章](第25章-读取全部部门ID.md) 25.2 |
+| `user/list`（获取部门成员详情） | 在通讯录同步对新 IP 停用的名单里；取账号改用 `user/list_id`，读详情用 `user/get` | [第 13 章 13.2](第13章-读取全部成员的账号.md#132-为什么不用-userlist) |
+| `department/list`（获取部门列表） | 官方说性能较低，而且在停用名单里；改用 `department/simplelist` + `department/get` | [第 25 章 25.2](第25章-读取全部部门ID.md#252-为什么不用-departmentlist) |
 
 返回 [README](../README.md)

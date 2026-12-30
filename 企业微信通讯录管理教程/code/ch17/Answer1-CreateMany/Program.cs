@@ -3,13 +3,13 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";
+string syncSecret = "通讯录同步的Secret";
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 var people = new[]
 {
@@ -30,7 +30,7 @@ var dataErrors = new Dictionary<int, string>
 int ok = 0;
 foreach (var p in people)
 {
-    var resp = await http.PostAsJsonAsync($"user/create?access_token={token}", new
+    var resp = await http.PostAsJsonAsync($"user/create?access_token={syncToken}", new
     {
         userid = p.UserId,
         name = p.Name,

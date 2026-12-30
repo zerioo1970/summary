@@ -3,20 +3,20 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 写入接口用通讯录同步的 Secret
+string syncSecret = "通讯录同步的Secret"; // 写入接口用通讯录同步的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // 要建的部门：（名称，上级 ID）。「华南区」故意写两次，模拟程序运行第二遍；「销售部」在根部门下本来就有
 var todo = new[] { ("华南区", 1), ("华南区", 1), ("销售部", 1), ("销售部", 3), ("销售部", 2) };
 
 foreach (var (name, parentId) in todo)
 {
-    var resp = await http.PostAsJsonAsync($"department/create?access_token={token}", new { name, parentid = parentId });
+    var resp = await http.PostAsJsonAsync($"department/create?access_token={syncToken}", new { name, parentid = parentId });
     var json = await resp.Content.ReadFromJsonAsync<JsonNode>();
     int code = (int)json!["errcode"]!;
     if (code == 0)

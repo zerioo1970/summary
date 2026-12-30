@@ -2,7 +2,7 @@
 
 ## 这一章解决什么问题
 
-第 5 章的程序里，`GetFromJsonAsync<JsonNode>`、`(int)tokenJson["errcode"]!` 这些写法只用没讲。这一章把它们讲清楚：GET 请求的地址是怎样拼出来的，返回的 JSON 怎样按字段名取出字符串、数字和数组，字段不存在时会得到什么。后面每一章读返回值都用这一套写法。
+第 5 章的程序里，`GetFromJsonAsync<JsonNode>`、`(int)syncJson["errcode"]!` 这些写法只用没讲。这一章把它们讲清楚：GET 请求的地址是怎样拼出来的，返回的 JSON 怎样按字段名取出字符串、数字和数组，字段不存在时会得到什么。后面每一章读返回值都用这一套写法。
 
 ## 开始之前
 
@@ -193,7 +193,7 @@ GET /cgi-bin/user/get?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcdef&useri
 
 为什么代码里到处是 `!`：取 `name`、`errcode` 这些一定存在的字段时，写 `!` 让编译器不再给出「可能为 null」的警告。去掉 `!` 程序照样能编译运行，只是多一堆警告（第 9 章 9.8 节改坏 1 能看到其中一条 CS8602）。`!` 不会帮你检查，字段名写错了它也不会报错。
 
-`tokenJson!["errcode"]!` 里有两个 `!`，各管一处：第一个说 `tokenJson` 本身不是 null（`GetFromJsonAsync` 返回的是 `JsonNode?`），第二个说取出来的 `errcode` 节点不是 null。
+`syncJson!["errcode"]!` 里有两个 `!`，各管一处：第一个说 `syncJson` 本身不是 null（`GetFromJsonAsync` 返回的是 `JsonNode?`），第二个说取出来的 `errcode` 节点不是 null。
 
 **`?.` 和 `??` 什么时候需要、去掉会怎样**：
 

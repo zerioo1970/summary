@@ -3,17 +3,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 部门 ID 列表用通讯录同步的 Secret 能取到全部部门（25.3）
+string syncSecret = "通讯录同步的Secret"; // 部门 ID 列表用通讯录同步的 Secret 能取到全部部门（25.3）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 带上 id：返回这个部门自己，加上它下面所有层级的部门
 int rootId = 3;   // 示例企业里的「华东区」
-var list = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={token}&id={rootId}");
+var list = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={syncToken}&id={rootId}");
 if ((int)list!["errcode"]! != 0) { Console.WriteLine(list.ToJsonString()); return; }
 
 var depts = list["department_id"]!.AsArray();

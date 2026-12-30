@@ -78,7 +78,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 | corpid | 网址 | 是 | 企业 ID，在管理后台「我的企业」页面最下方 |
 | corpsecret | 网址 | 是 | 通讯录同步的 Secret 或某个自建应用的 Secret。本章用「通讯录同步」的 Secret |
 
-注意参数名是 `corpsecret`，不是 `secret`。
+注意参数名是 `corpsecret`，不是 `syncSecret`。
 
 **权限**：每个应用有自己的 Secret，换来的 access_token 只有这个应用的权限。用通讯录同步的 Secret 换来的 token 能读 ID 列表、能写通讯录；读成员和部门详情要用自建应用的 Secret（第 2 章 2.4、第 14 章）。哪一章用哪个 Secret，见第 3 章 3.4 的表。
 
@@ -157,24 +157,24 @@ using System.Net.Http.Json;      // GetFromJsonAsync 在这个命名空间里（
 using System.Text.Json.Nodes;    // JsonNode 在这个命名空间里
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID（第 3 章）
-string secret = "通讯录同步的Secret";     // 换成「通讯录同步」的 Secret（第 3 章）
+string syncSecret = "通讯录同步的Secret"; // 换成「通讯录同步」的 Secret（第 3 章）
 
 // 所有接口的地址都以这一段开头，末尾的 / 不能少（第 6 章讲原因）
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // 发 GET 请求，把返回的 JSON 读成 JsonNode（第 6 章细讲）
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
 
 // 第一次调接口，先把返回的原始 JSON 整个打印出来
-Console.WriteLine(tokenJson!.ToJsonString());
+Console.WriteLine(syncJson!.ToJsonString());
 
 // errcode 不是 0 说明出错了，上一行已经打印出错误内容，直接结束（第 9 章细讲）
-if ((int)tokenJson["errcode"]! != 0) return;
+if ((int)syncJson["errcode"]! != 0) return;
 
-string token = (string)tokenJson["access_token"]!;   // 调用凭证，后面每个接口都要带上它
-int expiresIn = (int)tokenJson["expires_in"]!;        // 有效秒数，正常是 7200
+string syncToken = (string)syncJson["access_token"]!; // 调用凭证，后面每个接口都要带上它
+int expiresIn = (int)syncJson["expires_in"]!;        // 有效秒数，正常是 7200
 
-Console.WriteLine($"access_token：{token}");
+Console.WriteLine($"access_token：{syncToken}");
 Console.WriteLine($"有效期：{expiresIn} 秒");
 ```
 
@@ -212,12 +212,12 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 |---|---|
 | `using System.Net.Http.Json;` | `GetFromJsonAsync` 定义在这个命名空间里。`ImplicitUsings` 不会自动加它，要自己写（第 7 章讲为什么少了它会编译不过） |
 | `BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/")` | 所有接口共用的开头只写一次，后面只写 `gettoken?…`。末尾的 `/` 不能少，第 6 章实测少了会怎样 |
-| `$"gettoken?corpid={corpId}&corpsecret={secret}"` | 用字符串插值把企业 ID 和 Secret 拼进网址 |
+| `$"gettoken?corpid={corpId}&corpsecret={syncSecret}"` | 用字符串插值把企业 ID 和 Secret 拼进网址 |
 | `await http.GetFromJsonAsync<JsonNode>(…)` | 发 GET 请求，把返回的 JSON 文本读成 `JsonNode`，可以按字段名取值。`await` 表示等请求完成再往下走 |
-| `tokenJson!.ToJsonString()` | 把整个返回原样打印出来。第一次调接口时先看原始 JSON |
-| `(int)tokenJson["errcode"]!` | 按字段名取 `errcode`，转成 `int` 和 0 比较 |
-| `(string)tokenJson["access_token"]!` | 取出 token，转成 C# 字符串 |
-| `(int)tokenJson["expires_in"]!` | 取出有效秒数，转成 `int` |
+| `syncJson!.ToJsonString()` | 把整个返回原样打印出来。第一次调接口时先看原始 JSON |
+| `(int)syncJson["errcode"]!` | 按字段名取 `errcode`，转成 `int` 和 0 比较 |
+| `(string)syncJson["access_token"]!` | 取出 token，转成 C# 字符串 |
+| `(int)syncJson["expires_in"]!` | 取出有效秒数，转成 `int` |
 
 `await` 能直接写在顶级语句里，因为编译器生成的是 `async Task Main`，不需要你自己写 `async`。
 
@@ -244,7 +244,7 @@ string corpId = "wx1234567890abcdef";
 把网址里的 `corpsecret=` 少写一个字母，写成 `corpsecre=`：
 
 ```csharp
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecre={secret}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecre={syncSecret}");
 ```
 
 模拟接口实测输出：
@@ -321,7 +321,7 @@ access_token 很像 SQL Server 的**登录会话**：
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
-| 返回 41004，但 Secret 明明复制对了 | 参数名写成了 `secret` 或拼错了，真实服务器先检查参数齐不齐 | 参数名是 `corpsecret`（改坏 2） |
+| 返回 41004，但 Secret 明明复制对了 | 参数名写成了 `syncSecret` 或拼错了，真实服务器先检查参数齐不齐 | 参数名是 `corpsecret`（改坏 2） |
 | 程序崩溃，提示 403 (Forbidden) | 地址里少了 `cgi-bin/`，请求没到接口 | BaseAddress 写 `https://qyapi.weixin.qq.com/cgi-bin/`（改坏 3） |
 | token 能取到，调新增、修改成员等写接口却报 48002 无权限 | 用的是自建应用的 Secret，它只能读 | 写操作换成「通讯录同步」的 Secret |
 | 把代码发给同事或传到代码仓库后，Secret 泄露了 | Secret 直接写在 `Program.cs` 里 | 到后台重新生成 Secret；以后从环境变量读（练习 2） |
@@ -409,22 +409,22 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 换成「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 换成「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // 记下发请求的时刻。过期时间从企业微信发出 token 时开始算，用发请求前的时间更保守
 DateTime requestTime = DateTime.Now;
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
 
-string token = (string)tokenJson["access_token"]!;
-int expiresIn = (int)tokenJson["expires_in"]!;
+string syncToken = (string)syncJson["access_token"]!;
+int expiresIn = (int)syncJson["expires_in"]!;
 
 // expires_in 是「从现在起还能用多少秒」，不是一个时刻，要自己加到当前时间上
 DateTime expireTime = requestTime.AddSeconds(expiresIn);
 
-Console.WriteLine($"access_token 长度：{token.Length} 个字符");
+Console.WriteLine($"access_token 长度：{syncToken.Length} 个字符");
 Console.WriteLine($"获取时间：{requestTime:yyyy-MM-dd HH:mm:ss}");
 Console.WriteLine($"过期时间：{expireTime:yyyy-MM-dd HH:mm:ss}");
 ```
@@ -451,19 +451,19 @@ using System.Text.Json.Nodes;
 string corpId = "ww1234567890abcdef";   // 企业 ID 不算机密，可以写在代码里
 
 // 环境变量没设置时 GetEnvironmentVariable 返回 null，这时给出提示并结束
-string? secret = Environment.GetEnvironmentVariable("WECOM_SECRET");
-if (string.IsNullOrEmpty(secret))
+string? syncSecret = Environment.GetEnvironmentVariable("WECOM_SECRET");
+if (string.IsNullOrEmpty(syncSecret))
 {
     Console.WriteLine("没有找到环境变量 WECOM_SECRET，请先设置通讯录同步的 Secret");
     return;
 }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
 
-Console.WriteLine($"access_token：{(string)tokenJson["access_token"]!}");
-Console.WriteLine($"有效期：{(int)tokenJson["expires_in"]!} 秒");
+Console.WriteLine($"access_token：{(string)syncJson["access_token"]!}");
+Console.WriteLine($"有效期：{(int)syncJson["expires_in"]!} 秒");
 ```
 
 没设置环境变量时，模拟接口实测输出：

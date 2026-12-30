@@ -3,19 +3,19 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 写入接口用通讯录同步的 Secret，见 37.2
+string syncSecret = "通讯录同步的Secret"; // 写入接口用通讯录同步的 Secret，见 37.2
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 故意混进一个不存在的账号 nobody 和一个不存在的部门 99
 int tagId = 1;
 string[] users = { "lisi", "nobody", "sunqi" };
 int[] parties = { 99 };
-var resp = await http.PostAsJsonAsync($"tag/addtagusers?access_token={token}",
+var resp = await http.PostAsJsonAsync($"tag/addtagusers?access_token={syncToken}",
     new { tagid = tagId, userlist = users, partylist = parties });
 var r = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(r!.ToJsonString());

@@ -4,16 +4,16 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
+string syncSecret = "通讯录同步的Secret"; // user/get 以外的接口用它；真实企业里 user/get 要用自建应用的 Secret（第 14 章）
 int planned = 2000;                      // 要估算的人数
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
-var resp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var resp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var page = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
 var userIds = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct().ToList();
@@ -22,7 +22,7 @@ var userIds = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Di
 var watch = Stopwatch.StartNew();
 foreach (var id in userIds)
 {
-    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     if ((int)user!["errcode"]! != 0) { Console.WriteLine(user.ToJsonString()); return; }
     await Task.Delay(100);
 }

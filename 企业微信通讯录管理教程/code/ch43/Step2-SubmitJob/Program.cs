@@ -5,14 +5,14 @@ using System.Text;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 导入是写通讯录，只能用通讯录同步的 Secret（API 编辑通讯录权限）
+string syncSecret = "通讯录同步的Secret"; // 导入是写通讯录，只能用通讯录同步的 Secret（API 编辑通讯录权限）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 生成 CSV（同第 1 步）
 var people = new[]
@@ -38,25 +38,25 @@ string boundary = "----WeComBoundary" + DateTime.Now.Ticks.ToString("x");
 using var form = new MultipartFormDataContent(boundary);
 form.Headers.ContentType = MediaTypeHeaderValue.Parse($"multipart/form-data; boundary={boundary}");
 form.Add(file);
-var upResp = await http.PostAsync($"media/upload?access_token={token}&type=file", form);
+var upResp = await http.PostAsync($"media/upload?access_token={syncToken}&type=file", form);
 var up = await upResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)up!["errcode"]! != 0) { Console.WriteLine(up.ToJsonString()); return; }
 string mediaId = (string)up["media_id"]!;
 Console.WriteLine($"已上传，media_id：{mediaId}");
 
 // ④ 提交增量导入任务。to_invite = false：新成员先不发邀请（第 17 章）
-var resp = await http.PostAsJsonAsync($"batch/syncuser?access_token={token}", new { media_id = mediaId, to_invite = false });
+var resp = await http.PostAsJsonAsync($"batch/syncuser?access_token={syncToken}", new { media_id = mediaId, to_invite = false });
 var job = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(job!.ToJsonString());
 if ((int)job["errcode"]! != 0) return;
 string jobId = (string)job["jobid"]!;
 
 // ⑤ 马上查一次任务结果
-var r = await http.GetFromJsonAsync<JsonNode>($"batch/getresult?access_token={token}&jobid={jobId}");
+var r = await http.GetFromJsonAsync<JsonNode>($"batch/getresult?access_token={syncToken}&jobid={jobId}");
 Console.WriteLine(r!.ToJsonString());
 
 // ⑥ 再看看企业里现在有几个人
-var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var list = await listResp.Content.ReadFromJsonAsync<JsonNode>();
 var ids = list!["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct().ToList();
 Console.WriteLine($"现在企业共 {ids.Count} 人：{string.Join(", ", ids)}");

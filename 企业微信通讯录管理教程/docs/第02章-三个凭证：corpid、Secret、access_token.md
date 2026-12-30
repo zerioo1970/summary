@@ -9,7 +9,7 @@
 - 前面你已经会了：
   - 第 1 章：一次调用就是一问一答；请求由方法、地址、查询字符串、请求体组成；回答先看 `errcode`。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。这一章的程序用假企业 ID 也能运行，还不需要企业微信管理员账号，第 3 章开始需要。
-- 用哪个 Secret：本章的程序调 `gettoken` 和 `department/simplelist`，用的是通讯录同步的 Secret（代码里的变量 `secret`）。现在还没有真的 Secret，保持代码里的假值运行即可，第 3 章拿到以后再换。
+- 用哪个 Secret：本章的程序调 `gettoken` 和 `department/simplelist`，用的是通讯录同步的 Secret（代码里的变量 `syncSecret`）。现在还没有真的 Secret，保持代码里的假值运行即可，第 3 章拿到以后再换。
 - 本章预计用时：40 分钟。
 
 本章的新概念有三个：**corpid**、**Secret**、**access_token**。
@@ -150,24 +150,24 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 企业 ID：标识「哪家企业」，可以公开
-string secret = "通讯录同步的Secret";     // Secret：相当于密码，只在换 token 时用这一次
+string syncSecret = "通讯录同步的Secret"; // Secret：相当于密码，只在换 token 时用这一次
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 拿 corpid + Secret 去换 access_token。GetFromJsonAsync 把回答的正文解析成 JSON（第 6 章细讲）
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
 
 // ② 换到的 access_token 和它的有效秒数
-string token = (string)tokenJson["access_token"]!;
-int expiresIn = (int)tokenJson["expires_in"]!;
+string syncToken = (string)syncJson["access_token"]!;
+int expiresIn = (int)syncJson["expires_in"]!;
 
-Console.WriteLine($"access_token：{token}");
+Console.WriteLine($"access_token：{syncToken}");
 Console.WriteLine($"有效期：{expiresIn} 秒（{expiresIn / 60} 分钟）");
 Console.WriteLine($"大约在 {DateTime.Now.AddSeconds(expiresIn):HH:mm:ss} 过期，过期后要重新换");
 ```
 
-这一章开始用 `GetFromJsonAsync<JsonNode>` 直接把回答解析成 JSON，再用 `tokenJson["access_token"]` 按字段名取值。它的用法第 6 章细讲，现在你只要知道：`(string)` 和 `(int)` 把 JSON 里的值转成 C# 的字符串和整数。代码里跟在变量或 `]` 后面的 `!` 是告诉编译器「这里不会是 null，别给警告」，运行时什么也不做（[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md)细讲）。`if` 里的 `return;` 在顶级语句里就是结束整个程序。
+这一章开始用 `GetFromJsonAsync<JsonNode>` 直接把回答解析成 JSON，再用 `syncJson["access_token"]` 按字段名取值。它的用法第 6 章细讲，现在你只要知道：`(string)` 和 `(int)` 把 JSON 里的值转成 C# 的字符串和整数。代码里跟在变量或 `]` 后面的 `!` 是告诉编译器「这里不会是 null，别给警告」，运行时什么也不做（[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md)细讲）。`if` 里的 `return;` 在顶级语句里就是结束整个程序。
 
 ### 运行结果
 
@@ -192,9 +192,9 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 | 代码 | 作用 |
 |---|---|
 | `BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/")` | 把公共的地址前缀设一次，后面只写 `gettoken?...`。本书以后的程序都这样写 |
-| `if ((int)tokenJson!["errcode"]! != 0)` | 先看 errcode（第 1 章 1.4 节）。不是 0 就打印整个返回，结束程序 |
-| `(string)tokenJson["access_token"]!` | 取出 access_token |
-| `(int)tokenJson["expires_in"]!` | 取出有效秒数。不要在程序里写死 7200，以返回值为准 |
+| `if ((int)syncJson!["errcode"]! != 0)` | 先看 errcode（第 1 章 1.4 节）。不是 0 就打印整个返回，结束程序 |
+| `(string)syncJson["access_token"]!` | 取出 access_token |
+| `(int)syncJson["expires_in"]!` | 取出有效秒数。不要在程序里写死 7200，以返回值为准 |
 
 最后一行的 `{DateTime.Now.AddSeconds(expiresIn):HH:mm:ss}` 是在字符串插值里带格式，冒号后面是格式串，效果等于 `.ToString("HH:mm:ss")`。
 
@@ -210,17 +210,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 换成你的 Secret
+string syncSecret = "通讯录同步的Secret"; // 换成你的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 先换 access_token：这是 Secret 唯一出现在网络上的地方
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 业务接口只认 access_token，不认 Secret。这里调「获取子部门ID列表」（第 25 章细讲）
-var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={token}");
+var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={syncToken}");
 Console.WriteLine(result!.ToJsonString());
 ```
 
@@ -236,7 +236,7 @@ Console.WriteLine(result!.ToJsonString());
 
 | 代码 | 作用 |
 |---|---|
-| `$"department/simplelist?access_token={token}"` | 业务接口的地址里只有 access_token，没有 corpid，也没有 Secret |
+| `$"department/simplelist?access_token={syncToken}"` | 业务接口的地址里只有 access_token，没有 corpid，也没有 Secret |
 | `result!.ToJsonString()` | 原样打印返回，先看清企业微信回了什么 |
 
 企业微信只凭 access_token 就知道「这是哪家企业、用的哪个 Secret、有什么权限」，所以业务接口不用再传 corpid。
@@ -245,10 +245,10 @@ Console.WriteLine(result!.ToJsonString());
 
 ### 改坏 1：直接拿 Secret 当 access_token
 
-把第 2 步里的 `access_token={token}` 改成 `access_token={secret}`：
+把第 2 步里的 `access_token={syncToken}` 改成 `access_token={syncSecret}`：
 
 ```csharp
-var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={secret}");
+var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={syncSecret}");
 ```
 
 运行结果（模拟接口实测）：
@@ -271,7 +271,7 @@ PS D:\wecom-study> curl.exe -s "https://qyapi.weixin.qq.com/cgi-bin/department/s
 把 `gettoken` 那一行的两个参数对调：
 
 ```csharp
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={secret}&corpsecret={corpId}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={syncSecret}&corpsecret={corpId}");
 ```
 
 运行结果（✅ 真实服务器，模拟接口结果相同）：
@@ -287,7 +287,7 @@ var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={secret}
 模拟从日志里复制 token 时少复制了一位。把取 token 那一行改成：
 
 ```csharp
-string token = ((string)tokenJson["access_token"]!)[..^1];
+string syncToken = ((string)syncJson["access_token"]!)[..^1];
 ```
 
 运行结果（模拟接口实测）：
@@ -413,18 +413,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 换成你的 Secret
+string syncSecret = "通讯录同步的Secret"; // 换成你的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // 屏幕和日志里只留开头 4 位和总长度，够你核对「是不是同一个」，别人看到了也用不了
 Console.WriteLine($"企业 ID：{corpId}");
-Console.WriteLine($"Secret：{Mask(secret)}");
-Console.WriteLine($"access_token：{Mask(token)}");
+Console.WriteLine($"Secret：{Mask(syncSecret)}");
+Console.WriteLine($"access_token：{Mask(syncToken)}");
 
 static string Mask(string s) => s.Length <= 4 ? "****" : $"{s[..4]}****（共 {s.Length} 位）";
 ```
@@ -449,19 +449,19 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 换成你的 Secret
+string syncSecret = "通讯录同步的Secret"; // 换成你的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // 只换一次 token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // 有效期内，同一个 token 可以调用任意多次，不用每次都换
 for (int i = 1; i <= 2; i++)
 {
-    var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={token}");
+    var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={syncToken}");
     Console.WriteLine($"第 {i} 次：errcode = {result!["errcode"]}，部门数 = {result["department_id"]?.AsArray().Count}");
 }
 ```

@@ -78,7 +78,7 @@ GET https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=ID&corpsecret=SECRET
 | corpid | 网址 | 是 | 企业 ID，在管理后台「我的企业」页面最下方 |
 | corpsecret | 网址 | 是 | 通讯录同步的 Secret 或某个自建应用的 Secret。本章用「通讯录同步」的 Secret |
 
-注意参数名是 `corpsecret`，不是 `secret`。
+注意参数名是 `corpsecret`，不是 `syncSecret`。
 
 **权限**：每个应用有自己的 Secret，换来的 access_token 只有这个应用的权限。用通讯录同步的 Secret 换来的 token 能读 ID 列表、能写通讯录；读成员和部门详情要用自建应用的 Secret（第 2 章 2.4、第 14 章）。哪一章用哪个 Secret，见第 3 章 3.4 的表。
 
@@ -180,12 +180,12 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 |---|---|
 | `using System.Net.Http.Json;` | `GetFromJsonAsync` 定义在这个命名空间里。`ImplicitUsings` 不会自动加它，要自己写（第 7 章讲为什么少了它会编译不过） |
 | `BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/")` | 所有接口共用的开头只写一次，后面只写 `gettoken?…`。末尾的 `/` 不能少，第 6 章实测少了会怎样 |
-| `$"gettoken?corpid={corpId}&corpsecret={secret}"` | 用字符串插值把企业 ID 和 Secret 拼进网址 |
+| `$"gettoken?corpid={corpId}&corpsecret={syncSecret}"` | 用字符串插值把企业 ID 和 Secret 拼进网址 |
 | `await http.GetFromJsonAsync<JsonNode>(…)` | 发 GET 请求，把返回的 JSON 文本读成 `JsonNode`，可以按字段名取值。`await` 表示等请求完成再往下走 |
-| `tokenJson!.ToJsonString()` | 把整个返回原样打印出来。第一次调接口时先看原始 JSON |
-| `(int)tokenJson["errcode"]!` | 按字段名取 `errcode`，转成 `int` 和 0 比较 |
-| `(string)tokenJson["access_token"]!` | 取出 token，转成 C# 字符串 |
-| `(int)tokenJson["expires_in"]!` | 取出有效秒数，转成 `int` |
+| `syncJson!.ToJsonString()` | 把整个返回原样打印出来。第一次调接口时先看原始 JSON |
+| `(int)syncJson["errcode"]!` | 按字段名取 `errcode`，转成 `int` 和 0 比较 |
+| `(string)syncJson["access_token"]!` | 取出 token，转成 C# 字符串 |
+| `(int)syncJson["expires_in"]!` | 取出有效秒数，转成 `int` |
 
 `await` 能直接写在顶级语句里，因为编译器生成的是 `async Task Main`，不需要你自己写 `async`。
 
@@ -212,7 +212,7 @@ string corpId = "wx1234567890abcdef";
 把网址里的 `corpsecret=` 少写一个字母，写成 `corpsecre=`：
 
 ```csharp
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecre={secret}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecre={syncSecret}");
 ```
 
 模拟接口实测输出：
@@ -289,7 +289,7 @@ access_token 很像 SQL Server 的**登录会话**：
 
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
-| 返回 41004，但 Secret 明明复制对了 | 参数名写成了 `secret` 或拼错了，真实服务器先检查参数齐不齐 | 参数名是 `corpsecret`（改坏 2） |
+| 返回 41004，但 Secret 明明复制对了 | 参数名写成了 `syncSecret` 或拼错了，真实服务器先检查参数齐不齐 | 参数名是 `corpsecret`（改坏 2） |
 | 程序崩溃，提示 403 (Forbidden) | 地址里少了 `cgi-bin/`，请求没到接口 | BaseAddress 写 `https://qyapi.weixin.qq.com/cgi-bin/`（改坏 3） |
 | token 能取到，调新增、修改成员等写接口却报 48002 无权限 | 用的是自建应用的 Secret，它只能读 | 写操作换成「通讯录同步」的 Secret |
 | 把代码发给同事或传到代码仓库后，Secret 泄露了 | Secret 直接写在 `Program.cs` 里 | 到后台重新生成 Secret；以后从环境变量读（练习 2） |

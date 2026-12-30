@@ -3,14 +3,14 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 写通讯录只能用「通讯录同步」的 Secret，并且要开启「API 编辑通讯录」
+string syncSecret = "通讯录同步的Secret"; // 写通讯录只能用「通讯录同步」的 Secret，并且要开启「API 编辑通讯录」
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 请求体：userid、name 必填；mobile 和 email 至少要有一个；department 一定要写
 var body = new
@@ -23,7 +23,7 @@ var body = new
     gender = "1",                 // 和 user/get 一样是字符串
     to_invite = false             // 先不发邀请，第 22 章再邀请
 };
-var resp = await http.PostAsJsonAsync($"user/create?access_token={token}", body);
+var resp = await http.PostAsJsonAsync($"user/create?access_token={syncToken}", body);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 

@@ -5,18 +5,18 @@ using System.Text;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "自建应用的Secret";       // 导出接口用自建应用的 Secret（46.3）
+string appSecret = "自建应用的Secret";    // 导出接口用自建应用的 Secret（46.3）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // ① 生成 encoding_aeskey，提交任务
 string aesKey = RandomNumberGenerator.GetString(
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", 43);
-var resp = await http.PostAsJsonAsync($"export/simple_user?access_token={token}", new { encoding_aeskey = aesKey });
+var resp = await http.PostAsJsonAsync($"export/simple_user?access_token={appToken}", new { encoding_aeskey = aesKey });
 var job = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)job!["errcode"]! != 0) { Console.WriteLine(job.ToJsonString()); return; }
 string jobId = (string)job["jobid"]!;
@@ -26,7 +26,7 @@ JsonNode? result = null;
 for (int i = 1; i <= 30; i++)
 {
     await Task.Delay(1000);
-    result = await http.GetFromJsonAsync<JsonNode>($"export/get_result?access_token={token}&jobid={jobId}");
+    result = await http.GetFromJsonAsync<JsonNode>($"export/get_result?access_token={appToken}&jobid={jobId}");
     if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
     int status = (int)result["status"]!;
     Console.WriteLine($"第 {i} 次查询：status = {status}");

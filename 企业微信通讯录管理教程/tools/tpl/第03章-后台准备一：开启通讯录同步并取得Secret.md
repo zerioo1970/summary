@@ -166,7 +166,7 @@ PS D:\wecom-study> cd Ch03Demo
 
 ### 代码
 
-`Program.cs` 整个替换成下面的代码，把 `corpId`、`secret` 这两行换成你在后台复制的企业 ID 和 Secret（「通讯录同步」页面里的那个，不是某个应用的）。两个值都写在双引号里面，引号不要删：
+`Program.cs` 整个替换成下面的代码，把 `corpId`、`syncSecret` 这两行换成你在后台复制的企业 ID 和 Secret（「通讯录同步」页面里的那个，不是某个应用的）。两个值都写在双引号里面，引号不要删：
 
 ```csharp
 {{code/ch03/Step1-CheckSecret/Program.cs}}
@@ -195,9 +195,9 @@ Secret 正确：换到了 access_token（39 个字符），有效期 7200 秒
 
 | 代码 | 作用 |
 |---|---|
-| `if ((int)tokenJson!["errcode"]! == 0)` | errcode 是 0 就是换到了 token，企业 ID 和 Secret 都对 |
-| `token.Length` | 只输出长度。验证 Secret 用不着看到 token 本身，少输出一次就少一次泄露的机会 |
-| `tokenJson.ToJsonString()` | 失败时把原始回答整个打印出来，errcode 和 errmsg 都在里面，方便对照 3.8 的表 |
+| `if ((int)syncJson!["errcode"]! == 0)` | errcode 是 0 就是换到了 token，企业 ID 和 Secret 都对 |
+| `syncToken.Length` | 只输出长度。验证 Secret 用不着看到 token 本身，少输出一次就少一次泄露的机会 |
+| `syncJson.ToJsonString()` | 失败时把原始回答整个打印出来，errcode 和 errmsg 都在里面，方便对照 3.8 的表 |
 
 ## 3.7 改坏一处试试
 
@@ -206,7 +206,7 @@ Secret 正确：换到了 access_token（39 个字符），有效期 7200 秒
 真实的 Secret 少复制一位，在真实服务器上会得到 40001。模拟接口里约定 Secret 写成 `wrong` 时按「Secret 不对」处理，所以这样改：
 
 ```csharp
-string secret = "wrong";               // 模拟少复制了一位的 Secret
+string syncSecret = "wrong";               // 模拟少复制了一位的 Secret
 ```
 
 运行结果（模拟接口实测）：
@@ -223,7 +223,7 @@ string secret = "wrong";               // 模拟少复制了一位的 Secret
 把 Secret 改成空字符串：
 
 ```csharp
-string secret = "";
+string syncSecret = "";
 ```
 
 运行结果（✅ 真实服务器，模拟接口结果相同）：

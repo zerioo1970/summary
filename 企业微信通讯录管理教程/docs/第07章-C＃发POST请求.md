@@ -107,18 +107,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 必须是「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token（第 5 章）
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 发 POST 请求：access_token 还在网址里，其他参数放在请求体里
 //    匿名对象 new { mobile = … } 会被转成 JSON {"mobile":"13800000001"}
-var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { mobile = "13800000001" });
+var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { mobile = "13800000001" });
 
 // ③ POST 返回的是 HttpResponseMessage，要再读一次内容，才能得到 JSON
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
@@ -194,12 +194,12 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 必须是「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 先自己序列化一次，看看匿名对象变成了什么 JSON。
 //    JsonSerializerOptions.Web 是 PostAsJsonAsync 默认用的设置，结果和真正发出去的一样
@@ -207,7 +207,7 @@ var body = new { mobile = "13800000001" };
 Console.WriteLine($"请求体：{JsonSerializer.Serialize(body, JsonSerializerOptions.Web)}");
 
 // ② 不用 http.PostAsJsonAsync(…) 的写法，直接调用定义它的静态类。两种写法完全一样
-var resp = await HttpClientJsonExtensions.PostAsJsonAsync(http, $"user/getuserid?access_token={token}", body);
+var resp = await HttpClientJsonExtensions.PostAsJsonAsync(http, $"user/getuserid?access_token={syncToken}", body);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine($"返回：{result!.ToJsonString()}");
 ```
@@ -233,7 +233,7 @@ Console.WriteLine($"返回：{result!.ToJsonString()}");
 ```csharp
 // .NET Framework 4.x 的写法（仅作对照，未运行；需要 NuGet 包 Newtonsoft.Json）
 var req = (HttpWebRequest)WebRequest.Create(
-    "https://qyapi.weixin.qq.com/cgi-bin/user/getuserid?access_token=" + token);
+    "https://qyapi.weixin.qq.com/cgi-bin/user/getuserid?access_token=" + syncToken);
 req.Method = "POST";
 req.ContentType = "application/json; charset=utf-8";
 
@@ -271,7 +271,7 @@ using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
 先把 `mobile` 写成首字母大写的 `Mobile`，这是写 C# 属性的习惯：
 
 ```csharp
-var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { Mobile = "13800000001" });
+var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { Mobile = "13800000001" });
 ```
 
 模拟接口实测，**照样成功**：
@@ -295,7 +295,7 @@ var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", ne
 再把属性名写成一个接口不认识的名字 `MobileNo`：
 
 ```csharp
-var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { MobileNo = "13800000001" });
+var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { MobileNo = "13800000001" });
 ```
 
 模拟接口收到的请求体是 `{"mobileNo":"13800000001"}`，实测返回：
@@ -311,7 +311,7 @@ var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", ne
 删掉 `using System.Net.Http.Json;` 这一行，编译报错（实测原文，中文版 VS 的错误号相同，说明文字是中文）：
 
 ```
-Program.cs(10,28): error CS1061: 'HttpClient' does not contain a definition for 'GetFromJsonAsync' and no accessible extension method 'GetFromJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
+Program.cs(10,27): error CS1061: 'HttpClient' does not contain a definition for 'GetFromJsonAsync' and no accessible extension method 'GetFromJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
 Program.cs(16,23): error CS1061: 'HttpClient' does not contain a definition for 'PostAsJsonAsync' and no accessible extension method 'PostAsJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
 ```
 
@@ -326,7 +326,7 @@ Program.cs(16,23): error CS1061: 'HttpClient' does not contain a definition for 
 **写法 A**：去掉 `PostAsJsonAsync` 前面的 `await`：
 
 ```csharp
-var resp = http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { mobile = "13800000001" });
+var resp = http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { mobile = "13800000001" });
 ```
 
 编译报错（实测原文）：
@@ -466,18 +466,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 必须是「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 string[] mobiles = { "13800000001", "13800000003", "13900000000" };
 foreach (var m in mobiles)
 {
     // 每个手机号发一次 POST，匿名对象里的值换成循环变量
-    var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { mobile = m });
+    var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { mobile = m });
     var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 
     // 一个查不到不影响下一个：打印错误码，继续循环
@@ -510,16 +510,16 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 必须是「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 必须是「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // 只换了接口名和匿名对象，其他和第 1 步一样
 // email_type = 2 表示查个人邮箱（成员的 email 字段），不传时默认查企业邮箱，细节见第 16 章
-var resp = await http.PostAsJsonAsync($"user/get_userid_by_email?access_token={token}", new { email = "zhangsan@example.com", email_type = 2 });
+var resp = await http.PostAsJsonAsync($"user/get_userid_by_email?access_token={syncToken}", new { email = "zhangsan@example.com", email_type = 2 });
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;

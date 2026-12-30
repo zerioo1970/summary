@@ -39,7 +39,7 @@
 | 能上网的电脑 | 要连 `qyapi.weixin.qq.com` | 用 |
 
 - 全书的练习都放在 `D:\wecom-study` 文件夹里，先在 D 盘建好这个文件夹（放别的盘也行，后面的命令里把路径换掉）。
-- 这一章不需要真的 Secret。代码里的 `ww1234567890abcdef` 和 `通讯录同步的Secret` 都是占位的假值，Secret 是什么第 2 章讲；全书要用两个 Secret，见 README「先看这里：两个 Secret」。
+- 这一章不需要真的 Secret。代码里的 `ww1234567890abcdef` 和 `通讯录同步的Secret` 都是占位的假值，Secret 是什么第 2 章讲；全书要用两个 Secret，见 README「先看这里：两个 Secret」。变量名 `syncSecret` 的 sync 指「通讯录同步」；全书凡是通讯录同步的都叫 `syncSecret`、`syncToken`，自建应用的都叫 `appSecret`、`appToken`，看变量名就知道用的是哪个。
 - 本章预计用时：40 分钟。
 
 本章的新概念有三个：**请求**、**响应**、**errcode**。
@@ -316,7 +316,7 @@ errcode 是 0，多了 `access_token` 和 `expires_in` 两个字段。⚠️ 真
 | 代码 | 作用 |
 |---|---|
 | `new HttpClient()` | .NET 自带的 HTTP 客户端，负责发请求、收回答。不需要装任何 NuGet 包 |
-| `$"…gettoken?corpid={corpId}&corpsecret={secret}"` | 用字符串插值拼出地址和查询字符串，和你拼 SQL 语句的写法很像 |
+| `$"…gettoken?corpid={corpId}&corpsecret={syncSecret}"` | 用字符串插值拼出地址和查询字符串，和你拼 SQL 语句的写法很像 |
 | `http.GetStringAsync(url)` | 方法是 GET，把回答的正文当成字符串返回 |
 | `await` | 等服务器回答。网络请求要花时间（几十到几百毫秒），`await` 让程序等结果回来再往下走 |
 
@@ -364,7 +364,7 @@ GET /cgi-bin/gettoken?corpid=ww1234567890abcdef&corpsecret=%E9%80%9A%E8%AE%AF%E5
 把第 1 步程序地址里的 `gettoken` 写成 `gettokn`：
 
 ```csharp
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettokn?corpid={corpId}&corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettokn?corpid={corpId}&corpsecret={syncSecret}";
 ```
 
 运行结果（✅ 真实服务器）：

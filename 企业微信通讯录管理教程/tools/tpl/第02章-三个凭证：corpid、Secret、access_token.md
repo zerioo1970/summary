@@ -9,7 +9,7 @@
 - 前面你已经会了：
   - 第 1 章：一次调用就是一问一答；请求由方法、地址、查询字符串、请求体组成；回答先看 `errcode`。
 - 需要的环境：Windows + VS 2026 + .NET 10 SDK。这一章的程序用假企业 ID 也能运行，还不需要企业微信管理员账号，第 3 章开始需要。
-- 用哪个 Secret：本章的程序调 `gettoken` 和 `department/simplelist`，用的是通讯录同步的 Secret（代码里的变量 `secret`）。现在还没有真的 Secret，保持代码里的假值运行即可，第 3 章拿到以后再换。
+- 用哪个 Secret：本章的程序调 `gettoken` 和 `department/simplelist`，用的是通讯录同步的 Secret（代码里的变量 `syncSecret`）。现在还没有真的 Secret，保持代码里的假值运行即可，第 3 章拿到以后再换。
 - 本章预计用时：40 分钟。
 
 本章的新概念有三个：**corpid**、**Secret**、**access_token**。
@@ -148,7 +148,7 @@ PS D:\wecom-study> cd Ch02Demo
 {{code/ch02/Step1-GetToken/Program.cs}}
 ```
 
-这一章开始用 `GetFromJsonAsync<JsonNode>` 直接把回答解析成 JSON，再用 `tokenJson["access_token"]` 按字段名取值。它的用法第 6 章细讲，现在你只要知道：`(string)` 和 `(int)` 把 JSON 里的值转成 C# 的字符串和整数。代码里跟在变量或 `]` 后面的 `!` 是告诉编译器「这里不会是 null，别给警告」，运行时什么也不做（[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md)细讲）。`if` 里的 `return;` 在顶级语句里就是结束整个程序。
+这一章开始用 `GetFromJsonAsync<JsonNode>` 直接把回答解析成 JSON，再用 `syncJson["access_token"]` 按字段名取值。它的用法第 6 章细讲，现在你只要知道：`(string)` 和 `(int)` 把 JSON 里的值转成 C# 的字符串和整数。代码里跟在变量或 `]` 后面的 `!` 是告诉编译器「这里不会是 null，别给警告」，运行时什么也不做（[第 6 章 6.6 节](第06章-C＃发GET请求并读取JSON.md)细讲）。`if` 里的 `return;` 在顶级语句里就是结束整个程序。
 
 ### 运行结果
 
@@ -173,9 +173,9 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 | 代码 | 作用 |
 |---|---|
 | `BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/")` | 把公共的地址前缀设一次，后面只写 `gettoken?...`。本书以后的程序都这样写 |
-| `if ((int)tokenJson!["errcode"]! != 0)` | 先看 errcode（第 1 章 1.4 节）。不是 0 就打印整个返回，结束程序 |
-| `(string)tokenJson["access_token"]!` | 取出 access_token |
-| `(int)tokenJson["expires_in"]!` | 取出有效秒数。不要在程序里写死 7200，以返回值为准 |
+| `if ((int)syncJson!["errcode"]! != 0)` | 先看 errcode（第 1 章 1.4 节）。不是 0 就打印整个返回，结束程序 |
+| `(string)syncJson["access_token"]!` | 取出 access_token |
+| `(int)syncJson["expires_in"]!` | 取出有效秒数。不要在程序里写死 7200，以返回值为准 |
 
 最后一行的 `{DateTime.Now.AddSeconds(expiresIn):HH:mm:ss}` 是在字符串插值里带格式，冒号后面是格式串，效果等于 `.ToString("HH:mm:ss")`。
 
@@ -201,7 +201,7 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 
 | 代码 | 作用 |
 |---|---|
-| `$"department/simplelist?access_token={token}"` | 业务接口的地址里只有 access_token，没有 corpid，也没有 Secret |
+| `$"department/simplelist?access_token={syncToken}"` | 业务接口的地址里只有 access_token，没有 corpid，也没有 Secret |
 | `result!.ToJsonString()` | 原样打印返回，先看清企业微信回了什么 |
 
 企业微信只凭 access_token 就知道「这是哪家企业、用的哪个 Secret、有什么权限」，所以业务接口不用再传 corpid。
@@ -210,10 +210,10 @@ access_token：MOCK_ACCESS_TOKEN_0001_0123456789abcdef
 
 ### 改坏 1：直接拿 Secret 当 access_token
 
-把第 2 步里的 `access_token={token}` 改成 `access_token={secret}`：
+把第 2 步里的 `access_token={syncToken}` 改成 `access_token={syncSecret}`：
 
 ```csharp
-var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={secret}");
+var result = await http.GetFromJsonAsync<JsonNode>($"department/simplelist?access_token={syncSecret}");
 ```
 
 运行结果（模拟接口实测）：
@@ -236,7 +236,7 @@ PS D:\wecom-study> curl.exe -s "https://qyapi.weixin.qq.com/cgi-bin/department/s
 把 `gettoken` 那一行的两个参数对调：
 
 ```csharp
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={secret}&corpsecret={corpId}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={syncSecret}&corpsecret={corpId}");
 ```
 
 运行结果（✅ 真实服务器，模拟接口结果相同）：
@@ -252,7 +252,7 @@ var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={secret}
 模拟从日志里复制 token 时少复制了一位。把取 token 那一行改成：
 
 ```csharp
-string token = ((string)tokenJson["access_token"]!)[..^1];
+string syncToken = ((string)syncJson["access_token"]!)[..^1];
 ```
 
 运行结果（模拟接口实测）：

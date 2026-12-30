@@ -166,7 +166,7 @@ PS D:\wecom-study> cd Ch03Demo
 
 ### 代码
 
-`Program.cs` 整个替换成下面的代码，把 `corpId`、`secret` 这两行换成你在后台复制的企业 ID 和 Secret（「通讯录同步」页面里的那个，不是某个应用的）。两个值都写在双引号里面，引号不要删：
+`Program.cs` 整个替换成下面的代码，把 `corpId`、`syncSecret` 这两行换成你在后台复制的企业 ID 和 Secret（「通讯录同步」页面里的那个，不是某个应用的）。两个值都写在双引号里面，引号不要删：
 
 ```csharp
 // Ch03Demo\Program.cs（第 1 步：验证企业 ID 和通讯录同步 Secret 是不是对的）
@@ -174,23 +174,23 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成后台「我的企业」页面下方的企业ID
-string secret = "通讯录同步的Secret";     // 换成「通讯录同步」页面查看到的 Secret
+string syncSecret = "通讯录同步的Secret"; // 换成「通讯录同步」页面查看到的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // 能换到 access_token，就说明企业 ID 和 Secret 都对
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
 
-if ((int)tokenJson!["errcode"]! == 0)
+if ((int)syncJson!["errcode"]! == 0)
 {
-    string token = (string)tokenJson["access_token"]!;
+    string syncToken = (string)syncJson["access_token"]!;
     // 只输出长度，不输出 token 本身：验证用不着看到它
-    Console.WriteLine($"Secret 正确：换到了 access_token（{token.Length} 个字符），有效期 {tokenJson["expires_in"]} 秒");
+    Console.WriteLine($"Secret 正确：换到了 access_token（{syncToken.Length} 个字符），有效期 {syncJson["expires_in"]} 秒");
 }
 else
 {
     Console.WriteLine("换 access_token 失败，企业微信的回答是：");
-    Console.WriteLine(tokenJson.ToJsonString());
+    Console.WriteLine(syncJson.ToJsonString());
 }
 ```
 
@@ -217,9 +217,9 @@ Secret 正确：换到了 access_token（39 个字符），有效期 7200 秒
 
 | 代码 | 作用 |
 |---|---|
-| `if ((int)tokenJson!["errcode"]! == 0)` | errcode 是 0 就是换到了 token，企业 ID 和 Secret 都对 |
-| `token.Length` | 只输出长度。验证 Secret 用不着看到 token 本身，少输出一次就少一次泄露的机会 |
-| `tokenJson.ToJsonString()` | 失败时把原始回答整个打印出来，errcode 和 errmsg 都在里面，方便对照 3.8 的表 |
+| `if ((int)syncJson!["errcode"]! == 0)` | errcode 是 0 就是换到了 token，企业 ID 和 Secret 都对 |
+| `syncToken.Length` | 只输出长度。验证 Secret 用不着看到 token 本身，少输出一次就少一次泄露的机会 |
+| `syncJson.ToJsonString()` | 失败时把原始回答整个打印出来，errcode 和 errmsg 都在里面，方便对照 3.8 的表 |
 
 ## 3.7 改坏一处试试
 
@@ -228,7 +228,7 @@ Secret 正确：换到了 access_token（39 个字符），有效期 7200 秒
 真实的 Secret 少复制一位，在真实服务器上会得到 40001。模拟接口里约定 Secret 写成 `wrong` 时按「Secret 不对」处理，所以这样改：
 
 ```csharp
-string secret = "wrong";               // 模拟少复制了一位的 Secret
+string syncSecret = "wrong";               // 模拟少复制了一位的 Secret
 ```
 
 运行结果（模拟接口实测）：
@@ -245,7 +245,7 @@ string secret = "wrong";               // 模拟少复制了一位的 Secret
 把 Secret 改成空字符串：
 
 ```csharp
-string secret = "";
+string syncSecret = "";
 ```
 
 运行结果（✅ 真实服务器，模拟接口结果相同）：
@@ -393,20 +393,20 @@ using System.Text.Json.Nodes;
 string corpId = "ww1234567890abcdef";   // 企业 ID 不是秘密，可以写在代码里
 
 // Secret 放在环境变量 WECOM_CONTACT_SECRET 里，代码提交到哪里都不会带上它
-string? secret = Environment.GetEnvironmentVariable("WECOM_CONTACT_SECRET");
-if (string.IsNullOrEmpty(secret))
+string? syncSecret = Environment.GetEnvironmentVariable("WECOM_CONTACT_SECRET");
+if (string.IsNullOrEmpty(syncSecret))
 {
     Console.WriteLine("没有找到环境变量 WECOM_CONTACT_SECRET，请先设置再运行");
     return;
 }
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
 
-if ((int)tokenJson!["errcode"]! == 0)
-    Console.WriteLine($"Secret 正确：换到了 access_token，有效期 {tokenJson["expires_in"]} 秒");
+if ((int)syncJson!["errcode"]! == 0)
+    Console.WriteLine($"Secret 正确：换到了 access_token，有效期 {syncJson["expires_in"]} 秒");
 else
-    Console.WriteLine(tokenJson.ToJsonString());
+    Console.WriteLine(syncJson.ToJsonString());
 ```
 
 没设环境变量时（模拟接口实测）：

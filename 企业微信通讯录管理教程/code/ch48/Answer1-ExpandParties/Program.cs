@@ -5,14 +5,14 @@ using System.Text;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "自建应用的Secret";       // 和第 36 章读标签一样，用自建应用的 Secret
+string appSecret = "自建应用的Secret";    // 和第 36 章读标签一样，用自建应用的 Secret
 int tagId = 2;                          // 换成你的标签 ID
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var appJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={appSecret}");
+if ((int)appJson!["errcode"]! != 0) { Console.WriteLine(appJson.ToJsonString()); return; }
+string appToken = (string)appJson["access_token"]!;
 
 // 要导出两次，把第 46 章第 2 步的流程写成本地函数（和第 47 章练习 1 一样）。
 // 标签文件里不只一个数组，所以这里返回每个文件解密后的整个 JSON，由调用的地方取字段；出错时返回 null
@@ -21,7 +21,7 @@ async Task<List<JsonNode>?> Export(string api, JsonObject body)
     string aesKey = RandomNumberGenerator.GetString(
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", 43);
     body["encoding_aeskey"] = aesKey;
-    var resp = await http.PostAsJsonAsync($"{api}?access_token={token}", body);
+    var resp = await http.PostAsJsonAsync($"{api}?access_token={appToken}", body);
     var job = await resp.Content.ReadFromJsonAsync<JsonNode>();
     if ((int)job!["errcode"]! != 0) { Console.WriteLine(job.ToJsonString()); return null; }
 
@@ -29,7 +29,7 @@ async Task<List<JsonNode>?> Export(string api, JsonObject body)
     for (int i = 1; i <= 30; i++)
     {
         await Task.Delay(1000);
-        result = await http.GetFromJsonAsync<JsonNode>($"export/get_result?access_token={token}&jobid={job["jobid"]}");
+        result = await http.GetFromJsonAsync<JsonNode>($"export/get_result?access_token={appToken}&jobid={job["jobid"]}");
         if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return null; }
         int status = (int)result["status"]!;
         if (status == 2) break;

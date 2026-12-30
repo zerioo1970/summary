@@ -3,19 +3,19 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 和第 32 章新建标签时用同一个 Secret
+string syncSecret = "通讯录同步的Secret"; // 和第 32 章新建标签时用同一个 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 int tagId = 2;
 
 // ② 先用 tag/get（第 36 章）读出这个标签：名称、成员账号、部门 ID。tagid 不存在在这里就停下
-var tag = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={token}&tagid={tagId}");
+var tag = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={syncToken}&tagid={tagId}");
 if ((int)tag!["errcode"]! != 0) { Console.WriteLine(tag.ToJsonString()); return; }
 var userIds = tag["userlist"]!.AsArray().Select(u => (string)u!["userid"]!).ToList();
 var partyIds = tag["partylist"]!.AsArray().Select(p => (int)p!).ToList();
@@ -34,9 +34,9 @@ if (answer?.Trim().ToLower() != "y")
 }
 
 // ④ 删除，再读一次核对
-var result = await http.GetFromJsonAsync<JsonNode>($"tag/delete?access_token={token}&tagid={tagId}");
+var result = await http.GetFromJsonAsync<JsonNode>($"tag/delete?access_token={syncToken}&tagid={tagId}");
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;
 
-var check = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={token}&tagid={tagId}");
+var check = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={syncToken}&tagid={tagId}");
 Console.WriteLine($"删除后再读标签 {tagId}：errcode={check!["errcode"]}");

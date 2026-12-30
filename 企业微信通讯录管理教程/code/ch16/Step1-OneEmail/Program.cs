@@ -3,18 +3,18 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 和第 15 章一样，见 16.3
+string syncSecret = "通讯录同步的Secret"; // 和第 15 章一样，见 16.3
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① email_type：1 = 企业邮箱（不传时默认是 1），2 = 个人邮箱
 //    人事系统里记的一般是个人邮箱，所以这里明确传 2
 string email = "zhangsan@example.com";
-var resp = await http.PostAsJsonAsync($"user/get_userid_by_email?access_token={token}",
+var resp = await http.PostAsJsonAsync($"user/get_userid_by_email?access_token={syncToken}",
     new { email, email_type = 2 });
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());

@@ -3,17 +3,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 标签归创建它的应用所有，本书统一用通讯录同步的 Secret 建（32.3）
+string syncSecret = "通讯录同步的Secret"; // 标签归创建它的应用所有，本书统一用通讯录同步的 Secret 建（32.3）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 只传标签名。新标签是空的，里面的人用第 37 章的 tag/addtagusers 加
-var resp = await http.PostAsJsonAsync($"tag/create?access_token={token}", new { tagname = "消防安全员" });
+var resp = await http.PostAsJsonAsync($"tag/create?access_token={syncToken}", new { tagname = "消防安全员" });
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 Console.WriteLine(result!.ToJsonString());
 if ((int)result["errcode"]! != 0) return;

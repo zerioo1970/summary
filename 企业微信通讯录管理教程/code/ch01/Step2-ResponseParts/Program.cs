@@ -1,9 +1,9 @@
 // Ch01Demo\Program.cs（第 2 步：把回答拆开看）
 string corpId = "ww1234567890abcdef";   // 假的企业 ID
-string secret = "通讯录同步的Secret";     // 假的 Secret
+string syncSecret = "通讯录同步的Secret"; // 假的 Secret
 
 var http = new HttpClient();
-string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={secret}";
+string url = $"https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid={corpId}&corpsecret={syncSecret}";
 
 // ① GetAsync 返回整个回答（HttpResponseMessage），不只是正文
 var resp = await http.GetAsync(url);

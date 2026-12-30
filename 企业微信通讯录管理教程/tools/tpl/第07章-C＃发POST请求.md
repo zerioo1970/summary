@@ -189,7 +189,7 @@ POST /cgi-bin/user/getuserid?access_token=MOCK_ACCESS_TOKEN_0001_0123456789abcde
 ```csharp
 // .NET Framework 4.x 的写法（仅作对照，未运行；需要 NuGet 包 Newtonsoft.Json）
 var req = (HttpWebRequest)WebRequest.Create(
-    "https://qyapi.weixin.qq.com/cgi-bin/user/getuserid?access_token=" + token);
+    "https://qyapi.weixin.qq.com/cgi-bin/user/getuserid?access_token=" + syncToken);
 req.Method = "POST";
 req.ContentType = "application/json; charset=utf-8";
 
@@ -227,7 +227,7 @@ using (var reader = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
 先把 `mobile` 写成首字母大写的 `Mobile`，这是写 C# 属性的习惯：
 
 ```csharp
-var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { Mobile = "13800000001" });
+var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { Mobile = "13800000001" });
 ```
 
 模拟接口实测，**照样成功**：
@@ -251,7 +251,7 @@ var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", ne
 再把属性名写成一个接口不认识的名字 `MobileNo`：
 
 ```csharp
-var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { MobileNo = "13800000001" });
+var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { MobileNo = "13800000001" });
 ```
 
 模拟接口收到的请求体是 `{"mobileNo":"13800000001"}`，实测返回：
@@ -267,7 +267,7 @@ var resp = await http.PostAsJsonAsync($"user/getuserid?access_token={token}", ne
 删掉 `using System.Net.Http.Json;` 这一行，编译报错（实测原文，中文版 VS 的错误号相同，说明文字是中文）：
 
 ```
-Program.cs(10,28): error CS1061: 'HttpClient' does not contain a definition for 'GetFromJsonAsync' and no accessible extension method 'GetFromJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
+Program.cs(10,27): error CS1061: 'HttpClient' does not contain a definition for 'GetFromJsonAsync' and no accessible extension method 'GetFromJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
 Program.cs(16,23): error CS1061: 'HttpClient' does not contain a definition for 'PostAsJsonAsync' and no accessible extension method 'PostAsJsonAsync' accepting a first argument of type 'HttpClient' could be found (are you missing a using directive or an assembly reference?)
 ```
 
@@ -282,7 +282,7 @@ Program.cs(16,23): error CS1061: 'HttpClient' does not contain a definition for 
 **写法 A**：去掉 `PostAsJsonAsync` 前面的 `await`：
 
 ```csharp
-var resp = http.PostAsJsonAsync($"user/getuserid?access_token={token}", new { mobile = "13800000001" });
+var resp = http.PostAsJsonAsync($"user/getuserid?access_token={syncToken}", new { mobile = "13800000001" });
 ```
 
 编译报错（实测原文）：

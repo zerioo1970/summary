@@ -5,14 +5,14 @@ using System.Text;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 全量覆盖是写通讯录，只能用通讯录同步的 Secret（API 编辑通讯录权限）
+string syncSecret = "通讯录同步的Secret"; // 全量覆盖是写通讯录，只能用通讯录同步的 Secret（API 编辑通讯录权限）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 以它为准的名单。全量覆盖时，留下来的人也要把数据写对：文件里写了的字段完全以文件为准
 var people = new[]
@@ -25,7 +25,7 @@ var people = new[]
 };
 
 // ③ 预览：和企业里现有的人对比（第 1 步）
-var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var list = await listResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)list!["errcode"]! != 0) { Console.WriteLine(list.ToJsonString()); return; }
 var before = list["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
@@ -72,12 +72,12 @@ string boundary = "----WeComBoundary" + DateTime.Now.Ticks.ToString("x");
 using var form = new MultipartFormDataContent(boundary);
 form.Headers.ContentType = MediaTypeHeaderValue.Parse($"multipart/form-data; boundary={boundary}");
 form.Add(file);
-var upResp = await http.PostAsync($"media/upload?access_token={token}&type=file", form);
+var upResp = await http.PostAsync($"media/upload?access_token={syncToken}&type=file", form);
 var up = await upResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)up!["errcode"]! != 0) { Console.WriteLine(up.ToJsonString()); return; }
 
 // ⑦ 提交全量覆盖。请求体和 batch/syncuser 一样，只是地址不同
-var resp = await http.PostAsJsonAsync($"batch/replaceuser?access_token={token}", new { media_id = (string)up["media_id"]!, to_invite = false });
+var resp = await http.PostAsJsonAsync($"batch/replaceuser?access_token={syncToken}", new { media_id = (string)up["media_id"]!, to_invite = false });
 var job = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)job!["errcode"]! != 0) { Console.WriteLine(job.ToJsonString()); return; }
 string jobId = (string)job["jobid"]!;
@@ -87,7 +87,7 @@ Console.WriteLine($"已提交，jobid：{jobId}");
 JsonNode result;
 for (int i = 1; ; i++)
 {
-    result = (await http.GetFromJsonAsync<JsonNode>($"batch/getresult?access_token={token}&jobid={jobId}"))!;
+    result = (await http.GetFromJsonAsync<JsonNode>($"batch/getresult?access_token={syncToken}&jobid={jobId}"))!;
     if ((int)result["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
     if ((int)result["status"]! == 3) break;
     if (i == 30) { Console.WriteLine($"1 分钟还没完成，稍后用 jobid {jobId} 再查"); return; }
@@ -100,7 +100,7 @@ foreach (var row in result["result"]!.AsArray())
 }
 
 // ⑨ result 里没有「删了谁」，用前后两次 user/list_id 对比得出
-var afterResp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var afterResp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var afterList = await afterResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)afterList!["errcode"]! != 0) { Console.WriteLine(afterList.ToJsonString()); return; }
 var after = afterList["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();

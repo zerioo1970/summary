@@ -3,16 +3,16 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // user/list_id 和 addtagusers 都用通讯录同步的 Secret
+string syncSecret = "通讯录同步的Secret"; // user/list_id 和 addtagusers 都用通讯录同步的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ① 第 13 章：取全部账号并去重
-var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={token}", new { limit = 10000 });
+var listResp = await http.PostAsJsonAsync($"user/list_id?access_token={syncToken}", new { limit = 10000 });
 var page = await listResp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)page!["errcode"]! != 0) { Console.WriteLine(page.ToJsonString()); return; }
 var all = page["dept_user"]!.AsArray().Select(x => (string)x!["userid"]!).Distinct().ToList();
@@ -23,7 +23,7 @@ int tagId = 1;
 int added = 0;
 foreach (var batch in all.Chunk(1000))
 {
-    var resp = await http.PostAsJsonAsync($"tag/addtagusers?access_token={token}", new { tagid = tagId, userlist = batch });
+    var resp = await http.PostAsJsonAsync($"tag/addtagusers?access_token={syncToken}", new { tagid = tagId, userlist = batch });
     var r = await resp.Content.ReadFromJsonAsync<JsonNode>();
     string[] bad = ((string?)r!["invalidlist"] ?? "").Split('|', StringSplitOptions.RemoveEmptyEntries);
     if ((int)r["errcode"]! != 0)
@@ -36,5 +36,5 @@ foreach (var batch in all.Chunk(1000))
 }
 
 // ③ 核对
-var tag = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={token}&tagid={tagId}");
+var tag = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={syncToken}&tagid={tagId}");
 Console.WriteLine($"共加上 {added} 人，标签 {tagId} 现在有 {tag!["userlist"]!.AsArray().Count} 人");

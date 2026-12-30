@@ -3,28 +3,28 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
+string syncSecret = "通讯录同步的Secret"; // 连模拟接口演示用；真实企业里 user/get 要换成自建应用的 Secret（第 14 章）
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 程序开始时取一次 token
-string? token = await GetToken();
-if (token == null) return;
+string? syncToken = await GetToken();
+if (syncToken == null) return;
 
 // ② 逐个读成员。读的时候 token 可能过期
 string[] userIds = ["zhangsan", "lisi", "wangwu", "zhaoliu", "sunqi"];
 foreach (var id in userIds)
 {
-    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+    var user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     int errcode = (int)user!["errcode"]!;
 
     // ③ 42001 过期、40014 无效：重新取一次 token，用新 token 把这个人再读一次
     if (errcode == 42001 || errcode == 40014)
     {
         Console.WriteLine($"{id}：token 不能用了（{errcode}），重新取 token 后重试");
-        token = await GetToken();
-        if (token == null) return;
-        user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={token}&userid={id}");
+        syncToken = await GetToken();
+        if (syncToken == null) return;
+        user = await http.GetFromJsonAsync<JsonNode>($"user/get?access_token={syncToken}&userid={id}");
     }
 
     // ④ 重试以后还不是 0，就不是 token 的问题了，按第 9 章的写法结束
@@ -37,8 +37,8 @@ foreach (var id in userIds)
 // 取 token 的几行写成本地函数，因为开头和重试时都要用
 async Task<string?> GetToken()
 {
-    var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-    if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return null; }
-    Console.WriteLine($"取得 access_token，有效期 {tokenJson["expires_in"]} 秒");
-    return (string)tokenJson["access_token"]!;
+    var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+    if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return null; }
+    Console.WriteLine($"取得 access_token，有效期 {syncJson["expires_in"]} 秒");
+    return (string)syncJson["access_token"]!;
 }

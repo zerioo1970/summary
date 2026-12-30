@@ -3,14 +3,14 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 本教程统一用「通讯录同步」的 Secret
+string syncSecret = "通讯录同步的Secret"; // 本教程统一用「通讯录同步」的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
 // ① 取 access_token
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 // ② 三种范围可以一起传：账号是字符串，部门 ID 和标签 ID 是数字。
 //    nobody、部门 99、标签 99 在示例企业里不存在，故意放进来看返回
@@ -20,7 +20,7 @@ var body = new
     party = new[] { 2, 99 },
     tag = new[] { 2, 99 }
 };
-var resp = await http.PostAsJsonAsync($"batch/invite?access_token={token}", body);
+var resp = await http.PostAsJsonAsync($"batch/invite?access_token={syncToken}", body);
 var result = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)result!["errcode"]! != 0) { Console.WriteLine(result.ToJsonString()); return; }
 

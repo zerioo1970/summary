@@ -3,17 +3,17 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 string corpId = "ww1234567890abcdef";   // 换成你的企业 ID
-string secret = "通讯录同步的Secret";     // 写入接口用通讯录同步的 Secret
+string syncSecret = "通讯录同步的Secret"; // 写入接口用通讯录同步的 Secret
 
 var http = new HttpClient { BaseAddress = new Uri("https://qyapi.weixin.qq.com/cgi-bin/") };
 
-var tokenJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={secret}");
-if ((int)tokenJson!["errcode"]! != 0) { Console.WriteLine(tokenJson.ToJsonString()); return; }
-string token = (string)tokenJson["access_token"]!;
+var syncJson = await http.GetFromJsonAsync<JsonNode>($"gettoken?corpid={corpId}&corpsecret={syncSecret}");
+if ((int)syncJson!["errcode"]! != 0) { Console.WriteLine(syncJson.ToJsonString()); return; }
+string syncToken = (string)syncJson["access_token"]!;
 
 int tagId = 1;
 string[] users = { "lisi", "nobody", "sunqi", "wangxiaoer" };
-var resp = await http.PostAsJsonAsync($"tag/addtagusers?access_token={token}", new { tagid = tagId, userlist = users });
+var resp = await http.PostAsJsonAsync($"tag/addtagusers?access_token={syncToken}", new { tagid = tagId, userlist = users });
 var r = await resp.Content.ReadFromJsonAsync<JsonNode>();
 if ((int)r!["errcode"]! != 0) { Console.WriteLine("全部失败：" + r.ToJsonString()); return; }
 
@@ -26,7 +26,7 @@ File.WriteAllLines(file, badUsers);
 Console.WriteLine($"无效账号已保存到 {file}");
 
 // ② 读标签核对：应该加上的人，是不是真的都在标签里了
-var tag = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={token}&tagid={tagId}");
+var tag = await http.GetFromJsonAsync<JsonNode>($"tag/get?access_token={syncToken}&tagid={tagId}");
 if ((int)tag!["errcode"]! != 0) { Console.WriteLine(tag.ToJsonString()); return; }
 var inTag = tag["userlist"]!.AsArray().Select(u => (string)u!["userid"]!).ToList();
 foreach (var u in okUsers)
