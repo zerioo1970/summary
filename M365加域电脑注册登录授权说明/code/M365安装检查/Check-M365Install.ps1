@@ -63,7 +63,7 @@ if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') {
 }
 
 $ErrorActionPreference = 'Continue'
-$ScriptVersion = '1.6'
+$ScriptVersion = '1.7'
 $IsWin = [Environment]::OSVersion.Platform -eq 'Win32NT'
 $Chapter = '（详见说明文档{0}）'
 $FileOnly = [bool]$DsregFile
@@ -484,8 +484,16 @@ function Test-Network {
         @{ Url = 'https://enterpriseregistration.windows.net';               Use = '设备注册发现';         Must = $false },
         @{ Url = 'https://enterpriseregistration.partner.microsoftonline.cn'; Use = '世纪互联版设备注册';   Must = $false }
     )
+    $i = 0
     foreach ($t in $targets) {
+        $i++
+        # 进度：每个地址开始连接前先显示，连不上时最多等 10 秒
+        Write-Host ('      正在连接 {0}/{1}：{2}，用于{3}……' -f $i, $targets.Count, ($t.Url -replace '^https?://', ''), $t.Use) -ForegroundColor DarkGray -NoNewline
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
         $r = Test-Url $t.Url
+        $sw.Stop()
+        $res = if ($r.Ok) { '通' } elseif ($r.Warn -or $r.Trust) { '有问题' } else { '连不上' }
+        Write-Host (' {0}（{1:N1} 秒）' -f $res, $sw.Elapsed.TotalSeconds) -ForegroundColor $(if ($r.Ok) { 'DarkGray' } else { 'Yellow' })
         $name = '网络：' + ($t.Url -replace '^https?://', '')
         if ($r.Ok) {
             Add-Result $name '通过' ('{0}，{1}' -f $t.Use, $r.Info)
@@ -715,18 +723,26 @@ function Open-Portal {
 }
 
 # ---------------------------------------------------------------- 主流程
-Write-Host '正在检查，大约需要 30 秒到 1 分钟，请稍候……' -ForegroundColor Cyan
-if (-not $FileOnly) {
-    Test-OSVersion
-    Test-DiskSpace
-    Test-AdminRight
-    Test-ExistingOffice
-    Test-LogonAccount
+# 进度：每一步开始前显示「[n/总数] 正在检查……」，让操作的人知道程序在运行
+$script:StepNo = 0
+$script:StepTotal = $(if ($FileOnly) { 1 } else { 8 })
+function Show-Step([string]$Text) {
+    $script:StepNo++
+    Write-Host ('  [{0}/{1}] {2}……' -f $script:StepNo, $script:StepTotal, $Text) -ForegroundColor Cyan
 }
-Test-DeviceState
+Write-Host '正在检查，一般 15–30 秒；有网络地址连不上时，每个多等约 10 秒，最长约 1 分半。请稍候……' -ForegroundColor Cyan
 if (-not $FileOnly) {
-    Test-Network
-    Test-License
+    Show-Step '检查 Windows 版本';         Test-OSVersion
+    Show-Step '检查系统盘空间';             Test-DiskSpace
+    Show-Step '检查管理员权限';             Test-AdminRight
+    Show-Step '检查电脑上已安装的 Office（要查看已安装软件列表，约几秒）'; Test-ExistingOffice
+    Show-Step '检查登录 Windows 的账户';    Test-LogonAccount
+}
+Show-Step $(if ($FileOnly) { '分析 dsreg 文件' } else { '运行 dsregcmd /status，检查混合加入和 PRT（约几秒）' }); Test-DeviceState
+if (-not $FileOnly) {
+    Show-Step $(if ($NoNetwork) { '跳过网络检查' } else { '检查网络：依次连接 9 个地址' }); Test-Network
+    Show-Step $(if ($CheckLicense) { '查询许可证（会弹出登录窗口）' } else { '许可证（默认不自动查）' }); Test-License
+    Write-Host '  检查完成。' -ForegroundColor Cyan
 }
 Write-Host ''
 Write-Report
