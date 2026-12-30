@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<table class="t" style="width:860px">
+<tr><th style="width:170px">状态</th><th style="width:130px">AzureAdJoined</th><th style="width:130px">DomainJoined</th><th style="width:140px">WorkplaceJoined</th><th>说明</th></tr>
+<tr><td>域加入</td><td class="red">NO</td><td class="green">YES</td><td>NO</td><td>只在本地域，混合加入未完成</td></tr>
+<tr><td>Entra 加入</td><td class="green">YES</td><td class="red">NO</td><td>NO</td><td>只在云端，不在本地域</td></tr>
+<tr style="background:#e9f5e9"><td><b>混合加入</b><br/><span class="small">标准加域电脑 √</span></td><td class="green"><b>YES</b></td><td class="green"><b>YES</b></td><td><b>NO</b></td><td><b>本地域 + 云端都加入</b></td></tr>
+<tr><td>Entra 注册</td><td>NO</td><td>NO</td><td class="green">YES</td><td>个人电脑「添加了工作账户」</td></tr>
+<tr style="background:#fde7e9"><td><b>双重状态</b><br/><span class="small">要清理 ×</span></td><td class="green">YES</td><td class="green">YES</td><td class="red"><b>YES</b></td><td>加域电脑又多了一条 Entra 注册（第 11 章）</td></tr>
+</table>
+<div class="legend" style="max-width:none">前两列在 dsregcmd 的 Device State 段，WorkplaceJoined 在 User State 段（要用普通命令提示符运行才准确）。</div>
+</div></div></body></html>

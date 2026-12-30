@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px">
+<div class="grid3" style="grid-template-columns:1fr 190px 1fr;align-items:center">
+ <div class="box gray" style="text-align:left"><h4 style="text-align:center">本地 AD（DC01）</h4>
+ 用户：SAMPLE\zhangsan<br/>UPN：zhangsan@sample.com.cn<br/>电脑：ZHANGSAN-PC<br/>密码哈希</div>
+ <div style="text-align:center"><div class="box" style="padding:8px"><b>SYNC01</b><br/><span class="small">Entra Connect</span></div>
+  <div class="arrow">→</div><div class="cap">对象：每 30 分钟<br/>密码哈希：约每 2 分钟</div></div>
+ <div class="box blue" style="text-align:left"><h4 style="text-align:center">世纪互联版 Entra ID</h4>
+ 用户：张三（已从本地同步：是）<br/>登录名：zhangsan@sample.com.cn<br/>设备：ZHANGSAN-PC<br/>密码哈希的加工值（无法还原密码）</div>
+</div>
+<div class="legend" style="max-width:none">以本地 AD 为准：改姓名、部门、密码都在本地改，等同步后云端才变。<br/>只有纳入同步范围的 OU 里的用户和电脑才会同步。</div>
+</div></div></body></html>

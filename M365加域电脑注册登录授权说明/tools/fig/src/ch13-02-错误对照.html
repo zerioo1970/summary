@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px"><table class="t" style="width:860px">
+<tr><th style="width:240px">诊断信息里看到</th><th style="width:250px">原因</th><th>谁处理</th></tr>
+<tr><td>AADSTS50126</td><td>密码不对（常见于刚改密码）</td><td>员工：密码哈希同步时等 5 分钟后用新密码登录；AD FS 时多半是密码输错</td></tr>
+<tr><td>AADSTS50034</td><td>云端找不到账号</td><td>IT：查同步、UPN 后缀</td></tr>
+<tr><td>AADSTS50057 / 50053</td><td>账号被禁用 / 被锁定</td><td>IT</td></tr>
+<tr><td>AADSTS50155 / 135011</td><td>设备验证失败 / 设备被禁用</td><td>IT：启用设备或重新注册</td></tr>
+<tr><td>HTTP Error 0x2ee2 / 0x2efd</td><td>连接超时 / 无法连接</td><td>员工按第 4 章测网络；IT 查代理</td></tr>
+<tr><td>Endpoint URI 是 AD FS 地址</td><td>AD FS 有问题</td><td>IT：检查 AD FS</td></tr>
+<tr><td>没有诊断信息</td><td>登录时没联网，或还没续订</td><td>员工：联网后注销重新登录</td></tr>
+</table></div></div></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="cmd"><div class="cbar">管理员: Windows PowerShell（SYNC01）<span class="ctl">— □ ×</span></div>
+<pre>PS C:\Users\sunqi&gt; Get-ADSyncScheduler
+
+AllowedSyncCycleInterval            : 00:30:00
+CurrentlyEffectiveSyncCycleInterval : <span class="g hl2">00:30:00</span>
+CustomizedSyncCycleInterval         :
+NextSyncCyclePolicyType             : Delta
+NextSyncCycleStartTimeInUTC         : 2026/12/28 6:30:12
+PurgeRunHistoryInterval             : 7.00:00:00
+SyncCycleEnabled                    : <span class="g hl2">True</span>
+MaintenanceEnabled                  : True
+StagingModeEnabled                  : <span class="g hl2">False</span>
+SchedulerSuspended                  : False
+SyncCycleInProgress                 : False
+
+PS C:\Users\sunqi&gt; Start-ADSyncSyncCycle -PolicyType Delta
+
+Result
+------
+<span class="g">Success</span></pre></div>
+<div class="legend" style="width:900px">SyncCycleEnabled 为 True、StagingModeEnabled 为 False 才会正常写到云端。时间是 UTC（比北京时间晚 8 小时），数值为示例。</div></div></body></html>

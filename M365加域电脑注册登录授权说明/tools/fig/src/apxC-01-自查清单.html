@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:900px"><table class="t" style="width:860px">
+<tr><th style="width:40px">□</th><th style="width:230px">检查</th><th>看到什么算通过</th></tr>
+<tr><td>□</td><td>0 用域账号登录 Windows</td><td>whoami 显示 sample\zhangsan，不是 电脑名\账户名</td></tr>
+<tr><td>□</td><td>1 能登录门户</td><td>portal.partner.microsoftonline.cn 右上角是自己</td></tr>
+<tr><td>□</td><td>2 已混合加入</td><td>AzureAdJoined : YES，DomainJoined : YES</td></tr>
+<tr><td>□</td><td>3 没有双重状态</td><td>WorkplaceJoined : NO</td></tr>
+<tr><td>□</td><td>4 租户正确</td><td>TenantName 是公司名，AuthCodeUrl 域名是 login.partner.microsoftonline.cn</td></tr>
+<tr><td>□</td><td>5 拿到 PRT</td><td>AzureAdPrt : YES，更新时间最近</td></tr>
+<tr><td>□</td><td>6 应用自动登录</td><td>Outlook、Teams 和 Edge 打开门户都不要求输入密码</td></tr>
+<tr><td>□</td><td>7 Office 已激活</td><td>Word「文件」→「帐户」：订阅产品，属于工作账号</td></tr>
+<tr><td>□</td><td>8 只有一条连接</td><td>「访问工作或学校帐户」只有「已连接到 … AD 域」</td></tr>
+<tr><td>□</td><td>9 Intune 已注册并同步（公司启用时）</td><td>「信息」→「同步」后，上次同步时间是刚才</td></tr>
+</table><div class="legend" style="max-width:860px">从上往下做，第一项不通过就停下，去看附录 C 表里对应的章节。</div></div></div></body></html>

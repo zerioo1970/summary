@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:860px">
+<div class="cap b" style="font-size:15px;margin-bottom:10px">ZHANGSAN-PC 上和登录有关的组件（Windows 自带，平时看不见）</div>
+<div class="flow">
+ <div class="box gray"><h4>登录界面（LogonUI）</h4>张三按 Ctrl+Alt+Del，输入密码</div>
+ <div class="arrow">↓ 密码交给系统</div>
+ <div class="grid2">
+  <div class="box gray"><h4>Kerberos（域登录）</h4>找域控制器 DC01 核对密码<br/>→ 能访问共享文件夹、打印机</div>
+  <div class="box blue"><h4>CloudAP（云端登录）</h4>把密码 + 设备签名发给 Entra ID<br/>→ 换回 PRT</div>
+ </div>
+ <div class="arrow">↓ 之后打开应用时</div>
+ <div class="grid2">
+  <div class="box"><h4>WAM（Web 帐户管理器）</h4>Office、Teams、Edge 要登录时<br/>用 PRT 替它们换令牌</div>
+  <div class="box green"><h4>TPM（安全芯片）</h4>保存设备私钥和会话密钥<br/>PRT 离开这台电脑就不能用</div>
+ </div>
+</div></div></div></body></html>

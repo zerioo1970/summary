@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:960px"><div class="grid2" style="gap:20px">
+<div><div class="b green" style="margin-bottom:6px">√ 域账号（Office 能自动激活）</div>
+<div class="cmd" style="width:100%"><pre style="font-size:12.5px">C:\Users\zhangsan&gt; whoami
+<span class="g hl2">sample\zhangsan</span>
+
+C:\Users\zhangsan&gt; whoami /upn
+zhangsan@sample.com.cn</pre></div></div>
+<div><div class="b red" style="margin-bottom:6px">× 本机账户（Office 激活不了）</div>
+<div class="cmd" style="width:100%"><pre style="font-size:12.5px">C:\Users\admin&gt; whoami
+<span class="r hl2">zhangsan-pc\admin</span>
+
+C:\Users\admin&gt; whoami /upn
+<span class="r">错误: 无法获取用户主体名称(UPN)，
+因为当前登录的用户不是域用户。</span></pre></div></div>
+</div><div class="legend" style="max-width:none">反斜杠前面是域名（sample）就是域账号；是电脑名（zhangsan-pc）就是本机账户。错误文字以实际显示为准，为排版折成了两行。</div></div></div></body></html>

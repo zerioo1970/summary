@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:960px"><div class="grid2" style="gap:20px">
+<div><div class="b green" style="margin-bottom:6px">√ 正确：世纪互联版示例科技</div>
+<div class="cmd" style="width:100%"><pre style="font-size:12px">| Tenant Details |
+     TenantName : 示例科技
+            Idp : login.chinacloudapi.cn
+    AuthCodeUrl : https://login.partner.
+                  microsoftonline<span class="c">.cn</span>/...
+     JoinSrvUrl : https://enterprise
+                  registration.partner.
+                  microsoftonline<span class="c">.cn</span>/...</pre></div></div>
+<div><div class="b red" style="margin-bottom:6px">× 错误：别的租户或国际版</div>
+<div class="cmd" style="width:100%"><pre style="font-size:12px">| Tenant Details |
+     TenantName : <span class="r">（别的公司名）</span>
+            Idp : <span class="r">login.windows.net</span>
+    AuthCodeUrl : https://login.
+                  microsoftonline<span class="r">.com</span>/...
+     JoinSrvUrl : https://enterprise
+                  registration<span class="r">.windows.net</span>/...</pre></div></div>
+</div><div class="legend" style="max-width:none">为了排版，长地址折成了几行，真实输出是一行。看 TenantName 和地址结尾：.cn 是世纪互联版，.com / .net 是国际版。</div></div></div></body></html>

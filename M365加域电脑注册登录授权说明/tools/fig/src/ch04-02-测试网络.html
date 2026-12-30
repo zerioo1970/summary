@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="cmd"><div class="cbar">Windows PowerShell<span class="ctl">— □ ×</span></div>
+<pre>PS C:\Users\zhangsan&gt; "login.partner.microsoftonline.cn","device.login.partner.microsoftonline.cn",
+"enterpriseregistration.partner.microsoftonline.cn","enterpriseregistration.windows.net",
+"portal.partner.microsoftonline.cn","officecdn.microsoft.com","officeclient.microsoft.com",
+"activation.sls.microsoft.com" |
+    ForEach-Object { Test-NetConnection $_ -Port 443 -WarningAction SilentlyContinue |
+    Select-Object ComputerName, TcpTestSucceeded }
+
+ComputerName                                      TcpTestSucceeded
+------------                                      ----------------
+login.partner.microsoftonline.cn                              <span class="g hl2">True</span>
+device.login.partner.microsoftonline.cn                       <span class="g hl2">True</span>
+enterpriseregistration.partner.microsoftonline.cn             <span class="g hl2">True</span>
+enterpriseregistration.windows.net                            <span class="g hl2">True</span>
+portal.partner.microsoftonline.cn                             <span class="g hl2">True</span>
+officecdn.microsoft.com                                       <span class="g hl2">True</span>
+officeclient.microsoft.com                                    <span class="g hl2">True</span>
+activation.sls.microsoft.com                                  <span class="g hl2">True</span>
+
+PS C:\Users\zhangsan&gt; </pre></div>
+<div class="legend" style="width:900px">每一行都是 True 算做对。公司上网要走代理时，这个命令显示 False 不一定真的不通，改用浏览器打开门户测试。</div></div></body></html>

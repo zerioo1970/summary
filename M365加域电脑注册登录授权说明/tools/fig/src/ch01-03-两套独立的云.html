@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="diagram" style="width:860px">
+<div class="grid2" style="gap:30px">
+ <div class="box blue" style="text-align:left"><h4 style="text-align:center">世纪互联版（本说明讲的）</h4>
+  · 由世纪互联运营，数据在中国境内<br/>· 登录：login.partner.microsoftonline.cn<br/>· 门户：portal.partner.microsoftonline.cn<br/>· 账号：zhangsan@sample.com.cn<br/>· dsregcmd 的 AuthCodeUrl、JoinSrvUrl 是 <b>.cn</b> 域名</div>
+ <div class="box gray" style="text-align:left"><h4 style="text-align:center">国际版（全球版）</h4>
+  · 由微软运营<br/>· 登录：login.microsoftonline.com<br/>· 门户：portal.office.com 等<br/>· 另一套账号，和世纪互联版不互通<br/>· 对应字段是 microsoftonline.com 等</div>
+</div>
+<div class="legend" style="max-width:none">两套云物理上分开、账号不互通。判断电脑注册在哪套云，看 dsregcmd 的 AuthCodeUrl、JoinSrvUrl、AzureAdPrtAuthority（附录 A）；世纪互联版也会用到少量 .com 地址，不能只看有没有 .com。</div>
+</div></div></body></html>

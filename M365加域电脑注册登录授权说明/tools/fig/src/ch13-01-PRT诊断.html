@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig"><div class="cmd" style="width:1000px"><div class="cbar">命令提示符<span class="ctl">— □ ×</span></div>
+<pre>| SSO State                                                            |
+
+                AzureAdPrt : <span class="r hl2">NO</span>
+       AzureAdPrtAuthority : https://login.partner.microsoftonline.cn/aaaabbbb-0000-cccc-1111-dddd2222eeee
+     AcquirePrtDiagnostics : PRESENT
+      Previous Prt Attempt : 2026-12-28 01:10:33.789 UTC
+            Attempt Status : 0xc000006d
+             User Identity : zhangsan@sample.com.cn
+           Credential Type : Password
+              Endpoint URI : <span class="hl2">https://login.partner.microsoftonline.cn/.../oauth2/token/</span>  <span class="y">&lt;- 卡在哪个地址</span>
+               HTTP Method : POST
+                HTTP Error : <span class="hl2">0x0</span>                 <span class="y">&lt;- 0x0 表示网络通，非 0 表示连不上</span>
+               HTTP status : 400
+         Server Error Code : invalid_grant
+  Server Error Description : <span class="r hl2">AADSTS50126: Error validating credentials due to invalid username or password.</span></pre></div>
+<div class="legend" style="width:1000px">最有用的是最后一行 Server Error Description：这个例子是密码不对（AADSTS50126）。黄色说明文字是讲解用的，数值为示例。</div></div></body></html>
