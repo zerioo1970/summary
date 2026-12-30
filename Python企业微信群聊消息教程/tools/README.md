@@ -31,7 +31,7 @@ tools/run.sh get_token.py                                   # 连模拟接口
 REAL=1 tools/run.sh get_token.py                            # 连真实服务器（假企业 ID，得到 40013）
 PRE=create_chat.py SHOWMOCK=1 tools/run.sh send_text.py     # 先建群，再发消息，显示模拟接口收到的请求
 BAD=tools/bad/json-param.sed SHOWMOCK=1 tools/run.sh create_chat.py   # 改坏目标脚本
-CFG=tools/bad/chatid-wrong.sed PRE=create_chat.py tools/run.sh send_text.py   # 改 config.py
+BAD=tools/bad/chatid-wrong.sed PRE=create_chat.py tools/run.sh send_text.py   # 改坏 CHAT_ID
 MOCK_BLOCK_IP=1 tools/run.sh create_chat.py                 # 模拟可信 IP 没配（60020）
 PY=/projects/sandbox/.tools/venv3.14/bin/python tools/run.sh get_token.py     # 换 Python 版本
 ```

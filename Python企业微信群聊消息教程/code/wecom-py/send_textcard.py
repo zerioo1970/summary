@@ -3,12 +3,15 @@ import json
 
 import requests
 
-import config
+# ---- 用之前改这几行。SECRET 相当于密码，改好的文件不要发给别人 ----
+CORP_ID = "ww1234567890abcdef"   # 企业 ID（第 3 章 3.6 节）
+SECRET = "自建应用的Secret"       # 「群通知助手」的 Secret（第 3 章 3.2 节）
+CHAT_ID = "ops2026"              # 第 6 章建的群的 ID
 
 # ① 取 access_token（第 5 章讲过）
 r = requests.get(
-    config.API + "gettoken",
-    params={"corpid": config.CORP_ID, "corpsecret": config.SECRET},
+    "https://qyapi.weixin.qq.com/cgi-bin/gettoken",
+    params={"corpid": CORP_ID, "corpsecret": SECRET},
     timeout=10,
 ).json()
 if r["errcode"] != 0:
@@ -18,7 +21,7 @@ token = r["access_token"]
 
 # ② 文本卡片：标题 + 描述 + 点击跳转的链接
 body = {
-    "chatid": config.CHAT_ID,
+    "chatid": CHAT_ID,
     "msgtype": "textcard",
     "textcard": {
         "title": "web03 磁盘空间告警",
@@ -34,7 +37,7 @@ body = {
 
 # ③ 发送
 resp = requests.post(
-    config.API + "appchat/send",
+    "https://qyapi.weixin.qq.com/cgi-bin/appchat/send",
     params={"access_token": token},
     data=json.dumps(body, ensure_ascii=False).encode("utf-8"),   # 中文原样发出（第 6 章）
     headers={"Content-Type": "application/json; charset=utf-8"},

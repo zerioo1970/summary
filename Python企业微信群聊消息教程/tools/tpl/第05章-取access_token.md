@@ -6,7 +6,7 @@
 
 ## 开始之前
 
-- 上一章你已经装好 requests，写好了 `config.py`。
+- 上一章你已经装好 requests，建好了 `D:\wecom-py`。
 - 本章预计用时：5 分钟。
 - 本章的新概念：**`requests.get` 带 `params`**、**`resp.json()` 读返回**、**`raise SystemExit(1)` 出错退出**。
 
@@ -14,7 +14,7 @@
 
 ## 5.1 最小可运行代码
 
-在 `D:\wecom-py` 里新建 `get_token.py`：
+在 `D:\wecom-py` 里新建 `get_token.py`，把开头的 `CORP_ID`、`SECRET` 两行换成你在第 3 章拿到的值：
 
 ```python
 {{code/wecom-py/get_token.py}}
@@ -32,7 +32,7 @@ PS D:\wecom-py> python get_token.py
 
 **看到什么算做对**：显示「取到 access_token」和 `7200`。
 
-用 `config.py` 里的示例值（假企业 ID）连真实服务器，实测输出（✅ 真实服务器，2026-12-30）：
+不改开头两行、直接用示例值（假企业 ID）连真实服务器，实测输出（✅ 真实服务器，2026-12-30）：
 
 ```text
 PS D:\wecom-py> python get_token.py
@@ -45,6 +45,7 @@ PS D:\wecom-py> python get_token.py
 
 | 代码 | 作用 | 为什么这样写 |
 |---|---|---|
+| 开头的 `CORP_ID`、`SECRET` 两行 | 程序要用的两个值，放在最前面 | 一眼就能看到要改哪里。本书每个程序都自带这几行，单独复制一个文件也能运行 |
 | `params={"corpid": ..., "corpsecret": ...}` | requests 把字典拼成 `?corpid=...&corpsecret=...` | 自动做网址编码。Secret 里如果有 `+`、`&` 这类字符，自己拼字符串会出错 |
 | `timeout=10` | 最多等 10 秒 | requests **默认不超时**。网络不通时，没写 timeout 的程序会一直卡住，任务计划程序里看起来就像「没运行」 |
 | `resp.json()` | 把返回的 JSON 文本变成 Python 字典 | 之后用 `result["errcode"]` 按字段名取值 |
@@ -58,7 +59,7 @@ PS D:\wecom-py> python get_token.py
 
 ### 改坏 1：Secret 留空
 
-把 `config.py` 里的 `SECRET` 改成 `""`，再运行（✅ 真实服务器实测）：
+把开头的 `SECRET` 改成 `""`，再运行（✅ 真实服务器实测）：
 
 ```text
 PS D:\wecom-py> python get_token.py
@@ -76,7 +77,7 @@ PS D:\wecom-py> python get_token.py
 | errcode | 意思 | 处理 | 实测 |
 |---|---|---|---|
 | 40013 | 企业 ID 不对 | 到「我的企业」→「企业信息」重新复制 | ✅ 真实服务器 |
-| 41004 | 没传 Secret | 检查 `config.py` 的 `SECRET` | ✅ 真实服务器 |
+| 41004 | 没传 Secret | 检查开头的 `SECRET` | ✅ 真实服务器 |
 | 40001 | Secret 不对：复制错了、复制了别的应用的、重置过 Secret 但还在用旧的、应用已停用 | 回第 3 章 3.2 节重新查看并复制 | ⚠ 需要真实企业，未实测；说明取自[全局错误码](https://developer.work.weixin.qq.com/document/path/90313) |
 
 ## 🧱 类比

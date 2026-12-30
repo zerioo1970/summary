@@ -1,1 +1,1 @@
-s#^API = .*#API = "https://10.255.255.1/cgi-bin/"#
+s#https://qyapi.weixin.qq.com/cgi-bin/#https://10.255.255.1/cgi-bin/#g

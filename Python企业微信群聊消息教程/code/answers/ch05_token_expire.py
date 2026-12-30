@@ -3,11 +3,13 @@ import datetime
 
 import requests
 
-import config
+# ---- 用之前改这几行。SECRET 相当于密码，改好的文件不要发给别人 ----
+CORP_ID = "ww1234567890abcdef"   # 企业 ID（第 3 章 3.6 节）
+SECRET = "自建应用的Secret"       # 「群通知助手」的 Secret（第 3 章 3.2 节）
 
 result = requests.get(
-    config.API + "gettoken",
-    params={"corpid": config.CORP_ID, "corpsecret": config.SECRET},
+    "https://qyapi.weixin.qq.com/cgi-bin/gettoken",
+    params={"corpid": CORP_ID, "corpsecret": SECRET},
     timeout=10,
 ).json()
 if result["errcode"] != 0:

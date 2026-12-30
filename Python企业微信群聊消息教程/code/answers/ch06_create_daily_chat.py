@@ -3,12 +3,14 @@ import json
 
 import requests
 
-import config
+# ---- 用之前改这几行。SECRET 相当于密码，改好的文件不要发给别人 ----
+CORP_ID = "ww1234567890abcdef"   # 企业 ID（第 3 章 3.6 节）
+SECRET = "自建应用的Secret"       # 「群通知助手」的 Secret（第 3 章 3.2 节）
 
 # ① 取 access_token（第 5 章讲过）
 r = requests.get(
-    config.API + "gettoken",
-    params={"corpid": config.CORP_ID, "corpsecret": config.SECRET},
+    "https://qyapi.weixin.qq.com/cgi-bin/gettoken",
+    params={"corpid": CORP_ID, "corpsecret": SECRET},
     timeout=10,
 ).json()
 if r["errcode"] != 0:
@@ -23,7 +25,7 @@ body = {
     "chatid": "daily2026",
 }
 resp = requests.post(
-    config.API + "appchat/create",
+    "https://qyapi.weixin.qq.com/cgi-bin/appchat/create",
     params={"access_token": token},
     data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
     headers={"Content-Type": "application/json; charset=utf-8"},

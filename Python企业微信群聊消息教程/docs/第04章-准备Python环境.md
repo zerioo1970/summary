@@ -2,14 +2,14 @@
 
 ## 这一章解决什么问题
 
-Python 自带的 `urllib` 也能发 HTTP 请求，但写法啰嗦。本书用第三方库 `requests`，一行就能发 GET 或 POST。这一章装好它，建好工作目录，把第 3 章拿到的参数写进 `config.py`，后面每个程序都从这里读。
+Python 自带的 `urllib` 也能发 HTTP 请求，但写法啰嗦。本书用第三方库 `requests`，一行就能发 GET 或 POST。这一章装好 Python 和 requests，再建一个文件夹放本书的程序。
 
 ## 开始之前
 
 - 上一章你已经拿到：企业 ID、Secret、几个成员的 userid，并配好了可见范围和可信 IP。
 - 需要 Windows 10 或 11，能上网。
 - 本章预计用时：3 分钟（不含下载安装 Python 的时间）。
-- 本章的新概念：**requests 库**、**config.py 配置文件**。
+- 本章的新概念：**requests 库**、**工作目录**。
 
 ---
 
@@ -49,45 +49,21 @@ PS C:\Users\zhang> python -c "import requests; print(requests.__version__)"
 
 **看到什么算做对**：显示 `2.34.2`，没有 `ModuleNotFoundError`。
 
-## 4.3 建工作目录和 config.py
+## 4.3 建工作目录
 
-### 第 4 步：建文件夹
+### 第 4 步：建文件夹并进入
 
 ```text
 PS C:\Users\zhang> mkdir D:\wecom-py
 PS C:\Users\zhang> cd D:\wecom-py
+PS D:\wecom-py>
 ```
 
-本书所有程序都放在 `D:\wecom-py` 里，并且都在这个目录里运行。
+**看到什么算做对**：提示符变成了 `PS D:\wecom-py>`。
 
-### 第 5 步：新建 config.py
+本书每一章写一个独立的 `.py` 文件，都放在这个文件夹里，并在这里运行。**每个文件都是完整的**：开头几行写着企业 ID、Secret（发消息的程序还有群 ID），复制到任何地方、单独运行都能用，不依赖其他文件。代价是每个文件开头都要改这几行，第 5 章开始你会看到它们。
 
-用记事本或 VS Code 在 `D:\wecom-py` 里新建 `config.py`。用记事本时，「保存类型」选「所有文件」，「编码」选「UTF-8」，否则可能存成 `config.py.txt`。
-
-内容如下，把前两行换成你在第 3 章拿到的值：
-
-```python
-# D:\wecom-py\config.py
-# 这个文件里有 Secret：不要发给别人，不要提交到 Git 仓库。
-CORP_ID = "ww1234567890abcdef"   # 企业 ID：后台「我的企业」→「企业信息」最下面（第 3 章）
-SECRET = "自建应用的Secret"       # 自建应用「群通知助手」的 Secret（第 3 章）
-API = "https://qyapi.weixin.qq.com/cgi-bin/"   # 所有接口地址的公共前缀，不用改
-```
-
-第 6 章建群成功后，还会在这个文件末尾加一行 `CHAT_ID`。
-
-**为什么单独放一个文件**：后面有十几个程序都要用这几个值。放在一处，换企业或重置 Secret 时只改一个地方；也方便把这一个文件排除在 Git 之外。
-
-**什么时候不该这样放**：程序部署到多人共用的服务器、或者代码要提交到 Git 时，Secret 不该写在代码文件里。那时改成从环境变量读（`os.environ["WECOM_SECRET"]`），本书为了简单不展开。
-
-### 第 6 步：确认 Python 能读到它
-
-```text
-PS D:\wecom-py> python -c "import config; print(config.CORP_ID)"
-ww1234567890abcdef
-```
-
-**看到什么算做对**：显示你的企业 ID。
+新建 `.py` 文件可以用记事本或 VS Code。用记事本时，「保存类型」选「所有文件」，「编码」选「UTF-8」，否则可能存成 `xxx.py.txt`，或者中文变成乱码。
 
 ## 🧱 类比
 
@@ -95,7 +71,7 @@ ww1234567890abcdef
 |---|---|
 | `pip install requests` | NuGet 安装一个包 |
 | `requests.get(...)`、`requests.post(...)` | `HttpClient.GetAsync`、`PostAsync` |
-| `config.py` 里的常量，用 `import config` 读 | `web.config` 的 `<appSettings>`，用 `ConfigurationManager.AppSettings["..."]` 读 |
+| 一个 `.py` 文件就是一个能运行的程序 | 一个控制台项目，不用建解决方案、不用编译 |
 
 ## ⚠ 踩坑警告
 
@@ -103,19 +79,21 @@ ww1234567890abcdef
 |---|---|---|
 | 运行 `python` 打开了 Microsoft Store | 没装 Python 时，Windows 自带一个同名的「应用执行别名」 | 从 python.org 安装 Python；或在「设置 → 应用 → 高级应用设置 → 应用执行别名」里关掉 python.exe 的别名 |
 | `pip : 无法将“pip”项识别为 cmdlet……` | pip 所在的目录不在 PATH 里 | 用 `python -m pip install ...` |
-| `import config` 报 `ModuleNotFoundError: No module named 'config'` | 不在 `D:\wecom-py` 里运行，或文件被存成了 `config.py.txt` | `cd D:\wecom-py`；用 `dir` 确认文件名 |
+| 运行程序时报 `ModuleNotFoundError: No module named 'requests'` | 电脑上有两个 Python，requests 装到了另一个里 | 用 `python -m pip install requests`，保证装到运行程序的那个 Python |
 
 ## 🎯 动手练习（选做）
 
-用 `python -c` 一条命令同时打印 requests 的版本和 `config.API`。
+用 `python -c` 一条命令，同时打印 Python 的版本号和 requests 的版本号。
 
-**验收标准**：一行输出里同时有 `2.34.2` 和 `https://qyapi.weixin.qq.com/cgi-bin/`。
+**验收标准**：一行输出里同时有 Python 版本（例如 `3.14.10`）和 `2.34.2`。
+
+提示：Python 版本在 `sys.version` 里，它是一长串文字，第一个空格前面就是版本号。
 
 卡住了看文末参考答案。
 
 ## 📌 一句话总结
 
-装好 requests，参数集中写在 config.py。
+装好 requests，程序都放在 D:\wecom-py 里运行。
 
 ## 下一章
 
@@ -158,8 +136,8 @@ ww1234567890abcdef
 ## 参考答案
 
 ```text
-PS D:\wecom-py> python -c "import requests, config; print(requests.__version__, config.API)"
-2.34.2 https://qyapi.weixin.qq.com/cgi-bin/
+PS D:\wecom-py> python -c "import sys, requests; print(sys.version.split()[0], requests.__version__)"
+3.14.10 2.34.2
 ```
 
-思路：`import` 可以一次导入多个模块，用逗号隔开；`print` 传多个参数时自动用空格连接。
+思路：`import` 可以一次导入多个模块，用逗号隔开；`sys.version.split()` 按空格切开，`[0]` 取第一段；`print` 传多个参数时自动用空格连接。

@@ -3,12 +3,14 @@ import json
 
 import requests
 
-import config
+# ---- 用之前改这几行。SECRET 相当于密码，改好的文件不要发给别人 ----
+CORP_ID = "ww1234567890abcdef"   # 企业 ID（第 3 章 3.6 节）
+SECRET = "自建应用的Secret"       # 「群通知助手」的 Secret（第 3 章 3.2 节）
 
 # ① 取 access_token（第 5 章讲过）
 r = requests.get(
-    config.API + "gettoken",
-    params={"corpid": config.CORP_ID, "corpsecret": config.SECRET},
+    "https://qyapi.weixin.qq.com/cgi-bin/gettoken",
+    params={"corpid": CORP_ID, "corpsecret": SECRET},
     timeout=10,
 ).json()
 if r["errcode"] != 0:
@@ -26,7 +28,7 @@ body = {
 
 # ③ 发 POST 请求。access_token 放在网址后面，请求体放在 data 里
 resp = requests.post(
-    config.API + "appchat/create",
+    "https://qyapi.weixin.qq.com/cgi-bin/appchat/create",
     params={"access_token": token},
     # ensure_ascii=False：中文原样发出，不转成 \uXXXX（6.3 节讲为什么）
     data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
@@ -39,4 +41,4 @@ if result["errcode"] != 0:
     raise SystemExit(1)
 
 print("建群成功，chatid：", result["chatid"])
-print("请把这一行加到 config.py：", f'CHAT_ID = "{result["chatid"]}"')
+print("记下这个 chatid：后面几章发消息、查群都要用它")

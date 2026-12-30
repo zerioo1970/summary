@@ -6,7 +6,6 @@
 
 | 文件 | 作用 | 章节 |
 |---|---|---|
-| [`config.py`](../code/wecom-py/config.py) | 企业 ID、Secret、接口前缀、群 ID | 第 4、6 章 |
 | [`get_token.py`](../code/wecom-py/get_token.py) | 取 access_token | 第 5 章 |
 | [`create_chat.py`](../code/wecom-py/create_chat.py) | 建群 | 第 6 章 |
 | [`send_text.py`](../code/wecom-py/send_text.py) | 发文字消息，@人 | 第 7 章 |
@@ -15,9 +14,9 @@
 | [`send_news.py`](../code/wecom-py/send_news.py) | 发图文消息 | 第 8 章 |
 | [`send_image.py`](../code/wecom-py/send_image.py) | 上传图片并发送 | 第 9 章 |
 | [`get_chat.py`](../code/wecom-py/get_chat.py) | 查群信息 | 第 10 章 |
-| [`wecom_chat.py`](../code/wecom-py/wecom_chat.py) | 合成的工具脚本：命令行发送，或被别的程序 import | 第 11 章 |
-| [`daily_notice.py`](../code/wecom-py/daily_notice.py) | 每日提醒，演示 import 用法 | 第 11 章 |
-| [`run_daily.bat`](../code/wecom-py/run_daily.bat) | 给任务计划程序运行的批处理 | 第 11 章 |
+| [`wecom_chat.py`](../code/wecom-py/wecom_chat.py) | 命令行带内容发送 | 第 11 章 |
+| [`daily_notice.py`](../code/wecom-py/daily_notice.py) | 每日提醒，给任务计划程序运行 | 第 11 章 |
+| [`run_daily.bat`](../code/wecom-py/run_daily.bat) | 任务计划程序运行的批处理 | 第 11 章 |
 
 练习答案：
 
@@ -31,7 +30,7 @@
 | [`ch10_check_chat.py`](../code/answers/ch10_check_chat.py) | 第 10 章 |
 | [`ch11_disk_alert.py`](../code/answers/ch11_disk_alert.py) | 第 11 章 |
 
-用之前只需要改 `config.py` 里的 `CORP_ID`、`SECRET`、`CHAT_ID`，以及 `create_chat.py` 里的成员 userid。
+每个程序都是独立的，不依赖其他文件。用之前改程序开头的 `CORP_ID`、`SECRET`（发消息、查群的程序还有 `CHAT_ID`），`create_chat.py` 还要改成员 userid。
 
 ## A.2 怎样实测的
 
