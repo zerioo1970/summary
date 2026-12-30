@@ -1,0 +1,10 @@
+import { open } from './lib.mjs';
+const { browser, ctx } = await open();
+const page = await ctx.newPage();
+page.on('response', r => console.log('  ' + r.request().method() + ' ' + r.url() + ' → ' + r.status()));
+page.on('console', m => console.log('  [console] ' + m.text()));
+await page.goto('http://localhost:5080/?code=bad'); await page.waitForTimeout(1000);
+console.log('URL1 ' + page.url());
+await page.click('#retry a'); await page.waitForTimeout(3000);
+console.log('URL2 ' + page.url() + '\n' + (await page.innerText('body')).slice(0, 80));
+await browser.close();

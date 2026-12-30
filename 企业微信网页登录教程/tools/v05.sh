@@ -1,0 +1,1 @@
+for v in "" 5a 5b 5c 5d; do echo "######## 变体 ${v:-正常}"; PRE=${v:+/projects/sandbox/.tools/pre/$v.sh} CH=ch05 TESTS=/projects/sandbox/.tools/tk.sh LOGN=0 BODYN=8 timeout 40 bash /projects/sandbox/.tools/t2.sh 2>&1 | grep -v "^--- app.log"; done

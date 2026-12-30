@@ -1,0 +1,76 @@
+<!-- D:\wecom-login\WeComLogin\wwwroot\index.html -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>员工信息</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; font-size: 18px; }
+    .err { color: #c00; }
+  </style>
+</head>
+<body>
+  <h1>员工信息</h1>
+  <!-- 状态一：加载中（一打开就显示） -->
+  <p id="msg">正在识别身份…</p>
+  <!-- 状态二：成功 -->
+  <div id="info" hidden>
+    <p>登录名：<span id="loginName"></span></p>
+    <p>姓名：<span id="empName"></span></p>
+    <p>手机：<span id="mobile"></span></p>
+    <p>部门：<span id="deptNames"></span></p>
+  </div>
+  <!-- 状态三：失败时，给一个重新打开的链接 -->
+  <p id="retry" hidden><a href="/">重新打开</a></p>
+
+  <script>
+    const msg = document.getElementById('msg');
+    // 企业微信跳回来时，网址是 /?code=...&state=wecom
+    const code = new URLSearchParams(location.search).get('code');
+
+    function showError(text) {
+      msg.textContent = text;
+      msg.className = 'err';
+      document.getElementById('retry').hidden = false;
+    }
+
+    async function start() {
+      if (!code) {
+        // 没有 code：向后端要授权链接，然后跳过去。跳走以后本页后面的代码不再执行
+        const res = await fetch('/api/auth-url');
+        const data = await res.json();
+        location.href = data.url;
+        return;
+      }
+
+      // 有 code：先把 code 从地址栏去掉。员工再刷新时网址是 /，会重新走授权拿新 code，
+      // 不会拿着用过的 code 再来一次（那样会报 40029）
+      history.replaceState(null, '', '/');
+
+      const res = await fetch('/api/me?code=' + encodeURIComponent(code));
+      if (!res.ok) {
+        // 400/401/403/404 时后端返回 { message: ... }；500 异常时可能不是 JSON
+        let text = '服务器出错，状态码 ' + res.status;
+        try {
+          text = (await res.json()).message;
+        } catch {
+          // 不是 JSON，保留上面那句
+        }
+        showError(text);
+        return;
+      }
+
+      const data = await res.json();
+      document.getElementById('loginName').textContent = data.loginName;
+      document.getElementById('empName').textContent = data.empName;
+      document.getElementById('mobile').textContent = data.mobile ?? '（未登记）';
+      document.getElementById('deptNames').textContent = data.deptNames;
+      msg.hidden = true;
+      document.getElementById('info').hidden = false;
+    }
+
+    start().catch(err => showError('出错了：' + err.message));
+  </script>
+</body>
+</html>
