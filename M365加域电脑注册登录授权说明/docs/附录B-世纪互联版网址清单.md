@@ -8,7 +8,7 @@
 
 | 用途 | 地址 |
 |---|---|
-| Microsoft 365 门户（看订阅、安装 Office、注销设备） | `https://portal.partner.microsoftonline.cn` |
+| Microsoft 365 门户（看订阅、安装 Office、注销设备） | `https://portal.partner.microsoftonline.cn`，打开后会自动跳转到新地址 `https://microsoft365.microsoftonline.cn`（地址后面带 `?auth=2` 表示用工作账号登录），两个都可以用 |
 | 登录页 | `https://login.partner.microsoftonline.cn` |
 | Teams 网页版 | `https://teams.microsoftonline.cn` |
 | Intune 公司门户网站（公司启用时） | `https://portal.manage.microsoftonline.cn` |
