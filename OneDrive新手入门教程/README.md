@@ -63,7 +63,7 @@
 
 ### 第一部分　认识 OneDrive
 - [第01章　OneDrive是什么：公司给你的云盘](docs/%E7%AC%AC01%E7%AB%A0-OneDrive%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9A%E5%85%AC%E5%8F%B8%E7%BB%99%E4%BD%A0%E7%9A%84%E4%BA%91%E7%9B%98.md) ✅
-- 第02章　同步是怎么回事：改了、删了都会同步
+- [第02章　同步是怎么回事：改了、删了都会同步](docs/%E7%AC%AC02%E7%AB%A0-%E5%90%8C%E6%AD%A5%E6%98%AF%E6%80%8E%E4%B9%88%E5%9B%9E%E4%BA%8B%EF%BC%9A%E6%94%B9%E4%BA%86%E3%80%81%E5%88%A0%E4%BA%86%E9%83%BD%E4%BC%9A%E5%90%8C%E6%AD%A5.md) ✅
 - 第03章　三个使用入口：网页、电脑、Office
 
 ### 第二部分　第一次使用
