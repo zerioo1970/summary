@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:920px">
+<table class="t" style="width:100%">
+<tr><th style="width:150px"></th><th>表格里有</th><th>表格里没有</th></tr>
+<tr><td class="b">企业微信里没有</td><td><span class="tag green">新建部门</span> <span class="tag green">新增成员</span></td><td class="muted">—</td></tr>
+<tr><td class="b">企业微信里有</td><td><span class="tag">修改成员</span>：姓名、职务、部门有一项不同才改<br><span class="muted small">部门路径都对上了就不动</span></td><td><b>成员</b>：<span class="tag gray">只列出名单，不动</span><br><b>部门</b>：同步后没人、也没有下级 → <span class="tag red">删除</span>；还有人或下级 → <span class="tag orange">不删，列出来</span></td></tr>
+</table>
+<div class="legend">「表格里有」的部门包括表格里写到的路径和它们的上级：写了「华东区/销售部」，「华东区」也算在表格里，不会被删。根部门永远不删。</div>
+</div></body></html>
