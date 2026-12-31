@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:920px">
+<div class="grid2">
+<div class="box gray" style="text-align:left"><h4>部门：按组织架构分</h4>
+<div style="line-height:1.9">示例科技有限公司<br>　├ 销售部：张三、赵六<br>　└ 技术部：李四<br><span class="small muted">有上下级；一个人通常在一两个部门</span></div></div>
+<div class="box green" style="text-align:left"><h4>标签「值班人员」：跨部门挑人</h4>
+<div style="line-height:1.9">张三（销售部）<br>李四（技术部）<br>　<br><span class="small muted">没有上下级；一个人可以有很多标签</span></div></div>
+</div>
+<div style="margin-top:14px" class="note"><b>标签有主人</b>：用 sync_token 建的「值班人员」，只能用 sync_token 加人、去人。用 app_token 去加 → <span class="bad">60011</span> 无权限（官方《创建标签》：创建的标签属于该应用，只有该应用的 secret 才可以增删成员）。</div>
+<div class="legend">标签常用来给应用消息、可见范围选人：选一个标签，就选中了标签里的所有人。</div>
+</div></body></html>

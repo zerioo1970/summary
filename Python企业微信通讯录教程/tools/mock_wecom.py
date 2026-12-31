@@ -9,6 +9,7 @@
   - 通讯录同步 token 调 user/get、department/get → 48009（全局错误码 48009；假定 IP 都是新 IP）
   - 自建应用 token 调写入接口、user/list_id → 48002（全局错误码 48002 第 1 条；list_id 返回哪个码 ⚠ 未核实）
   - 标签属于创建它的那种 token，另一种 token 给它加人 → 60011（全局错误码 60011 第 2 条）
+    （自建应用 token 可以建标签、给自己建的标签加人，⚠ 未实机验证）
 
 环境变量（演示特殊情况）：
   MOCK_PORT          端口
@@ -65,7 +66,7 @@ SENSITIVE = ["mobile", "gender", "email", "biz_mail", "avatar", "thumb_avatar", 
 WRITE_APIS = {"user/create", "user/update", "user/delete", "department/create", "department/update",
               "department/delete", "tag/create", "tag/addtagusers"}
 SYNC_DENY = {"user/get", "department/get"}
-APP_DENY = WRITE_APIS | {"user/list_id"}
+APP_DENY = (WRITE_APIS - {"tag/create", "tag/addtagusers"}) | {"user/list_id"}   # 自建应用可以建自己的标签（⚠ 未实机验证）
 
 
 def err(code, msg):
