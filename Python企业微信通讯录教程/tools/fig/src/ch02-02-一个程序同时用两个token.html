@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:900px">
+<div class="box gray" style="width:420px;margin:0 auto"><h4>你的 Python 程序</h4><div class="small">开头取两次 gettoken，得到两个变量</div></div>
+<div style="display:flex;justify-content:space-around;margin:4px 0"><div class="arrow">↙</div><div class="arrow">↘</div></div>
+<div class="grid2">
+<div class="box orange"><h4 class="mono">sync_token</h4><div class="small">gettoken(corpid, SYNC_SECRET)</div>
+<div style="text-align:left;margin-top:8px;line-height:1.9">user/list_id　读全部 userid<br>department/simplelist　读部门 ID<br>user/create、user/update、user/delete<br>department/create、update、delete<br>tag/create、tag/addtagusers</div></div>
+<div class="box"><h4 class="mono">app_token</h4><div class="small">gettoken(corpid, APP_SECRET)</div>
+<div style="text-align:left;margin-top:8px;line-height:1.9">user/get　读成员详情<br>department/get　读部门名称<br>department/simplelist　读部门 ID（可见范围内）<br>tag/get　看标签里有谁<br>　</div></div>
+</div>
+<div class="legend">两个 token 的样子差不多，从返回里看不出是哪一种。程序里靠变量名区分：sync_ 开头的写通讯录，app_ 开头的读详情。</div>
+</div></body></html>
