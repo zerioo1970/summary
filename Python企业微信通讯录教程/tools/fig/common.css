@@ -1,0 +1,68 @@
+/* Python 企业微信通讯录教程：示意图公共样式。每张图是一个 HTML 文件，根元素 <div id="fig"> 会被截图。
+   图里不用 emoji，勾叉用 √ ×。 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Noto Sans SC", sans-serif; font-size: 14px; color: #1f2329; background: #fff; padding: 12px; }
+#fig { display: inline-block; position: relative; padding: 8px; }
+.mono { font-family: "Noto Sans SC", monospace; }
+/* 企业微信管理后台 */
+.admin { width: 960px; border: 1px solid #d0d3d6; border-radius: 6px; overflow: hidden; background: #f4f5f7; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.admin .top { height: 48px; background: #fff; display: flex; align-items: center; padding: 0 18px; gap: 26px; border-bottom: 1px solid #e5e6e8; }
+.admin .logo { font-weight: bold; color: #0082ef; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.admin .logo i { width: 22px; height: 22px; border-radius: 6px; background: #0082ef; display: inline-block; }
+.admin .top span { color: #4e5969; }
+.admin .top span.on { color: #0082ef; font-weight: bold; border-bottom: 2px solid #0082ef; padding: 13px 0; }
+.admin .top .me { margin-left: auto; color: #86909c; font-size: 13px; }
+.admin .wrap { display: flex; min-height: 300px; }
+.admin .side { width: 180px; background: #fff; border-right: 1px solid #e5e6e8; padding: 10px 0; }
+.admin .side div { padding: 9px 20px; color: #4e5969; }
+.admin .side div.on { background: #e8f3ff; color: #0082ef; font-weight: bold; }
+.admin .side .grp { color: #86909c; font-size: 12px; padding: 12px 20px 4px; }
+.admin .main { flex: 1; padding: 18px 22px; }
+.card { background: #fff; border-radius: 6px; padding: 16px 20px; margin-bottom: 12px; border: 1px solid #e5e6e8; }
+.card h3 { font-size: 16px; margin-bottom: 12px; }
+.row { display: flex; align-items: center; padding: 9px 0; border-bottom: 1px solid #f0f1f2; gap: 16px; }
+.row:last-child { border-bottom: none; }
+.row .k { width: 130px; color: #86909c; flex: none; }
+.row .v { flex: 1; }
+.link { color: #0082ef; }
+.btn { display: inline-block; padding: 5px 14px; border-radius: 4px; border: 1px solid #c9cdd4; background: #fff; font-size: 13px; }
+.btn.pri { background: #0082ef; border-color: #0082ef; color: #fff; }
+.btn.red { background: #f53f3f; border-color: #f53f3f; color: #fff; }
+.switch { display: inline-block; width: 36px; height: 20px; border-radius: 10px; background: #0082ef; position: relative; vertical-align: middle; }
+.switch::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.radio { display: inline-block; width: 14px; height: 14px; border: 1px solid #86909c; border-radius: 50%; vertical-align: -2px; margin-right: 6px; }
+.radio.on { border: 4px solid #0082ef; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 3px; background: #e8f3ff; color: #0082ef; font-size: 12px; margin-right: 6px; }
+.tag.gray { background: #f2f3f5; color: #4e5969; } .tag.orange { background: #fff3e8; color: #d25f00; } .tag.red { background: #ffece8; color: #cb2634; } .tag.green { background: #e8ffea; color: #00a13b; }
+table.t { border-collapse: collapse; font-size: 14px; background: #fff; }
+table.t th, table.t td { border: 1px solid #d0d3d6; padding: 7px 12px; text-align: left; vertical-align: top; }
+table.t th { background: #f2f3f5; }
+/* 标注 */
+.hl { outline: 3px solid #e3008c; outline-offset: 2px; border-radius: 4px; }
+.n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #e3008c; color: #fff; font-size: 12px; font-weight: bold; align-items: center; justify-content: center; vertical-align: 1px; margin: 0 4px; }
+.legend { margin-top: 10px; font-size: 13px; line-height: 1.9; color: #1f2329; max-width: 960px; }
+.note { background: #fff7e8; border: 1px solid #f7ba1e; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+/* PowerShell 窗口 */
+.ps { width: 860px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.ps .bar { height: 32px; background: #e9e9e9; display: flex; align-items: center; padding: 0 12px; font-size: 13px; color: #333; }
+.ps .bar .x { margin-left: auto; letter-spacing: 16px; color: #555; }
+.ps pre { background: #012456; color: #eee; padding: 12px 14px; font-family: "Noto Sans SC", monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+.ps .c { color: #ffff66; } .ps .g { color: #7fe07f; } .ps .r { color: #ff8080; }
+/* JSON 和代码 */
+.code { background: #f7f8fa; border: 1px solid #e5e6e8; border-radius: 6px; padding: 12px 16px; font-family: "Noto Sans SC", monospace; font-size: 13px; line-height: 1.7; white-space: pre; }
+.code .k { color: #a31515; } .code .s { color: #0451a5; } .code .m { color: #86909c; }
+/* 原理图 */
+.box { border: 2px solid #0082ef; border-radius: 8px; padding: 10px 14px; background: #e8f3ff; text-align: center; }
+.box.green { border-color: #00a13b; background: #e8ffea; } .box.orange { border-color: #d25f00; background: #fff3e8; }
+.box.gray { border-color: #86909c; background: #f2f3f5; } .box.red { border-color: #cb2634; background: #ffece8; }
+.box h4 { font-size: 16px; margin-bottom: 6px; }
+.arrow { color: #4e5969; font-size: 22px; text-align: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.muted { color: #86909c; } .small { font-size: 12px; } .b { font-weight: bold; } .ok { color: #00a13b; font-weight: bold; } .bad { color: #cb2634; font-weight: bold; }
+/* Excel */
+.xl { border: 1px solid #c6c6c6; background: #fff; width: 820px; }
+.xl .bar { height: 30px; background: #217346; color: #fff; display: flex; align-items: center; padding: 0 12px; font-size: 13px; }
+.xl table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.xl td, .xl th { border: 1px solid #d4d4d4; padding: 4px 8px; height: 26px; }
+.xl th { background: #f3f3f3; color: #555; font-weight: normal; text-align: center; }
+.xl td.rn { background: #f3f3f3; color: #555; text-align: center; width: 36px; }

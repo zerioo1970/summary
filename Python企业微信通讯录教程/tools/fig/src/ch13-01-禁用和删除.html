@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:900px">
+<div class="grid2">
+<div class="box orange" style="text-align:left"><h4>禁用：user/update，enable = 0</h4>
+<div style="line-height:2">√ 人还在通讯录里，状态变成「已禁用」（status 2）<br>√ 不能再登录企业微信<br>√ 能恢复：enable = 1 重新启用<br>√ 适合：离职、长期休假、不确定要不要删</div></div>
+<div class="box red" style="text-align:left"><h4>删除：user/delete</h4>
+<div style="line-height:2">× 人从通讯录里消失，userid 失效<br>× 不能恢复，只能重新新增<br>× 绑定了腾讯企业邮的，邮箱账号一起删除<br>√ 适合：确认不再需要、测试成员</div></div>
+</div>
+<div class="legend">两个都用通讯录同步 Secret。员工离职，建议先禁用，过一段时间确认没问题再删除。邮箱随成员一起删除的说法来自官方《删除成员》。</div>
+</div></body></html>

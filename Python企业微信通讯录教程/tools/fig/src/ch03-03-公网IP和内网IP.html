@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:880px">
+<div style="display:flex;align-items:center;gap:10px">
+ <div class="box gray" style="width:220px"><h4>你的电脑</h4><div class="small">ipconfig 看到 192.168.1.23<br>这是<b>内网 IP</b>，企业微信看不到</div></div>
+ <div class="arrow">→</div>
+ <div class="box gray" style="width:200px"><h4>公司路由器</h4><div class="small">出门上网时把地址<br>换成公司的公网 IP</div></div>
+ <div class="arrow">→</div>
+ <div class="box" style="width:240px"><h4>企业微信服务器</h4><div class="small">看到的是 <b class="mono">44.222.69.48</b><br>这是<b>公网 IP</b>，填进企业可信IP</div></div>
+</div>
+<div class="legend">企业可信IP 里要填公网 IP。最准的查法：看企业微信报错里 from ip: 后面的地址（3.4 节）。同一个办公室的电脑出门通常是同一个公网 IP。</div>
+</div></body></html>

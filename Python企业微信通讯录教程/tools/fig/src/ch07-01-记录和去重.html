@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:880px">
+<div style="display:flex;gap:18px;align-items:center">
+<div style="flex:1"><div class="b" style="margin-bottom:6px">user/list_id 返回的 dept_user（4 条记录）</div>
+<table class="t" style="width:100%"><tr><th>userid</th><th>department</th></tr>
+<tr><td class="hl">zhangsan</td><td>1</td></tr><tr><td class="hl">zhangsan</td><td>2</td></tr>
+<tr><td>lisi</td><td>3</td></tr><tr><td>zhaoliu</td><td>2</td></tr></table></div>
+<div class="arrow">→<div class="small">去重</div></div>
+<div style="width:300px"><div class="b" style="margin-bottom:6px">userids（3 个成员）</div>
+<table class="t" style="width:100%"><tr><th>userid</th></tr><tr><td>zhangsan</td></tr><tr><td>lisi</td></tr><tr><td>zhaoliu</td></tr></table></div>
+</div>
+<div class="legend">张三同时在部门 1（根部门）和部门 2（销售部），所以出现两次。官方文档：当用户在多个部门下时会有多条记录。数「几个人」之前要先去重。</div>
+</div></body></html>

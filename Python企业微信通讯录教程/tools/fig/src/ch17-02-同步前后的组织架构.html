@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>.tr{line-height:2.1;font-size:14px}.in{padding-left:26px}.in2{padding-left:52px}.new{color:#00a13b;font-weight:bold}.del{color:#cb2634;text-decoration:line-through}.mv{color:#0082ef}</style></head><body><div id="fig" style="width:920px">
+<div class="grid2">
+<div class="card" style="margin:0"><h3>同步前（企业微信现在）</h3><div class="tr">示例科技有限公司（1）　<span class="muted">张三</span>
+<div class="in">销售部（2）　<span class="muted">张三、赵六</span></div>
+<div class="in">技术部（3）　<span class="muted">李四</span></div></div></div>
+<div class="card" style="margin:0"><h3>同步后（和 staff.csv 一致）</h3><div class="tr">示例科技有限公司（1）
+<div class="in del">销售部（2）　空了，删除</div>
+<div class="in">技术部（3）　<span class="muted">李四、</span><span class="new">王五（新增）</span></div>
+<div class="in new">华东区（新建）</div>
+<div class="in2 new">销售部（新建）　<span class="mv">张三、赵六（调入）</span></div></div></div>
+</div>
+<div class="legend">张三原来同时在根部门和销售部，表格里只写了「华东区/销售部」，同步后他只在这一个部门（部门是整体替换，第 12 章）。新的「销售部」和旧的「销售部」同名，但上级不同，是两个部门。</div>
+</div></body></html>

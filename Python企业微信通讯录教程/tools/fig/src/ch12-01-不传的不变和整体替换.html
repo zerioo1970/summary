@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:920px">
+<table class="t" style="width:100%">
+<tr><th style="width:170px"></th><th>姓名</th><th>手机</th><th>职务</th><th>部门 department</th></tr>
+<tr><td class="b">修改前</td><td>王五</td><td>13800000003</td><td>销售代表</td><td>[2] 销售部</td></tr>
+<tr><td class="b">① 请求体<br><span class="mono small">{"userid":"wangwu",<br>"position":"销售经理"}</span></td><td class="muted">不变</td><td class="muted">不变</td><td class="ok">销售经理</td><td class="muted">不变 [2]</td></tr>
+<tr><td class="b">② 请求体<br><span class="mono small">{"userid":"wangwu",<br>"department":[3]}</span></td><td class="muted">不变</td><td class="muted">不变</td><td class="muted">不变</td><td class="bad">[3] 技术部<br><span class="small">原来的 [2] 没了</span></td></tr>
+</table>
+<div class="legend">规律：没写进请求体的字段不改；写了 department，就用你写的列表整个替换原来的部门，不是「再加一个」。想同时在两个部门，要写 [2, 3]。</div>
+</div></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:900px">
+<div class="grid2">
+<div class="box orange" style="text-align:left"><h4>① sync_token → department/simplelist</h4>
+<table class="t" style="width:100%"><tr><th>id</th><th>parentid</th><th>order</th></tr>
+<tr><td>1</td><td>0</td><td>100000000</td></tr><tr><td>2</td><td>1</td><td>100000000</td></tr><tr><td>3</td><td>1</td><td>99999000</td></tr></table>
+<div class="small" style="margin-top:6px">只有数字，没有名称</div></div>
+<div class="box" style="text-align:left"><h4>② app_token → department/get?id=…</h4>
+<table class="t" style="width:100%"><tr><th>id</th><th>name</th></tr>
+<tr><td>1</td><td>示例科技有限公司</td></tr><tr><td>2</td><td>销售部</td></tr><tr><td>3</td><td>技术部</td></tr></table>
+<div class="small" style="margin-top:6px">一次读一个部门</div></div>
+</div>
+<div class="arrow">↓ ③ 按 parentid 排成树</div>
+<div class="ps" style="width:100%"><pre>示例科技有限公司（ID 1）
+    销售部（ID 2）       ← parentid 是 1，缩进一层
+    技术部（ID 3）</pre></div>
+<div class="legend">同级部门按 order 从大到小排（官方：order 值大的排序靠前），销售部 100000000 排在技术部 99999000 前面。</div>
+</div></body></html>

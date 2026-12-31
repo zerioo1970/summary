@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:900px">
+<div class="b" style="margin-bottom:6px">你的程序发出的请求</div>
+<div class="code">GET https://qyapi.weixin.qq.com/cgi-bin/<span class="k">user/get</span>?<span class="s">access_token=ACCESS_TOKEN</span>&amp;<span class="s">userid=zhangsan</span>
+    <span class="m">↑ 接口名 <span class="n">1</span>                   ↑ 临时通行证 <span class="n">2</span>          ↑ 这个接口要的参数 <span class="n">3</span></span></div>
+<div class="arrow">↓</div>
+<div class="b" style="margin-bottom:6px">企业微信服务器的回答（HTTP 状态码不管成功失败都是 200）</div>
+<div class="grid2">
+  <div><div class="small ok" style="margin-bottom:4px">成功：errcode 是 0</div><div class="code">{
+  <span class="k">"errcode"</span>: <span class="s">0</span>,   <span class="m">← <span class="n">4</span> 先看它</span>
+  "errmsg": "ok",
+  "userid": "zhangsan",
+  "name": "张三",
+  "department": [1, 2],
+  ...
+}</div></div>
+  <div><div class="small bad" style="margin-bottom:4px">失败：errcode 不是 0</div><div class="code">{
+  <span class="k">"errcode"</span>: <span class="s">40014</span>,
+  "errmsg": "invalid access_token,
+     hint: [...], from ip: 44.222.69.48,
+     more info at https://open.work.
+     weixin.qq.com/devtool/query?e=40014"
+}  <span class="m">← <span class="n">5</span> 只有这两项</span></div></div>
+</div>
+<div class="legend"><span class="n">1</span>接口名决定做什么事。<span class="n">2</span>除了取 token 的 gettoken，每个接口的网址里都带 access_token。<span class="n">3</span>GET 接口的参数写在网址里；POST 接口的参数放在请求体 JSON 里。<span class="n">4</span>判断成败只看 errcode。<span class="n">5</span>失败时 errmsg 里有企业微信看到的你的公网 IP（from ip）和一个查错误码的网址。</div>
+</div></body></html>

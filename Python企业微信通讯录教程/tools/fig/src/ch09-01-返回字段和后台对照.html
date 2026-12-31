@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:940px">
+<div style="display:flex;gap:18px">
+<div class="card" style="width:380px;margin:0"><h3>后台：成员详情</h3>
+<div class="row"><span class="k">姓名</span><span class="v">张三</span></div>
+<div class="row"><span class="k">账号</span><span class="v">zhangsan</span></div>
+<div class="row"><span class="k">部门</span><span class="v">示例科技有限公司、销售部</span></div>
+<div class="row"><span class="k">职务</span><span class="v">销售经理</span></div>
+<div class="row"><span class="k">手机</span><span class="v">13800000001</span></div>
+<div class="row"><span class="k">性别</span><span class="v">男</span></div>
+<div class="row"><span class="k">状态</span><span class="v"><span class="tag green">已激活</span></span></div></div>
+<div class="code" style="flex:1">{
+  "errcode": 0, "errmsg": "ok",
+  <span class="k">"userid"</span>: "zhangsan",
+  <span class="k">"name"</span>: "张三",
+  <span class="k">"department"</span>: [1, 2],    <span class="m">← 只有 ID</span>
+  <span class="k">"position"</span>: "销售经理",
+  <span class="k">"gender"</span>: "0",           <span class="m">← 拿不到时返回 0</span>
+  <span class="k">"status"</span>: 1,             <span class="m">← 1 已激活</span>
+  "main_department": 2,
+  ...
+}
+<span class="bad">没有 mobile、email、avatar、address 等</span>
+<span class="m">（2022-06-20 以后新建的自建应用）</span></div>
+</div>
+<div class="legend">左边是后台看到的，右边是用新建的自建应用的 app_token 调 user/get 拿到的。部门是 ID，要显示名称用第 8 章的 department/get；手机号等敏感字段拿不到。</div>
+</div></body></html>
