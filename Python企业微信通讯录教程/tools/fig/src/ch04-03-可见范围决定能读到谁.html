@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div id="fig" style="width:900px">
+<div class="grid2">
+<div class="box green"><h4>可见范围 = 示例科技有限公司（根部门）</h4>
+<table class="t" style="width:100%;margin-top:8px"><tr><th>user/get 读谁</th><th>结果</th></tr>
+<tr><td>zhangsan（销售部）</td><td class="ok">√ errcode 0</td></tr>
+<tr><td>lisi（技术部）</td><td class="ok">√ errcode 0</td></tr>
+<tr><td>zhaoliu（销售部）</td><td class="ok">√ errcode 0</td></tr></table></div>
+<div class="box red"><h4>可见范围 = 只有销售部</h4>
+<table class="t" style="width:100%;margin-top:8px"><tr><th>user/get 读谁</th><th>结果</th></tr>
+<tr><td>zhangsan（销售部）</td><td class="ok">√ errcode 0</td></tr>
+<tr><td>lisi（技术部）</td><td class="bad">× 60111</td></tr>
+<tr><td>zhaoliu（销售部）</td><td class="ok">√ errcode 0</td></tr></table></div>
+</div>
+<div class="legend">可见范围同时也是应用的权限范围（官方《基本概念介绍》）。不在范围里的人，接口报 60111「UserID不存在」，看起来就像这个人不存在。</div>
+</div></body></html>
