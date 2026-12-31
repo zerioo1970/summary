@@ -125,6 +125,7 @@ for userid in userids:
     r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                      params={"access_token": app_token, "userid": userid}, timeout=10)
     user = r.json()
+    time.sleep(0.1)              # 每读一个人停 0.1 秒，避免调用太快（读失败也停）
     if user["errcode"] != 0:
         failed.append(f"{userid}（errcode {user['errcode']}）")
         continue
@@ -134,7 +135,6 @@ for userid in userids:
     writer.writerow([user["userid"], user["name"], "、".join(names),
                      user.get("position", ""), status_text.get(user["status"], user["status"])])
     print("已导出", user["userid"], user["name"])
-    time.sleep(0.1)              # 每读一个人停 0.1 秒，避免调用太快
 f.close()
 
 print(f"完成：{OUT_FILE} 写入 {len(userids) - len(failed)} 人")
@@ -151,7 +151,7 @@ if failed:
 | `dept_names.get(dept_id, f"部门{dept_id}")` | 部门 ID 换成名称；万一字典里没有，用「部门2」这样的文字代替，不报错 |
 | `"、".join(names)` | 一个人在几个部门，用顿号连起来 |
 | `failed.append(...)` 和 `continue` | 某人读失败就记下来，跳过他接着读下一个 |
-| `time.sleep(0.1)` | 每读一个人停 0.1 秒。企业微信对调用频率有限制，超了报 45009；人多时慢一点更稳 |
+| `time.sleep(0.1)` | 每读一个人停 0.1 秒，读失败也停（放在判断 errcode 之前）。企业微信对调用频率有限制，超了报 45009；人多时慢一点更稳 |
 | `f.close()` | 写完关闭文件，内容才完整保存 |
 
 ## 10.4 CSV 和 utf-8-sig
@@ -356,6 +356,7 @@ for userid in userids:
     r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                      params={"access_token": app_token, "userid": userid}, timeout=10)
     user = r.json()
+    time.sleep(0.1)              # 每读一个人停 0.1 秒，避免调用太快（读失败也停）
     if user["errcode"] != 0:
         failed.append(f"{userid}（errcode {user['errcode']}）")
         continue
@@ -368,7 +369,6 @@ for userid in userids:
     writer.writerow([user["userid"], user["name"], "、".join(names),
                      user.get("position", ""), status_text.get(user["status"], user["status"])])
     print("已导出", user["userid"], user["name"])
-    time.sleep(0.1)              # 每读一个人停 0.1 秒，避免调用太快
 f.close()
 
 print(f"完成：{OUT_FILE} 写入 {len(userids) - len(failed) - len(inactive)} 人")

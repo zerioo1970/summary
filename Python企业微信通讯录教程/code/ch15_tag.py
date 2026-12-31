@@ -50,6 +50,6 @@ result = r.json()
 if result["errcode"] != 0:
     print("读标签失败：", result)
     sys.exit(1)
-print(f"标签「{result['tagname']}」里有：")
+print(f"标签「{result.get('tagname', TAG_NAME)}」里有：")
 for u in result["userlist"]:
     print("  ", u["userid"], u.get("name", ""))

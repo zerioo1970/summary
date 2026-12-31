@@ -23,10 +23,10 @@
 |---|---|---|---|
 | `department/create` | POST | `{"name": "销售部", "parentid": 华东区的ID}`，返回新部门的 `id` | 第 14 章 14.1 |
 | `user/create` | POST | `userid`、`name`、`mobile`、`department`（部门 ID 列表）、`position`、`to_invite` | 第 11 章 11.1 |
-| `user/update` | POST | `userid`、`name`、`department`、`position`。`department` 整体替换（第 12 章 12.1），正好就是「以表格为准」 | 第 12 章 12.1 |
+| `user/update` | POST | `userid`、`name`、`position`；部门有变化时再加 `department`。`department` 整体替换（第 12 章 12.1），正好就是「以表格为准」 | 第 12 章 12.1 |
 | `department/delete` | GET | `?id=部门ID`。有成员（60005）或有子部门（60006）时删不掉 | 第 14 章 14.3 |
 
-四个接口的权限说明都要求通讯录同步 Secret（全局错误码 48002 第 1 条：写通讯录接口只能由通讯录同步助手的 access_token 调用）。
+成员的两个接口在权限说明里写明「仅通讯录同步助手或第三方通讯录应用可调用」；全局错误码 48002 第 1 条也写明写通讯录接口只能由通讯录同步助手的 access_token 调用，所以四个接口都用 `sync_token`。
 
 ## 18.2 执行顺序
 
@@ -62,6 +62,7 @@ graph TB
 import csv
 import json
 import sys
+import time
 import requests
 
 CORP_ID = "ww1234567890abcdef"       # 企业ID
@@ -69,10 +70,31 @@ SYNC_SECRET = "通讯录同步的Secret"    # 通讯录同步的 Secret：取部
 APP_SECRET = "自建应用的Secret"       # 自建应用的 Secret：读部门名称、成员姓名和职务
 CSV_FILE = "staff.csv"               # 列：账号,姓名,手机,部门,职务。部门写从一级部门开始的完整路径，如 华东区/销售部
 
-# 1. 读 CSV，每一行变成一个字典，键是第一行的列名
+# 1. 读 CSV，每一行变成一个字典，键是第一行的列名；顺便把写法统一，有问题就退出
 rows = []
 f = open(CSV_FILE, encoding="utf-8-sig", newline="")
-for row in csv.DictReader(f):
+reader = csv.DictReader(f)
+if reader.fieldnames != ["账号", "姓名", "手机", "部门", "职务"]:
+    print("第一行的列名必须正好是：账号,姓名,手机,部门,职务，现在是：", reader.fieldnames)
+    sys.exit(1)
+for row in reader:
+    for key in ["账号", "姓名", "手机", "部门", "职务"]:
+        row[key] = (row[key] or "").strip()      # 去掉前后空格；这一行缺列时当成空
+    if row["账号"] == "" and row["姓名"] == "":   # 空行（包括 Excel 留下的 ,,,,）跳过
+        continue
+    if row["账号"] == "" or row["姓名"] == "" or row["部门"] == "":
+        print(f"第 {reader.line_num} 行的账号、姓名、部门不能为空：", row)
+        sys.exit(1)
+    row["账号"] = row["账号"].lower()              # 企业微信的账号不区分大小写，统一用小写比
+    paths = []                                    # 部门路径：每一级去掉空格，重复的去掉
+    for p in row["部门"].split(";"):
+        parts = []
+        for x in p.split("/"):
+            parts.append(x.strip())
+        p = "/".join(parts)
+        if p not in paths:
+            paths.append(p)
+    row["部门"] = ";".join(paths)
     rows.append(row)
 f.close()
 print(f"表格里有 {len(rows)} 人")
@@ -112,6 +134,9 @@ for d in result["department_id"]:
         print(f"读部门 {d['id']} 的名称失败，没法比对路径：", result2)
         sys.exit(1)
     name[d["id"]] = result2["department"]["name"]
+    if "/" in name[d["id"]] and d["id"] != 1:
+        print(f"部门「{name[d['id']]}」的名称里有 /，没法用路径表示，请先在后台改名")
+        sys.exit(1)
 
 # 每个部门的完整路径：从自己往上找，一直找到根部门（ID 1）为止。根部门的路径就是企业名称
 path_of = {}          # 部门ID -> 路径，如 3 -> "技术部"
@@ -142,7 +167,7 @@ while True:
         print("user/list_id 失败：", result)
         sys.exit(1)
     for rec in result["dept_user"]:
-        now_depts.setdefault(rec["userid"], []).append(rec["department"])
+        now_depts.setdefault(rec["userid"].lower(), []).append(rec["department"])
     cursor = result.get("next_cursor", "")
     if cursor == "":
         break
@@ -155,10 +180,11 @@ new_users = []        # 要新增的人（表格的行）
 update_users = []     # 要修改的人：(表格的行, 改什么)
 for row in rows:
     csv_userids.append(row["账号"])
-    want_paths = []
-    for p in row["部门"].split(";"):              # 一个人在几个部门，用 ; 隔开
-        want_paths.append(p.strip())
+    want_paths = row["部门"].split(";")            # 一个人在几个部门，用 ; 隔开
     for p in want_paths:
+        if p.startswith(name[1] + "/"):
+            print(f"{row['账号']} 的部门「{p}」开头不要写企业名，从一级部门开始写")
+            sys.exit(1)
         parts = p.split("/")
         for i in range(1, len(parts) + 1):        # 华东区/销售部 → 华东区、华东区/销售部
             sub = "/".join(parts[:i])
@@ -173,9 +199,10 @@ for row in rows:
     r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                      params={"access_token": app_token, "userid": row["账号"]}, timeout=10)
     user = r.json()
+    time.sleep(0.1)                               # 逐个读人，每次停 0.1 秒
     if user["errcode"] != 0:
-        print(f"读 {row['账号']} 失败，这个人先跳过：", user)
-        continue
+        print(f"读 {row['账号']} 失败，没法比对，先退出：", user)
+        sys.exit(1)
     changes = []
     if user["name"] != row["姓名"]:
         changes.append(f"姓名 {user['name']} → {row['姓名']}")
@@ -201,7 +228,7 @@ for userid in not_in_table:
         count_after[path_of[dept_id]] = count_after.get(path_of[dept_id], 0) + 1
 for row in rows:
     for p in row["部门"].split(";"):
-        count_after[p.strip()] = count_after.get(p.strip(), 0) + 1
+        count_after[p] = count_after.get(p, 0) + 1
 
 # 要删除的部门：表格里没出现、同步后没人、也没有（不删的）下级部门。从最深的部门往上看
 delete_depts = []     # 要删除的部门ID，下级排在上级前面
@@ -287,20 +314,20 @@ for p in new_depts:
         failed.append(f"新建部门 {p}：errcode {result['errcode']}")
 
 # 9. 新增和修改成员。部门路径换成部门 ID；路径对应的部门没建成，这个人就跳过
-todo = []             # 要处理的人：先放新增的，再放修改的
+todo = []             # 要处理的人：(表格的行, 改什么)。先放新增的（改什么写 None），再放修改的
 for row in new_users:
-    todo.append(row)
+    todo.append((row, None))
 for row, changes in update_users:
-    todo.append(row)
-for row in todo:
+    todo.append((row, changes))
+for row, changes in todo:
     dept_ids = []
     for p in row["部门"].split(";"):
-        if p.strip() in id_of:
-            dept_ids.append(id_of[p.strip()])
+        if p in id_of:
+            dept_ids.append(id_of[p])
     if len(dept_ids) != len(row["部门"].split(";")):
         failed.append(f"{row['账号']}：有部门没建成，跳过")
         continue
-    if row in new_users:
+    if changes is None:
         api = "create"
         action = "新增"
         body = {"userid": row["账号"], "name": row["姓名"], "mobile": row["手机"],
@@ -308,12 +335,15 @@ for row in todo:
     else:
         api = "update"
         action = "修改"       # 手机号不改：已激活的人只能本人改，自建应用也读不到手机号没法比对
-        body = {"userid": row["账号"], "name": row["姓名"],
-                "department": dept_ids, "position": row["职务"]}
+        body = {"userid": row["账号"], "name": row["姓名"], "position": row["职务"]}
+        for c in changes:
+            if c.startswith("部门 "):
+                body["department"] = dept_ids    # 部门变了才传：部门是整体替换，没变就不碰
     r = requests.post(f"https://qyapi.weixin.qq.com/cgi-bin/user/{api}",
                       params={"access_token": sync_token},
                       data=json.dumps(body, ensure_ascii=False).encode("utf-8"), timeout=10)
     result = r.json()
+    time.sleep(0.1)
     if result["errcode"] == 0:
         print(f"√ {action} {row['账号']} {row['姓名']}")
     else:
@@ -347,7 +377,10 @@ else:
 | `parent_path = name[1]` | 一级部门的上级是根部门，根部门的路径就是企业名称（第 17 章第 3 步） |
 | `id_of[p] = result["id"]` | 建好后马上把新部门的 ID 记进字典，后面建下级、放人都要用 |
 | `if parent_path not in id_of` | 上级没建成，下级就不建，记为失败 |
-| `todo` | 先放新增的人，再放修改的人，用同一段代码处理 |
+| `todo` | 每一项是（表格的行, 改什么）：先放新增的人（改什么写 `None`），再放修改的人，用同一段代码处理。`if changes is None` 就是新增 |
+| `body["department"] = dept_ids` 只在部门有变化时加 | 部门没变就不传 `department`，不去动它。⚠ 重新提交部门时，部门负责人（`is_leader_in_dept`）会不会被清掉，官方没写，未核实；少传一次就少一分风险 |
+| `time.sleep(0.1)` | 逐个写人，每次停 0.1 秒（第 16 章 16.6） |
+| 账号是小写的 | 第 1 步把表格里的账号统一转成了小写，新增的成员账号也是小写 |
 | `if len(dept_ids) != len(...)` | 这个人有部门没建成，就跳过他，不会把他放到不完整的部门列表里 |
 | `"to_invite": False` | 和第 11 章一样，测试时不发邀请。**正式使用时删掉这一项**，新员工才会收到邀请 |
 | 修改时不传 `mobile` | 已激活的成员手机号只能本人改（第 12 章 12.1） |
@@ -386,6 +419,7 @@ PS D:\wecom-contact-py> py ch18_sync.py
 执行后运行第 8 章的 `ch08_departments.py` 看组织架构（模拟接口实测）：
 
 ```
+共 4 个部门： [...]
 示例科技有限公司（ID 1）
     技术部（ID 3）
     华东区（ID 4）
@@ -422,6 +456,8 @@ PS D:\wecom-contact-py> py ch18_sync.py
 
 ### 改坏 2：通讯录同步的权限是只读
 
+到后台「管理工具 → 通讯录同步」把权限改成「读取通讯录」，再运行并输入 yes：
+
 ```
 完成，但有失败的操作：
   × 新建部门 华东区：errcode 48002
@@ -448,7 +484,7 @@ PS D:\wecom-contact-py> py ch18_sync.py
 
 - **现象**：最后打印「完成，但有失败的操作」。
 - **原因**：每一行后面的 errcode 说明了原因，按第 16 章 16.3 速查。常见的有 60009（部门名称有非法字符）、60104（新员工的手机号被别人占用）、48002（权限不对）。
-- **处理步骤**：改正表格或后台设置，**直接再运行一次**。已经做完的部分在比对时已经一致，不会重复做，程序只会处理剩下的。
+- **处理步骤**：改正表格或后台设置，**直接再运行一次**。已经做完的部分在比对时已经一致，不会重复做，程序只会处理剩下的。如果再运行后同一项还出现在计划里，说明表格写法和企业微信不一致，按第 17 章问题 2 检查。
 - **怎样算处理好**：再运行时打印「完成，全部成功」，或者「通讯录已经和表格一致」。
 
 ### 问题 2：同步后某些人从根部门「消失」了

@@ -64,7 +64,7 @@ PS D:\wecom-contact-py>
 
 ### 第 4 步：保存并运行
 
-用记事本（或任何编辑器）新建文件，内容如下，保存为 `D:\wecom-contact-py\ch05_check.py`。记事本「另存为」时编码选 **UTF-8**，否则运行时会报 `SyntaxError: Non-UTF-8 code`（问题 3）。
+用记事本（或任何编辑器）新建文件，内容如下，保存为 `D:\wecom-contact-py\ch05_check.py`。记事本「另存为」时：保存类型选「所有文件(*.*)」，文件名写 `ch05_check.py`（否则会存成 `ch05_check.py.txt`）；编码选 **UTF-8**，否则运行时会报 `SyntaxError: Non-UTF-8 code`（问题 3）。
 
 ```python
 # D:\wecom-contact-py\ch05_check.py
@@ -148,6 +148,13 @@ requests 像一个跑腿的：你告诉它去哪个网址、带什么东西，�
 - **原因**：文件保存成了 ANSI（GBK）编码。
 - **处理步骤**：用记事本打开，「文件 → 另存为」，编码选「UTF-8」，覆盖保存。
 - **怎样算处理好**：程序正常运行，中文显示正常。
+
+### 问题 4：can't open file ... No such file or directory
+
+- **现象**：`py ch05_check.py` 报 `can't open file 'D:\\wecom-contact-py\\ch05_check.py': [Errno 2] No such file or directory`。
+- **原因**：文件没存在这个目录，或者记事本存成了 `ch05_check.py.txt`。
+- **处理步骤**：在 PowerShell 里运行 `dir`，看文件名；是 `.py.txt` 就改名：`ren ch05_check.py.txt ch05_check.py`。
+- **怎样算处理好**：`dir` 里能看到 `ch05_check.py`，程序能运行。⚠ 报错文字以你电脑上的为准，未在 Windows 实机截取。
 
 ## 🎯 动手练习（选做）
 

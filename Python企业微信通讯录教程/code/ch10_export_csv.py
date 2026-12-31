@@ -78,6 +78,7 @@ for userid in userids:
     r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                      params={"access_token": app_token, "userid": userid}, timeout=10)
     user = r.json()
+    time.sleep(0.1)              # 每读一个人停 0.1 秒，避免调用太快（读失败也停）
     if user["errcode"] != 0:
         failed.append(f"{userid}（errcode {user['errcode']}）")
         continue
@@ -87,7 +88,6 @@ for userid in userids:
     writer.writerow([user["userid"], user["name"], "、".join(names),
                      user.get("position", ""), status_text.get(user["status"], user["status"])])
     print("已导出", user["userid"], user["name"])
-    time.sleep(0.1)              # 每读一个人停 0.1 秒，避免调用太快
 f.close()
 
 print(f"完成：{OUT_FILE} 写入 {len(userids) - len(failed)} 人")
