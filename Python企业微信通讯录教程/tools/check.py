@@ -27,7 +27,7 @@ for f in sorted(docs.glob("*.md")):
             probs.append("链接不存在 " + m.group(1))
     for m in re.finditer(r"```python\n# D:\\wecom-contact-py\\(\S+)\n", t):
         name = m.group(1)
-        src = root / "code" / name if not name.startswith("answers") else root / "code" / name.replace("\\", "/")
+        src = root / "code" / name if (root / "code" / name).exists() else root / "code" / "answers" / name
         if not src.exists():
             probs.append("代码文件不存在 " + name)
     for p in probs:
