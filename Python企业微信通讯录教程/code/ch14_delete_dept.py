@@ -1,6 +1,5 @@
 # D:\wecom-contact-py\ch14_delete_dept.py
 # 用 sync_token 删除部门。部门里还有成员或下级部门时删不掉
-import json
 import sys
 import requests
 

@@ -1,5 +1,5 @@
 # D:\wecom-contact-py\ch15_ex1.py（第 15 章练习的参考答案）
-# 用自建应用的 token 往 ch15_tag.py 建的标签里加王五，看看会怎样
+# 用自建应用的 token 往 ch15_tag.py 建的标签里加赵六，看看会怎样
 import json
 import sys
 import requests

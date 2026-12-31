@@ -24,7 +24,7 @@ if user["errcode"] != 0:
     print("user/get 失败：", user)
     sys.exit(1)
 
-# 3. 打印常用字段。手机号等敏感字段新建的应用拿不到，用 get 取，没有就显示空
+# 3. 打印常用字段。手机号等敏感字段新建的应用拿不到，用 get 取，没有就显示「（没有返回）」
 status_text = {1: "已激活", 2: "已禁用", 4: "未激活", 5: "退出企业"}
 print("账号：", user["userid"])
 print("姓名：", user["name"])

@@ -25,7 +25,7 @@ PS C:\Users\zhang> py --version
 Python 3.11.15
 ```
 
-**看到什么算做对**：显示 `Python 3.10` 或更高。本书的代码在 Python 3.11.15 上实测，只用了 3.10 就有的写法。
+**看到什么算做对**：显示 `Python 3.10` 或更高。上面是编写环境的版本，本书的代码在 Python 3.11.15 上实测，只用了 3.10 就有的写法。在 Windows 上从 python.org 下载安装的一般是 3.12、3.13 等较新版本，显示的数字和这里不同是正常的。本章后面输出里的版本号也一样。
 
 提示「找不到 py」时，可以试 `python --version`；两个都不行，说明 Python 没装好，重新运行安装包，勾选「Add python.exe to PATH」。
 
@@ -43,7 +43,7 @@ Successfully installed ... requests-2.34.2 ...
 
 **看到什么算做对**：最后一行是 `Successfully installed`，或者 `Requirement already satisfied`（以前装过）。本书实测的版本是 requests 2.34.2。
 
-`py -m pip` 的意思是「用 `py` 这个 Python 自带的 pip 来装」，能保证装到你运行程序用的那个 Python 里。
+`py` 是 Python 的启动器，`py -m pip` 的意思是「用 `py` 启动的那个 Python 的 pip 来装」，能保证装到你运行程序用的那个 Python 里。
 
 ## 5.3 建工作目录
 
@@ -51,11 +51,12 @@ Successfully installed ... requests-2.34.2 ...
 
 ```
 PS C:\Users\zhang> mkdir D:\wecom-contact-py
+（显示一小段「目录: D:\」「Mode  LastWriteTime  Name」表格，是正常的）
 PS C:\Users\zhang> cd D:\wecom-contact-py
 PS D:\wecom-contact-py>
 ```
 
-**看到什么算做对**：提示符变成 `PS D:\wecom-contact-py>`。
+**看到什么算做对**：提示符变成 `PS D:\wecom-contact-py>`。⚠ mkdir 显示的表格未在 Windows 上实机截取。
 
 本书所有程序都放在这个目录，也都在这个目录里运行。每章的程序是一个独立的 `.py` 文件，文件名以章号开头（`ch05_check.py`、`ch06_get_tokens.py`……），彼此不依赖，复制一个就能单独运行。
 
@@ -63,7 +64,7 @@ PS D:\wecom-contact-py>
 
 ### 第 4 步：保存并运行
 
-用记事本（或任何编辑器）新建文件，内容如下，保存为 `D:\wecom-contact-py\ch05_check.py`。记事本「另存为」时编码选 **UTF-8**，否则中文会乱码。
+用记事本（或任何编辑器）新建文件，内容如下，保存为 `D:\wecom-contact-py\ch05_check.py`。记事本「另存为」时编码选 **UTF-8**，否则运行时会报 `SyntaxError: Non-UTF-8 code`（问题 3）。
 
 ```python
 # D:\wecom-contact-py\ch05_check.py
@@ -134,9 +135,9 @@ requests 像一个跑腿的：你告诉它去哪个网址、带什么东西，�
 
 - **现象**：程序打印一长串报错，最后一行是：
   ```
-  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='qyapi.weixin.qq.com', port=443): Max retries exceeded with url: /cgi-bin/gettoken (Caused by NameResolutionError(...))
+  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='qyapi.weixin.qq.invalid', port=443): Max retries exceeded with url: /cgi-bin/gettoken (Caused by NameResolutionError(...))
   ```
-  （实测时把网址故意改成了不存在的域名，你看到的括号里的内容可能不同，比如超时时是 `ConnectTimeoutError`。）
+  （实测时把网址故意改成了不存在的域名 `qyapi.weixin.qq.invalid`，你看到的 host 是 `qyapi.weixin.qq.com`。连接超时时异常类型是 `requests.exceptions.ConnectTimeout`。）
 - **原因**：电脑上不了网、域名解析失败，或者公司防火墙不让访问 `qyapi.weixin.qq.com`。
 - **处理步骤**：① 用浏览器打开 `https://qyapi.weixin.qq.com/cgi-bin/gettoken`，看能不能显示一段 JSON；② 浏览器能打开、程序不行，多半是公司要求走代理，问网管代理地址；③ 浏览器也打不开，请网管放行这个域名。
 - **怎样算处理好**：程序打印出「企业微信的回答」。
@@ -160,7 +161,7 @@ requests 像一个跑腿的：你告诉它去哪个网址、带什么东西，�
 
 ## 下一章
 
-[第 6 章 取access_token：一个程序取两个](第06章-取access_token：一个程序取两个.md)：用第 3、4 章拿到的两个 Secret 各换一个 token。
+[第 6 章 取 access_token：一个程序取两个](第06章-取access_token：一个程序取两个.md)：用第 3、4 章拿到的两个 Secret 各换一个 token。
 
 ---
 

@@ -7,7 +7,7 @@ import requests
 CORP_ID = "ww1234567890abcdef"       # 企业ID
 SYNC_SECRET = "通讯录同步的Secret"    # 通讯录同步的 Secret（写部门只能用它）
 
-new_dept = {"name": "上海组", "parentid": 4}     # 4 = 华东区（ch14_create_dept.py 建的）
+new_dept = {"name": "上海组", "parentid": 4}     # 4 改成 ch14_create_dept.py 打印的华东区 ID
 
 # 1. 取 sync_token
 r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/gettoken",

@@ -30,9 +30,11 @@ app_token = result["access_token"]
 
 # 2. sync_token：取全部 userid（第 7 章），去重
 userids = []
-cursor = ""
+cursor = ""           # 第一次没有游标
 while True:
-    body = {"cursor": cursor, "limit": 10000}
+    body = {"limit": 10000}
+    if cursor != "":                 # 第二页起才带上游标（官方：首次调用不填）
+        body["cursor"] = cursor
     r = requests.post("https://qyapi.weixin.qq.com/cgi-bin/user/list_id",
                       params={"access_token": sync_token},
                       data=json.dumps(body, ensure_ascii=False).encode("utf-8"), timeout=10)

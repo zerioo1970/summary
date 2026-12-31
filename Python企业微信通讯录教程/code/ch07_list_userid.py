@@ -18,9 +18,11 @@ sync_token = result["access_token"]
 
 # 2. 调 user/list_id，一页最多 10000 条；next_cursor 不为空就接着取下一页
 records = []          # 所有「userid - 部门ID」记录
-cursor = ""           # 第一次不填游标
+cursor = ""           # 第一次没有游标
 while True:
-    body = {"cursor": cursor, "limit": 10000}
+    body = {"limit": 10000}
+    if cursor != "":                 # 第二页起才带上游标（官方：首次调用不填）
+        body["cursor"] = cursor
     r = requests.post("https://qyapi.weixin.qq.com/cgi-bin/user/list_id",
                       params={"access_token": sync_token},
                       data=json.dumps(body, ensure_ascii=False).encode("utf-8"), timeout=10)

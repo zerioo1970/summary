@@ -46,11 +46,12 @@ for d in depts:
         names[d["id"]] = f"（读不到名称，errcode {result['errcode']}）"
 
 # 4. 按 parentid 排成树：先记下每个部门有哪些下级，再从根部门开始一层层往下打印
+#    按 order 从大到小排好再放（官方：order 值大的排序靠前），同级部门就是后台的顺序
 children = {}         # 上级部门ID -> [下级部门ID, ...]
-for d in depts:
+for d in sorted(depts, key=lambda d: d["order"], reverse=True):
     children.setdefault(d["parentid"], []).append(d["id"])
 
-stack = [(depts[0]["id"], 0)]        # 待打印的（部门ID, 第几层），从第一个部门（根部门）开始
+stack = [(1, 0)]      # 待打印的（部门ID, 第几层），从根部门开始；官方：根部门为 1
 while stack:
     dept_id, level = stack.pop()
     print("    " * level + f"{names[dept_id]}（ID {dept_id}）")

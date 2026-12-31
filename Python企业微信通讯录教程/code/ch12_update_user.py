@@ -37,6 +37,9 @@ if result["errcode"] != 0:
 r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                  params={"access_token": app_token, "userid": "wangwu"}, timeout=10)
 user = r.json()
+if user["errcode"] != 0:
+    print("读回失败：", user)
+    sys.exit(1)
 print("改职务后：", user["name"], "部门", user["department"], "职务", user["position"])
 
 # 3. 第二次修改：调到技术部。department 会被整个替换成这里写的列表
@@ -51,4 +54,7 @@ if result["errcode"] != 0:
 r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                  params={"access_token": app_token, "userid": "wangwu"}, timeout=10)
 user = r.json()
+if user["errcode"] != 0:
+    print("读回失败（检查自建应用的可见范围是否包含技术部）：", user)
+    sys.exit(1)
 print("调部门后：", user["name"], "部门", user["department"], "职务", user["position"])

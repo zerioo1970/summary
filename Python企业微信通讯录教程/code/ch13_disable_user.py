@@ -41,5 +41,8 @@ if result["errcode"] != 0:
 r = requests.get("https://qyapi.weixin.qq.com/cgi-bin/user/get",
                  params={"access_token": app_token, "userid": USERID}, timeout=10)
 user = r.json()
+if user["errcode"] != 0:
+    print("读回失败：", user)
+    sys.exit(1)
 status_text = {1: "已激活", 2: "已禁用", 4: "未激活", 5: "退出企业"}
 print(f"{USERID} 现在的状态：{status_text.get(user['status'], user['status'])}")

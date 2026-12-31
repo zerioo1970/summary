@@ -77,9 +77,11 @@ app_token = result["access_token"]
 
 # 2. sync_token：取全部 userid（第 7 章），去重
 userids = []
-cursor = ""
+cursor = ""           # 第一次没有游标
 while True:
-    body = {"cursor": cursor, "limit": 10000}
+    body = {"limit": 10000}
+    if cursor != "":                 # 第二页起才带上游标（官方：首次调用不填）
+        body["cursor"] = cursor
     r = requests.post("https://qyapi.weixin.qq.com/cgi-bin/user/list_id",
                       params={"access_token": sync_token},
                       data=json.dumps(body, ensure_ascii=False).encode("utf-8"), timeout=10)
@@ -213,7 +215,7 @@ zhangsan,张三,销售部,销售经理,已激活
 zhaoliu,赵六,销售部,销售员,未激活
 ```
 
-（模拟接口实测）两点值得注意：
+（模拟接口实测）**试完把可见范围改回根部门**（第 4 章 4.2）。两点值得注意：
 
 - `sync_token` 取到了全部 3 个人，`app_token` 读不到李四，所以李四出现在失败名单里，不会悄悄漏掉；
 - 张三本来在根部门和销售部，`user/get` 只返回应用有查看权限的部门（官方《读取成员》：department 默认仅返回该应用有查看权限的部门ID），所以根部门没了。导出的部门不全时，也要先查可见范围。
@@ -305,9 +307,11 @@ app_token = result["access_token"]
 
 # 2. sync_token：取全部 userid（第 7 章），去重
 userids = []
-cursor = ""
+cursor = ""           # 第一次没有游标
 while True:
-    body = {"cursor": cursor, "limit": 10000}
+    body = {"limit": 10000}
+    if cursor != "":                 # 第二页起才带上游标（官方：首次调用不填）
+        body["cursor"] = cursor
     r = requests.post("https://qyapi.weixin.qq.com/cgi-bin/user/list_id",
                       params={"access_token": sync_token},
                       data=json.dumps(body, ensure_ascii=False).encode("utf-8"), timeout=10)
@@ -384,7 +388,7 @@ PS D:\wecom-contact-py> py ch10_ex1.py
 没有导出的成员： 赵六（未激活）
 ```
 
-（模拟接口实测）改动只有三处：文件名、新增 `inactive` 列表、读到成员后先判断 `user["status"] != 1`。
+（模拟接口实测）和 `ch10_export_csv.py` 比，改了这几处：开头两行注释、文件名、新增 `inactive` 列表、读到成员后先判断 `user["status"] != 1`、最后的写入人数减去没激活的人、打印没导出的名单。
 
 ## 参考资料
 
