@@ -1,0 +1,39 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------+-----------------------+
+| version | authentication_policy |
++---------+-----------------------+
+| 8.4.13  | *,,                   |
++---------+-----------------------+
++-------------+-----------+-----------------------+
+| user        | host      | plugin                |
++-------------+-----------+-----------------------+
+| chapter40   | 127.0.0.1 | caching_sha2_password |
+| chapter40   | localhost | caching_sha2_password |
+| temporary40 | localhost | caching_sha2_password |
++-------------+-----------+-----------------------+
+
+[127.0.0.1 使用 Tcp#40Pass]
++---------------------+---------------------+
+| login_identity      | matched_account     |
++---------------------+---------------------+
+| chapter40@localhost | chapter40@127.0.0.1 |
++---------------------+---------------------+
+
+[127.0.0.1 错用 Local#40Pass]
+ERROR 1045 (28000): Access denied for user 'chapter40'@'localhost' (using password: YES)
+
+[已删除 temporary40 后连接]
+ERROR 1045 (28000): Access denied for user 'temporary40'@'localhost' (using password: YES)
+
+[root 修改密码、重连、恢复]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++----------------+
+| reset_login    |
++----------------+
+| root@127.0.0.1 |
++----------------+
++----------------+
+| restored_login |
++----------------+
+| root@127.0.0.1 |
++----------------+

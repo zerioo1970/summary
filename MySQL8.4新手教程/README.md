@@ -230,10 +230,10 @@
 
 ### 第十一部分 用户和权限
 
-40. 用户和认证
+40. **[用户和认证](docs/第40章-用户和认证.md)** ✅
     - MySQL 的用户是“用户名 + 来源主机”：`'app'@'localhost'` 和 `'app'@'%'` 是两个用户
     - `CREATE USER`、`ALTER USER` 改密码、`DROP USER`；默认认证插件 `caching_sha2_password`；忘记 root 密码怎样重置
-41. 权限和角色
+41. **权限和角色**
     - 权限分全局、库、表、列四级；`GRANT`、`REVOKE`、`SHOW GRANTS`
     - 给程序建只读账号和读写账号（最小权限）；`CREATE ROLE` 把一组权限打包给多个用户
 42. 远程连接
