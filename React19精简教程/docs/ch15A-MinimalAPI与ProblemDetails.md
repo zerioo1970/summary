@@ -6,12 +6,14 @@
 
 本章只讲一个技术点：**Minimal API 接口与 ProblemDetails 错误格式**。前端代码本章不改。
 
+先说清一个范围：本章的后端和模拟接口一样，**不检查是谁在调用**。`/api/login` 只返回用户信息，不发任何凭证；删除接口谁都能调。第 14B 章说的「后端要检查权限」，要用 ASP.NET Core 的身份认证和授权（例如 Cookie 或 JWT，再给接口加 `RequireAuthorization`）来做，超出本教程范围。
+
 ## 开始之前
 
 - 前面你已经会了：开发代理和 `.env`（第 11D、11E 章）、`api.ts` 写请求（第 12A–12C 章）、`ApiError` 和字段错误（第 13C 章）、登录与 Context（第 14A–14C 章）。
 - 起点代码：前端仓库 `code/ch14C/price-list`（不含练习答案），本章不改它。
 - 需要 .NET 10 SDK。安装 Visual Studio 2026 时勾选「ASP.NET 和 Web 开发」工作负载会一起装上；也可以单独从 `https://dotnet.microsoft.com/download` 下载 .NET 10 SDK。在 PowerShell 里执行 `dotnet --version`，显示 `10.0.xxx` 就可以了（实测 10.0.403）。⚠️ Windows 安装过程未实机验证。
-- 预计耗时：35 分钟。
+- 预计耗时：45 分钟。
 
 本章的目录结构：前端和后端两个项目放在同一个上级文件夹里，**并排**。
 
@@ -51,7 +53,6 @@ graph TB
 3. 项目名称填 `PriceApi`，位置选 `D:\react-study`，勾选「将解决方案和项目放在同一目录中」，点「下一步」。
 4. 框架选「.NET 10.0」，「配置 HTTPS」**不勾选**（本章用 http），点「创建」。
 
-📷 截图占位 ch15-01：新建项目对话框
 
 **或者用命令行：**
 
@@ -334,6 +335,32 @@ Microsoft.AspNetCore.Http.BadHttpRequestException: Failed to read parameter "Pro
 后面还跟着一大段异常堆栈。1.5 转不成 `int`，在**进入处理函数之前**就失败了，`Validate` 根本没有机会执行，前端也拿不到 `errors.stock`。所以 `ProductInput` 里的数字都声明成 `decimal?`：先把用户提交的值原样接住，再由 `Validate` 判断是否合法，给出中文提示。改回 `decimal?`。
 
 （这段异常堆栈只在开发环境 `Development` 下显示，正式环境只返回 400，不会把程序内部细节暴露给外人。⚠️ 正式环境的行为未单独实测。）
+
+### 15A.2 ProblemDetails 的每个字段是什么意思
+
+15A.1 实测的 404 响应是：
+
+```json
+{"type":"...","title":"Not Found","status":404,"detail":"产品 99 不存在"}
+```
+
+**白话定义**：ProblemDetails 是一份公开的标准（RFC 9457）规定的「出错时返回什么 JSON」。它规定了几个固定的字段名，每个字段各管一件事：
+
+| 字段 | 意思 | 谁来填 | 前端怎么用 |
+| --- | --- | --- | --- |
+| `type` | 一个网址，指向「这一类错误」的说明文档 | 不传时 ASP.NET Core 按状态码自动填一个标准说明的地址 | 一般不用 |
+| `title` | 错误的**类别**，一句很短的话 | 不传时按状态码自动填：404 是 `Not Found`，409 是 `Conflict` | 没有 `detail` 时退而求其次显示它 |
+| `status` | HTTP 状态码，和响应本身的状态码相同 | 自动填 | 一般直接看 `response.status` |
+| `detail` | **这一次**出错的具体原因，写给人看的 | 后端代码填，如 `Results.Problem(detail: "产品 99 不存在", ...)` | **显示给用户的就是它** |
+| `errors` | 只在校验失败时有：每个字段对应一组错误文字 | `Results.ValidationProblem(errors, ...)` | 显示到对应的输入框下面（第 13C、15B 章） |
+
+`title` 和 `detail` 最容易混：`title` 是「哪一类问题」（找不到、冲突、未授权），同一类错误的 `title` 都一样；`detail` 是「这一次具体怎么了」（哪个产品找不到、为什么不能删），每次都可能不同。所以前端的规则是：优先显示 `detail`，没有才显示 `title`。第 15B 章的 `api.ts` 就是这样写的。
+
+**为什么要用一个标准格式，原来的 `{ message }` 不够吗**：`{ message }` 是模拟接口自己定的，换一个后端就可能叫 `msg`、`error`、`errorMessage`。ProblemDetails 是公开标准，ASP.NET Core 出错时（比如第 15A.1 的参数绑定失败）自己生成的也是这个格式，Spring Boot 等其他后端框架也支持它。前端按标准写一套解析，换后端基本不用改。
+
+**业务场景**：删除一个还有库存的产品，后端返回 409，`title` 是 `Conflict`，`detail` 是「凸阵探头 C5-2 还有库存 6，不能删除」。页面上显示的是 `detail` 那一句，用户才知道下一步该怎么办。
+
+**反例（什么时候不该用）**：不要把程序内部的错误信息（异常堆栈、数据库报错原文）放进 `detail` 返回给前端。那是给开发者看的，可能暴露表名、服务器路径。`detail` 只写用户看得懂、也应该知道的原因，内部细节记在后端日志里。
 
 ## ⚠️ 踩坑警告
 

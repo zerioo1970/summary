@@ -23,7 +23,7 @@
 第 1A–10C 章的数据来自项目里的 `public/products.json`（第 7C 章起从网络加载）；第 11B–14C 章换成项目自带的本地模拟接口（`mock-server/server.ts`，只用 Node.js 自带功能），不需要安装后端或数据库；第 15A–15C 章用 .NET 10 Minimal API 写真正的后端（数据放内存，仍不需要数据库）；第 16A–16C 章回到本地模拟接口。
 
 **最短路径**：第 0–7D 章（26 个小章）≈ 12 小时 10 分（会写网页的可跳过第 0 章），做出能加载数据、删除、入库、录入新产品的单页清单。
-**完整路径**：55 个小章 ≈ 27 小时 50 分，按每天 2 小时约 13 天。小章短，被打断后容易接上。第 11A–14C 章学完，能做出连接接口、能增删改查、带登录的页面；第 15A–15C 章换成 ASP.NET Core Minimal API 后端，前后端合成一个网站；第 16A–16C 章是综合实战，做一个「查询条件 + 结果表格 + 录入表单」的工作记录页。
+**完整路径**：55 个小章 ≈ 28 小时，按每天 2 小时约 13 天。小章短，被打断后容易接上。第 11A–14C 章学完，能做出连接接口、能增删改查、带登录的页面；第 15A–15C 章换成 ASP.NET Core Minimal API 后端，前后端合成一个网站；第 16A–16C 章是综合实战，做一个「查询条件 + 结果表格 + 录入表单」的工作记录页。
 
 ---
 
@@ -326,13 +326,13 @@ JSX 是一个对象；哪些东西能放进 `{}` 显示；children 还能声明�
 不加 console.log 也能看清组件此刻的状态。
 新概念：React DevTools
 
-### 第六部分 真实后端（3 个小章，约 1 小时 25 分）
+### 第六部分 真实后端（3 个小章，约 1 小时 35 分）
 
 第 15 章拆成 3 个小章，每个小章只讲一个技术点：
 
-**[第 15A 章 Minimal API 接口与 ProblemDetails 错误格式](docs/ch15A-MinimalAPI与ProblemDetails.md)**（35 分钟）
+**[第 15A 章 Minimal API 接口与 ProblemDetails 错误格式](docs/ch15A-MinimalAPI与ProblemDetails.md)**（45 分钟）
 用 .NET 10 Minimal API 写出和模拟接口相同的 6 个接口。
-新概念：Minimal API 接口与 ProblemDetails
+新概念：Minimal API 接口与 ProblemDetails · ProblemDetails 各字段
 
 **[第 15B 章 前端对接：代理目标和错误格式](docs/ch15B-前端对接新后端.md)**（25 分钟）
 前端只改代理端口和 `api.ts` 就接上新后端。
