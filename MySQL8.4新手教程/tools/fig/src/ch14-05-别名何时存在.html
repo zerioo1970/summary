@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">列别名在 SELECT 阶段才产生：WHERE 看不到，ORDER BY 看得到</div>
+<div class="row2"><div class="box c-kern"><h3>WHERE：在 SELECT 之前</h3><div class="mono" style="font-size:12px">SELECT price*stock AS inventory_amount<br>FROM product<br>WHERE inventory_amount &gt; 100000;</div><p class="no">ERROR 1054 Unknown column</p><p>此时别名还没产生</p></div><div class="box c-tool"><h3>ORDER BY：在 SELECT 之后</h3><div class="mono" style="font-size:12px">SELECT price*stock AS inventory_amount<br>FROM product<br>WHERE price*stock &gt; 100000<br>ORDER BY inventory_amount DESC;</div><p class="yes">成功</p><p>别名已经产生</p></div></div>
+<div class="note">同一个 SELECT 列表里的后一项也不能引用前一项的别名，因为它们在同一个阶段计算。需要时重复表达式，或以后用子查询/CTE（第 23、24 章）。</div></div></body></html>

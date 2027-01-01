@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">SELECT 决定结果有哪几列、按什么顺序显示</div>
+<div class="term" style="font-size:15px">SELECT <span class="y">name, code, stock, price</span>
+FROM product
+LIMIT 3;</div>
+<div class="arrow"><b>↓</b>结果列严格按 SELECT 后的顺序</div>
+<table class="t"><tr><th>name</th><th>code</th><th>stock</th><th>price</th></tr><tr><td>便携彩超主机 P50</td><td>HOST-P50</td><td>5</td><td>168000.00</td></tr><tr><td>台式彩超主机 T80</td><td>HOST-T80</td><td>2</td><td>398000.00</td></tr></table>
+<div class="note">表里列的物理顺序是 id、code、name、category_id……，查询结果不必跟它一样。SELECT 里没写的列不会传给客户端。</div></div></body></html>

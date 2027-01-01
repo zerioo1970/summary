@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">用了 DISTINCT，ORDER BY 的表达式必须出现在 SELECT 结果里</div>
+<div class="term" style="font-size:13px">SELECT DISTINCT category_id
+FROM product
+ORDER BY <span class="no">price</span>;</div>
+<div class="result" style="background:#fdecea;border-color:#c0392b">ERROR 3065：price 不在 SELECT list，与 DISTINCT 不兼容</div>
+<div class="term" style="font-size:13px;margin-top:10px">SELECT DISTINCT category_id
+FROM product
+ORDER BY <span class="g">category_id</span>;</div>
+<div class="note">去重后每个 category_id 只剩一行，但同一分类原来有多个不同 price，MySQL 不知道该用哪个 price 排序。要按某个值排序，就把这个值纳入结果，或先汇总（第 19、20 章）。</div></div></body></html>

@@ -1,0 +1,12 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT id, name, price * stock AS inventory_amount, inventory_amount * 1.13 AS tax_amount FROM product LIMIT 1;
+SELECT DISTINCT category_id FROM product ORDER BY price;
+SELECT id, name, price * stock AS inventory_amount
+FROM product
+WHERE price * stock >= 200000
+ORDER BY inventory_amount DESC
+LIMIT 3;
+SELECT DISTINCT status FROM orders ORDER BY status;
+SELECT DISTINCT status AS order_status FROM orders ORDER BY order_status DESC;
+exit
