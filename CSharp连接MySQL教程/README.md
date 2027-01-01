@@ -64,7 +64,7 @@
 | 一 原理和准备 | 1–5 | ✅ |
 | 二 驱动的安装和使用 | 6–10 | ✅ |
 | 三 建立连接 | 11–14 | ✅ |
-| 四 执行 SQL | 15–23 | ✍ 8/9 |
+| 四 执行 SQL | 15–23 | ✅ |
 | 五 存储过程 | 24–26 | 📝 |
 | 六 数据类型、中文和日期 | 27–29 | 📝 |
 | 七 WebForm 实战和发布 | 30–35 | 📝 |
@@ -108,7 +108,7 @@
 20. **[分页查询](docs/%E7%AC%AC20%E7%AB%A0-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2.md)**：`LIMIT` / `OFFSET`，同时查总条数，和 SQL Server `OFFSET ... FETCH` 的对照
 21. **[增删改：ExecuteNonQuery](docs/%E7%AC%AC21%E7%AB%A0-%E5%A2%9E%E5%88%A0%E6%94%B9%EF%BC%9AExecuteNonQuery.md)**：影响行数，`LastInsertedId` 取自增 ID，批量插入
 22. **[事务](docs/%E7%AC%AC22%E7%AB%A0-%E4%BA%8B%E5%8A%A1.md)**：`MySqlTransaction`，出错回滚，哪些表引擎不支持事务
-23. **程序查不出数据怎么办：看实际执行的 SQL**：断点看参数值，MySQL 的 general_log，慢查询日志，`EXPLAIN` 入门
+23. **[程序查不出数据怎么办：看实际执行的 SQL](docs/%E7%AC%AC23%E7%AB%A0-%E7%A8%8B%E5%BA%8F%E6%9F%A5%E4%B8%8D%E5%87%BA%E6%95%B0%E6%8D%AE%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9A%E7%9C%8B%E5%AE%9E%E9%99%85%E6%89%A7%E8%A1%8C%E7%9A%84SQL.md)**：断点看参数值，MySQL 的 general_log，慢查询日志，`EXPLAIN` 入门
 
 ### 第五部分 存储过程
 
