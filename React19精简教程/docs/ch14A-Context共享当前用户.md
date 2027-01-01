@@ -13,13 +13,13 @@
 - 上一章你已经会了：编辑页、`useNavigate`、把后端的字段错误显示到输入框。
 - 起点代码：仓库 `code/ch13C/price-list`（不含练习答案）。两个终端分别运行开发服务器和 `npm run mock`。
 - 模拟接口里有两个用户：`admin` / `123456`（系统管理员，角色 admin）、`zhangsan` / `123456`（张三，角色 sales）。
-- 预计耗时：35 分钟。
+- 预计耗时：50 分钟。
 
 ## 正文
 
 ### 14A.1 Context 是什么
 
-**白话定义**：Context（上下文）是 React 提供的一种「广播」方式：在组件树的某一层放一个提供者（provider），给它一个值；它里面**任何一层**的组件都可以用 `useContext` 直接取到这个值，中间的组件不用传 props。值变了，所有用到它的组件都会重新渲染。
+**白话定义**：Context（上下文）是 React 提供的一种「广播」方式：在组件树的某一层放一个提供者（provider），给它一个值；它里面**任何一层**的组件都可以用 `useContext` 直接取到这个值，中间的组件不用传 props。值变了，所有用到它的组件都会重新渲染（到底是哪些，14A.2 节实测）。
 
 **业务场景**：「当前登录用户」几乎每个页面都要用：页头显示名字、列表页决定能不能录入、表格决定显不显示删除按钮、编辑页决定让不让进。把它放进 Context，哪个组件需要就自己取。
 
@@ -429,10 +429,59 @@ error TS2322: Type 'AuthValue | null' is not assignable to type 'AuthValue'.
 
 每次实验后改回。
 
+### 14A.2 Context 的值变了，谁会重新渲染
+
+**白话定义**：Context 自己**不存数据**。「当前用户」仍然是 `AuthProvider` 里的一个普通 state（`useState<User | null>`），Context 只是把这个 state 送到下面各层的**通道**。所以值变的过程是：`setUser(...)` 改了 `AuthProvider` 的 state → `AuthProvider` 重新渲染，给 `<AuthContext value={...}>` 一个新值 → React 找到所有调用了 `useContext(AuthContext)`（本章是 `useAuth()`）的组件，让它们重新渲染 → 这些组件的子组件按第 4C.4 节的规则跟着渲染。
+
+**没调用 `useAuth()` 的组件不会因为 Context 变了而渲染**，哪怕它在 `AuthProvider` 里面，比如 `App`、`PageFooter`。原因在 `main.tsx`：`<App />` 是在 `main.tsx` 里写的，作为 `children` 传给 `AuthProvider`。`AuthProvider` 重新渲染时，返回的还是当初传进来的那个 `children`，React 发现它没变，就不会重新调用 `App`。第 4C.4 节说「父组件渲染，子组件跟着渲染」，指的是父组件在自己的 JSX 里**新写出来**的子组件；从外面当 `children` 传进来的那部分，父组件只是原样放着。
+
+**业务场景**：点「退出」，页头要变成「登录」链接，表格要藏起删除按钮，页脚、标题这些和登录无关的部分不用动。用了 Context 以后正好是这样：只有读了当前用户的组件才重新渲染。
+
+**反例（什么时候不该用）**：不要把经常变的数据（比如搜索框里正在输入的文字）放进一个很多组件都在读的 Context。每输入一个字，所有读这个 Context 的组件都要重新渲染。经常变、又只有少数组件用的数据，仍然用 state 加 props。
+
+#### 🖼 图解
+
+```mermaid
+graph TB
+    A["点退出<br/>AuthProvider 里 setUser(null)"] --> B["AuthProvider 重新渲染<br/>Context 的值变成 user: null"]
+    B --> C["调用了 useAuth 的组件重新渲染<br/>PageHeader、ListPage、ProductTable"]
+    B --> D["没调用 useAuth 的不动<br/>App、PageFooter"]
+    C --> E["ListPage 的子组件跟着渲染<br/>FilterBar、ProductForm"]
+```
+
+#### 💻 最小可运行代码
+
+在下面四个组件函数的第一行各加一行 `console.log`，例如 `App` 里加 `console.log('App 渲染')`：
+
+| 文件 | 加的一行 |
+| --- | --- |
+| `src/App.tsx` | `console.log('App 渲染')` |
+| `src/components/PageHeader.tsx` | `console.log('PageHeader 渲染')` |
+| `src/pages/ListPage.tsx` | `console.log('ListPage 渲染')` |
+| `src/components/PageFooter.tsx` | `console.log('PageFooter 渲染')` |
+
+用 `admin` / `123456` 登录，回到列表页。清空控制台，点页头的「退出」。
+
+#### 🔍 拆解运行结果
+
+实测控制台只打印了 `PageHeader 渲染` 和 `ListPage 渲染`（各两遍，StrictMode），没有 `App 渲染`，也没有 `PageFooter 渲染`。
+
+| 组件 | 调用了 `useAuth()` 吗 | 点「退出」后渲染了吗 | 原因 |
+| --- | --- | --- | --- |
+| `PageHeader` | 是 | 是 | 它读了 Context，值变了 |
+| `ListPage` | 是 | 是 | 同上 |
+| `App` | 否 | 否 | 它是 `main.tsx` 传给 `AuthProvider` 的 `children`，没有被重新创建 |
+| `PageFooter` | 否 | 否 | 它的父组件 `App` 没渲染 |
+
+实测还给 `ListPage` 里面的 `FilterBar`、`ProductTable`、`ProductForm` 加过同样的打印，它们都渲染了：`ProductTable` 自己读了 Context，`FilterBar`、`ProductForm` 是因为父组件 `ListPage` 渲染了。
+
+看完删掉这四行。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
+| 以为 Context 一变，`AuthProvider` 里面所有组件都会重新渲染 | 只有调用了 `useAuth()` 的组件（和它们的子组件）渲染；从外面传进来的 `children` 不会被重新创建 | 记住 14A.2 节的实测；经常变的数据不要放进很多组件都读的 Context |
 | 页面空白，控制台 `useAuth 必须在 AuthProvider 里面使用` | 用了 `useAuth()` 的组件不在 `AuthProvider` 里面 | 在 `main.tsx` 里用 `<AuthProvider>` 包住 `<App />` |
 | `npm run lint` 警告 `only-export-components` | 一个 `.tsx` 文件里同时导出了组件和非组件（Context、Hook） | 拆成两个文件：Context 和 Hook 放 `.ts`，组件放 `.tsx` |
 | 刷新页面后要重新登录 | 当前用户只存在内存里的 state | 登录后存进 `localStorage`，启动时读出来（练习 1）；真实系统通常由后端用 Cookie 会话或令牌保持登录 |
