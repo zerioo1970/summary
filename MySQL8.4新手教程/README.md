@@ -248,10 +248,10 @@
 44. **[恢复和迁移](docs/第44章-恢复和迁移.md)** ✅
     - `mysql < 备份.sql` 和 `SOURCE`；只恢复一个库、只恢复一张表
     - 从一台服务器迁移到另一台；恢复后怎样核对数据
-45. **binlog 和按时间点恢复**
+45. **[binlog 和按时间点恢复](docs/第45章-binlog和时间点恢复.md)** ✅
     - binlog 是什么（8.4 默认开启）、`SHOW BINARY LOGS`、`mysqlbinlog` 查看内容
     - 演示：误删了一张表 → 用昨天的备份 + binlog 恢复到误删前一刻；binlog 保留天数 `binlog_expire_logs_seconds`
-46. 定时自动备份
+46. **定时自动备份**
     - 用 `mysql_config_editor` 保存登录信息，脚本里不写明文密码
     - Windows：.bat 脚本 + 任务计划程序；Ubuntu：shell 脚本 + cron；只保留最近 7 天、备份失败怎样发现
 47. 日常维护和检查

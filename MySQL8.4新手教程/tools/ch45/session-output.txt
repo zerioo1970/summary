@@ -1,0 +1,72 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+[binlog 设置]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------+---------+---------------+----------------+
+| version | log_bin | binlog_format | expire_seconds |
++---------+---------+---------------+----------------+
+| 8.4.13  |       1 | ROW           |        2592000 |
++---------+---------+---------------+----------------+
+最近四个 binlog：
+mysql: [Warning] Using a password on the command line interface can be insecure.
+binlog.000099	10379	No
+binlog.000100	1203	No
+binlog.000101	1869	No
+binlog.000102	1159	No
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+
+[备份记录的起点]
+-- CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE='binlog.000103', SOURCE_LOG_POS=158;
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+误删前停止点: binlog.000103:798
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+[事故后现场]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++----+-----------------+--------+
+| id | name            | price  |
++----+-----------------+--------+
+|  4 | 误删后数据      | 999.00 |
++----+-----------------+--------+
+
+[binlog 中真实误删事件]
+96-# at 1017
+97-#270101 21:33:23 server id 1  end_log_pos 1112 CRC32 0x2c2dc252 	Delete_rows: table id 114 flags: STMT_END_F
+98:### DELETE FROM `ch45_live`.`product`
+99-### WHERE
+100-###   @1=1 /* INT meta=0 nullable=0 is_null=0 */
+101-###   @2='监护仪' /* VARSTRING(120) meta=120 nullable=1 is_null=0 */
+102-###   @3=1100.00 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+103:### DELETE FROM `ch45_live`.`product`
+104-### WHERE
+105-###   @1=2 /* INT meta=0 nullable=0 is_null=0 */
+106-###   @2='血氧仪' /* VARSTRING(120) meta=120 nullable=1 is_null=0 */
+107-###   @3=300.00 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+108:### DELETE FROM `ch45_live`.`product`
+109-### WHERE
+110-###   @1=3 /* INT meta=0 nullable=0 is_null=0 */
+111-###   @2='体温计' /* VARSTRING(120) meta=120 nullable=1 is_null=0 */
+112-###   @3=500.00 /* DECIMAL(10,2) meta=2562 nullable=1 is_null=0 */
+113-# at 1112
+
+[恢复全量备份并重放到误删前]
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
++----+-----------+---------+
+| id | name      | price   |
++----+-----------+---------+
+|  1 | 监护仪    | 1100.00 |
+|  2 | 血氧仪    |  300.00 |
+|  3 | 体温计    |  500.00 |
++----+-----------+---------+
++---------------------+-----------+
+| rows_after_recovery | price_sum |
++---------------------+-----------+
+|                   3 |   1900.00 |
++---------------------+-----------+
+
+[使用的恢复范围]
+binlog.000103:158 -> binlog.000103:798（不含 stop-position 处及之后事件）
+mysql: [Warning] Using a password on the command line interface can be insecure.
