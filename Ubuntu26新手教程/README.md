@@ -50,8 +50,8 @@
 | 三 Shell 基础 | 7–16 | ✅ |
 | 四 Shell 进阶 | 17–24 | ✅ |
 | 五 Shell 脚本 | 25–30 | ✅ |
-| 六 用户和权限 | 31–33 | 第 31–32 章 ✅，**第 33 章**起待写 |
-| 七 软件管理 | 34–36 | 📝 |
+| 六 用户和权限 | 31–33 | ✅ |
+| 七 软件管理 | 34–36 | **第 34 章**起待写 |
 | 八 进程管理和服务 | 37–47 | 📝 |
 | 九 磁盘管理 | 48–61 | 📝 |
 | 十 网络 | 62–76 | 📝 |
@@ -111,7 +111,7 @@
 
 31. [用户和组：root、/etc/passwd、adduser 和 usermod](docs/第31章-用户和组.md)：UID 和三类用户、`id`、`/etc/passwd` 七列、主组和附加组、`/etc/shadow`、`adduser`、`passwd`、`usermod -aG`（漏了 a 的后果）、`gpasswd -d`、`deluser`/`userdel -r`
 32. [文件权限：rwx、chmod、chown 和 umask](docs/第32章-文件权限.md)：10 个字符的含义、检查顺序、rwx 对文件和对目录、`chmod` 字母和数字写法、`-R` 用大写 X、`sudo chown`、umask、lisi 实测、粘滞位 t 和 setuid 位 s、不要用 777
-33. sudo 的原理：sudo-rs、sudoers、sudo 组
+33. [sudo 的原理：sudo-rs、sudoers 和 sudo 组](docs/第33章-sudo的原理.md)：sudo 的工作过程、为什么输自己的密码、15 分钟和 `sudo -k`、`sudo !!`、`/etc/sudoers` 每一行、sudo-rs 0.2.13 和传统 sudo、visudo 和 `/etc/sudoers.d/`、`sudo echo >` 为什么不行、`sudo tee`
 
 ### 第七部分 软件管理
 

@@ -1,0 +1,9 @@
+graph TB
+    A["zhang 输入 sudo apt update"] --> B["sudo 程序启动<br/>它有 setuid 位，以 root 身份运行"]
+    B --> C{"查 /etc/sudoers：<br/>zhang 可以这样做吗？"}
+    C -- "不可以" --> D["拒绝，并记入日志"]
+    C -- "可以" --> E{"这个窗口 15 分钟内<br/>输过密码吗？"}
+    E -- "没有" --> F["要你输入 zhang 自己的密码<br/>每个字符显示一个 *"]
+    F --> G["以 root 身份运行 apt update"]
+    E -- "输过" --> G
+    G --> H["记入日志：谁、什么时候、运行了什么"]

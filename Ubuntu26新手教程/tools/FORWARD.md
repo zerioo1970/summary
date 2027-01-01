@@ -28,12 +28,12 @@
 | 第 4 章 常见问题 6 | `wsl --shutdown` | 第 5 章 |
 | 第 4 章 4.3 | 首次设置：`Create a default Unix user account`、密码、Ubuntu Insights 提问（脚本在 /usr/lib/wsl/wsl-setup、ubuntu-insights.sh） | 第 5 章 5.1 |
 | 第 3 章 3.3 | `snap` 目录 | 第 36 章 |
-| 第 5 章 5.1、5.4 | sudo 的用法和密码 | 第 33 章 |
+| √ 第 5 章 5.1、5.4 | sudo 的用法和密码 | 第 33 章 |
 | √ 第 5 章 常见问题 4 | `sed -i 's/\r$//'` 去掉 CRLF | 第 22 章 |
 | 第 5 章 5.1 | `adm` 组能看系统日志 | 第 47 章 |
 | 第 5 章 常见问题 6 | `wsl --export`/`--import` 还原 | 第 6 章 |
 | 第 4、5 章 | 首次打开后 `sudo apt update && sudo apt upgrade`（Windows 不会自动更新 Ubuntu） | 第 35 章 |
-| 第 5、6 章 | sudo-rs 输入密码时显示 `*`（pwfeedback 默认 true），提示 `[sudo: authenticate] Password:` | 第 33 章实测核对 |
+| √ 第 5、6 章 | sudo-rs 输入密码时显示 `*`（pwfeedback 默认 true），提示 `[sudo: authenticate] Password:` | 第 33 章实测核对 |
 | 第 6 章 6.2 | nano：Ctrl+O 保存、Ctrl+X 退出、Ctrl+K 删行、Alt+G 跳行 | 第 14 章 |
 | 第 6 章 6.2 | `/etc/hosts`、`/etc/resolv.conf` 由 WSL 生成 | 第 65 章 |
 | √ 第 6 章 练习 1 | PATH 里的 Windows 路径（appendWindowsPath） | 第 19 章 |
@@ -47,7 +47,7 @@
 | √ 第 8 章 8.2 | `grep -i`、`-B1` | 第 23 章 |
 | √ 第 8 章 8.5 | 别名 ll、ls --color=auto 在 .bashrc 定义 | 第 20 章 |
 | 第 8 章 8.5 | `cd -` 回到上一个目录 | 第 11 章 |
-| 第 9 章 | `sudo !!` | 第 33 章 |
+| √ 第 9 章 | `sudo !!` | 第 33 章 |
 | √ 第 10 章 10.2 | ~/bin、/usr/local/bin 在 PATH 里 | 第 19 章 |
 | 第 10 章 10.5 | /tmp 是否 tmpfs：`findmnt /tmp` | 第 49 章 |
 | √ 第 10 章 10.5 | 粘滞位 t | 第 32 章 |

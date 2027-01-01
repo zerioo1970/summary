@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">26.04 的 sudo 是 sudo-rs：用 Rust 重写的版本（实测版本号）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:24%"></th><th style="width:38%">sudo-rs（26.04 默认）</th><th>传统 sudo</th></tr>
+ <tr><td>软件包和版本</td><td class="mono">sudo-rs 0.2.13</td><td class="mono">sudo 1.9.17p2（也装着）</td></tr>
+ <tr><td>程序位置</td><td class="mono">/usr/lib/cargo/bin/sudo</td><td class="mono">/usr/bin/sudo.ws</td></tr>
+ <tr><td>输入密码时</td><td>每个字符显示一个 *（pwfeedback 默认打开，按 Tab 可以关掉显示）</td><td>什么都不显示</td></tr>
+ <tr><td>配置文件</td><td colspan="2">相同：/etc/sudoers 和 /etc/sudoers.d/，写法基本兼容</td></tr>
+ <tr><td>记住密码</td><td colspan="2">15 分钟（timestamp_timeout），sudo-rs 每个终端窗口分开记</td></tr>
+</table>
+<div class="note">/usr/bin/sudo 指向哪一个由 update-alternatives 管理：实测 sudo - auto mode，currently points to /usr/lib/cargo/bin/sudo。一般不需要换；遇到 sudo-rs 不支持的老写法时，可以 sudo update-alternatives --config sudo 换回传统版本（⚠ 未实机验证）。</div>
+</div></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">sudo 的常用写法</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:32%">写法</th><th>作用</th></tr>
+ <tr><td class="mono">sudo 命令</td><td>以 root 身份运行这一条命令，<b>最常用</b></td></tr>
+ <tr><td class="mono">sudo !!</td><td>上一条命令忘了加 sudo：bash 把 !! 换成上一条命令（实测显示 sudo cat /etc/shadow）</td></tr>
+ <tr><td class="mono">sudo -u lisi 命令</td><td>以 lisi 的身份运行（不是 root）</td></tr>
+ <tr><td class="mono">sudo -i</td><td>打开一个 root 的登录 Shell，提示符变成 #；exit 退回来</td></tr>
+ <tr><td class="mono">sudoedit 文件</td><td>用你自己的编辑器、以你自己的身份编辑一份副本，保存时再以 root 身份写回去，比 sudo nano 更安全</td></tr>
+ <tr><td class="mono">sudo -l</td><td>列出你被允许用 sudo 做什么</td></tr>
+ <tr><td class="mono">sudo -k</td><td>马上忘掉刚才输过的密码，下次 sudo 重新问</td></tr>
+ <tr><td class="mono">cmd | sudo tee 文件</td><td>把输出写进只有 root 能写的文件（第 16 章）</td></tr>
+</table>
+<div class="note">能只用 sudo 命令解决的，就不要 sudo -i 长时间以 root 身份工作：root 下敲错一个字母，没有任何权限能拦住你。</div>
+</div></body></html>
