@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">替换命令 s 的写法：s/找什么/换成什么/标志</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:22px;margin:10px 0 4px" class="mono">
+ <span style="background:#e3f2fd;padding:6px 10px">s</span><span style="padding:6px 2px">/</span>
+ <span style="background:#fff3e0;padding:6px 10px">aaa</span><span style="padding:6px 2px">/</span>
+ <span style="background:#e8f5e9;padding:6px 10px">xxx</span><span style="padding:6px 2px">/</span>
+ <span style="background:#fce4ec;padding:6px 10px">g</span>
+</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:13px;color:#555;margin-bottom:12px">
+ <span style="width:120px;text-align:center">替换命令</span><span style="width:120px;text-align:center">找什么</span><span style="width:120px;text-align:center">换成什么</span><span style="width:120px;text-align:center">标志：g 全部换</span>
+</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:42%">命令</th><th>输入 aaa bbb aaa 或 app.conf 时的结果（实测）</th></tr>
+ <tr><td class="mono">s/aaa/xxx/</td><td class="mono">xxx bbb aaa　（每行只换第一个）</td></tr>
+ <tr><td class="mono">s/aaa/xxx/g</td><td class="mono">xxx bbb xxx　（这一行全部换）</td></tr>
+ <tr><td class="mono">s/^port=.*/port=80/</td><td>整行换掉：<span class="mono">^</span> 行首，<span class="mono">.*</span> 后面任意内容</td></tr>
+ <tr><td class="mono">s|/var/www/html|/srv/site|</td><td>内容里有 / 时，换一个分隔符，结果 <span class="mono">root=/srv/site</span></td></tr>
+ <tr><td class="mono">s/debug/[&amp;]/</td><td><span class="mono">&amp;</span> 代表找到的内容，结果 <span class="mono">log_level=[debug]</span></td></tr>
+ <tr><td class="mono">s/Port/PORT/I</td><td>I 标志：不分大小写，<span class="mono">port</span> 也被换成 <span class="mono">PORT</span></td></tr>
+</table>
+<div class="note">整个命令用单引号括起来；要用 bash 变量时改用双引号："s/port=.*/port=$new/"。</div>
+</div></body></html>

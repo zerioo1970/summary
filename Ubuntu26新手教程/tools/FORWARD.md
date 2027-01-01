@@ -29,7 +29,7 @@
 | 第 4 章 4.3 | 首次设置：`Create a default Unix user account`、密码、Ubuntu Insights 提问（脚本在 /usr/lib/wsl/wsl-setup、ubuntu-insights.sh） | 第 5 章 5.1 |
 | 第 3 章 3.3 | `snap` 目录 | 第 36 章 |
 | 第 5 章 5.1、5.4 | sudo 的用法和密码 | 第 33 章 |
-| 第 5 章 常见问题 4 | `sed -i 's/\r$//'` 去掉 CRLF | 第 22 章 |
+| √ 第 5 章 常见问题 4 | `sed -i 's/\r$//'` 去掉 CRLF | 第 22 章 |
 | 第 5 章 5.1 | `adm` 组能看系统日志 | 第 47 章 |
 | 第 5 章 常见问题 6 | `wsl --export`/`--import` 还原 | 第 6 章 |
 | 第 4、5 章 | 首次打开后 `sudo apt update && sudo apt upgrade`（Windows 不会自动更新 Ubuntu） | 第 35 章 |
