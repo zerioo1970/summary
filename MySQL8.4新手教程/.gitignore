@@ -1,2 +1,6 @@
 # 实测命令的临时完整输出；正文只引用核对过的片段
 tools/ch*/*.out
+
+# .NET 编译与 NuGet 恢复产物
+code/ch*/bin/
+code/ch*/obj/
