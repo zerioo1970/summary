@@ -4,13 +4,13 @@
 
 每个产品要有自己的详情页，地址里带着产品编号：`/products/1` 是凸阵探头，`/products/2` 是线阵探头。产品有几十种，不可能每种写一条路由、一个页面。本章用一条带参数的路由和一个页面组件，显示任意一个产品；表格里的产品名可以点进去。
 
-本章只讲一个技术点：**URL 参数**。
+本章讲两个技术点：**URL 参数**，以及换参数时**组件不会重建**。
 
 ## 开始之前
 
 - 上一章你已经会了：用 `Link` 做导航，换页不重新加载。
 - 起点代码：仓库 `code/ch09B/price-list`（不含练习答案）。在 `D:\react-study\price-list` 执行 `npm run dev`。
-- 预计耗时：35 分钟。
+- 预计耗时：50 分钟。
 
 ## 正文
 
@@ -20,7 +20,7 @@
 
 **业务场景**：每个产品一个详情页，地址里带产品编号。不同产品共用一个 `ProductDetailPage` 组件，组件从地址里读出编号，去数据里找对应的产品。
 
-**反例（什么时候不该用）**：筛选条件、排序方式这类**可选**的、可能有多个的值，不要硬塞进路径（比如 `/products/探头/价格升序`）。这类值一般放在查询字符串里（`?category=探头&sort=price`），本教程不展开。路径参数适合「标识是哪一个」的必需值。
+**反例（什么时候不该用）**：筛选条件、排序方式这类**可选**的、可能有多个的值，不要硬塞进路径（比如 `/products/探头/价格升序`）。这类值一般放在查询字符串里（`?category=探头&sort=price`），第 16A 章讲。路径参数适合「标识是哪一个」的必需值。
 
 #### 🖼 图解
 
@@ -200,13 +200,98 @@ TypeScript 发现数字和字符串永远不会相等。改回去。
 
 **② 新录入的产品点进去找不到。** 在列表页录入一个新产品「微凸探头 C8-4」，再点它的名字。实测地址是 `/products/1793378287241`（第 6B 章用 `Date.now()` 生成的 id），页面显示「找不到编号为 1793378287241 的产品」。按「后退」回到列表，显示「共 5 种产品」，刚录入的产品也不见了。
 
-原因有两层：详情页自己调用 `useProducts()`，拿到的是从 `products.json` 新加载的一份，里面没有新产品；离开列表页时 `ListPage` 被移除，它的 state 跟着丢了，回来时又重新加载。练习 1 用第 8B 章的状态提升解决。
+原因有两层：详情页自己调用 `useProducts()`，拿到的是从 `products.json` 新加载的一份，里面没有新产品；离开列表页时 `ListPage` 被移除，它的 state 跟着丢了，回来时又重新加载。练习 1 用第 8B 章的状态提升解决。后面各章的正文不采用这个改法，仍由各页面自己加载：第 11B 章起数据存在接口里，每个页面加载到的都是服务器上最新的数据，这个问题就自然消失了。
+
+### 9C.3 换参数时，组件不会重建
+
+**白话定义**：从 `/products/1` 跳到 `/products/2`，两个地址匹配的是**同一条路由**，页面上同一个位置显示的还是同一个 `ProductDetailPage`、同一个 `ProductCard`。React 判断「是不是同一个组件」，看的是**位置和组件类型**，地址里的参数变了不算。所以这些组件不会被移除再重建，只会用新的 props 重新渲染，它们里面的 state 原样保留（第 4C.4、4D 节的规则）。
+
+**业务场景**：详情页上做「上一个 / 下一个」（本章练习 2），或者侧边栏列表点一下、右边换一个产品。这时卡片里的询价数量、编辑页里填了一半的输入框，都会被带到下一个产品上。
+
+**反例（什么时候不该用）**：从列表页点进详情页不会有这个问题：换页时 `ListPage` 被移除、`ProductDetailPage` 是新出现的（第 9B 章），state 本来就是新的。只有「同一个页面组件内换参数」才要处理。
+
+#### 🖼 图解
+
+```mermaid
+graph TB
+    A["/products/1<br/>ProductCard，quantity = 3"] --> B["点链接到 /products/2<br/>同一条路由、同一个位置"]
+    B --> C["不写 key：复用原来的 ProductCard<br/>quantity 还是 3"]
+    B --> D["写 key={product.id}<br/>key 从 1 变 2，当成新组件重建<br/>quantity 回到 0"]
+```
+
+#### 💻 最小可运行代码
+
+为了能在两个详情页之间直接跳，用下面的内容整个替换 `src/pages/ProductDetailPage.tsx`，临时加两个链接：
+
+```tsx
+// src/pages/ProductDetailPage.tsx（9C.3 版本：临时加两个链接，在详情页之间直接跳转，本节结束后改回）
+// 产品详情页：地址是 /products/3 这种形式，从地址里取出 3，再找到对应的产品
+import { Link, useParams } from 'react-router'
+import { useProducts } from '../hooks/useProducts.ts'
+import { ProductCard } from '../components/ProductCard.tsx'
+
+export function ProductDetailPage() {
+  // 路由表里写的是 :id，这里就按 id 取。地址里的值永远是字符串，也可能没有（undefined）
+  const { id } = useParams()
+  // 详情页自己加载一次数据（第 8C 章说过：这和列表页那份是两份独立的数据）
+  const { state } = useProducts()
+
+  if (state.status === 'loading') {
+    return <p>加载中…</p>
+  }
+  if (state.status === 'error') {
+    return <p className="error">加载失败：{state.message}</p>
+  }
+
+  // 地址里的 '3' 是字符串，产品的 id 是数字，先转换再比较
+  const product = state.products.find((p) => p.id === Number(id))
+
+  return (
+    <section>
+      <p>
+        <Link to="/">← 返回列表</Link>
+        {/* 临时实验：不经过列表，直接从一个详情页跳到另一个 */}
+        {' | '}
+        <Link to="/products/1">看凸阵探头</Link>
+        {' | '}
+        <Link to="/products/2">看线阵探头</Link>
+      </p>
+      {/* 第 3、4 章做的卡片在这里派上用场，自带询价数量 */}
+      {product ? <ProductCard product={product} /> : <p className="empty">找不到编号为 {id} 的产品</p>}
+    </section>
+  )
+}
+```
+
+#### 🔍 拆解运行结果
+
+打开 `http://localhost:5173/products/1`，在凸阵探头上点 3 次「+」，再点「看线阵探头」。实测：
+
+| 步骤 | 卡片显示 |
+| --- | --- |
+| 点 3 次「+」后 | 凸阵探头，询价数量 3，小计 38,400 元 |
+| 点「看线阵探头」后 | 线阵探头，**询价数量 3**，小计 46,800 元 |
+
+地址已经是 `/products/2`，名称、单价都换了，询价数量却是从上一个产品带过来的。名称、单价来自 props，跟着新产品变了；询价数量是 `QuantityPicker` 自己的 state，组件没有重建，state 就还在。
+
+**解决办法是给卡片加 `key`。** 把 `<ProductCard product={product} />` 改成：
+
+```tsx
+<ProductCard key={product.id} product={product} />
+```
+
+再做一次，实测点「看线阵探头」后询价数量是 0、小计 0 元。`key` 的作用和第 5A 章列表里的一样：React 用 key 认组件，key 变了（1 变成 2），就认为这是另一张卡片，把旧的移除、新建一个，里面的 state 从初始值开始。
+
+`key` 不只能写在 `map` 生成的列表里，任何组件上都可以写。想让一个组件「换了数据就从头开始」，就给它一个随数据变化的 key。
+
+实验做完，把 `ProductDetailPage.tsx` 换回 9C.2 的版本（仓库 `code/ch09C/price-list/src/pages/ProductDetailPage.tsx`）。
 
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
 | 详情页永远显示「找不到」 | `useParams()` 得到的是字符串，和数字 id 比较永远不相等（有类型检查时会报 `TS2367`） | `Number(id)` 后再比较 |
+| 从一个详情页直接跳到另一个，询价数量、填了一半的内容被带到新产品上 | 两个地址是同一条路由，组件在同一个位置，React 复用它，state 保留 | 给组件加随数据变化的 key：`<ProductCard key={product.id} ... />`（9C.3 节） |
 | 换页后，之前新增、删除的数据都恢复原样 | 数据放在页面组件里，换页时页面组件被移除，state 一起丢掉 | 把 `useProducts()` 提到不会被移除的 `App` 里，用 props 传给各页面（练习 1） |
 | 路由写成 `/products/id`（少了冒号），只有地址正好是 `/products/id` 时才匹配 | 没有 `:` 就是普通文字，不是参数 | 写成 `/products/:id` |
 | `useParams()` 取出来是 `undefined` | 取的名字和路由表里 `:` 后面的名字不一样，比如路由写 `:productId`，取的是 `id` | 两边名字保持一致 |
@@ -233,7 +318,7 @@ TypeScript 发现数字和字符串永远不会相等。改回去。
 - 打开凸阵探头 C5-2 的详情：显示「已经是第一个 | 下一个：线阵探头 L12-5」。
 - 点「下一个」，地址变成 `/products/2`，显示线阵探头。
 
-提示：数组的 `findIndex` 返回找到的下标，找不到返回 `-1`。
+提示：数组的 `findIndex` 返回找到的下标，找不到返回 `-1`。别忘了 9C.3 节的问题：点「下一个」时询价数量不能被带过去。
 
 卡住了看文末参考答案。
 
@@ -386,7 +471,7 @@ export function ListPage({ state, onAdd, onDelete, onRestock }: ListPageProps) {
 
 思路：用 `findIndex` 找到当前产品的下标，下标减 1、加 1 就是前后两个；到头时显示文字而不是链接。
 
-还有一个容易漏掉的地方：在凸阵探头上点 3 次「+」，再点「下一个」。实测如果 `ProductCard` 不写 `key`，线阵探头也显示「询价数量 3」「小计 46,800 元」。原因是 `/products/1` 和 `/products/2` 匹配同一条路由，页面上同一个位置还是同一个 `ProductCard`，React 会复用它，里面 `QuantityPicker` 的 state 也就留着（第 4D 章：只有组件被移除才清空）。给卡片加 `key={product.id}`，id 变了 React 就把它当成新组件重建，数量回到 0。这和第 5A 章列表的 `key` 是同一个机制。
+另外要按 9C.3 节给卡片加 `key={product.id}`，否则点「下一个」时询价数量会被带到下一个产品上。
 
 ```tsx
 // src/pages/ProductDetailPage.tsx
