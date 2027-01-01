@@ -1,0 +1,9 @@
+$ mysql -u root -p --table --force
+pw Root#2026
+SELECT VERSION() AS version, @@log_bin AS log_bin, @@log_bin_trust_function_creators AS trust_creators;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch39/examples.sql;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch39/exercises.sql;
+DELIMITER $$
+CREATE FUNCTION f_bad() RETURNS INT RETURN 1$$
+DELIMITER ;
+exit
