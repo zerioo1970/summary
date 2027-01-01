@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">LAST_INSERT_ID()：取当前连接最近自动生成的编号</div>
+<div class="layer c-cli"><div class="name">连接 A</div><div class="desc">INSERT 一行 → 自动 id=16 → LAST_INSERT_ID() 返回 16</div></div>
+<div class="layer c-app"><div class="name">连接 B</div><div class="desc">同事同时 INSERT 一行 → 自动 id=17；<b>不影响连接 A</b>的 LAST_INSERT_ID()</div></div>
+<table class="t" style="margin-top:10px"><tr><th>情况（实测）</th><th>LAST_INSERT_ID()</th></tr><tr><td>批量自动生成 id 5、6、7</td><td><b>5</b>（第一行的 id）</td></tr><tr><td>显式写 id=100</td><td>不改变，仍是上一次自动生成的值</td></tr><tr><td>给 AUTO_INCREMENT 列写 NULL 或 0</td><td>仍会自动生成，并更新这个值</td></tr></table>
+<div class="note">必须在同一个连接里紧接着查询。C# 驱动也提供 LastInsertedId（第 49 章），不要用 SELECT MAX(id)：别人可能刚插入了更大的 id。</div></div></body></html>

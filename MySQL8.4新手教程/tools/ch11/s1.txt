@@ -1,0 +1,32 @@
+$ mysql -u root -p
+pw Root#2026
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+USE shop;
+INSERT INTO category (name) VALUES ('配件');
+SELECT LAST_INSERT_ID();
+SELECT * FROM category;
+INSERT INTO category (name) VALUES ('服务'), ('软件'), ('培训');
+SELECT LAST_INSERT_ID();
+SELECT * FROM category;
+INSERT INTO product (code, name, category_id, price) VALUES ('ACC-CART', '移动台车', 4, 2800.00);
+SELECT LAST_INSERT_ID();
+SELECT id, code, name, category_id, price, stock, is_active, created_at FROM product WHERE id = LAST_INSERT_ID();
+INSERT INTO product VALUES (17, 'ACC-CASE', '探头箱', 4, 480.00, 20, 1, NOW());
+SELECT id, code, name FROM product WHERE id = 17;
+INSERT INTO product (name, code, price, category_id) VALUES ('脚踏开关', 'ACC-FOOT', 680.00, 4);
+SELECT id, code, name, stock, is_active FROM product WHERE code = 'ACC-FOOT';
+INSERT INTO product (code, name, category_id, price, stock, is_active, created_at)
+VALUES ('ACC-GEL-W', '耦合剂加热器', 4, 1200.00, DEFAULT, DEFAULT, DEFAULT);
+SELECT id, code, stock, is_active, created_at FROM product WHERE code = 'ACC-GEL-W';
+INSERT INTO customer (name, type, city, contact, phone) VALUES ('青岛市中心医院', 1, '青岛', NULL, NULL);
+SELECT id, name, contact, phone FROM customer WHERE name = '青岛市中心医院';
+INSERT INTO product (name, price) VALUES ('缺少必填列', 100.00);
+INSERT INTO product (code, name, category_id, price) VALUES ('TOO-LONG-CODE-123456789', '编码过长', 4, 100.00);
+INSERT INTO product (code, name, category_id, price) VALUES ('BAD-NUM', '错误价格', 4, '12abc');
+INSERT INTO product (code, name, category_id, price, stock) VALUES ('ROUND-STOCK', '库存小数', 4, 100.00, 3.6);
+SELECT code, stock FROM product WHERE code = 'ROUND-STOCK';
+SELECT @@sql_mode\G
+INSERT INTO category (name) VALUES ('');
+SELECT id, CONCAT('[', name, ']') AS name FROM category ORDER BY id DESC LIMIT 1;
+INSERT INTO category (name) VALUES (NULL);
+exit
