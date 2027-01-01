@@ -1,0 +1,26 @@
+#b head --li\t
+#b \x03
+#b gnuls --al\t
+#b \x03
+#b ls --al\t\t
+#b \x03
+#b systemctl sta\t\t
+#b \x03
+#b \t\t
+#sleep 2
+#b n
+#sleep 1
+#b \x03
+ls -a /etc/skel
+echo one
+echo two
+ echo secret
+echo two
+history
+!!
+!2
+!ls
+!xyz
+#b \e[A\e[A\e[A
+#b \r
+#b \x04

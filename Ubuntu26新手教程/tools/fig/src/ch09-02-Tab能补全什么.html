@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Tab 能补全什么（以下都是实测结果）</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:20%">补全什么</th><th style="width:30%">输入</th><th style="width:28%">按 Tab 后</th><th>说明</th></tr>
+ <tr><td>命令名</td><td class="mono">his</td><td class="mono">history</td><td>在所有命令里找</td></tr>
+ <tr><td>文件名</td><td class="mono">cat /etc/os-r</td><td class="mono">cat /etc/os-release␣</td><td>补完加一个空格</td></tr>
+ <tr><td>目录名</td><td class="mono">cd /usr/sh</td><td class="mono">cd /usr/share/</td><td>补完加一个 /，可以接着输下一层</td></tr>
+ <tr><td>选项</td><td class="mono">head --li</td><td class="mono">head --lines␣</td><td>要有对应的补全规则，不是每个命令都行</td></tr>
+ <tr><td>子命令</td><td class="mono">apt ins</td><td class="mono">apt install␣</td><td>apt、systemctl、git 等常用命令都有</td></tr>
+ <tr><td>隐藏文件</td><td class="mono">cat ~/.bash</td><td>按两次，列出 .bash_logout .bashrc</td><td>输入了点才会补全以点开头的文件</td></tr>
+</table>
+<div class="note">␣ 表示一个空格。选项和子命令的补全来自 bash-completion 软件包，Ubuntu 26.04 已经装好并在 ~/.bashrc 里启用。</div>
+</div></body></html>

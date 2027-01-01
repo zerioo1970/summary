@@ -1,0 +1,29 @@
+#b ls --al\t
+#b \x03
+#b apt ins\t
+#b \x03
+#b \t\t
+#sleep 1
+#b n
+#b his\t
+#b \x03
+#b ls /etc/zzz\t\t
+#b \x03
+echo one
+echo two
+ echo secret
+echo two
+history | tail -5
+!!
+#b \e[A\e[A\e[A
+#b \r
+history | tail -3
+!echo
+#b \x12skel
+#sleep 1
+#b \x03
+#b cho hello\x01e\r
+#b echo hello world\x17\x17bye\r
+#b echo abc xyz\x01\x06\x06\x06\x06\x0b\r
+#b xxxx\x15echo cleared\r
+exit

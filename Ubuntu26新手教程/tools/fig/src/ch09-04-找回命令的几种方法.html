@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">找回以前输入过的命令</div>
+<table class="t" style="font-size:15px">
+ <tr><th style="width:22%">方法</th><th style="width:30%">怎样用</th><th>适合</th></tr>
+ <tr><td>↑ / ↓ 方向键</td><td>一条一条往前 / 往后翻，按回车运行</td><td>刚刚输过的几条</td></tr>
+ <tr><td><span class="mono">history</span></td><td>列出全部历史，每条前面有编号</td><td>想看看以前做过什么</td></tr>
+ <tr><td><span class="mono">!!</span></td><td>再运行一次上一条</td><td>忘了加 sudo：<span class="mono">sudo !!</span></td></tr>
+ <tr><td><span class="mono">!编号</span></td><td>运行 history 里这个编号的命令，如 <span class="mono">!2</span></td><td>刚用 history 查到编号</td></tr>
+ <tr><td><span class="mono">!开头字母</span></td><td>运行最近一条以这些字母开头的命令，如 <span class="mono">!ls</span></td><td>记得命令开头</td></tr>
+ <tr><td><b>Ctrl+R</b></td><td>输入命令里的任意几个字，从新到旧搜索；再按 Ctrl+R 找更早的一条</td><td>很久以前输过、只记得一部分</td></tr>
+</table>
+<div class="note">用 ! 开头的写法，bash 会先把找到的完整命令显示出来再运行。不确定找到的是哪一条时，用 Ctrl+R 或 ↑，看清楚了再按回车。</div>
+</div></body></html>

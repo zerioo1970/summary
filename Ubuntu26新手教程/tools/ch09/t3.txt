@@ -1,0 +1,12 @@
+#b s\t\t
+#sleep 2
+#b n
+#sleep 1
+#b \x03
+#b cat /etc/hostn\t
+#b \x03
+#b cd /usr/sh\t
+#b \r
+pwd
+#b cat ~/.bash\t\t
+#b \x03
