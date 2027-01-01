@@ -10,13 +10,13 @@
 
 - 上一章你已经会了：在 `api.ts` 里写 POST / PUT / DELETE；`await` 之后用更新函数改 state；用 `submitting` 和 `try / catch / finally` 处理保存中和失败。
 - 起点代码：仓库 `code/ch12C/price-list`（不含练习答案）。两个终端分别运行开发服务器和 `npm run mock`。
-- 预计耗时：35 分钟。
+- 预计耗时：50 分钟。
 
 ## 正文
 
 ### 13A.1 表单初始值是什么
 
-**白话定义**：编辑表单和新增表单的区别只有一个：输入框一开始不是空的，而是原来的值。做法是把原来的产品作为 prop（这里叫 `initial`）传给表单，表单用它作为 `useState` 的初始值。关键一点：**`useState(初始值)` 只在组件第一次显示时读取初始值**，之后再变也不管。所以必须等数据加载完，再显示表单。
+**白话定义**：编辑表单和新增表单的区别只有一个：输入框一开始不是空的，而是原来的值。做法是把原来的产品作为 prop（这里叫 `initial`）传给表单，表单用它作为 `useState` 的初始值。关键一点：**`useState(初始值)` 只在组件第一次显示时读取初始值**，之后再变也不管（第 4D.4 节）。所以必须等数据加载完，再显示表单。
 
 **业务场景**：「线阵探头 L12-5」调价了。在列表里点它的「编辑」，表单里已经是 P-002、线阵探头 L12-5、探头、15600，只改单价就能保存。
 
@@ -438,7 +438,9 @@ export function ListPage() {
 | 点「← 返回列表」 | 第二行显示「线阵探头 L12-5（新款） 16,800」 |
 | 再进编辑页把编号改成 P-001 保存 | 「保存失败：编号 P-001 已存在」（第 13C 章会把它挪到编号输入框下面） |
 
-列表页每次显示都会重新加载（`useProducts` 的 effect），所以从编辑页回来看到的是服务器上的最新数据，不用手动刷新。
+列表页每次显示都会重新加载：换到编辑页时 `ListPage` 被移除，回来时是新创建的，它的 state 和 effect 都从头开始（第 4D.4 节、第 9B 章），`useProducts` 的 effect 再请求一次。所以从编辑页回来看到的是服务器上的最新数据，不用手动刷新。
+
+还要知道一个局限：保存时库存用的是打开编辑页那一刻的 `initial.stock`。如果打开编辑页之后，别人（或你在另一个标签页）点了「入库 +1」，这里一保存就会把库存改回旧值。真正的解决办法是后端只改传上来的那几个字段，或者用版本号检查冲突，不在本教程范围。
 
 #### 改坏一处试试
 
@@ -452,12 +454,67 @@ TypeScript 不报错。打开 `/products/3/edit` 等一秒多，实测四个输�
 
 表单第一次显示时数据还没到，`initial` 是 `undefined`，`useState` 用空字符串作初始值；数据到了以后表单重新渲染，`initial` 变了，但 `useState` **不会再读初始值**，state 仍然是空字符串。改回原来的写法：加载成功后才显示表单。
 
+### 13A.2 数据后来才到：三种做法比一比
+
+13A.1 的规则来自第 4D.4 节：`useState(初始值)` 只在组件第一次出现时读初始值。编辑页的数据要等接口返回，表单如果先出现了，初始值就用不上。除了本章「加载成功后才显示表单」，新手常想到另外两种做法：
+
+| 做法 | 写法 | 结果 |
+| --- | --- | --- |
+| ① 加载成功后才显示表单（本章） | `{state.status === 'success' && <ProductForm initial={state.product} … />}` | 表单第一次出现时数据已经在了，最简单 |
+| ② 表单先显示，数据到了用 `useEffect` 把值写进去 | 在 `ProductForm` 里 `useEffect(() => { setCode(initial.code) … }, [initial])` | 能用，但不推荐（见下） |
+| ③ 表单先显示，数据到了用 `key` 让表单重新创建 | `<ProductForm key={…} initial={…} … />`，key 在数据到达前后不一样 | 可以，适合「同一个页面里切换数据」 |
+
+**为什么不用做法 ②**：输入框先按空值显示一次，effect 再改 state、又渲染一次；只要 `initial` 又变了一次（比如数据重新加载），用户改了一半的内容就会被覆盖；`npm run lint` 也会警告（下面实测）。它是在「事后修补」初始值，不如让表单在该出现的时候才出现。
+
+**做法 ③ 的原理**和第 9C.3 节一样：key 变了，React 就把它当成另一个组件，移除旧的、新建一个，新建时 `useState` 重新读初始值。数据到达前 key 是 `'loading'`，到达后是产品 id，表单于是在数据到达时重新创建一次。
+
+**怎么选**：数据要加载的页面用 ①；同一个页面里换数据、中间不经过「加载中」（比如左边列表点一下、右边换一个产品编辑）时用 ③，`key` 写成那条数据的 id。
+
+#### 💻 最小可运行代码
+
+两个实验都在 13A.1 改坏实验的基础上做：先把编辑页改成「不等数据，直接显示表单」的那一行。
+
+**② 用 effect 补值。** 在 `ProductForm.tsx` 第一行 import 里加上 `useEffect`，在四个输入框的 `useState` 后面加：
+
+```tsx
+  // 数据到了就把原值写进输入框
+  useEffect(() => {
+    if (initial) {
+      setCode(initial.code)
+      setName(initial.name)
+      setCategory(initial.category)
+      setPrice(String(initial.price))
+    }
+  }, [initial])
+```
+
+**③ 用 key 重建。** 撤销上面的改动，把编辑页那一行换成：
+
+```tsx
+      <ProductForm
+        key={state.status === 'success' ? state.product.id : 'loading'}
+        title="编辑产品"
+        initial={state.status === 'success' ? state.product : undefined}
+        onSubmit={handleSubmit}
+      />
+```
+
+#### 🔍 拆解运行结果
+
+| 实验 | 实测 |
+| --- | --- |
+| ② | 打开 `/products/3/edit`，输入框能填上原值；但 `npm run lint` 警告 `react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders` |
+| ③ | 打开 `/products/3/edit`，约半秒后四个输入框是 `H-001`、`便携彩超主机`、`主机`、`168000`，`npx tsc -b` 和 `npm run lint` 都没有警告 |
+
+两个实验做完，把编辑页和 `ProductForm.tsx` 都改回本章的写法（做法 ①）。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
 | 编辑页的输入框是空的，数据明明已经加载了 | 数据到达前表单就显示了，`useState` 只在第一次读取初始值 | 加载成功后再显示表单：`{state.status === 'success' && <ProductForm initial={...} />}` |
-| 从一个产品的编辑页换到另一个，表单还是上一个产品的值 | 同一个路由的页面组件没有重新创建，表单的 state 保留着 | 换 id 时让表单重新显示：本章 `useProduct` 换 id 时先回到「加载中」，表单会被移除再创建。实测从 `/products/1/edit` 换到 `/products/2/edit`，先显示「加载中…」，然后编号变成 P-002 |
+| 从一个产品的编辑页换到另一个，表单还是上一个产品的值 | 同一个路由的页面组件没有重新创建，表单的 state 保留着 | 换 id 时让表单重新创建：本章 `useProduct` 换 id 时先回到「加载中」，表单会被移除再创建。实测从 `/products/1/edit` 换到 `/products/2/edit`，先显示「加载中…」，然后编号变成 P-002。中间不经过「加载中」的页面，给表单加 `key={产品 id}`（13A.2 节） |
+| 用 `useEffect` 把 `initial` 写进 state，`npm run lint` 警告 `set-state-in-effect` | 这是在事后修补初始值，多渲染一次，还可能覆盖用户正在改的内容 | 加载成功后才显示表单，或者用 `key` 让表单重新创建（13A.2 节） |
 | 把 `initial?.code ?? ''` 写成 `initial?.code \|\| ''` 用在数字上，库存原值是 0 时被当成「没有」 | `\|\|` 把 `0`、`''` 都当成假值 | 「没有值才用默认值」用 `??` |
 
 ## 🎯 动手练习
