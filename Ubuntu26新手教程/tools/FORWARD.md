@@ -54,4 +54,5 @@
 | √ 第 10 章 常见问题 5 | apt upgrade 时配置文件冲突提示、.dpkg-dist | 第 35 章实测 |
 | √ 第 10 章 10.4 | /var/log/syslog 不存在，用 journalctl | 第 47 章 |
 | √ 第 54 章 54.2、下一章 | ext4 用 `resize2fs`、XFS 用 `xfs_growfs` 扩容 | 第 56 章 |
+| √ 第 56 章 下一章 | PV、VG、LV 怎样隔开底层设备与文件系统 | 第 57 章 |
 | 第 10 章 | apt clean 清缓存 | 第 35、60 章 |

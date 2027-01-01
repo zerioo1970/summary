@@ -53,7 +53,7 @@
 | 六 用户和权限 | 31–33 | ✅ |
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
-| 九 磁盘管理 | 48–61 | 第 48–56 章 ✅ · **第 57 章**起待写 |
+| 九 磁盘管理 | 48–61 | 第 48–57 章 ✅ · **第 58 章**起待写 |
 | 十 网络 | 62–76 | 📝 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
@@ -144,7 +144,7 @@
 54. [格式化和挂载：mkfs.ext4、mkfs.xfs、mount 和 umount](docs/第54章-格式化和挂载.md)：ext4/XFS 选择、格式化安全检查、挂载和读写验证、`target is busy` 定位、逆序清理
 55. [自动挂载：fstab 每一列、UUID、nofail 和 mount -a](docs/第55章-fstab自动挂载.md)：六列语义、稳定 UUID、nofail 的代价、临时表验证、安全编辑与 `mount -a`、WSL 设备附加边界
 56. [扩容：growpart、resize2fs 和 xfs_growfs](docs/第56章-扩容分区和文件系统.md)：三层容量边界、growpart 预览和扩分区、ext4 普通镜像实测、XFS 在线扩容与安全验收
-57. LVM（一）原理和创建：PV、VG、LV 的关系
+57. [LVM（一）原理和创建：PV、VG、LV](docs/第57章-LVM原理和创建.md)：LVM 四层关系、PE/LE 区段、隔离 loop 安全门、创建与查询 PV/VG/LV、格式化挂载和逆序清理
 58. LVM（二）扩容、缩小和快照
 59. swap：交换分区和交换文件（WSL 的 swap 在 `.wslconfig` 里设置）
 60. 磁盘满和 inode 满：排查方法，删了文件空间却不释放（`lsof` 查 deleted）
