@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">从你的电脑连进 MySQL 要过三道关</div>
+<div class="layer c-net"><div class="name">① 服务器防火墙</div><div class="desc">Windows 防火墙或 Ubuntu 的 ufw 要放行 TCP 3306。没放行时，连接请求被丢掉，客户端一直等到超时</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-db"><div class="name">② MySQL 监听地址<br><span class="small">bind_address</span></div><div class="desc"><span class="mono">*</span> 或 <span class="mono">0.0.0.0</span>：接受来自任何网卡的连接（Windows 安装包的默认值）<br><span class="mono">127.0.0.1</span>：只接受本机连接，别的电脑连过来直接被拒绝（Ubuntu 软件源里的 MySQL 默认是这样）</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-cs"><div class="name">③ 账号的主机部分</div><div class="desc">网络通了以后，MySQL 再看你从哪个 IP 来、用哪个用户名，找匹配的账号（第 2 章 2.2 节）</div></div>
+<div class="note">①② 不通时 Test-NetConnection 就会失败；①② 通了、③ 不对时，Test-NetConnection 成功，但 mysql 命令行报 Access denied。</div>
+</div></body></html>

@@ -1,0 +1,5 @@
+graph TB
+  A["① 测网络<br/>Test-NetConnection 3306"] -->|失败| A1["查 IP、服务、<br/>bind-address、防火墙"]
+  A -->|成功| B["② 测账号<br/>mysql 命令行登录"]
+  B -->|失败| B1["查账号主机、<br/>密码、库名"]
+  B -->|成功| C["③ 查程序<br/>连接字符串和代码"]
