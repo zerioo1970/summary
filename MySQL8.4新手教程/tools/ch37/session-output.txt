@@ -1,0 +1,117 @@
+PS C:\Users\zhang> mysql -u root -p --table --force
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 7
+Server version: 8.4.13 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SELECT VERSION() AS version;
++---------+
+| version |
++---------+
+| 8.4.13  |
++---------+
+1 row in set (0.00 sec)
+
+mysql> SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch37/examples.sql;
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
++-----------------+
+| message         |
++-----------------+
+| 你好，张三      |
++-----------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++--------+----------------+
+| total  | discount_saved |
++--------+----------------+
+| 270.00 |           0.10 |
++--------+----------------+
+1 row in set (0.00 sec)
+
++-----------+-----------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| Procedure | sql_mode                                                                                                              | Create Procedure                                                                                                                                                                                                                                                                                                                                    | character_set_client | collation_connection | Database Collation |
++-----------+-----------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| p_price   | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION | CREATE DEFINER=`root`@`127.0.0.1` PROCEDURE `p_price`(
+  IN p_unit_price DECIMAL(10,2),
+  IN p_quantity INT,
+  OUT p_total DECIMAL(12,2),
+  INOUT p_discount DECIMAL(5,2)
+)
+BEGIN
+  DECLARE v_original DECIMAL(12,2);
+  SET v_original = p_unit_price * p_quantity;
+  SET p_total = v_original * p_discount;
+  SET p_discount = 1 - p_discount;
+END | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++-----------+-----------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+1 row in set (0.00 sec)
+
+mysql> DECLARE v_bad INT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DECLARE v_bad INT' at line 1
+mysql> SET @shared_value = 42;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT @shared_value AS user_variable;
++---------------+
+| user_variable |
++---------------+
+|            42 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch37/exercises.sql;
+Query OK, 0 rows affected (0.00 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-------------+
+| stock_value |
++-------------+
+|      102.00 |
++-------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++-----------+---------+-----------+----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db        | Name    | Type      | Language | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++-----------+---------+-----------+----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| ch37_test | p_greet | PROCEDURE | SQL      | root@127.0.0.1 | 2027-01-01 21:22:34 | 2027-01-01 21:22:34 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
+| ch37_test | p_price | PROCEDURE | SQL      | root@127.0.0.1 | 2027-01-01 21:22:34 | 2027-01-01 21:22:34 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++-----------+---------+-----------+----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+2 rows in set (0.01 sec)
+
+mysql> exit
+Bye
+
