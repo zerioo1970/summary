@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">tr：一个字符一个字符地替换或删除（只能从管道或 &lt; 读入）</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:36%">命令</th><th>结果（实测）</th><th style="width:26%">用途</th></tr>
+ <tr><td class="mono">echo "$PATH" | tr ':' '\n'</td><td class="mono">/home/zhang/bin<br>/usr/local/sbin<br>…（一行一个）</td><td>冒号换成换行</td></tr>
+ <tr><td class="mono">echo hello | tr a-z A-Z</td><td class="mono">HELLO</td><td>小写换大写</td></tr>
+ <tr><td class="mono">echo 'a   b    c' | tr -s ' '</td><td class="mono">a b c</td><td>连续的空格压成一个，之后 cut 才好用</td></tr>
+ <tr><td class="mono">tr -d '\r' &lt; dos.txt &gt; unix.txt</td><td>cat -A 看：line1^M$ 变成 line1$</td><td>删掉 Windows 的回车符</td></tr>
+</table>
+<div class="note">tr 不接受文件名参数，tr ':' '\n' 文件 是错的，要写 tr ':' '\n' &lt; 文件。输出不能写回同一个文件。</div>
+</div></body></html>

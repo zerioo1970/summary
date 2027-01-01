@@ -48,7 +48,7 @@
 | 一 认识 Linux 和 Ubuntu | 1–3 | ✅ |
 | 二 WSL 练习环境 | 4–6 | ✅ |
 | 三 Shell 基础 | 7–16 | ✅ |
-| 四 Shell 进阶 | 17–24 | 第 17–20 章 ✅，**第 21 章**起待写 |
+| 四 Shell 进阶 | 17–24 | 第 17–21 章 ✅，**第 22 章**起待写 |
 | 五 Shell 脚本 | 25–30 | 📝 |
 | 六 用户和权限 | 31–33 | 📝 |
 | 七 软件管理 | 34–36 | 📝 |
@@ -93,7 +93,7 @@
 18. [退出码和命令组合：$?、&&、||、;](docs/第18章-退出码和命令组合.md)：0 才是成功、常见退出码、grep 的 0/1/2、&& || ; 的区别和 `A && B || C` 陷阱、PIPESTATUS、( ) 和 { }
 19. [变量和环境变量：export 和 PATH](docs/第19章-变量和环境变量.md)：定义和取值、`${}`、普通变量和环境变量、`export`、PATH 怎样找命令、`type`/`which`、把 `~/bin` 加进 PATH、常用环境变量
 20. [别名和配置文件：alias、.bashrc 和 .profile](docs/第20章-别名和配置文件.md)：`alias`/`unalias`、登录 Shell 读配置文件的顺序、`~/.bash_aliases`、`source`、PS1、noclobber、EDITOR、从 `/etc/skel` 恢复
-21. 文本处理（一）：`sort`、`uniq`、`cut`、`wc`、`tr`
+21. [文本处理（一）：sort、uniq、cut、wc、tr](docs/第21章-文本处理一.md)：行和列、`wc -l`、`sort -n -k -t -o`、先 sort 再 uniq、`uniq -c` 统计最多的内容、`cut -d -f`、`tr` 换行和删回车
 22. 文本处理（二）：`sed` 和 `awk` 入门
 23. 查找：`find`、`grep`，配合 `xargs` 批量处理
 24. 前台和后台：`&`、`jobs`、`fg`、`bg`、Ctrl+Z、`nohup`

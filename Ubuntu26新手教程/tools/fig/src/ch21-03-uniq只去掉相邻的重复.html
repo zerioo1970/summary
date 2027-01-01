@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">uniq 只认「挨在一起」的重复行，所以先 sort 再 uniq</div>
+<div class="grid g3">
+ <div class="card c-user"><h3>cut 取出的 IP（前 6 行）</h3><p class="mono">192.168.1.10<br>192.168.1.23<br>192.168.1.10<br>10.0.0.5<br>192.168.1.10<br>192.168.1.88</p></div>
+ <div class="card c-kern"><h3>直接 uniq</h3><p>没有挨着的重复，一行也没少</p><p style="margin-top:6px">实测 12 行进、12 行出</p></div>
+ <div class="card c-tool"><h3>sort | uniq -c</h3><p class="mono">3 10.0.0.5<br>5 192.168.1.10<br>2 192.168.1.23<br>2 192.168.1.88</p><p style="margin-top:6px">相同的排到一起，再数每组几行</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:26%">写法</th><th>作用</th></tr>
+ <tr><td class="mono">sort | uniq</td><td>去重，等于 sort -u</td></tr>
+ <tr><td class="mono">sort | uniq -c</td><td>每种内容出现几次，数字在前面</td></tr>
+ <tr><td class="mono">sort | uniq -d</td><td>只列出重复过的内容（出现 2 次以上）</td></tr>
+</table>
+</div></body></html>

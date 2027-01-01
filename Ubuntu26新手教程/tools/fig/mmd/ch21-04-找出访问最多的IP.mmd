@@ -1,0 +1,6 @@
+graph TB
+    A["access.log<br/>12 行日志"] -->|"cut -d' ' -f1"| B["只剩 IP<br/>12 行"]
+    B -->|"sort"| C["相同的 IP 挨在一起"]
+    C -->|"uniq -c"| D["每个 IP 一行，前面是次数<br/>4 行"]
+    D -->|"sort -rn"| E["按次数从大到小"]
+    E -->|"head -n 1"| F["5 192.168.1.10"]
