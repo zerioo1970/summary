@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">为什么会出现 Public Key Retrieval is not allowed</div>
+<div class="box c-db"><h3>MySQL 8.4 默认的密码认证 caching_sha2_password 有一条规则</h3>
+<div>客户端把密码发给服务器时，密码不能被别人看到。所以必须满足下面<b>两个条件之一</b>：</div></div>
+<div class="grid g2" style="margin-top:10px">
+<div class="card c-tool"><h3>① 连接是加密的（SSL/TLS）</h3><p>密码在加密通道里传输，别人看不到。mysql 命令行默认就是这样（\s 显示 SSL: Cipher in use is …）</p></div>
+<div class="card c-tool"><h3>② 客户端拿到服务器的公钥</h3><p>用公钥把密码加密后再发。但「向服务器要公钥」这个动作默认被驱动禁止（防止冒充的服务器），要打开 allowPublicKeyRetrieval</p></div>
+</div>
+<div class="arrow"><b>↓</b>两个条件都不满足，而且服务器上还没有这个用户的「已验证」缓存</div>
+<div class="result" style="background:#fdecea;border-color:#c0392b">DBeaver：Public Key Retrieval is not allowed<br><span style="font-size:15px">mysql 命令行（--ssl-mode=DISABLED）：ERROR 2061 … Authentication requires secure connection.</span></div>
+<div class="note">这<b>不是</b>密码错误。服务器重启后缓存清空，所以常见的情况是「昨天还能连，今天重启了电脑就连不上」。</div>
+</div></body></html>

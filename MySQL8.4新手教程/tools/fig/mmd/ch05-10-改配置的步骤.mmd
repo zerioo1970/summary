@@ -1,0 +1,6 @@
+graph TB
+    A["1 复制一份 my.ini<br/>改名 my.ini.bak"] --> B["2 用记事本<br/>打开 my.ini"]
+    B --> C["3 在 [mysqld] 组里<br/>修改或添加一行"]
+    C --> D["4 保存：编码选 UTF-8<br/>不要选带 BOM 的"]
+    D --> E["5 重新启动<br/>MySQL84 服务"]
+    E --> F["6 SHOW VARIABLES<br/>确认新值"]

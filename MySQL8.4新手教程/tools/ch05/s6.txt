@@ -1,0 +1,6 @@
+$ mysql -u root -p
+pw Root#2026
+SET PERSIST max_connections = 250;
+SELECT * FROM performance_schema.persisted_variables;
+RESET PERSIST max_connections;
+exit

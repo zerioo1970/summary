@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">DBeaver 和 mysql 命令行一样，都是客户端</div>
+<div class="row2">
+<div class="box c-cli"><h3>mysql 命令行（第 4 章）</h3><div>mysql.exe 自己就会说 MySQL 的「话」（协议）</div></div>
+<div class="box c-cli"><h3>DBeaver</h3><div>DBeaver 是 Java 程序，要借助 <b>驱动</b>（MySQL Connector/J）才能和 MySQL 说话。第一次连接时自动下载驱动</div></div>
+</div>
+<div class="arrow"><b>↓</b>都连到同一个地方：localhost:3306，用户 root</div>
+<div class="layer c-db"><div class="name">MySQL84 服务</div><div class="desc">执行收到的 SQL，结果发回去。它不关心对面是命令行还是图形工具</div></div>
+<div class="note">所以同一条 SQL 在两边的结果完全一样。区别只在显示：命令行画成文字表格，DBeaver 画成可以点、可以排序、可以直接改的网格。</div>
+</div></body></html>

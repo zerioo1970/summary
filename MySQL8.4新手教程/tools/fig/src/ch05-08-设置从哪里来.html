@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一个系统变量的值从哪里来：后面的覆盖前面的</div>
+<div class="layer c-oth"><div class="name">① 默认值</div><div class="desc">MySQL 程序里写死的，例如 max_connections 默认 151</div></div>
+<div class="down">↓ 被覆盖</div>
+<div class="layer c-tool"><div class="name">② 配置文件 my.ini</div><div class="desc">启动时读一次。写了 max_connections=200 就是 200。改了文件要<b>重启服务</b>才生效</div></div>
+<div class="down">↓ 被覆盖</div>
+<div class="layer c-app"><div class="name">③ SET PERSIST</div><div class="desc">立刻生效，同时记进数据目录的 mysqld-auto.cnf，重启后仍然有效</div></div>
+<div class="line"><span>上面三种重启后都还在；下面这种重启就没了</span></div>
+<div class="layer c-kern"><div class="name">SET GLOBAL</div><div class="desc">立刻生效，只改内存里的值。服务重启后回到 ①②③ 决定的值</div></div>
+<div class="note">查看当前值：<span class="mono">SHOW VARIABLES LIKE '名字';</span> 或 <span class="mono">SELECT @@名字;</span>。有些变量（例如 datadir）只能在配置文件里设，运行中改会报 ERROR 1238 read only variable。</div>
+</div></body></html>
