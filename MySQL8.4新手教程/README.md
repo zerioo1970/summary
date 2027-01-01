@@ -194,10 +194,10 @@
 30. [创建和使用索引](docs/第30章-创建和使用索引.md)
     - `CREATE INDEX`、`SHOW INDEX`、`DROP INDEX`；唯一索引
     - 联合索引和最左前缀原则（配图）；覆盖索引不用回表；索引不是越多越好（写入变慢、占空间）
-31. **EXPLAIN：看懂执行计划**
+31. [EXPLAIN 与 EXPLAIN ANALYZE](docs/第31章-EXPLAIN与EXPLAIN-ANALYZE.md)
     - `type`（ALL、index、range、ref、const）、`key`、`rows`、`Extra`（Using index、Using filesort、Using temporary）
     - `EXPLAIN ANALYZE` 看实际执行时间；加索引前后对比（10 万行测试数据）
-32. 索引失效和慢查询
+32. **索引失效和慢查询**
     - 索引用不上的常见写法：列上套函数、隐式类型转换（字符串列和数字比较）、`LIKE '%关键字'`、`OR`
     - 开启慢查询日志 `slow_query_log`、`long_query_time`，找到慢 SQL → EXPLAIN → 加索引的固定步骤
 
