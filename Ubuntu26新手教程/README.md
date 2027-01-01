@@ -54,7 +54,7 @@
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
 | 九 磁盘管理 | 48–61 | ✅ |
-| 十 网络 | 62–76 | 第 62–63 章 ✅ · **第 64 章**待写 |
+| 十 网络 | 62–76 | 第 62–64 章 ✅ · **第 65 章**待写 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
 
@@ -154,7 +154,7 @@
 
 62. [网络的原理：IP、CIDR、网关、DNS 和 MAC](docs/第62章-网络的原理.md)：IPv4 与私有地址、掩码和 CIDR、同网段判断、默认网关、DNS 与 MAC 分工、数据包逐跳转发、WSL NAT 与 mirrored 模式
 63. [查看网络配置：ip、路由和 DNS](docs/第63章-查看网络配置.md)：`ip address/link/route` 读接口、地址、链路与下一跳，`resolv.conf` 读解析入口，四个视图互相核对，辨认 WSL NAT 与 mirrored 模式
-64. 测试连通性：`ping`、`tracepath`、`mtr`，怎样看丢包和延迟
+64. [测试连通性：ping、tracepath 和 mtr](docs/第64章-测试连通性.md)：ICMP Echo 与 RTT、TTL 逐跳发现、路径 MTU、mtr 丢包和延迟统计、怎样识别中间设备限速回应
 65. DNS 解析：解析顺序（`/etc/hosts` → DNS 服务器），`getent hosts`、`dig`、`nslookup`、`resolvectl`
 66. 端口和连接：TCP 和 UDP，`ss -tlnp` 看谁在监听，`nc` 测端口通不通，`curl -v` 看请求的每一步
 67. 路由的原理：路由表每一列的含义、默认路由、最长前缀匹配，用 `ip route get` 查一个地址走哪条路
