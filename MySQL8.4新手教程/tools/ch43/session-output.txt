@@ -1,0 +1,59 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+[版本与文件大小]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------+
+| version |
++---------+
+| 8.4.13  |
++---------+
+1263241 /tmp/ch43-dumps/all.sql
+   8164 /tmp/ch43-dumps/multi.sql
+   7160 /tmp/ch43-dumps/one.sql
+1278565 total
+
+[单库文件关键内容]
+22:CREATE DATABASE /*!32312 IF NOT EXISTS*/ `ch43_shop` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+80:CREATE TABLE `product` (
+94:INSERT INTO `product` VALUES (1,'监护仪',1000.00),(2,'血氧仪',300.00);
+106:/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`127.0.0.1`*/ /*!50003 TRIGGER `trg_product_bu` BEFORE UPDATE ON `product` FOR EACH ROW BEGIN INSERT INTO ch43_shop.price_audit(product_id,old_price) VALUES(OLD.id,OLD.price); END */;;
+129:/*!50106 CREATE*/ /*!50117 DEFINER=`root`@`127.0.0.1`*/ /*!50106 EVENT `e_daily_mark` ON SCHEDULE EVERY 1 DAY STARTS '2035-01-01 00:00:00' ON COMPLETION NOT PRESERVE ENABLE DO INSERT INTO ch43_shop.backup_mark VALUES(YEAR(NOW())*10000+MONTH(NOW())*100+DAY(NOW()),NOW()) */ ;;
+151:CREATE DEFINER=`root`@`127.0.0.1` PROCEDURE `p_product_count`(OUT p_count INT)
+
+[多库文件数据库清单]
+-- Current Database: `ch43_shop`
+-- Current Database: `ch43_log`
+
+[全库文件包含系统授权库]
+-- Current Database: `mysql`
+-- Current Database: `ch33_test`
+-- Current Database: `ch34_test`
+-- Current Database: `ch35_test`
+-- Current Database: `ch36_test`
+-- Current Database: `ch37_test`
+-- Current Database: `ch38_test`
+-- Current Database: `ch39_test`
+-- Current Database: `ch43_log`
+-- Current Database: `ch43_shop`
+-- Current Database: `shop`
+-- Current Database: `ch33_test`
+
+[文件头尾与完整结束标记]
+-- MySQL dump 10.13  Distrib 8.4.13, for Linux (x86_64)
+--
+-- Host: 127.0.0.1    Database: ch43_shop
+-- ------------------------------------------------------
+-- Server version	8.4.13
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2027-01-01 21:31:27
+mysql: [Warning] Using a password on the command line interface can be insecure.

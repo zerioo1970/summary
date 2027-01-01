@@ -242,10 +242,10 @@
 
 ### 第十二部分 备份恢复和日常维护
 
-43. **备份：mysqldump**
+43. **[备份：mysqldump](docs/第43章-mysqldump备份.md)** ✅
     - 逻辑备份和物理备份的区别；`mysqldump` 备份一个库、多个库、全部库
     - `--single-transaction` 不锁表、`--routines --triggers --events` 把存储过程也备份；备份文件里是什么
-44. 恢复和迁移
+44. **恢复和迁移**
     - `mysql < 备份.sql` 和 `SOURCE`；只恢复一个库、只恢复一张表
     - 从一台服务器迁移到另一台；恢复后怎样核对数据
 45. binlog 和按时间点恢复
