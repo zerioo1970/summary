@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">服务器版、桌面版、WSL 版：同一个软件源，不同的「预装清单」</div>
+<div class="result" style="font-size:18px">Ubuntu 26.04 软件源（archive.ubuntu.com 上同一批软件包）</div>
+<div class="down">↓ 挑出不同的软件包，做成不同的安装形式</div>
+<div class="grid g3">
+ <div class="card c-ubu"><h3>服务器版 Server</h3><p>安装光盘 + 命令行安装向导<br>没有图形界面<br>自带内核，管开机<br>用在物理服务器、虚拟机</p></div>
+ <div class="card c-app"><h3>WSL 版<span class="tag">本书</span></h3><p>从 Windows 一条命令安装<br>没有图形界面<br>内核由微软提供，开机由 Windows 管<br>用来学习和开发</p></div>
+ <div class="card c-oth"><h3>桌面版、云镜像等</h3><p>桌面版：带图形界面（本书不讲）<br>云镜像：云服务器用<br>Core：物联网设备用</p></div>
+</div>
+<div class="note">三种形式里 apt、bash、systemd、软件包的版本都一样，所以在 WSL 里学会的命令，拿到服务器上照样能用。不一样的只有安装、内核和开机这几部分。</div>
+</div></body></html>

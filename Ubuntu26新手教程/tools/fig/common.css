@@ -41,3 +41,19 @@ table.t th, table.t td { border: 1px solid #bbb; padding: 8px 10px; text-align: 
 table.t th { background: #f2f3f4; }
 .yes { color: #1e8449; font-weight: 700; }
 .no { color: #c0392b; font-weight: 700; }
+
+/* 时间线（第 2 章） */
+.tl { position: relative; font-size: 14px; }
+.tl .axis { display: flex; margin-left: 150px; border-bottom: 1px solid #999; }
+.tl .axis div { flex: 1; text-align: left; padding-left: 4px; color: #555; border-left: 1px solid #ccc; }
+.tl .row { display: flex; align-items: center; height: 34px; }
+.tl .lab { width: 150px; flex: none; font-weight: 700; }
+.tl .track { position: relative; flex: 1; height: 22px; background: repeating-linear-gradient(90deg, #f7f7f7 0, #f7f7f7 calc(100%/6 - 1px), #ddd calc(100%/6 - 1px), #ddd calc(100%/6)); }
+.tl .bar { position: absolute; top: 0; height: 22px; border-radius: 4px; color: #fff; font-size: 12px; line-height: 22px; padding-left: 6px; white-space: nowrap; overflow: visible; box-sizing: border-box; }
+.b-lts { background: #e95420; }
+.b-int { background: #3498db; }
+.b-esm { background: #f0a27f; color: #333 !important; }
+.b-leg { background: #f6d2c0; color: #333 !important; }
+.b-dev { background: repeating-linear-gradient(45deg, #bbb 0 6px, #ddd 6px 12px); color: #333 !important; }
+.legend { display: flex; gap: 18px; font-size: 13px; margin-top: 10px; color: #444; }
+.legend span i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }

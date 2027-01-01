@@ -323,7 +323,7 @@ zhang@ZHANG-PC:~$ uname -r
 #### 第 3 步　查看命令来自哪个软件包
 
 ```
-zhang@ZHANG-PC:~$ dpkg -S /usr/bin/bash /usr/bin/cp /usr/bin/apt
+zhang@ZHANG-PC:~$ dpkg -S /usr/bin/bash /usr/bin/ls /usr/bin/apt
 ```
 
 | 部分 | 作用 |
@@ -336,11 +336,11 @@ zhang@ZHANG-PC:~$ dpkg -S /usr/bin/bash /usr/bin/cp /usr/bin/apt
 
 ```
 bash: /usr/bin/bash
-coreutils-from-uutils: /usr/bin/cp
+coreutils-from-uutils: /usr/bin/ls
 apt: /usr/bin/apt
 ```
 
-每行冒号前面是软件包名，后面是文件路径。`cp` 来自 `coreutils-from-uutils`，说明 Ubuntu 26.04 的基本命令换成了 uutils（用 Rust 语言重写的版本，第 2 章讲这个变化）。这就是发行版在做「挑选和组装」：同样叫 `cp`，不同发行版、不同版本可能装的是不同人写的程序。
+每行冒号前面是软件包名，后面是文件路径。`ls` 来自 `coreutils-from-uutils`，说明 Ubuntu 26.04 的 `ls` 换成了 uutils（用 Rust 语言重写的版本，第 2 章讲这个变化）。这就是发行版在做「挑选和组装」：同样叫 `ls`，不同发行版、不同版本可能装的是不同人写的程序。
 
 **看到什么算做对**：输出三行，每行都是「软件包名: 文件路径」。
 

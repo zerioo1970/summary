@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Ubuntu 26.04 和 24.04 相比，新手最需要知道的变化</div>
+<div class="grid g2">
+ <div class="card c-tool"><h3>sudo 换成 sudo-rs</h3><p>用 Rust 语言重写的 sudo。命令还是 <span class="mono">sudo</span>，日常用法不变<br>原来的 sudo 改名为 sudo.ws，仍然可以装</p></div>
+ <div class="card c-tool"><h3>基本命令换成 uutils</h3><p>ls、cat、mkdir 等来自 Rust 写的 uutils，报错信息和以前不同<br>cp、mv、rm 暂时还是 GNU 版；想用 GNU 版 ls 可以输入 <span class="mono">gnuls</span></p></div>
+ <div class="card c-kern"><h3>内核 7.0</h3><p>24.04 是 6.8。服务器版、虚拟机用这个内核<br>WSL 里用的是微软的内核，不受影响</p></div>
+ <div class="card c-app"><h3>APT 3</h3><p>输出格式变了；<span class="mono">apt show</span> 会自动分页<br>新增 <span class="mono">apt history-list</span> 查看安装记录<br><span class="mono">apt-key</span> 命令已删除</p></div>
+ <div class="card c-oth"><h3>时间同步改用 chrony</h3><p>替换 systemd-timesyncd，默认用加密的 NTS 协议对时</p></div>
+ <div class="card c-oth"><h3>其他</h3><p>systemd 259：/tmp 默认放在内存里<br>OpenSSH 10.2：不再支持 DSA 密钥</p></div>
+</div>
+<div class="note">来源：Ubuntu 26.04 LTS 官方发行说明「Ubuntu 26.04 LTS summary」。</div>
+</div></body></html>
