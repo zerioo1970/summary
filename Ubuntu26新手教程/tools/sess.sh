@@ -18,7 +18,7 @@ cd ~
 EOS
 sed -i 's|script -qfc "stty cols 80 rows 30; exec -a -bash bash -i"|script -qfc "stty cols 80 rows 30; exec bash -c \\"exec -a -bash bash -i\\""|' $T/uhome/.sess_run
 $T/urun.sh 'bash ~/.sess_run' 2>/dev/null \
- | python3 -c 'import re,sys; t=sys.stdin.read(); t=re.sub(r"\x1b\][^\x07\x1b]*(\x07|\x1b\\)","",t); t=re.sub(r"\x1b\[[0-9;?]*[A-Za-z]","",t); t=re.sub(r"\x1b[()][A-Z0-9]","",t); t=t.replace("\a","");
+ | python3 -c 'import re,sys; t=sys.stdin.buffer.read().decode("utf-8","replace"); t=re.sub(r"\x1b\][^\x07\x1b]*(\x07|\x1b\\)","",t); t=re.sub(r"\x1b\[[0-9;?]*[A-Za-z]","",t); t=re.sub(r"\x1b[()][A-Z0-9]","",t); t=t.replace("\a","");
 t=re.sub(r"\x1b\[[0-9]*P","",t)
 while "\x08" in t:
   n=re.sub(r"[^\n\x08]\x08","",t,count=1)

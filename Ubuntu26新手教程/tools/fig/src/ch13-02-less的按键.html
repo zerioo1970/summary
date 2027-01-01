@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">less 里的按键（和第 8 章的 man 相同）</div>
+<div class="grid g2" style="grid-template-columns:1.1fr 1fr;align-items:start">
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:34%">按键</th><th>作用</th></tr>
+ <tr><td class="mono">空格 / b</td><td>下一页 / 上一页</td></tr>
+ <tr><td class="mono">↓ ↑ 或 j k</td><td>下一行 / 上一行</td></tr>
+ <tr><td class="mono">g / G</td><td>到开头 / 到结尾</td></tr>
+ <tr><td class="mono">/关键词 回车</td><td>往下找</td></tr>
+ <tr><td class="mono">?关键词 回车</td><td>往上找</td></tr>
+ <tr><td class="mono">n / N</td><td>下一个 / 上一个找到的</td></tr>
+ <tr><td class="mono">F</td><td>像 tail -f 一样跟着看新内容，Ctrl+C 回来</td></tr>
+ <tr><td class="mono">h</td><td>全部按键的帮助</td></tr>
+ <tr><td class="mono"><b>q</b></td><td><b>退出</b></td></tr>
+</table>
+<div>
+ <div class="card c-app"><h3>最下面一行告诉你状态</h3><p class="mono" style="margin-top:6px">numbers.txt</p><p>刚打开，显示文件名</p><p class="mono" style="margin-top:6px">:</p><p>正在中间，等你按键</p><p class="mono" style="margin-top:6px">users.txt (END)</p><p>已经到文件末尾</p></div>
+ <div class="card c-oth" style="margin-top:10px"><h3>常用选项</h3><p><span class="mono">less -N 文件</span> 显示行号</p><p><span class="mono">命令 | less</span> 分页看命令的输出</p></div>
+</div>
+</div>
+<div class="caption">状态栏文字为实测输出。</div>
+</div></body></html>

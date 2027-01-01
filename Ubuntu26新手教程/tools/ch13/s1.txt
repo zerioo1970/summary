@@ -1,0 +1,21 @@
+mkdir -p ~/ch13
+cd ~/ch13
+cp /etc/passwd users.txt
+seq 1 100 > numbers.txt
+cat users.txt | head -3
+cat -n /etc/shells
+cat /etc/hostname /etc/shells
+cat /usr/bin/ls | head -c 40
+head numbers.txt
+head -n 3 numbers.txt
+tail -n 3 numbers.txt
+tail -n +98 numbers.txt
+head -n -97 numbers.txt
+wc -l numbers.txt users.txt
+cat /var/log/apt/history.log | head
+#b less numbers.txt\r
+#sleep 1
+#b q
+cat nosuch
+cat ~/ch13
+exit

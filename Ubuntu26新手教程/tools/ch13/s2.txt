@@ -1,0 +1,17 @@
+cd ~/ch13
+echo "07:00 start" > app.log
+(for i in 1 2 3; do sleep 1; echo "07:0$i request $i" >> app.log; done) &
+tail -f app.log
+#sleep 4
+^C
+tail -n 2 app.log
+head -n 20 numbers.txt | tail -n 3
+sed -n '18,20p' numbers.txt
+#b less -N users.txt\r
+#sleep 1
+#b /zhang\r
+#sleep 1
+#b q
+tail -f nosuch.log
+file /usr/bin/ls
+exit

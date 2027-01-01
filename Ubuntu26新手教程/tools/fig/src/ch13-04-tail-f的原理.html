@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">tail -f：文件末尾一有新内容就显示出来</div>
+<div style="display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;gap:6px">
+ <div class="card c-tool"><h3>程序</h3><p>网站、数据库等在运行中不断往日志末尾追加新的一行</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-ubu"><h3>app.log</h3><p class="mono" style="font-size:12.5px">07:00 start<br>07:01 request 1<br>07:02 request 2<br><b>07:03 request 3</b> ← 新的</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-app"><h3>tail -f app.log</h3><p>先显示最后 10 行，然后<b>不退出</b>，一直等着；有新行就马上显示</p></div>
+</div>
+<table class="t" style="margin-top:14px;font-size:14.5px">
+ <tr><th style="width:30%">写法</th><th>区别</th></tr>
+ <tr><td class="mono">tail -f 文件</td><td>跟着这个文件。文件被改名、换成新文件（日志轮转，第 79 章）后，就跟丢了</td></tr>
+ <tr><td class="mono">tail -F 文件</td><td>文件被换掉或还不存在时，会不断重试，换成新文件后接着跟。看长期运行的日志用它</td></tr>
+ <tr><td class="mono">tail -n 50 -f 文件</td><td>先显示最后 50 行再开始跟</td></tr>
+</table>
+<div class="note">停止：按 Ctrl+C。它不会影响正在写日志的程序，只是你不看了。</div>
+</div></body></html>

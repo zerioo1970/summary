@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">head 和 tail 取哪几行（numbers.txt 里是 1 到 100，每行一个数）</div>
+<table class="t" style="font-size:15px">
+ <tr><th style="width:34%">命令</th><th style="width:22%">结果（实测）</th><th>记法</th></tr>
+ <tr><td class="mono">head numbers.txt</td><td>1 到 10</td><td>不写行数默认 10 行</td></tr>
+ <tr><td class="mono">head -n 3 numbers.txt</td><td>1、2、3</td><td>开头 3 行</td></tr>
+ <tr><td class="mono">tail -n 3 numbers.txt</td><td>98、99、100</td><td>最后 3 行</td></tr>
+ <tr><td class="mono">tail -n +98 numbers.txt</td><td>98、99、100</td><td>带 + 号：<b>从第 98 行开始</b>到最后</td></tr>
+ <tr><td class="mono">head -n -97 numbers.txt</td><td>1、2、3</td><td>带 - 号：<b>除了最后 97 行</b>都要</td></tr>
+ <tr><td class="mono">head -n 20 numbers.txt | tail -n 3</td><td>18、19、20</td><td>先取前 20 行，再取其中最后 3 行 = 第 18–20 行</td></tr>
+</table>
+<div class="note">最后一行用了管道 |（第 16 章），把 head 的输出交给 tail 继续处理。取中间某几行也可以用 sed -n '18,20p' 文件（第 22 章）。</div>
+</div></body></html>
