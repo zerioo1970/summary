@@ -30,7 +30,7 @@
 | √ 第 3 章 3.3 | `snap` 目录 | 第 36 章 |
 | √ 第 5 章 5.1、5.4 | sudo 的用法和密码 | 第 33 章 |
 | √ 第 5 章 常见问题 4 | `sed -i 's/\r$//'` 去掉 CRLF | 第 22 章 |
-| 第 5 章 5.1 | `adm` 组能看系统日志 | 第 47 章 |
+| √ 第 5 章 5.1 | `adm` 组能看系统日志 | 第 47 章 |
 | 第 5 章 常见问题 6 | `wsl --export`/`--import` 还原 | 第 6 章 |
 | √ 第 4、5 章 | 首次打开后 `sudo apt update && sudo apt upgrade`（Windows 不会自动更新 Ubuntu） | 第 35 章 |
 | √ 第 5、6 章 | sudo-rs 输入密码时显示 `*`（pwfeedback 默认 true），提示 `[sudo: authenticate] Password:` | 第 33 章实测核对 |
@@ -52,5 +52,5 @@
 | 第 10 章 10.5 | /tmp 是否 tmpfs：`findmnt /tmp` | 第 49 章 |
 | √ 第 10 章 10.5 | 粘滞位 t | 第 32 章 |
 | √ 第 10 章 常见问题 5 | apt upgrade 时配置文件冲突提示、.dpkg-dist | 第 35 章实测 |
-| 第 10 章 10.4 | /var/log/syslog 不存在，用 journalctl | 第 47 章 |
+| √ 第 10 章 10.4 | /var/log/syslog 不存在，用 journalctl | 第 47 章 |
 | 第 10 章 | apt clean 清缓存 | 第 35、60 章 |

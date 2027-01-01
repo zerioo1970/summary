@@ -52,8 +52,8 @@
 | 五 Shell 脚本 | 25–30 | ✅ |
 | 六 用户和权限 | 31–33 | ✅ |
 | 七 软件管理 | 34–36 | ✅ |
-| 八 进程管理和服务 | 37–47 | 第 37–46 章 ✅，**第 47 章**待写 |
-| 九 磁盘管理 | 48–61 | 📝 |
+| 八 进程管理和服务 | 37–47 | ✅ |
+| 九 磁盘管理 | 48–61 | **第 48 章**起待写 |
 | 十 网络 | 62–76 | 📝 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
@@ -131,7 +131,7 @@
 44. [资源占用排查：CPU、内存、OOM 和端口](docs/第44章-资源占用排查.md)：按固定步骤看整机、找进程、查证据和复测，free 与 MemAvailable，OOM killer 日志，端口冲突定位
 45. [systemd 和服务：用 systemctl 管理长期程序](docs/第45章-systemd和服务.md)：systemd、unit 和 PID 1，查看状态，启动/停止/重启/重载，active 与 enabled，WSL systemd 和时间同步
 46. [写自己的服务：Restart、MemoryMax、CPUQuota 和 ulimit](docs/第46章-写自己的服务.md)：service 文件三部分，验证与安装，失败重启，cgroup 内存和 CPU 上限，Shell ulimit 与 systemd Limit
-47. 看日志：`journalctl` 按服务、按时间、按级别筛选，实时跟踪日志
+47. [看日志：用 journalctl 找到故障证据](docs/第47章-看日志journalctl.md)：journal 来源，按服务/启动/时间/级别筛选，实时跟踪，输出格式，持久存储和空间管理
 
 ### 第九部分 磁盘管理
 
