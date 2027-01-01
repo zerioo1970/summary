@@ -5,6 +5,8 @@
 set -e
 T=/projects/sandbox/.tools; M=$T/mysql84; D=${DATADIR:-$T/data84}; RUN=$T/run
 export LD_LIBRARY_PATH=$T/lib
+# 读者的电脑在中国，系统时区是北京时间；写作环境默认是 UTC
+export TZ=Asia/Shanghai
 mkdir -p $RUN
 if [ ! -d "$D" ]; then
   $M/bin/mysqld --no-defaults --user=root --basedir=$M --datadir=$D --initialize-insecure --log-error=$RUN/init.err

@@ -1,0 +1,8 @@
+$ mysql -u root -p
+pw Root#2026
+SELECT VERSION(), NOW(), USER(), DATABASE();
+SELECT VERSION(), NOW(), USER(), DATABASE()\G
+SELECT 'abc
+'\c
+USE shopp;
+exit

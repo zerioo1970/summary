@@ -5,6 +5,7 @@
   pw Root#2026                回答 Enter password:（不显示）
   其余行                      原样输入给 mysql>；空行也会输入
   # 开头                      注释，跳过
+  ^C                          发送 Ctrl+C
 """
 import os, pty, sys, time, select, re, shlex
 T = '/projects/sandbox/.tools'
@@ -50,7 +51,9 @@ def run(argv, lines):
     alive = wait_prompt()
     for ln in lines:
         if not alive: break
-        if ln.startswith('pw '):
+        if ln == '^C':
+            os.write(fd, b'\x03')
+        elif ln.startswith('pw '):
             os.write(fd, ln[3:].encode() + b'\n')
         else:
             os.write(fd, ln.encode() + b'\n')

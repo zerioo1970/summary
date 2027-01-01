@@ -62,7 +62,7 @@
 
 | 部分 | 章 | 约用时 | 状态 |
 |---|---|---|---|
-| **一 认识和安装** | **1–5** | 5 小时 | 📝 第 1–3 章 ✅ |
+| **一 认识和安装** | **1–5** | 5 小时 | 📝 第 1–4 章 ✅ |
 | 二 数据库和表 | 6–10 | 5.5 小时 | 📝 |
 | 三 增删改 | 11–13 | 3 小时 | 📝 |
 | 四 查询基础 | 14–18 | 5.5 小时 | 📝 |
@@ -92,7 +92,7 @@
 3. [在 Ubuntu 26.04 服务器上安装 MySQL 8.4](docs/第03章-在Ubuntu服务器上安装MySQL.md)
    - `apt install mysql-server`、`systemctl status mysql`；为什么 Ubuntu 上的 root 不用密码就能登录（`auth_socket` 认证）
    - `mysql_secure_installation` 每一问的作用；Windows 和 Ubuntu 上文件位置对照
-4. 用 mysql 命令行客户端连接
+4. [用 mysql 命令行客户端连接](docs/第04章-用mysql命令行客户端连接.md)
    - `mysql -u root -p`、`-h`、`-P`、`-D` 的作用；提示符 `mysql>` 和 `->`；分号、`\G` 竖着显示、`\c` 取消、`exit`
    - `SELECT VERSION(), NOW(), USER();` 第一条查询；ERROR 1045 密码错、ERROR 2003 连不上的处理
 5. 图形工具 DBeaver 和配置文件

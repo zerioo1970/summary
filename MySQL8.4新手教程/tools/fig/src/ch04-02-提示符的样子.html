@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">提示符告诉你：客户端在等什么</div>
+<table class="t">
+<tr><th style="width:16%">提示符</th><th style="width:38%">意思</th><th>怎么办</th></tr>
+<tr><td class="mono">mysql&gt;</td><td>准备好了，等你输入新的语句</td><td>输入 SQL，以分号结束</td></tr>
+<tr><td class="mono">&nbsp;&nbsp;&nbsp;&nbsp;-&gt;</td><td>上一行的语句<b>还没结束</b>（没有遇到分号）</td><td>继续输入；写完了就补一个 <span class="mono">;</span></td></tr>
+<tr><td class="mono">&nbsp;&nbsp;&nbsp;&nbsp;'&gt;</td><td>有一个单引号 <span class="mono">'</span> 没有配对，后面的内容都被当成字符串</td><td>补一个 <span class="mono">'</span>，再补 <span class="mono">;</span>；或者输入 <span class="mono">'\c</span> 放弃</td></tr>
+<tr><td class="mono">&nbsp;&nbsp;&nbsp;&nbsp;"&gt;</td><td>双引号 <span class="mono">"</span> 没有配对</td><td>补一个 <span class="mono">"</span></td></tr>
+<tr><td class="mono">&nbsp;&nbsp;&nbsp;&nbsp;`&gt;</td><td>反引号 <span class="mono">`</span> 没有配对</td><td>补一个 <span class="mono">`</span></td></tr>
+<tr><td class="mono">&nbsp;&nbsp;&nbsp;&nbsp;/*&gt;</td><td>注释 <span class="mono">/*</span> 没有结束</td><td>补 <span class="mono">*/</span></td></tr>
+</table>
+<div class="note">客户端按回车时并不马上发送，它要等一条语句完整了（遇到不在引号里的分号）才发给服务器。</div>
+</div></body></html>

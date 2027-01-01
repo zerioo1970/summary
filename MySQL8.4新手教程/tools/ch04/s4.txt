@@ -1,0 +1,9 @@
+$ mysql -u root -p -N -e "SHOW DATABASES;"
+pw Root#2026
+$ mysql -u root -p
+pw Root#2026
+SELECT * FROM product;
+SELECT 'abc
+^C
+SELECT 1;
+exit
