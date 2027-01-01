@@ -64,7 +64,7 @@
 | 一 原理和准备 | 1–5 | ✅ |
 | 二 驱动的安装和使用 | 6–10 | ✅ |
 | 三 建立连接 | 11–14 | ✅ |
-| 四 执行 SQL | 15–23 | 📝 |
+| 四 执行 SQL | 15–23 | ✍ 1/9 |
 | 五 存储过程 | 24–26 | 📝 |
 | 六 数据类型、中文和日期 | 27–29 | 📝 |
 | 七 WebForm 实战和发布 | 30–35 | 📝 |
@@ -100,7 +100,7 @@
 
 ### 第四部分 执行 SQL
 
-15. **查一个值：ExecuteScalar**：统计发票张数、合计金额，返回值的类型
+15. **[查一个值：ExecuteScalar](docs/%E7%AC%AC15%E7%AB%A0-%E6%9F%A5%E4%B8%80%E4%B8%AA%E5%80%BC%EF%BC%9AExecuteScalar.md)**：统计发票张数、合计金额，返回值的类型
 16. **逐行读数据：ExecuteReader**：按列名取值，判断 `DBNull`
 17. **整表读出来：MySqlDataAdapter 和 DataTable**：`Fill`，遍历 DataTable
 18. **参数化查询**：`@参数` 的写法，`Parameters.Add` 和 `AddWithValue`，演示 SQL 注入
