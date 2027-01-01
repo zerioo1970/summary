@@ -12,7 +12,7 @@
 
 - 上一章你已经会了：`map` + `key` 渲染列表、不可变更新、条件渲染（`&&` 和 `? :`）。
 - 起点代码：仓库 `code/ch05C/price-list`（不含练习答案）。在 `D:\react-study\price-list` 执行 `npm run dev`。
-- 预计耗时：25 分钟。
+- 预计耗时：40 分钟。
 
 ## 正文
 
@@ -169,9 +169,11 @@ export function ProductForm() {
 | `onChange={(e) => setCode(e.target.value)}` | `e.target` 是触发事件的那个输入框，`.value` 是它现在的内容。直接写在 JSX 里的箭头函数，TypeScript 能从 `onChange` 推断出 `e` 的类型，不用手写 |
 | `onChange={handlePriceChange}` | 单价用了另一种写法：把处理函数单独定义出来，这里只写函数名。下一小节细讲 |
 | `<label>编号 <input /></label>` | 输入框写在 `label` 里面，点文字也能把光标放进输入框 |
-| `<select value={category}>` | 下拉框也一样受控：`value` 决定选中哪项 |
+| `<select value={category}>` | 下拉框也一样受控：`value` 决定选中哪项。`value` 和选项上显示的文字有什么区别，6A.4 节讲 |
 
-React 的 `onChange` 在**每输入一个字符**时都触发，这和原生 HTML 里「离开输入框才触发 change」不同。
+React 的 `onChange` 在**每输入一个字符**时都触发，这和原生 HTML 里「离开输入框才触发 change」不同。每触发一次就 `setXxx` 一次，`ProductForm` 整个函数重新执行一次（第 4C.4 节的情况 ②）。state 在 `ProductForm` 里，所以它的父组件 `App` 和表格不会跟着渲染。React 只改页面上真正变了的地方，输入框本身没有被换掉，所以光标不会跳，也不会卡。
+
+单价为什么不用 `<input type="number">`：那样浏览器只让输入数字，但 `e.target.value` 拿到的**仍然是字符串**（实测是 `'12'`），转换和校验一步都省不了。本教程统一用普通输入框，第 6C 章再做数字校验。
 
 #### 单价为什么单独写成函数
 
@@ -226,12 +228,197 @@ src/components/ProductForm.tsx(13,30): error TS7006: Parameter 'e' implicitly ha
 
 每次实验后改回。
 
+### 6A.4 其他表单控件：下拉框、复选框、多行文本框
+
+业务表单里除了输入框，最常见的还有下拉框、复选框（「是否启用」）和多行文本框（「备注」）。它们都按受控的方式写，但各有一个和输入框不一样的地方：
+
+| 控件 | 受控时写什么 | 读用户的输入 | state 的类型 | 和输入框不一样的地方 |
+| --- | --- | --- | --- | --- |
+| 下拉框 `<select>` | `value={state}` | `e.target.value` | 字符串 | 拿到的是选中项的 `value`，不是显示的文字 |
+| 复选框 `<input type="checkbox">` | `checked={state}` | `e.target.checked` | `true` / `false` | 用 `checked`，不用 `value` |
+| 多行文本框 `<textarea>` | `value={state}` | `e.target.value` | 字符串 | 没有不同，写法和输入框一样 |
+
+**下拉框的 value 和显示文字**：`<option value="consumable">耗材</option>` 里，`耗材` 是给人看的；`consumable` 是这一项的值，选中后存进 state、以后交给后端。上面 6A.3 的表单里两者写得一样（`<option value="耗材">耗材</option>`），看不出区别；实际项目里后端常常要的是编码，这时两者就不同了。还有三条规则：
+
+- **state 决定选中哪一项**：state 等于哪个 `option` 的 `value`，下拉框就显示哪一项。state 的初始值就是默认选中项。
+- **`value=""` 常用来表示「请选择」或「全部」**：初始值给 `''`，一开始就显示这一项。第 16A 章的「全部」就是这样写的。
+- **选项可以用 `map` 生成**：和生成表格行一样，每个 `option` 要写 `key`。
+
+#### 💻 最小可运行代码
+
+新建 `src/components/ControlsDemo.tsx`，这是一个临时演示组件，本章收尾时删掉：
+
+```tsx
+// src/components/ControlsDemo.tsx（6A.4 版本：临时演示其他表单控件，本章收尾时删掉）
+import { useState } from 'react'
+
+// 下拉框的选项：value 是存进 state、交给后端的值，label 是给人看的文字
+const CATEGORIES = [
+  { value: 'probe', label: '探头' },
+  { value: 'host', label: '主机' },
+  { value: 'consumable', label: '耗材' },
+]
+
+export function ControlsDemo() {
+  // 下拉框：state 存的是选中那一项的 value。'' 对应下面的「请选择」
+  const [categoryValue, setCategoryValue] = useState('')
+  // 复选框：state 是 true / false，不是字符串
+  const [enabled, setEnabled] = useState(true)
+  // 多行文本框：和单行输入框一样，值是字符串
+  const [remark, setRemark] = useState('')
+
+  return (
+    <section>
+      <h2>其他表单控件（临时演示）</h2>
+      <label>
+        分类{' '}
+        <select value={categoryValue} onChange={(e) => setCategoryValue(e.target.value)}>
+          <option value="">请选择</option>
+          {/* 用 map 生成选项，和生成表格行一样要写 key */}
+          {CATEGORIES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {/* 复选框受控用 checked，读用户的选择用 e.target.checked */}
+        <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} /> 启用
+      </label>
+      <label>
+        备注 <textarea value={remark} onChange={(e) => setRemark(e.target.value)} />
+      </label>
+      <p>
+        state：categoryValue = '{categoryValue}'，enabled = {String(enabled)}，remark = '{remark}'
+      </p>
+    </section>
+  )
+}
+```
+
+用下面的内容整个替换 `src/App.tsx`，在表单下面放上它：
+
+```tsx
+// src/App.tsx（6A.4 版本：表单下面临时放一个 ControlsDemo）
+import { useState } from 'react'
+import type { Product } from './types.ts'
+import { initialProducts } from './data.ts'
+import { PageHeader } from './components/PageHeader.tsx'
+import { PageFooter } from './components/PageFooter.tsx'
+import { ProductForm } from './components/ProductForm.tsx'
+import { ControlsDemo } from './components/ControlsDemo.tsx'
+
+function App() {
+  // 尖括号里写明 state 的类型：Product 数组
+  const [products, setProducts] = useState<Product[]>(initialProducts)
+
+  function handleDelete(id: number) {
+    // filter 返回一个新数组，原数组不动
+    setProducts(products.filter((p) => p.id !== id))
+  }
+
+  function handleRestock(id: number) {
+    // map 返回新数组；要改的那一行用 { ...p, stock: 新值 } 生成新对象，其余行原样保留
+    setProducts(products.map((p) => (p.id === id ? { ...p, stock: p.stock + 1 } : p)))
+  }
+
+  return (
+    <main>
+      <PageHeader />
+      <p>共 {products.length} 种产品</p>
+      {/* 条件 ? A : B：二选一。列表空了显示提示，否则显示表格 */}
+      {products.length === 0 ? (
+        <p className="empty">暂无产品</p>
+      ) : (
+        <table className="product-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>名称</th>
+              <th>单价（元）</th>
+              <th>库存</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr key={p.id}>
+                <td>{p.code}</td>
+                <td>
+                  {p.name}
+                  {/* 条件 && A：条件成立才显示 A，否则什么都不显示 */}
+                  {p.stock === 0 && <span className="out-of-stock">缺货</span>}
+                </td>
+                <td>{p.price.toLocaleString()}</td>
+                {/* 库存少于 5 用红色提醒：三元表达式也可以用在属性上 */}
+                <td className={p.stock < 5 ? 'low' : undefined}>{p.stock}</td>
+                <td>
+                  {/* 要把 p.id 传进去，所以包一层箭头函数，点击时才执行 */}
+                  <button type="button" onClick={() => handleRestock(p.id)}>入库 +1</button>{' '}
+                  <button type="button" onClick={() => handleDelete(p.id)}>删除</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {/* 第 6 章：表单先独立工作，第 8A 章再把录入的产品加进上面的表格 */}
+      <ProductForm />
+      <ControlsDemo />
+      <PageFooter />
+    </main>
+  )
+}
+
+export default App
+```
+
+#### 🔍 拆解运行结果
+
+表单下面出现「其他表单控件（临时演示）」。实测：
+
+| 操作 | 最后一行显示 |
+| --- | --- |
+| 刚打开 | `state：categoryValue = ''，enabled = true，remark = ''`，下拉框显示「请选择」，复选框是勾上的 |
+| 下拉框选「耗材」、去掉「启用」的勾、备注填「先联系张医生」 | `state：categoryValue = 'consumable'，enabled = false，remark = '先联系张医生'` |
+
+下拉框上看到的是「耗材」，state 里是 `consumable`。
+
+#### 改坏一处试试
+
+**⑤ 复选框读成了 value。** 把 `setEnabled(e.target.checked)` 改成 `setEnabled(e.target.value)`，`npx tsc -b` 报：
+
+```text
+src/components/ControlsDemo.tsx(36,78): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SetStateAction<boolean>'.
+```
+
+复选框的 `value` 是一个固定的字符串，和勾没勾上无关，勾选状态在 `checked` 里。TypeScript 看到要把字符串存进 `boolean` 的 state，直接拦住了。
+
+**⑥ 复选框只写 checked 不写 onChange。** 删掉复选框的 `onChange={...}`，点它。实测勾去不掉，控制台报：
+
+```text
+You provided a `checked` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultChecked`. Otherwise, set either `onChange` or `readOnly`.
+```
+
+和 6A.3 改坏 ① 的输入框是同一个问题。
+
+**⑦ state 不等于任何一个选项。** 把 `useState('')` 改成 `useState('xyz')`。实测下拉框显示「请选择」，最后一行却显示 `categoryValue = 'xyz'`。没有哪个 `option` 的 `value` 是 `'xyz'`，浏览器只好显示第一项，但 state 并没有变成 `''`。如果这时直接保存，交给后端的是 `'xyz'`。初始值一定要是某个选项的 `value`。
+
+每次实验后改回。
+
+#### 本章收尾
+
+删掉 `src/components/ControlsDemo.tsx`，把 `src/App.tsx` 换回 6A.1 的版本（仓库 `code/ch06A/price-list/src/App.tsx`）。第 6B 章从那里接着写。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
 | 输入框打不进字，控制台 `You provided a value prop to a form field without an onChange handler` | 写了 `value` 没写 `onChange` | 补上 `onChange={(e) => setXxx(e.target.value)}`；只想给初始值就用 `defaultValue` |
 | 写成 `onChange={setCode}`，报 `TS2322: Type 'Dispatch<SetStateAction<string>>' is not assignable to type 'ChangeEventHandler<HTMLInputElement, HTMLInputElement>'.` | `onChange` 传进来的是事件对象，不是字符串。直接交给 `setCode` 会把整个事件对象存进 state | 包一层：`onChange={(e) => setCode(e.target.value)}` |
+| 下拉框显示的是「耗材」，保存到后端的却是 `consumable` 之类的编码 | 下拉框的值是选中项的 `value`，不是显示的文字（6A.4 节） | 正常现象，按后端要的值写 `value`，给人看的写在标签中间 |
+| 复选框怎么点都勾不上或去不掉 | 只写了 `checked` 没写 `onChange`，或者用了 `e.target.value` | 写 `checked={state}` 和 `onChange={(e) => setXxx(e.target.checked)}` |
 | 写成 `useState<string>()` 不给初始值，第一次输入时控制台报 `A component is changing an uncontrolled input to be controlled.` | 初始值是 `undefined`，React 认为这个输入框一开始是「不受控」的，输入后又变成受控 | 输入框的 state 一律给初始值 `''` |
 
 ## 🎯 动手练习
