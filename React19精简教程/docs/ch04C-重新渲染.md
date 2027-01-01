@@ -10,7 +10,7 @@
 
 - 上一章你已经会了：`onClick` 交函数本身、用 `MouseEvent<HTMLButtonElement>` 标注事件参数、按住 Shift 一次加 10。
 - 起点代码：仓库 `code/ch04B/price-list`（不含练习答案）。在 `D:\react-study\price-list` 执行 `npm run dev`，按 `F12` 打开「控制台」。
-- 预计耗时：30 分钟。
+- 预计耗时：40 分钟。
 
 ## 正文
 
@@ -126,6 +126,97 @@ Uncaught Error: Too many re-renders. React limits the number of renders to preve
 
 `setQuantity(...)` 在渲染时就执行 → 触发重新渲染 → 渲染时又执行 → ……无限循环。React 发现后停止并报错，整个应用都显示不出来。改回 `onClick={handleAdd}`。
 
+### 4C.4 什么会让组件重新渲染
+
+前面只看到一种情况：组件自己的 state 变了，它就重新渲染。完整的规则是下面三条，满足任何一条，React 就会调用这个组件函数：
+
+| 情况 | 例子 |
+| --- | --- |
+| ① 组件第一次显示在页面上 | 打开页面时，每个 `QuantityPicker` 各渲染一次 |
+| ② 组件自己的 state 变了（调用了 `setXxx`，并且新值和旧值不同） | 点第一张卡片的「+」，第一个 `QuantityPicker` 重新渲染 |
+| ③ 它的**父组件**重新渲染了 | 父组件重新渲染时，里面的所有子组件都跟着重新渲染，**不管传给子组件的 props 变没变** |
+
+第 ③ 条最容易想错。很多人以为「props 变了子组件才渲染」，其实 props 只能由父组件传，父组件一渲染，子组件就跟着渲染，props 一样也会。React 接着对比新旧结果，页面上没变的地方不会改动，所以多渲染几次通常不影响使用。
+
+还有一点同样重要：**重新渲染不会清空子组件的 state**。子组件的 state 只有在它从页面上移除时才清空（第 4D 章实测）。
+
+```mermaid
+graph TB
+    A["App 重新渲染"] --> B["三个 ProductCard 跟着渲染<br/>props 和上次一样"]
+    B --> C["三个 QuantityPicker 跟着渲染"]
+    C --> D["各自取回 React 记住的 quantity<br/>2、0、0，不会回到 0"]
+```
+
+#### 💻 最小可运行代码
+
+现在的 `App` 没有 state，没法让它重新渲染。临时给它加一个 state 和一个按钮，用下面的内容整个替换 `src/App.tsx`：
+
+```tsx
+// src/App.tsx（4C.4 版本：临时实验，看父组件重新渲染时子组件会怎样，本节结束后改回）
+import { useState } from 'react'
+import type { Product } from './types.ts'
+import { PageHeader } from './components/PageHeader.tsx'
+import { ProductCard } from './components/ProductCard.tsx'
+import { PageFooter } from './components/PageFooter.tsx'
+import { Panel } from './components/Panel.tsx'
+
+// 标注 : Product 后，少写字段或类型不对，这里就会报错
+const probe: Product = { id: 1, code: 'P-001', name: '凸阵探头 C5-2', category: '探头', price: 12800, stock: 6 }
+// 多一个探头，「探头」分组里才有两张卡片
+const linear: Product = { id: 2, code: 'P-002', name: '线阵探头 L12-5', category: '探头', price: 15600, stock: 3 }
+const gel: Product = { id: 4, code: 'C-001', name: '耦合剂 250ml', category: '耗材', price: 18, stock: 120 }
+
+function App() {
+  // 临时实验：给 App 一个 state，点按钮就让 App 重新渲染
+  const [clicks, setClicks] = useState(0)
+  console.log(`App 渲染，clicks = ${clicks}`)
+
+  return (
+    <main>
+      <PageHeader />
+      <button type="button" onClick={() => setClicks(clicks + 1)}>App 的按钮：点了 {clicks} 次</button>
+      {/* 同一个 Panel，中间放的东西不同：这次是两张卡片 */}
+      <Panel title="探头">
+        <ProductCard product={probe} />
+        <ProductCard product={linear} />
+      </Panel>
+      <Panel title="耗材">
+        {/* 耗材按「瓶」计，传 unit 覆盖默认的「台」 */}
+        <ProductCard product={gel} unit="瓶" />
+      </Panel>
+      <PageFooter />
+    </main>
+  )
+}
+
+export default App
+```
+
+#### 🔍 拆解运行结果
+
+在第一张卡片上点 2 次「+」，数量变成 2。点控制台左上角的 🚫 清空，然后点页头下面的「App 的按钮」。实测控制台打印（每行两遍是 `StrictMode`，4C.2 讲过）：
+
+```text
+App 渲染，clicks = 1
+App 渲染，clicks = 1
+QuantityPicker 渲染，quantity = 2
+QuantityPicker 渲染，quantity = 2
+QuantityPicker 渲染，quantity = 0
+QuantityPicker 渲染，quantity = 0
+QuantityPicker 渲染，quantity = 0
+QuantityPicker 渲染，quantity = 0
+```
+
+| 现象 | 说明 |
+| --- | --- |
+| `App` 渲染了 | 情况 ②：`App` 自己的 state `clicks` 变了 |
+| 三个 `QuantityPicker` 也渲染了 | 情况 ③：父组件渲染，子组件跟着渲染。`ProductCard` 收到的 `product` 和上次完全一样，照样渲染 |
+| 第一张卡片的数量还是 2 | 重新渲染不清空 state，`useState(0)` 返回的是 React 记住的 2 |
+
+对照 4C.2 的实测：点卡片里的「+」，只有那一个 `QuantityPicker` 渲染，`App` 和别的卡片都不动。**渲染从 state 变了的那个组件开始往下传，不会往上传。**
+
+实验做完，把 `App.tsx` 换回第 4B 章结束时的样子（仓库 `code/ch04C/price-list/src/App.tsx`）。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
@@ -133,6 +224,7 @@ Uncaught Error: Too many re-renders. React limits the number of renders to preve
 | 页面空白，控制台报 `Too many re-renders` | `onClick={setXxx(...)}` 或 `onClick={handleXxx()}`，在渲染时就调用了修改 state 的函数 | 交给 `onClick` 函数本身：`onClick={handleAdd}`；需要传参数时写箭头函数：`onClick={() => setQuantity(0)}` |
 | 调用 `setQuantity` 后马上 `console.log(quantity)`，打印的还是旧值 | 本次渲染的 `quantity` 是固定的快照，新值在下一次渲染才拿得到 | 需要新值时，先算出来存到变量：`const next = quantity + 1; setQuantity(next); console.log(next)` |
 | 同一个处理函数里连着两次 `setQuantity(quantity + 1)`，只加了 1 | 两次用的都是同一张快照里的 `quantity` | 改成 `setQuantity((q) => q + 1)` |
+| 以为子组件的 props 没变就不会重新渲染，或者担心父组件一渲染，子组件里填的数量就没了 | 父组件渲染时子组件一定跟着渲染；但重新渲染不会清空 state | 记住 4C.4 的三种情况；state 只在组件从页面上移除时清空（第 4D 章） |
 | 开发时每个组件的 `console.log` 都打印两次，以为代码执行了两遍出了问题 | `StrictMode` 在开发模式下故意把每次渲染执行两次 | 正常现象，打包后只执行一次。正因为如此，渲染时不要做有副作用的事 |
 
 ## 🎯 动手练习
