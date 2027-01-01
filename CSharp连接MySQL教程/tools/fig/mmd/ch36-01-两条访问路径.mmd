@@ -1,0 +1,10 @@
+flowchart LR
+  subgraph A[路径一：链接服务器]
+    W1[WebForm 页面] --> S1[SQL Server]
+    S1 --> L[链接服务器 inputiv]
+    L --> M1[(MySQL)]
+  end
+  subgraph B[路径二：C# 直连]
+    W2[WebForm 页面] -->|SqlConnection| S2[(SQL Server)]
+    W2 -->|MySqlConnection| M2[(MySQL)]
+  end
