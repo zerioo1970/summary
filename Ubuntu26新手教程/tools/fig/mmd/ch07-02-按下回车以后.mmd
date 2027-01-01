@@ -1,0 +1,7 @@
+graph TB
+    A["你输入 head -n 2 /etc/os-release<br/>按回车"] --> B["终端把这一行<br/>交给 bash"]
+    B --> C["bash 按空格拆成四段<br/>head、-n、2、/etc/os-release"]
+    C --> D["bash 找到第一段对应的程序<br/>/usr/bin/head"]
+    D --> E["运行 head<br/>把后面三段交给它"]
+    E --> F["head 读文件前 2 行<br/>输出给终端显示"]
+    F --> G["head 结束<br/>bash 再显示提示符"]

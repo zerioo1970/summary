@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一条命令由三部分组成：命令名、选项、参数</div>
+<div style="font-family:'DejaVu Sans Mono',monospace;font-size:28px;text-align:center;margin:10px 0 6px">
+<span class="col" style="background:#fbeee6">head</span> <span class="col" style="background:#eaf2fb">-n 2</span> <span class="col" style="background:#e9f7ef">/etc/os-release</span>
+</div>
+<div class="grid g3" style="margin-top:10px">
+ <div class="card c-ubu"><h3>命令名</h3><p>要运行哪个程序。必须写在最前面，区分大小写</p><p class="mono" style="margin-top:6px">head</p></div>
+ <div class="card c-app"><h3>选项</h3><p>以 <span class="mono">-</span> 或 <span class="mono">--</span> 开头，调整命令的做法。有的选项后面还要跟一个值</p><p class="mono" style="margin-top:6px">-n 2（只显示 2 行）</p></div>
+ <div class="card c-tool"><h3>参数</h3><p>命令要处理的对象，通常是文件或目录</p><p class="mono" style="margin-top:6px">/etc/os-release</p></div>
+</div>
+<div class="note">各部分之间用空格隔开，空格多打几个也没关系，但不能不打：<span class="mono">ls-l</span> 会被当成一个叫「ls-l」的命令。选项和参数都可以没有，例如只输入 <span class="mono">ls</span>。</div>
+</div></body></html>
