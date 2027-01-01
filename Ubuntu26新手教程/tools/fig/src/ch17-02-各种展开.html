@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">bash 运行命令前的几种「替换」（结果都是实测的）</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:18%">名称</th><th style="width:30%">写法</th><th style="width:32%">变成</th><th>常见用途</th></tr>
+ <tr><td>大括号展开</td><td class="mono">file-{a,b,c}.txt<br>{01..12}</td><td class="mono">file-a.txt file-b.txt file-c.txt<br>01 02 … 12</td><td>一次建多个目录、按月份生成名字</td></tr>
+ <tr><td>~ 展开</td><td class="mono">~/ch17</td><td class="mono">/home/zhang/ch17</td><td>家目录里的路径</td></tr>
+ <tr><td>变量</td><td class="mono">$USER、$HOME</td><td class="mono">zhang、/home/zhang</td><td>第 19 章</td></tr>
+ <tr><td>命令替换</td><td class="mono">$(pwd)<br>$(ls | wc -l)</td><td class="mono">/home/zhang/ch17<br>3</td><td>把命令的输出放进另一条命令</td></tr>
+ <tr><td>算术</td><td class="mono">$((3 + 4))<br>$((10 / 3))、$((10 % 3))</td><td class="mono">7<br>3、1</td><td>计数、简单计算（只有整数）</td></tr>
+ <tr><td>通配符</td><td class="mono">*.conf*</td><td class="mono">app.conf app.conf.bak</td><td>第 15 章</td></tr>
+</table>
+</div></body></html>
