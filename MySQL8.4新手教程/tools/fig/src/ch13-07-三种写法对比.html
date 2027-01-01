@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">遇到唯一键重复时，三种写法的区别</div>
+<table class="t"><tr><th></th><th>ON DUPLICATE KEY UPDATE</th><th>INSERT IGNORE</th><th>REPLACE</th></tr>
+<tr><td>不存在</td><td>插入</td><td>插入</td><td>插入</td></tr>
+<tr><td>已存在</td><td class="yes"><b>按你列出的列更新</b></td><td>跳过，旧行原样保留</td><td class="no">删旧行再插入</td></tr>
+<tr><td>原 id</td><td>保留</td><td>保留</td><td class="no">可能变成新 id</td></tr>
+<tr><td>没写的列</td><td>保留旧值</td><td>保留旧值</td><td class="no">变成默认值/NULL</td></tr>
+<tr><td>适合</td><td>库存、价格等同步</td><td>明确允许跳过重复行</td><td>很少使用；确认接受删除语义时</td></tr></table>
+</div></body></html>

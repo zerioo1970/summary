@@ -1,0 +1,42 @@
+$ mysql -u root -p
+pw Root#2026
+DROP DATABASE IF EXISTS demo;
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE product_import (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(20) NOT NULL,
+  name VARCHAR(50) NOT NULL,
+  category_id INT UNSIGNED NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  UNIQUE KEY uk_code (code)
+);
+SHOW VARIABLES LIKE 'secure_file_priv';
+SHOW VARIABLES LIKE 'local_infile';
+LOAD DATA LOCAL INFILE '/projects/sandbox/.tools/run/product-import.csv'
+INTO TABLE product_import
+CHARACTER SET utf8mb4
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(code, name, category_id, price, stock);
+SET GLOBAL local_infile = ON;
+exit
+$ mysql -u root -p --local-infile=1 -D demo
+pw Root#2026
+LOAD DATA LOCAL INFILE '/projects/sandbox/.tools/run/product-import.csv'
+INTO TABLE product_import
+CHARACTER SET utf8mb4
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(code, name, category_id, price, stock);
+SELECT * FROM product_import ORDER BY id;
+SHOW WARNINGS;
+exit
+$ mysql -u root -p -D demo
+pw Root#2026
+SET GLOBAL local_infile = OFF;
+DROP DATABASE demo;
+exit

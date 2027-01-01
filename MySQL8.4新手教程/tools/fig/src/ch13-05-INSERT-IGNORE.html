@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">INSERT IGNORE：把一部分错误降级成警告，继续处理</div>
+<table class="t"><tr><th>输入（实测）</th><th>普通 INSERT</th><th>INSERT IGNORE</th></tr>
+<tr><td>唯一 code='P001' 重复</td><td class="no">ERROR 1062，停止</td><td>跳过这一行，Warning 1062，旧行不变</td></tr>
+<tr><td>VARCHAR(10) 放 CODE-TOO-LONG</td><td class="no">ERROR 1406</td><td class="no">截成 CODE-TOO-L，Warning 1265，仍插入</td></tr>
+<tr><td>DECIMAL 放 '12abc'</td><td class="no">ERROR 1366</td><td class="no">转成 12.00，Note 1265，仍插入</td></tr></table>
+<div class="note">IGNORE 不等于「只忽略重复」。它还可能让错误数据被截短、转换后进入表，所以不能把它当成万能的报错消除器。每次都要立即 SHOW WARNINGS 并核对。</div></div></body></html>

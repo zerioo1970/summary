@@ -1,0 +1,27 @@
+$ mysql -u root -p
+pw Root#2026
+DROP DATABASE IF EXISTS demo;
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE stock_import (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(20) NOT NULL,
+  name VARCHAR(50) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_code (code)
+);
+INSERT INTO stock_import (code, name, price, stock) VALUES
+('P100', '便携主机', 100000.00, 5),
+('P200', '凸阵探头', 12000.00, 20)
+AS new
+ON DUPLICATE KEY UPDATE name = new.name, price = new.price, stock = new.stock;
+INSERT INTO stock_import (code, name, price, stock) VALUES
+('P100', '便携主机（升级版）', 108000.00, 8),
+('P300', '耦合剂', 35.50, 500)
+AS new
+ON DUPLICATE KEY UPDATE name = new.name, price = new.price, stock = new.stock;
+SELECT * FROM stock_import ORDER BY id;
+DROP DATABASE demo;
+exit

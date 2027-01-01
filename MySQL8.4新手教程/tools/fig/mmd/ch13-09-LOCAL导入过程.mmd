@@ -1,0 +1,4 @@
+graph TB
+    A["Windows 客户端读取<br/>D:/mysql-study/product-import.csv"] --> B["mysql --local-infile=1<br/>把文件内容发给服务器"]
+    B --> C["服务器按 LOAD DATA 的<br/>字符集、分隔符、换行解析"]
+    C --> D["写入 product_import<br/>3 行"]

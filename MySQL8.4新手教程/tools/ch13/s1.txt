@@ -1,0 +1,47 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE stock_import (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(20) NOT NULL,
+  name VARCHAR(50) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_code (code)
+);
+INSERT INTO stock_import (code, name, price, stock)
+VALUES ('PRB-C5-2', '凸阵探头 C5-2', 12800.00, 20)
+AS new
+ON DUPLICATE KEY UPDATE
+  name = new.name,
+  price = new.price,
+  stock = new.stock;
+SELECT * FROM stock_import;
+INSERT INTO stock_import (code, name, price, stock)
+VALUES ('PRB-C5-2', '凸阵探头 C5-2（新包装）', 13500.00, 25)
+AS new
+ON DUPLICATE KEY UPDATE
+  name = new.name,
+  price = new.price,
+  stock = new.stock;
+SELECT * FROM stock_import;
+INSERT INTO stock_import (code, name, price, stock)
+VALUES ('PRB-C5-2', '凸阵探头 C5-2（新包装）', 13500.00, 25)
+AS new
+ON DUPLICATE KEY UPDATE
+  name = new.name,
+  price = new.price,
+  stock = new.stock;
+INSERT INTO stock_import (code, name, price, stock)
+VALUES ('PRB-L12-4', '线阵探头 L12-4', 15600.00, 12),
+       ('PRB-C5-2', '凸阵探头 C5-2', 13600.00, 30)
+AS new
+ON DUPLICATE KEY UPDATE price = new.price, stock = new.stock;
+SELECT * FROM stock_import ORDER BY id;
+INSERT INTO stock_import (code, name, price, stock)
+VALUES ('OLD', '旧写法', 1.00, 1)
+ON DUPLICATE KEY UPDATE stock = VALUES(stock);
+SHOW WARNINGS;
+exit

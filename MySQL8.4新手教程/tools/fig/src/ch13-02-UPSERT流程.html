@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ON DUPLICATE KEY UPDATE：同一条语句完成「不存在就插入，存在就更新」</div>
+<div class="term" style="font-size:13px">INSERT INTO stock_import (code, name, price, stock)
+VALUES ('PRB-C5-2', '凸阵探头 C5-2', 12800.00, 20) <span class="y">AS new</span>
+<span class="g">ON DUPLICATE KEY UPDATE</span>
+  name = new.name, price = new.price, stock = new.stock;</div>
+<div class="grid g2" style="margin-top:10px"><div class="card c-tool"><h3>code 不存在</h3><p>执行 INSERT<br>生成新 id<br><span class="yes">1 row affected</span></p></div><div class="card c-app"><h3>code 已存在（唯一键冲突）</h3><p>不报错，执行 UPDATE<br>id 保持不变<br><span class="yes">2 rows affected</span></p></div></div>
+<div class="note">这种「插入或更新」常叫 UPSERT（UPDATE + INSERT）。MySQL 没有 UPSERT 关键字，用 INSERT … ON DUPLICATE KEY UPDATE 实现。</div></div></body></html>

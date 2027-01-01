@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">REPLACE 不是 UPDATE：遇到重复键时，先删旧行，再插新行</div>
+<div class="row2"><div class="box c-db"><h3>原来的行</h3><table class="t" style="background:#fff"><tr><th>id</th><th>code</th><th>name</th></tr><tr><td class="no"><b>1</b></td><td>P001</td><td>原来的产品</td></tr></table></div><div class="box c-tool"><h3>REPLACE 后</h3><table class="t" style="background:#fff"><tr><th>id</th><th>code</th><th>name</th></tr><tr><td class="yes"><b>6</b></td><td>P001</td><td>替换后的产品</td></tr></table></div></div>
+<div class="arrow"><b>↓</b>旧 id=1 被 DELETE；再 INSERT，自动生成 id=6</div>
+<div class="result">Query OK, 2 rows affected（删除 1 行 + 插入 1 行）</div>
+<div class="note">没在 REPLACE 中列出的列不会保留旧值，而是用默认值或 NULL；外键、删除触发器也可能被触发。日常同步优先用 ON DUPLICATE KEY UPDATE。</div></div></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">CSV 每一行变成表里的一行，列按写出的顺序对应</div>
+<div class="term" style="font-size:13px">code,name,category_id,price,stock                  <span class="c">← 表头，IGNORE 1 LINES 跳过</span>
+ACC-CART,移动台车,4,2800.00,10
+ACC-COVER,"探头保护套,100只",4,260.00,50             <span class="c">← 内容有逗号，用双引号括住</span>
+ACC-GEL-W,耦合剂加热器,4,1200.00,8</div>
+<div class="arrow"><b>↓</b>FIELDS TERMINATED BY ','　OPTIONALLY ENCLOSED BY '"'</div>
+<table class="t"><tr><th>code</th><th>name</th><th>category_id</th><th>price</th><th>stock</th></tr><tr><td>ACC-COVER</td><td>探头保护套,100只</td><td>4</td><td>260.00</td><td>50</td></tr></table>
+<div class="note">CSV 必须保存为 UTF-8；Windows 换行是 
+；列顺序由 LOAD DATA 最后的 (code, name, category_id, price, stock) 明确指定，不依赖表的全部列。</div></div></body></html>

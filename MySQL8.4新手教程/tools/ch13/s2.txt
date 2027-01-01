@@ -1,0 +1,32 @@
+$ mysql -u root -p
+pw Root#2026
+DROP DATABASE IF EXISTS demo;
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE stock_import (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(10) NOT NULL,
+  name VARCHAR(20) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_code (code)
+);
+INSERT INTO stock_import (code, name, price, stock) VALUES ('P001', '原来的产品', 100.00, 10);
+INSERT IGNORE INTO stock_import (code, name, price, stock) VALUES ('P001', '想覆盖的产品', 200.00, 20);
+SHOW WARNINGS;
+SELECT * FROM stock_import;
+INSERT IGNORE INTO stock_import (code, name, price, stock) VALUES
+('P001', '重复产品', 300.00, 30),
+('P002', '新产品', 150.00, 15);
+SHOW WARNINGS;
+SELECT * FROM stock_import ORDER BY id;
+INSERT IGNORE INTO stock_import (code, name, price, stock) VALUES ('CODE-TOO-LONG', '名称也特别特别特别长', '12abc', -5);
+SHOW WARNINGS;
+SELECT * FROM stock_import ORDER BY id;
+REPLACE INTO stock_import (code, name, price, stock) VALUES ('P001', '替换后的产品', 250.00, 25);
+SELECT * FROM stock_import ORDER BY id;
+REPLACE INTO stock_import (code, name, price, stock) VALUES ('P003', '全新产品', 300.00, 30);
+SELECT * FROM stock_import ORDER BY id;
+DROP DATABASE demo;
+exit
