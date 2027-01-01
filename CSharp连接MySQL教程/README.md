@@ -61,7 +61,7 @@
 
 | 部分 | 章节 | 状态 |
 |---|---|---|
-| 一 原理和准备 | 1–5 | ✍ 3/5 |
+| 一 原理和准备 | 1–5 | ✍ 4/5 |
 | 二 驱动的安装和使用 | 6–10 | 📝 |
 | 三 建立连接 | 11–14 | 📝 |
 | 四 执行 SQL | 15–23 | 📝 |
@@ -80,7 +80,7 @@
 1. **[C# 程序是怎样和 MySQL 对话的](docs/%E7%AC%AC01%E7%AB%A0-CSharp%E7%A8%8B%E5%BA%8F%E6%98%AF%E6%80%8E%E6%A0%B7%E5%92%8CMySQL%E5%AF%B9%E8%AF%9D%E7%9A%84.md)**：客户端和服务器、3306 端口、驱动的作用，ADO.NET 的 Connection / Command / DataReader / DataAdapter 各管什么
 2. **[准备练习用的 MySQL 8.4](docs/%E7%AC%AC02%E7%AB%A0-%E5%87%86%E5%A4%87%E7%BB%83%E4%B9%A0%E7%94%A8%E7%9A%84MySQL8.4.md)**：没有 MySQL 时在 Windows 上装一个；建练习库 `invoice_demo`、表和示例数据，建程序专用账号
 3. **[先测网络和账号，装好图形工具](docs/%E7%AC%AC03%E7%AB%A0-%E5%85%88%E6%B5%8B%E7%BD%91%E7%BB%9C%E5%92%8C%E8%B4%A6%E5%8F%B7%EF%BC%8C%E8%A3%85%E5%A5%BD%E5%9B%BE%E5%BD%A2%E5%B7%A5%E5%85%B7.md)**：从 Windows 测 3306 端口，用 `mysql` 客户端以程序账号登录，用 DBeaver 看表和数据、执行 `.sql` 脚本
-4. **建第一个控制台项目**：在 VS 2026 里建「控制台应用(.NET Framework)」，认识项目文件、`App.config`、引用；试一下用 `SqlConnection` 连 MySQL，看它为什么连不上
+4. **[建第一个控制台项目](docs/%E7%AC%AC04%E7%AB%A0-%E5%BB%BA%E7%AC%AC%E4%B8%80%E4%B8%AA%E6%8E%A7%E5%88%B6%E5%8F%B0%E9%A1%B9%E7%9B%AE.md)**：在 VS 2026 里建「控制台应用(.NET Framework)」，认识项目文件、`App.config`、引用；试一下用 `SqlConnection` 连 MySQL，看它为什么连不上
 5. **最快跑通一次：连上 MySQL 查出版本**：用 NuGet 装 MySql.Data，写 10 行代码打开连接、执行 `SELECT VERSION()`；先跑通，细节在后面各章展开
 
 ### 第二部分 驱动的安装和使用
