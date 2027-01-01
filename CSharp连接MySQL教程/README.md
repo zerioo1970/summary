@@ -66,7 +66,7 @@
 | 三 建立连接 | 11–14 | ✅ |
 | 四 执行 SQL | 15–23 | ✅ |
 | 五 存储过程 | 24–26 | ✅ |
-| 六 数据类型、中文和日期 | 27–29 | 📝 |
+| 六 数据类型、中文和日期 | 27–29 | ✍ 1/3 |
 | 七 WebForm 实战和发布 | 30–35 | 📝 |
 | 八 对照和进阶 | 36–37 | 📝 |
 | 附录 | A–E | 📝 |
@@ -118,7 +118,7 @@
 
 ### 第六部分 数据类型、中文和日期
 
-27. **MySQL 类型和 C# 类型对照**：整数、无符号、decimal、tinyint(1) 和 bool、文本、二进制
+27. **[MySQL 类型和 C# 类型对照](docs/%E7%AC%AC27%E7%AB%A0-MySQL%E7%B1%BB%E5%9E%8B%E5%92%8CCSharp%E7%B1%BB%E5%9E%8B%E5%AF%B9%E7%85%A7.md)**：signed / unsigned 整数、decimal / double、tinyint(1) 和 bool、文本、二进制
 28. **中文和 utf8mb4**：乱码和 `Incorrect string value` 的原因，表、连接、网页三处编码
 29. **日期时间**：datetime 和 timestamp、零日期 `0000-00-00`、时区
 
