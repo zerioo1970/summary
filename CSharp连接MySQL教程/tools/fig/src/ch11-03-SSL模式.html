@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">SslMode 决定连接要不要加密</div>
+<table class="t"><tr><th style="width:20%">值</th><th>驱动怎样做</th><th style="width:30%">适合</th></tr>
+<tr><td class="mono">Preferred<br><span class="tag">默认</span></td><td>服务器支持 SSL 就加密；不支持就退回不加密</td><td>练习、兼容旧服务器；不能保证一定加密</td></tr>
+<tr><td class="mono">Required</td><td>必须加密，但不验证证书是谁签的</td><td>内网服务器、自签证书（仍要防中间人）</td></tr>
+<tr><td class="mono">VerifyCA</td><td>必须加密；验证证书由可信 CA 签发</td><td>正式环境，按 CA 验证</td></tr>
+<tr><td class="mono">VerifyFull</td><td>必须加密；验证 CA，还验证证书里的主机名</td><td class="yes">正式环境最严格</td></tr>
+<tr><td class="mono">Disabled</td><td>完全不加密，账号密码和数据可能被截获</td><td class="no">只用于隔离的练习环境；不要在公网使用</td></tr></table>
+<div class="note">MySql.Data 26.10.0 已不支持旧值 <span class="mono">None</span>，要写 Disabled。认证和 RSA 公钥问题第 14 章详讲。</div></div></body></html>

@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">三个容易混淆的设置，管的是三个阶段</div>
+<div class="layer c-net"><div class="name">Connection Timeout<br><span class="small">默认 15 秒</span></div><div class="desc"><b>打开连接时</b>最多等多久：连 TCP、SSL 握手、账号认证。超时发生在 <span class="mono">conn.Open()</span></div></div>
+<div class="arrow"><b>↓</b>连接已打开</div>
+<div class="layer c-db"><div class="name">Default Command Timeout<br><span class="small">默认 30 秒</span></div><div class="desc"><b>每条 SQL 执行时</b>最多等多久。可以再用 <span class="mono">cmd.CommandTimeout</span> 单独覆盖。超时发生在 Execute… / Fill</div></div>
+<div class="arrow"><b>↓</b>用完关闭</div>
+<div class="layer c-tool"><div class="name">Pooling + Max Pool Size<br><span class="small">默认 true / 100</span></div><div class="desc"><b>连接池</b>保存关闭后的物理连接，下次复用；每种连接字符串最多保留 100 个。第 13、37 章详讲</div></div>
+<div class="note">连接超时和命令超时不是一回事。SQL 查询慢，改 Connection Timeout 没有用；服务器连不上，改 Command Timeout 也没有用。</div></div></body></html>
