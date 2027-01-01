@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">手册分成几个章节：同一个名字可能在不同章节各有一页</div>
+<div class="grid g2">
+<table class="t" style="font-size:14px">
+ <tr><th style="width:20%">章节</th><th>内容</th></tr>
+ <tr><td><b>1</b></td><td>普通用户的命令（ls、head、passwd）</td></tr>
+ <tr><td>2、3</td><td>给程序员的系统调用和函数库</td></tr>
+ <tr><td>4</td><td>设备文件（/dev 下的）</td></tr>
+ <tr><td><b>5</b></td><td>配置文件的格式（/etc/passwd、fstab）</td></tr>
+ <tr><td>6</td><td>游戏</td></tr>
+ <tr><td>7</td><td>杂项和概念说明</td></tr>
+ <tr><td><b>8</b></td><td>系统管理命令（一般要 root，如 useradd）</td></tr>
+</table>
+<div>
+ <div class="card c-tool"><h3>passwd (1)</h3><p><span class="mono">man passwd</span><br>改密码的 <b>命令</b></p></div>
+ <div class="card c-app" style="margin-top:12px"><h3>passwd (5)</h3><p><span class="mono">man 5 passwd</span><br>/etc/passwd 这个 <b>文件</b> 的格式</p></div>
+ <div class="note">不写章节号时，man 打开编号最小的那一页。<span class="mono">man -f passwd</span> 列出它在哪些章节有页面。</div>
+</div>
+</div>
+</div></body></html>

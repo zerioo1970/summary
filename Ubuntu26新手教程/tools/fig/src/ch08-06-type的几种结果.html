@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">type 命令名：先弄清它是什么，再决定怎样查帮助</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:28%">type 的输出（实测）</th><th style="width:16%">它是什么</th><th>查帮助用</th></tr>
+ <tr><td class="mono">cd is a shell builtin</td><td>bash 内置命令</td><td class="mono">help cd（没有独立的 man 页面，man cd 找不到）</td></tr>
+ <tr><td class="mono">head is /usr/bin/head<br>head is hashed (/usr/bin/head)</td><td>一个程序文件</td><td class="mono">head --help、man head</td></tr>
+ <tr><td class="mono">ll is aliased to `ls -alF'</td><td>别名：一个命令的简写（第 20 章）</td><td>查它背后的命令：<span class="mono">ls --help</span></td></tr>
+ <tr><td class="mono">-bash: type: xxx: not found</td><td>不存在</td><td>检查拼写，或者需要先安装（第 35 章）</td></tr>
+</table>
+<div class="note">hashed 的意思是 bash 已经记住了这个程序在哪里，下次不用再找，效果和「is /usr/bin/head」一样。</div>
+</div></body></html>

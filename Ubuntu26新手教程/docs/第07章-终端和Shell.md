@@ -550,7 +550,7 @@ ls　-l: command not found
 
 ## 参考资料
 
-- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)（bash 官方手册：Shell 怎样读取和拆分命令、PS1 和 PS2）
+- [Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html)（bash 官方手册：Shell 怎样读取和拆分命令、PS1 和 PS2）
 
 ## 下一章
 

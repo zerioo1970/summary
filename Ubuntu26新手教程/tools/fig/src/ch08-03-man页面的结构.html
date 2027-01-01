@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">man 手册页的结构：每一页都按同样的几节排列</div>
+<div class="grid g2" style="grid-template-columns:1.1fr 1fr;align-items:start">
+<div class="term" style="border-radius:8px;font-size:12.5px">PASSWD(5)        File Formats and Configuration       PASSWD(5)
+
+<span class="y">NAME</span>
+       passwd - the password file
+
+<span class="y">DESCRIPTION</span>
+       /etc/passwd contains one line for each user account,
+       with seven fields delimited by colons (“:”). ……
+
+<span class="y">FILES</span> ……
+<span class="y">SEE ALSO</span>
+       getent(1), login(1), passwd(1), shadow(5) ……
+
+<span style="background:#ddd;color:#000"> Manual page passwd(5) line 1 (press h for help or q to quit)</span></div>
+<table class="t" style="font-size:14px">
+ <tr><th>节</th><th>写什么</th></tr>
+ <tr><td class="mono">NAME</td><td>名字和一句话说明</td></tr>
+ <tr><td class="mono">SYNOPSIS</td><td>用法（格式同 --help 的 Usage）</td></tr>
+ <tr><td class="mono">DESCRIPTION</td><td>详细说明</td></tr>
+ <tr><td class="mono">OPTIONS</td><td>每个选项的说明</td></tr>
+ <tr><td class="mono">EXAMPLES</td><td>例子（不是每页都有）</td></tr>
+ <tr><td class="mono">FILES</td><td>相关的文件</td></tr>
+ <tr><td class="mono">SEE ALSO</td><td>相关的其他手册页，括号里是章节号</td></tr>
+</table>
+</div>
+<div class="note">第一行两端的 PASSWD(5) 表示「passwd，第 5 章节」。最下面反色的一行是状态栏，提示按 h 看帮助、按 q 退出。</div>
+</div></body></html>
