@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">snap：Ubuntu 的另一种软件包（实测 snap 2.76.3）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:20%"></th><th style="width:40%">apt（deb 包）</th><th>snap</th></tr>
+ <tr><td>来自</td><td>Ubuntu 软件源，本书用的都是它</td><td>Snap Store，由各软件厂商自己发布</td></tr>
+ <tr><td>依赖</td><td>和系统共用库（第 34 章）</td><td>自带所需的库，互相独立</td></tr>
+ <tr><td>更新</td><td>apt upgrade 时手动更新</td><td>后台自动更新</td></tr>
+ <tr><td>装在哪</td><td>/usr/bin 等</td><td>/snap 目录（第 3 章见过）</td></tr>
+ <tr><td>需要</td><td>—</td><td>snapd 服务，要有 systemd</td></tr>
+</table>
+<div class="note">写作环境没有 systemd，snap version 显示 snapd unavailable。WSL 开启 systemd 后 snap 可以用（第 6 章，⚠ 未实机验证）。本书只用 apt；同一个软件 apt 和 snap 都有时，优先用 apt 的版本。</div>
+</div></body></html>

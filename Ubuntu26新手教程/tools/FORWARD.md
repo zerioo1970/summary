@@ -7,7 +7,7 @@
 | 第 1 章 常见问题 3 | `wsl --update` 更新 WSL 内核 | 第 5 章 |
 | √ 第 2 章 2.3、常见问题 4 | Ubuntu Pro 开通方法（`pro status`、`sudo pro attach`，个人 5 台免费） | 第 35 章 |
 | 第 2 章 常见问题 1、5 | `do-release-upgrade` 升级系统、升级前备份 | 第 79 章 |
-| 第 2 章 2.5 | `apt-key` 删除后改用 `/etc/apt/keyrings/` | 第 36 章 |
+| √ 第 2 章 2.5 | `apt-key` 删除后改用 `/etc/apt/keyrings/` | 第 36 章 |
 | 第 2 章 2.5 | chrony 时间同步 | 第 45 章 |
 | 第 2 章 2.5 | `/tmp` 默认是 tmpfs，重启清空 | 第 10 章 |
 | 第 2 章 2.5 | OpenSSH 10.2 不支持 DSA 密钥 | 第 71 章 |
@@ -27,7 +27,7 @@
 | 第 4 章 4.5 | `wsl --manage` 移动、扩容、压缩 | 第 50 章 |
 | 第 4 章 常见问题 6 | `wsl --shutdown` | 第 5 章 |
 | 第 4 章 4.3 | 首次设置：`Create a default Unix user account`、密码、Ubuntu Insights 提问（脚本在 /usr/lib/wsl/wsl-setup、ubuntu-insights.sh） | 第 5 章 5.1 |
-| 第 3 章 3.3 | `snap` 目录 | 第 36 章 |
+| √ 第 3 章 3.3 | `snap` 目录 | 第 36 章 |
 | √ 第 5 章 5.1、5.4 | sudo 的用法和密码 | 第 33 章 |
 | √ 第 5 章 常见问题 4 | `sed -i 's/\r$//'` 去掉 CRLF | 第 22 章 |
 | 第 5 章 5.1 | `adm` 组能看系统日志 | 第 47 章 |

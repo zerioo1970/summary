@@ -51,8 +51,8 @@
 | 四 Shell 进阶 | 17–24 | ✅ |
 | 五 Shell 脚本 | 25–30 | ✅ |
 | 六 用户和权限 | 31–33 | ✅ |
-| 七 软件管理 | 34–36 | 第 34–35 章 ✅，**第 36 章**起待写 |
-| 八 进程管理和服务 | 37–47 | 📝 |
+| 七 软件管理 | 34–36 | ✅ |
+| 八 进程管理和服务 | 37–47 | **第 37 章**起待写 |
 | 九 磁盘管理 | 48–61 | 📝 |
 | 十 网络 | 62–76 | 📝 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
@@ -117,7 +117,7 @@
 
 34. [软件包和软件源的原理：deb 包、依赖、apt 和仓库](docs/第34章-软件包和软件源的原理.md)：`apt download` 和 `dpkg-deb -I/-c`、依赖和 `apt install -s`、`ubuntu.sources` 每一项、`apt update` 只更新索引、dpkg 和 apt 的分工、`dpkg -l/-L/-S/-s`、dpkg 缺依赖和 `--fix-broken`
 35. [用 apt 管理软件：安装、删除、升级、查询](docs/第35章-用apt管理软件.md)：`apt search --names-only`、`apt show`、`apt list`，看懂 install 的清单和 `Continue?`，remove / autoremove / purge 和 rc 状态，update / upgrade / full-upgrade，配置文件冲突（D、N、Y 和 .dpkg-dist），hold、history.log、Ubuntu Pro
-36. 换国内镜像源：26.04 使用 deb822 格式的 `/etc/apt/sources.list.d/ubuntu.sources`
+36. [换国内镜像源：deb822 格式、第三方软件源和 snap](docs/第36章-换国内镜像源.md)：镜像源为什么可靠、测速、备份后只替换两处 URIs、diff 和 `apt-cache policy` 验证、不要改 sources.list、`does not have a Release file`、Docker 源和 `/etc/apt/keyrings`、`apt-key` 已删除、`NO_PUBKEY`、snap
 
 ### 第八部分 进程管理和服务
 
