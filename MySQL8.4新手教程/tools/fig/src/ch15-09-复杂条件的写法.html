@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">复杂 WHERE 的写法：先翻译业务，再逐组组合</div>
+<div class="box c-db"><h3>业务：在售，并且（价格至少 30 万，或者库存不超过 2）</h3></div>
+<div class="down">↓ 先写两个小组</div>
+<div class="row2"><div class="box"><div class="mono">is_active = 1</div></div><div class="box"><div class="mono">price &gt;= 300000<br>OR stock &lt;= 2</div></div></div>
+<div class="down">↓ OR 组加括号，再用 AND 连接</div>
+<div class="term" style="font-size:14px">WHERE <span class="g">(price &gt;= 300000 OR stock &lt;= 2)</span>
+  AND <span class="y">is_active = 1</span></div>
+<div class="note">先分别执行每个小条件看结果，再组合；一行一个 AND/OR，缩进对齐。不要把五六个条件挤在一行。</div></div></body></html>

@@ -1,0 +1,14 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT id, code, price, stock, is_active
+FROM product
+WHERE (price >= 300000 OR stock <= 2) AND is_active = 1
+ORDER BY id;
+SELECT id, name, city, contact, phone
+FROM customer
+WHERE (phone IS NULL OR contact IS NULL)
+  AND city IN ('南京', '济南', '宁波')
+ORDER BY id;
+SELECT id, name FROM customer WHERE id NOT IN (1, 2, NULL);
+SELECT id, name FROM customer WHERE id NOT IN (1, 2);
+exit

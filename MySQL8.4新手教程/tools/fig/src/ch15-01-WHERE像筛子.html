@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">WHERE 像筛子：每一行算一次条件，只有结果为 TRUE 的行通过</div>
+<table class="t"><tr><th>product 行</th><th>条件 price &gt;= 100000</th><th>结果</th></tr><tr><td>T80，398000</td><td class="yes">TRUE</td><td class="yes">保留</td></tr><tr><td>P50，168000</td><td class="yes">TRUE</td><td class="yes">保留</td></tr><tr><td>V30，88000</td><td class="no">FALSE</td><td>丢弃</td></tr><tr><td>price 为 NULL（假设）</td><td>UNKNOWN</td><td>丢弃</td></tr></table>
+<div class="note">WHERE 只保留 TRUE。FALSE 和 UNKNOWN 都不返回；NULL 比较会产生 UNKNOWN，这是本章后半最重要的规则。</div></div></body></html>

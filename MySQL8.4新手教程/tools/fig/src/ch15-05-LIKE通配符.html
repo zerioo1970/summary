@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">LIKE：% 匹配任意长度，_ 恰好匹配一个字符</div>
+<table class="t"><tr><th>条件</th><th>能匹配</th><th>不能匹配</th></tr><tr><td class="mono">code LIKE 'PRB-%'</td><td>PRB-C5-2、PRB-L12-4</td><td>HOST-P50</td></tr><tr><td class="mono">name LIKE '%医院%'</td><td>南京鼓楼医院、杭州市中医院</td><td>深圳瑞安医疗设备有限公司</td></tr><tr><td class="mono">'ABC' LIKE 'A_C'</td><td>ABC（_ 是一个 B）</td><td>AC（中间少一个字符）</td></tr><tr><td class="mono">'A_1' LIKE 'A\_%'</td><td>A_1（\_ 表示真正的下划线）</td><td>AB1</td></tr></table>
+<div class="note">% 可以匹配 0 个、1 个或很多字符；_ 只匹配 1 个字符。搜索条件以 % 开头（如 '%医院%'）通常用不上普通索引，第 32 章讲。</div></div></body></html>
