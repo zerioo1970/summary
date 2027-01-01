@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">nice 值：越大越「客气」，越少抢 CPU</div>
+<div style="display:flex;align-items:center;gap:8px;margin:14px 20px">
+<div class="card c-kern" style="flex:1"><h3>-20</h3><p>最高优先级<br>最不客气</p></div><div style="font-size:24px">→</div><div class="card c-user" style="flex:1"><h3>0</h3><p>普通进程默认值</p></div><div style="font-size:24px">→</div><div class="card c-tool" style="flex:1"><h3>19</h3><p>最低优先级<br>最客气</p></div>
+</div>
+<table class="t" style="font-size:13.5px"><tr><th>规则</th><th>说明</th></tr><tr><td>普通用户</td><td>只能把自己的进程的 nice 值调大（降低优先级）；调小报 Permission denied</td></tr><tr><td>root / CAP_SYS_NICE</td><td>可以调小、提高优先级（⚠ 写作环境缺这个能力，未实测）</td></tr><tr><td>什么时候起作用</td><td>多个可运行进程争同一个 CPU 核心时；CPU 空闲时，低优先级进程照样全速运行</td></tr></table>
+</div></body></html>

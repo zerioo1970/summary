@@ -52,7 +52,7 @@
 | 五 Shell 脚本 | 25–30 | ✅ |
 | 六 用户和权限 | 31–33 | ✅ |
 | 七 软件管理 | 34–36 | ✅ |
-| 八 进程管理和服务 | 37–47 | 第 37–41 章 ✅，**第 42 章**起待写 |
+| 八 进程管理和服务 | 37–47 | 第 37–42 章 ✅，**第 43 章**起待写 |
 | 九 磁盘管理 | 48–61 | 📝 |
 | 十 网络 | 62–76 | 📝 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
@@ -126,7 +126,7 @@
 39. [实时监控：top 的每一行和 htop](docs/第39章-实时监控top和htop.md)：top 屏幕的两部分、load average 和 `nproc`、CPU 行 us/sy/id/wa/st、内存看 avail Mem、VIRT/RES/SHR、按键 P M 1 c k q、`top -b -n 1`、htop 的功能键
 40. [进程状态：R、S、D、T、Z，僵尸进程和孤儿进程](docs/第40章-进程状态.md)：每个状态字母和后缀、状态之间的变化、`kill -STOP` / `-CONT`、用 zombie.py 制造僵尸、kill 僵尸没用要处理父进程、孤儿被 PID 1 收养
 41. [信号和结束进程：kill、pkill、killall 和 trap](docs/第41章-信号和结束进程.md)：信号 0 和常用的 HUP/INT/KILL/TERM/CONT/STOP/TSTP、先 TERM 最后 KILL、`pkill -x/-f/-u` 和 killall、`trap` 清理、EXIT trap、HUP 重读配置
-42. 进程优先级：nice 值的原理，`nice`、`renice`
+42. [进程优先级：nice 和 renice](docs/第42章-进程优先级.md)：nice 值 -20 到 19、越大越让路，`nice -n` 启动、`renice -n -p` 调整、普通用户只能调大、NI/PRI/STAT 的 N、taskset 固定同一核心实测 96.2% 对 3.6%、nice 不是 CPU 上限
 43. 进程在用什么：`/proc/PID/` 里的信息，`lsof` 查打开的文件和端口，`fuser` 找占用文件的进程
 44. 资源占用排查：CPU 占满、内存不够（`free`、OOM killer、`dmesg`）、找出占用端口的进程，按固定步骤排查
 45. systemd 和服务：systemd 的原理，`systemctl` 启动、停止、重启、开机自启、查看状态
