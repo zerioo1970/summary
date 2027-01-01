@@ -1,0 +1,17 @@
+run cd ch14 && vim app.conf
+shot vim-open
+keys hello
+shot vim-normal-typing
+keys u
+keys \x1b
+keys G
+keys o
+shot vim-insert
+keys log=/var/log/app.log
+keys \x1b
+shot vim-esc
+keys :q
+keys \r
+shot vim-E37
+keys :wq\r
+wait 1

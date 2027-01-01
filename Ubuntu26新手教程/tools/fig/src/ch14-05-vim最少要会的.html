@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">vim 最少要会的：改一处、保存退出、或者放弃退出</div>
+<table class="t" style="font-size:15px">
+ <tr><th style="width:8%">步</th><th style="width:26%">按键</th><th>作用和底部显示（实测 vim 9.1）</th></tr>
+ <tr><td>1</td><td class="mono">vim app.conf</td><td>打开。底部显示 <span class="mono">"app.conf" 3L, 47B</span>：3 行、47 字节</td></tr>
+ <tr><td>2</td><td>方向键</td><td>把光标移到要改的地方（普通模式里方向键也能用）</td></tr>
+ <tr><td>3</td><td class="mono">i</td><td>进入插入模式，底部显示 <span class="mono">-- INSERT --</span>，在光标前输入</td></tr>
+ <tr><td>4</td><td>输入、退格</td><td>像记事本一样改</td></tr>
+ <tr><td>5</td><td class="mono">Esc</td><td>回到普通模式，<span class="mono">-- INSERT --</span> 消失</td></tr>
+ <tr><td>6a</td><td class="mono">:wq 回车</td><td>保存并退出</td></tr>
+ <tr><td>6b</td><td class="mono">:q! 回车</td><td>不保存，放弃这次所有修改并退出</td></tr>
+</table>
+<div class="note">只输 :q 而文件改过时，底部报 <span class="mono">E37: No write since last change (add ! to override)</span>：改过还没保存。要保存用 :wq，不要就用 :q!。</div>
+</div></body></html>

@@ -1,0 +1,4 @@
+run mkdir -p ch14 && cd ch14 && printf "server_name=web01\nport=8080\nroot=/var/www/html\n" > app.conf && nano app.conf
+shot open
+keys \x18
+wait 1

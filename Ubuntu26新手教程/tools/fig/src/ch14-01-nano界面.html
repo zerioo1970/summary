@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">nano 的界面（打开 app.conf、改了一个字以后）</div>
+<div class="term" style="border-radius:8px;font-size:14px"><span style="background:#ddd;color:#000">  GNU nano 8.7.1                       app.conf *                                </span> <span class="n">1</span>
+server_name=web01
+port=808<span style="background:#ffd866;color:#000">1</span>                                                                  <span class="n">2</span>
+root=/var/www/html
+
+
+
+                                [ Read 3 lines ]                                <span class="n">3</span>
+<span style="background:#ddd;color:#000">^G</span> Help      <span style="background:#ddd;color:#000">^O</span> Write Out <span style="background:#ddd;color:#000">^F</span> Where Is  <span style="background:#ddd;color:#000">^K</span> Cut       <span style="background:#ddd;color:#000">^T</span> Execute   <span style="background:#ddd;color:#000">^C</span> Location <span class="n">4</span>
+<span style="background:#ddd;color:#000">^X</span> Exit      <span style="background:#ddd;color:#000">^R</span> Read File <span style="background:#ddd;color:#000">^\</span> Replace   <span style="background:#ddd;color:#000">^U</span> Paste     <span style="background:#ddd;color:#000">^J</span> Justify   <span style="background:#ddd;color:#000">^/</span> Go To Line</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><td style="width:36px">①</td><td>标题栏：nano 版本和文件名。文件名后面的 <b>*</b> 表示改过了、还没保存</td></tr>
+ <tr><td>②</td><td>文件内容。光标在哪里，输入的字就加在哪里，和记事本一样</td></tr>
+ <tr><td>③</td><td>状态栏：显示提示和提问，例如读了几行、写了几行、要不要保存</td></tr>
+ <tr><td>④</td><td>快捷键提示：<b>^</b> 表示 Ctrl，<b>M-</b> 表示 Alt。^X Exit 就是按 Ctrl+X 退出</td></tr>
+</table>
+<div class="caption">屏幕文字为实测（nano 8.7.1，80×24 窗口）。</div>
+</div></body></html>
