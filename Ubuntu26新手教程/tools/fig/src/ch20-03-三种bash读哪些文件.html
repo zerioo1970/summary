@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">三种情况下启动的 bash，分别读哪些配置文件（实测）</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:30%">怎样启动</th><th style="width:22%">属于</th><th>读取的个人配置文件</th></tr>
+ <tr><td>打开 Ubuntu 窗口<br><span class="mono">bash -l</span></td><td>登录 Shell<br><span class="mono">$0</span> 是 <span class="mono">-bash</span></td><td><span class="mono">~/.profile</span>（它开头又读了 <span class="mono">~/.bashrc</span>）<br>实测先显示 [读了 .bashrc] 再显示 [读了 .profile]</td></tr>
+ <tr><td>在窗口里输入 <span class="mono">bash</span></td><td>非登录的交互式 Shell<br><span class="mono">$0</span> 是 <span class="mono">bash</span></td><td>只读 <span class="mono">~/.bashrc</span></td></tr>
+ <tr><td><span class="mono">bash 脚本.sh</span><br><span class="mono">bash -c '命令'</span></td><td>非交互式 Shell</td><td>都不读，所以别名、<span class="mono">~/.bashrc</span> 里的设置都没有</td></tr>
+</table>
+<div class="note">结论：别名、提示符、noclobber 这类「我自己打字时用」的设置写 ~/.bashrc；PATH 这类环境变量写 ~/.profile。改完用 source 让当前窗口马上生效。</div>
+</div></body></html>

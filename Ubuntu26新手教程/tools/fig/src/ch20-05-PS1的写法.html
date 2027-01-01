@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">PS1：提示符长什么样，由这个变量决定</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:38%">PS1 的值</th><th>提示符显示成（实测）</th></tr>
+ <tr><td class="mono">'\u@\h:\w\$ '</td><td class="mono">zhang@ZHANG-PC:~/ch20$</td></tr>
+ <tr><td class="mono">'[\t] \w\$ '</td><td class="mono">[06:14:39] ~/ch20$</td></tr>
+ <tr><td class="mono">'\W&gt; '</td><td class="mono">ch20&gt;</td></tr>
+ <tr><td class="mono">'\[\e[01;33m\]\u@\h\[\e[0m\]:\w\$ '</td><td><span class="mono" style="color:#b58900;font-weight:bold">zhang@ZHANG-PC</span><span class="mono">:~/ch20$</span>（用户名变黄色）</td></tr>
+</table>
+<table class="t" style="margin-top:10px;font-size:13.5px">
+ <tr><th style="width:16%">写法</th><th>含义</th><th style="width:16%">写法</th><th>含义</th></tr>
+ <tr><td class="mono">\u</td><td>用户名</td><td class="mono">\h</td><td>主机名</td></tr>
+ <tr><td class="mono">\w</td><td>当前目录，家目录显示成 ~</td><td class="mono">\W</td><td>只显示最后一级目录名</td></tr>
+ <tr><td class="mono">\t</td><td>时间 时:分:秒</td><td class="mono">\$</td><td>普通用户显示 $，root 显示 #</td></tr>
+ <tr><td class="mono">\e[01;33m</td><td>开始黄色粗体（32 绿、34 蓝、31 红）</td><td class="mono">\e[0m</td><td>恢复默认颜色</td></tr>
+</table>
+<div class="note">颜色代码必须包在 \[ 和 \] 中间，告诉 bash「这几个字符不占位置」，否则长命令换行会错乱。PS1 用单引号括起来。</div>
+</div></body></html>

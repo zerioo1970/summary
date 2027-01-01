@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">source 在当前 bash 里执行，bash 文件 另开一个 bash 执行</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>bash ~/.bashrc（没用）</h3><p>启动一个新的 bash（子程序）去执行文件</p><p style="margin-top:6px">里面定义的别名只留在子程序里，子程序结束就没了</p><p style="margin-top:6px">实测还会报：</p><p class="mono" style="font-size:12px">line 8: return: can only `return' from a function or sourced script</p><p style="margin-top:6px">之后输入 now：Command 'now' not found</p></div>
+ <div class="card c-tool"><h3>source ~/.bashrc（正确）</h3><p>让当前这个 bash 自己把文件从头读一遍</p><p style="margin-top:6px">里面的别名、变量、设置留在当前窗口</p><p style="margin-top:6px">实测之后输入 now：06:14:17</p><p style="margin-top:6px"><span class="mono">. ~/.bashrc</span>（一个点加空格）和 source 完全一样</p></div>
+</div>
+<div class="note">同样的道理：第 19 章说过子程序改的变量不会传回父程序。source 不开子程序，所以改动能留下来。</div>
+</div></body></html>

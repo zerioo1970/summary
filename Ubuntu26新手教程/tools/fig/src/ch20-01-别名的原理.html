@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">别名：bash 运行命令之前，先把第一个词换掉</div>
+<div style="display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;gap:6px">
+ <div class="card c-user"><h3>你输入</h3><p class="mono">ll /etc</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-ubu"><h3>bash 查别名表</h3><p class="mono">ll='ls -alF'</p><p style="margin-top:6px">第一个词是别名，就换成它的内容</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-app"><h3>实际运行</h3><p class="mono">ls -alF /etc</p></div>
+</div>
+<table class="t" style="margin-top:14px;font-size:14px">
+ <tr><th style="width:34%">写法</th><th>作用（都已实测）</th></tr>
+ <tr><td class="mono">alias</td><td>列出当前所有别名（Ubuntu 默认有 8 个）</td></tr>
+ <tr><td class="mono">alias lt='ls -lt'</td><td>定义别名，等号两边不能有空格，内容用单引号括起来</td></tr>
+ <tr><td class="mono">type lt</td><td class="mono">lt is aliased to `ls -lt'</td></tr>
+ <tr><td class="mono">\ls　或　command ls</td><td>这一次不用别名，运行原来的命令</td></tr>
+ <tr><td class="mono">unalias lt</td><td>删除别名</td></tr>
+</table>
+<div class="note">在命令行里定义的别名只在这个窗口有效，脚本（bash -c、bash 脚本.sh）里也用不了。想每次打开都有，写进 ~/.bash_aliases（20.3 节）。</div>
+</div></body></html>
