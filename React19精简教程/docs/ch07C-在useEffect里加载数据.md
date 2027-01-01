@@ -11,7 +11,7 @@
 - 上一章你已经会了：`useEffect` 的依赖数组，`[]` 表示只在第一次显示后执行。
 - 起点代码：仓库 `code/ch07B/price-list`（不含练习答案）。在 `D:\react-study\price-list` 执行 `npm run dev`。
 - 本章要用浏览器开发者工具的「控制台」和「网络（Network）」两个标签。
-- 预计耗时：35 分钟。
+- 预计耗时：50 分钟。
 
 ## 正文
 
@@ -19,7 +19,7 @@
 
 加载数据要用到三样 JavaScript 自带的东西。它们不是 React 的概念，但本章代码离不开，先讲清楚。
 
-**fetch**：浏览器自带的函数，向一个地址发 HTTP 请求。`fetch('/products.json')` 就是 GET 这个地址。
+**fetch**：浏览器自带的函数，向一个地址发 HTTP 请求。`fetch('/products.json')` 就是 GET 这个地址。GET 的意思是「向服务器要数据」；请求方法、状态码这些 HTTP 的细节，第 11A 章细讲。
 
 **Promise 和 await**：网络请求需要时间，`fetch` 不会停在那里等结果，而是马上返回一个 Promise（「承诺」，表示一个将来才有的结果）。在 Promise 前面写 `await`，代码就会在这一行「暂停」，等结果回来再往下执行，写起来像是按顺序执行的。`await` 只能写在 `async` 函数里：
 
@@ -32,7 +32,13 @@ async function load() {
 }
 ```
 
-「暂停」只暂停这个 `async` 函数，页面并不会卡住。实测在浏览器控制台里依次执行「打印 1 → 发 `fetch`（不 await）并在回来后打印 3 → 打印 2」，输出顺序是：
+「暂停」只暂停这个 `async` 函数，页面并不会卡住。在页面上打开控制台，输入下面这一行回车（`.then(...)` 表示「响应回来后执行括号里的函数」，照抄即可）：
+
+```js
+console.log('1 开始'); fetch('/products.json').then(() => console.log('3 响应回来了')); console.log('2 fetch 之后的下一行')
+```
+
+实测输出顺序是：
 
 ```text
 1 开始 | 2 fetch 之后的下一行 | 3 响应回来了
@@ -71,7 +77,7 @@ graph TB
 
 #### 💻 最小可运行代码
 
-**① 准备数据文件。** 新建 `public/products.json`，内容就是 `src/data.ts` 里的 5 个产品，改成 JSON 格式（属性名加双引号）：
+**① 准备数据文件。** 新建 `public/products.json`，内容就是 `src/data.ts` 里的 5 个产品，改成 JSON 格式。JSON 是一种纯文本的数据格式，写法像 JavaScript 的对象和数组，但更严格：属性名和字符串必须用双引号，不能写注释，最后一项后面不能有逗号。前后端之间传数据几乎都用它：
 
 ```json
 [
@@ -215,7 +221,9 @@ export default App
 | 现象 / 代码 | 说明 |
 | --- | --- |
 | 两次请求 | StrictMode 让 effect 执行了两次。第一次执行后组件被拆掉，清理函数把那一次的 `ignore` 设成 `true`，所以它的结果被丢弃，只有第二次的结果写进 state。正式版本只请求一次 |
-| `let ignore = false` 和 `return () => { ignore = true }` | 每次执行 effect 都有自己的一个 `ignore`。清理函数把它设成 `true`，这次请求的结果回来时就不再写进 state |
+| `let ignore = false` 和 `return () => { ignore = true }` | 每次执行 effect 都有自己的一个 `ignore`。清理函数把它设成 `true`，这次请求的结果回来时就不再写进 state。它真正要防的「先发后回」，7C.4 节演示 |
+| `await new Promise((resolve) => setTimeout(resolve, 1000))` | 故意等 1 秒，模拟网络慢，让「加载中…」看得见。照抄即可，不影响理解后面的代码 |
+| `throw new Error(...)` | 主动报错：这一行后面的代码不再执行，直接跳进 `catch`，错误信息就是括号里的文字 |
 | `async function load()` 写在 effect 里面 | effect 函数本身不能是 `async`，因为它只能返回清理函数或什么都不返回，`async` 函数会返回 Promise |
 | `const data: Product[] = await response.json()` | 这里是**信任**服务器返回的格式，TypeScript 不会在运行时检查。字段名对不上时页面会显示空白单元格，不会报错 |
 | `err instanceof Error ? err.message : String(err)` | `catch` 到的东西类型是 `unknown`（JavaScript 能 `throw` 任何值），确认是 `Error` 才能读 `message` |
@@ -233,10 +241,240 @@ export default App
 
 **② 忘了写依赖数组。** 把加载数据那个 effect 结尾的 `}, [])` 改成 `})`。实测 6 秒内「网络」里出现 6 次 `products.json` 请求，并且一直增加：加载成功 → `setProducts` 触发渲染 → 没有依赖数组，每次渲染后都执行 → 又发请求……改回 `[]`。
 
+### 7C.4 清理函数什么时候执行：挡住先发后回的请求
+
+7C.3 里 `ignore` 只在一个地方起了作用：开发时 `StrictMode` 让 effect 执行两次，第一次的结果被丢掉。它真正要防的是另一种情况，而且正式环境里也会发生。
+
+**白话定义**：依赖变了、effect 要重新执行时，React 会**先调用上一次 effect 返回的清理函数，再执行新的 effect**；组件从页面上移除时，也会调用一次清理函数。每次执行 effect，`let ignore = false` 都会新建一个**只属于这一次**的 `ignore`，清理函数改的就是它。所以清理函数一执行，上一次请求的结果回来时看到的是自己那个 `ignore === true`，就不写进 state。
+
+**业务场景**：先点产品 1，马上又点产品 2。产品 1 的请求先发出去，但网络慢，比产品 2 的请求**后回来**。如果不挡住，页面会先显示产品 2，过一会儿又被产品 1 的结果覆盖，选中的是 2，显示的却是 1。这叫竞态（race condition）。网速不稳定、接口有快有慢时都会遇到，第 16A 章「连点两次查询」也是这个问题。
+
+**反例（什么时候不该用）**：依赖是 `[]`、只在页面打开时执行一次的 effect，正式环境里不会有先发后回的问题；但 `ignore` 仍然要写，因为组件可能在请求回来之前就被移除了（比如换了页面，第 9A 章），这时不该再改它的 state。所以本教程所有发请求的 effect 都写 `ignore`。
+
+#### 🖼 图解
+
+```mermaid
+graph TB
+    A["点产品 1<br/>effect①：ignore① = false<br/>发请求 A"] --> B["马上点产品 2<br/>先调用清理函数①<br/>ignore① = true"]
+    B --> C["再执行 effect②<br/>ignore② = false，发请求 B"]
+    C --> D["0.3 秒：B 先回来<br/>ignore② 是 false，写进 state"]
+    D --> E["2 秒：A 后回来<br/>ignore① 是 true，丢弃"]
+```
+
+#### 💻 最小可运行代码
+
+新建 `src/components/RaceDemo.tsx`，这是一个临时演示组件，本章收尾时删掉。它故意让产品 1 的请求慢（2 秒），产品 2 的快（0.3 秒）：
+
+```tsx
+// src/components/RaceDemo.tsx（7C.4 版本：临时演示「先发的请求后回来」，本章收尾时删掉）
+import { useEffect, useState } from 'react'
+import type { Product } from '../types.ts'
+
+export function RaceDemo() {
+  // 选中的是哪个产品。一开始是 2
+  const [id, setId] = useState(2)
+  const [name, setName] = useState('')
+
+  // 依赖是 [id]：每次换产品，都重新执行一次 effect，发一次新请求
+  useEffect(() => {
+    let ignore = false
+    console.log(`effect 执行：开始加载产品 ${id}`)
+
+    async function load() {
+      const response = await fetch('/products.json')
+      const data: Product[] = await response.json()
+      // 模拟网速不一样：产品 1 的请求要 2 秒才回来，其他的 0.3 秒
+      await new Promise((resolve) => setTimeout(resolve, id === 1 ? 2000 : 300))
+      const found = data.find((p) => p.id === id)
+      if (ignore) {
+        console.log(`产品 ${id} 的结果回来了，但已经作废，丢弃`)
+        return
+      }
+      console.log(`产品 ${id} 的结果写进 state`)
+      setName(found ? found.name : '找不到')
+    }
+
+    load()
+    // 清理函数：下次执行这个 effect 之前（id 变了），或组件被移除时，React 调用它
+    return () => {
+      console.log(`清理函数：作废产品 ${id} 的请求`)
+      ignore = true
+    }
+  }, [id])
+
+  return (
+    <section>
+      <h2>先发后回（临时演示）</h2>
+      <button type="button" onClick={() => setId(1)}>看产品 1（慢）</button>{' '}
+      <button type="button" onClick={() => setId(2)}>看产品 2（快）</button>
+      <p>
+        当前选中：产品 {id}，显示的名称：{name}
+      </p>
+    </section>
+  )
+}
+```
+
+用下面的内容整个替换 `src/App.tsx`，在页脚上面放上它：
+
+```tsx
+// src/App.tsx（7C.4 版本：页脚上面临时放一个 RaceDemo）
+import { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
+import type { Product } from './types.ts'
+import { PageHeader } from './components/PageHeader.tsx'
+import { PageFooter } from './components/PageFooter.tsx'
+import { RaceDemo } from './components/RaceDemo.tsx'
+import { ProductForm } from './components/ProductForm.tsx'
+
+function App() {
+  // 数据一开始是空的，加载回来再填进去
+  const [products, setProducts] = useState<Product[]>([])
+  // 加载中、错误信息各用一个 state。第 7D 章会把这三个合成一个
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  // 依赖数组为空 []：只在组件第一次显示到页面上之后执行一次
+  useEffect(() => {
+    // 组件被移除后（或开发模式下第一次被 StrictMode 拆掉后）不再更新 state
+    let ignore = false
+
+    async function load() {
+      try {
+        // 模拟慢网络，便于看到「加载中」。正式代码删掉这一行
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        // 以 / 开头：从网站根目录取，对应项目里的 public/products.json
+        const response = await fetch('/products.json')
+        if (!response.ok) {
+          throw new Error(`服务器返回 ${response.status}`)
+        }
+        // response.json() 的类型是 Promise<any>，马上标注成 Product[]，不让 any 往下传
+        const data: Product[] = await response.json()
+        if (!ignore) {
+          setProducts(data)
+          setLoading(false)
+        }
+      } catch (err) {
+        if (!ignore) {
+          // catch 到的东西类型是 unknown，确认是 Error 才能读 message
+          setError(err instanceof Error ? err.message : String(err))
+          setLoading(false)
+        }
+      }
+    }
+
+    console.log('effect 执行：开始加载')
+    load()
+
+    // 清理函数：下次执行这个 effect 之前、或组件被移除时，React 会调用它
+    return () => {
+      ignore = true
+    }
+  }, [])
+
+  useEffect(() => {
+    document.title = `产品价格清单（${products.length} 种）`
+  }, [products.length])
+
+  function handleDelete(id: number) {
+    setProducts(products.filter((p) => p.id !== id))
+  }
+
+  function handleRestock(id: number) {
+    setProducts(products.map((p) => (p.id === id ? { ...p, stock: p.stock + 1 } : p)))
+  }
+
+  // 情况多时，在 return 之前用 if 算好要显示的内容，JSX 里只放结果
+  let content: ReactNode
+  if (loading) {
+    content = <p>加载中…</p>
+  } else if (error !== '') {
+    content = <p className="error">加载失败：{error}</p>
+  } else if (products.length === 0) {
+    content = <p className="empty">暂无产品</p>
+  } else {
+    content = (
+      <table className="product-table">
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>名称</th>
+            <th>单价（元）</th>
+            <th>库存</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {products.map((p) => (
+            <tr key={p.id}>
+              <td>{p.code}</td>
+              <td>
+                {p.name}
+                {p.stock === 0 && <span className="out-of-stock">缺货</span>}
+              </td>
+              <td>{p.price.toLocaleString()}</td>
+              <td className={p.stock < 5 ? 'low' : undefined}>{p.stock}</td>
+              <td>
+                <button type="button" onClick={() => handleRestock(p.id)}>入库 +1</button>{' '}
+                <button type="button" onClick={() => handleDelete(p.id)}>删除</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+
+  return (
+    <main>
+      <PageHeader />
+      <p>共 {products.length} 种产品</p>
+      {content}
+      <ProductForm />
+      <RaceDemo />
+      <PageFooter />
+    </main>
+  )
+}
+
+export default App
+```
+
+#### 🔍 拆解运行结果
+
+页面一打开显示「当前选中：产品 2，显示的名称：线阵探头 L12-5」。清空控制台，点「看产品 1（慢）」，紧接着（2 秒之内）点「看产品 2（快）」。实测控制台依次打印：
+
+```text
+清理函数：作废产品 2 的请求
+effect 执行：开始加载产品 1
+清理函数：作废产品 1 的请求
+effect 执行：开始加载产品 2
+产品 2 的结果写进 state
+产品 1 的结果回来了，但已经作废，丢弃
+```
+
+页面一直显示「产品 2，线阵探头 L12-5」。
+
+| 打印 | 说明 |
+| --- | --- |
+| 第 1、2 行 | `id` 从 2 变成 1：先清理上一次（产品 2），再执行新的 effect |
+| 第 3、4 行 | `id` 从 1 变成 2：先清理产品 1 那一次，它的 `ignore` 变成 `true`，再发产品 2 的请求 |
+| 第 5 行 | 产品 2 的请求先回来，它自己的 `ignore` 还是 `false`，正常写入 |
+| 第 6 行 | 产品 1 的请求后回来，它那个 `ignore` 已经是 `true`，结果被丢掉 |
+
+#### 改坏一处试试
+
+**③ 去掉 ignore 的判断。** 删掉 `RaceDemo.tsx` 里 `if (ignore) { ... }` 这 4 行，再照上面的顺序点一次。实测点完后先显示「产品 2，线阵探头 L12-5」，约 2 秒后变成「当前选中：产品 2，显示的名称：凸阵探头 C5-2」，最后一行打印变成 `产品 1 的结果写进 state`。选中的是 2，显示的是 1，这就是竞态。改回去。
+
+#### 本章收尾
+
+删掉 `src/components/RaceDemo.tsx`，把 `src/App.tsx` 换回 7C.3 的版本（仓库 `code/ch07C/price-list/src/App.tsx`）。第 7D 章从那里接着写。
+
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
+| 先点 A 再点 B，页面先显示 B，过一会儿又变成 A 的数据 | 先发的请求后回来，覆盖了后发的结果（竞态） | effect 里写 `ignore` 和清理函数，回来时先看 `ignore`（7C.4 节） |
 | 开发时每个请求都发了两次 | StrictMode 故意让 effect 执行两次 | 正常现象，正式版本只有一次。写好清理函数（`ignore = true`），保证重复执行也不出错 |
 | 请求不停地发 | effect 里调用了 `setState`，又没写依赖数组；或者依赖里放了每次渲染都新生成的对象/数组 | 只需加载一次就写 `[]`；依赖只放原始值（数字、字符串）或确实会变的 state |
 | `加载失败：Unexpected token '<', "<!doctype "... is not valid JSON` | 地址写错，开发服务器返回了 `index.html` | 核对 `fetch` 的地址，并在浏览器里直接打开这个地址看返回什么 |
