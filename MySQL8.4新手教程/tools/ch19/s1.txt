@@ -1,0 +1,13 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT COUNT(*) AS all_customers, COUNT(phone) AS customers_with_phone, COUNT(*) - COUNT(phone) AS customers_without_phone FROM customer;
+SELECT COUNT(DISTINCT city) AS city_count, COUNT(DISTINCT phone) AS phone_count FROM customer;
+SELECT SUM(amount) AS total_amount, AVG(amount) AS average_amount, MIN(amount) AS minimum_amount, MAX(amount) AS maximum_amount FROM orders WHERE status <> 4;
+SELECT COUNT(*) AS row_count, COUNT(score) AS non_null_count, SUM(score) AS total, AVG(score) AS average FROM (SELECT 100 AS score UNION ALL SELECT 80 UNION ALL SELECT NULL) AS sample;
+SELECT COUNT(*) AS row_count, SUM(amount) AS total_amount, AVG(amount) AS average_amount, MIN(amount) AS minimum_amount, MAX(amount) AS maximum_amount FROM orders WHERE id > 999;
+SELECT COALESCE(SUM(amount), 0) AS total_amount FROM orders WHERE id > 999;
+SELECT MIN(name) AS first_name, MAX(name) AS last_name FROM customer;
+SELECT status, COUNT(*) FROM orders;
+SELECT COUNT(remark) AS count_remark, COUNT(DISTINCT remark) AS distinct_remark FROM orders;
+SELECT COUNT(*) AS paid_orders, SUM(amount) AS paid_amount, AVG(amount) AS paid_average FROM orders WHERE status = 1;
+exit
