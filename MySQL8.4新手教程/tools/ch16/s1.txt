@@ -1,0 +1,13 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT id, code, price FROM product ORDER BY price DESC, id ASC LIMIT 5;
+SELECT id, code, stock FROM product ORDER BY stock ASC, id ASC LIMIT 6;
+SELECT id, code, stock FROM product ORDER BY stock DESC, id ASC LIMIT 6;
+SELECT id, order_no, order_time FROM orders ORDER BY order_time DESC, id DESC LIMIT 5 OFFSET 10;
+SELECT id, order_no, order_time FROM orders ORDER BY order_time DESC, id DESC LIMIT 10, 5;
+SELECT id, code, price FROM product ORDER BY price DESC, id DESC LIMIT 3;
+SELECT id, code, price FROM product WHERE (price < 88000.00 OR (price = 88000.00 AND id < 3)) ORDER BY price DESC, id DESC LIMIT 3;
+SELECT id, name, manager_id FROM employee ORDER BY manager_id IS NULL, manager_id, id;
+SELECT id, order_no, order_time FROM orders ORDER BY order_time DESC, id DESC LIMIT 5 OFFSET 5;
+SELECT id, code FROM product ORDER BY no_such_column;
+exit
