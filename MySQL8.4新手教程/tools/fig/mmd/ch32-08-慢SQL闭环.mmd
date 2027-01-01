@@ -1,0 +1,6 @@
+graph TB
+  A[慢日志发现 SQL] --> B[带真实参数复现]
+  B --> C[EXPLAIN 看计划]
+  C --> D[改写 SQL 或索引]
+  D --> E[EXPLAIN ANALYZE 复测]
+  E --> F[上线后继续观察]

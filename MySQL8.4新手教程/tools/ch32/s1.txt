@@ -1,0 +1,15 @@
+$ mysql -h 127.0.0.1 -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch32/examples.sql;
+EXPLAIN SELECT id FROM customer_search WHERE created_at >= '2026-01-02' AND created_at < '2026-01-03';
+EXPLAIN SELECT id FROM customer_search WHERE DATE(created_at)='2026-01-02';
+EXPLAIN SELECT id FROM customer_search WHERE customer_code='000777';
+EXPLAIN SELECT id FROM customer_search WHERE customer_code=777;
+SHOW WARNINGS;
+EXPLAIN SELECT id FROM customer_search WHERE note LIKE '%777';
+EXPLAIN SELECT id FROM customer_search WHERE customer_code='000777' OR note='客户备注-888';
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch32/exercises.sql;
+SELECT @@slow_query_log, @@long_query_time, @@slow_query_log_file;
+SELECT SLEEP(0.05) AS slept;
+DROP DATABASE ch32_test;
+exit

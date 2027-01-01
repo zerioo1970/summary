@@ -1,0 +1,8 @@
+# Query_time: 0.050391  Lock_time: 0.000000 Rows_sent: 1  Rows_examined: 1
+SET timestamp=1798809440;
+SELECT SLEEP(0.05) AS slept;
+# Time: 2027-01-01T13:17:20.441897Z
+# User@Host: root[root] @ localhost [127.0.0.1]  Id:     7
+# Query_time: 0.027157  Lock_time: 0.000010 Rows_sent: 0  Rows_examined: 0
+SET timestamp=1798809440;
+DROP DATABASE ch32_test;
