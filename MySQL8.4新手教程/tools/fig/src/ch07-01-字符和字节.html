@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">计算机里存的是字节：字符集规定「哪个字用哪几个字节表示」</div>
+<table class="t">
+<tr><th>字符</th><th>utf8mb4 的字节（实测 HEX）</th><th>字节数</th><th>GBK 的字节</th></tr>
+<tr><td style="font-size:20px">A</td><td class="mono">41</td><td>1</td><td class="mono">41</td></tr>
+<tr><td style="font-size:20px">中</td><td class="mono">E4 B8 AD</td><td>3</td><td class="mono">D6 D0</td></tr>
+<tr><td style="font-size:20px">耦合剂</td><td class="mono">E8 80 A6 · E5 90 88 · E5 89 82</td><td>9</td><td class="mono">（6 个字节）</td></tr>
+<tr><td style="font-size:16px">表情符号（如笑脸）</td><td class="mono">F0 9F 98 80</td><td>4</td><td>GBK 里没有</td></tr>
+<tr><td style="font-size:16px">生僻字（如 U+20000）</td><td class="mono">F0 A0 80 80</td><td>4</td><td>GBK 里没有</td></tr>
+</table>
+<div class="note"><b>字符集（character set）</b>：一套「字 ↔ 字节」的对照规则。同一个「中」字，按 utf8mb4 存是 3 个字节，按 GBK 存是 2 个字节。<br>读的时候必须用写的时候同一套规则，否则就是乱码。</div>
+</div></body></html>

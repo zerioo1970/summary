@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">同样五个词，两种排序规则排出来的顺序（实测）</div>
+<div class="row2">
+<div class="box"><h3>默认 utf8mb4_0900_ai_ci</h3>
+<table class="t" style="background:#fff"><tr><td>主机</td></tr><tr><td>安装费</td></tr><tr><td>彩超</td></tr><tr><td>探头</td></tr><tr><td>耗材</td></tr></table>
+<div class="small" style="margin-top:6px">按 Unicode 编号排：「主」的编号（U+4E3B）最小，所以排第一。看起来没有规律</div></div>
+<div class="box c-tool"><h3>utf8mb4_zh_0900_as_cs</h3>
+<table class="t" style="background:#fff"><tr><td>安装费　an</td></tr><tr><td>彩超　cai</td></tr><tr><td>耗材　hao</td></tr><tr><td>探头　tan</td></tr><tr><td>主机　zhu</td></tr></table>
+<div class="small" style="margin-top:6px">按拼音排，和字典的顺序一样</div></div>
+</div>
+<div class="note">要按拼音排序时，在 ORDER BY 后面加 COLLATE utf8mb4_zh_0900_as_cs，不用改表的设置。</div>
+</div></body></html>

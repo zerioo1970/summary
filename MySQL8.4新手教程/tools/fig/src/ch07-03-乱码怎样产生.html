@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">乱码是怎样产生的（实测）：客户端说自己是 latin1，实际发的是 UTF-8</div>
+<div class="layer c-cli"><div class="name">① 客户端 A</div><div class="desc">用 --default-character-set=latin1 连接，输入「耦合剂」。终端发出的是 UTF-8 的 9 个字节 E8 80 A6 E5 90 88 E5 89 82</div></div>
+<div class="down">↓</div>
+<div class="layer c-db"><div class="name">② 服务器</div><div class="desc">以为这 9 个字节是 latin1 的 9 个字符（è € ¦ å ˆ å ‰ ‚），把它们转成 utf8mb4 存进表里：<b>存进去的已经是 9 个错字</b></div></div>
+<div class="grid g2" style="margin-top:8px">
+<div class="card c-cli"><h3>客户端 A 自己查</h3><p>服务器把 9 个错字按 latin1 转回 9 个字节发回来，终端按 UTF-8 显示：<b class="yes">耦合剂</b>（错了两次，正好抵消）</p></div>
+<div class="card c-kern"><h3>客户端 B（utf8mb4）查</h3><p>看到的就是存进去的 9 个错字：<b class="no">è€¦åˆå‰‚</b>，CHAR_LENGTH 是 9 而不是 3</p></div>
+</div>
+<div class="note">最麻烦的是：写数据的那个程序自己看一切正常，换一个程序（网页、报表、DBeaver）才发现是乱码。数据其实在写入时就已经错了。</div>
+</div></body></html>
