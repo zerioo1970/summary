@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ps aux 的每一列（实测，节选）</div>
+<div class="card c-user"><p class="mono" style="font-size:12px">USER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PID %CPU %MEM&nbsp;&nbsp;&nbsp; VSZ&nbsp;&nbsp; RSS TTY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; STAT START&nbsp;&nbsp; TIME COMMAND<br>zhang&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 103 99.5&nbsp; 0.0&nbsp; 16108&nbsp; 6684 pts/0&nbsp;&nbsp;&nbsp; R&nbsp;&nbsp;&nbsp; 08:34&nbsp;&nbsp; 0:04 yes<br>zhang&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 114&nbsp; 2.4&nbsp; 0.6 220840 214392 pts/0&nbsp;&nbsp; S&nbsp;&nbsp;&nbsp; 08:34&nbsp;&nbsp; 0:00 python3 -c x …</p></div>
+<table class="t" style="margin-top:10px;font-size:13px">
+ <tr><th style="width:12%">列</th><th>含义</th></tr>
+ <tr><td class="mono">%CPU</td><td>占用一个 CPU 核心的百分比。yes 一直在输出，占满了一个核心，99.5</td></tr>
+ <tr><td class="mono">%MEM</td><td>占总内存的百分比</td></tr>
+ <tr><td class="mono">VSZ</td><td>虚拟内存大小（KB）：申请了多少，不一定真的用了（第 39 章）</td></tr>
+ <tr><td class="mono">RSS</td><td>实际占用的物理内存（KB）。python3 那个进程申请了 200 MB，RSS 是 214392 KB ≈ 209 MB</td></tr>
+ <tr><td class="mono">TTY</td><td>所在终端；? 表示后台服务，不属于任何终端</td></tr>
+ <tr><td class="mono">STAT</td><td>状态：R 运行中、S 等待，s 表示会话首进程，+ 表示在前台（第 40 章）</td></tr>
+ <tr><td class="mono">START、TIME</td><td>启动时间；累计用了多少 CPU 时间</td></tr>
+</table>
+</div></body></html>

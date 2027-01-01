@@ -1,0 +1,5 @@
+graph LR
+    A{"知道名字吗？"} -- "知道" --> C["pgrep -a 名字"]
+    A -- "不知道" --> D{"关心什么？"}
+    D -- "资源" --> E["ps aux<br/>--sort=-%mem"]
+    D -- "父子" --> F["ps -ef<br/>pstree -p"]
