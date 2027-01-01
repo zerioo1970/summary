@@ -52,7 +52,7 @@
 | 五 Shell 脚本 | 25–30 | ✅ |
 | 六 用户和权限 | 31–33 | ✅ |
 | 七 软件管理 | 34–36 | ✅ |
-| 八 进程管理和服务 | 37–47 | 第 37–44 章 ✅，**第 45 章**起待写 |
+| 八 进程管理和服务 | 37–47 | 第 37–45 章 ✅，**第 46 章**起待写 |
 | 九 磁盘管理 | 48–61 | 📝 |
 | 十 网络 | 62–76 | 📝 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
@@ -129,7 +129,7 @@
 42. [进程优先级：nice 和 renice](docs/第42章-进程优先级.md)：nice 值 -20 到 19、越大越让路，`nice -n` 启动、`renice -n -p` 调整、普通用户只能调大、NI/PRI/STAT 的 N、taskset 固定同一核心实测 96.2% 对 3.6%、nice 不是 CPU 上限
 43. [进程在用什么：/proc/PID、lsof 和 fuser](docs/第43章-进程在用什么.md)：从 status、cmdline、cwd、exe、fd 看进程现场，lsof 按 PID/文件/端口查询，fuser 从资源反查进程
 44. [资源占用排查：CPU、内存、OOM 和端口](docs/第44章-资源占用排查.md)：按固定步骤看整机、找进程、查证据和复测，free 与 MemAvailable，OOM killer 日志，端口冲突定位
-45. systemd 和服务：systemd 的原理，`systemctl` 启动、停止、重启、开机自启、查看状态
+45. [systemd 和服务：用 systemctl 管理长期程序](docs/第45章-systemd和服务.md)：systemd、unit 和 PID 1，查看状态，启动/停止/重启/重载，active 与 enabled，WSL systemd 和时间同步
 46. 写自己的服务：`.service` 文件各项的作用，`Restart=` 自动重启，用 `MemoryMax=`、`CPUQuota=` 限制资源，`ulimit` 简介
 47. 看日志：`journalctl` 按服务、按时间、按级别筛选，实时跟踪日志
 
