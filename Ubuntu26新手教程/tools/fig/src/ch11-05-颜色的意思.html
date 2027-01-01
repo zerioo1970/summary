@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ls 输出的颜色（Ubuntu 默认设置）</div>
+<div class="term" style="border-radius:8px;font-size:14px"><span class="p">zhang@ZHANG-PC:~$</span> ls -F /usr/bin/bash /etc/os-release ~/ch11/project/docs/readme.txt
+<span style="color:#2fd4d4;font-weight:700">/etc/os-release</span>@  /home/zhang/ch11/project/docs/readme.txt  <span style="color:#9d9;font-weight:700">/usr/bin/bash</span>*
+<span class="p">zhang@ZHANG-PC:~$</span> ls -F /etc/apt
+<span style="color:#5aa0ff;font-weight:700">apt.conf.d</span>/   <span style="color:#5aa0ff;font-weight:700">keyrings</span>/       sources.list     <span style="color:#5aa0ff;font-weight:700">trusted.gpg.d</span>/
+<span style="color:#5aa0ff;font-weight:700">auth.conf.d</span>/  <span style="color:#5aa0ff;font-weight:700">preferences.d</span>/  <span style="color:#5aa0ff;font-weight:700">sources.list.d</span>/</div>
+<table class="t" style="margin-top:12px;font-size:14.5px">
+ <tr><th style="width:18%">颜色</th><th style="width:22%">-F 加的符号</th><th>是什么</th></tr>
+ <tr><td style="color:#1f5fa8;font-weight:700">蓝色</td><td class="mono">/</td><td>目录</td></tr>
+ <tr><td style="color:#1e8449;font-weight:700">绿色</td><td class="mono">*</td><td>可以运行的程序</td></tr>
+ <tr><td style="color:#138d90;font-weight:700">青色</td><td class="mono">@</td><td>链接</td></tr>
+ <tr><td>白色（默认色）</td><td>（没有）</td><td>普通文件</td></tr>
+ <tr><td style="color:#c0392b;font-weight:700">红色</td><td></td><td>压缩包；或者是指向已不存在文件的坏链接（闪烁或红底）</td></tr>
+</table>
+<div class="caption">文字是实测输出，颜色是示意。颜色来自别名 ls --color=auto（第 8 章），具体色调取决于终端的配色方案。</div>
+</div></body></html>
