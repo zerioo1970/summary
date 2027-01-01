@@ -1,0 +1,10 @@
+$ mysql -h 127.0.0.1 -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch30/examples.sql;
+EXPLAIN SELECT id FROM orders_demo WHERE customer_id=8;
+EXPLAIN SELECT id FROM orders_demo WHERE customer_id=8 AND order_time >= '2026-01-10';
+EXPLAIN SELECT id FROM orders_demo WHERE order_time >= '2026-01-10';
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch30/exercises.sql;
+DROP INDEX idx_orders_customer_time_amount ON orders_demo;
+DROP DATABASE ch30_test;
+exit

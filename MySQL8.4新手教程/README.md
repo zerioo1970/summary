@@ -191,10 +191,10 @@
 29. [索引的原理](docs/第29章-索引原理.md)
     - 没有索引时逐行找（全表扫描）；B+ 树图解：为什么几百万行也只要查三四层
     - InnoDB 的聚簇索引（主键索引的叶子就是整行数据）和二级索引（存的是主键，要“回表”）
-30. **创建和使用索引**
+30. [创建和使用索引](docs/第30章-创建和使用索引.md)
     - `CREATE INDEX`、`SHOW INDEX`、`DROP INDEX`；唯一索引
     - 联合索引和最左前缀原则（配图）；覆盖索引不用回表；索引不是越多越好（写入变慢、占空间）
-31. EXPLAIN：看懂执行计划
+31. **EXPLAIN：看懂执行计划**
     - `type`（ALL、index、range、ref、const）、`key`、`rows`、`Extra`（Using index、Using filesort、Using temporary）
     - `EXPLAIN ANALYZE` 看实际执行时间；加索引前后对比（10 万行测试数据）
 32. 索引失效和慢查询
