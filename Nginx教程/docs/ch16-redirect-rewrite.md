@@ -198,7 +198,11 @@ server {
 
 这里域名写死成 `www.price.test`，不用 `$host`（`$host` 是 `price.test`，跳过去还是自己）。
 
-**步骤 2**：启用、检查、reload，测试（实测）：
+**步骤 2**：上传、启用、检查、reload，测试（实测）：
+
+```powershell
+PS D:\nginx-study> scp ch16\price-root.conf ubuntu@192.168.1.50:~/
+```
 
 ```bash
 ubuntu@web01:~$ sudo cp ~/price-root.conf /etc/nginx/sites-available/price-root

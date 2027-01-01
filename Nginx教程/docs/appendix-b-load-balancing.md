@@ -18,7 +18,7 @@
 
 ## B.1 运行第二份程序
 
-**步骤 1**：第二份程序的服务文件（仓库 [`code/appendix-b/priceapi2.service`](../code/appendix-b/priceapi2.service)）。和第 11 章的 `priceapi.service` 只差三行：说明、端口、`Instance`：
+**步骤 1**：第二份程序的服务文件（仓库 [`code/appendix-b/priceapi2.service`](../code/appendix-b/priceapi2.service)）。和第 11 章的 `priceapi.service` 相比，改了三行（`Description` 说明、`SyslogIdentifier` 日志里的名字、`ASPNETCORE_URLS` 端口），加了一行 `Environment=Instance=2`：
 
 ```ini
 # /etc/systemd/system/priceapi2.service：同一个程序的第二份，监听 5081（附录 B）
@@ -44,6 +44,12 @@ WantedBy=multi-user.target
 ```
 
 `Environment=Instance=2`：环境变量 `Instance` 会被 .NET 读成配置项 `Instance`，程序里 `app.Configuration["Instance"]` 拿到的就是 `2`。
+
+先把本节的两个文件（`priceapi2.service` 和下一节的 `upstream.conf`）上传到服务器家目录：
+
+```powershell
+PS D:\nginx-study> scp appendix-b\priceapi2.service appendix-b\upstream.conf ubuntu@192.168.1.50:~/
+```
 
 ```bash
 ubuntu@web01:~$ sudo cp ~/priceapi2.service /etc/systemd/system/
@@ -111,6 +117,13 @@ ubuntu@web01:~$ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.pri
 
 轮流分给两份程序。
 
+```mermaid
+graph TB
+    A["请求 /api/..."] --> B["proxy_pass http://priceapi<br/>upstream priceapi"]
+    B -->|"第 1、3、5 个"| C["127.0.0.1:5080<br/>1 号程序"]
+    B -->|"第 2、4、6 个"| D["127.0.0.1:5081<br/>2 号程序"]
+```
+
 ### 🔍 改坏一处试试：分开执行 6 次 curl，全是 1
 
 ```bash
@@ -161,16 +174,42 @@ ubuntu@web01:~$ sudo grep -c 'connect() failed' /var/log/nginx/error.log
 | 第 2 个请求的 `ust=502, 200` | 轮到 2 号，连不上（502）；nginx **自动换到 1 号重试**，1 号回答 200。访问者只看到 200 |
 | 错误日志只有 1 条 `connect() failed` | 一次失败后，nginx 把 2 号标记为暂时不可用，默认 10 秒内不再往它那里分请求（`server` 的 `max_fails=1`、`fail_timeout=10s` 两个默认值） |
 
-所以发布新版本时，可以**一份一份地**停下、更新、启动，接口始终有一份在回答：
+"自动换到 1 号重试"是 `proxy_next_upstream` 这条指令管的，默认值是 `error timeout`：连接出错或超时就换下一台。有一个例外：POST 这类可能改数据的请求，如果已经发给了后端、后端才出错，nginx 不会再换一台重发，免得同一笔数据提交两次；连接都没建立起来（像上面的 `connect() failed`）时，请求还没发出去，照样会换。
+
+"标记为不可用"是**每个 worker 各记各的**（测试机有 8 个 worker）。所以 2 号停掉后，每个 worker 第一次轮到它时都会失败一次、再换 1 号，错误日志里最多会有 8 条 `connect() failed`。访问者始终拿到 200，只是这几次请求稍慢一点。想让所有 worker 共用同一份记录，要在 upstream 里加 `zone priceapi 64k;`，本教程不展开。
+
+```mermaid
+graph TB
+    A["轮到 2 号"] --> B{"这个 worker 记得<br/>2 号不可用吗"}
+    B -->|"记得（10 秒内失败过）"| C["直接交给 1 号"]
+    B -->|"不记得"| D["去连 2 号"]
+    D -->|"connect() failed"| E["记下：2 号不可用 10 秒<br/>这次请求换 1 号重试"]
+    D -->|"连上了"| F["2 号回答"]
+```
+
+所以发布新版本时，可以**一份一份地**停下、更新、启动，接口始终有一份在回答。关键是**等 1 号真的能回答了，再动 2 号**，否则两份同时不可用：
+
+```mermaid
+graph TB
+    A["停 1 号<br/>请求都去 2 号"] --> B["更新 /opt/priceapi 的文件"]
+    B --> C["启动 1 号"]
+    C --> D{"curl 5080<br/>返回 200 了吗"}
+    D -->|"还没有"| E["等几秒再试"]
+    E --> D
+    D -->|"200"| F["重启 2 号<br/>这期间请求都去 1 号"]
+```
 
 ```bash
-ubuntu@web01:~$ sudo systemctl stop priceapi    # 先停 1 号，请求都去 2 号
-（更新 /opt/priceapi 的文件）
+ubuntu@web01:~$ sudo systemctl stop priceapi
+（更新 /opt/priceapi 的文件，第 11 章"发布新版本"）
 ubuntu@web01:~$ sudo systemctl start priceapi
+ubuntu@web01:~$ until curl -s -o /dev/null http://127.0.0.1:5080/api/products; do sleep 1; done; echo "1 号已经能回答"
 ubuntu@web01:~$ sudo systemctl restart priceapi2
 ```
 
-> ⚠️ 这个发布顺序未实机验证。两份程序共用同一个目录，更新文件的那一刻 2 号还在用旧文件运行，正常情况下不受影响；更稳妥的做法是两份程序各用一个目录。
+第三行的意思是"一直执行 curl，直到它成功为止，每次失败等 1 秒"。`until 命令; do ...; done` 和 `while` 相反：条件**不成功**时重复。.NET 程序启动要一两秒，这一步不能省。
+
+> ⚠️ 这个发布顺序未实机验证（测试环境没有 systemd）。两份程序共用同一个目录，更新文件的那一刻 2 号还在用旧文件运行，正常情况下不受影响；更稳妥的做法是两份程序各用一个目录。
 
 ---
 

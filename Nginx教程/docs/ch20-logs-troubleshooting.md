@@ -22,6 +22,12 @@
   ubuntu@web01:~$ W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
   ```
 
+  `W(){ ...; }` 定义一个叫 `W` 的 shell 函数，把每次都要写的参数起个短名字；`"$@"` 代表调用时写在 `W` 后面的所有参数。关掉 ssh 窗口后函数就没了，下次登录要重新执行这一行（README"提示符和测试用的写法"有说明）。
+
+- 实测时 `--interface 192.168.1.20` 模拟 Windows 电脑。**你做的时候去掉 `--interface 192.168.1.20`**（你的服务器上没有这个地址，照抄会失败，带 `-s` 时什么都不显示），日志里的来访 IP 会是服务器自己的 `192.168.1.50`。
+
+- **怎样改配置**：正文里说"`web` 站点改成……""加上……"时，两种做法任选：①`sudo nano -l /etc/nginx/sites-available/web` 照着正文改；②把仓库 `code/ch20/web.conf`（改好的完整文件）放到 `D:\nginx-study\ch20\`，上传后覆盖：`scp ch20\web.conf ubuntu@192.168.1.50:~/`，再 `cp /etc/nginx/sites-available/web ~/nginx-backup/web.$(date +%Y%m%d-%H%M)` 备份、`sudo cp ~/web.conf /etc/nginx/sites-available/web`。两种做法之后都是 `sudo nginx -t && sudo systemctl reload nginx`。
+
 本章 3 个新概念：**访问日志和 log_format**、**错误日志**、**按状态码的排查顺序**。
 
 ---
@@ -88,7 +94,15 @@ log_format detail '$remote_addr - $remote_user [$time_local] "$request" '
 | `$upstream_response_time` | 等**后端**回答用了多少秒；没有经过后端时是 `-` |
 | `$upstream_status` | **后端**返回的状态码；没有经过后端时是 `-` |
 
-`key=值` 的写法是为了好认、好 `grep`，nginx 不要求。
+`key=值` 的写法是为了好认、好 `grep`，nginx 不要求。上传并放进 `conf.d`：
+
+```powershell
+PS D:\nginx-study> scp ch20\log-format.conf ubuntu@192.168.1.50:~/
+```
+
+```bash
+ubuntu@web01:~$ sudo cp ~/log-format.conf /etc/nginx/conf.d/
+```
 
 **步骤 2**：在 `web` 站点 443 的 server 里，`root`、`index` 下面加一行：
 
@@ -133,6 +147,17 @@ ubuntu@web01:~$ sudo systemctl start priceapi
 
 **`rt` 远大于 `urt`** 说明时间花在了 nginx 和访问者之间（网络慢、文件大）；**两者接近**说明时间花在了后端。
 
+看到一个 5xx，用 `urt`、`ust` 两列判断问题在哪一边：
+
+```mermaid
+graph TB
+    A["访问日志里<br/>一行 502 或 504"] --> B{"ust 是什么"}
+    B -->|"ust=- 或 urt=-"| C["没去后端<br/>nginx 自己的问题<br/>看 error.log 和配置"]
+    B -->|"ust 有值"| D{"ust 是几"}
+    D -->|"502 / 504<br/>（nginx 记下的）"| E["连不上或等超时<br/>后端没运行、太慢<br/>看 error.log 的 upstream 一行"]
+    D -->|"500 等<br/>（后端回答的）"| F["后端程序出错<br/>journalctl -u priceapi"]
+```
+
 ### 💻 动手：用一行命令统计
 
 ```bash
@@ -141,13 +166,26 @@ ubuntu@web01:~$ sudo awk '{print $9}' /var/log/nginx/www.access.log | sort | uni
       1 404
       1 502
 ubuntu@web01:~$ sudo grep -o ' rt=[0-9.]*' /var/log/nginx/www.access.log | cut -d= -f2 | sort -rn | head -2
-3.001
 1.012
+0.008
 ubuntu@web01:~$ sudo awk '{print $1}' /var/log/nginx/www.access.log | sort | uniq -c | sort -rn | head -3
-      6 192.168.1.20
+      4 192.168.1.20
 ```
 
-实测输出（后两条是 20.3 节又多了两行请求之后执行的）。三条命令分别是：每种状态码有多少个；最慢的两个请求用了几秒；访问最多的 IP。和 SQL 对照，第一条相当于 `SELECT status, COUNT(*) FROM log GROUP BY status`。
+三条命令分别是：每种状态码有多少个；最慢的两个请求用了几秒；访问最多的 IP。和 SQL 对照，第一条相当于 `SELECT status, COUNT(*) FROM log GROUP BY status`。你的日志里请求多，数字会不一样。
+
+用到的几个命令：
+
+| 命令 | 作用 |
+|---|---|
+| `awk '{print $9}'` | 把每一行按空格分成字段，只打印第 9 个（状态码）。`$1` 是第 1 个字段（来访 IP） |
+| `grep -o ' rt=[0-9.]*'` | `-o` 只输出匹配到的那一段，而不是整行。`[0-9.]*` 是"任意多个数字或点" |
+| `cut -d= -f2` | 以 `=` 为分隔符（`-d`），取第 2 段（`-f2`），也就是 `rt=` 后面的数字 |
+| `sort` / `sort -rn` | 排序 / 按数字（`-n`）倒序（`-r`）排 |
+| `uniq -c` | 把**相邻的**相同行合并并计数，所以前面要先 `sort` |
+| `head -2` / `head -3` | 只看前 2 / 3 行。对应的 `tail -n 数字` 看最后几行 |
+
+> 网上常见的写法 `sort -t= -k2 -rn`（按 `=` 分隔后的第 2 段排序），在 Ubuntu 26.04 上实测报 `sort: separator must be exactly one character long: ''`：26.04 的 `sort` 是用 Rust 重写的版本，`-t` 和分隔符之间要有空格，写成 `sort -t '=' -k2 -rn` 就正常。本章用 `cut` 先取出数字，避开这个差别。
 
 ### 日志文件会不会越来越大
 
@@ -179,7 +217,7 @@ Ubuntu 已经配好了日志轮转（实测 `/etc/logrotate.d/nginx` 的主要�
 `access_log ... detail;` 引用的名字在 `log_format` 里不存在，实测：
 
 ```text
-2026/12/11 07:34:18 [emerg] 85#85: unknown log format "detail" in /etc/nginx/sites-enabled/web:48
+2026/12/11 07:34:18 [emerg] 85#85: unknown log format "detail" in /etc/nginx/sites-enabled/web:26
 ```
 
 ### 什么时候不该记这么详细
@@ -268,6 +306,7 @@ graph TB
 | 403 | nginx | `access forbidden by rule` | allow/deny、`location ~ /\.` | 8、18 |
 | 403 | nginx | `open() ... failed (13: Permission denied)` | 文件权限 | 9 |
 | 404 | nginx | `open() "实际路径" failed (2: No such file or directory)` | 日志里的实际路径对不对：root、alias | 9 |
+| 404 | nginx（`try_files ... =404`） | **没有记录**：`try_files` 挨个试文件，找不到就返回 404，不写错误日志（20.1 节 `/assets/nothing.js` 那一行就是这样） | 访问日志里 `urt=-`；对照 `root` 看硬盘上有没有这个文件 | 8 |
 | 404 | 后端 | 没有记录；访问日志 `ust=404` | 程序里有没有这个接口；`proxy_pass` 末尾的 `/` | 13 |
 | 413 | nginx | `client intended to send too large body: 2000000 bytes` | `client_max_body_size` | 21 |
 | 429 / 503 | nginx（限流） | `limiting requests` / `limiting connections` | rate、burst | 18 |
@@ -342,7 +381,7 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/www.access.log
 | 访问者看到 502，以为后端挂了，重启也没用 | 实际是 504（超时），被 `error_page` 改成了 502（实测 `ust=504`） | 日志格式加上 `$upstream_status`；看错误日志 |
 | `unknown log format "detail"`（实测） | `log_format` 名字写错或没放在 `http` 层 | 放进 `conf.d/*.conf`，核对名字 |
 | 网站单独配了日志，默认的 `access.log` 里就没有它的记录了 | `access_log` 里层写了就替换外层 | 这是正常的。排查时先确认这个网站写到哪个文件 |
-| 统计命令 `sort -t= ...` 报 `separator must be exactly one character long`（实测） | Ubuntu 26.04 的 `sort` 对这种写法处理不同 | 改用 `cut -d= -f2 | sort -rn` |
+| 统计命令 `sort -t= ...` 报 `separator must be exactly one character long`（实测） | Ubuntu 26.04 的 `sort` 是 Rust 重写的版本，`-t=` 连写时分隔符读成了空的 | 写成 `sort -t '=' ...`，或者改用 `cut -d= -f2 \| sort -rn`（20.1 节） |
 | 时间对不上 | 日志用的是 UTC（`+0000`） | 加 8 小时换算成北京时间 |
 
 ---
@@ -359,7 +398,7 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/www.access.log
 
 **练习 2：健康检查不写日志**
 
-第 13 章练习 1 给 `www.price.test` 加过 `location = /api/health`。让它的请求不写进访问日志。
+第 13 章练习 1 给 `www.price.test` 加过 `location = /api/health`，第 17 章整个替换 `web.conf` 时它已经没有了。先把它加回 443 的 server 里（第 13 章答案里的那个 location），再让它的请求不写进访问日志。
 
 验收标准：访问 10 次 `/api/health` 后，`sudo grep -c /api/health /var/log/nginx/www.access.log` 的数字没有增加；访问 `/api/products` 仍然有记录。
 

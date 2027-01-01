@@ -71,3 +71,14 @@ ssh 类剧本模拟"Windows 连服务器"：在独立网络里给回环网卡加
 5. git 报 `invalid object` 时，重新 `git clone --branch docs/nginx-tutorial --single-branch`，把 `Nginx教程/` 复制过去。
 
 第 22 章的端到端测试用的是另一个全新解包的根文件系统 `u2604-fresh`（`UROOT=` 指定）。测试环境里 `sudo` 不能提权，第 22 章测试时在 `/usr/local/bin/sudo` 放了一个直接执行后面命令的替身，只用于测试。
+
+## 2027-01 再次重建（审校时）
+
+沙箱又被部分重置，并且进一步去掉了 CAP_SETGID（`/proc/self/status` 的 CapEff 里没有第 6 位），用户命名空间里只能把自己的一个 gid 映射成 0。处理办法：
+
+1. `ns.py` 写 `gid_map` 失败时，改为先写 `setgroups` 为 `deny`，再把自己的 gid 映射成 0；
+2. 根文件系统里放 `/usr/local/lib/gidshim.so`（源码 `tools/gidshim.c`，`gcc -shared -fPIC -O2 -o gidshim.so gidshim.c -ldl`），`ns.py` 用 `LD_PRELOAD` 加载它：`setgid`、`setgroups`、`initgroups` 假装成功，`chown` 时把非 0 的组改成"不改组"。这样 nginx 切换到 www-data、`setpriv`、`dpkg` 都能正常工作；
+3. 解包后执行 `chown -hR :$(id -g) u2604`，否则属组是宿主机 gid 0（没有映射），命名空间里的 root 对这些文件没有 DAC_OVERRIDE，apt 会报 `Permission denied`；
+4. 新的网络命名空间里 `lo` 默认是 DOWN，`u.sh` 启动时先执行 `ip link set lo up`。
+
+副作用：命名空间里所有文件的组都显示为 `root`，`ls -l` 的组名一栏和真实服务器不同，正文里按真实服务器写（比如 `ubuntu ubuntu`、`root www-data`）。

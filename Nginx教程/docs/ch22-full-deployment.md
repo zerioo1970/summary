@@ -34,6 +34,19 @@
 | `priceapi.service` | `/etc/systemd/system/` | 11 |
 | `check.sh` | `~/check.sh` | 本章 |
 
+整个部署的顺序，每一步都依赖前一步：
+
+```mermaid
+graph TB
+    A["22.1 上传文件<br/>deploy、dist、publish"] --> B["22.2 装 nginx 和 .NET 运行时<br/>开防火墙"]
+    B --> C["22.3 部署 PriceApi<br/>systemd 服务，监听 127.0.0.1:5080"]
+    C --> D["22.4 部署 React<br/>版本目录 + 软链接"]
+    D --> E["22.5 证书和 nginx 配置<br/>nginx -t、reload"]
+    E --> F{"22.6 check.sh<br/>全部通过吗"}
+    F -->|"有失败"| G["按失败项回到对应的步骤"]
+    F -->|"全部通过"| H["22.7 上线前检查清单"]
+```
+
 ---
 
 ## 22.1 上传文件
@@ -42,7 +55,7 @@
 
 ```text
 D:\nginx-study\deploy-all
-├── deploy        ← 仓库 code\ch22 整个复制过来，改名 deploy
+├── deploy        ← 仓库 code\ch22 整个复制过来，改名 deploy（里面的 answers 是练习答案，留着也没关系）
 │   └── errors    ← 仓库 code\ch19\errors 的两个 html
 ├── dist          ← React 打包结果
 └── publish       ← PriceApi 发布结果
@@ -60,6 +73,7 @@ PS D:\nginx-study\deploy-all> scp -r deploy dist publish ubuntu@192.168.1.50:~/
 ubuntu@web01:~$ tree -L 2 ~
 /home/ubuntu
 ├── deploy
+│   ├── answers
 │   ├── check.sh
 │   ├── conf.d
 │   ├── errors
@@ -79,10 +93,10 @@ ubuntu@web01:~$ tree -L 2 ~
     ├── appsettings.json
     └── web.config
 
-9 directories, 11 files
+10 directories, 11 files
 ```
 
-> `tree` 要先 `sudo apt install -y tree`。
+> 新装的系统要先 `sudo apt update` 更新软件列表，才能装软件。所以这一步之前先执行 `sudo apt update && sudo apt install -y tree`（22.2 节还会再 `apt update` 一次，没关系）。`-L 2` 只显示两层，`10 directories` 把最上面的 `/home/ubuntu` 也算进去了。
 
 ---
 
@@ -141,7 +155,7 @@ ubuntu@web01:~$ curl http://127.0.0.1:5080/api/products/1; echo
 
 第 9 章的发布方法是"清空 `/var/www/web`，再复制新文件"，中间有几秒网站是空的；新版本有问题时，旧文件已经删了，回不去。
 
-更好的办法：每个版本放在自己的目录里，`/var/www/web` 只是一个**指向当前版本的软链接**（第 4 章讲过软链接）。
+更好的办法：每个版本放在自己的目录里，`/var/www/web` 只是一个**指向当前版本的软链接**（软链接是什么见第 4 章 4.4 节，第 7 章用 `ln -s` 建过）。
 
 ```mermaid
 graph TB
@@ -166,7 +180,7 @@ drwxr-xr-x 3 root root 4096 Dec 11 07:40 web-releases
 
 | `ln -sfn` 的参数 | 含义 |
 |---|---|
-| `-s` | 软链接（第 7 章） |
+| `-s` | 软链接（第 4、7 章） |
 | `-f` | 已经有同名链接时替换它 |
 | `-n` | 把已有的 `/var/www/web` 当作链接本身替换，而不是钻进它指向的目录里去建链接 |
 
@@ -181,12 +195,17 @@ ubuntu@web01:~$ sudo cp ~/deploy/errors/*.html /var/www/errors/
 
 ### 以后的发布和回退
 
-下面是实测的过程。发布第 2 个版本：
+下面是实测的过程。发布第 2 个版本：先在 Windows 上改好代码、重新 `npm run build`，上传到服务器的 `~/dist2`（目标写一个还不存在的名字，scp 会把 `dist` 复制过去并改名为 `dist2`，不会变成 `~/dist/dist`，第 2 章 2.2 节）：
+
+```powershell
+PS D:\nginx-study\price-web> scp -r dist ubuntu@192.168.1.50:~/dist2
+```
 
 ```bash
 ubuntu@web01:~$ sudo mkdir -p /var/www/web-releases/20261211-2
-ubuntu@web01:~$ sudo cp -r ~/dist/. /var/www/web-releases/20261211-2/
+ubuntu@web01:~$ sudo cp -r ~/dist2/. /var/www/web-releases/20261211-2/
 ubuntu@web01:~$ sudo ln -sfn /var/www/web-releases/20261211-2 /var/www/web
+ubuntu@web01:~$ rm -rf ~/dist2
 ```
 
 切换前后，首页引用的 JS 文件名从 `index-CPfE80ey.js` 变成了 `index-dS15URyH.js`，**不需要 reload nginx**。
@@ -293,6 +312,7 @@ server {
         root /var/www/errors;
         rewrite ^ /maintenance.html break;
         add_header Retry-After 1800 always;
+        include snippets/security-headers.conf;             # 这里写了 add_header，要再 include 一次（第 17、19 章）
     }
     location = /404.html {
         root /var/www/errors;
@@ -310,10 +330,13 @@ server {
         error_page 502 504 = @api_down;                         # 第 19 章
     }
 
-    location = /api/upload {
+    location = /api/upload {                                    # 精确匹配，不继承 /api/ 里的设置，限流和错误页要再写一遍
         client_max_body_size 50m;                               # 第 21 章
+        limit_req zone=api_rate burst=20 nodelay;               # 第 18 章
+        limit_req_status 429;
         proxy_pass http://127.0.0.1:5080;
         include proxy_params;
+        error_page 502 504 = @api_down;                         # 第 19 章
     }
 
     location @api_down {
@@ -370,7 +393,7 @@ ubuntu@web01:~$ bash ~/check.sh
 通过  assets 也有安全响应头
 通过  index.html 不长期缓存
 通过  JS 启用 gzip
-通过  不显示版本号
+通过  Server 头只有 nginx
 通过  版本号确实隐藏
 通过  未知域名被拒绝
 通过  后端只监听本机
@@ -388,7 +411,9 @@ ubuntu@web01:~$ bash ~/check.sh
 共 16 项：通过 13，失败 3
 ```
 
-实际值是 `@api_down` 返回的 JSON，一看就知道是后端没起来。
+实际值是 `@api_down` 返回的 JSON，一看就知道是后端没起来。nginx 自己没运行时，"未知域名被拒绝"这一项也会失败，实际值是 `curl退出码=7`（连不上），而 444 时是 `52`（连上了但没有回答），脚本靠这个区分两种情况（实测）。
+
+> ⚠️ **如果你在 Windows 上用记事本改过 `check.sh` 再上传**，运行时会报一些看不懂的错误，实测是 `` /home/ubuntu/check.sh: line 33: syntax error: unexpected end of file from `{' command on line 14 ``（也常见 `$'\r': command not found`）。原因是 Windows 的换行是两个字符（CR LF），Linux 只认一个（LF），多出来的 `\r` 被 bash 当成了命令的一部分。在服务器上执行 `sed -i 's/\r$//' ~/check.sh` 去掉它，再运行。nginx 的配置文件不受影响，nginx 能识别两种换行。
 
 ### 🔍 检查脚本
 
@@ -422,9 +447,9 @@ check "安全响应头"              "$(h https://$DOMAIN/)"                    
 check "assets 也有安全响应头"   "$(h https://$DOMAIN/assets/$(ls /var/www/web/assets | grep '\.js$' | head -1))" "x-frame-options: SAMEORIGIN"
 check "index.html 不长期缓存"   "$(h https://$DOMAIN/)"                                  "cache-control: no-cache"
 check "JS 启用 gzip"            "$(h -H 'Accept-Encoding: gzip' https://$DOMAIN/assets/$(ls /var/www/web/assets | grep '\.js$' | head -1))" "content-encoding: gzip"
-check "不显示版本号"            "$(h https://$DOMAIN/ | grep -i ^server)"                "server: nginx"
+check "Server 头只有 nginx"     "$(h https://$DOMAIN/ | grep -i ^server)|"               "server: nginx|"   # 末尾加 | ：后面再跟 /1.28.3 就对不上
 check "版本号确实隐藏"          "$(h https://$DOMAIN/ | grep -i ^server | grep -c '/')"  "0"
-check "未知域名被拒绝"          "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: unknown.test' http://$IP/ ; echo)" "000"
+check "未知域名被拒绝"          "$(curl -s -o /dev/null -H 'Host: unknown.test' http://$IP/ ; echo "curl退出码=$?")" "curl退出码=52"   # 52：连上了但没有任何回答（444）；nginx 没运行时是 7
 check "后端只监听本机"          "$(sudo ss -tlnp | grep ':5080 ')"                      "127.0.0.1:5080"
 echo "共 $((pass+fail)) 项：通过 $pass，失败 $fail"
 ```
@@ -601,7 +626,9 @@ check "接口限流生效"            "$(for i in $(seq 40); do c https://$DOMAI
 check "维护开关已关闭"          "$([ -f /var/www/errors/maintenance.on ] && echo 维护中 || echo 已关闭)"  "已关闭"
 ```
 
-第一项的期望值写空字符串不对：空字符串被任何值"包含"，永远通过。要判断"大于 0"，`check` 函数做不到，改成：
+> ❌ **上面这段是错误写法，不要照抄**，留着是为了说明错在哪。
+
+第一项的期望值写空字符串不对：空字符串被任何值"包含"，永远通过。要判断"大于 0"，`check` 函数做不到。✅ 正确的写法是先算出个数，再转成"有429 / 没有429"来比较：
 
 ```bash
 n429=$(for i in $(seq 40); do c https://$DOMAIN/api/products; echo; done | grep -c 429)

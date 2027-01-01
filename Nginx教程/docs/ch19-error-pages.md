@@ -20,6 +20,12 @@
   ubuntu@web01:~$ W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
   ```
 
+  `W(){ ...; }` 定义一个叫 `W` 的 shell 函数，把每次都要写的参数起个短名字；`"$@"` 代表调用时写在 `W` 后面的所有参数。关掉 ssh 窗口后函数就没了，下次登录要重新执行这一行（README"提示符和测试用的写法"有说明）。
+
+- 实测时 `--interface 192.168.1.20` 模拟 Windows 电脑、`--interface 10.0.0.5` 模拟公司外面的电脑。**你做的时候去掉 `--interface 地址`**（你的服务器上没有这两个地址，照抄会失败，带 `-s` 时什么都不显示），日志里的来访 IP 会是服务器自己的 `192.168.1.50`。
+
+- **怎样改配置**：正文里说"`web` 站点改成……""加上……"时，两种做法任选：①`sudo nano -l /etc/nginx/sites-available/web` 照着正文改；②把仓库 `code/ch19/web.conf`（改好的完整文件）放到 `D:\nginx-study\ch19\`，上传后覆盖：`scp ch19\web.conf ubuntu@192.168.1.50:~/`，再 `cp /etc/nginx/sites-available/web ~/nginx-backup/web.$(date +%Y%m%d-%H%M)` 备份、`sudo cp ~/web.conf /etc/nginx/sites-available/web`。两种做法之后都是 `sudo nginx -t && sudo systemctl reload nginx`。
+
 本章 3 个新概念：**error_page 和 internal**、**命名 location 和维护开关**、**if 的安全用法**。
 
 ---
@@ -74,14 +80,19 @@ error_page 状态码 [状态码 ...] 网址;
 </html>
 ```
 
-上传到家目录后：
+把两个文件放在 Windows 的 `D:\nginx-study\ch19\errors\` 里，上传到服务器家目录：
+
+```powershell
+PS D:\nginx-study> scp ch19\errors\404.html ch19\errors\maintenance.html ubuntu@192.168.1.50:~/
+```
+
+再放到 `/var/www/errors`：
 
 ```bash
 ubuntu@web01:~$ sudo mkdir -p /var/www/errors
 ubuntu@web01:~$ sudo cp ~/404.html ~/maintenance.html /var/www/errors/
 ubuntu@web01:~$ ls /var/www/errors
-404.html
-maintenance.html
+404.html  maintenance.html
 ```
 
 **步骤 2**：在 `web` 站点 443 的 server 里，`root`、`index` 下面加（完整文件见 [`code/ch19/web.conf`](../code/ch19/web.conf)，维护相关的几行 19.2 节讲）：
@@ -198,12 +209,13 @@ graph TB
         return 503;
     }
 
-    error_page 503 @maintenance;               # 503 时显示维护页。用命名 location，原因见 19.2 节
+    error_page 503 @maintenance;               # 503 时显示维护页。用命名 location，原因见本节"改坏一处试试"
 
     location @maintenance {
         root /var/www/errors;
         rewrite ^ /maintenance.html break;     # 不管原来访问的是什么，都读 maintenance.html
         add_header Retry-After 1800 always;    # 告诉客户端和搜索引擎：30 分钟后再来
+        include snippets/security-headers.conf;   # 这里写了 add_header，server 层的安全头不再继承（第 17 章），再 include 一次
     }
 ```
 
@@ -211,6 +223,7 @@ graph TB
 |---|---|
 | `rewrite ^ /maintenance.html break;` | `^` 对任何路径都成立；改写成 `/maintenance.html`，`break` 表示就在这个 location 里读文件（第 16 章） |
 | `Retry-After 1800` | 1800 秒后再试。搜索引擎看到 503 加这个头，就知道是临时维护，不会把网站从结果里删掉 |
+| `include snippets/security-headers.conf;` | 第 17 章的规则：这个 location 自己写了 `add_header`，server 层 include 的三个安全头就不继承了，所以这里再 include 一次 |
 
 **步骤 2**：检查、reload。然后进入维护（实测）：
 
@@ -271,6 +284,29 @@ HTTP/2 503
 
 改成**命名 location**（`@maintenance`）就没问题了：转去命名 location 时直接进入那个 location，不会再执行 server 层的 `if`。
 
+```mermaid
+graph TB
+    A["server 层的 if<br/>return 503"] --> B{"error_page 503<br/>后面写的是"}
+    B -->|"网址 /maintenance.html"| C["从头再处理一遍<br/>server 层的 if 又执行"]
+    B -->|"命名 location @maintenance"| D["直接进入 @maintenance<br/>不再经过 server 层"]
+    C --> E["又是 503<br/>只能显示 nginx 自带页面"]
+    D --> F["读 maintenance.html<br/>带 Retry-After"]
+```
+
+把这一章加的东西放在一起，维护开关打开时，一个请求在 443 的 server 里是这样走的：
+
+```mermaid
+graph TB
+    A["请求到达 443 的 server"] --> B{"maintenance.on<br/>存在吗"}
+    B -->|"存在"| C["return 503<br/>转 @maintenance 显示维护页"]
+    B -->|"不存在"| D["按第 8 章规则挑 location<br/>/api/、/assets/、/"]
+    D --> E{"处理结果"}
+    E -->|"404"| F["error_page 404<br/>显示 /404.html"]
+    E -->|"502 / 504（接口）"| G["error_page 转 @api_down<br/>返回 JSON"]
+```
+
+正常的 200 没画出来：`E` 处是 200 时直接返回。
+
 ### 什么时候不该用这个维护开关
 
 | 情况 | 原因 |
@@ -291,7 +327,7 @@ nginx 的 `if` 看起来像编程语言里的 if，其实不是：它只能判�
 | 写法 | 例子 |
 |---|---|
 | `if` 里只写 `return` | 第 16 章 `if ($new_uri) { return 301 ...; }`；本章的维护开关 |
-| `if` 里只写 `set` | 给变量赋值，后面再用 |
+| **server 层**的 `if` 里只写 `set` | 给变量赋值，后面再用（本章练习 1 的答案就是这样）。写在 server 层、location 外面，不会出现下面说的"小 location"问题 |
 
 可用的条件：
 
@@ -397,7 +433,7 @@ map $arg_debug $debug_header {
 - 从 `10.0.0.5` 访问是 `503`；
 - 关掉开关后两边都是 `200`。
 
-（`--interface` 要求服务器上有这两个地址，实测环境里有。在你自己的环境里，用 Windows 电脑访问是内网，用手机流量访问是外网。）
+（`--interface` 要求服务器上有这两个地址，实测环境里有。在你自己的环境里去掉 `--interface`：用 Windows 电脑访问是内网，用手机流量访问是外网。**注意**：在服务器上执行 `W` 时，来访 IP 是服务器自己的 `192.168.1.50`，也在 `192.168.1.0/24` 里，所以在服务器上测永远是"内网"，看不到 503。要看外网效果，用手机，或者临时把 map 里的网段换成一个不包含 `192.168.1.` 的。）
 
 **练习 2：给 docs.price.test 加 404 页**
 

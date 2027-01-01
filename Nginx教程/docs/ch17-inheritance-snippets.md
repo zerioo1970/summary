@@ -22,7 +22,9 @@
   ubuntu@web01:~$ H(){ curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "https://www.price.test$1" | grep -iE '^(HTTP|x-frame|x-content|referrer|cache-control)'; }
   ```
 
-  `-D -` 把响应头打印出来，`-o /dev/null` 丢掉内容。用的是普通 GET，不用 `curl -I`（第 15 章练习 1 发现 PriceApi 不接受 HEAD）。
+  `H(){ ...; }` 定义一个叫 `H` 的 shell 函数，`$1` 代表调用时写在 `H` 后面的第一个参数，所以 `H /assets/` 就是访问 `https://www.price.test/assets/`（README"提示符和测试用的写法"有说明）。`-D -` 把响应头打印出来，`-o /dev/null` 丢掉内容。用的是普通 GET，不用 `curl -I`（第 15 章练习 1 发现 PriceApi 不接受 HEAD）。
+
+- **怎样改配置**：正文里说"`web` 站点改成……""加上……"时，两种做法任选：①`sudo nano -l /etc/nginx/sites-available/web` 照着正文改；②把仓库 `code/ch17/web.conf`（改好的完整文件）放到 `D:\nginx-study\ch17\`，上传后覆盖：`scp ch17\web.conf ubuntu@192.168.1.50:~/`，再 `cp /etc/nginx/sites-available/web ~/nginx-backup/web.$(date +%Y%m%d-%H%M)` 备份、`sudo cp ~/web.conf /etc/nginx/sites-available/web`。两种做法之后都是 `sudo nginx -t && sudo systemctl reload nginx`。
 
 本章 3 个新概念：**数组型指令"整组替换"的规则**、**proxy_set_header 的同一个陷阱**、**snippets 复用配置**。
 
@@ -221,6 +223,12 @@ add_header Referrer-Policy strict-origin-when-cross-origin always;   # 跳到别
 ```
 
 `always`：404、500 等错误响应也加上这些头（第 15 章练习 1）。
+
+上传到服务器，再放进 `snippets`：
+
+```powershell
+PS D:\nginx-study> scp ch17\snippets\security-headers.conf ubuntu@192.168.1.50:~/
+```
 
 ```bash
 ubuntu@web01:~$ sudo cp ~/security-headers.conf /etc/nginx/snippets/

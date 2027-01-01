@@ -132,7 +132,7 @@ uri=/b/c.html
 request_uri=/a/../b//c.html
 ```
 
-`$uri` 是 nginx **整理过的**路径，`..` 和重复的 `/` 都处理掉了。
+`sed -n 2,3p` 只显示第 2、3 行（这里就是 `uri=` 和 `request_uri=` 两行）。`$uri` 是 nginx **整理过的**路径，`..` 和重复的 `/` 都处理掉了。
 
 **差别 3：参数**：`$uri` 不带 `?` 后面的部分，`$request_uri` 带。
 
@@ -371,7 +371,7 @@ ubuntu@web01:~$ curl -sI --interface 10.0.0.5 http://192.168.1.50:8080/ | grep -
 0
 ```
 
-没有 `default` 时，对不上的结果是**空字符串**，不会报错。而 `add_header` 的值为空时，nginx 干脆不发这个头。所以 map 一律写上 `default`。
+`grep -c` 只输出匹配到的行数，`0` 表示响应头里没有 `X-Client`。没有 `default` 时，对不上的结果是**空字符串**，不会报错。而 `add_header` 的值为空时，nginx 干脆不发这个头。所以 map 一律写上 `default`。
 
 做完停掉：
 

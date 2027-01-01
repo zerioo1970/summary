@@ -27,6 +27,12 @@ nginx 的默认设置对"放一个小网站"足够，真正上线后，下面几
   ubuntu@web01:~$ head -c 40000000 /dev/zero > /tmp/40mb.bin
   ```
 
+  `W(){ ...; }` 定义一个叫 `W` 的 shell 函数（`E` 在 `W` 的基础上再用 `grep` 只留下几种响应头），把每次都要写的参数起个短名字；`"$@"` 代表调用时写在 `W` 后面的所有参数。关掉 ssh 窗口后函数就没了，下次登录要重新执行这一行（README"提示符和测试用的写法"有说明）。
+
+  后两行生成两个测试用的文件：`head -c 2000000 /dev/zero` 取 2000000 个字节的 0，`>` 写进 `/tmp/2mb.bin`，也就是一个约 2 MB 的文件，用来模拟上传。
+
+- **怎样改配置**：正文里说"`web` 站点改成……""加上……"时，两种做法任选：①`sudo nano -l /etc/nginx/sites-available/web` 照着正文改；②把仓库 `code/ch21/web.conf`（改好的完整文件）放到 `D:\nginx-study\ch21\`，上传后覆盖：`scp ch21\web.conf ubuntu@192.168.1.50:~/`，再 `cp /etc/nginx/sites-available/web ~/nginx-backup/web.$(date +%Y%m%d-%H%M)` 备份、`sudo cp ~/web.conf /etc/nginx/sites-available/web`。两种做法之后都是 `sudo nginx -t && sudo systemctl reload nginx`。
+
 本章 3 个新概念：**请求大小和超时的限制**、**gzip 压缩**、**浏览器缓存（Cache-Control、ETag、304）**。
 
 ---
@@ -61,8 +67,11 @@ ubuntu@web01:~$ W -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.pr
         client_max_body_size 50m;
         proxy_pass http://127.0.0.1:5080;
         include proxy_params;
+        error_page 502 504 = @api_down;         # 精确匹配的 location 不会继承 /api/ 里的设置，要再写一次
     }
 ```
+
+`location = /api/upload` 和 `location /api/` 是两个并排的 location，请求进了前者就不会再用后者的设置。所以第 19 章写在 `/api/` 里的 `error_page 502 504 = @api_down;` 要在这里再写一次，否则上传时后端出问题，前端拿到的是 HTML 错误页而不是 JSON。
 
 检查、reload（实测）：
 
@@ -120,14 +129,23 @@ builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 
 假设报表导出接口 `/api/slow` 最长要 2 分钟，给它单独放宽：
 
 ```nginx
+    # 报表导出接口最长要 2 分钟，单独放宽超时
     location /api/slow {
-        proxy_read_timeout 120s;               # 只有这个接口允许等 2 分钟
+        proxy_read_timeout 120s;                # 只有这个接口允许等 2 分钟
         proxy_pass http://127.0.0.1:5080;
         include proxy_params;
+        error_page 502 504 = @api_down;
     }
 ```
 
-实测 `/api/slow?seconds=5` 返回 `200 5.008084`（状态码和总耗时）。
+放在 `location /api/` 前面（仓库 `code/ch21/web.conf` 里就在 `/api/upload` 下面）。`/api/slow` 比 `/api/` 长，按最长前缀它会被选中（第 8 章）。检查、reload 后测试（实测）：
+
+```bash
+ubuntu@web01:~$ W -o /dev/null -w '%{http_code} %{time_total}\n' "https://www.price.test/api/slow?seconds=5"
+200 5.008084
+```
+
+`%{time_total}` 是这个请求总共用了几秒。
 
 ### 改坏一处试试：单位写错
 
@@ -166,6 +184,8 @@ HTTP/2 200
 content-length: 258824
 ```
 
+（`E` 的过滤条件里有好几种头，这里和后面都只列出与当前话题有关的行，你看到的会多几行，比如 `server`、`etag`。）
+
 没有 `content-encoding: gzip`，258824 字节原样发送。因为 `gzip_types` 被注释了，它的默认值只有 `text/html`，**只压缩 HTML，不压缩 JS、CSS、JSON**。
 
 **步骤 2**：补全设置。不改 `nginx.conf`，放进 `conf.d`（仓库 [`code/ch21/gzip.conf`](../code/ch21/gzip.conf)）：
@@ -177,6 +197,16 @@ gzip_min_length 1024;      # 小于 1 KB 的不压缩，压缩省下的还不如
 gzip_comp_level 5;         # 1 最快、9 最小，5 是常用的折中
 gzip_vary on;              # 响应里加 Vary: Accept-Encoding，让中间的缓存分别保存压缩版和未压缩版
 gzip_proxied any;          # 经过 CDN 等代理转来的请求也压缩
+```
+
+上传并放进 `conf.d`：
+
+```powershell
+PS D:\nginx-study> scp ch21\gzip.conf ubuntu@192.168.1.50:~/
+```
+
+```bash
+ubuntu@web01:~$ sudo cp ~/gzip.conf /etc/nginx/conf.d/
 ```
 
 **步骤 3**：检查、reload，再看（实测）：
@@ -194,7 +224,18 @@ ubuntu@web01:~$ W -o /dev/null -w '%{size_download}\n' https://www.price.test/as
 
 `--compressed` 让 curl 像浏览器一样声明支持 gzip。实际传输从 258824 字节降到 82376 字节，约为原来的 32%。不声明支持的客户端仍然收到原样的文件。
 
-`/api/products` 的 JSON 也压缩了（实测有 `content-encoding: gzip`）。只有 194 字节却也被压缩，是因为后端的响应没有 `Content-Length`（第 12 章看到是 `Transfer-Encoding: chunked`），nginx 事先不知道它有多小，`gzip_min_length` 判断不了。首页 `index.html` 只有 400 字节，实测没有压缩。
+`/api/products` 的 JSON 也压缩了（实测有 `content-encoding: gzip`）。只有 194 字节却也被压缩，是因为后端的响应头里没有 `Content-Length`。直接问 PriceApi 就能看到（实测）：
+
+```bash
+ubuntu@web01:~$ curl -s -D - -o /dev/null http://127.0.0.1:5080/api/products
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 11 Dec 2026 07:36:41 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+```
+
+`Transfer-Encoding: chunked` 表示程序边生成边发送，事先不说总长度。`gzip_min_length` 要靠 `Content-Length` 判断大小，没有这个头就判断不了，只好压缩。首页 `index.html` 是 nginx 自己读的文件，知道只有 400 字节，实测没有压缩。
 
 ### 改坏一处试试：在 conf.d 里再写一次 gzip on
 
@@ -279,6 +320,20 @@ cache-control: no-cache
 
 304：文件没变，不传内容。所以 `no-cache` 并不慢，每次只是一个很小的来回。发布新版本后 `index.html` 变了，ETag 也变，浏览器就拿到新的。
 
+两种文件在浏览器第二次打开网站时的走法：
+
+```mermaid
+graph TB
+    A["浏览器第二次打开网站"] --> B["index.html<br/>Cache-Control: no-cache"]
+    A --> C["assets 里的 JS、CSS<br/>max-age=31536000, immutable"]
+    B --> D{"带着 If-None-Match<br/>问服务器：变了吗"}
+    D -->|"没变"| E["304，不传内容<br/>用本地那份"]
+    D -->|"变了（发布了新版本）"| F["200，拿新的 index.html<br/>里面引用新的 JS 文件名"]
+    C --> G["一年内直接用本地那份<br/>根本不问服务器"]
+```
+
+新版本的 JS 文件名不同（第 9 章：文件名按内容算出来），新的 `index.html` 引用的是新文件名，浏览器本地没有，自然会去下载。旧文件名的缓存不会被用到。
+
 ### 改坏一处试试：index.html 也缓存一年
 
 如果把一年的缓存写在 server 层，`index.html` 也被缓存一年。发布新版本后，老用户的浏览器继续用旧的 `index.html`，加载旧的 JS 文件；第 9 章发布时又把旧 JS 删了，于是白屏，直到用户手动强制刷新。
@@ -315,6 +370,7 @@ server: nginx/1.28.3 (Ubuntu)
 ubuntu@web01:~$ sudo cp /etc/nginx/nginx.conf ~/nginx-backup/nginx.conf.$(date +%Y%m%d-%H%M)
 ubuntu@web01:~$ sudo sed -i 's|^\tserver_tokens build;|\tserver_tokens off;|' /etc/nginx/nginx.conf
 ubuntu@web01:~$ grep -n server_tokens /etc/nginx/nginx.conf
+22:	server_tokens off; # Recommended practice is to turn this off
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
 ```
@@ -329,7 +385,30 @@ server: nginx
 <hr><center>nginx</center>
 ```
 
-只剩下 `nginx`，不再显示版本。第 4 章说过改 `nginx.conf` 后，升级软件包时 apt 可能会询问是否保留你的版本，选择保留即可。
+只剩下 `nginx`，不再显示版本。
+
+第 4 章 4.2 节提到过：改了 `nginx.conf` 以后，将来 `sudo apt upgrade` 升级 nginx、而新版本的软件包也改了这个文件时，apt 会停下来问你，大致是这样（⚠️ 未实机验证，文字以你看到的为准）：
+
+```text
+Configuration file '/etc/nginx/nginx.conf'
+ ==> Modified (by you or by a script) since installation.
+ ==> Package distributor has shipped an updated version.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** nginx.conf (Y/I/N/O/D/Z) [default=N] ?
+```
+
+| 按键 | 结果 |
+|---|---|
+| `N` 或直接回车 | **保留你改过的版本**（推荐）。新版本的文件另存为 `/etc/nginx/nginx.conf.dpkg-dist`，以后可以对照 |
+| `Y` | 换成软件包的新版本，你的修改（`server_tokens off;`）就没了，要重新改 |
+| `D` | 先看两个版本差在哪，看完再选 |
+
+选 `N` 以后，用 `diff /etc/nginx/nginx.conf /etc/nginx/nginx.conf.dpkg-dist` 看看新版本加了什么，有需要的再手动加进来。
 
 ---
 

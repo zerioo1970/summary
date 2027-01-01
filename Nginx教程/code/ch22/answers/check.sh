@@ -25,9 +25,9 @@ check "安全响应头"              "$(h https://$DOMAIN/)"                    
 check "assets 也有安全响应头"   "$(h https://$DOMAIN/assets/$(ls /var/www/web/assets | grep '\.js$' | head -1))" "x-frame-options: SAMEORIGIN"
 check "index.html 不长期缓存"   "$(h https://$DOMAIN/)"                                  "cache-control: no-cache"
 check "JS 启用 gzip"            "$(h -H 'Accept-Encoding: gzip' https://$DOMAIN/assets/$(ls /var/www/web/assets | grep '\.js$' | head -1))" "content-encoding: gzip"
-check "不显示版本号"            "$(h https://$DOMAIN/ | grep -i ^server)"                "server: nginx"
+check "Server 头只有 nginx"     "$(h https://$DOMAIN/ | grep -i ^server)|"               "server: nginx|"   # 末尾加 | ：后面再跟 /1.28.3 就对不上
 check "版本号确实隐藏"          "$(h https://$DOMAIN/ | grep -i ^server | grep -c '/')"  "0"
-check "未知域名被拒绝"          "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: unknown.test' http://$IP/ ; echo)" "000"
+check "未知域名被拒绝"          "$(curl -s -o /dev/null -H 'Host: unknown.test' http://$IP/ ; echo "curl退出码=$?")" "curl退出码=52"   # 52：连上了但没有任何回答（444）；nginx 没运行时是 7
 check "后端只监听本机"          "$(sudo ss -tlnp | grep ':5080 ')"                      "127.0.0.1:5080"
 n429=$(for i in $(seq 40); do c https://$DOMAIN/api/products; echo; done | grep -c 429)
 check "接口限流生效"            "$([ "$n429" -gt 0 ] && echo 有429 || echo 没有429)"         "有429"

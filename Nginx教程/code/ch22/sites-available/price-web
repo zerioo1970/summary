@@ -34,6 +34,7 @@ server {
         root /var/www/errors;
         rewrite ^ /maintenance.html break;
         add_header Retry-After 1800 always;
+        include snippets/security-headers.conf;             # 这里写了 add_header，要再 include 一次（第 17、19 章）
     }
     location = /404.html {
         root /var/www/errors;
@@ -51,10 +52,13 @@ server {
         error_page 502 504 = @api_down;                         # 第 19 章
     }
 
-    location = /api/upload {
+    location = /api/upload {                                    # 精确匹配，不继承 /api/ 里的设置，限流和错误页要再写一遍
         client_max_body_size 50m;                               # 第 21 章
+        limit_req zone=api_rate burst=20 nodelay;               # 第 18 章
+        limit_req_status 429;
         proxy_pass http://127.0.0.1:5080;
         include proxy_params;
+        error_page 502 504 = @api_down;                         # 第 19 章
     }
 
     location @api_down {

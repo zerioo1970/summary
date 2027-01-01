@@ -16,7 +16,12 @@
 
 - 第 15 章学过 `$remote_addr`，第 12 章 `api` 站点在 80 端口转发给 PriceApi。
 - 本章在 `docs.price.test`（第 10 章的 `price` 站点，http 版）上做后台，在 `api.price.test` 上做限流。文件在仓库 [`code/ch18/`](../code/ch18/)。
-- 和前几章一样：`192.168.1.20` 模拟公司内网的 Windows 电脑，`10.0.0.5` 模拟公司外面的电脑。
+- 和前几章一样：`192.168.1.20` 模拟公司内网的 Windows 电脑，`10.0.0.5` 模拟公司外面的电脑。**你做的时候去掉 `--interface 地址`**（你的服务器上没有这两个地址，照抄会失败）：
+  - 在服务器上执行，来访 IP 是服务器自己的 `192.168.1.50`，属于 `192.168.1.0/24`，效果等同于"内网"；
+  - 在 Windows 上用 `curl.exe` 执行（或者用浏览器），来访 IP 是你电脑的 IP（`ipconfig` 看"IPv4 地址"）。如果它不在 `192.168.1.0/24` 里，把配置里的网段换成你电脑所在的网段；
+  - 想看"外面的电脑"被拒绝的效果，可以临时把 `allow 192.168.1.0/24;` 改成一个不包含你的网段（比如 `allow 172.16.0.0/16;`），看完改回来。
+- **本章的起点**：`docs.price.test` 用的是第 10 章的 `price` 站点；18.1 节用 `code/ch18/price-admin.conf` 整个替换它，只多了一个 `location /admin/`。
+- 本章示例用户 `zhang` 的密码是 `Abc12345`。你自己设的时候换成足够长的密码。
 - 先建一个后台首页：
 
   ```bash
@@ -29,6 +34,8 @@
   ```bash
   ubuntu@web01:~$ A(){ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: docs.price.test" "$@"; }
   ```
+
+  `A(){ ...; }` 定义一个叫 `A` 的 shell 函数，把每次都要写的参数起个短名字；`"$@"` 代表调用时写在 `A` 后面的所有参数。关掉 ssh 窗口后函数就没了，下次登录要重新执行这一行（README"提示符和测试用的写法"有说明）。
 
 本章 3 个新概念：**allow 和 deny**、**auth_basic 用户名密码**、**limit_req 和 limit_conn 限流**。
 
@@ -61,9 +68,28 @@ deny  地址或网段;
     }
 ```
 
-先建好 18.2 节的密码文件再 reload（否则 `/admin/` 会因为找不到密码文件而报错）。
+**步骤 2**：先建好密码文件（命令的含义 18.2 节细讲，这里先照做，提示输入密码时两次都输 `Abc12345`）。没有密码文件就 reload，访问 `/admin/` 会因为找不到文件而出错：
 
-**步骤 2**：从公司外面访问（实测）：
+```bash
+ubuntu@web01:~$ sudo apt install -y apache2-utils
+ubuntu@web01:~$ sudo htpasswd -c /etc/nginx/htpasswd-admin zhang
+ubuntu@web01:~$ sudo chown root:www-data /etc/nginx/htpasswd-admin
+ubuntu@web01:~$ sudo chmod 640 /etc/nginx/htpasswd-admin
+```
+
+**步骤 3**：上传配置，备份、覆盖、检查、reload：
+
+```powershell
+PS D:\nginx-study> scp ch18\price-admin.conf ubuntu@192.168.1.50:~/
+```
+
+```bash
+ubuntu@web01:~$ cp /etc/nginx/sites-available/price ~/nginx-backup/price.$(date +%Y%m%d-%H%M)
+ubuntu@web01:~$ sudo cp ~/price-admin.conf /etc/nginx/sites-available/price
+ubuntu@web01:~$ sudo nginx -t && sudo systemctl reload nginx
+```
+
+**步骤 4**：从公司外面访问（实测）：
 
 ```bash
 ubuntu@web01:~$ A --interface 10.0.0.5 http://192.168.1.50/admin/
@@ -74,7 +100,7 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 
 `access forbidden by rule`：被 `deny` 拦住。和第 8 章禁止访问 `.env` 是同一条日志。
 
-**步骤 3**：从内网访问（实测）：
+**步骤 5**：从内网访问（实测）：
 
 ```bash
 ubuntu@web01:~$ A --interface 192.168.1.20 http://192.168.1.50/admin/
@@ -82,6 +108,17 @@ ubuntu@web01:~$ A --interface 192.168.1.20 http://192.168.1.50/admin/
 ```
 
 IP 这一关过了，现在是要求登录（18.2 节）。网站其他页面不受影响：`A --interface 192.168.1.20 http://192.168.1.50/about` 实测是 `200`。
+
+`/admin/` 的一个请求要过两道关：
+
+```mermaid
+graph TB
+    A["请求 /admin/"] --> B{"来访 IP 按 allow/deny<br/>从上往下第一条对上的"}
+    B -->|"deny"| C["403<br/>access forbidden by rule"]
+    B -->|"allow"| D{"带了正确的<br/>用户名密码吗"}
+    D -->|"没带或错了"| E["401<br/>浏览器弹出登录框"]
+    D -->|"正确"| F["200<br/>后台页面"]
+```
 
 ### 改坏一处试试：deny all 写在最前面
 
@@ -119,7 +156,7 @@ HTTP 基本认证（Basic Authentication）：nginx 返回 401 并要求认证�
 
 ### 💻 动手
 
-**步骤 1**：生成密码文件。`htpasswd` 在 `apache2-utils` 软件包里（只是一个小工具，不会装 Apache）：
+**步骤 1**：18.1 节步骤 2 已经建好了密码文件，这里解释那几条命令，再加一个用户。`htpasswd` 在 `apache2-utils` 软件包里（只是一个小工具，不会装 Apache）：
 
 ```bash
 ubuntu@web01:~$ sudo apt install -y apache2-utils
@@ -129,10 +166,13 @@ Re-type new password:
 Adding password for user zhang
 ```
 
-实测输出（输入密码时不显示）。`-c` 表示新建文件。**再加用户时不要带 `-c`**，否则会把文件清空重建：
+实测输出（输入密码时不显示）。`-c` 表示新建文件。**再加用户时不要带 `-c`**，否则会把文件清空重建。加第二个用户 `li`（密码也输 `Abc12345`）：
 
 ```bash
 ubuntu@web01:~$ sudo htpasswd /etc/nginx/htpasswd-admin li
+New password: 
+Re-type new password: 
+Adding password for user li
 ```
 
 两次密码输得不一样时，实测显示 `htpasswd: password verification error`，用户没有加上。
@@ -142,15 +182,16 @@ ubuntu@web01:~$ sudo htpasswd /etc/nginx/htpasswd-admin li
 ```bash
 ubuntu@web01:~$ sudo cat /etc/nginx/htpasswd-admin
 zhang:$apr1$Rl4h5wvs$MzNdpZmdlG8resgIRNyYE/
+li:$apr1$ZuLSZ8BM$JxLWmxuNfOF6jMA/nx0id1
 ubuntu@web01:~$ sudo chown root:www-data /etc/nginx/htpasswd-admin
 ubuntu@web01:~$ sudo chmod 640 /etc/nginx/htpasswd-admin
 ubuntu@web01:~$ ls -l /etc/nginx/htpasswd-admin
--rw-r----- 1 root www-data 44 Dec 11 07:25 /etc/nginx/htpasswd-admin
+-rw-r----- 1 root www-data 85 Dec 11 07:25 /etc/nginx/htpasswd-admin
 ```
 
-`$apr1$` 开头表示用 Apache 的 MD5 方式加密，看不出原密码。权限设成 `640`、组 `www-data`：nginx 的 worker（www-data）能读，其他普通用户读不到。
+一个用户一行，`用户名:加密后的密码`。`$apr1$` 开头表示用 Apache 的 MD5 方式加密，看不出原密码；同样的密码每次加密结果都不同，你看到的和这里不一样是正常的。权限设成 `640`、组 `www-data`：nginx 的 worker（www-data）能读，其他普通用户读不到。`htpasswd` 加用户后文件权限保持不变（实测仍是 640），所以这两条以后不用每次都执行；这里再执行一遍也没关系。
 
-**步骤 3**：reload 后测试（实测）：
+**步骤 3**：测试（实测，密码文件每次请求时现读，加用户不用 reload）：
 
 ```bash
 ubuntu@web01:~$ curl -s -D - -o /dev/null --interface 192.168.1.20 -H "Host: docs.price.test" http://192.168.1.50/admin/ | grep -iE 'HTTP|www-auth'
@@ -233,6 +274,10 @@ limit_conn_zone $binary_remote_addr zone=api_conn:10m;
 
 `$binary_remote_addr` 是 `$remote_addr` 的二进制形式，占的内存更少，专门用来做计数的键。
 
+```powershell
+PS D:\nginx-study> scp ch18\ratelimit.conf ubuntu@192.168.1.50:~/
+```
+
 ```bash
 ubuntu@web01:~$ sudo cp ~/ratelimit.conf /etc/nginx/conf.d/
 ```
@@ -258,7 +303,7 @@ ubuntu@web01:~$ sudo grep -m1 limiting /var/log/nginx/error.log
 2026/12/11 07:25:57 [error] 55#55: *23 limiting requests, excess: 10.650 by zone "api_rate", client: 192.168.1.20, server: api.price.test, request: "GET /api/products HTTP/1.1", host: "api.price.test"
 ```
 
-`sort | uniq -c` 把相同的行合并并计数（相当于 SQL 的 `GROUP BY ... COUNT(*)`）。
+这一长串的意思：`for i in $(seq 30); do 命令; done` 把中间的命令重复执行 30 次（`seq 30` 产生 1 到 30 这 30 个数，`i` 依次取这些值，这里没用到它）；每次 curl 只输出一个状态码；`sort | uniq -c` 把相同的行排在一起再合并计数（相当于 SQL 的 `GROUP BY ... COUNT(*)`）。
 
 ### 🔍 拆解：为什么是 11 个成功
 
@@ -269,6 +314,19 @@ ubuntu@web01:~$ sudo grep -m1 limiting /var/log/nginx/error.log
 | `nodelay` | 这 10 个立即处理，不排队等待；没有 `nodelay` 时，它们会被延后，按 200 毫秒一个的速度放行 |
 
 30 个请求几乎同时到达：第 1 个正常放行，再加上 burst 允许的 10 个，共 11 个成功；其余 19 个超出，被拒绝。日志里的 `excess: 10.650` 表示当时已经超出了约 10.65 个。
+
+每个请求到达时，nginx 按这个 IP 的计数判断：
+
+```mermaid
+graph TB
+    A["某个 IP 的请求到达"] --> B{"按 5r/s 算<br/>这个 IP 已经超前几个"}
+    B -->|"没超前<br/>（够慢）"| C["正常处理"]
+    B -->|"超前了"| D{"超前的个数<br/>在 burst=10 以内吗"}
+    D -->|"在"| E["nodelay：立即处理<br/>（没有 nodelay 就排队等）"]
+    D -->|"超过"| F["拒绝<br/>默认 503，可改成 429"]
+```
+
+"超前的个数"会随时间减少：每过 200 毫秒减 1 个。所以停一会儿再访问，又能正常通过。
 
 正常使用的人不会被影响。每 0.25 秒请求一次（每秒 4 个，低于 5 个），实测 12 次全部 200：
 
@@ -302,6 +360,22 @@ server {
 ```
 
 503 的意思是"服务不可用"，监控系统看到会以为服务器坏了；429（Too Many Requests）明确表示"你请求太快了"，前端也能据此提示用户"操作太频繁"。
+
+> ⚠️ **别漏了另一个入口**：第 13 章让 `www.price.test/api/` 也转给同一个 PriceApi。上面的限流只写在 `api.price.test` 的 server 里，从 `https://www.price.test/api/products` 访问**不受限制**，刷接口的人换个域名就绕过去了。所以 `web` 站点的 `location /api/` 里也要加上同样的四行：
+>
+> ```nginx
+>     location /api/ {
+>         limit_req zone=api_rate burst=10 nodelay;
+>         limit_req_status 429;
+>         limit_conn api_conn 2;
+>         limit_conn_status 429;
+>
+>         proxy_pass http://127.0.0.1:5080;
+>         include proxy_params;
+>     }
+> ```
+>
+> 两个站点用的是同一个计数器 `api_rate`，同一个 IP 从两个域名访问，次数是合在一起算的。第 22 章的完整配置只有 `www.price.test` 一个入口，它的 `/api/` 和 `/api/upload` 都加了限流。
 
 **步骤 4**：再连续请求 30 次（实测）：
 
@@ -476,6 +550,17 @@ ubuntu@web01:~$ A --interface 10.0.0.5 -u zhang:Abc12345 http://192.168.1.50/adm
 ```
 
 完整文件 [`code/ch18/answers/price-satisfy-any.conf`](../code/ch18/answers/price-satisfy-any.conf)。
+
+`satisfy any` 时的判断过程（和 18.1 节默认的 `satisfy all` 对比着看）：
+
+```mermaid
+graph TB
+    A["请求 /admin/"] --> B{"IP 规则<br/>是 allow 吗"}
+    B -->|"是"| C["直接放行 200<br/>不问密码"]
+    B -->|"不是（deny all）"| D{"带了正确的<br/>用户名密码吗"}
+    D -->|"是"| E["放行 200"]
+    D -->|"不是"| F["401 要求登录"]
+```
 
 ### 练习 2
 

@@ -6,6 +6,21 @@
 
 ## A.1 日常命令
 
+### 连接、上传、安装（在 Windows 的 PowerShell 和服务器上）
+
+| 命令 | 在哪执行 | 作用 | 章 |
+|---|---|---|---|
+| `ssh ubuntu@192.168.1.50` / `ssh web01` | Windows | 登录服务器 / 用 `~/.ssh/config` 里的别名登录 | 2 |
+| `ssh web01 "命令"` | Windows | 不登录，直接让服务器执行一条命令 | 2 |
+| `scp 文件 ubuntu@192.168.1.50:~/` | Windows | 上传文件到家目录 | 2 |
+| `scp -r 文件夹 ubuntu@192.168.1.50:~/` | Windows | 上传整个文件夹。目标写上一级目录 `~/`，否则第二次会变成 `~/文件夹/文件夹` | 2 |
+| `scp ubuntu@192.168.1.50:/路径/文件 .` | Windows | 下载到 Windows 的当前目录 | 2 |
+| `ssh-keygen -t ed25519` | Windows | 生成密钥 | 2 |
+| `sudo cp ~/文件 /etc/nginx/sites-available/名字` | 服务器 | 传到家目录后再用 sudo 放进系统目录 | 7 |
+| `sudo apt update` / `sudo apt install -y 软件包` | 服务器 | 更新软件列表 / 安装 | 3 |
+| `sudo ufw allow OpenSSH` → `sudo ufw allow 'Nginx Full'` → `sudo ufw enable` | 服务器 | 防火墙：**先放行 SSH 再开启** | 3、14 |
+| `sudo ufw status` | 服务器 | 看防火墙放行了哪些 | 3 |
+
 ### nginx 本身
 
 | 命令 | 作用 | 章 |
@@ -65,6 +80,7 @@
 | 位置 | 内容 | 章 |
 |---|---|---|
 | `/etc/nginx/nginx.conf` | 主配置。全书只改过 `server_tokens` 一行 | 4、21 |
+| `/usr/lib/systemd/system/nginx.service` | nginx 的服务文件（`systemctl` 按它启动、reload） | 3、6 |
 | `/etc/nginx/sites-available/` | 每个网站一个文件 | 4、7 |
 | `/etc/nginx/sites-enabled/` | 启用的网站（软链接）。**不要放备份文件** | 4 |
 | `/etc/nginx/conf.d/*.conf` | 对所有网站生效的设置（`http` 层） | 4 |
@@ -82,14 +98,18 @@
 
 ## A.3 常用指令：能写在哪层、默认值
 
-"能写在哪"和"默认值"取自 nginx 官方文档 `https://nginx.org/en/docs/` 每条指令说明里的 `Context:` 和 `Default:`。
+"能写在哪"和"默认值"取自 nginx 官方文档 `https://nginx.org/en/docs/` 每条指令说明里的 `Context:` 和 `Default:`。默认值里的相对路径（`html`、`logs/...`）是相对于编译时的安装前缀，Ubuntu 的软件包是 `/usr/share/nginx`（第 5 章 5.3 节用 `nginx -V` 查过），另外 Ubuntu 编译时把访问日志的默认位置改成了 `/var/log/nginx/access.log`。Ubuntu 自带的 `nginx.conf` 和默认站点把这些都明确写出来了，所以平时碰不到官方的默认值。
 
 | 指令 | 能写在哪 | 默认值 | 作用 | 章 |
 |---|---|---|---|---|
 | `include` | 任何地方 | — | 把文件拼进来 | 4 |
-| `listen` | server | `*:80` | 监听端口；`default_server`、`ssl` | 7、14 |
+| `pid` | main | `logs/nginx.pid`（Ubuntu：`/run/nginx.pid`） | master 进程号写在哪个文件 | 4、5 |
+| `events` | main | — | 连接处理的设置，里面一般只写 `worker_connections` | 4、5 |
+| `server` | http | — | 一个网站 | 7 |
+| `listen` | server | `*:80`（以普通用户运行时是 `*:8000`） | 监听端口；`default_server`、`ssl` | 7、14 |
 | `server_name` | server | `""` | 网站域名 | 7、10 |
-| `root` | http、server、location | `html` | 网站根目录 | 7 |
+| `root` | http、server、location | `html`（Ubuntu：`/usr/share/nginx/html`） | 网站根目录 | 7 |
+| `default_type` | http、server、location | `text/plain`（Ubuntu 的 `nginx.conf` 写的是 `application/octet-stream`） | `mime.types` 里查不到的扩展名用什么类型；`return` 文字时常在 location 里写 `text/plain` | 4、8 |
 | `alias` | location | — | 替换 location 前缀的目录 | 9 |
 | `index` | http、server、location | `index.html` | 访问目录时找的文件 | 7 |
 | `location` | server、location | — | 按网址分开处理 | 8 |
@@ -105,15 +125,19 @@
 | `proxy_pass` | location、location 里的 if | — | 转给后端 | 12 |
 | `proxy_set_header` | http、server、location | `Host $proxy_host`、`Connection close` | 转发时的请求头。**里层写了外层整组失效** | 12、17 |
 | `proxy_read_timeout` | http、server、location | `60s` | 等后端回答多久 | 21 |
-| `add_header` | http、server、location、location 里的 if | — | 加响应头。**里层写了外层整组失效**；默认只对 2xx/3xx 生效，加 `always` 才对所有状态码生效 | 15、17 |
+| `add_header` | http、server、location、location 里的 if | — | 加响应头。**里层写了外层整组失效**；默认只在状态码是 200、201、204、206、301、302、303、304、307、308 时才加，写上 `always` 才对所有状态码（包括 404、500）都加 | 15、17 |
 | `expires` | http、server、location、location 里的 if | `off` | 缓存时间 | 21 |
 | `client_max_body_size` | http、server、location | `1m` | 请求内容最大多少，超出 413 | 21 |
 | `gzip` | http、server、location、location 里的 if | `off`（Ubuntu 的 `nginx.conf` 打开了） | 压缩 | 21 |
 | `gzip_types` | http、server、location | `text/html` | 压缩哪些类型 | 21 |
-| `access_log` | http、server、location 等 | `logs/access.log combined` | 访问日志；`off` 关闭 | 20 |
+| `gzip_min_length` | http、server、location | `20` | 小于这个字节数的不压缩（要靠响应里的 `Content-Length` 判断） | 21 |
+| `gzip_comp_level` | http、server、location | `1` | 压缩程度 1–9 | 21 |
+| `gzip_vary` | http、server、location | `off` | 加 `Vary: Accept-Encoding` 响应头 | 21 |
+| `gzip_proxied` | http、server、location | `off` | 经过代理转来的请求要不要压缩 | 21 |
+| `access_log` | http、server、location 等 | `logs/access.log combined`（Ubuntu：`/var/log/nginx/access.log`） | 访问日志；`off` 关闭。**里层写了外层的不再生效** | 20 |
 | `log_format` | http | `combined` | 定义日志格式 | 20 |
-| `error_log` | main、http、server、location 等 | `logs/error.log error` | 错误日志 | 20 |
-| `allow` / `deny` | http、server、location | — | 按 IP 放行 / 拒绝，从上往下第一条生效 | 18 |
+| `error_log` | main、http、server、location 等 | `logs/error.log error`（Ubuntu 编译时改成了输出到屏幕，`nginx.conf` 里写了 `/var/log/nginx/error.log`） | 错误日志 | 20 |
+| `allow` / `deny` | http、server、location | — | 按 IP 放行 / 拒绝，从上往下第一条生效。**里层写了外层的不再生效** | 18 |
 | `satisfy` | http、server、location | `all` | IP 规则和密码都要满足，还是满足一个 | 18 |
 | `auth_basic` / `auth_basic_user_file` | http、server、location | `off` / — | 用户名密码 | 18 |
 | `limit_req_zone` / `limit_conn_zone` | http | — | 定义限流计数器 | 18 |
@@ -124,6 +148,7 @@
 | `http2` | http、server | `off` | 允许 HTTP/2 | 14 |
 | `server_tokens` | http、server、location | `on`（Ubuntu 的 `nginx.conf` 写的是 `build`） | 是否显示版本号 | 21 |
 | `upstream` | http | — | 一组后端 | 附录 B |
+| `proxy_next_upstream` | http、server、location | `error timeout` | 一个后端出错或超时时，换下一个后端重试 | 附录 B |
 
 > 表格只列出了本教程用到的上下文，部分指令还能写在 `limit_except` 等本教程没用到的地方。⚠️ 本表是按官方文档整理的，书中实际用到的位置都实测过，没用到的位置没有逐一实测。
 

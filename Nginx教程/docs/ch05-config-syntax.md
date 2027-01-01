@@ -277,14 +277,14 @@ graph TB
 
 这张表的"能写在哪""默认值"来自 nginx 官方文档每条指令说明里的 `Context:` 和 `Default:` 两项。以后遇到新指令，查官方文档 `https://nginx.org/en/docs/` 里那条指令，看这两项就知道它能写在哪、不写时是什么值。
 
-> `root` 的默认值 `html` 是相对路径，相对于编译 nginx 时定的"安装前缀"（prefix）。用下面的命令查看（实测）：
+> `root` 的默认值 `html` 是相对路径，相对于编译 nginx 时定的"安装前缀"（prefix）。第 4 章用 `nginx -V` 查过配置文件的位置，这里换一个关键字查它（实测）：
 >
 > ```bash
 > ubuntu@web01:~$ nginx -V 2>&1 | tr ' ' '\n' | grep -- '--prefix'
 > --prefix=/usr/share/nginx
 > ```
 >
-> `nginx -V` 打印编译参数，它把结果写到"错误输出"而不是普通输出，`2>&1` 把错误输出也接到管道里；`tr ' ' '\n'` 把空格换成换行，一个参数一行；`grep -- '--prefix'` 里的 `--` 告诉 grep"后面不是选项"，否则 grep 会把 `--prefix` 当成自己的参数。所以 `root` 的默认值是 `/usr/share/nginx/html`。Ubuntu 的默认站点写了 `root /var/www/html;`，用不到这个默认值。
+> `2>&1` 和 `tr` 第 4 章讲过。`grep -- '--prefix'` 里的 `--` 告诉 grep"后面不是选项"，否则 grep 会把 `--prefix` 当成自己的参数。所以 `root` 的默认值是 `/usr/share/nginx/html`。Ubuntu 的默认站点写了 `root /var/www/html;`，用不到这个默认值。
 
 ### 💻 动手
 
