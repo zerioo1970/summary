@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">文件和目录的六个基本命令</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:12%">命令</th><th style="width:18%">英文</th><th style="width:30%">最常用的写法</th><th>说明</th></tr>
+ <tr><td class="mono"><b>mkdir</b></td><td>make directory</td><td class="mono">mkdir -p a/b/c</td><td>建目录；-p 连上级一起建，已存在也不报错</td></tr>
+ <tr><td class="mono"><b>touch</b></td><td>touch 碰一下</td><td class="mono">touch 文件</td><td>文件不存在就建一个空文件；存在就把修改时间改成现在</td></tr>
+ <tr><td class="mono"><b>cp</b></td><td>copy</td><td class="mono">cp 源 目标<br>cp -r 源目录 目标</td><td>复制；复制目录要加 -r</td></tr>
+ <tr><td class="mono"><b>mv</b></td><td>move</td><td class="mono">mv 源 目标</td><td>移动，也用来改名；目录不用加 -r</td></tr>
+ <tr><td class="mono"><b>rm</b></td><td>remove</td><td class="mono">rm 文件<br>rm -r 目录</td><td>删除；<b>没有回收站，删了就找不回来</b></td></tr>
+ <tr><td class="mono"><b>ln</b></td><td>link</td><td class="mono">ln -s 目标 链接名</td><td>建一个指向别处的链接，类似快捷方式</td></tr>
+</table>
+<div class="note">三个都有用的安全选项：<span class="mono">-i</span> 覆盖或删除前先问你；<span class="mono">-v</span> 把做了什么显示出来。还有一个删除空目录的 <span class="mono">rmdir</span>，目录不空时它会拒绝，比 rm -r 安全。</div>
+</div></body></html>

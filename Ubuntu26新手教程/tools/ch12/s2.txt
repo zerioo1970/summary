@@ -1,0 +1,14 @@
+cd ~/ch12
+mkdir -p site/html/images site/html/js
+touch site/html/js/app.js
+cp site/html/index.html site/html/index.html.bak
+cp -r site site-test
+rm -i site-test/html/index.html.bak
+y
+ls -R site
+rmdir site-test
+rm -r site-test
+ln -s ~/ch12/site/html/index.html ~/myhome.html
+ls -l ~/myhome.html
+cat ~/myhome.html
+exit
