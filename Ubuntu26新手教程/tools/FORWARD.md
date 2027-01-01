@@ -6,7 +6,7 @@
 |---|---|---|
 | 第 1 章 常见问题 3 | `wsl --update` 更新 WSL 内核 | 第 5 章 |
 | √ 第 2 章 2.3、常见问题 4 | Ubuntu Pro 开通方法（`pro status`、`sudo pro attach`，个人 5 台免费） | 第 35 章 |
-| 第 2 章 常见问题 1、5 | `do-release-upgrade` 升级系统、升级前备份 | 第 79 章 |
+| √ 第 2 章 常见问题 1、5 | `do-release-upgrade` 升级系统、升级前备份 | 第 79 章 |
 | √ 第 2 章 2.5 | `apt-key` 删除后改用 `/etc/apt/keyrings/` | 第 36 章 |
 | √ 第 2 章 2.5 | chrony 时间同步 | 第 45 章 |
 | 第 2 章 2.5 | `/tmp` 默认是 tmpfs，重启清空 | 第 10 章 |
@@ -38,7 +38,7 @@
 | 第 6 章 6.2 | nano：Ctrl+O 保存、Ctrl+X 退出、Ctrl+K 删行、Alt+G 跳行 | 第 14 章 |
 | √ 第 6 章 6.2 | `/etc/hosts`、`/etc/resolv.conf` 由 WSL 生成 | 第 65 章 |
 | √ 第 6 章 练习 1 | PATH 里的 Windows 路径（appendWindowsPath） | 第 19 章 |
-| 第 6 章 6.3 | tar 打包格式 | 第 79 章 |
+| √ 第 6 章 6.3 | tar 打包格式 | 第 79 章 |
 | √ 第 7 章 7.2 | 修改 PS1 | 第 20 章 |
 | 第 7 章 6 步 | 引号保留多个空格 | 第 15 章 |
 | 第 7 章 7.4 | Ctrl+C 发送中断信号 | 第 41 章 |
