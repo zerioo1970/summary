@@ -167,7 +167,7 @@
 23. [子查询和 UNION](docs/第23章-子查询和UNION.md)
     - 标量子查询、`IN` 子查询、`EXISTS`、放在 FROM 里的派生表；什么时候改写成 JOIN
     - `UNION` 和 `UNION ALL` 的区别（去重要排序，更慢）
-24. 公用表表达式：WITH
+24. [公用表表达式：WITH](docs/第24章-WITH与递归CTE.md)
     - 用 `WITH` 把复杂查询拆成几步，代替多层嵌套子查询
     - 递归 CTE：查一个部门及它下面的所有部门；递归深度上限 `cte_max_recursion_depth`
 25. 窗口函数
