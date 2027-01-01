@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">脚本出问题时的三个工具：各查一类问题</div>
+<div class="grid g3">
+ <div class="card c-user"><h3>bash -n 脚本</h3><p><b>查语法</b>：引号、括号、if/fi 配不配对</p><p style="margin-top:6px">只读不执行，没输出就是语法没问题</p><p class="mono" style="font-size:12px;margin-top:6px">bad.sh: line 2: unexpected EOF while looking for matching `"'</p></div>
+ <div class="card c-ubu"><h3>bash -x 脚本</h3><p><b>看过程</b>：每条命令执行前，先显示它展开后的样子</p><p style="margin-top:6px">结果不对时，看是哪一步开始和预想的不一样</p><p class="mono" style="font-size:12px;margin-top:6px">+ totle=80<br>+ totle=90</p></div>
+ <div class="card c-tool"><h3>shellcheck 脚本</h3><p><b>查隐患</b>：没加引号、变量拼错、for 遍历 ls……</p><p style="margin-top:6px">要先安装：sudo apt install shellcheck</p><p class="mono" style="font-size:12px;margin-top:6px">SC2034 (warning): totle appears unused.</p></div>
+</div>
+<div class="note">三个都能在运行前或不真正执行危险操作的情况下用。写完一个脚本，习惯先 bash -n、再 shellcheck、最后运行。</div>
+</div></body></html>

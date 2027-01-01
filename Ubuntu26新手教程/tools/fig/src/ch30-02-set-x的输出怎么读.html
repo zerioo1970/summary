@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">bash -x 的输出怎么读（实测 calc.sh 的前几步）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:38%">输出</th><th>含义</th></tr>
+ <tr><td class="mono">+ scores='80 90 70'</td><td>+ 开头是 bash 即将执行的命令，已经做完了变量替换等展开（第 17 章）</td></tr>
+ <tr><td class="mono">+ for s in $scores</td><td>循环每转一圈显示一次</td></tr>
+ <tr><td class="mono">+ total=80</td><td>$(( total + s )) 已经算出来了，能直接看到每一圈的值</td></tr>
+ <tr><td class="mono">++ echo 80 90 70<br>++ wc -w</td><td>++ 表示这是 $( ) 里面的命令，比外面深一层</td></tr>
+ <tr><td class="mono">+ count=3</td><td>$( ) 的结果放进了 count</td></tr>
+ <tr><td>没有 + 的行</td><td>命令本身的输出或报错</td></tr>
+</table>
+<div class="note">只想看一段：在脚本里那一段前面写 set -x，后面写 set +x。设置 PS4='+ 第 ${LINENO} 行：' 可以在每行前面加上行号，实测显示「+ 第 4 行：a=1」。</div>
+</div></body></html>

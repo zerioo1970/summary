@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">set -euo pipefail：三个开关，各防一类错误（都已实测）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:16%">开关</th><th style="width:26%">作用</th><th style="width:29%">不开时</th><th>开了以后</th></tr>
+ <tr><td class="mono">set -e</td><td>任何命令失败，脚本立刻停止</td><td>cd /nothere 失败，仍然在原目录接着执行后面的命令，退出码 0</td><td>cd 失败后脚本停止，退出码 1</td></tr>
+ <tr><td class="mono">set -u</td><td>用到没定义的变量，报错并停止</td><td>变量名拼错（cout）当成空或 0，报 division by 0 这种让人摸不着头脑的错</td><td class="mono" style="font-size:12.5px">cout: unbound variable</td></tr>
+ <tr><td class="mono">set -o pipefail</td><td>管道里任何一个命令失败，整个管道就算失败</td><td>ls /nothere | sort 的退出码是 sort 的 0，set -e 不会停</td><td>管道退出码 2，set -e 让脚本停下</td></tr>
+</table>
+<div class="note">三个一起写在脚本第二行：set -euo pipefail。-eu 是 -e -u 合写，-o pipefail 是长名字的开关。</div>
+</div></body></html>
