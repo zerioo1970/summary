@@ -1,0 +1,5 @@
+graph TB
+    A["bash（PID 20）<br/>你输入 sleep 300 回车"] --> B["bash 复制出一个自己<br/>新进程 PID 131，PPID 是 20"]
+    B --> C["新进程把自己换成<br/>/usr/bin/sleep 程序来运行"]
+    C --> D["sleep 运行 300 秒后结束<br/>留下退出码"]
+    D --> E["bash 收到退出码，放进 $?<br/>显示下一个提示符"]

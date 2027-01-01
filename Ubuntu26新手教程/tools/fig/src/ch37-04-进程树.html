@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">进程树：每个进程都是别的进程启动的，一直追到 PID 1</div>
+<div class="grid g2">
+ <div class="card c-user"><h3>pstree -p $$（实测）</h3><p class="mono" style="font-size:13.5px">bash(20)─┬─pstree(196)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─sleep(131)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─sleep(142)</p><p style="margin-top:8px">$$ 是当前 bash 的 PID。它下面挂着它启动的 3 个进程，括号里是 PID</p></div>
+ <div class="card c-ubu"><h3>在 WSL 里整棵树大致是（⚠ 未实机验证）</h3><p class="mono" style="font-size:13px">systemd(1)─┬─systemd-journal<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─cron<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├─…<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─init─…─bash─pstree</p><p style="margin-top:8px">PID 1 是 systemd（第 45 章），后台服务都是它启动的；你的 bash 由 WSL 自己的 init 启动</p></div>
+</div>
+<div class="note">PID 1 是内核启动的第一个进程，它不会结束。父进程先结束了的子进程（孤儿进程）会被 PID 1 收养（第 40 章）。</div>
+</div></body></html>
