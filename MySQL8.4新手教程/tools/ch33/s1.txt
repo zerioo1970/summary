@@ -1,0 +1,12 @@
+$ mysql -u root -p --table
+pw Root#2026
+SELECT VERSION() AS version, @@autocommit AS autocommit;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch33/examples.sql;
+SET autocommit = 0;
+UPDATE ch33_test.account SET balance = balance + 1 WHERE id = 2;
+ROLLBACK;
+SELECT balance FROM ch33_test.account WHERE id = 2;
+SET autocommit = 1;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch33/exercises.sql;
+SELECT @@autocommit AS autocommit_restored;
+exit
