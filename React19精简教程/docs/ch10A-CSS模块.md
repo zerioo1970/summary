@@ -2,7 +2,7 @@
 
 ## 这一章解决什么问题
 
-到上一章为止，所有样式都堆在一个 `index.css` 里，类名像 `.low`、`.error` 这样很短。项目大了，很容易两个组件用了同一个类名、互相覆盖，改一处样式不知道会影响哪些页面。本章把组件的样式和组件放在一起，类名只在这个组件里有效。
+到上一章为止，所有样式都堆在一个 `index.css` 里，类名像 `.low`、`.error` 这样很短。项目大了，很容易两个组件用了同一个类名、互相覆盖，改一处样式不知道会影响哪些页面。本章把组件的样式和组件放在一起，并让它的类名变成独一无二的名字，不会和别的组件撞名。
 
 本章只讲一个技术点：**CSS Modules**。
 
@@ -10,13 +10,13 @@
 
 - 上一章你已经会了：路由表、`Link`、URL 参数。
 - 起点代码：仓库 `code/ch09C/price-list`（不含练习答案）。在 `D:\react-study\price-list` 执行 `npm run dev`。
-- 预计耗时：25 分钟。
+- 预计耗时：40 分钟。
 
 ## 正文
 
 ### 10A.1 CSS Modules 是什么
 
-**白话定义**：CSS Modules 是一种 CSS 文件写法：文件名以 `.module.css` 结尾，里面的类名只在导入它的组件里有效。Vite 会把类名改成带后缀的唯一名字（如 `.low` 变成 `_low_qadpa_31`，后缀由文件路径算出，不是随机的），所以不同文件里的同名类不会冲突。
+**白话定义**：CSS Modules 是一种 CSS 文件写法：文件名以 `.module.css` 结尾，Vite 会把里面的类名改成带后缀的唯一名字（如 `.low` 变成 `_low_qadpa_31`，后缀由文件路径算出，不是随机的），所以不同文件里的同名类不会冲突。
 
 **业务场景**：表格的 `.low`（库存不足标红）只属于 `ProductTable`。放进 `ProductTable.module.css` 后，别的组件就算也写了 `.low`，也不会被表格的样式影响。
 
@@ -181,7 +181,7 @@ body {
 <td class="_low_qadpa_31">3</td>
 ```
 
-类名后缀（`qadpa`）由文件路径算出来，你那边的可能不同。
+类名中间那一串（`qadpa`）由文件路径算出来，你那边的可能不同；最后的数字是这个类在文件里的行号。10A.3 节细讲。
 
 | 代码 | 说明 |
 | --- | --- |
@@ -193,15 +193,87 @@ body {
 
 #### 改坏一处试试
 
-把 `className={styles.table}` 写成 `className={styles.tabel}`。实测 `tsc` **不报错**，页面上的 `<table>` 没有 `class` 属性，表格边框变回了浏览器默认样式（不合并的双线）。
+**① 类名拼错。** 把 `className={styles.table}` 写成 `className={styles.tabel}`。实测 `tsc` **不报错**，页面上的 `<table>` 没有 `class` 属性，表格边框变回了浏览器默认样式（不合并的双线）。
 
 `styles` 的类型允许任意键名，拼错的键取到的是 `undefined`，React 就不输出 `class`。所以看到某个组件「样式突然没了」，先查类名拼写。改回去。
+
+### 10A.3 它是怎么工作的，和全局 CSS 怎么共存
+
+**白话定义**：Vite 处理 `.module.css` 文件时做两件事。① **改写 CSS**：把文件里每个类名改成「原来的名字 + 由文件路径算出的一串字符 + 它在文件里的行号」，例如第 31 行的 `.low` 变成 `._low_qadpa_31`，然后把改写后的 CSS 放进页面（开发时插在 `<head>` 的 `<style>` 里，打包后合并进 `dist/assets/` 里的 `.css` 文件）。② **导出一个对象**给 TSX 用：`{ low: '_low_qadpa_31', table: '_table_qadpa_3', … }`。TSX 里写 `className={styles.low}`，页面上就是 `class="_low_qadpa_31"`，和改写后的 CSS 正好对上。
+
+所以 CSS Modules 并没有把样式「关」在组件里面。改名后的规则仍然对整个页面生效，只是名字独一无二，别的地方不会碰巧用到它。
+
+**业务场景**：另一个同事在 `index.css` 里也写了一个 `.low`，想让别处的文字变绿。表格的库存数字不受影响，因为表格用的类名已经不叫 `low` 了。
+
+**反例（什么时候不该用）**：不要在模块文件里写**不带类名**的选择器，比如单独一条 `td { … }`。只有类名会被改名，`td` 这样的元素选择器原样保留，它会影响整个页面所有的 `td`，模块就白用了。要写就挂在模块的类名后面：`.table td { … }`（本章的写法）。
+
+#### 🖼 图解
+
+```mermaid
+graph TB
+    A["ProductTable.module.css<br/>第 31 行 .low"] --> B["① CSS 改写成<br/>._low_qadpa_31 插进页面"]
+    A --> C["② 导出对象<br/>styles.low = '_low_qadpa_31'"]
+    B --> D["浏览器里两边对上<br/>td class=_low_qadpa_31 变红"]
+    C --> D
+```
+
+#### 💻 最小可运行代码
+
+不用改代码。在页面上按 `F12`，在「元素」面板里展开 `<head>`，找到内容以 `/* src/components/ProductTable.module.css */` 开头的那个 `<style>`。
+
+#### 🔍 拆解运行结果
+
+实测 `<style>` 里是改写后的规则：
+
+```css
+._table_qadpa_3 th,
+._table_qadpa_3 td {
+  border: 1px solid #ddd;
+  padding: 6px 10px;
+}
+```
+
+`.table` 改成了 `._table_qadpa_3`，后面的 `th`、`td` 没改。`npm run build` 后，`dist/assets/index-….css` 里也是 `._low_qadpa_31` 这样的名字。
+
+**同一个组件里，模块类和全局类可以一起用**：
+
+| 想要 | 写法 |
+| --- | --- |
+| 只用模块类 | `className={styles.low}` |
+| 只用全局类（写在 `index.css` 里的） | `className="error"`，照常写字符串 |
+| 模块类和全局类一起用 | `` className={`${styles.low} error`} ``，用模板字符串把两个名字拼起来，中间一个空格 |
+| 两个模块类一起用 | `` className={`${styles.low} ${styles.table}`} `` |
+
+拼起来的结果就是第 0 章讲的「一个元素多个类」：`class="_low_qadpa_31 error"`。
+
+#### 改坏一处试试
+
+**② 全局也有一个同名类。** 在 `src/index.css` 末尾加：
+
+```css
+.low {
+  color: green;
+}
+```
+
+实测表格里库存不足的数字仍是红色。表格的类名是 `_low_qadpa_31`，这条 `.low` 选不中它。如果表格还用第 9C 章的全局 `.low`，这条规则写在后面，就会把表格的数字也改成绿色。删掉这三行。
+
+**③ 模块里写了元素选择器。** 在 `ProductTable.module.css` 末尾加：
+
+```css
+td {
+  color: green;
+}
+```
+
+实测列表页所有单元格都变绿；切到「关于」页，页面上任何 `td` 也是绿色。`td` 没被改名，成了全局规则。删掉这三行。
 
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
 | 某个组件的样式突然没了，`tsc` 也不报错 | CSS Modules 的类名拼错，`styles.xxx` 取到 `undefined` | 对照 `.module.css` 检查拼写 |
+| 模块文件里写了 `td { … }`，结果整个页面的单元格都变了 | 只有类名会被改名，元素选择器原样保留，成了全局规则 | 挂在模块类名后面：`.table td { … }` |
 | 类名写成 `.out-of-stock`，TSX 里写 `styles.out-of-stock`，报 `TS2362: The left-hand side of an arithmetic operation must be of type ...` 和 `TS2304: Cannot find name 'of'.` | `-` 被当成了减号，变成 `styles.out - of - stock` | CSS 里类名用驼峰 `.outOfStock`；或者写 `styles['out-of-stock']` |
 | `style={{ 'font-size': '14px' }}` 报 `TS2353: ... ''font-size'' does not exist in type 'Properties<...>'.` | React 的 `style` 对象用驼峰属性名 | 写成 `style={{ fontSize: 14 }}` |
 | 样式文件叫 `ProductTable.css`（少了 `.module`），`npx tsc -b` 报 `TS2339: Property 'table' does not exist on type 'typeof import("*.css")'.`，页面上表格出不来；`npm run build` 报 `"default" is not exported by "src/components/ProductTable.css"` | 文件名没有 `.module`，Vite 把它当成普通的全局 CSS，不提供类名对象 | 文件名必须以 `.module.css` 结尾 |
