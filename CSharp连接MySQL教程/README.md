@@ -1,18 +1,19 @@
 # C# 连接 MySQL 新手教程
 
 > **版本基线**
-> - 数据库：MySQL 8.4 LTS 社区版（写作时 8.4.13）
+> - 数据库：MySQL 8.4 LTS 社区版（写作时 8.4.13）；图形工具 DBeaver 社区版
 > - 程序：C# + .NET Framework 4.8 + Visual Studio 2026；前面的章节用「控制台应用(.NET Framework)」讲清每一步，第七部分把同样的代码放进 ASP.NET WebForm 网站
 > - 驱动（NuGet 包）：**MySql.Data 26.10.0**（Oracle 官方驱动，正文主线）；**MySqlConnector 3.1.1**（社区驱动，第 9、10 章讲安装、使用和切换）
 > - 部署：Windows Server + IIS
-> - 正文里的 SQL 输出、驱动行为和报错信息都在 MySQL 8.4 上实测；Visual Studio 界面、WebForm 页面和 IIS 操作无法在写作环境实测，标注「⚠ 未实机验证」
+> - 正文里的 SQL 输出、驱动行为和报错信息都在 MySQL 8.4 上实测（驱动行为用同一个 NuGet 包在 .NET 10 上测）；Visual Studio 界面、`App.config` / `web.config` 读取、WebForm 页面和 IIS 操作无法在写作环境实测，标注「⚠ 未实机验证」
 
 ## 这本教程写给谁
 
 - 会写 C# WebForm + SQL Server 程序、**第一次用 C# 连 MySQL** 的开发人员。
-- 学完能做到：装好驱动，写对连接字符串，能查询、增删改、用事务、调用 MySQL 存储过程，把结果显示在 WebForm 页面上，发布到 IIS 后也能连上；连不上、报错、乱码时知道怎么查。
+- 学完能做到：装好驱动，写对连接字符串；能查询、分页、按多个条件查询、增删改、用事务、调用 MySQL 存储过程；在新网站或已有的 WebForm 网站里做查询页和录入页，发布到 IIS 后也能连上；连不上、报错、查不出数据、乱码时知道怎么查。
+- C# 和 ADO.NET 里容易迷糊的地方（`using`、`DBNull`、返回值类型转换）讲细，不跳步。
 - 读者熟悉的 `SqlConnection` / `SqlCommand` 写法在每章末尾正式对照，附录 D 集中成一张表。
-- MySQL 本身的 SQL 写法只讲本书用到的部分。想系统学 MySQL，看本仓库的 `MySQL8.4新手教程/`。
+- MySQL 本身的 SQL 写法只讲本书用到的部分。想系统学 MySQL，看本仓库的 `MySQL8.4新手教程/`。本书不依赖它，可以单独读。
 
 ## 每章怎么写
 
@@ -23,7 +24,7 @@
 | 3 | 原理 | 它是什么、为什么这样设计，配图说明 |
 | 4 | 功能和目的 | 能解决什么问题，**什么时候不该用** |
 | 5 | 方法 | 有几种做法，本章用哪种、为什么 |
-| 6 | 操作步骤 | 编号步骤，每步标明在哪里操作（Visual Studio 菜单路径 / `PS C:\Users\zhang>` / `mysql>`），给完整代码、实测输出和「看到什么算做对」；再故意改错一处，看报错是什么、为什么 |
+| 6 | 操作步骤 | 编号步骤，每步标明在哪里操作（Visual Studio 菜单路径 / `PS C:\Users\zhang>` / `mysql>` / DBeaver），给完整代码、实测输出和「看到什么算做对」；再故意改错一处，看报错是什么、为什么 |
 | 7 | ⚠ 常见问题 | 每个问题固定写：现象 → 原因 → 处理步骤 → 怎样算处理好 → 怎样预防 |
 | 8 | 🎯 动手练习 | 1–2 题，每题带验收标准 |
 | 9 | 📌 一句话总结 | |
@@ -36,6 +37,7 @@
 - 内容完整优先，单章可以超过 400 行；每章新概念不超过 3 个。
 - 原理图和界面示意图用 HTML 画成 PNG，流程用 Mermaid；界面示意图下注明「示意图，与真实界面可能有细节差异」。
 - 报错信息贴英文原文，中文版 Visual Studio 只是外层提示翻译了，驱动返回的错误文字相同。
+- 标「📖 遇到时再看」的章节不影响后面的学习，第一次可以跳过，遇到对应问题时再回来读。
 - 文件组织：正文 `docs/第NN章-标题.md`，图片 `docs/images/chNN-序号-中文名.png`，代码 `code/chNN/`，建库脚本 `code/sql/`。
 
 ## 示例环境
@@ -43,17 +45,17 @@
 | 项 | 值 |
 |---|---|
 | 读者电脑 | Windows 11，用户 zhang，工作目录 `D:\mysql-study` |
-| MySQL 服务器 | `192.168.1.60`，端口 3306（也可以用本机 `127.0.0.1`） |
-| 练习库 | `invoice_demo`：发票表 `input_invoice`、票夹表 `invoice_folder`、存储过程 `get_input_invoice_info` |
+| MySQL 服务器 | `192.168.1.60`，端口 3306；第 2 章也讲在自己电脑上装一个（`127.0.0.1`） |
+| 练习库 | `invoice_demo`：票夹表 `invoice_folder`、发票表 `input_invoice`、使用记录表 `invoice_use_log`、存储过程 `get_input_invoice_info` |
 | 程序账号 | `app_invoice`，只授予 `invoice_demo` 库的必要权限 |
 | 项目 | 控制台 `Ch04Demo`……（每章一个），WebForm 网站 `InvoiceWeb` |
 
-示例业务是「进项发票」：员工把发票放进不同的票夹，页面按票夹列出还没使用的发票。
+示例业务是「进项发票」：员工把发票放进不同的票夹，页面按票夹列出还没使用的发票，可以录入新发票、把发票标记为已使用。
 
 ## 最短路径和完整路径
 
-- **最短路径**：第 1–7、11–12、14–18、21–22、27–28 章，共 18 章，约 18 小时，做出一个能按票夹查询发票的 WebForm 页面。
-- **完整路径**：32 章 + 附录 A–D，约 40 小时，每天 2 小时约 4 周。
+- **最短路径**：第 1–7、11–12、14–22、24–25、30、32–33 章，共 23 章，约 23 小时，做出一个能按票夹和条件查询、分页、录入发票、标记已使用的 WebForm 页面。
+- **完整路径**：37 章 + 附录 A–E，约 46 小时，每天 2 小时约 23 天。
 
 ## 进度
 
@@ -62,12 +64,12 @@
 | 一 原理和准备 | 1–5 | 📝 |
 | 二 驱动的安装和使用 | 6–10 | 📝 |
 | 三 建立连接 | 11–14 | 📝 |
-| 四 执行 SQL | 15–20 | 📝 |
-| 五 存储过程 | 21–23 | 📝 |
-| 六 数据类型、中文和日期 | 24–26 | 📝 |
-| 七 WebForm 实战和发布 | 27–30 | 📝 |
-| 八 对照和进阶 | 31–32 | 📝 |
-| 附录 | A–D | 📝 |
+| 四 执行 SQL | 15–23 | 📝 |
+| 五 存储过程 | 24–26 | 📝 |
+| 六 数据类型、中文和日期 | 27–29 | 📝 |
+| 七 WebForm 实战和发布 | 30–35 | 📝 |
+| 八 对照和进阶 | 36–37 | 📝 |
+| 附录 | A–E | 📝 |
 
 ## 目录
 
@@ -76,25 +78,25 @@
 ### 第一部分 原理和准备
 
 1. **C# 程序是怎样和 MySQL 对话的**：客户端和服务器、3306 端口、驱动的作用，ADO.NET 的 Connection / Command / DataReader / DataAdapter 各管什么
-2. **准备练习用的 MySQL 8.4**：建练习库 `invoice_demo`、表和示例数据，建程序专用账号
-3. **先测网络和账号**：从 Windows 测 3306 端口，用 `mysql` 客户端以程序账号登录
-4. **建第一个控制台项目**：在 VS 2026 里建「控制台应用(.NET Framework)」，认识项目文件、`App.config`、引用；试一下用 .NET 自带的 `SqlConnection` 连 MySQL，看它为什么连不上
+2. **准备练习用的 MySQL 8.4**：没有 MySQL 时在 Windows 上装一个；建练习库 `invoice_demo`、表和示例数据，建程序专用账号
+3. **先测网络和账号，装好图形工具**：从 Windows 测 3306 端口，用 `mysql` 客户端以程序账号登录，用 DBeaver 看表和数据、执行 `.sql` 脚本
+4. **建第一个控制台项目**：在 VS 2026 里建「控制台应用(.NET Framework)」，认识项目文件、`App.config`、引用；试一下用 `SqlConnection` 连 MySQL，看它为什么连不上
 5. **最快跑通一次：连上 MySQL 查出版本**：用 NuGet 装 MySql.Data，写 10 行代码打开连接、执行 `SELECT VERSION()`；先跑通，细节在后面各章展开
 
 ### 第二部分 驱动的安装和使用
 
 6. **两个驱动：MySql.Data 和 MySqlConnector**：谁开发、许可证、版本号规则、支持哪些 .NET 版本、怎么选
 7. **安装 MySql.Data**：NuGet 图形界面和程序包管理器控制台两种装法，依赖包，`bin` 里多了哪些 dll，`App.config` 里的绑定重定向，没有外网时怎么装
-8. **MySql.Data 使用注意事项**：查看项目里现在用的版本，升级旧版本（6.x / 8.0）要注意什么，`Could not load file or assembly` 怎么处理
-9. **安装和使用 MySqlConnector**：安装、命名空间、第一次连接
-10. **从 MySql.Data 换成 MySqlConnector**：要改哪几处，两个驱动行为不同的地方对照
+8. **MySql.Data 使用注意事项**（📖 遇到时再看）：查看项目里现在用的版本，升级旧版本（6.x / 8.0）要注意什么，`Could not load file or assembly` 怎么处理
+9. **安装和使用 MySqlConnector**（📖 遇到时再看）：安装、命名空间、第一次连接
+10. **从 MySql.Data 换成 MySqlConnector**（📖 遇到时再看）：要改哪几处，两个驱动行为不同的地方对照
 
 ### 第三部分 建立连接
 
 11. **连接字符串逐项讲解**：Server、Port、Database、Uid、Pwd、CharSet、SslMode、超时等参数，用 `MySqlConnectionStringBuilder` 拼
 12. **连接字符串放进配置文件**：`App.config` / `web.config` 的 `<connectionStrings>`，`ConfigurationManager` 读取，密码怎样不进代码库
 13. **打开和关闭连接**：`using` 的作用，连接池原理（为什么 Close 以后连接没断）
-14. **连不上怎么查**：按报错逐条排查（Unable to connect、Access denied、认证方式、SSL、Unknown database、超时）
+14. **连不上、超时怎么查**：按报错逐条排查（Unable to connect、Access denied、认证方式、SSL、Unknown database、连接超时、命令超时）
 
 ### 第四部分 执行 SQL
 
@@ -102,32 +104,37 @@
 16. **逐行读数据：ExecuteReader**：按列名取值，判断 `DBNull`
 17. **整表读出来：MySqlDataAdapter 和 DataTable**：`Fill`，遍历 DataTable
 18. **参数化查询**：`@参数` 的写法，`Parameters.Add` 和 `AddWithValue`，演示 SQL 注入
-19. **增删改：ExecuteNonQuery**：影响行数，`LastInsertedId` 取自增 ID，批量插入
-20. **事务**：`MySqlTransaction`，出错回滚，哪些表引擎不支持事务
+19. **多条件查询**：条件有的填了、有的没填，怎样参数化地拼 WHERE；日期范围、模糊查询
+20. **分页查询**：`LIMIT` / `OFFSET`，同时查总条数，和 SQL Server `OFFSET ... FETCH` 的对照
+21. **增删改：ExecuteNonQuery**：影响行数，`LastInsertedId` 取自增 ID，批量插入
+22. **事务**：`MySqlTransaction`，出错回滚，哪些表引擎不支持事务
+23. **程序查不出数据怎么办：看实际执行的 SQL**：断点看参数值，MySQL 的 general_log，慢查询日志，`EXPLAIN` 入门
 
 ### 第五部分 存储过程
 
-21. **在 MySQL 里写存储过程**：`DELIMITER`、IN 参数，和 SQL Server 存储过程的区别
-22. **C# 调用存储过程**：`CommandType.StoredProcedure`，参数名，传 `DBNull.Value` 查「全部」
-23. **OUT 参数和多个结果集**：取 OUT 参数，`NextResult` 读第二个结果集
+24. **在 MySQL 里写存储过程**：`DELIMITER`、IN 参数，和 SQL Server 存储过程的区别
+25. **C# 调用存储过程**：`CommandType.StoredProcedure`，参数名，传 `DBNull.Value` 查「全部」
+26. **OUT 参数和多个结果集**：取 OUT 参数，`NextResult` 读第二个结果集
 
 ### 第六部分 数据类型、中文和日期
 
-24. **MySQL 类型和 C# 类型对照**：整数、无符号、decimal、tinyint(1) 和 bool、文本、二进制
-25. **中文和 utf8mb4**：乱码和 `Incorrect string value` 的原因，表、连接、网页三处编码
-26. **日期时间**：datetime 和 timestamp、零日期 `0000-00-00`、时区
+27. **MySQL 类型和 C# 类型对照**：整数、无符号、decimal、tinyint(1) 和 bool、文本、二进制
+28. **中文和 utf8mb4**：乱码和 `Incorrect string value` 的原因，表、连接、网页三处编码
+29. **日期时间**：datetime 和 timestamp、零日期 `0000-00-00`、时区
 
 ### 第七部分 WebForm 实战和发布
 
-27. **建 WebForm 网站并装驱动**：从控制台程序搬到网站要改什么，`web.config` 里的变化
-28. **做一个「未使用发票」查询页**：下拉框选票夹 + 表格显示
-29. **异常处理和错误日志**：try/catch，给用户友好提示，日志里不能出现密码
-30. **发布到 IIS**：要带上哪些 dll，应用程序池，服务器上连不上 MySQL 怎么查
+30. **建 WebForm 网站并装驱动**：从控制台程序搬到网站要改什么，`web.config` 里的变化
+31. **在已有的 WebForm 网站里加 MySQL**：先检查网站里有没有旧版 MySql.Data，和 SqlClient 共存，两种连接字符串放在一起
+32. **做一个「未使用发票」查询页**：票夹下拉框 + 多条件 + 分页的 GridView
+33. **做录入和标记已使用的页面**：表单录入新发票，勾选发票标记为已使用并写使用记录（事务）
+34. **异常处理和错误日志**：try/catch，给用户友好提示，日志里不能出现密码
+35. **发布到 IIS**：要带上哪些 dll，应用程序池，服务器上连不上 MySQL 怎么查
 
 ### 第八部分 对照和进阶
 
-31. **链接服务器和 C# 直连怎么选**：`EXECUTE (...) AT 链接服务器` 和 `MySqlConnection` 各适合什么场景
-32. **连接数问题**：`Too many connections`、连接泄漏的原因和查法
+36. **链接服务器和 C# 直连怎么选**：`EXECUTE (...) AT 链接服务器` 和 `MySqlConnection` 各适合什么场景，一个页面同时用 SQL Server 和 MySQL 的数据
+37. **连接数问题**：`Too many connections`、连接泄漏的原因和查法
 
 ### 附录
 
@@ -135,3 +142,4 @@
 - B. 常见错误信息速查（原文 → 原因 → 处理 → 对应章节）
 - C. MySQL 与 C# 类型对照表
 - D. SqlClient、MySql.Data、MySqlConnector 写法对照
+- E. 常用代码模板：查列表、查单值、分页、新增取 ID、事务、调存储过程，每段都能直接复制修改
