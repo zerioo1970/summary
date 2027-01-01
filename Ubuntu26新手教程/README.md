@@ -48,7 +48,7 @@
 | 一 认识 Linux 和 Ubuntu | 1–3 | ✅ |
 | 二 WSL 练习环境 | 4–6 | ✅ |
 | 三 Shell 基础 | 7–16 | ✅ |
-| 四 Shell 进阶 | 17–24 | 第 17–23 章 ✅，**第 24 章**起待写 |
+| 四 Shell 进阶 | 17–24 | ✅ |
 | 五 Shell 脚本 | 25–30 | 📝 |
 | 六 用户和权限 | 31–33 | 📝 |
 | 七 软件管理 | 34–36 | 📝 |
@@ -96,7 +96,7 @@
 21. [文本处理（一）：sort、uniq、cut、wc、tr](docs/第21章-文本处理一.md)：行和列、`wc -l`、`sort -n -k -t -o`、先 sort 再 uniq、`uniq -c` 统计最多的内容、`cut -d -f`、`tr` 换行和删回车
 22. [文本处理（二）：sed 和 awk 入门](docs/第22章-文本处理二.md)：sed 的 `s/旧/新/g`、换分隔符、`-i.bak` 和 diff、`/条件/d` 和 `-n p`、去掉回车符；awk 的 `条件 {动作}`、`$1 NR NF -F`、求和与平均、单引号
 23. [查找：grep、find 和 xargs](docs/第23章-查找.md)：grep 的 `-i -v -n -c -w -r -l -A -B -q`、正则表达式 `^ $ . \. [ ] -E -F`、find 的 `-name -type -size -mtime -delete`、`-exec {} +`、`-print0 | xargs -0`
-24. 前台和后台：`&`、`jobs`、`fg`、`bg`、Ctrl+Z、`nohup`
+24. [前台和后台：&、jobs、fg、bg、Ctrl+Z、nohup](docs/第24章-前台和后台.md)：作业和作业号、后台输出重定向、Ctrl+Z 暂停和 `bg`/`fg`、`kill %N`、挂断信号、`nohup … > x.log 2>&1 &`、`disown`、什么时候改用服务
 
 ### 第五部分 Shell 脚本
 

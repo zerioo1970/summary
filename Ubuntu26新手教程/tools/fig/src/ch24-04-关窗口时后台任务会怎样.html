@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">关掉窗口时，bash 给它的作业发「挂断」信号，普通后台作业会跟着结束</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>sleep 501 &amp;</h3><p>窗口关闭（实测用 kill -HUP 模拟）</p><p style="margin-top:6px">bash 收到挂断信号 SIGHUP，转发给它的作业</p><p style="margin-top:6px">结果：<b>被结束了</b>，pgrep 找不到</p></div>
+ <div class="card c-tool"><h3>nohup sleep 502 &amp;</h3><p>nohup 让程序不理会挂断信号</p><p class="mono" style="font-size:12.5px;margin-top:6px">nohup: ignoring input and appending output to 'nohup.out'</p><p style="margin-top:6px">结果：<b>还在运行</b>，pgrep 显示 181 sleep 502</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:42%">推荐写法</th><th>说明</th></tr>
+ <tr><td class="mono">nohup 命令 &gt; run.log 2&gt;&amp;1 &amp;</td><td>不怕关窗口，输出写进自己指定的日志，不产生 nohup.out</td></tr>
+ <tr><td class="mono">disown</td><td>已经用 &amp; 启动了、忘了加 nohup：让 bash 不再管这个作业，关窗口时不给它发信号</td></tr>
+</table>
+<div class="note">在 WSL 里还有一层：所有窗口都关掉一段时间后，WSL 会把整个 Ubuntu 停掉，nohup 的程序也会结束（⚠ 未实机验证具体等待时间）。要一直运行的程序做成服务（第 46 章）。</div>
+</div></body></html>

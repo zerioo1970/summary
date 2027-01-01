@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">jobs 输出的每一部分</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:19px;margin:10px 0 4px" class="mono">
+ <span style="background:#e3f2fd;padding:6px 10px">[2]</span><span style="background:#fce4ec;padding:6px 10px">+</span>
+ <span style="background:#e8f5e9;padding:6px 10px">Running</span><span style="background:#fff3e0;padding:6px 10px">sleep 200 &amp;</span>
+</div>
+<table class="t" style="margin-top:10px;font-size:14px">
+ <tr><th style="width:22%">部分</th><th>含义</th></tr>
+ <tr><td class="mono">[2]</td><td>作业号，只在这个 bash 窗口里有效，用 %2 表示它</td></tr>
+ <tr><td class="mono">+　-</td><td>+ 是「当前作业」，fg、bg 不写作业号时就操作它；- 是上一个</td></tr>
+ <tr><td class="mono">Running</td><td>正在后台运行；Stopped 暂停；Done 正常结束；Terminated 被 kill 结束</td></tr>
+ <tr><td class="mono">sleep 200 &amp;</td><td>这个作业运行的命令</td></tr>
+</table>
+<div class="note">作业号（%2）和进程号（PID，jobs -l 看到的 121）不是一回事：作业号是 bash 自己编的小号，只有这个窗口认识；PID 是整个系统的编号，别的窗口用 kill PID 也能结束它（第 37、41 章）。</div>
+</div></body></html>
