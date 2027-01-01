@@ -63,7 +63,7 @@
 |---|---|---|
 | 一 原理和准备 | 1–5 | ✅ |
 | 二 驱动的安装和使用 | 6–10 | ✅ |
-| 三 建立连接 | 11–14 | ✍ 1/4 |
+| 三 建立连接 | 11–14 | ✍ 2/4 |
 | 四 执行 SQL | 15–23 | 📝 |
 | 五 存储过程 | 24–26 | 📝 |
 | 六 数据类型、中文和日期 | 27–29 | 📝 |
@@ -94,7 +94,7 @@
 ### 第三部分 建立连接
 
 11. **[连接字符串逐项讲解](docs/%E7%AC%AC11%E7%AB%A0-%E8%BF%9E%E6%8E%A5%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%90%E9%A1%B9%E8%AE%B2%E8%A7%A3.md)**：Server、Port、Database、Uid、Pwd、CharSet、SslMode、超时等参数，用 `MySqlConnectionStringBuilder` 拼
-12. **连接字符串放进配置文件**：`App.config` / `web.config` 的 `<connectionStrings>`，`ConfigurationManager` 读取，密码怎样不进代码库
+12. **[连接字符串放进配置文件](docs/%E7%AC%AC12%E7%AB%A0-%E8%BF%9E%E6%8E%A5%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%94%BE%E8%BF%9B%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6.md)**：`App.config` / `web.config` 的 `<connectionStrings>`，`ConfigurationManager` 读取，密码怎样不进代码库
 13. **打开和关闭连接**：`using` 的作用，连接池原理（为什么 Close 以后连接没断）
 14. **连不上、超时怎么查**：按报错逐条排查（Unable to connect、Access denied、认证方式、SSL、Unknown database、连接超时、命令超时）
 

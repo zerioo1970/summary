@@ -12,8 +12,10 @@ export HOME=$T/home DOTNET_CLI_HOME=$T/home DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET
 B=$T/cs/$NAME; F=$T/cs/$NAME.fw48; rm -rf $B $F; mkdir -p $B $F
 cp "$SRC"/*.cs $B/
 [ -f "$SRC/App.config" ] && cp "$SRC/App.config" $B/App.config
+# configSource 引用的外部配置文件也要复制到运行目录
+for C in "$SRC"/*.private.config; do [ -f "$C" ] && cp "$C" $B/; done
 # 读者的 MySQL 在 192.168.1.60；写作环境在本机
-FILES=$(ls $B/*.cs $B/App.config 2>/dev/null || true)
+FILES=$(ls $B/*.cs $B/*.config 2>/dev/null || true)
 sed -i 's/192\.168\.1\.60/127.0.0.1/g' $FILES
 if [ -n "$SED" ]; then sed -i "$SED" $FILES; fi
 PKG='<PackageReference Include="MySql.Data" Version="26.10.0" />'
@@ -31,6 +33,7 @@ cat > $B/$NAME.csproj <<XML
   </PropertyGroup>
   <ItemGroup>$PKG</ItemGroup>
   <ItemGroup><None Include="App.config" Condition="Exists('App.config')" Link="$NAME.dll.config" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><None Include="*.private.config" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
 XML
 # 另外按 .NET Framework 4.8 编译一次（用微软的 4.8 引用程序集），确认代码在读者的项目里也能编译；不运行

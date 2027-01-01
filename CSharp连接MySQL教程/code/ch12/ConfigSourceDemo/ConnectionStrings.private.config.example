@@ -1,0 +1,6 @@
+<!-- 复制为 ConnectionStrings.private.config，再填写真实值；不要提交复制后的文件 -->
+<connectionStrings>
+  <add name="InvoiceMySql"
+       providerName="MySql.Data.MySqlClient"
+       connectionString="Server=数据库地址;Port=3306;Database=invoice_demo;Uid=app_invoice;Pwd=请填写真实密码;CharSet=utf8mb4;SslMode=Preferred;" />
+</connectionStrings>
