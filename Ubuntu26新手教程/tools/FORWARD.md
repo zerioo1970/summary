@@ -5,13 +5,13 @@
 | 出处 | 答应的内容 | 要写在 |
 |---|---|---|
 | 第 1 章 常见问题 3 | `wsl --update` 更新 WSL 内核 | 第 5 章 |
-| 第 2 章 2.3、常见问题 4 | Ubuntu Pro 开通方法（`pro status`、`sudo pro attach`，个人 5 台免费） | 第 35 章 |
+| √ 第 2 章 2.3、常见问题 4 | Ubuntu Pro 开通方法（`pro status`、`sudo pro attach`，个人 5 台免费） | 第 35 章 |
 | 第 2 章 常见问题 1、5 | `do-release-upgrade` 升级系统、升级前备份 | 第 79 章 |
 | 第 2 章 2.5 | `apt-key` 删除后改用 `/etc/apt/keyrings/` | 第 36 章 |
 | 第 2 章 2.5 | chrony 时间同步 | 第 45 章 |
 | 第 2 章 2.5 | `/tmp` 默认是 tmpfs，重启清空 | 第 10 章 |
 | 第 2 章 2.5 | OpenSSH 10.2 不支持 DSA 密钥 | 第 71 章 |
-| 第 2 章 2.6 | `sudo apt install distro-info` 提前用了一次安装命令 | 第 35 章回顾 |
+| √ 第 2 章 2.6 | `sudo apt install distro-info` 提前用了一次安装命令 | 第 35 章回顾 |
 | 第 3 章 3.2、常见问题 2 | Tab 补全准确的文件名 | 第 9 章 |
 | 第 3 章 3.2、常见问题 1 | 文件名有空格要加引号 | 第 15 章 |
 | √ 第 3 章 常见问题 4 | `.bashrc`、`.profile`；`/etc/skel` 恢复 | 第 20 章 |
@@ -32,7 +32,7 @@
 | √ 第 5 章 常见问题 4 | `sed -i 's/\r$//'` 去掉 CRLF | 第 22 章 |
 | 第 5 章 5.1 | `adm` 组能看系统日志 | 第 47 章 |
 | 第 5 章 常见问题 6 | `wsl --export`/`--import` 还原 | 第 6 章 |
-| 第 4、5 章 | 首次打开后 `sudo apt update && sudo apt upgrade`（Windows 不会自动更新 Ubuntu） | 第 35 章 |
+| √ 第 4、5 章 | 首次打开后 `sudo apt update && sudo apt upgrade`（Windows 不会自动更新 Ubuntu） | 第 35 章 |
 | √ 第 5、6 章 | sudo-rs 输入密码时显示 `*`（pwfeedback 默认 true），提示 `[sudo: authenticate] Password:` | 第 33 章实测核对 |
 | 第 6 章 6.2 | nano：Ctrl+O 保存、Ctrl+X 退出、Ctrl+K 删行、Alt+G 跳行 | 第 14 章 |
 | 第 6 章 6.2 | `/etc/hosts`、`/etc/resolv.conf` 由 WSL 生成 | 第 65 章 |
@@ -51,6 +51,6 @@
 | √ 第 10 章 10.2 | ~/bin、/usr/local/bin 在 PATH 里 | 第 19 章 |
 | 第 10 章 10.5 | /tmp 是否 tmpfs：`findmnt /tmp` | 第 49 章 |
 | √ 第 10 章 10.5 | 粘滞位 t | 第 32 章 |
-| 第 10 章 常见问题 5 | apt upgrade 时配置文件冲突提示、.dpkg-dist | 第 35 章实测 |
+| √ 第 10 章 常见问题 5 | apt upgrade 时配置文件冲突提示、.dpkg-dist | 第 35 章实测 |
 | 第 10 章 10.4 | /var/log/syslog 不存在，用 journalctl | 第 47 章 |
 | 第 10 章 | apt clean 清缓存 | 第 35、60 章 |

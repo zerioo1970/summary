@@ -1,0 +1,8 @@
+graph TB
+    A["sudo apt install zsh"] --> B["查本机索引<br/>找到 zsh 5.9-8ubuntu3"]
+    B --> C["算依赖：还缺 zsh-common"]
+    C --> D["列出要装的包、下载大小、占用空间<br/>问 Continue? [Y/n]"]
+    D -- "回车或 Y" --> E["下载两个 .deb"]
+    D -- "n" --> X["放弃，什么都不改"]
+    E --> F["dpkg 解压、配置<br/>先装依赖 zsh-common，再装 zsh"]
+    F --> G["记下：zsh 是你要装的<br/>zsh-common 是自动装的"]

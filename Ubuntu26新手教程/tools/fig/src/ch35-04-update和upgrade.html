@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">update 和 upgrade 是两件事</div>
+<div class="grid g3">
+ <div class="card c-user"><h3>apt update</h3><p>只下载<b>索引</b>：软件源上现在有哪些版本</p><p style="margin-top:6px">不改任何已装的软件</p><p class="mono" style="font-size:12.5px;margin-top:6px">215 packages can be upgraded.</p></div>
+ <div class="card c-ubu"><h3>apt upgrade</h3><p>按索引把已装的软件升到新版本</p><p style="margin-top:6px">需要删除软件才能升级的包会先留着不升</p><p class="mono" style="font-size:12.5px;margin-top:6px">Upgrading: 215, Installing: 2（模拟）</p></div>
+ <div class="card c-tool"><h3>apt full-upgrade</h3><p>同 upgrade，必要时也会删除或新装软件</p><p style="margin-top:6px">升级前看清它要删什么</p></div>
+</div>
+<div class="note">日常维护：sudo apt update &amp;&amp; sudo apt upgrade（第 5 章）。Windows 更新不会更新 WSL 里的 Ubuntu，要自己做。升级 Ubuntu 的大版本（如 26.04 → 28.04）是另一件事：do-release-upgrade（第 79 章）。</div>
+</div></body></html>

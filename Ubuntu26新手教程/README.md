@@ -51,7 +51,7 @@
 | 四 Shell 进阶 | 17–24 | ✅ |
 | 五 Shell 脚本 | 25–30 | ✅ |
 | 六 用户和权限 | 31–33 | ✅ |
-| 七 软件管理 | 34–36 | 第 34 章 ✅，**第 35 章**起待写 |
+| 七 软件管理 | 34–36 | 第 34–35 章 ✅，**第 36 章**起待写 |
 | 八 进程管理和服务 | 37–47 | 📝 |
 | 九 磁盘管理 | 48–61 | 📝 |
 | 十 网络 | 62–76 | 📝 |
@@ -116,7 +116,7 @@
 ### 第七部分 软件管理
 
 34. [软件包和软件源的原理：deb 包、依赖、apt 和仓库](docs/第34章-软件包和软件源的原理.md)：`apt download` 和 `dpkg-deb -I/-c`、依赖和 `apt install -s`、`ubuntu.sources` 每一项、`apt update` 只更新索引、dpkg 和 apt 的分工、`dpkg -l/-L/-S/-s`、dpkg 缺依赖和 `--fix-broken`
-35. 用 apt 安装、删除、升级、查询软件
+35. [用 apt 管理软件：安装、删除、升级、查询](docs/第35章-用apt管理软件.md)：`apt search --names-only`、`apt show`、`apt list`，看懂 install 的清单和 `Continue?`，remove / autoremove / purge 和 rc 状态，update / upgrade / full-upgrade，配置文件冲突（D、N、Y 和 .dpkg-dist），hold、history.log、Ubuntu Pro
 36. 换国内镜像源：26.04 使用 deb822 格式的 `/etc/apt/sources.list.d/ubuntu.sources`
 
 ### 第八部分 进程管理和服务

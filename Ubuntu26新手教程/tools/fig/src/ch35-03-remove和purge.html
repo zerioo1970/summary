@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">remove、autoremove、purge：删到什么程度（实测 zsh）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:30%">命令</th><th style="width:36%">删掉了什么</th><th>之后 dpkg -l 的状态</th></tr>
+ <tr><td class="mono">sudo apt remove zsh</td><td>zsh 的程序文件；依赖 zsh-common 没动，提示可以 autoremove</td><td class="mono">rc zsh<br>ii zsh-common</td></tr>
+ <tr><td class="mono">sudo apt autoremove</td><td>没人需要的 zsh-common 的程序文件</td><td class="mono">rc zsh<br>rc zsh-common</td></tr>
+ <tr><td class="mono">sudo apt purge zsh zsh-common</td><td>剩下的配置文件（/etc/zsh/ 整个没了）</td><td>dpkg -l 里找不到了</td></tr>
+</table>
+<div class="note">remove 保留配置文件，是为了以后重新安装时你的设置还在。确定不要了就 purge。一步到位：sudo apt purge --autoremove 包。</div>
+</div></body></html>
