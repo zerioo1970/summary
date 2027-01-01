@@ -2,6 +2,7 @@
 // 只加载一个产品。id 来自地址栏，所以 id 要写进依赖数组：从 /products/1 换到 /products/2 时重新加载
 import { useEffect, useState } from 'react'
 import type { Product } from '../types.ts'
+import { getProduct } from '../api.ts'
 
 export type ProductState =
   | { status: 'loading' }
@@ -17,13 +18,8 @@ export function useProduct(id: string | undefined) {
 
     async function load() {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_BASE}/products/${id}`)
-        if (!response.ok) {
-          // Minimal API 出错时返回 ProblemDetails：{ title, status, detail }，detail 是具体原因
-          const body: { title?: string; detail?: string } = await response.json()
-          throw new Error(body.detail ?? body.title ?? `服务器返回 ${response.status}`)
-        }
-        const product: Product = await response.json()
+        // 请求和错误解析都交给 api.ts，这里只管把结果放进 state
+        const product = await getProduct(id)
         if (!ignore) {
           setLoaded({ id, state: { status: 'success', product } })
         }

@@ -52,7 +52,7 @@ export default defineConfig({
 })
 ```
 
-**② 错误格式。** 用下面的内容整个替换 `src/api.ts`。和第 14C 章相比：多了 `ProblemDetails` 类型；`toApiError` 改成读 `detail` / `title`，并把 `errors` 的数组连成一句话。其余函数不变。
+**② 错误格式。** 用下面的内容整个替换 `src/api.ts`。和第 14C 章相比：多了 `ProblemDetails` 类型；`toApiError` 改成读 `detail` / `title`，并把 `errors` 的数组连成一句话；多了一个读单个产品的 `getProduct`（下面第 ③ 步用）。其余函数不变。
 
 ```ts
 // src/api.ts
@@ -102,6 +102,17 @@ async function toApiError(response: Response): Promise<ApiError> {
     // 响应内容不是 JSON（例如代理返回的 502、后端的异常页），只能用状态码
     return new ApiError(`服务器返回 ${response.status}`, response.status, {})
   }
+}
+
+// 读一个产品。详情页、编辑页用。也放在这里，错误格式就只在 toApiError 一个地方解析
+export async function getProduct(id: string | undefined): Promise<Product> {
+  const response = await fetch(`${BASE}/products/${id}`)
+  if (!response.ok) {
+    // 404 等错误：toApiError 读 ProblemDetails 的 detail；响应不是 JSON（例如后端没启动时代理返回的 502）也能处理
+    throw await toApiError(response)
+  }
+  const product: Product = await response.json()
+  return product
 }
 
 export async function createProduct(input: ProductInput): Promise<Product> {
@@ -159,13 +170,14 @@ export async function login(username: string, password: string): Promise<User> {
 
 `Object.entries(obj)` 把对象变成「键、值」对的数组：`{ code: ['编号已存在'] }` 变成 `[['code', ['编号已存在']]]`。`for (const [field, messages] of ...)` 依次取出每一对，并用数组解构把键和值分别放进 `field`、`messages` 两个变量。
 
-**③ 详情页、编辑页的加载错误。** `useProduct.ts` 没有经过 `api.ts`，自己读了错误内容，也要改。用下面的内容整个替换 `src/hooks/useProduct.ts`，只改了读错误的那三行：
+**③ 详情页、编辑页的加载错误。** 到第 14C 章为止，`useProduct.ts` 没有经过 `api.ts`，自己 `fetch`、自己读错误内容，这正违反了上面「后端格式只在 `api.ts` 一个地方解析」。现在顺手改掉：请求交给 `api.ts` 新加的 `getProduct`，错误由同一个 `toApiError` 解析。用下面的内容整个替换 `src/hooks/useProduct.ts`，`fetch` 和读错误的那几行换成了一行 `await getProduct(id)`：
 
 ```ts
 // src/hooks/useProduct.ts
 // 只加载一个产品。id 来自地址栏，所以 id 要写进依赖数组：从 /products/1 换到 /products/2 时重新加载
 import { useEffect, useState } from 'react'
 import type { Product } from '../types.ts'
+import { getProduct } from '../api.ts'
 
 export type ProductState =
   | { status: 'loading' }
@@ -181,13 +193,8 @@ export function useProduct(id: string | undefined) {
 
     async function load() {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_BASE}/products/${id}`)
-        if (!response.ok) {
-          // Minimal API 出错时返回 ProblemDetails：{ title, status, detail }，detail 是具体原因
-          const body: { title?: string; detail?: string } = await response.json()
-          throw new Error(body.detail ?? body.title ?? `服务器返回 ${response.status}`)
-        }
-        const product: Product = await response.json()
+        // 请求和错误解析都交给 api.ts，这里只管把结果放进 state
+        const product = await getProduct(id)
         if (!ignore) {
           setLoaded({ id, state: { status: 'success', product } })
         }

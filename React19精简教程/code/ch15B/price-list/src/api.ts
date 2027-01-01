@@ -47,6 +47,17 @@ async function toApiError(response: Response): Promise<ApiError> {
   }
 }
 
+// 读一个产品。详情页、编辑页用。也放在这里，错误格式就只在 toApiError 一个地方解析
+export async function getProduct(id: string | undefined): Promise<Product> {
+  const response = await fetch(`${BASE}/products/${id}`)
+  if (!response.ok) {
+    // 404 等错误：toApiError 读 ProblemDetails 的 detail；响应不是 JSON（例如后端没启动时代理返回的 502）也能处理
+    throw await toApiError(response)
+  }
+  const product: Product = await response.json()
+  return product
+}
+
 export async function createProduct(input: ProductInput): Promise<Product> {
   const response = await fetch(`${BASE}/products`, {
     // 默认是 GET，新增要写明 POST
