@@ -1,0 +1,5 @@
+graph TB
+  A["① 查出现在的版本<br/>packages.config 或 dll 属性"] --> B["② 在测试环境升级<br/>Update-Package MySql.Data"]
+  B --> C["③ 改连接字符串里<br/>新版本不认的参数"]
+  C --> D["④ 编译，逐个页面测试<br/>重点：字符串、日期、SSL"]
+  D --> E["⑤ 发布：bin 里的 dll 和<br/>web.config 一起更新"]
