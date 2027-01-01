@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">系统预先设好的常用环境变量</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:18%">变量</th><th style="width:34%">写作环境里的值（实测）</th><th>作用</th></tr>
+ <tr><td class="mono">HOME</td><td class="mono">/home/zhang</td><td>家目录，~ 就是它</td></tr>
+ <tr><td class="mono">USER</td><td class="mono">zhang</td><td>当前用户名</td></tr>
+ <tr><td class="mono">PWD</td><td class="mono">/home/zhang/ch19</td><td>当前目录，cd 时自动更新</td></tr>
+ <tr><td class="mono">SHELL</td><td class="mono">/bin/bash</td><td>默认 Shell（第 7 章）</td></tr>
+ <tr><td class="mono">LANG</td><td class="mono">C.UTF-8</td><td>语言和字符集，影响排序、报错语言</td></tr>
+ <tr><td class="mono">PATH</td><td class="mono">/home/zhang/bin:/usr/local/sbin:…</td><td>去哪些目录找命令（19.3 节）</td></tr>
+ <tr><td class="mono">TZ</td><td>（默认没有）</td><td>时区，临时设置可以看别的时区的时间</td></tr>
+</table>
+<div class="note">习惯：环境变量用大写名字，自己在命令行和脚本里用的变量用小写，避免不小心改掉系统的变量。</div>
+</div></body></html>

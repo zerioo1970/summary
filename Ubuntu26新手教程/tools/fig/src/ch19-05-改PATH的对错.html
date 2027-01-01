@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">往 PATH 里加目录：一定要带上原来的 $PATH</div>
+<div class="grid g2">
+ <div class="card c-tool"><h3>正确：加在前面，保留原来的</h3><p class="mono">PATH="$HOME/bin:$PATH"</p><p style="margin-top:6px">结果：/home/zhang/bin:/usr/local/sbin:…:/bin</p><p style="margin-top:6px">自己的目录优先，系统命令照样找得到</p></div>
+ <div class="card c-kern"><h3>错误：整个覆盖掉</h3><p class="mono">PATH=~/bin</p><p style="margin-top:6px">结果：只剩 /home/zhang/bin</p><p style="margin-top:6px">ls、sed 全部找不到（实测）：</p><p class="mono" style="font-size:12px">The command could not be located because '/bin:/usr/bin' is not included in the PATH environment variable.<br>ls: command not found</p></div>
+</div>
+<div class="note">改坏了不要紧：在命令行里改的 PATH 只影响这个窗口，关掉重新打开就恢复。也可以马上用 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin 先救回来。</div>
+</div></body></html>

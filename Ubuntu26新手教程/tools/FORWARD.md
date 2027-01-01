@@ -36,7 +36,7 @@
 | 第 5、6 章 | sudo-rs 输入密码时显示 `*`（pwfeedback 默认 true），提示 `[sudo: authenticate] Password:` | 第 33 章实测核对 |
 | 第 6 章 6.2 | nano：Ctrl+O 保存、Ctrl+X 退出、Ctrl+K 删行、Alt+G 跳行 | 第 14 章 |
 | 第 6 章 6.2 | `/etc/hosts`、`/etc/resolv.conf` 由 WSL 生成 | 第 65 章 |
-| 第 6 章 练习 1 | PATH 里的 Windows 路径（appendWindowsPath） | 第 19 章 |
+| √ 第 6 章 练习 1 | PATH 里的 Windows 路径（appendWindowsPath） | 第 19 章 |
 | 第 6 章 6.3 | tar 打包格式 | 第 79 章 |
 | 第 7 章 7.2 | 修改 PS1 | 第 20 章 |
 | 第 7 章 6 步 | 引号保留多个空格 | 第 15 章 |
@@ -48,7 +48,7 @@
 | 第 8 章 8.5 | 别名 ll、ls --color=auto 在 .bashrc 定义 | 第 20 章 |
 | 第 8 章 8.5 | `cd -` 回到上一个目录 | 第 11 章 |
 | 第 9 章 | `sudo !!` | 第 33 章 |
-| 第 10 章 10.2 | ~/bin、/usr/local/bin 在 PATH 里 | 第 19 章 |
+| √ 第 10 章 10.2 | ~/bin、/usr/local/bin 在 PATH 里 | 第 19 章 |
 | 第 10 章 10.5 | /tmp 是否 tmpfs：`findmnt /tmp` | 第 49 章 |
 | 第 10 章 10.5 | 粘滞位 t | 第 32 章 |
 | 第 10 章 常见问题 5 | apt upgrade 时配置文件冲突提示、.dpkg-dist | 第 35 章实测 |
