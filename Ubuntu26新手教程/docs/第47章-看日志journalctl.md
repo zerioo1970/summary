@@ -208,13 +208,13 @@ info 级的 `backup completed` 被排除。
 ### 按消息文字
 
 ```bash
-journalctl -u ch46-demo.service -g 'fail|error|oom' -i --no-pager
+journalctl -u ch46-demo.service -g 'fail|error|oom' --case-sensitive=no --no-pager
 ```
 
 | 参数 | 作用 |
 |---|---|
 | `-g 正则` | 只保留 MESSAGE 匹配正则表达式的记录 |
-| `-i` | 与 `-g` 配合，忽略大小写 |
+| `--case-sensitive=no` | 与 `-g` 配合，忽略大小写 |
 
 文字可能因语言和版本变化。能按 unit、时间和级别筛选时，先用结构化字段；`grep` 放在最后一步。
 
