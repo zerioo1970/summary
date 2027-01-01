@@ -24,7 +24,7 @@
 | 第 4 章 4.1 | `.wslconfig` 改内存、swap、网络模式 | 第 59、62 章 |
 | 第 4 章 4.5 | `\\wsl$` 从 Windows 访问 Ubuntu 文件 | 第 5 章 |
 | 第 4 章 4.5 | `wsl --export` 备份 | 第 6 章 |
-| 第 4 章 4.5 | `wsl --manage` 移动、扩容、压缩 | 第 50 章 |
+| √ 第 4 章 4.5 | `wsl --manage` 移动、扩容、压缩 | 第 50 章 |
 | 第 4 章 常见问题 6 | `wsl --shutdown` | 第 5 章 |
 | 第 4 章 4.3 | 首次设置：`Create a default Unix user account`、密码、Ubuntu Insights 提问（脚本在 /usr/lib/wsl/wsl-setup、ubuntu-insights.sh） | 第 5 章 5.1 |
 | √ 第 3 章 3.3 | `snap` 目录 | 第 36 章 |
