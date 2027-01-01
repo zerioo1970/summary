@@ -1,0 +1,9 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT VERSION();
+SELECT o.order_no, c.name AS customer_name, o.amount FROM orders AS o INNER JOIN customer AS c ON c.id = o.customer_id ORDER BY o.id LIMIT 3;
+SELECT o.order_no, c.name AS customer_name, e.name AS employee_name FROM orders AS o INNER JOIN customer AS c ON c.id = o.customer_id INNER JOIN employee AS e ON e.id = o.employee_id ORDER BY o.id LIMIT 3;
+SELECT COUNT(*) AS pair_count FROM customer AS c INNER JOIN category AS g;
+SELECT o.order_no, c.name FROM orders AS o INNER JOIN customer AS c ON customer_id = id LIMIT 1;
+SELECT c.name AS customer_name, COUNT(*) AS order_count FROM customer AS c INNER JOIN orders AS o ON o.customer_id = c.id GROUP BY c.id, c.name ORDER BY order_count DESC, c.id LIMIT 3;
+exit
