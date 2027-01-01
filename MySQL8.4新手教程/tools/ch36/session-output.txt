@@ -1,0 +1,107 @@
+PS C:\Users\zhang> mysql -u root -p --table --force
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 7
+Server version: 8.4.13 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SELECT VERSION() AS version;
++---------+
+| version |
++---------+
+| 8.4.13  |
++---------+
+1 row in set (0.00 sec)
+
+mysql> SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch36/examples.sql;
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.01 sec)
+
++----+--------+-----------+
+| id | name   | dept      |
++----+--------+-----------+
+|  1 | 张三   | 销售部    |
+|  2 | 李四   | 销售部    |
++----+--------+-----------+
+2 rows in set (0.01 sec)
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
++----+--------------+
+| id | dept         |
++----+--------------+
+|  1 | 大客户部     |
++----+--------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
++--------------+--------+--------------+
+| dept         | people | total_salary |
++--------------+--------+--------------+
+| 大客户部     |      1 |     12000.00 |
+| 财务部       |      1 |     13000.00 |
+| 销售部       |      1 |     11000.00 |
++--------------+--------+--------------+
+3 rows in set (0.00 sec)
+
++-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+| View              | Create View                                                                                                                                                                                                                                                                 | character_set_client | collation_connection |
++-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+| v_active_employee | CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`127.0.0.1` SQL SECURITY DEFINER VIEW `v_active_employee` AS select `employee`.`id` AS `id`,`employee`.`name` AS `name`,`employee`.`dept` AS `dept` from `employee` where (`employee`.`active` = true) WITH CASCADED CHECK OPTION | utf8mb4              | utf8mb4_0900_ai_ci   |
++-------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+1 row in set (0.00 sec)
+
+mysql> SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch36/exercises.sql;
+Query OK, 0 rows affected (0.00 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
++----+--------+-----------+
+| id | name   | dept      |
++----+--------+-----------+
+|  2 | 李四   | 销售部    |
++----+--------+-----------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+ERROR 1369 (HY000): CHECK OPTION failed 'ch36_test.v_sales_employee'
+Query OK, 0 rows affected (0.00 sec)
+
+ERROR 1288 (HY000): The target table v_dept_summary of the UPDATE is not updatable
+mysql> SELECT id,name,dept FROM ch36_test.employee ORDER BY id;
++----+--------+--------------+
+| id | name   | dept         |
++----+--------+--------------+
+|  1 | 张三   | 大客户部     |
+|  2 | 李四   | 销售部       |
+|  3 | 王五   | 财务部       |
++----+--------+--------------+
+3 rows in set (0.00 sec)
+
+mysql> exit
+Bye
+
