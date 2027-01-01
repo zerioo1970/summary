@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">日常要认识的 7 个信号</div>
+<table class="t" style="font-size:13px">
+ <tr><th style="width:9%">编号</th><th style="width:16%">名字</th><th style="width:35%">作用</th><th>能捕获或忽略吗</th></tr>
+ <tr><td class="mono">1</td><td class="mono">HUP</td><td>原意是终端挂断；服务常把它定义成「不退出，重新读取配置」</td><td>能</td></tr>
+ <tr><td class="mono">2</td><td class="mono">INT</td><td>中断；在终端按 Ctrl+C 发送它</td><td>能</td></tr>
+ <tr><td class="mono">9</td><td class="mono">KILL</td><td>内核立即结束，不给程序清理机会。最后手段</td><td><b>不能</b></td></tr>
+ <tr><td class="mono">15</td><td class="mono">TERM</td><td>礼貌地请求结束；kill 默认发它，应先用这个</td><td>能</td></tr>
+ <tr><td class="mono">18</td><td class="mono">CONT</td><td>让暂停的进程继续</td><td>能</td></tr>
+ <tr><td class="mono">19</td><td class="mono">STOP</td><td>立即暂停（状态 T）</td><td><b>不能</b></td></tr>
+ <tr><td class="mono">20</td><td class="mono">TSTP</td><td>终端暂停；在终端按 Ctrl+Z 发送它</td><td>能</td></tr>
+</table>
+<div class="note">名称前面的 SIG 可以省略：SIGTERM、TERM、15 是同一个。kill -l 列出全部；kill -l 15 显示 TERM，kill -l TERM 显示 15。</div>
+</div></body></html>

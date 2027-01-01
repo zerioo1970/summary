@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">kill、pkill、killall：按 PID 还是按名字</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:32%">命令</th><th style="width:34%">匹配什么</th><th>适合</th></tr>
+ <tr><td class="mono">kill -TERM PID…</td><td>明确的一个或几个 PID</td><td><b>最安全</b>；先 ps 确认过</td></tr>
+ <tr><td class="mono">kill %2</td><td>当前 bash 的 2 号作业（第 24 章）</td><td>结束自己这个窗口启动的后台作业</td></tr>
+ <tr><td class="mono">pkill -x sleep</td><td>进程名完全是 sleep 的<b>全部</b>进程</td><td>同名进程都要结束；先 pgrep -a 预览</td></tr>
+ <tr><td class="mono">pkill -f 'http.server 8000'</td><td>完整命令行匹配的全部进程</td><td>进程名都是 python3，要按参数区分</td></tr>
+ <tr><td class="mono">pkill -u zhang -x sleep</td><td>只匹配 zhang 的 sleep</td><td>缩小范围</td></tr>
+ <tr><td class="mono">killall sleep</td><td>名字完全是 sleep 的全部进程</td><td>Linux 上和 pkill -x 类似；找不到时 no process found</td></tr>
+</table>
+<div class="note">不要照 macOS/其他 Unix 的经验猜 killall：不同系统含义曾经不同。本书只讲 Ubuntu。按名字结束前永远先用 pgrep -a（或 pgrep -af）预览。</div>
+</div></body></html>
