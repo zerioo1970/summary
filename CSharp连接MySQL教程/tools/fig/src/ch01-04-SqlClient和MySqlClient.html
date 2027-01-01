@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+<div class="title">同一套 ADO.NET 写法，换一套类名</div>
+<table class="t">
+<tr><th style="width:22%">对象</th><th>连 SQL Server</th><th>连 MySQL</th></tr>
+<tr><td>命名空间</td><td class="mono">System.Data.SqlClient</td><td class="mono">MySql.Data.MySqlClient</td></tr>
+<tr><td>来自哪里</td><td>.NET Framework 自带</td><td>要自己用 NuGet 装 <b>MySql.Data</b> 包</td></tr>
+<tr><td>连接</td><td class="mono">SqlConnection</td><td class="mono">MySqlConnection</td></tr>
+<tr><td>命令</td><td class="mono">SqlCommand</td><td class="mono">MySqlCommand</td></tr>
+<tr><td>逐行读</td><td class="mono">SqlDataReader</td><td class="mono">MySqlDataReader</td></tr>
+<tr><td>整表读</td><td class="mono">SqlDataAdapter</td><td class="mono">MySqlDataAdapter</td></tr>
+<tr><td>默认端口</td><td>1433</td><td>3306</td></tr>
+<tr><td>网络协议</td><td>TDS（SQL Server 专用）</td><td>MySQL 协议</td></tr>
+</table>
+<div class="note">DataTable、DataSet、CommandType、ParameterDirection 这些是 ADO.NET 共用的类，在 <span class="mono">System.Data</span> 命名空间里，两边完全一样。</div>
+</div></body></html>

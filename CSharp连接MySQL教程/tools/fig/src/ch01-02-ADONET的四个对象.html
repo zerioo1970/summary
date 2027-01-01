@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+<div class="title">ADO.NET 的四个对象：各管一件事</div>
+<div class="grid g2">
+<div class="card c-cs"><h3>Connection　连接</h3><p>和 MySQL 之间的一条通道。要知道服务器、端口、库名、账号、密码<br><span class="mono">MySqlConnection</span></p></div>
+<div class="card c-drv"><h3>Command　命令</h3><p>要执行的一条 SQL（或存储过程名）和它的参数，必须挂在一个连接上<br><span class="mono">MySqlCommand</span></p></div>
+<div class="card c-tool"><h3>DataReader　逐行读</h3><p>像读文件一样，一次向前读一行。读的过程中连接一直被占用<br><span class="mono">MySqlDataReader</span></p></div>
+<div class="card c-user"><h3>DataAdapter　整表读</h3><p>一次把结果全部装进内存里的 DataTable，可以直接绑定到 GridView<br><span class="mono">MySqlDataAdapter</span></p></div>
+</div>
+<div class="note">Command 执行的方式有三种：ExecuteScalar（只要一个值）、ExecuteReader（逐行读）、ExecuteNonQuery（增删改，只要影响了几行）。DataAdapter 内部也是用 Command 和 DataReader 完成的。</div>
+</div></body></html>
