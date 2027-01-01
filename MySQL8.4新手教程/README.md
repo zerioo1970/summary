@@ -221,10 +221,10 @@
 37. **[存储过程（一）：创建和调用](docs/第37章-存储过程一创建和调用.md)** ✅
     - `DELIMITER` 为什么要改；`CREATE PROCEDURE`、`CALL`；`IN`、`OUT`、`INOUT` 参数
     - 两种变量：`DECLARE` 的局部变量和 `@` 开头的用户变量；`SHOW CREATE PROCEDURE`、`DROP PROCEDURE`
-38. **存储过程（二）：流程控制和错误处理**
+38. **[存储过程（二）：流程控制和错误处理](docs/第38章-存储过程二流程控制和错误处理.md)** ✅
     - `IF`、`CASE`、`WHILE`、`LOOP`；游标逐行处理（简单介绍，能用一条 SQL 就不用游标）
     - `DECLARE … HANDLER` 出错时回滚、`SIGNAL` 主动报错；写一个“下单扣库存”的存储过程
-39. 函数和触发器
+39. **函数和触发器**
     - `CREATE FUNCTION`：`DETERMINISTIC`、开启 binlog 时的报错 1418
     - `BEFORE`/`AFTER` 触发器、`NEW` 和 `OLD`；用触发器记录价格修改日志；什么时候不该用触发器
 
