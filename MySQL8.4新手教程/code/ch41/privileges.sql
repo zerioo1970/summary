@@ -1,0 +1,20 @@
+-- MySQL8.4新手教程/code/ch41/privileges.sql
+DROP DATABASE IF EXISTS ch41_shop;
+CREATE DATABASE ch41_shop;
+CREATE TABLE ch41_shop.product(id INT PRIMARY KEY, name VARCHAR(30), price DECIMAL(10,2));
+INSERT INTO ch41_shop.product VALUES(1,'监护仪',1000.00);
+DROP USER IF EXISTS 'app_read40'@'127.0.0.1','app_write40'@'127.0.0.1','report40'@'127.0.0.1';
+DROP ROLE IF EXISTS 'shop_reader40';
+CREATE USER 'app_read40'@'127.0.0.1' IDENTIFIED BY 'Read#41Pass';
+CREATE USER 'app_write40'@'127.0.0.1' IDENTIFIED BY 'Write#41Pass';
+CREATE USER 'report40'@'127.0.0.1' IDENTIFIED BY 'Report#41Pass';
+GRANT SELECT ON ch41_shop.* TO 'app_read40'@'127.0.0.1';
+GRANT SELECT,INSERT,UPDATE,DELETE ON ch41_shop.* TO 'app_write40'@'127.0.0.1';
+CREATE ROLE 'shop_reader40';
+GRANT SELECT ON ch41_shop.* TO 'shop_reader40';
+GRANT 'shop_reader40' TO 'report40'@'127.0.0.1';
+SET DEFAULT ROLE 'shop_reader40' TO 'report40'@'127.0.0.1';
+SHOW GRANTS FOR 'app_read40'@'127.0.0.1';
+SHOW GRANTS FOR 'app_write40'@'127.0.0.1';
+SHOW GRANTS FOR 'report40'@'127.0.0.1';
+SHOW GRANTS FOR 'report40'@'127.0.0.1' USING 'shop_reader40';
