@@ -23,6 +23,11 @@ if [ -z "$GUI" ] || [ "$GUI" = 1 ]; then
   sleep 1
   (cd $T/dbeaver && ./dbeaver -nl ${DBLANG:-zh} >$T/run/dbeaver.out 2>&1) &
 fi
-[ -n "$ACT" ] && [ "$ACT" != - ] && python3 "$D/drive.py" "$ACT"
+if [ -n "$ACT" ] && [ "$ACT" != - ]; then
+  case "$ACT" in
+    *.sh) bash "$ACT" ;;
+    *) python3 "$D/drive.py" "$ACT" ;;
+  esac
+fi
 [ -z "$NODB" ] && mysqladmin --socket=$T/run/mysql.sock -uroot ${ROOTPW:+-p$ROOTPW} shutdown 2>/dev/null
 kill $(jobs -p) 2>/dev/null; sleep 1

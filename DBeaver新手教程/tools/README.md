@@ -39,3 +39,19 @@ python3 tools/check.py 1
 ```
 
 检查章节固定结构、图片文件、图号和常见问题的五个要素。
+
+## 带代码的正文
+
+第 3 章起，带完整代码的章节可以放在 `tools/tpl/`，用占位符引用 `code/`：
+
+```text
+{{code:sql/01-create-shop-demo.sql}}
+```
+
+渲染：
+
+```bash
+python3 tools/render.py 第03章-确认服务器和练习账号
+```
+
+这样正文代码块与落盘脚本保持一致。正文修改要先改模板再重新渲染。
