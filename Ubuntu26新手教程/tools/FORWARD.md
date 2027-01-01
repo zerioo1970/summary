@@ -36,7 +36,7 @@
 | √ 第 4、5 章 | 首次打开后 `sudo apt update && sudo apt upgrade`（Windows 不会自动更新 Ubuntu） | 第 35 章 |
 | √ 第 5、6 章 | sudo-rs 输入密码时显示 `*`（pwfeedback 默认 true），提示 `[sudo: authenticate] Password:` | 第 33 章实测核对 |
 | 第 6 章 6.2 | nano：Ctrl+O 保存、Ctrl+X 退出、Ctrl+K 删行、Alt+G 跳行 | 第 14 章 |
-| 第 6 章 6.2 | `/etc/hosts`、`/etc/resolv.conf` 由 WSL 生成 | 第 65 章 |
+| √ 第 6 章 6.2 | `/etc/hosts`、`/etc/resolv.conf` 由 WSL 生成 | 第 65 章 |
 | √ 第 6 章 练习 1 | PATH 里的 Windows 路径（appendWindowsPath） | 第 19 章 |
 | 第 6 章 6.3 | tar 打包格式 | 第 79 章 |
 | √ 第 7 章 7.2 | 修改 PS1 | 第 20 章 |
