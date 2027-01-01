@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">数字写法：r=4，w=2，x=1，每组加起来是一个数字</div>
+<div class="grid g3">
+ <div class="card c-ubu"><h3>属主 rwx</h3><p class="mono" style="font-size:16px">4+2+1 = 7</p></div>
+ <div class="card c-tool"><h3>属组 r-x</h3><p class="mono" style="font-size:16px">4+0+1 = 5</p></div>
+ <div class="card c-user"><h3>其他人 r-x</h3><p class="mono" style="font-size:16px">4+0+1 = 5</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:13.5px">
+ <tr><th style="width:14%">数字</th><th style="width:22%">字母（实测）</th><th>常用在</th></tr>
+ <tr><td class="mono">755</td><td class="mono">rwxr-xr-x</td><td>脚本、程序、目录：大家都能用，只有自己能改</td></tr>
+ <tr><td class="mono">644</td><td class="mono">rw-r--r--</td><td>普通文件：大家都能看，只有自己能改</td></tr>
+ <tr><td class="mono">600</td><td class="mono">rw-------</td><td>私密文件：密码、密钥，只有自己能读写（第 71 章的 SSH 私钥必须是它）</td></tr>
+ <tr><td class="mono">700</td><td class="mono">rwx------</td><td>私密目录</td></tr>
+ <tr><td class="mono">640</td><td class="mono">rw-r-----</td><td>同组的人能看，其他人不能</td></tr>
+</table>
+<div class="note">三位数字缺一不可：chmod 75 f1 会被当成 075，实测变成 ----rwxr-x，属主自己反而没了权限。</div>
+</div></body></html>

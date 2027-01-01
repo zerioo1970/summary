@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">umask：新建文件时要「去掉」哪些权限</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:18%"></th><th style="width:27%">起点</th><th style="width:20%">umask 022 去掉</th><th>结果（实测）</th></tr>
+ <tr><td>新建文件</td><td class="mono">666 rw-rw-rw-</td><td class="mono">----w--w-</td><td class="mono">644 -rw-r--r--</td></tr>
+ <tr><td>新建目录</td><td class="mono">777 rwxrwxrwx</td><td class="mono">----w--w-</td><td class="mono">755 drwxr-xr-x</td></tr>
+</table>
+<table class="t" style="margin-top:10px;font-size:14px">
+ <tr><th style="width:18%"></th><th style="width:27%">起点</th><th style="width:20%">umask 077 去掉</th><th>结果（实测）</th></tr>
+ <tr><td>新建文件</td><td class="mono">666</td><td class="mono">---rwxrwx</td><td class="mono">600 -rw-------</td></tr>
+ <tr><td>新建目录</td><td class="mono">777</td><td class="mono">---rwxrwx</td><td class="mono">700 drwx------</td></tr>
+</table>
+<div class="note">新建的文件从不自带 x，所以脚本写完要 chmod +x（第 25 章）。umask 是当前 Shell 的设置，命令行里改了只在这个窗口有效；想长期改，写进 ~/.bashrc（第 20 章）。</div>
+</div></body></html>
