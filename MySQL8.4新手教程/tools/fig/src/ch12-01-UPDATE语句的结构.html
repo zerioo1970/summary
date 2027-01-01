@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">UPDATE：找到符合 WHERE 的行，把 SET 后的列改成新值</div>
+<div class="term" style="font-size:16px;text-align:center"><span class="y">UPDATE product</span><br><span class="g">SET price = 13500.00, stock = stock + 5</span><br><span class="p">WHERE id = 5</span>;</div>
+<div class="grid g3" style="margin-top:12px"><div class="card c-cli"><h3>UPDATE product</h3><p>要改哪张表</p></div><div class="card c-tool"><h3>SET …</h3><p>哪些列改成什么；多列用逗号分开</p></div><div class="card c-kern"><h3>WHERE id = 5</h3><p>只改哪些行。<b>没有 WHERE 就是所有行</b></p></div></div>
+<div class="note">执行顺序可以理解为：先用 WHERE 找行，再对每一行计算 SET 右边的值，最后写回左边的列。</div></div></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">UPDATE JOIN：根据分类表的名称，修改产品表</div>
+<div class="row2"><div class="box c-db"><h3>category</h3><table class="t" style="background:#fff"><tr><th>id</th><th>name</th></tr><tr><td>2</td><td>探头</td></tr></table></div><div class="box c-cli"><h3>product</h3><table class="t" style="background:#fff"><tr><th>id</th><th>category_id</th><th>price</th></tr><tr><td>5</td><td>2</td><td>12800</td></tr><tr><td>6</td><td>2</td><td>15600</td></tr><tr><td>…</td><td>2</td><td>…</td></tr></table></div></div>
+<div class="arrow"><b>↓</b>ON p.category_id = c.id 把行配上；WHERE c.name='探头' 选出 5 个产品</div>
+<div class="term" style="font-size:13px">UPDATE product AS p JOIN category AS c ON p.category_id = c.id
+SET p.price = p.price + 500 WHERE c.name = '探头';</div>
+<div class="note">结果：5 个探头都涨价 500 元。JOIN 的完整原理放在第 21 章；这里先记住：更新 p 表，但条件可以来自 c 表。</div></div></body></html>

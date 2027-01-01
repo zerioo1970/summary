@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">--safe-updates：危险 UPDATE / DELETE 的第二道保险（实测）</div>
+<div class="term" style="font-size:14px">mysql -u root -p <span class="y">--safe-updates</span> -D shop</div>
+<table class="t" style="margin-top:10px"><tr><th>语句</th><th>结果</th></tr>
+<tr><td class="mono">UPDATE product SET price=price+1;</td><td class="no">ERROR 1175：没有使用键列的 WHERE</td></tr>
+<tr><td class="mono">UPDATE product SET price=price+1 WHERE category_id=3;</td><td class="no">仍是 1175：category_id 此时没有索引，不是 KEY</td></tr>
+<tr><td class="mono">UPDATE product SET price=price+1 WHERE id=10;</td><td class="yes">成功：id 是主键</td></tr>
+<tr><td class="mono">UPDATE product SET price=price+1 LIMIT 1;</td><td class="no">能成功，但没有 ORDER BY 时改哪一行不应依赖</td></tr></table>
+<div class="note">安全模式不能代替仔细检查：LIMIT 能绕过；写错一个有效的主键仍会改错。它只是帮助拦住「忘写 WHERE」和大范围条件。</div></div></body></html>
