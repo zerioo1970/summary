@@ -242,7 +242,7 @@ Ubuntu 每个 LTS 都会吸收之前两年里普通版的改动。从 24.04 到 
 
 ### 执行步骤
 
-> 执行位置：以下命令都在 Ubuntu 的命令行里运行，提示符 `zhang@ZHANG-PC:~$`。输出是写作时（2027 年 1 月）在 Ubuntu 26.04.1 里实测的。版本号、列出的版本会随时间和更新变化，以你电脑上的实际输出为准。
+> 执行位置：以下命令都在 Ubuntu 的命令行里运行，提示符 `zhang@ZHANG-PC:~$`。输出是写作时（2027 年 1 月）在 Ubuntu 官方的 26.04.1 WSL 安装包（和你 `wsl --install Ubuntu-26.04` 装上的是同一个文件）里实测的，软件源已更新到写作时的状态。版本号、列出的版本会随时间和更新变化，以你电脑上的实际输出为准。
 
 #### 第 1 步　查看版本和代号
 
@@ -291,10 +291,9 @@ Ubuntu 22.04 LTS "Jammy Jellyfish"
 Ubuntu 24.04 LTS "Noble Numbat"
 Ubuntu 26.04 LTS "Resolute Raccoon"
 Ubuntu 26.10 "Stonking Stingray"
-Ubuntu 27.04 "Tenacious T-Rex"
 ```
 
-25.10 已经不在列表里了，它 9 个月的支持期在 2026-07-09 结束。27.04 写作时还没发布，也算在「支持」里，因为它正在开发。
+25.10 已经不在列表里了，它 9 个月的支持期在 2026-07-09 结束。这份版本数据是随 `distro-info` 软件包装进系统的，运行过 `sudo apt upgrade`（第 35 章）以后会更新，列表里可能多出正在开发的新版本（写作时是 27.04），这是正常的。
 
 如果提示 `Command 'ubuntu-distro-info' not found`，说明没装 `distro-info` 软件包。先运行 `sudo apt install distro-info` 安装（第 35 章详细讲安装软件），再运行这一步。
 
@@ -672,6 +671,6 @@ Codename:	noble
 | 26.10 | 2027-07-15 | 不能，半年后就停止更新 |
 | 27.04 | 2028-01-20，而且 2027 年 1 月还没发布 | 不能，还在开发中，发布后也只有 9 个月 |
 
-查法：`grep -E "^version|^26" /usr/share/distro-info/ubuntu.csv` 和 `grep "^27.04" /usr/share/distro-info/ubuntu.csv`，看 `eol` 一列（数据见 2.1 节的表和图 2-2）。
+查法：`grep -E "^version|^26" /usr/share/distro-info/ubuntu.csv`，看 `eol` 一列。刚装好的系统里 `ubuntu.csv` 可能还没有 27.04 这一行，说明它还没发布；运行过 `sudo apt upgrade` 以后才会出现（数据见 2.1 节的表和图 2-2）。
 
 思路：正式服务器要看「标准支持结束日期」是否晚于计划使用的时间。只有 LTS 满足，普通版都只有 9 个月。

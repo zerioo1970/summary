@@ -65,3 +65,14 @@ table.t th { background: #f2f3f4; }
 .mp { background: #eaf2fb; border: 2px solid #3498db; border-radius: 6px; padding: 0 6px; }
 .kp { background: #fdecea; border: 2px solid #c0392b; border-radius: 6px; padding: 0 6px; }
 .col { display: inline-block; padding: 2px 6px; border-radius: 4px; margin-right: 2px; }
+
+/* 界面示意（第 4 章起） */
+.win { border: 1px solid #999; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.win .bar { background: #f3f3f3; border-bottom: 1px solid #ddd; padding: 6px 12px; font-size: 13px; color: #333; }
+.win .body { padding: 12px 16px; font-size: 14px; }
+.term { background: #0c0c0c; color: #ddd; font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 13.5px; line-height: 1.65; padding: 12px 16px; white-space: pre; }
+.term .p { color: #8bd; } .term .y { color: #ffd866; } .term .g { color: #9d9; } .term .c { color: #888; }
+.menu { width: 300px; border: 1px solid #bbb; border-radius: 8px; background: #fafafa; padding: 6px 0; font-size: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.menu div { padding: 6px 18px; } .menu .sep { border-top: 1px solid #ddd; margin: 4px 0; padding: 0; }
+.n { display: inline-block; width: 22px; height: 22px; line-height: 22px; border-radius: 50%; background: #c0392b; color: #fff; text-align: center; font-size: 13px; font-weight: 700; margin-right: 6px; font-family: "Noto Sans SC"; }
+.caption { font-size: 13px; color: #777; margin-top: 10px; }

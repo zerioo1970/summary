@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Ubuntu 的所有文件，在 Windows 上只是一个 ext4.vhdx 文件</div>
+<div class="grid g2" style="grid-template-columns:1fr 60px 1fr;align-items:center">
+ <div class="card c-hw"><h3>在 Windows 上看</h3><p class="mono" style="font-size:12.5px">C:\Users\zhang\AppData\Local\wsl\<br>&nbsp;&nbsp;{一串编号}\<br>&nbsp;&nbsp;&nbsp;&nbsp;<b>ext4.vhdx</b></p><p style="margin-top:6px">一个文件，装了多少东西它就有多大（最大 1 TB）</p></div>
+ <div style="text-align:center;font-size:28px;color:#888">⇄</div>
+ <div class="card c-ubu"><h3>在 Ubuntu 里看</h3><p class="mono">/<br>├── etc<br>├── home/zhang<br>└── usr ……</p><p style="margin-top:6px">整棵目录树（第 3 章图 3-5）</p></div>
+</div>
+<table class="t" style="margin-top:14px;font-size:14px">
+ <tr><th>要做的事</th><th>正确做法</th><th>不要这样做</th></tr>
+ <tr><td>从 Windows 看 Ubuntu 里的文件</td><td>文件资源管理器地址栏输入 <span class="mono">\\wsl$</span>（第 5 章）</td><td>用别的软件打开 ext4.vhdx</td></tr>
+ <tr><td>备份 Ubuntu</td><td><span class="mono">wsl --export</span>（第 6 章）</td><td>Ubuntu 运行时复制 ext4.vhdx</td></tr>
+ <tr><td>换个盘存放、扩容、压缩</td><td><span class="mono">wsl --manage</span>（第 50 章）</td><td>手动移动、改名、压缩这个文件夹</td></tr>
+</table>
+</div></body></html>

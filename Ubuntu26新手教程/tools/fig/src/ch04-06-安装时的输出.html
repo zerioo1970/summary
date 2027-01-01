@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">安装 Ubuntu-26.04 时 PowerShell 里依次出现的内容</div>
+<div class="term" style="border-radius:8px"><span class="p">PS C:\Windows\system32&gt;</span> wsl --install Ubuntu-26.04
+<span class="n">1</span>正在下载: Ubuntu 26.04 LTS
+    [==========================100.0%==========================]
+<span class="n">2</span>正在安装: Ubuntu 26.04 LTS
+<span class="n">3</span>已成功安装分发。可以通过“wsl.exe -d Ubuntu-26.04”启动它
+<span class="n">4</span>正在启动 Ubuntu-26.04...
+<span class="n">5</span><span class="y">Provisioning the new WSL instance Ubuntu-26.04</span>
+<span class="y">This might take a while...</span>
+<span class="n">6</span><span class="g">Create a default Unix user account: </span>zhang</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><td style="width:30px">①</td><td>从 Ubuntu 官网下载安装包（约 400 MB），进度条走完才进行下一步</td></tr>
+ <tr><td>②③</td><td>WSL 建好虚拟磁盘，把文件解压进去（解压后约 1.3 GB）</td></tr>
+ <tr><td>④⑤</td><td>第一次启动，Ubuntu 自己的设置程序开始工作（英文，来自 Ubuntu）</td></tr>
+ <tr><td>⑥</td><td>要你给 Ubuntu 起一个用户名，默认填好了你的 Windows 用户名。从这里开始看第 5 章</td></tr>
+</table>
+<div class="caption">示意图，按 WSL 源代码里的中文提示和 Ubuntu 26.04 WSL 安装包里的设置脚本整理，与真实界面可能有细节差异。</div>
+</div></body></html>

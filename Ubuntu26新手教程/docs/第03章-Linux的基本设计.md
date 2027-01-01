@@ -67,7 +67,7 @@
 
 ### 执行步骤
 
-> 执行位置：Ubuntu 命令行，提示符 `zhang@ZHANG-PC:~$`。写作环境的说明：输出是在 Ubuntu 26.04.1 里实测的；显示属主的 `ls -l` 输出用 GNU 版 `ls` 实测（和 26.04 默认的 uutils 版列的内容相同）。日期、内存数字会和你的不同。
+> 执行位置：Ubuntu 命令行，提示符 `zhang@ZHANG-PC:~$`。写作环境的说明：输出是在 Ubuntu 官方的 26.04.1 WSL 安装包里实测的，用户 zhang 按 WSL 首次设置的同样方法创建；显示属主的 `ls -l` 输出用 GNU 版 `ls` 实测（和 26.04 默认的 uutils 版列的内容相同）。日期、内存数字会和你的不同。
 
 #### 第 1 步　建一个练习目录
 
@@ -95,10 +95,10 @@ zhang@ZHANG-PC:~/ch03$ ls -l /etc/passwd /etc/os-release /dev/null /dev/tty
 实测输出：
 
 ```
-crw-rw-rw- 1 root root 1, 3 Jan  1 02:55 /dev/null
-crw-rw-rw- 1 root root 5, 0 Jan  1 02:55 /dev/tty
+crw-rw-rw- 1 root root 1, 3 Jan  1 03:12 /dev/null
+crw-rw-rw- 1 root root 5, 0 Jan  1 03:12 /dev/tty
 lrwxrwxrwx 1 root root   21 Aug 24 10:33 /etc/os-release -> ../usr/lib/os-release
--rw-r--r-- 1 root root  885 Jan  1 02:46 /etc/passwd
+-rw-r--r-- 1 root root 1378 Jan  1 03:11 /etc/passwd
 ```
 
 | 文件 | 第一个字符 | 说明 |
@@ -106,7 +106,7 @@ lrwxrwxrwx 1 root root   21 Aug 24 10:33 /etc/os-release -> ../usr/lib/os-releas
 | `/dev/null` | `c` | 字符设备。大小一列显示 `1, 3`，这是设备编号，不是大小 |
 | `/dev/tty` | `c` | 字符设备，代表你正在用的终端窗口 |
 | `/etc/os-release` | `l` | 链接，`->` 后面是它真正指向的文件。第 1 章读的就是这个文件 |
-| `/etc/passwd` | `-` | 普通文件，885 字节 |
+| `/etc/passwd` | `-` | 普通文件，1378 字节 |
 
 `ls` 按名字排序显示，所以顺序和你输入的顺序不同。
 
@@ -126,8 +126,8 @@ zhang@ZHANG-PC:~/ch03$ ls -ld /etc /tmp
 实测输出：
 
 ```
-drwxr-xr-x 34 root root 4096 Jan  1 02:54 /etc
-drwxrwxrwt  2 root root    6 Aug 26 04:45 /tmp
+drwxr-xr-x 89 root root 8192 Jan  1 03:11 /etc
+drwxrwxrwt  2 root root    6 Aug 27 14:13 /tmp
 ```
 
 两行都以 `d` 开头，都是目录。目录的「大小」一列不是里面文件的总大小，而是目录自己记录文件名用的空间，不同的文件系统显示的数字不同（WSL 里一般是 4096），不用管它。
@@ -149,8 +149,8 @@ zhang@ZHANG-PC:~/ch03$ head -3 /proc/meminfo
 
 ```
 MemTotal:       32317640 kB
-MemFree:        23428540 kB
-MemAvailable:   30044592 kB
+MemFree:        19823884 kB
+MemAvailable:   30021200 kB
 ```
 
 | 行 | 含义 |
@@ -275,7 +275,7 @@ zhang@ZHANG-PC:~/ch03$ file notes.txt photo.jpg /etc/passwd
 实测输出：
 
 ```
-notes.txt:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=3d35b26ede5ed84094cb43b61d3b9f01b9ff41f7, for GNU/Linux 3.2.0, stripped
+notes.txt:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=2ff5d9596f58f2bed1fb262b91801aa0e9c38ceb, for GNU/Linux 3.2.0, stripped
 photo.jpg:   ASCII text
 /etc/passwd: ASCII text
 ```
@@ -290,7 +290,7 @@ photo.jpg:   ASCII text
 
 ```
 zhang@ZHANG-PC:~/ch03$ ./notes.txt
-Fri Jan  1 02:58:54 UTC 2027
+Fri Jan  1 03:12:55 UTC 2027
 ```
 
 `./` 表示「当前目录里的」。它显示了当前日期时间，说明它确实是程序。
@@ -320,7 +320,7 @@ zhang@ZHANG-PC:~/ch03$ ls -a ~
 .  ..  .bash_logout  .bashrc  .profile  ch03
 ```
 
-`.bashrc`、`.profile` 这些是你的个人配置文件（第 20 章讲），平时是隐藏的。WSL 里你的家目录还可能有 `.cache`、`.sudo_as_admin_successful` 等几个隐藏文件，和上面不完全一样（⚠ 未实机验证）。
+`.bashrc`、`.profile` 这些是你的个人配置文件（第 20 章讲），平时是隐藏的。用过一段时间以后，家目录里还会陆续多出 `.cache`、`.sudo_as_admin_successful` 等隐藏文件，都是程序自动建的。
 
 **看到什么算做对**：`ls -a` 比 `ls` 多出 `.`、`..` 和 `.secret`。
 
@@ -391,11 +391,11 @@ touch: cannot touch 'a/b.txt': No such file or directory
 
 ```
 zhang@ZHANG-PC:~/ch03$ ls /
-bin   dev  home  lib64  mnt  proc  run   srv  tmp  var
-boot  etc  lib   media  opt  root  sbin  sys  usr
+bin   dev  home  lib64  mnt  proc  run   snap  sys  usr
+boot  etc  lib   media  opt  root  sbin  srv   tmp  var
 ```
 
-这是 Ubuntu 26.04 根目录下的标准目录。WSL 里可能还会多出 `init`、`lost+found`、`snap` 等几项（⚠ 未实机验证）。每个目录放什么，第 10 章逐个讲，现在先记住这几个：
+这是 Ubuntu 26.04 根目录下的标准目录，`snap` 是 snap 软件包用的（第 36 章）。WSL 运行时可能还会多出 `init`、`lost+found` 等一两项（⚠ 未实机验证）。每个目录放什么，第 10 章逐个讲，现在先记住这几个：
 
 | 目录 | 放什么 |
 |---|---|
@@ -467,8 +467,10 @@ Linux 一开始就是给很多人同时用一台机器设计的。所以：
 zhang@ZHANG-PC:~/ch03$ whoami
 zhang
 zhang@ZHANG-PC:~/ch03$ id
-uid=1000(zhang) gid=1000(zhang) groups=1000(zhang)
+uid=1000(zhang) gid=1000(zhang) groups=1000(zhang),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
 ```
+
+（`id` 的输出是用 `id zhang` 实测的：写作环境里用户 zhang 按 WSL 首次设置的方法创建，登录后运行 `id` 的结果与之相同。）
 
 | 命令 / 输出 | 含义 |
 |---|---|
@@ -478,7 +480,7 @@ uid=1000(zhang) gid=1000(zhang) groups=1000(zhang)
 | `gid=1000(zhang)` | 主要的组，编号 1000，也叫 zhang（每个用户默认有一个同名的组） |
 | `groups=...` | 属于哪些组 |
 
-WSL 里你的账号还会属于 `sudo` 等好几个组，`groups=` 后面会更长，例如包含 `27(sudo)`（⚠ 未实机验证）。属于 `sudo` 组的用户可以用 `sudo` 命令以 root 身份办事（第 33 章）。
+WSL 首次设置时会把你加入 `adm`、`cdrom`、`sudo`、`dip`、`plugdev` 这几个组（第 5 章）。其中最重要的是 `27(sudo)`：属于 `sudo` 组的用户可以用 `sudo` 命令以 root 身份办事（第 33 章）。
 
 **看到什么算做对**：`whoami` 显示你的用户名，`id` 显示 `uid=1000`。
 
@@ -486,7 +488,7 @@ WSL 里你的账号还会属于 `sudo` 等好几个组，`groups=` 后面会更�
 
 ```
 zhang@ZHANG-PC:~/ch03$ ls -l /etc/shadow
--rw-r----- 1 root shadow 474 Aug 26 04:44 /etc/shadow
+-rw-r----- 1 root shadow 777 Jan  1 03:11 /etc/shadow
 ```
 
 `/etc/shadow` 保存着所有用户的密码（加密过的）。第 4 列属主是 `root`，第 5 列属组是 `shadow`。权限 `rw-r-----` 的意思是：root 能读写，shadow 组能读，其他人什么都不能做（第 32 章讲怎么读权限）。你既不是 root，也不在 shadow 组里，属于「其他人」。
@@ -508,15 +510,15 @@ cat: /etc/shadow: Permission denied
 
 ```
 zhang@ZHANG-PC:~/ch03$ ls -ld /root /home/zhang
-drwxr-xr-x 2 zhang zhang   57 Jan  1 02:54 /home/zhang
-drwx------ 3 root  root    48 Jan  1 02:47 /root
+drwxr-x--- 2 zhang zhang 57 Jan  1 03:11 /home/zhang
+drwx------ 3 root  root  49 Aug 27 14:13 /root
 zhang@ZHANG-PC:~/ch03$ ls /root
 ls: cannot open directory '/root': Permission denied
 ```
 
 | 目录 | 属主 | 权限 | 结果 |
 |---|---|---|---|
-| `/home/zhang` | zhang | `rwxr-xr-x` | 你是主人，想做什么都行 |
+| `/home/zhang` | zhang | `rwxr-x---` | 你是主人，想做什么都行；别的普通用户进不来（26.04 新建的家目录默认如此） |
 | `/root` | root | `rwx------` | 只有 root 能进，你连里面有什么都看不到 |
 
 （目录大小一列在 WSL 里一般是 4096，和上面不同，不影响。）
@@ -648,10 +650,10 @@ bash: cd: /root: Permission denied
 下面是写作环境里实测的一段 `ls -l` 输出：
 
 ```
-crw-rw-rw- 1 root root 1, 3 Jan  1 02:55 /dev/null
+crw-rw-rw- 1 root root 1, 3 Jan  1 03:12 /dev/null
 lrwxrwxrwx 1 root root    7 Apr 20  2026 /bin -> usr/bin
--rw-r----- 1 root shadow 474 Aug 26 04:44 /etc/shadow
-drwxr-xr-x 2 zhang zhang  57 Jan  1 02:54 /home/zhang
+-rw-r----- 1 root shadow 777 Jan  1 03:11 /etc/shadow
+drwxr-x--- 2 zhang zhang  57 Jan  1 03:11 /home/zhang
 ```
 
 回答：
