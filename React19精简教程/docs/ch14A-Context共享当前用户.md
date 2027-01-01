@@ -433,9 +433,9 @@ error TS2322: Type 'AuthValue | null' is not assignable to type 'AuthValue'.
 
 **白话定义**：Context 自己**不存数据**。「当前用户」仍然是 `AuthProvider` 里的一个普通 state（`useState<User | null>`），Context 只是把这个 state 送到下面各层的**通道**。所以值变的过程是：`setUser(...)` 改了 `AuthProvider` 的 state → `AuthProvider` 重新渲染，给 `<AuthContext value={...}>` 一个新值 → React 找到所有调用了 `useContext(AuthContext)`（本章是 `useAuth()`）的组件，让它们重新渲染 → 这些组件的子组件按第 4C.4 节的规则跟着渲染。
 
-**没调用 `useAuth()` 的组件不会因为 Context 变了而渲染**，哪怕它在 `AuthProvider` 里面，比如 `App`、`PageFooter`。原因在 `main.tsx`：`<App />` 是在 `main.tsx` 里写的，作为 `children` 传给 `AuthProvider`。`AuthProvider` 重新渲染时，返回的还是当初传进来的那个 `children`，React 发现它没变，就不会重新调用 `App`。第 4C.4 节说「父组件渲染，子组件跟着渲染」，指的是父组件在自己的 JSX 里**新写出来**的子组件；从外面当 `children` 传进来的那部分，父组件只是原样放着。
+**没调用 `useAuth()` 的组件不会因为 Context 变了而渲染**，哪怕它在 `AuthProvider` 里面，比如 `App`、`ListPage`、`PageFooter`。原因在 `main.tsx`：`<App />` 是在 `main.tsx` 里写的，作为 `children` 传给 `AuthProvider`。`AuthProvider` 重新渲染时，返回的还是当初传进来的那个 `children`，React 发现它没变，就不会重新调用 `App`。第 4C.4 节说「父组件渲染，子组件跟着渲染」，指的是父组件在自己的 JSX 里**新写出来**的子组件；从外面当 `children` 传进来的那部分，父组件只是原样放着。
 
-**业务场景**：点「退出」，页头要变成「登录」链接，表格要藏起删除按钮，页脚、标题这些和登录无关的部分不用动。用了 Context 以后正好是这样：只有读了当前用户的组件才重新渲染。
+**业务场景**：点「退出」，页头要变成「登录」链接，列表、页脚这些和登录无关的部分不用动。用了 Context 以后正好是这样：只有读了当前用户的组件才重新渲染。第 14B 章让列表页和表格也读当前用户（没登录不能录入、只有管理员看到删除），到那时它们也会跟着渲染。
 
 **反例（什么时候不该用）**：不要把经常变的数据（比如搜索框里正在输入的文字）放进一个很多组件都在读的 Context。每输入一个字，所有读这个 Context 的组件都要重新渲染。经常变、又只有少数组件用的数据，仍然用 state 加 props。
 
@@ -444,9 +444,8 @@ error TS2322: Type 'AuthValue | null' is not assignable to type 'AuthValue'.
 ```mermaid
 graph TB
     A["点退出<br/>AuthProvider 里 setUser(null)"] --> B["AuthProvider 重新渲染<br/>Context 的值变成 user: null"]
-    B --> C["调用了 useAuth 的组件重新渲染<br/>PageHeader、ListPage、ProductTable"]
-    B --> D["没调用 useAuth 的不动<br/>App、PageFooter"]
-    C --> E["ListPage 的子组件跟着渲染<br/>FilterBar、ProductForm"]
+    B --> C["调用了 useAuth 的组件重新渲染<br/>本章只有 PageHeader"]
+    B --> D["没调用 useAuth 的不动<br/>App、ListPage、PageFooter"]
 ```
 
 #### 💻 最小可运行代码
@@ -464,16 +463,16 @@ graph TB
 
 #### 🔍 拆解运行结果
 
-实测控制台只打印了 `PageHeader 渲染` 和 `ListPage 渲染`（各两遍，StrictMode），没有 `App 渲染`，也没有 `PageFooter 渲染`。
+实测控制台只打印了两遍 `PageHeader 渲染`（两遍是 StrictMode），`App`、`ListPage`、`PageFooter` 都没有打印。
 
 | 组件 | 调用了 `useAuth()` 吗 | 点「退出」后渲染了吗 | 原因 |
 | --- | --- | --- | --- |
 | `PageHeader` | 是 | 是 | 它读了 Context，值变了 |
-| `ListPage` | 是 | 是 | 同上 |
+| `ListPage` | 否（本章） | 否 | 它没读 Context；它的父组件 `App` 也没渲染 |
 | `App` | 否 | 否 | 它是 `main.tsx` 传给 `AuthProvider` 的 `children`，没有被重新创建 |
 | `PageFooter` | 否 | 否 | 它的父组件 `App` 没渲染 |
 
-实测还给 `ListPage` 里面的 `FilterBar`、`ProductTable`、`ProductForm` 加过同样的打印，它们都渲染了：`ProductTable` 自己读了 Context，`FilterBar`、`ProductForm` 是因为父组件 `ListPage` 渲染了。
+到了第 14B 章，`ListPage` 和 `ProductTable` 都调用了 `useAuth()`。实测在第 14B 章的代码上做同样的实验，`PageHeader`、`ListPage`、`ProductTable` 都渲染了，`ListPage` 里没读 Context 的 `FilterBar` 也跟着渲染（父组件渲染了），`App`、`PageFooter` 仍然不动。
 
 看完删掉这四行。
 
