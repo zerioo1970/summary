@@ -1,0 +1,8 @@
+$ mysql -h 127.0.0.1 -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch26/examples.sql;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch26/exercises.sql;
+INSERT INTO product_code(code, name, price) VALUES ('P001', '重复', 1.00);
+INSERT INTO product_code(code, name, price) VALUES ('P002', '错误价格', -1.00);
+DROP DATABASE ch26_test;
+exit
