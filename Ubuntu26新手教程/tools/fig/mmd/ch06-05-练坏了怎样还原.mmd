@@ -1,0 +1,7 @@
+graph TB
+    A["Ubuntu 练坏了<br/>手上有备份文件"] --> B{"坏掉的这个<br/>还要留着吗？"}
+    B -- "要留着对比" --> C["导入成新名字<br/>wsl --import Ubuntu-26.04-test …"]
+    B -- "不要了" --> D["确认备份文件完好<br/>再 wsl --unregister Ubuntu-26.04"]
+    D --> E["用原名导入<br/>wsl --import Ubuntu-26.04 …"]
+    C --> F["wsl -d 新名字 进入<br/>确认文件都在"]
+    E --> F

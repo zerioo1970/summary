@@ -46,8 +46,8 @@
 | 部分 | 章 | 状态 |
 |---|---|---|
 | 一 认识 Linux 和 Ubuntu | 1–3 | ✅ |
-| 二 WSL 练习环境 | 4–6 | 第 4–5 章 ✅，**第 6 章**待写 |
-| 三 Shell 基础 | 7–16 | 📝 |
+| 二 WSL 练习环境 | 4–6 | ✅ |
+| 三 Shell 基础 | 7–16 | **第 7 章**起待写 |
 | 四 Shell 进阶 | 17–24 | 📝 |
 | 五 Shell 脚本 | 25–30 | 📝 |
 | 六 用户和权限 | 31–33 | 📝 |
@@ -72,7 +72,7 @@
 
 4. [WSL 的原理和安装：在 Windows 上装好 Ubuntu 26.04](docs/第04章-WSL的原理和安装.md)：WSL 2 轻量虚拟机、微软的内核、ext4.vhdx 虚拟磁盘；安装前检查、`wsl --install Ubuntu-26.04`、装好后确认
 5. [第一次进入 Ubuntu：建用户、wsl 常用命令、互相访问文件](docs/第05章-第一次进入Ubuntu.md)：首次设置建用户和密码、`wsl -l -v`/`-d`/`-t`/`--shutdown`/`-u root`、忘记密码怎么办、`\\wsl.localhost` 和 `/mnt/c`
-6. 配置和备份练习环境：`/etc/wsl.conf` 里的设置（26.04 默认已开启 systemd）；用 `wsl --export` / `--import` 备份，练坏了能还原
+6. [配置和备份练习环境：wsl.conf、导出和导入](docs/第06章-配置和备份练习环境.md)：wsl.conf 和 .wslconfig 的分工、改主机名并让它生效、`wsl --export` 备份、`wsl --import` 两种还原方法
 
 ### 第三部分 Shell 基础
 

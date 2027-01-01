@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">WSL 有两个配置文件：一个管一个发行版，一个管整个 WSL</div>
+<div class="grid g2">
+ <div class="card c-ubu"><h3>/etc/wsl.conf</h3><p>放在 <b>Ubuntu 里面</b>，只影响这一个发行版</p><p style="margin-top:8px">管：开不开 systemd、默认用哪个用户登录、主机名、Windows 盘挂在哪里、能不能运行 Windows 程序</p><p style="margin-top:8px">改法：在 Ubuntu 里 <span class="mono">sudo nano /etc/wsl.conf</span></p><p style="margin-top:8px">生效：这个发行版停止后再启动</p></div>
+ <div class="card c-app"><h3>C:\Users\zhang\.wslconfig</h3><p>放在 <b>Windows 上</b>，影响所有 WSL 2 发行版</p><p style="margin-top:8px">管：WSL 虚拟机能用多少内存和 CPU、swap 多大、网络模式</p><p style="margin-top:8px">改法：开始菜单里的「WSL 设置」，或用记事本编辑这个文件（默认不存在）</p><p style="margin-top:8px">生效：<span class="mono">wsl --shutdown</span> 后再启动</p></div>
+</div>
+<div class="note">两个文件都是「节 + 键 = 值」的格式：方括号里是节名，下面每行一个设置。本章只改 wsl.conf；.wslconfig 在第 59 章（swap）和第 62 章（网络模式）用到。</div>
+</div></body></html>

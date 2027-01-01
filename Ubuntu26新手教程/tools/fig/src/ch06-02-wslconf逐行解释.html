@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Ubuntu 26.04 装好后 /etc/wsl.conf 里的内容</div>
+<div class="term" style="border-radius:8px"><span class="p">zhang@ZHANG-PC:~$</span> cat /etc/wsl.conf
+<span class="n">1</span><span class="y">[boot]</span>
+<span class="n">2</span>systemd=true
+
+<span class="n">3</span><span class="y">[user]</span>
+<span class="n">4</span>default=zhang</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><td style="width:36px">①</td><td><b>[boot]</b> 节：启动时的设置</td></tr>
+ <tr><td>②</td><td>用 systemd 作为 1 号进程，能用 <span class="mono">systemctl</span> 管理服务（第 45 章）。Ubuntu 的安装包里已经写好，不用自己开</td></tr>
+ <tr><td>③</td><td><b>[user]</b> 节：用户设置。这一节是首次设置时自动加上的</td></tr>
+ <tr><td>④</td><td>打开 Ubuntu 时自动以 zhang 登录。用备份导入成新发行版时，也是靠这一行才以 zhang 而不是 root 登录（6.3 节）</td></tr>
+</table>
+<div class="caption">实测输出：Ubuntu 官方 26.04.1 WSL 安装包里原有 [boot] 一节，[user] 一节由首次设置脚本追加。</div>
+</div></body></html>
