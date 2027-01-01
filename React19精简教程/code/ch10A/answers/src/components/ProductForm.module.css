@@ -1,0 +1,10 @@
+/* src/components/ProductForm.module.css */
+/* 练习 1：表单专用的样式，从 index.css 搬过来 */
+.form label {
+  display: block;
+  margin: 6px 0;
+}
+
+.success {
+  color: #16a34a;
+}
