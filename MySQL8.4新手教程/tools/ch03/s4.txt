@@ -1,0 +1,13 @@
+$ sudo mysql
+SHOW VARIABLES LIKE '%bind_address';
+SELECT @@datadir, @@log_error, @@socket;
+ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY 'Root#2026';
+exit
+$ mysql -u root -p
+pw Root#2026
+SELECT CURRENT_USER();
+ALTER USER 'root'@'localhost' IDENTIFIED WITH auth_socket;
+exit
+$ sudo mysql
+SELECT user, host, plugin FROM mysql.user WHERE user = 'root';
+exit

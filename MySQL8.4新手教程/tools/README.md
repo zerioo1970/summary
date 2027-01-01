@@ -24,3 +24,13 @@
 - 写作环境是 Linux，客户端的 `\s` 第一行显示 `for Linux`，Windows 上是 `for Win64`；`Connection:` 行写作环境是 `127.0.0.1 via TCP/IP`，Windows 上是 `localhost via TCP/IP`。正文保留实测输出并说明差别。
 - 会话里的命令提示符统一显示为 `PS C:\Users\zhang>`。
 - Windows 安装、服务窗口、DBeaver 界面无法实测，用 HTML 画示意图，正文标注「⚠ 未实机验证」。
+
+## Ubuntu 26.04 上的 MySQL（第 3 章）
+
+| 用途 | 做法 |
+|---|---|
+| 根文件系统 | `https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04.1-base-amd64.tar.gz` 解压到 `.tools/u2604`，复制宿主的 `/etc/resolv.conf` |
+| 运行 apt | `tools/ub.sh '命令'`：bwrap 用户命名空间（只映射 root），宿主 /proc 只读绑入；apt 要加 `-o APT::Sandbox::User=root -o Dir::Cache::Archives=/tmp/arch/`（先 `mkdir -p /tmp/arch/partial`） |
+| 装 mysql-server | 用户命名空间里建不了 mysql 用户、chown 不了：先手工往 /etc/passwd、group、shadow、gshadow 加 mysql（uid/gid 101），`apt install mysql-server` 解包后 postinst 会失败 |
+| 完成配置 | `tools/cr.sh '命令'` 用真正的 chroot（能 chown，但没有 CAP_SETGID，dpkg 自己会失败）；根文件系统里 uutils 链接改指向 gnu* 版（没有 /proc 会崩溃）；`/usr/local/sbin/mysqld` 包装脚本把 `--user=mysql` 换成 root；直接运行 `/var/lib/dpkg/info/mysql-server.postinst configure` 完成初始化（auth_socket 等都是软件包原样做的） |
+| 运行会话 | `tools/ubdb.sh 会话文件`：启动 chroot 里的 mysqld、运行、关闭；`mysqld.cnf` 的 `user = mysql` 在写作环境里改成了 root（原文件见 `tools/ch03/mysqld.cnf.orig`）；`TCP=1` 让 `mysql -u root -p` 走 TCP，模拟非 root 用户被 auth_socket 拒绝 |

@@ -62,7 +62,7 @@
 
 | 部分 | 章 | 约用时 | 状态 |
 |---|---|---|---|
-| **一 认识和安装** | **1–5** | 5 小时 | 📝 第 1–2 章 ✅ |
+| **一 认识和安装** | **1–5** | 5 小时 | 📝 第 1–3 章 ✅ |
 | 二 数据库和表 | 6–10 | 5.5 小时 | 📝 |
 | 三 增删改 | 11–13 | 3 小时 | 📝 |
 | 四 查询基础 | 14–18 | 5.5 小时 | 📝 |
@@ -89,7 +89,7 @@
 2. [在 Windows 11 上安装 MySQL 8.4](docs/第02章-在Windows11上安装MySQL.md)
    - 下载 MSI 安装包、安装、用 MySQL Configurator 设置：root 密码、Windows 服务名 `MySQL84`、端口、开机自启
    - 装好后确认：服务在运行、3306 在监听、`mysql --version`；把 bin 目录加进 PATH
-3. 在 Ubuntu 26.04 服务器上安装 MySQL 8.4
+3. [在 Ubuntu 26.04 服务器上安装 MySQL 8.4](docs/第03章-在Ubuntu服务器上安装MySQL.md)
    - `apt install mysql-server`、`systemctl status mysql`；为什么 Ubuntu 上的 root 不用密码就能登录（`auth_socket` 认证）
    - `mysql_secure_installation` 每一问的作用；Windows 和 Ubuntu 上文件位置对照
 4. 用 mysql 命令行客户端连接

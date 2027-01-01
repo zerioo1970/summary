@@ -1,0 +1,5 @@
+$ sudo mysql
+SELECT VERSION();
+SELECT user, host, plugin FROM mysql.user;
+\s
+exit

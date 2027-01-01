@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">mysqld 启动时按顺序读这些配置文件</div>
+<div class="tree">
+<div class="d">/etc/mysql/my.cnf<span class="c">mysqld 最先读的文件，它是一个链接</span></div>
+<div>　└─→ <span class="d">/etc/mysql/mysql.cnf</span><span class="c">里面只有两行 !includedir</span></div>
+<div>　　　　├─ !includedir <span class="d mp">/etc/mysql/conf.d/</span><span class="c">客户端工具的配置</span></div>
+<div>　　　　│　　├── mysql.cnf</div>
+<div>　　　　│　　└── mysqldump.cnf</div>
+<div>　　　　└─ !includedir <span class="d mp">/etc/mysql/mysql.conf.d/</span><span class="c">服务器的配置</span></div>
+<div>　　　　　　　├── mysql.cnf</div>
+<div>　　　　　　　└── <span class="kp">mysqld.cnf</span><span class="c">← 改服务器配置就改这个</span></div>
+</div>
+<div class="note">!includedir 的意思是「把这个目录里所有 .cnf 文件都读进来」。同一个参数写了多次时，后读到的生效。自己加配置时，推荐在 mysql.conf.d 里新建一个文件（例如 99-my.cnf），不改软件包自带的文件，升级时就不会被询问要不要覆盖。</div>
+</div></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">sudo apt install mysql-server 实际装了哪几个 MySQL 包</div>
+<div class="box c-db" style="text-align:center"><h3>mysql-server</h3><div class="small">你要求装的包。它本身几乎不含文件，作用是「把下面这些包都拉进来」，并在安装时初始化数据目录、注册服务</div></div>
+<div class="down">↓ 依赖</div>
+<div class="grid g3">
+<div class="card c-app"><h3>mysql-server-core</h3><p>服务器程序 mysqld</p></div>
+<div class="card c-cli"><h3>mysql-client（-core）</h3><p>命令行客户端 mysql、mysqldump 等</p></div>
+<div class="card c-tool"><h3>mysql-common</h3><p>/etc/mysql 下的公共配置文件</p></div>
+</div>
+<div class="note">包的版本号是 <span class="mono">8.4.13.1-0ubuntu0.26.04.1</span>：前面的 8.4.13.1 是 MySQL 官方版本，后面的 0ubuntu0.26.04.1 是 Ubuntu 为 26.04 打包的第 1 版。其余几十个依赖（perl、libaio 等）是运行时需要的库，系统里已经有的不会重复装。</div>
+</div></body></html>
