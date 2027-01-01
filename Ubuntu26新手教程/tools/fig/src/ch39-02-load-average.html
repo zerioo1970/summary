@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">load average：平均有几个进程在「排队用 CPU」</div>
+<div class="grid g3">
+ <div class="card c-user"><h3>三个数字</h3><p>最近 1 分钟、5 分钟、15 分钟的平均值</p><p style="margin-top:6px">看趋势：1 分钟的比 15 分钟的大，说明负载在上升</p></div>
+ <div class="card c-ubu"><h3>和 CPU 核心数比</h3><p>nproc 看有几个核心（写作环境是 8）</p><p style="margin-top:6px">负载 &lt; 核心数：不忙<br>负载 ≈ 核心数：刚好用满<br>负载 &gt; 核心数：有进程在排队，会变慢</p></div>
+ <div class="card c-tool"><h3>实测</h3><p>启动两个 yes，1 分钟后：</p><p class="mono" style="font-size:12.5px;margin-top:6px">之前 0.61, 0.38, 0.31<br>之后 1.79, 0.75, 0.45</p><p style="margin-top:6px">1 分钟值接近 2（两个进程一直要 CPU）</p></div>
+</div>
+<div class="note">除了等 CPU 的进程，等磁盘读写的进程（状态 D，第 40 章）也算在负载里。所以负载很高但 CPU 空闲很多时，往往是磁盘慢。uptime 和 cat /proc/loadavg 也能看到这三个数字。</div>
+</div></body></html>

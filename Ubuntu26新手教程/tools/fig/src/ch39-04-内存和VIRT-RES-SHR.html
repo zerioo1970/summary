@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">内存行和进程的 VIRT、RES、SHR（实测）</div>
+<div class="card c-user"><p class="mono" style="font-size:12.5px">MiB Mem :&nbsp; 31560.2 total,&nbsp; 23254.1 free,&nbsp;&nbsp; 2565.1 used,&nbsp;&nbsp; 6241.9 buff/cache<br>MiB Swap:&nbsp;&nbsp; 2048.0 total,&nbsp;&nbsp; 2048.0 free,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0.0 used.&nbsp; 28995.1 avail Mem</p></div>
+<div class="grid g2" style="margin-top:8px">
+<table class="t" style="font-size:13px">
+ <tr><th style="width:30%">项</th><th>含义</th></tr>
+ <tr><td class="mono">total</td><td>总内存（单位 MiB）</td></tr>
+ <tr><td class="mono">used</td><td>程序正在用的</td></tr>
+ <tr><td class="mono">buff/cache</td><td>内核拿来缓存文件的，需要时随时可以让出来</td></tr>
+ <tr><td class="mono">free</td><td>完全没用的</td></tr>
+ <tr><td class="mono">avail Mem</td><td><b>还能给程序用多少</b>，约等于 free + 可让出的缓存。判断内存够不够看它</td></tr>
+ <tr><td class="mono">Swap</td><td>内存不够时借用磁盘的空间（慢）</td></tr>
+</table>
+<table class="t" style="font-size:13px">
+ <tr><th style="width:22%">列</th><th>python3（申请 200 MB）</th></tr>
+ <tr><td class="mono">VIRT</td><td>220836 KB：申请的地址空间总和，包括还没真正用的</td></tr>
+ <tr><td class="mono">RES</td><td>214384 KB：<b>实际占用的物理内存</b>，看它</td></tr>
+ <tr><td class="mono">SHR</td><td>6624 KB：RES 里和别的进程共用的部分（如公共库）</td></tr>
+ <tr><td class="mono">%MEM</td><td>0.7：RES 占 total 的比例</td></tr>
+</table>
+</div>
+<div class="note">「free 很少」不要紧，Linux 会尽量把空闲内存拿来做缓存；avail Mem 少了才是真的不够。RES 就是 ps 里的 RSS（第 38 章）。写作环境显示的是宿主机的 31 GB，WSL 默认最多用 Windows 一半的内存。</div>
+</div></body></html>

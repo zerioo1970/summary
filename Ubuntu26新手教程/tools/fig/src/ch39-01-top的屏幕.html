@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">top 的屏幕分两部分：上面是整台机器，下面是每个进程（实测，节选）</div>
+<div class="card c-ubu"><p class="mono" style="font-size:12px;line-height:1.55">top - 08:38:11 up  3:33,  0 users,  load average: 0.38, 0.30, 0.29　<span style="color:#b00">① 时间、开机多久、负载</span><br>Tasks:   8 total,   2 running,   6 sleeping,   0 stopped,   0 zombie　<span style="color:#b00">② 进程数</span><br>%Cpu(s):  4.4 us,  8.8 sy,  0.0 ni, 83.0 id,  0.0 wa,  0.0 hi,  3.8 si,  0.0 st　<span style="color:#b00">③</span><br>MiB Mem :  31560.2 total,  23254.1 free,   2565.1 used,   6241.9 buff/cache　<span style="color:#b00">④</span><br>MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.  28995.1 avail Mem</p></div>
+<div class="card c-tool" style="margin-top:8px"><p class="mono" style="font-size:12px;line-height:1.55">&nbsp;&nbsp;&nbsp; PID USER&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PR&nbsp; NI&nbsp;&nbsp;&nbsp; VIRT&nbsp;&nbsp;&nbsp; RES&nbsp;&nbsp;&nbsp; SHR S&nbsp; %CPU&nbsp; %MEM&nbsp;&nbsp;&nbsp;&nbsp; TIME+ COMMAND　<span style="color:#b00">⑤</span><br>&nbsp;&nbsp;&nbsp;&nbsp; 58 zhang&nbsp;&nbsp;&nbsp;&nbsp; 20&nbsp;&nbsp; 0&nbsp;&nbsp; 16108&nbsp;&nbsp; 6592&nbsp;&nbsp; 5428 R 100.0&nbsp;&nbsp; 0.0&nbsp;&nbsp; 0:05.20 yes<br>&nbsp;&nbsp;&nbsp;&nbsp; 60 zhang&nbsp;&nbsp;&nbsp;&nbsp; 20&nbsp;&nbsp; 0&nbsp; 220836 214384&nbsp;&nbsp; 6624 S&nbsp;&nbsp; 0.0&nbsp;&nbsp; 0.7&nbsp;&nbsp; 0:00.09 python3</p></div>
+<table class="t" style="margin-top:8px;font-size:13px">
+ <tr><th style="width:8%"></th><th>看什么</th></tr>
+ <tr><td>①</td><td>load average：1、5、15 分钟的平均负载（39.2 节）</td></tr>
+ <tr><td>②</td><td>一共多少进程，几个在运行、几个在等待，有没有停止的、僵尸的（第 40 章）</td></tr>
+ <tr><td>③</td><td>CPU 时间花在了哪里，id 是空闲（39.3 节）</td></tr>
+ <tr><td>④</td><td>内存和交换空间（39.4 节）</td></tr>
+ <tr><td>⑤</td><td>进程列表，默认按 %CPU 从高到低，每 3 秒刷新</td></tr>
+</table>
+</div></body></html>
