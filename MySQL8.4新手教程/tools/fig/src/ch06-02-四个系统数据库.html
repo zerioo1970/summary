@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">装好就有的四个系统数据库</div>
+<div class="grid g2">
+<div class="card c-app"><h3>information_schema</h3><p>「关于数据库的数据库」：有哪些库、哪些表、哪些列、什么类型。<b>只能查，不能改</b>。第 6、10、28 章会查它</p></div>
+<div class="card c-kern"><h3>mysql</h3><p>MySQL 自己的系统表：账号（mysql.user）、权限、时区等。<b>不要直接改里面的数据</b>，用 CREATE USER、GRANT 等语句管理</p></div>
+<div class="card c-tool"><h3>performance_schema</h3><p>服务器运行时的性能数据：哪些语句执行了多久、锁在等什么。第 35、47 章排查问题时用</p></div>
+<div class="card c-cli"><h3>sys</h3><p>把 performance_schema 的数据整理成容易看懂的视图，例如哪些表最大、哪些语句最慢。第 47 章用</p></div>
+</div>
+<div class="note">这四个库都不要删。你自己的表建在自己的数据库里（本书是 shop），不要建在系统库里。</div>
+</div></body></html>

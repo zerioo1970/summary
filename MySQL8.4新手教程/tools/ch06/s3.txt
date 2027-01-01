@@ -1,0 +1,6 @@
+$ mysql -u root -p
+pw Root#2026
+DROP DATABASE `my-db`;
+DROP DATABASE 销售;
+DROP DATABASE Shop;
+exit

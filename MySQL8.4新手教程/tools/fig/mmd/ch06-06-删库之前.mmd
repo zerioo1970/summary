@@ -1,0 +1,6 @@
+graph TB
+    A["准备执行<br/>DROP DATABASE 库名;"] --> B["SELECT DATABASE();<br/>确认连的是哪台、哪个库"]
+    B --> C["SHOW TABLES FROM 库名;<br/>看里面有哪些表"]
+    C --> D{"数据还要吗？"}
+    D -- "要，或者不确定" --> E["先用 mysqldump 备份<br/>（第 43 章）"]
+    D -- "确定不要" --> F["执行 DROP DATABASE"]

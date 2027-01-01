@@ -1,0 +1,11 @@
+# 用 lower_case_table_names=1 初始化的服务器（和 Windows 默认相同）
+$ mysql -u root -p
+pw Root#2026
+SELECT @@lower_case_table_names;
+CREATE DATABASE Shop;
+USE SHOP;
+CREATE TABLE Product (id INT);
+SHOW TABLES;
+SELECT * FROM PRODUCT;
+SHOW DATABASES;
+exit

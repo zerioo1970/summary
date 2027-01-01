@@ -1,0 +1,12 @@
+$ mysql -u root -p
+pw Root#2026
+DROP DATABASE IF EXISTS shop;
+CREATE DATABASE shop;
+DROP DATABASE IF EXISTS shop;
+CREATE DATABASE shop;
+USE shop;
+CREATE TABLE Product (id INT);
+RENAME TABLE Product TO product;
+SHOW TABLES FROM shop;
+DROP DATABASE shop;
+exit
