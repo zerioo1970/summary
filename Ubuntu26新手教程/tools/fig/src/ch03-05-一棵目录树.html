@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一棵目录树：所有东西都挂在根目录 / 下面</div>
+<div class="grid g2" style="grid-template-columns:1.25fr 1fr;align-items:start">
+<div class="tree">
+<div class="d">/ <span class="c">根目录，整棵树的起点（WSL 里在一个虚拟磁盘上）</span></div>
+<div>├── <span class="d">etc</span> <span class="c">配置文件</span></div>
+<div>├── <span class="d">home</span></div>
+<div>│&nbsp;&nbsp;&nbsp;└── <span class="d">zhang</span> <span class="c">你的家目录 ~</span></div>
+<div>├── <span class="d">root</span> <span class="c">root 用户的家目录</span></div>
+<div>├── <span class="d">usr</span> <span class="c">程序和程序用的文件</span></div>
+<div>├── <span class="d">var</span> <span class="c">日志等经常变化的数据</span></div>
+<div>├── <span class="d">tmp</span> <span class="c">临时文件</span></div>
+<div>├── <span class="d">dev</span> <span class="c">设备文件</span></div>
+<div>├── <span class="kp">proc</span> <span class="c">内核信息（不在硬盘上）</span></div>
+<div>└── <span class="d">mnt</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="mp">c</span> <span class="c">Windows 的 C 盘挂在这里</span></div>
+</div>
+<div>
+ <div class="card c-app"><h3>挂载点（蓝框）</h3><p>另一块磁盘或分区「挂」到树上的某个目录。进入 <span class="mono">/mnt/c</span>，看到的就是 Windows C 盘的内容</p></div>
+ <div class="card c-kern" style="margin-top:12px"><h3>特殊文件系统（红框）</h3><p><span class="mono">/proc</span> 也是挂上去的，但内容来自内核，不在任何磁盘上</p></div>
+ <div class="card c-oth" style="margin-top:12px"><h3>没有盘符</h3><p>不管数据在哪块磁盘，路径都从 <span class="mono">/</span> 开始写。加一块新硬盘，就是多一个挂载点（第 54 章）</p></div>
+</div>
+</div>
+</div></body></html>

@@ -57,3 +57,11 @@ table.t th { background: #f2f3f4; }
 .b-dev { background: repeating-linear-gradient(45deg, #bbb 0 6px, #ddd 6px 12px); color: #333 !important; }
 .legend { display: flex; gap: 18px; font-size: 13px; margin-top: 10px; color: #444; }
 .legend span i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+
+/* 目录树（第 3 章） */
+.tree { font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 15px; line-height: 1.9; }
+.tree .d { font-weight: 700; }
+.tree .c { color: #666; font-family: "Noto Sans SC"; font-size: 13px; margin-left: 10px; }
+.mp { background: #eaf2fb; border: 2px solid #3498db; border-radius: 6px; padding: 0 6px; }
+.kp { background: #fdecea; border: 2px solid #c0392b; border-radius: 6px; padding: 0 6px; }
+.col { display: inline-block; padding: 2px 6px; border-radius: 4px; margin-right: 2px; }

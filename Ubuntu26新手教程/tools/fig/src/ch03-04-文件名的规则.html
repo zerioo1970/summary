@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Linux 文件名的三条规则</div>
+<div class="grid g3">
+ <div class="card c-app"><h3>① 区分大小写</h3><p>下面是三个不同的文件，可以同时存在：</p><p class="mono" style="margin-top:6px">REPORT.txt<br>Report.txt<br>report.txt</p><p style="margin-top:6px">找 <span class="mono">report.TXT</span> 会报「没有这个文件」</p></div>
+ <div class="card c-tool"><h3>② 扩展名只是名字的一部分</h3><p><span class="mono">notes.txt</span> 可能是一个程序<br><span class="mono">photo.jpg</span> 可能只是一行文字</p><p style="margin-top:6px">系统不看扩展名决定文件是什么。用 <span class="mono">file 文件名</span> 查看真实类型</p></div>
+ <div class="card c-oth"><h3>③ 以点开头的是隐藏文件</h3><p class="mono">.bashrc<br>.profile<br>.secret</p><p style="margin-top:6px"><span class="mono">ls</span> 不显示它们，<span class="mono">ls -a</span> 才显示。配置文件大多是隐藏文件</p></div>
+</div>
+<table class="t" style="margin-top:14px">
+ <tr><th>另外两条限制</th><th>说明</th></tr>
+ <tr><td>不能包含 <span class="mono">/</span></td><td><span class="mono">/</span> 是目录之间的分隔符，<span class="mono">a/b.txt</span> 表示「a 目录里的 b.txt」</td></tr>
+ <tr><td>尽量不用空格和特殊符号</td><td>允许用，但每次输入都要加引号（第 15 章）。建议只用小写字母、数字、<span class="mono">-</span>、<span class="mono">_</span>、<span class="mono">.</span></td></tr>
+</table>
+</div></body></html>

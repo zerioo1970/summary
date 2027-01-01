@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一切皆文件：三种完全不同的东西，用同一种方式读写</div>
+<div class="grid g3">
+ <div class="card c-tool"><h3>普通文件和目录</h3><p class="mono">/etc/passwd<br>/home/zhang/ch03</p><div class="down">↓</div><p>数据真的存在硬盘上</p></div>
+ <div class="card c-hw"><h3>设备文件</h3><p class="mono">/dev/null<br>/dev/sda</p><div class="down">↓</div><p>代表一个硬件或一个功能，读写时由驱动程序处理</p></div>
+ <div class="card c-kern"><h3>内核信息文件</h3><p class="mono">/proc/meminfo<br>/proc/uptime</p><div class="down">↓</div><p>硬盘上没有，读的那一刻由内核现场生成</p></div>
+</div>
+<div class="down">↓ 都可以用同一套命令操作</div>
+<div class="result" style="font-size:18px">cat 读、echo &gt; 写、ls -l 看属性、权限规则也一样</div>
+<div class="note">好处：学会一套命令，就能查看配置、查看硬件信息、查看内核状态，不需要为每样东西学一个专门的工具。</div>
+</div></body></html>
