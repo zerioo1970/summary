@@ -54,7 +54,7 @@
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
 | 九 磁盘管理 | 48–61 | ✅ |
-| 十 网络 | 62–76 | 第 62–72 章 ✅ · **第 73 章**待写 |
+| 十 网络 | 62–76 | 第 62–73 章 ✅ · **第 74 章**待写 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
 
@@ -163,7 +163,7 @@
 70. [永久保存网络配置：netplan YAML、generate 和 try](docs/第70章-netplan永久网络配置.md)：networkd/NetworkManager 分工，静态地址/路由/DNS，YAML 合并与权限，临时 root 实测 generate，远程 try 回滚与 WSL 边界
 71. [SSH 和 scp：安全连接远程服务器](docs/第71章-SSH和scp.md)：首次指纹核对、密码与 Ed25519 密钥、authorized_keys 权限、~/.ssh/config 和 scp 双向传文件
 72. [ufw 防火墙：默认策略、端口规则和安全删除](docs/第72章-ufw防火墙.md)：隔离 dry-run、默认入站拒绝、按端口/协议/来源放行拒绝、状态与编号删除
-73. 抓包看网络：`tcpdump` 入门，看到请求到底发没发出去、有没有回应
+73. [tcpdump 抓包入门：请求发出了吗，回应回来了吗](docs/第73章-tcpdump抓包入门.md)：接口与最小过滤、ICMP 请求回应、TCP SYN/SYN-ACK/RST、pcap 保存和离线读取
 74. 网络故障的排查方法：从下往上分层查（网卡 → IP → 网关 → DNS → 端口 → 防火墙 → 服务），每一层用哪个命令、看到什么说明正常
 75. 日常网络问题（一）上网类：上不了网、DNS 解析失败、`apt update` 连不上源、下载很慢或超时、公司网络要设代理（`http_proxy`、apt 代理）、连上 VPN 后 WSL 断网
 76. 日常网络问题（二）服务类：端口被占用（address already in use）、服务只监听 `127.0.0.1` 别人访问不到、Windows 浏览器打不开 WSL 里的网站、防火墙挡住端口、SSH 连不上或一会儿就断（`ServerAliveInterval`）、`Connection refused` 和 `Connection timed out` 的区别
