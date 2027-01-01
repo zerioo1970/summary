@@ -1,0 +1,41 @@
+version/default = 8.4.13	REPEATABLE-READ
+
+=== READ UNCOMMITTED：脏读 ===
+[连接 A]
+A未提交	90
+0
+A回滚后	100
+[连接 B]
+B读到	90
+
+=== READ COMMITTED：不可重复读 ===
+[连接 A]
+A第一次	100
+0
+A第二次	120
+[连接 B]
+B已提交	120
+
+=== REPEATABLE READ：快照保持不变 ===
+[连接 A]
+A第一次	120
+0
+A第二次	120
+A提交后	130
+[连接 B]
+B已提交	130
+
+=== REPEATABLE READ：快照读不出现幻行 ===
+[连接 A]
+A第一次	1
+0
+A第二次	1
+A提交后	2
+[连接 B]
+B已插入	2
+
+四级名称可设置 =
+READ UNCOMMITTED => READ-UNCOMMITTED
+READ COMMITTED => READ-COMMITTED
+REPEATABLE READ => REPEATABLE-READ
+SERIALIZABLE => SERIALIZABLE
