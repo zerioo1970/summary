@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">三种通配符（目录里有 a1.txt a2.txt a10.txt b1.txt B2.txt data.csv 等）</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:12%">写法</th><th style="width:26%">匹配</th><th style="width:26%">例子</th><th>结果（实测）</th></tr>
+ <tr><td class="mono"><b>*</b></td><td>任意多个字符（包括 0 个）</td><td class="mono">*.txt<br>a*</td><td class="mono">B2.txt a1.txt a10.txt a2.txt b1.txt<br>a1.txt a10.txt a2.txt</td></tr>
+ <tr><td class="mono"><b>?</b></td><td>正好一个字符</td><td class="mono">a?.txt<br>a??.txt</td><td class="mono">a1.txt a2.txt<br>a10.txt</td></tr>
+ <tr><td class="mono"><b>[ ]</b></td><td>方括号里的任意一个字符</td><td class="mono">[ab]1.txt<br>report-2027-0[12].log</td><td class="mono">a1.txt b1.txt<br>report-2027-01.log report-2027-02.log</td></tr>
+ <tr><td class="mono">[a-z]</td><td>一个范围里的任意一个</td><td class="mono">[A-Z]*</td><td class="mono">B2.txt（以大写字母开头的）</td></tr>
+ <tr><td class="mono">[!a]</td><td>除了 a 以外的任意一个</td><td class="mono">[!a]*</td><td class="mono">B2.txt b1.txt data.csv report-…</td></tr>
+</table>
+<div class="note">通配符只匹配<b>已经存在</b>的文件名，不匹配以点开头的隐藏文件（除非模式本身以点开头，如 .*.txt）。</div>
+</div></body></html>

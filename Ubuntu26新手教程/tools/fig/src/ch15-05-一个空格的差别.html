@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一个空格的差别：先用 echo 看看通配符会展开成什么</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:30%">想运行的命令</th><th>在前面加 echo 看到的（实测）</th><th style="width:24%">结果</th></tr>
+ <tr><td class="mono">rm *.txt</td><td class="mono">rm B2.txt a1.txt a10.txt a2.txt b1.txt</td><td>删掉 5 个 .txt 文件，符合预期</td></tr>
+ <tr><td class="mono">rm * .txt<br><span style="color:#c0392b">（多打了一个空格）</span></td><td class="mono">rm B2.txt a1.txt a10.txt a2.txt b1.txt data.csv report-2027-01.log report-2027-02.log .txt</td><td style="color:#c0392b"><b>* 单独成了一个参数，当前目录的文件全部被删</b></td></tr>
+ <tr><td class="mono">cp *.log</td><td class="mono">cp report-2027-01.log report-2027-02.log</td><td style="color:#c0392b"><b>没写目标：01 悄悄覆盖了 02</b></td></tr>
+</table>
+<div class="note">通配符是 bash 在运行命令之前替换的，命令本身看不到 *。删除、复制、移动之前，把命令前面加上 echo 运行一遍，看清楚再去掉 echo 真正运行。</div>
+</div></body></html>
