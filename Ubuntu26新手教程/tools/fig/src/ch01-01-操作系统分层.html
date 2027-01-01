@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一台 Linux 电脑从上到下分成五层</div>
+<div class="layer c-user"><div class="name">你</div><div class="desc">输入命令、打开网站、上传文件</div></div>
+<div class="layer c-app"><div class="name">应用程序</div><div class="desc">Nginx 网站服务器、MySQL 数据库、你写的 Python 程序</div></div>
+<div class="layer c-tool"><div class="name">系统工具和 Shell</div><div class="desc">bash（接收你输入的命令）、ls、cp、apt（装软件）、systemd（管服务）</div></div>
+<div class="line"><span>程序不能越过这条线直接操作硬件，要请内核代办</span></div>
+<div class="layer c-kern"><div class="name">内核 Linux kernel</div><div class="desc">管进程、管内存、管文件、管设备驱动、管网络</div></div>
+<div class="layer c-hw"><div class="name">硬件</div><div class="desc">CPU、内存条、硬盘、网卡</div></div>
+<div class="note">严格地说，「Linux」只指红色这一层（内核）。日常说「一台 Linux 服务器」时，指的是整套系统，也就是发行版。</div>
+</div></body></html>

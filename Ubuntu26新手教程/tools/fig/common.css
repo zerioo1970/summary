@@ -1,0 +1,43 @@
+/* 全书示意图共用样式。每张图的最外层是 <div class="fig">，shot.mjs 只截这个元素 */
+body { margin: 0; background: #fff; font-family: "Noto Sans SC", sans-serif; color: #222; }
+.fig { display: inline-block; box-sizing: border-box; width: 880px; padding: 22px 26px; background: #fff; }
+.title { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.sub { font-size: 15px; color: #555; margin: -8px 0 14px; }
+.note { font-size: 14px; color: #555; margin-top: 12px; line-height: 1.6; }
+
+/* 分层条 */
+.layer { border: 2px solid #999; border-radius: 8px; padding: 10px 16px; margin: 0 0 8px; display: flex; align-items: center; gap: 16px; }
+.layer .name { width: 170px; flex: none; font-size: 18px; font-weight: 700; }
+.layer .desc { font-size: 15px; line-height: 1.6; }
+.line { border-top: 3px dashed #c0392b; margin: 12px 0 10px; position: relative; }
+.line span { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 10px; color: #c0392b; font-size: 14px; font-weight: 700; }
+
+/* 颜色 */
+.c-user { background: #fdf2e9; border-color: #e67e22; }
+.c-app  { background: #eaf2fb; border-color: #3498db; }
+.c-tool { background: #e9f7ef; border-color: #27ae60; }
+.c-kern { background: #fdecea; border-color: #c0392b; }
+.c-hw   { background: #f2f3f4; border-color: #7f8c8d; }
+.c-ubu  { background: #fbeee6; border-color: #e95420; }
+.c-rh   { background: #fdecea; border-color: #c0392b; }
+.c-oth  { background: #f4f6f7; border-color: #95a5a6; }
+
+/* 网格卡片 */
+.grid { display: grid; gap: 12px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { border: 2px solid #999; border-radius: 8px; padding: 10px 14px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; font-size: 14px; line-height: 1.6; }
+.card .mono, .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; }
+.down { text-align: center; font-size: 22px; color: #888; margin: 4px 0; }
+.result { border: 3px solid #e95420; border-radius: 10px; padding: 12px; text-align: center; font-size: 20px; font-weight: 700; background: #fbeee6; }
+.hl { outline: 3px solid #c0392b; outline-offset: 2px; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #e95420; color: #fff; margin-left: 6px; vertical-align: 2px; }
+
+/* 表格 */
+table.t { border-collapse: collapse; width: 100%; font-size: 15px; }
+table.t th, table.t td { border: 1px solid #bbb; padding: 8px 10px; text-align: left; vertical-align: top; line-height: 1.5; }
+table.t th { background: #f2f3f4; }
+.yes { color: #1e8449; font-weight: 700; }
+.no { color: #c0392b; font-weight: 700; }

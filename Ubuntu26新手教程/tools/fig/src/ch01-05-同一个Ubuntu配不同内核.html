@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">同样是 Ubuntu 26.04，内核可能来自不同的地方</div>
+<div class="grid g3">
+ <div class="card c-ubu"><h3>真实服务器 / 虚拟机</h3><p>上层：Ubuntu 的工具和软件</p><div class="down">↓</div><p><b>内核：Ubuntu 自己的</b><br><span class="mono">7.0.0-56-generic</span></p></div>
+ <div class="card c-app"><h3>WSL（本书练习环境）</h3><p>上层：Ubuntu 的工具和软件</p><div class="down">↓</div><p><b>内核：微软为 WSL 编译的</b><br><span class="mono">6.18.58.1-microsoft-standard-WSL2</span></p></div>
+ <div class="card c-oth"><h3>Docker 容器</h3><p>上层：Ubuntu 的工具和软件</p><div class="down">↓</div><p><b>内核：借用宿主机的</b><br>宿主机是什么系统，就是谁的内核</p></div>
+</div>
+<div class="note"><span class="mono">cat /etc/os-release</span> 看的是上层（发行版），<span class="mono">uname -r</span> 看的是下层（内核）。两条命令的结果来自不同的地方，所以可能「对不上」，这是正常的。<br>版本号会随更新变化，以你电脑上的实际输出为准。</div>
+</div></body></html>
