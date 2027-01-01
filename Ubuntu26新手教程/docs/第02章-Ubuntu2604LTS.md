@@ -599,9 +599,9 @@ Codename:	noble
 ## 参考资料
 
 - [Ubuntu release cycle | Ubuntu](https://ubuntu.com/about/release-cycle)（各版本支持期、Ubuntu Pro、软件源四个部分）
-- [Ubuntu 26.04 LTS release notes](https://documentation.ubuntu.com/release-notes/26.04/)（26.04 发行说明，含升级路径）
-- [Ubuntu 26.04 LTS summary](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/)（从 24.04 到 26.04 的全部变化）
-- [Changes in Ubuntu 26.04.1](https://documentation.ubuntu.com/release-notes/26.04/1/)（26.04.1 修复了什么）
+- [Ubuntu 26.04 LTS release notes - Ubuntu release notes](https://documentation.ubuntu.com/release-notes/26.04/)（26.04 发行说明，含升级路径）
+- [Ubuntu 26.04 LTS summary - Ubuntu release notes](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/)（从 24.04 到 26.04 的全部变化）
+- [Changes in Ubuntu 26.04.1 - Ubuntu release notes](https://documentation.ubuntu.com/release-notes/26.04/1/)（26.04.1 修复了什么）
 
 ## 下一章
 
