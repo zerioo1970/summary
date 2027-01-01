@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">日期和时间类型</div>
+<table class="t">
+<tr><th>类型</th><th>存什么</th><th>写法</th><th>范围</th><th>典型用途</th></tr>
+<tr><td class="mono">DATE</td><td>日期</td><td class="mono">'2026-12-01'</td><td>1000-01-01 ～ 9999-12-31</td><td>生日、发货日期、账期</td></tr>
+<tr><td class="mono">TIME</td><td>时间（或时长）</td><td class="mono">'14:30:00'</td><td>-838:59:59 ～ 838:59:59</td><td>营业开始时间</td></tr>
+<tr class="hl"><td class="mono"><b>DATETIME</b></td><td>日期 + 时间</td><td class="mono">'2026-12-01 14:30:00'</td><td>1000 ～ 9999 年</td><td><b>下单时间、创建时间、修改时间</b></td></tr>
+<tr><td class="mono">TIMESTAMP</td><td>日期 + 时间（按 UTC 存）</td><td class="mono">同上</td><td>1970 ～ <b>2038-01-19</b></td><td>需要跨时区换算的时间</td></tr>
+<tr><td class="mono">YEAR</td><td>年份</td><td class="mono">2026</td><td>1901 ～ 2155</td><td>年度</td></tr>
+</table>
+<div class="note">写法统一用「年-月-日 时:分:秒」，月、日、时、分、秒都写两位。2026-02-30、0000-00-00 这样不存在的日期在 8.4 里直接报 ERROR 1292。</div>
+</div></body></html>

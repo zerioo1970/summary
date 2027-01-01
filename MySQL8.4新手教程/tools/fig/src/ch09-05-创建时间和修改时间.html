@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">让创建时间、修改时间自动填写（实测）</div>
+<div class="term" style="font-size:13px">created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+updated_at DATETIME DEFAULT CURRENT_TIMESTAMP <span class="y">ON UPDATE CURRENT_TIMESTAMP</span></div>
+<table class="t" style="margin-top:10px">
+<tr><th>操作</th><th>content</th><th>created_at</th><th>updated_at</th></tr>
+<tr><td>INSERT，不给两个时间列</td><td>第一版</td><td>16:44:40</td><td>16:44:40</td></tr>
+<tr><td>2 秒后 UPDATE content</td><td>第二版</td><td>16:44:40（不变）</td><td class="yes"><b>16:44:43</b>（自动更新）</td></tr>
+</table>
+<div class="note">DEFAULT CURRENT_TIMESTAMP：插入时没给值，就填当前时间。<br>ON UPDATE CURRENT_TIMESTAMP：这一行被修改时，自动改成当前时间。程序里不用管这两列。</div>
+</div></body></html>

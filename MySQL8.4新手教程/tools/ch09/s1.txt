@@ -1,0 +1,44 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE d (d DATE, t TIME, dt DATETIME, ts TIMESTAMP);
+INSERT INTO d VALUES ('2026-12-01', '14:30:00', '2026-12-01 14:30:00', '2026-12-01 14:30:00');
+INSERT INTO d (d) VALUES ('2026-02-30');
+INSERT INTO d (d) VALUES ('0000-00-00');
+INSERT INTO d (dt) VALUES ('2026/12/1 9:5');
+INSERT INTO d (ts) VALUES ('2039-01-01 00:00:00');
+INSERT INTO d (dt) VALUES ('2039-01-01 00:00:00');
+SELECT * FROM d;
+SELECT @@time_zone, @@system_time_zone;
+SET time_zone = '+00:00';
+SELECT dt, ts FROM d WHERE d = '2026-12-01';
+SET time_zone = SYSTEM;
+SELECT dt, ts FROM d WHERE d = '2026-12-01';
+CREATE TABLE note (
+  id INT PRIMARY KEY,
+  content VARCHAR(50),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+INSERT INTO note (id, content) VALUES (1, '第一版');
+SELECT * FROM note;
+SELECT SLEEP(2);
+UPDATE note SET content = '第二版' WHERE id = 1;
+SELECT * FROM note;
+SELECT NOW(), NOW(3), CURDATE(), CURTIME();
+CREATE TABLE b (is_active BOOL);
+SHOW CREATE TABLE b\G
+INSERT INTO b VALUES (TRUE), (FALSE), (5);
+SELECT is_active, is_active = TRUE, IF(is_active, '是', '否') FROM b;
+CREATE TABLE e (status ENUM('新建', '已付款', '已发货'));
+INSERT INTO e VALUES ('已付款'), ('新建');
+INSERT INTO e VALUES ('已取消');
+SELECT status, status + 0 FROM e ORDER BY status;
+CREATE TABLE j (id INT, attrs JSON);
+INSERT INTO j VALUES (1, '{"频率": "3.5MHz", "长度": 1.2, "接口": ["USB", "网口"]}');
+INSERT INTO j VALUES (2, '{频率: 3.5MHz}');
+SELECT attrs->'$.频率', attrs->>'$.频率', attrs->>'$.长度', attrs->>'$.接口[0]' FROM j;
+SELECT id FROM j WHERE attrs->>'$.频率' = '3.5MHz';
+DROP DATABASE demo;
+exit

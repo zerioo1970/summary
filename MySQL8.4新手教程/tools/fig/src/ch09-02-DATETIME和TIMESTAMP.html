@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">DATETIME 原样存；TIMESTAMP 存的是 UTC，显示时按当前时区换算（实测）</div>
+<div class="row2">
+<div class="box c-db"><h3>DATETIME</h3>
+<div>存进去：2026-12-01 14:30:00</div>
+<div>磁盘上：2026-12-01 14:30:00（原样）</div>
+<div style="margin-top:6px">time_zone = 北京时间：<b>14:30:00</b></div>
+<div>time_zone = +00:00：<b>14:30:00</b>（不变）</div></div>
+<div class="box c-app"><h3>TIMESTAMP</h3>
+<div>存进去：2026-12-01 14:30:00（北京时间）</div>
+<div>磁盘上：换成 UTC 06:30:00 存</div>
+<div style="margin-top:6px">time_zone = 北京时间：<b>14:30:00</b></div>
+<div>time_zone = +00:00：<b class="no">06:30:00</b>（变了）</div></div>
+</div>
+<div class="note">time_zone 是每个连接可以自己设置的时区，默认 SYSTEM（跟服务器所在的操作系统）。服务器都在中国、只用北京时间的系统，用 DATETIME 最省心：存进去什么就是什么。</div>
+</div></body></html>

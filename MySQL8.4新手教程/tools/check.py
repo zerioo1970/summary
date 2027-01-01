@@ -12,6 +12,7 @@ for h, p in zip(need, pos):
     if p < 0: errs.append('缺少小节 ' + h)
 if all(p >= 0 for p in pos) and pos != sorted(pos): errs.append('小节顺序不对')
 imgs = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', t)
+for bad in re.findall(r'!\[[^\]\n]*\[', t): errs.append('图片说明文字里不能有方括号：' + bad[:40])
 for img in imgs:
     if not (f.parent / img).exists(): errs.append('图片不存在 ' + img)
 # 图号连续、每张图下面有图注

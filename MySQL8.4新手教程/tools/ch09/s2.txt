@@ -1,0 +1,16 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE d (dt DATETIME);
+INSERT INTO d (dt) VALUES ('2026/12/1 9:5');
+SHOW WARNINGS;
+INSERT INTO d (dt) VALUES ('2026-12-01 09:05:00');
+CREATE TABLE j (id INT, attrs JSON);
+INSERT INTO j VALUES (1, '{"freq": "3.5MHz", "length": 1.2, "ports": ["USB", "LAN"]}');
+INSERT INTO j VALUES (2, '{freq: 3.5MHz}');
+SELECT attrs->'$.freq', attrs->>'$.freq', attrs->>'$.length', attrs->>'$.ports[0]' FROM j;
+SELECT id FROM j WHERE attrs->>'$.freq' = '3.5MHz';
+SELECT attrs->>'$.接口[0]' FROM j;
+DROP DATABASE demo;
+exit

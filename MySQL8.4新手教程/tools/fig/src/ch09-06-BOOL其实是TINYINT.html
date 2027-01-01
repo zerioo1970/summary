@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">BOOL 其实是 TINYINT(1)：TRUE 就是 1，FALSE 就是 0（实测）</div>
+<div class="mono" style="text-align:center;font-size:15px;margin:6px 0 12px">CREATE TABLE b (is_active BOOL);　→　SHOW CREATE TABLE 显示 `is_active` tinyint(1)</div>
+<table class="t">
+<tr><th>插入</th><th>存成</th><th>is_active = TRUE</th><th>IF(is_active, '是', '否')</th></tr>
+<tr><td class="mono">TRUE</td><td>1</td><td>1</td><td>是</td></tr>
+<tr><td class="mono">FALSE</td><td>0</td><td>0</td><td>否</td></tr>
+<tr class="hl"><td class="mono">5</td><td><b>5</b>（不报错）</td><td class="no"><b>0</b></td><td>是</td></tr>
+</table>
+<div class="note">BOOL 列能存 -128～127 的任何数。写条件时用 <span class="mono">WHERE is_active = 1</span> 或 <span class="mono">WHERE is_active</span>，不要依赖「= TRUE」：值是 5 时 = TRUE 不成立。<br>列名用 is_、has_ 开头（is_active、has_invoice），一看就知道是「是否」。</div>
+</div></body></html>

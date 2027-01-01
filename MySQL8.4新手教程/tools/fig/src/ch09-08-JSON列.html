@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">JSON 列：存结构不固定的附加属性</div>
+<div class="term" style="font-size:13px">{"freq": "3.5MHz", "length": 1.2, "ports": ["USB", "LAN"]}</div>
+<table class="t" style="margin-top:10px">
+<tr><th>写法（实测）</th><th>结果</th><th>说明</th></tr>
+<tr><td class="mono">attrs-&gt;'$.freq'</td><td class="mono">"3.5MHz"</td><td>取出来还是 JSON，带双引号</td></tr>
+<tr><td class="mono">attrs-&gt;&gt;'$.freq'</td><td class="mono">3.5MHz</td><td><b>常用</b>：取出普通文字，去掉引号</td></tr>
+<tr><td class="mono">attrs-&gt;&gt;'$.ports[0]'</td><td class="mono">USB</td><td>数组的第 1 个（从 0 开始数）</td></tr>
+<tr><td>插入 {freq: 3.5MHz}</td><td class="no">ERROR 3140 Invalid JSON text</td><td>键名和字符串必须用双引号</td></tr>
+</table>
+<div class="note">适合：不同种类的产品各有不同的参数（探头有频率，主机有屏幕尺寸），不值得每种参数建一列。<br><b>不适合</b>：经常按它查询、统计、关联的数据，应该建成普通的列。</div>
+</div></body></html>
