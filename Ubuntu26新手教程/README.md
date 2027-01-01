@@ -54,7 +54,7 @@
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
 | 九 磁盘管理 | 48–61 | ✅ |
-| 十 网络 | 62–76 | 第 62–65 章 ✅ · **第 66 章**待写 |
+| 十 网络 | 62–76 | 第 62–66 章 ✅ · **第 67 章**待写 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
 
@@ -156,7 +156,7 @@
 63. [查看网络配置：ip、路由和 DNS](docs/第63章-查看网络配置.md)：`ip address/link/route` 读接口、地址、链路与下一跳，`resolv.conf` 读解析入口，四个视图互相核对，辨认 WSL NAT 与 mirrored 模式
 64. [测试连通性：ping、tracepath 和 mtr](docs/第64章-测试连通性.md)：ICMP Echo 与 RTT、TTL 逐跳发现、路径 MTU、mtr 丢包和延迟统计、怎样识别中间设备限速回应
 65. [DNS 解析：hosts、getent、dig 和 resolvectl](docs/第65章-DNS解析.md)：NSS 解析顺序、`/etc/hosts` 与 `resolv.conf`、系统解析和 DNS 查询的区别、常见记录与状态、systemd-resolved 每链路 DNS
-66. 端口和连接：TCP 和 UDP，`ss -tlnp` 看谁在监听，`nc` 测端口通不通，`curl -v` 看请求的每一步
+66. [端口和连接：TCP、UDP、ss、nc 和 curl](docs/第66章-端口和连接.md)：TCP/UDP 与端口、五元组和状态、监听地址范围、`ss` 查监听、`nc` 测端口、`curl -v` 分阶段定位
 67. 路由的原理：路由表每一列的含义、默认路由、最长前缀匹配，用 `ip route get` 查一个地址走哪条路
 68. 配置路由（一）：用网络命名空间（`ip netns` + `veth`）搭一个不影响本机的练习网络，添加、修改、删除静态路由
 69. 配置路由（二）：让 Linux 在两个网段之间转发（`ip_forward`、`sysctl`），NAT 伪装入门
