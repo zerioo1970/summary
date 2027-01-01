@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">dpkg 和 apt：一个管「装」，一个管「找」</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:16%"></th><th style="width:42%">dpkg（底层）</th><th>apt（上层，平时用它）</th></tr>
+ <tr><td>处理什么</td><td>本机上的一个 .deb 文件</td><td>软件源里的软件包名</td></tr>
+ <tr><td>依赖</td><td><b>不管</b>：缺了就报错停下（实测 nginx 缺 nginx-common）</td><td><b>自动</b>算出并下载所有依赖</td></tr>
+ <tr><td>联网</td><td>不联网</td><td>从软件源下载</td></tr>
+ <tr><td>常用命令</td><td class="mono">dpkg -l　dpkg -L 包<br>dpkg -S 文件　dpkg -s 包<br>dpkg -i 文件.deb</td><td class="mono">apt update　apt install<br>apt remove　apt upgrade<br>apt search　apt show（第 35 章）</td></tr>
+</table>
+<div class="note">apt 下载好 .deb 之后，实际安装还是交给 dpkg 做的。查询「装了什么、文件属于哪个包」用 dpkg，「装软件」用 apt。</div>
+</div></body></html>

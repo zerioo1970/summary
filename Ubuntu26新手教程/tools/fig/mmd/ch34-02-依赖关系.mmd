@@ -1,0 +1,8 @@
+graph LR
+    A["nginx<br/>网站服务器"] --> B["nginx-common<br/>配置文件和公共部分"]
+    A --> C["libssl3t64<br/>加密（HTTPS）"]
+    A --> D["libpcre2-8-0<br/>正则表达式"]
+    A --> E["zlib1g<br/>压缩"]
+    A --> F["libcrypt1"]
+    A --> G["libc6<br/>C 语言基础库"]
+    H["tree、bash、wget……<br/>实测 367 个已装的软件包依赖它"] --> G

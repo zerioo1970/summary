@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">软件源写在 /etc/apt/sources.list.d/ubuntu.sources（26.04 默认内容，实测）</div>
+<div class="card c-user"><p class="mono" style="font-size:13px">Types: deb<br>URIs: http://archive.ubuntu.com/ubuntu/<br>Suites: resolute resolute-updates resolute-backports<br>Components: main universe restricted multiverse<br>Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg</p></div>
+<div class="grid g2" style="margin-top:10px">
+<table class="t" style="font-size:13px">
+ <tr><th style="width:36%">Suites</th><th>是什么</th></tr>
+ <tr><td class="mono">resolute</td><td>26.04 发布时的软件（resolute 是 26.04 的代号）</td></tr>
+ <tr><td class="mono">-updates</td><td>发布后的一般更新</td></tr>
+ <tr><td class="mono">-security</td><td>安全更新（写在第二段，地址是 security.ubuntu.com）</td></tr>
+ <tr><td class="mono">-backports</td><td>从新版本移植过来的新功能</td></tr>
+</table>
+<table class="t" style="font-size:13px">
+ <tr><th style="width:30%">Components</th><th>是什么</th></tr>
+ <tr><td class="mono">main</td><td>Ubuntu 官方维护的自由软件</td></tr>
+ <tr><td class="mono">universe</td><td>社区维护的自由软件（tree、nginx 都在这里）</td></tr>
+ <tr><td class="mono">restricted</td><td>官方支持的非自由驱动</td></tr>
+ <tr><td class="mono">multiverse</td><td>有版权限制的软件</td></tr>
+</table>
+</div>
+<div class="note">Signed-By：用哪把公钥检查索引的签名，防止有人冒充软件源给你假软件。第 36 章讲怎样把 URIs 换成国内镜像。</div>
+</div></body></html>
