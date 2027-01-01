@@ -68,8 +68,8 @@
 | 五 存储过程 | 24–26 | ✅ |
 | 六 数据类型、中文和日期 | 27–29 | ✅ |
 | 七 WebForm 实战和发布 | 30–35 | ✅ |
-| 八 对照和进阶 | 36–37 | 📝 |
-| 附录 | A–E | 📝 |
+| 八 对照和进阶 | 36–37 | ✅ |
+| 附录 | A–E | ✅ |
 
 ## 目录
 
@@ -133,13 +133,13 @@
 
 ### 第八部分 对照和进阶
 
-36. **链接服务器和 C# 直连怎么选**：`EXECUTE (...) AT 链接服务器` 和 `MySqlConnection` 各适合什么场景，一个页面同时用 SQL Server 和 MySQL 的数据
-37. **连接数问题**：`Too many connections`、连接泄漏的原因和查法
+36. **[链接服务器和 C# 直连怎么选](docs/%E7%AC%AC36%E7%AB%A0-%E9%93%BE%E6%8E%A5%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%92%8CCSharp%E7%9B%B4%E8%BF%9E%E6%80%8E%E4%B9%88%E9%80%89.md)**：`EXECUTE (...) AT 链接服务器` 和 `MySqlConnection` 各适合什么场景，一个页面同时用 SQL Server 和 MySQL 的数据
+37. **[连接数问题](docs/%E7%AC%AC37%E7%AB%A0-%E8%BF%9E%E6%8E%A5%E6%95%B0%E9%97%AE%E9%A2%98.md)**：`Too many connections`、连接泄漏的原因和查法
 
 ### 附录
 
-- A. 连接字符串参数速查（两个驱动分别列出）
-- B. 常见错误信息速查（原文 → 原因 → 处理 → 对应章节）
-- C. MySQL 与 C# 类型对照表
-- D. SqlClient、MySql.Data、MySqlConnector 写法对照
-- E. 常用代码模板：查列表、查单值、分页、新增取 ID、事务、调存储过程，每段都能直接复制修改
+- A. [连接字符串参数速查](docs/%E9%99%84%E5%BD%95A-%E8%BF%9E%E6%8E%A5%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5.md)（两个驱动分别列出）
+- B. [常见错误信息速查](docs/%E9%99%84%E5%BD%95B-%E5%B8%B8%E8%A7%81%E9%94%99%E8%AF%AF%E4%BF%A1%E6%81%AF%E9%80%9F%E6%9F%A5.md)（原文 → 原因 → 处理 → 对应章节）
+- C. [MySQL 与 C# 类型对照表](docs/%E9%99%84%E5%BD%95C-MySQL%E4%B8%8ECSharp%E7%B1%BB%E5%9E%8B%E5%AF%B9%E7%85%A7%E8%A1%A8.md)
+- D. [SqlClient、MySql.Data、MySqlConnector 写法对照](docs/%E9%99%84%E5%BD%95D-SqlClient%E4%B8%8E%E4%B8%A4%E4%B8%AAMySQL%E9%A9%B1%E5%8A%A8%E5%86%99%E6%B3%95%E5%AF%B9%E7%85%A7.md)
+- E. [常用代码模板：查列表、查单值、分页、新增取 ID、事务、调存储过程，每段都能直接复制修改](docs/%E9%99%84%E5%BD%95E-%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%A8%A1%E6%9D%BF.md)
