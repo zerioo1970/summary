@@ -1,0 +1,13 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT status, COUNT(*) AS order_count, SUM(amount) AS total_amount FROM orders GROUP BY status ORDER BY status;
+SELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_amount FROM orders WHERE status <> 4 GROUP BY customer_id ORDER BY total_amount DESC, customer_id LIMIT 5;
+SELECT DATE_FORMAT(order_time, '%Y-%m') AS order_month, COUNT(*) AS order_count, SUM(amount) AS total_amount FROM orders GROUP BY DATE_FORMAT(order_time, '%Y-%m') ORDER BY order_month;
+SELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_amount FROM orders WHERE status <> 4 GROUP BY customer_id HAVING SUM(amount) >= 100000 ORDER BY total_amount DESC, customer_id;
+SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status HAVING order_count >= 3 ORDER BY status;
+SELECT customer_id, order_no, SUM(amount) FROM orders GROUP BY customer_id;
+SELECT status, COUNT(*) AS order_count, SUM(amount) AS total_amount, GROUPING(status) AS is_total FROM orders GROUP BY status WITH ROLLUP;
+SELECT YEAR(order_time) AS order_year, MONTH(order_time) AS order_month, COUNT(*) AS order_count, SUM(amount) AS total_amount, GROUPING(YEAR(order_time)) AS year_total, GROUPING(MONTH(order_time)) AS month_total FROM orders GROUP BY YEAR(order_time), MONTH(order_time) WITH ROLLUP;
+SELECT customer_id, COUNT(*) AS order_count, SUM(amount) AS total_amount FROM orders WHERE status = 3 GROUP BY customer_id HAVING SUM(amount) >= 100000 ORDER BY total_amount DESC, customer_id;
+SELECT status, COUNT(*) AS order_count, SUM(amount) AS total_amount FROM orders GROUP BY status HAVING COUNT(*) >= 3 ORDER BY status;
+exit
