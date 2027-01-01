@@ -64,7 +64,7 @@
 | 一 原理和准备 | 1–5 | ✅ |
 | 二 驱动的安装和使用 | 6–10 | ✅ |
 | 三 建立连接 | 11–14 | ✅ |
-| 四 执行 SQL | 15–23 | ✍ 5/9 |
+| 四 执行 SQL | 15–23 | ✍ 6/9 |
 | 五 存储过程 | 24–26 | 📝 |
 | 六 数据类型、中文和日期 | 27–29 | 📝 |
 | 七 WebForm 实战和发布 | 30–35 | 📝 |
@@ -105,7 +105,7 @@
 17. **[整表读出来：MySqlDataAdapter 和 DataTable](docs/%E7%AC%AC17%E7%AB%A0-%E6%95%B4%E8%A1%A8%E8%AF%BB%E5%87%BA%E6%9D%A5%EF%BC%9AMySqlDataAdapter%E5%92%8CDataTable.md)**：`Fill`，遍历 DataTable
 18. **[参数化查询](docs/%E7%AC%AC18%E7%AB%A0-%E5%8F%82%E6%95%B0%E5%8C%96%E6%9F%A5%E8%AF%A2.md)**：`@参数` 的写法，`Parameters.Add` 和 `AddWithValue`，演示 SQL 注入
 19. **[多条件查询](docs/%E7%AC%AC19%E7%AB%A0-%E5%A4%9A%E6%9D%A1%E4%BB%B6%E6%9F%A5%E8%AF%A2.md)**：条件有的填了、有的没填，怎样参数化地拼 WHERE；日期范围、模糊查询
-20. **分页查询**：`LIMIT` / `OFFSET`，同时查总条数，和 SQL Server `OFFSET ... FETCH` 的对照
+20. **[分页查询](docs/%E7%AC%AC20%E7%AB%A0-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2.md)**：`LIMIT` / `OFFSET`，同时查总条数，和 SQL Server `OFFSET ... FETCH` 的对照
 21. **增删改：ExecuteNonQuery**：影响行数，`LastInsertedId` 取自增 ID，批量插入
 22. **事务**：`MySqlTransaction`，出错回滚，哪些表引擎不支持事务
 23. **程序查不出数据怎么办：看实际执行的 SQL**：断点看参数值，MySQL 的 general_log，慢查询日志，`EXPLAIN` 入门
