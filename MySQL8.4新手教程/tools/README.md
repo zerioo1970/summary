@@ -14,6 +14,7 @@
 | `bash tools/db.sh tools/ch01/s2.txt` | 启动 MySQL（第一次运行时初始化数据目录 `.tools/data84`，root 密码设为 `Root#2026`，和读者电脑一致），在伪终端里逐行运行会话文件，打印和真实终端一样的输出，然后关闭 MySQL |
 | `tools/sess.py` | 会话文件格式：`$ mysql -u root -p` 开始一个客户端，`pw 密码` 回答密码提示，其余行原样输入给 `mysql>`，`#` 开头是注释 |
 | `python3 tools/check.py 01` | 检查第 1 章的骨架顺序、图片、图号和图注、常见问题五要素、参考答案前空行、禁用词 |
+| `python3 tools/renum.py 03` | 按图在正文里出现的顺序重排第 3 章的图片文件序号（PNG、HTML、Mermaid 源文件一起改名）；check.py 要求文件序号等于图号 |
 | `cd tools/fig && HOME=/projects/sandbox/.tools/home node shot.mjs ch01` | 把 `fig/src/ch01-*.html`（示意图源文件）截图到 `docs/images/` |
 | `cd tools/fig && HOME=/projects/sandbox/.tools/home node mmshot.mjs ch01` | 把 `fig/mmd/ch01-*.mmd`（Mermaid 流程图源文件）渲染成 PNG，宽度超过 700 像素报警 |
 

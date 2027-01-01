@@ -190,7 +190,7 @@ DBeaver 工具栏上有一个显示 **Auto** 的按钮，表示「自动提交�
 
 **配置文件是一个文本文件，mysqld 每次启动时从里面读取设置：端口、数据目录、最大连接数、日志写到哪里等。** Windows 上是 `C:\ProgramData\MySQL\MySQL Server 8.4\my.ini`（第 2 章由 MySQL Configurator 生成）。
 
-![my.ini 里有 [client]、[mysql]、[mysqld] 几个组，服务器的设置写在 [mysqld] 下面](images/ch05-09-my.ini的结构.png)
+![my.ini 里有 client、mysql、mysqld 几个组，服务器的设置写在 mysqld 组下面](images/ch05-07-my.ini的结构.png)
 
 *图 5-7　my.ini 的结构（示例）*
 
@@ -268,7 +268,7 @@ mysql> SHOW VARIABLES LIKE 'slow_query%';
 
 ### 方法一：改 my.ini
 
-![复制备份，打开 my.ini，在 [mysqld] 里改一行，保存为 UTF-8，重启服务，确认新值](images/ch05-10-改配置的步骤.png)
+![复制备份，打开 my.ini，在 mysqld 组里改一行，保存为 UTF-8，重启服务，确认新值](images/ch05-09-改配置的步骤.png)
 
 *图 5-9　修改 my.ini 的步骤*
 
@@ -377,7 +377,7 @@ Query OK, 0 rows affected (0.01 sec)
 
 ### DBeaver 连接时报 Public Key Retrieval is not allowed
 
-![caching_sha2_password 要求连接加密或者客户端拿到服务器公钥，两者都没有时报错](images/ch05-07-公钥检索的原理.png)
+![caching_sha2_password 要求连接加密或者客户端拿到服务器公钥，两者都没有时报错](images/ch05-10-公钥检索的原理.png)
 
 *图 5-10　Public Key Retrieval is not allowed 的原因*
 

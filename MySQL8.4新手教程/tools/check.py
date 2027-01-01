@@ -18,9 +18,9 @@ for img in imgs:
 nums = [int(m) for m in re.findall(rf'\*图 {int(nn)}-(\d+)', t)]
 if nums != list(range(1, len(nums) + 1)): errs.append(f'图号不连续 {nums}')
 if len(nums) != len(imgs): errs.append(f'图片 {len(imgs)} 张，图注 {len(nums)} 个')
-for img in imgs:
+for i, img in enumerate(imgs, 1):
     n = re.match(r'images/ch\d\d-(\d\d)-', img)
-    if n and int(n.group(1)) not in nums: errs.append('图片序号没有对应图注 ' + img)
+    if n and int(n.group(1)) != i: errs.append(f'第 {i} 张图的文件序号是 {n.group(1)}，运行 python3 tools/renum.py {nn}')
 for blk in re.split(r'\n### ', t.split('## ⚠ 常见问题')[1].split('## 🎯')[0])[1:]:
     for k in ['**现象**', '**原因**', '**处理步骤**', '**怎样算处理好**', '**怎样预防**']:
         if k not in blk: errs.append('常见问题「' + blk.splitlines()[0] + '」缺 ' + k)

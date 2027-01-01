@@ -169,7 +169,7 @@ Ubuntu 26.04 的软件源里，MySQL 一直停在 8.4 系列，Ubuntu 会把官�
 
 ### 第 1 步：查看服务状态
 
-![systemctl status mysql 的输出：enabled 表示开机自启，active (running) 表示正在运行](images/ch03-06-systemctl-status.png)
+![systemctl status mysql 的输出：enabled 表示开机自启，active (running) 表示正在运行](images/ch03-03-systemctl-status.png)
 
 *图 3-3　systemctl status mysql 的输出（示意图）*
 
@@ -241,7 +241,7 @@ mysql> SELECT @@datadir, @@log_error, @@socket;
 
 **auth_socket 认证不检查密码，而是问操作系统「通过套接字连过来的这个进程，是哪个操作系统用户」，这个用户名和要登录的 MySQL 用户名相同才允许登录。**
 
-![sudo mysql 以操作系统 root 运行，和 MySQL root 同名，允许；不加 sudo 时是 ubuntu，拒绝](images/ch03-03-auth_socket原理.png)
+![sudo mysql 以操作系统 root 运行，和 MySQL root 同名，允许；不加 sudo 时是 ubuntu，拒绝](images/ch03-04-auth_socket原理.png)
 
 *图 3-4　auth_socket 怎样判断能不能登录（示意图）*
 
@@ -382,7 +382,7 @@ All done!
 
 ### 原理
 
-![my.cnf 指向 mysql.cnf，它再包含 conf.d 和 mysql.conf.d 两个目录，服务器配置主要在 mysqld.cnf](images/ch03-04-配置文件怎样拼起来.png)
+![my.cnf 指向 mysql.cnf，它再包含 conf.d 和 mysql.conf.d 两个目录，服务器配置主要在 mysqld.cnf](images/ch03-06-配置文件怎样拼起来.png)
 
 *图 3-6　Ubuntu 上的配置文件怎样拼在一起（示意图）*
 
