@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">grep 像一个筛子：一行一行检查，留下含有指定内容的行</div>
+<div style="display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;gap:6px">
+ <div class="card c-user"><h3>error.log（4 行）</h3><p class="mono">ERROR disk full<br>WARN slow request<br>error timeout<br>INFO started</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-ubu"><h3>grep -i error</h3><p>逐行检查：这一行里有没有 error（不分大小写）？</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-app"><h3>输出（实测）</h3><p class="mono">ERROR disk full<br>error timeout</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:22%">参数</th><th>作用</th><th style="width:22%">参数</th><th>作用</th></tr>
+ <tr><td class="mono">-i</td><td>不分大小写</td><td class="mono">-v</td><td>反过来：留下不含的行</td></tr>
+ <tr><td class="mono">-n</td><td>显示行号</td><td class="mono">-c</td><td>只输出有几行匹配</td></tr>
+ <tr><td class="mono">-w</td><td>整个词匹配</td><td class="mono">-o</td><td>只输出匹配到的那一段</td></tr>
+ <tr><td class="mono">-A1 -B1 -C1</td><td>同时显示后/前/前后 1 行</td><td class="mono">-q</td><td>不输出，只用退出码表示找没找到</td></tr>
+ <tr><td class="mono">-r</td><td>搜索整个目录</td><td class="mono">-l</td><td>只列出含有它的文件名</td></tr>
+</table>
+<div class="note">退出码（第 18 章）：找到 0，没找到 1，出错（如文件不存在）2。</div>
+</div></body></html>

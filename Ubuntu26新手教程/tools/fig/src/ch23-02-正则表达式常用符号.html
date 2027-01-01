@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">正则表达式：用几个符号描述「什么样的文字」</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:13%">符号</th><th style="width:27%">含义</th><th style="width:30%">例子</th><th>在 app.conf 里匹配到（实测）</th></tr>
+ <tr><td class="mono">^</td><td>行首</td><td class="mono">'^port'</td><td class="mono">port=8080</td></tr>
+ <tr><td class="mono">$</td><td>行尾</td><td class="mono">'myapp$'</td><td class="mono">log_dir=/var/log/myapp</td></tr>
+ <tr><td class="mono">^$</td><td>空行</td><td class="mono">grep -c '^$'</td><td>1</td></tr>
+ <tr><td class="mono">.</td><td>任意一个字符</td><td class="mono">'www.example.com'</td><td>也会匹配 wwwXexampleYcom</td></tr>
+ <tr><td class="mono">\.</td><td>真正的点</td><td class="mono">'www\.example\.com'</td><td>只匹配真正的网址</td></tr>
+ <tr><td class="mono">*</td><td>前一个字符重复 0 次或多次</td><td class="mono">'.*'</td><td>任意内容</td></tr>
+ <tr><td class="mono">[0-9]</td><td>方括号里的任意一个字符</td><td class="mono">'[0-9][0-9][0-9][0-9]'</td><td class="mono">port=8080</td></tr>
+ <tr><td class="mono">[^#]</td><td>除了 # 以外的任意字符</td><td class="mono">'^[^#]'</td><td>不是注释、也不是空行的行</td></tr>
+ <tr><td class="mono">|　( )</td><td>或者；分组（要加 -E）</td><td class="mono">-E '^(port|server_name)='</td><td>server_name=… 和 port=8080 两行</td></tr>
+</table>
+<div class="note">正则表达式里的 * 和通配符（第 15 章）的 * 意思不同：通配符 *.log 是「任意文件名」，正则 .* 才是「任意内容」。不想让符号有特殊含义就用 grep -F，按普通文字找。正则一律用单引号括起来。</div>
+</div></body></html>
