@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">处理僵尸进程：杀它没用，要处理它的父进程（实测）</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>kill -9 僵尸</h3><p class="mono" style="font-size:12.5px">216 24 S python3 zombie.py<br>221 216 Z [python3] &lt;defunct&gt;</p><p style="margin-top:6px">kill -9 221 之后，221 还在</p><p style="margin-top:6px">它已经死了，不会再响应任何信号</p></div>
+ <div class="card c-tool"><h3>结束父进程 216</h3><p class="mono" style="font-size:12.5px">kill 216（或 kill %1）</p><p style="margin-top:6px">父进程一结束，僵尸 221 被 PID 1 收养并马上清理掉</p><p style="margin-top:6px">ps 里两个都不见了</p></div>
+</div>
+<div class="note">几个僵尸不占内存也不占 CPU，只占一个 PID，一般不用管。成百上千个、还在不断增加，说明父进程有 bug，要重启那个程序（服务就用 systemctl restart，第 45 章），并把问题报告给程序的作者。top 的 Tasks 行里有 zombie 的数量（实测 1 zombie）。</div>
+</div></body></html>

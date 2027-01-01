@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">孤儿进程：父进程先结束了，子进程被 PID 1 收养</div>
+<div class="card c-user"><p class="mono" style="font-size:13px">bash -c 'sleep 300 &amp; echo "子进程 $! 的父进程是 $$"'<br>子进程 311 的父进程是 310<br><br>ps -o pid,ppid,stat,cmd -C sleep<br>&nbsp;&nbsp;&nbsp; PID&nbsp;&nbsp;&nbsp; PPID STAT CMD<br>&nbsp;&nbsp;&nbsp; 311&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 S&nbsp;&nbsp;&nbsp; sleep 300</p></div>
+<table class="t" style="margin-top:10px;font-size:13.5px">
+ <tr><th style="width:30%"></th><th>说明</th></tr>
+ <tr><td>发生了什么</td><td>bash -c 启动了 sleep 就结束了，sleep 的父进程 310 没了，PPID 变成了 1</td></tr>
+ <tr><td>是不是问题</td><td>不是。孤儿进程照样正常运行，将来结束时由 PID 1 替它收尸，不会变成僵尸</td></tr>
+ <tr><td>常见在哪里</td><td>nohup、disown 的进程（第 24 章），用 &amp; 启动后关掉窗口的程序</td></tr>
+</table>
+<div class="note">写作环境的 PID 1 是写作工具自己的程序；在 WSL 里孤儿会被 systemd 或 WSL 为每个窗口准备的进程收养，PPID 不一定正好是 1（⚠ 未实机验证）。</div>
+</div></body></html>
