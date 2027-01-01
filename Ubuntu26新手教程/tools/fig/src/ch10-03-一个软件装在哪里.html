@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">用 apt 装一个软件，它的文件分到各个目录（以 Nginx 为例）</div>
+<div class="result" style="font-size:18px">sudo apt install nginx（第 35 章、第 78 章）</div>
+<div class="down">↓ 安装后文件分别放到</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:26%">放什么</th><th style="width:34%">放在哪里</th><th>对应的目录组</th></tr>
+ <tr><td>程序本身</td><td class="mono">/usr/sbin/nginx</td><td>① 程序</td></tr>
+ <tr><td>配置文件</td><td class="mono">/etc/nginx/</td><td>② 配置：要改设置就来这里</td></tr>
+ <tr><td>日志</td><td class="mono">/var/log/nginx/</td><td>③ 会变化的数据：出问题先看这里</td></tr>
+ <tr><td>网站文件</td><td class="mono">/var/www/html/</td><td>③ 会变化的数据（安装时由安装脚本建立）</td></tr>
+ <tr><td>说明文档、手册</td><td class="mono">/usr/share/doc/nginx/、/usr/share/man/</td><td>① 程序</td></tr>
+ <tr><td>运行时的临时文件</td><td class="mono">/run/nginx.pid</td><td>⑤ 临时</td></tr>
+</table>
+<div class="note">Windows 上一个软件的文件大多在同一个文件夹里；Linux 按「程序、配置、数据」分开放。好处是：备份只要备 /etc 和 /var 的相关目录，升级只替换 /usr 里的文件，配置和数据不受影响。路径取自 Ubuntu 26.04 的 nginx、nginx-common 软件包的文件清单（实测）。</div>
+</div></body></html>

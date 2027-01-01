@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">根目录下的目录，按用途分成七组</div>
+<div class="grid g2">
+ <div class="card c-tool"><h3>① 程序：/usr</h3><p class="mono">/usr  /opt<br>/bin /sbin /lib → 指向 /usr 里的链接</p><p style="margin-top:4px">装好以后基本不变，只在安装、升级软件时改动</p></div>
+ <div class="card c-ubu"><h3>② 配置：/etc</h3><p class="mono">/etc</p><p style="margin-top:4px">所有软件的设置，几乎都是文本文件，改配置就是改这里</p></div>
+ <div class="card c-app"><h3>③ 会变化的数据：/var</h3><p class="mono">/var/log  /var/lib  /var/cache  /var/www</p><p style="margin-top:4px">日志、数据库、缓存、网站文件，运行中不断增长</p></div>
+ <div class="card c-user"><h3>④ 用户：/home、/root</h3><p class="mono">/home/zhang  /root</p><p style="margin-top:4px">每个人自己的文件，你的练习都放在这里</p></div>
+ <div class="card c-oth"><h3>⑤ 临时：/tmp、/run</h3><p class="mono">/tmp  /run</p><p style="margin-top:4px">用完就扔的文件，重启后不保留</p></div>
+ <div class="card c-kern"><h3>⑥ 内核提供：/proc、/sys、/dev</h3><p class="mono">/proc  /sys  /dev</p><p style="margin-top:4px">不在硬盘上，由内核现场生成（第 3 章 3.1 节）</p></div>
+</div>
+<div class="card c-hw" style="margin-top:12px"><h3>⑦ 挂载和启动：/mnt、/media、/boot、/srv、/snap</h3><p>挂其他磁盘（WSL 把 Windows 的盘挂在 /mnt）、开机用的内核文件、对外提供服务的数据、snap 软件包</p></div>
+</div></body></html>
