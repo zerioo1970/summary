@@ -53,7 +53,7 @@
 | 六 用户和权限 | 31–33 | ✅ |
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
-| 九 磁盘管理 | 48–61 | 第 48–53 章 ✅ · **第 54 章**起待写 |
+| 九 磁盘管理 | 48–61 | 第 48–54 章 ✅ · **第 55 章**起待写 |
 | 十 网络 | 62–76 | 📝 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
@@ -141,7 +141,7 @@
 51. [虚拟磁盘（一）：在 Linux 里用镜像文件当硬盘](docs/第51章-Linux镜像文件当硬盘.md)：`fallocate` 预分配、稀疏文件、`losetup --find --show --partscan`、三方验证、按逆序安全清理
 52. [虚拟磁盘（二）：Windows 创建 VHDX 并挂到 WSL](docs/第52章-Windows创建VHDX并挂到WSL.md)：DiskPart 动态 VHDX、`wsl --mount --vhd --bare`、前后设备清单识别、安全分离
 53. [分区：用 fdisk 和 parted 建立 GPT 分区](docs/第53章-用fdisk和parted建立GPT分区.md)：1 MiB 对齐、fdisk 预览后写入、parted 脚本立即写入、交叉验证、分区子设备
-54. 格式化和挂载：`mkfs.ext4`、`mkfs.xfs`、`mount`、`umount`，处理 target is busy
+54. [格式化和挂载：mkfs.ext4、mkfs.xfs、mount 和 umount](docs/第54章-格式化和挂载.md)：ext4/XFS 选择、格式化安全检查、挂载和读写验证、`target is busy` 定位、逆序清理
 55. 自动挂载：fstab 每一列的含义、用 UUID、`nofail`，先用 `mount -a` 测试
 56. 扩容：分区扩容（`growpart`）和文件系统扩容（`resize2fs`、`xfs_growfs`）
 57. LVM（一）原理和创建：PV、VG、LV 的关系
