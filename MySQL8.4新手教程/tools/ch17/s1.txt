@@ -1,0 +1,18 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT CONCAT(code, ' - ', name) AS product_label FROM product WHERE id = 1;
+SELECT CONCAT('联系人：', contact) AS concat_result, CONCAT_WS('：', '联系人', contact) AS ws_result FROM customer WHERE id = 10;
+SELECT SUBSTRING('MySQL 8.4', 1, 5) AS part, REPLACE('SO-2026-001', '-', '') AS new_no, TRIM('  MySQL  ') AS clean;
+SELECT LENGTH('医院') AS bytes, CHAR_LENGTH('医院') AS chars;
+SELECT ROUND(12.345, 2) AS rounded, TRUNCATE(12.345, 2) AS truncated, ABS(-8.50) AS absolute_value;
+SELECT ROUND(-12.5, 0) AS negative_round, TRUNCATE(-12.59, 1) AS negative_truncate;
+SELECT id, IFNULL(contact, '未填写') AS contact, COALESCE(phone, contact, '无联系方式') AS best_contact FROM customer WHERE id IN (3, 10) ORDER BY id;
+SELECT id, order_no, IF(need_invoice = 1, '需要', '不需要') AS invoice_text FROM orders WHERE id IN (1, 3) ORDER BY id;
+SELECT id, order_no, CASE status WHEN 0 THEN '新建' WHEN 1 THEN '已付款' WHEN 2 THEN '已发货' WHEN 3 THEN '已完成' WHEN 4 THEN '已取消' ELSE '未知' END AS status_text FROM orders WHERE id >= 27 ORDER BY id;
+SELECT id, name, salary, CASE WHEN salary >= 20000 THEN 'A' WHEN salary >= 12000 THEN 'B' ELSE 'C' END AS salary_level FROM employee ORDER BY id LIMIT 4;
+SELECT CONCAT('库存=', NULL) AS bad, CONCAT('库存=', IFNULL(NULL, 0)) AS fixed;
+SELECT SUBSTRING('abc', 0, 2) AS starts_at_zero;
+SELECT ROUND('abc', 2) AS bad_number;
+SELECT CONCAT(code, ' - ', name, '（库存：', stock, '）') AS product_text FROM product WHERE id BETWEEN 1 AND 3 ORDER BY id;
+SELECT id, code, stock, CASE WHEN stock = 0 THEN '缺货' WHEN stock < 10 THEN '偏低' ELSE '充足' END AS stock_level FROM product ORDER BY id;
+exit
