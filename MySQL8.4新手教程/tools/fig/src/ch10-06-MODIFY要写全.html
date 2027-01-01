@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">MODIFY 会用新写的定义整个替换旧的：没写的就丢了（实测）</div>
+<div class="row2">
+<div class="box"><h3>修改前</h3><div class="mono" style="font-size:13px">city VARCHAR(20) NOT NULL<br>　DEFAULT '上海' COMMENT '城市'</div></div>
+<div class="box c-kern"><h3>执行后</h3><div class="mono" style="font-size:13px">ALTER TABLE supplier<br>MODIFY COLUMN city VARCHAR(2) NOT NULL;</div>
+<div style="margin-top:6px">DESC 里 city 的 Default 变成了 <b>NULL</b>，注释也没了。以后只给 name 插入一行：<br><span class="no">ERROR 1364 Field 'city' doesn't have a default value</span></div></div>
+</div>
+<div class="note">正确的做法：先 SHOW CREATE TABLE 复制这一列原来的完整定义，只改要改的部分，其余原样写上：<br><span class="mono">MODIFY COLUMN city VARCHAR(30) NOT NULL DEFAULT '上海' COMMENT '城市';</span></div>
+</div></body></html>

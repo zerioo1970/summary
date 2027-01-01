@@ -123,3 +123,11 @@ table.data th { background: #e8f4f8; }
 .grid2 { border-collapse: collapse; font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; font-size: 12.5px; }
 .grid2 td, .grid2 th { border: 1px solid #ccc; padding: 2px 10px; }
 .grid2 th { background: #f3f3f3; font-weight: 400; }
+
+/* 表结构图（第 10 章起） */
+.er { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px 18px; }
+.tb { border: 2px solid #00758f; border-radius: 6px; overflow: hidden; font-size: 12.5px; background: #fff; }
+.tb .h { background: #00758f; color: #fff; font-weight: 700; padding: 4px 8px; font-size: 14px; }
+.tb .h span { font-weight: 400; font-size: 12px; opacity: .9; margin-left: 6px; }
+.tb div.c { padding: 1px 8px; font-family: "DejaVu Sans Mono", "Noto Sans SC", monospace; border-top: 1px solid #eee; }
+.tb .pk { font-weight: 700; color: #c0392b; } .tb .fk { color: #1d4a6b; font-style: italic; }

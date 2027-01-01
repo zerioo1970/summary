@@ -1,0 +1,4 @@
+graph TB
+    A["脚本文件<br/>D:\mysql-study\00-reset-shop.sql"] --> B{"在哪里运行？"}
+    B -- "已经在 mysql> 里" --> C["source D:/mysql-study/00-reset-shop.sql<br/>（路径用正斜杠，不加分号也行）"]
+    B -- "在 PowerShell 里" --> D["mysql -u root -p -e<br/>#quot;source D:/mysql-study/00-reset-shop.sql#quot;"]

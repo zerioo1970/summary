@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">DESC 表名：快速看表结构（实测）</div>
+<div class="term" style="font-size:13px">+------------+--------------+------+-----+-------------------+-------------------+
+| Field      | Type         | Null | Key | Default           | Extra             |
++------------+--------------+------+-----+-------------------+-------------------+
+| id         | int unsigned | NO   | PRI | NULL              | auto_increment    |
+| name       | varchar(50)  | NO   |     | NULL              |                   |
+| city       | varchar(20)  | NO   |     | 上海              |                   |
+| created_at | datetime     | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++------------+--------------+------+-----+-------------------+-------------------+</div>
+<table class="t" style="margin-top:10px">
+<tr><th>列</th><th>意思</th></tr>
+<tr><td>Field / Type</td><td>列名 / 类型</td></tr>
+<tr><td>Null</td><td>NO 表示 NOT NULL</td></tr>
+<tr><td>Key</td><td>PRI 是主键；以后还会见到 UNI（唯一）、MUL（普通索引）</td></tr>
+<tr><td>Default</td><td>默认值；NULL 表示没有设默认值</td></tr>
+<tr><td>Extra</td><td>auto_increment 自动编号；DEFAULT_GENERATED 表示默认值是算出来的（当前时间）</td></tr>
+</table>
+<div class="note">DESC 不显示注释。要看完整的建表语句（包括注释）用 SHOW CREATE TABLE 表名\G。</div>
+</div></body></html>

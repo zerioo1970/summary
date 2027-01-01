@@ -1,0 +1,19 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+CREATE TABLE supplier (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '供应商编号',
+  name       VARCHAR(50)  NOT NULL                COMMENT '供应商名称',
+  contact    VARCHAR(20)  NULL                    COMMENT '联系人',
+  phone      VARCHAR(20)  NULL                    COMMENT '电话',
+  is_active  BOOL         NOT NULL DEFAULT 1      COMMENT '是否合作中',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (id)
+) COMMENT = '供应商';
+INSERT INTO supplier (name) VALUES ('迈瑞配件厂');
+SELECT * FROM supplier;
+ALTER TABLE supplier ADD COLUMN city VARCHAR(20) NOT NULL DEFAULT '上海' COMMENT '城市' AFTER name;
+ALTER TABLE supplier MODIFY COLUMN name VARCHAR(100) NOT NULL COMMENT '供应商名称';
+ALTER TABLE supplier RENAME COLUMN phone TO tel;
+SHOW CREATE TABLE supplier\G
+DROP TABLE supplier;
+exit

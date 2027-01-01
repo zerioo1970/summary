@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">CREATE TABLE 的结构：表名、每一列的定义、主键、表注释</div>
+<div class="term" style="font-size:14px"><span class="y">CREATE TABLE supplier (</span>                         <span class="c">← ① 表名</span>
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '供应商编号',  <span class="c">← ② 列定义，逗号隔开</span>
+  name       VARCHAR(50)  NOT NULL                COMMENT '供应商名称',
+  city       VARCHAR(20)  NOT NULL DEFAULT '上海' COMMENT '城市',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  <span class="g">PRIMARY KEY (id)</span>                                 <span class="c">← ③ 主键</span>
+<span class="y">) COMMENT = '供应商';</span>                            <span class="c">← ④ 表注释，最后是分号</span></div>
+<div class="note">最后一列（或主键）后面<b>不能有逗号</b>；列定义里的空格对齐只是为了好看，MySQL 不在乎。表名、列名按第 6 章的规则：小写英文加下划线。</div>
+</div></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">删表、清空表、删数据的区别</div>
+<table class="t">
+<tr><th></th><th class="mono">DROP TABLE t;</th><th class="mono">TRUNCATE TABLE t;</th><th class="mono">DELETE FROM t;</th></tr>
+<tr><td>删掉什么</td><td>表结构和全部数据</td><td>全部数据，表结构保留</td><td>数据（可以加 WHERE 只删一部分）</td></tr>
+<tr><td>自动编号</td><td>—</td><td>重新从 1 开始</td><td>继续往上加</td></tr>
+<tr><td>速度（大表）</td><td>快</td><td>快（直接重建一张空表）</td><td>慢（一行一行删）</td></tr>
+<tr><td>能不能在事务里撤销</td><td class="no">不能</td><td class="no">不能</td><td class="yes">能（第 33 章）</td></tr>
+<tr><td>适合</td><td>不要这张表了</td><td>测试表、临时表清空重来</td><td>删掉符合条件的数据（第 12 章）</td></tr>
+</table>
+<div class="note">三条都没有确认提示，也没有回收站。正式数据执行前先备份（第 43 章）。</div>
+</div></body></html>

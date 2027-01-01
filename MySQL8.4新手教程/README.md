@@ -63,8 +63,8 @@
 | 部分 | 章 | 约用时 | 状态 |
 |---|---|---|---|
 | 一 认识和安装 | 1–5 | 5 小时 | ✅ |
-| **二 数据库和表** | **6–10** | 5.5 小时 | 📝 第 6–9 章 ✅ |
-| 三 增删改 | 11–13 | 3 小时 | 📝 |
+| 二 数据库和表 | 6–10 | 5.5 小时 | ✅ |
+| **三 增删改** | **11–13** | 3 小时 | 📝 下一章：第 11 章 |
 | 四 查询基础 | 14–18 | 5.5 小时 | 📝 |
 | 五 汇总和分组 | 19–20 | 2.5 小时 | 📝 |
 | 六 多表查询 | 21–25 | 6.5 小时 | 📝 |
@@ -113,7 +113,7 @@
 9. [数据类型（二）：日期时间、布尔、JSON](docs/第09章-数据类型二日期时间布尔JSON.md)
    - `DATE`、`TIME`、`DATETIME`、`TIMESTAMP` 的区别，`TIMESTAMP` 跟着时区变、2038 年上限；`DEFAULT CURRENT_TIMESTAMP` 和 `ON UPDATE`
    - `BOOL` 其实是 `TINYINT(1)`；`ENUM` 为什么慎用；`JSON` 列和 `->>` 取值（只简单介绍）
-10. 建表和改表：建好示例库 shop
+10. [建表和改表：建好示例库 shop](docs/第10章-建表和改表.md)
     - `CREATE TABLE`：主键、`AUTO_INCREMENT`、`NOT NULL`、`DEFAULT`、`COMMENT`；`SHOW CREATE TABLE`、`DESC`
     - `ALTER TABLE` 加列、改列、删列、改名；`DROP TABLE` 和 `TRUNCATE` 的区别；运行 `00-reset-shop.sql` 建好全部 7 张表
 

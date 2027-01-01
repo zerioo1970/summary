@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">示例库 shop 的 7 张表和它们之间的关系</div>
+<div class="er">
+<div class="tb"><div class="h">dept<span>部门 6 行</span></div><div class="c pk">id</div><div class="c">name</div><div class="c fk">parent_id → dept.id</div></div>
+<div class="tb"><div class="h">employee<span>员工 10 行</span></div><div class="c pk">id</div><div class="c">name</div><div class="c fk">dept_id → dept.id</div><div class="c fk">manager_id → employee.id</div><div class="c">phone / hire_date / salary</div></div>
+<div class="tb"><div class="h">customer<span>客户 12 行</span></div><div class="c pk">id</div><div class="c">name</div><div class="c">type（1 医院 2 经销商）</div><div class="c">city / contact / phone</div><div class="c">created_at</div></div>
+<div class="tb"><div class="h">category<span>分类 3 行</span></div><div class="c pk">id</div><div class="c">name（主机/探头/耗材）</div></div>
+<div class="tb"><div class="h">product<span>产品 15 行</span></div><div class="c pk">id</div><div class="c">code / name</div><div class="c fk">category_id → category.id</div><div class="c">price / stock / is_active</div><div class="c">created_at</div></div>
+<div class="tb"><div class="h">orders<span>订单 30 行</span></div><div class="c pk">id</div><div class="c">order_no</div><div class="c fk">customer_id → customer.id</div><div class="c fk">employee_id → employee.id</div><div class="c">order_time / status / amount</div><div class="c">need_invoice / remark</div><div class="c">created_at / updated_at</div></div>
+<div></div>
+<div class="tb" style="grid-column: 2 / span 2"><div class="h">order_item<span>订单明细 80 行</span></div><div class="c pk">id</div><div class="c fk">order_id → orders.id　　product_id → product.id</div><div class="c">quantity / price（下单时的单价）</div></div>
+</div>
+<div class="note"><span class="pk" style="color:#c0392b;font-weight:700">红色</span>是主键；<i style="color:#1d4a6b">斜体</i>的 xxx_id 列记着另一张表的 id，表和表就靠它们关联（第 21 章 JOIN、第 27 章外键）。一张订单有多条明细，每条明细是一种产品。</div>
+</div></body></html>

@@ -1,0 +1,15 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE v (id INT UNSIGNED NOT NULL AUTO_INCREMENT, name VARCHAR(50) NOT NULL, PRIMARY KEY (id));
+INSERT INTO v (name) VALUES ('迈瑞配件厂'), ('华声探头厂'), ('第三家');
+ALTER TABLE v MODIFY COLUMN name VARCHAR(3) NOT NULL;
+DELETE FROM v;
+INSERT INTO v (name) VALUES ('删后新增');
+SELECT * FROM v;
+TRUNCATE TABLE v;
+INSERT INTO v (name) VALUES ('清空后新增');
+SELECT * FROM v;
+DROP DATABASE demo;
+exit
