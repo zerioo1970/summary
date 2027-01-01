@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">每个命令都有三条「管道」：一条进，两条出</div>
+<div style="display:grid;grid-template-columns:1fr 60px 1.1fr 60px 1fr;align-items:center;gap:6px">
+ <div class="card c-app"><h3>0 标准输入 stdin</h3><p>命令从这里读数据，默认接键盘</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→</div>
+ <div class="card c-ubu" style="text-align:center"><h3>命令</h3><p class="mono">ls /etc/shells /nosuch</p></div>
+ <div style="text-align:center;font-size:24px;color:#888">→<br><br>→</div>
+ <div>
+  <div class="card c-tool"><h3>1 标准输出 stdout</h3><p>正常结果，默认显示在屏幕上<br><span class="mono">/etc/shells</span></p></div>
+  <div class="card c-kern" style="margin-top:8px"><h3>2 标准错误 stderr</h3><p>报错信息，默认也显示在屏幕上<br><span class="mono">ls: cannot access '/nosuch'…</span></p></div>
+ </div>
+</div>
+<div class="note">两条输出默认都到屏幕，所以平时分不出来。重定向就是把某一条改接到文件（或别的命令）上。0、1、2 是它们的编号，写重定向时要用到。</div>
+</div></body></html>

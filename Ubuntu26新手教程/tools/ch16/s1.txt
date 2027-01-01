@@ -1,0 +1,37 @@
+mkdir -p ~/ch16 && cd ~/ch16
+ls /etc/shells /nosuch
+ls /etc/shells /nosuch > out.txt
+cat out.txt
+ls /etc/shells /nosuch 2> err.txt
+cat err.txt
+ls /etc/shells /nosuch > all.txt 2>&1
+cat all.txt
+ls /etc/shells /nosuch &> all2.txt
+cat all2.txt
+ls /etc/shells /nosuch 2>&1 > wrong.txt
+cat wrong.txt
+ls /etc/shells /nosuch 2> /dev/null
+echo "line 1" > log.txt
+echo "line 2" > log.txt
+cat log.txt
+echo "line 3" >> log.txt
+cat log.txt
+cp /etc/shells shells.txt
+wc -l shells.txt
+cat shells.txt > shells.txt
+wc -l shells.txt
+wc -l < /etc/passwd
+wc -l /etc/passwd
+ls /usr/bin | wc -l
+ls /usr/bin | grep zip
+cat /etc/passwd | cut -d: -f1 | sort | head -5
+ls -l /etc | tee etc-list.txt | tail -3
+wc -l etc-list.txt
+echo "new line" | tee -a log.txt
+cat log.txt
+echo "127.0.0.1 test.local" > /etc/hosts
+set -o noclobber
+echo x > log.txt
+echo x >| log.txt
+set +o noclobber
+exit

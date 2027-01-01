@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">tee：像三通水管一样，一份输出同时送到屏幕和文件</div>
+<div style="display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:center;gap:6px">
+ <div class="card c-app"><h3>ls /etc</h3><p>168 行</p></div>
+ <div style="text-align:center;font-size:22px">|</div>
+ <div class="card c-ubu"><h3>tee etc-list.txt</h3><p>写一份进文件，同时原样往下传</p></div>
+ <div style="text-align:center;font-size:22px">|</div>
+ <div class="card c-tool"><h3>tail -3</h3><p>屏幕上只显示最后 3 行</p></div>
+</div>
+<div class="grid g2" style="margin-top:12px">
+ <div class="card c-oth"><h3>etc-list.txt</h3><p>完整的 168 行（实测 wc -l）</p></div>
+ <div class="card c-oth"><h3>屏幕</h3><p class="mono">xdg<br>xml<br>zsh_command_not_found</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:36%">写法</th><th>作用</th></tr>
+ <tr><td class="mono">命令 | tee 文件</td><td>覆盖写入文件，同时显示</td></tr>
+ <tr><td class="mono">命令 | tee -a 文件</td><td>追加到文件末尾，同时显示</td></tr>
+ <tr><td class="mono">echo 内容 | sudo tee -a /etc/文件</td><td>往只有 root 能写的文件里追加内容（常见问题 4）</td></tr>
+</table>
+</div></body></html>

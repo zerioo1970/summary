@@ -1,0 +1,5 @@
+graph TB
+    A["cat shells.txt &gt; shells.txt"] --> B["bash 先处理重定向<br/>打开 shells.txt 并清空"]
+    B --> C["然后才运行 cat<br/>cat 读 shells.txt"]
+    C --> D["文件已经是空的<br/>什么都读不到"]
+    D --> E["结果：shells.txt 变成 0 行<br/>原内容没了"]

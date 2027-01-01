@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">管道 |：把前一个命令的输出，接到后一个命令的输入</div>
+<div style="display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;align-items:center;gap:4px">
+ <div class="card c-app"><h3>cat /etc/passwd</h3><p>27 行用户信息</p></div>
+ <div style="text-align:center;font-size:22px">|</div>
+ <div class="card c-tool"><h3>cut -d: -f1</h3><p>每行只留第 1 段（用户名）</p></div>
+ <div style="text-align:center;font-size:22px">|</div>
+ <div class="card c-ubu"><h3>sort</h3><p>按字母排序</p></div>
+ <div style="text-align:center;font-size:22px">|</div>
+ <div class="card c-oth"><h3>head -5</h3><p>只要前 5 个</p></div>
+</div>
+<div class="term" style="border-radius:8px;margin-top:14px"><span class="p">zhang@ZHANG-PC:~/ch16$</span> cat /etc/passwd | cut -d: -f1 | sort | head -5
+_apt
+_chrony
+backup
+bin
+daemon</div>
+<div class="note">每个命令只做一件小事，用管道串起来完成复杂的任务。中间结果不用存成文件，也不显示在屏幕上，只有最后一个命令的输出会显示。cut、sort 在第 21 章讲。</div>
+</div></body></html>
