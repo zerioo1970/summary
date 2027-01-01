@@ -1,5 +1,5 @@
 PS C:\Users\zhang> mysql -u root -p --table --force
-Enter password: 
+Enter password:
 Welcome to the MySQL monitor.  Commands end with ; or \g.
 Your MySQL connection id is 7
 Server version: 8.4.13 MySQL Community Server - GPL
@@ -104,4 +104,3 @@ ERROR 1288 (HY000): The target table v_dept_summary of the UPDATE is not updatab
 
 mysql> exit
 Bye
-
