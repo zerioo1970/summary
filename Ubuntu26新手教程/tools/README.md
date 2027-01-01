@@ -4,7 +4,7 @@
 
 | 用途 | 重建方法 |
 |---|---|
-| 中文字体 | 从 github.com/notofonts/noto-cjk 下载 `Sans/SubsetOTF/SC/NotoSansSC-Regular.otf`、`-Bold.otf` 到 `.tools/home/.fonts/`，运行截图命令时设 `HOME=/projects/sandbox/.tools/home` |
+| 中文字体 | 从 github.com/notofonts/noto-cjk 下载 `Sans/SubsetOTF/SC/NotoSansSC-Regular.otf`、`-Bold.otf` 到 `.tools/home/.fonts/`，运行截图命令时设 `HOME=/projects/sandbox/.tools/home`；等宽字体从 github.com/dejavu-fonts/dejavu-fonts 的 version_2_37 发布包取 `DejaVuSansMono.ttf`、`-Bold.ttf` 放同一目录 |
 | Ubuntu 26.04 根文件系统 | 下载 `https://cdimage.ubuntu.com/ubuntu-base/releases/26.04/release/ubuntu-base-26.04.1-base-amd64.tar.gz` 解压到 `.tools/u2604`；`chown -R 0:0 u2604/var/cache/apt u2604/var/lib/apt`；在 `u2604/etc/passwd`、`group` 里加用户 zhang（uid 1000），建 `/home/zhang` |
 | 运行命令 | `tools/run.sh '命令'` 以 root 运行（apt 要加 `-o APT::Sandbox::User=root`）；`tools/urun.sh '命令'` 以 zhang 运行，主机名 ZHANG-PC（两个脚本复制到 `.tools/` 下使用） |
 | Mermaid | `cd .tools/mm && npm i mermaid@11` |
