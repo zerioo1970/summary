@@ -64,7 +64,7 @@
 | 一 原理和准备 | 1–5 | ✅ |
 | 二 驱动的安装和使用 | 6–10 | ✅ |
 | 三 建立连接 | 11–14 | ✅ |
-| 四 执行 SQL | 15–23 | ✍ 7/9 |
+| 四 执行 SQL | 15–23 | ✍ 8/9 |
 | 五 存储过程 | 24–26 | 📝 |
 | 六 数据类型、中文和日期 | 27–29 | 📝 |
 | 七 WebForm 实战和发布 | 30–35 | 📝 |
@@ -107,7 +107,7 @@
 19. **[多条件查询](docs/%E7%AC%AC19%E7%AB%A0-%E5%A4%9A%E6%9D%A1%E4%BB%B6%E6%9F%A5%E8%AF%A2.md)**：条件有的填了、有的没填，怎样参数化地拼 WHERE；日期范围、模糊查询
 20. **[分页查询](docs/%E7%AC%AC20%E7%AB%A0-%E5%88%86%E9%A1%B5%E6%9F%A5%E8%AF%A2.md)**：`LIMIT` / `OFFSET`，同时查总条数，和 SQL Server `OFFSET ... FETCH` 的对照
 21. **[增删改：ExecuteNonQuery](docs/%E7%AC%AC21%E7%AB%A0-%E5%A2%9E%E5%88%A0%E6%94%B9%EF%BC%9AExecuteNonQuery.md)**：影响行数，`LastInsertedId` 取自增 ID，批量插入
-22. **事务**：`MySqlTransaction`，出错回滚，哪些表引擎不支持事务
+22. **[事务](docs/%E7%AC%AC22%E7%AB%A0-%E4%BA%8B%E5%8A%A1.md)**：`MySqlTransaction`，出错回滚，哪些表引擎不支持事务
 23. **程序查不出数据怎么办：看实际执行的 SQL**：断点看参数值，MySQL 的 general_log，慢查询日志，`EXPLAIN` 入门
 
 ### 第五部分 存储过程
