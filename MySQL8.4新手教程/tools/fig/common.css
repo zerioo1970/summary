@@ -90,3 +90,22 @@ table.t th { background: #f2f3f4; }
 table.data { border-collapse: collapse; font-size: 15px; margin: 0 auto; }
 table.data th, table.data td { border: 1px solid #888; padding: 6px 14px; }
 table.data th { background: #e8f4f8; }
+
+/* Windows 对话框示意（第 2 章起） */
+.dlg { width: 640px; margin: 0 auto; border: 1px solid #888; border-radius: 6px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,.18); font-size: 14px; background: #fff; }
+.dlg .tb { background: #fff; border-bottom: 1px solid #ddd; padding: 7px 12px; font-size: 13px; display: flex; justify-content: space-between; }
+.dlg .hd { background: #f3f7fa; border-bottom: 1px solid #ddd; padding: 10px 16px; }
+.dlg .hd b { font-size: 16px; display: block; }
+.dlg .bd { padding: 14px 18px; line-height: 1.7; min-height: 120px; }
+.dlg .ft { border-top: 1px solid #ddd; padding: 10px 16px; text-align: right; background: #fafafa; }
+.btn { display: inline-block; border: 1px solid #999; border-radius: 4px; padding: 3px 16px; margin-left: 8px; background: #f4f4f4; font-size: 13px; }
+.btn.pri { border-color: #0067c0; background: #0067c0; color: #fff; }
+.cb::before { content: "☐ "; } .cb.on::before { content: "☑ "; }
+.rb::before { content: "○ "; } .rb.on::before { content: "● "; }
+.inp { display: inline-block; border: 1px solid #999; padding: 1px 8px; min-width: 120px; background: #fff; font-family: "DejaVu Sans Mono", monospace; font-size: 13px; }
+.cfg { display: flex; width: 760px; margin: 0 auto; border: 1px solid #888; border-radius: 6px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,.18); font-size: 14px; }
+.cfg .side { width: 190px; background: #1d4a6b; color: #cfe0ee; padding: 14px 0; font-size: 13px; }
+.cfg .side div { padding: 5px 16px; } .cfg .side .cur { background: #2f6f9c; color: #fff; font-weight: 700; }
+.cfg .main { flex: 1; padding: 14px 18px; background: #fff; line-height: 1.8; }
+.cfg .main h4 { margin: 0 0 8px; font-size: 17px; }
+.cfg .foot { text-align: right; margin-top: 10px; }

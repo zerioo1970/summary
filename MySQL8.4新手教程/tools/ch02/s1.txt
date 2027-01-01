@@ -1,0 +1,3 @@
+# 2.6 第 3 步：输错密码
+$ mysql -u root -p
+pw wrong

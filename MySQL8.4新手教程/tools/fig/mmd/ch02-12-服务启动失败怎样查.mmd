@@ -1,0 +1,6 @@
+graph TB
+    A["服务 MySQL84<br/>启动失败或启动后马上停止"] --> B["打开错误日志<br/>Data 文件夹里的 电脑名.err"]
+    B --> C["从最后往前找<br/>带 ERROR 的行"]
+    C --> D{"写的是什么？"}
+    D -- "端口被占用<br/>Do you already have<br/>another mysqld server" --> E["换端口或停掉<br/>占用 3306 的程序"]
+    D -- "my.ini 里有<br/>unknown variable" --> F["改正 my.ini<br/>里写错的那一行"]
