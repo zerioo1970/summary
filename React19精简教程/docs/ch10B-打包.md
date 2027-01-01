@@ -4,13 +4,13 @@
 
 开发服务器只适合开发：它边运行边翻译 `.tsx`，没有为正式访问做优化，也不该暴露给别人用。要交给运维部署，得先把项目打包成一组纯静态文件：HTML、JS、CSS。本章执行打包，看清楚打包出来的是什么。
 
-本章只讲一个技术点：**`npm run build`**。
+本章讲两个技术点：**`npm run build`**，以及**为什么必须打包**。
 
 ## 开始之前
 
 - 上一章你已经会了：用 CSS Modules 写组件专用的样式。
 - 起点代码：仓库 `code/ch10A/price-list`（不含练习答案）。在 `D:\react-study\price-list` 执行 `npm run dev`。
-- 预计耗时：20 分钟。
+- 预计耗时：30 分钟。
 
 ## 正文
 
@@ -148,18 +148,88 @@ dist/assets/index-ViYoyZsM.js   262.95 kB │ gzip: 83.59 kB
 | `106 modules transformed` | 一共处理了 106 个文件（你的代码加上用到的库） |
 | `262.95 kB │ gzip: 83.59 kB` | 文件大小，以及服务器开启 gzip 压缩后实际传输的大小 |
 
-文件名里的 `ViYoyZsM` 这类字符串由文件内容算出来（练习 2 验证）。内容变了文件名就变，浏览器不会用到旧缓存，所以服务器可以放心地让 `assets/` 下的文件长期缓存。
+文件名里的 `ViYoyZsM` 这类字符串由文件内容算出来（练习 2 验证）。内容变了文件名就变，浏览器不会用到旧缓存，所以服务器可以放心地让 `assets/` 下的文件长期缓存。`index.html` 的名字永远不变，就不能长期缓存，否则用户拿到的是旧的 `index.html`，里面写的还是旧的 JS 文件名（第 10C 章）。
 
 `npm run preview` 用一个本机服务器提供 `dist` 里的文件，输出 `Local: http://localhost:4173/`。打开这个地址，页面和开发时一样，但用的是打包后的文件。确认打包结果没问题再交付。
 
 #### 改坏一处试试
 
-在资源管理器里双击 `dist\index.html`。页面是空白的，控制台报 `Access to script at 'file:///assets/index-....js' from origin 'null' has been blocked by CORS policy`。和第 1A 章一样，打包后的文件也必须通过 Web 服务器（`http://`）访问，不能直接双击打开。
+**① 双击打开打包结果。** 在资源管理器里双击 `dist\index.html`。页面是空白的，控制台报 `Access to script at 'file:///assets/index-....js' from origin 'null' has been blocked by CORS policy`。CORS 是浏览器的一条安全规则，第 11C 章讲；现在只要知道用 `file://` 打开不行。和第 1A 章一样，打包后的文件也必须通过 Web 服务器（`http://`）访问，不能直接双击打开。
+
+### 10B.3 为什么必须打包
+
+开发时页面也能在浏览器里跑，为什么不能把 `src` 文件夹直接复制到服务器上？原因有三个，每个都能实测看到。
+
+**白话定义**：打包（bundle）是把「浏览器看不懂、也找不到」的源代码，变成「浏览器拿来就能用」的少量文件。开发服务器每次请求时现场替你做这件事，打包是提前一次做完。
+
+| 原因 | 开发服务器怎么解决 | 打包怎么解决 |
+| --- | --- | --- |
+| ① 浏览器不认识 `.tsx`：类型标注、JSX 都不是 JavaScript | 浏览器请求 `/src/main.tsx` 时，现场翻译成 JavaScript 再返回 | 提前全部翻译好 |
+| ② 浏览器不知道 `import … from 'react'` 里的 `react` 在哪 | 返回代码前，把 `'react'` 改写成 `/node_modules/.vite/deps/react.js?v=…` 这种真实地址 | 把用到的 React 代码直接拼进同一个 JS 文件 |
+| ③ 文件太多：每个 `.tsx` 都是一次请求 | 本机访问很快，不在乎 | 合成一个 JS、一个 CSS，再压缩 |
+
+**业务场景**：交给运维的是 `dist`，服务器上只需要一个普通的 Web 服务器（IIS、Nginx 都行），不用装 Node.js。
+
+**反例（什么时候不该用）**：不要为了「省一步」把开发服务器（`npm run dev`）放到正式环境给别人访问。它是为本机开发设计的，每次请求都现场翻译，也没有做安全和性能方面的考虑。
+
+#### 🖼 图解
+
+```mermaid
+graph TB
+    A["开发时<br/>浏览器请求 /src/main.tsx"] --> B["Vite 现场翻译<br/>并改写 import 地址"]
+    B --> C["页面打开共 28 个请求<br/>其中 23 个是脚本"]
+    D["打包后<br/>浏览器请求 index.html"] --> E["只引用一个 JS、一个 CSS<br/>页面打开共 4 个请求"]
+```
+
+#### 💻 最小可运行代码
+
+不用改代码，分别看开发和打包后的「网络」面板：
+
+1. 打开 `http://localhost:5173/`（`npm run dev`），`F12` 切到「网络（Network）」，按 `F5` 刷新，看请求列表。
+2. 打开 `http://localhost:4173/`（`npm run preview`），同样刷新，看请求列表。
+3. 在开发时的地址栏打开 `http://localhost:5173/src/main.tsx`，看开发服务器返回的代码。
+
+#### 🔍 拆解运行结果
+
+实测（本章的代码，打开列表页）：
+
+| | 开发时（5173） | 打包后（4173） |
+| --- | --- | --- |
+| 请求总数 | 28 个 | 4 个 |
+| 其中脚本 | 23 个：`/src/main.tsx`、`/src/App.tsx`……每个文件一个，还有 `/node_modules/.vite/deps/react.js?v=…` 等 | 1 个：`/assets/index-ViYoyZsM.js` |
+
+第 3 步看到的是翻译后的 JavaScript，`import` 那几行已经被改写，例如：
+
+```js
+import __vite__cjsImport0_react from "/node_modules/.vite/deps/react.js?v=dd978fb4";
+```
+
+这就是原因 ②：源代码里写的是 `'react'`，浏览器看到这个名字根本不知道去哪个地址下载，是开发服务器把它换成了真实地址。`?v=` 后面那串每台电脑可能不同。
+
+打包后的 `dist/index.html`（实测）：
+
+```html
+<script type="module" crossorigin src="/assets/index-ViYoyZsM.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-DO0M7wN0.css">
+```
+
+原来的 `<script src="/src/main.tsx">` 换成了这一个 JS 文件，页面用到的 CSS 也合成了一个文件。那个 263 kB 的 JS 里，大部分是 React、React DOM、React Router 的代码，你自己写的只占一小部分。
+
+#### 改坏一处试试
+
+**② 不打包，直接用普通 Web 服务器提供源代码。** 实测用一个只会原样返回文件的服务器（Python 自带的 `http.server`）提供项目文件夹，打开首页：页面空白，控制台报
+
+```text
+Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of "application/octet-stream". Strict MIME type checking is enforced for module scripts per HTML spec.
+```
+
+服务器不认识 `.tsx` 这种扩展名，浏览器拒绝把它当脚本执行。再让服务器把 `.tsx` 当 JavaScript 返回，实测报的是 `missing ) after argument list`：`main.tsx` 里 `getElementById('root')!` 的 `!` 是 TypeScript 的写法，浏览器不认识。就算把类型都去掉，下一步也会卡在原因 ②。这个实验只为说明原理，你不用自己做。⚠ 实测环境用的是 Python 服务器，IIS 等服务器返回的报错文字可能不同。
 
 ## ⚠️ 踩坑警告
 
 | 现象 | 原因 | 怎么改 |
 | --- | --- | --- |
+| 把 `src` 文件夹直接复制到服务器，页面空白 | 浏览器不认识 `.tsx`，也不知道 `'react'` 在哪（10B.3 节） | 部署 `npm run build` 生成的 `dist` |
 | 双击 `dist\index.html` 是空白页 | 浏览器不允许 `file://` 页面加载模块脚本 | 用 `npm run preview` 或部署到 Web 服务器后用 `http://` 访问 |
 | `npm run build` 报了类型错误，`dist` 里却还有文件，部署后是旧页面 | `tsc -b` 失败后 `vite build` 没执行，`dist` 是上一次的结果（第 1D 章） | 看输出最后一行是不是 `✓ built in ...ms` |
 | `npm run preview` 显示的是旧页面 | `preview` 只是提供 `dist` 里现有的文件，改了代码没重新 `build` | 先 `npm run build` 再 `npm run preview` |
