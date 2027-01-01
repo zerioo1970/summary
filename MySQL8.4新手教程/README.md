@@ -245,10 +245,10 @@
 43. **[备份：mysqldump](docs/第43章-mysqldump备份.md)** ✅
     - 逻辑备份和物理备份的区别；`mysqldump` 备份一个库、多个库、全部库
     - `--single-transaction` 不锁表、`--routines --triggers --events` 把存储过程也备份；备份文件里是什么
-44. **恢复和迁移**
+44. **[恢复和迁移](docs/第44章-恢复和迁移.md)** ✅
     - `mysql < 备份.sql` 和 `SOURCE`；只恢复一个库、只恢复一张表
     - 从一台服务器迁移到另一台；恢复后怎样核对数据
-45. binlog 和按时间点恢复
+45. **binlog 和按时间点恢复**
     - binlog 是什么（8.4 默认开启）、`SHOW BINARY LOGS`、`mysqlbinlog` 查看内容
     - 演示：误删了一张表 → 用昨天的备份 + binlog 恢复到误删前一刻；binlog 保留天数 `binlog_expire_logs_seconds`
 46. 定时自动备份

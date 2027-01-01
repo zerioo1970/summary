@@ -1,0 +1,71 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+[用输入重定向恢复整库到目标库]
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+
+[用 SOURCE 只恢复 product 表]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------------------------+
+| Tables_in_ch44_table_only |
++---------------------------+
+| product                   |
++---------------------------+
++---------------+
+| rows_restored |
++---------------+
+|             3 |
++---------------+
+
+[源库与目标库数据核对]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------+------------+-----------+
+| db_name | rows_count | price_sum |
++---------+------------+-----------+
+| source  |          3 |   6300.00 |
+| target  |          3 |   6300.00 |
++---------+------------+-----------+
++---------------------+------------+
+| Table               | Checksum   |
++---------------------+------------+
+| ch44_source.product | 3844872057 |
+| ch44_target.product | 3844872057 |
++---------------------+------------+
+
+[对象核对与实际调用]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++-----------------+
+| ROUTINE_NAME    |
++-----------------+
+| p_product_count |
++-----------------+
++----------------+
+| TRIGGER_NAME   |
++----------------+
+| trg_product_bu |
++----------------+
++----------------+
+| EVENT_NAME     |
++----------------+
+| e_monthly_mark |
++----------------+
++-----------------+
+| procedure_count |
++-----------------+
+|               3 |
++-----------------+
++-------------------+
+| trigger_log_count |
++-------------------+
+|                 1 |
++-------------------+
+
+[版本]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------+
+| version |
++---------+
+| 8.4.13  |
++---------+
+mysql: [Warning] Using a password on the command line interface can be insecure.
