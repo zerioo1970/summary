@@ -71,6 +71,10 @@ code\ch09\query-demo.sql
 
 结果 1 应有 7 个探头；结果 2 应有三个类别汇总行。
 
+![DBeaver 26.3.1 真实 SQL 编辑器和结果](images/ch09-06-实机SQL结果.png)
+
+*图 9-3A　真实 SQL 编辑器、连接框和查询结果网格（Linux 写作环境实测）*
+
 ## 9.5 自动补全和格式化
 
 ![自动补全和格式化](images/ch09-04-补全和格式化.png)
@@ -131,7 +135,10 @@ code\sql\00-reset-shop-demo.sql
 ```text
 category_count = 3
 product_count = 20
+orphan_count = 0
 ```
+
+`orphan_count=0` 表示没有产品引用不存在的类别。新版恢复脚本先 `TRUNCATE product`，再 `DELETE category`，不会关闭当前 DBeaver 会话的 `FOREIGN_KEY_CHECKS`。
 
 本脚本已在 MySQL 8.4.13 上用 `shop_user` 实测通过。
 

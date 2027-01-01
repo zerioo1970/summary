@@ -4,6 +4,7 @@ DROP PROCEDURE IF EXISTS get_products;
 DROP PROCEDURE IF EXISTS get_category_stock;
 DROP PROCEDURE IF EXISTS add_to_number;
 DROP PROCEDURE IF EXISTS get_product_dashboard;
+DROP PROCEDURE IF EXISTS adjust_stock;
 DROP FUNCTION IF EXISTS fn_price_level;
 
 DELIMITER $$
@@ -55,6 +56,31 @@ BEGIN
     ORDER BY c.id;
 END$$
 
+CREATE PROCEDURE adjust_stock(
+    IN p_product_id INT,
+    IN p_change INT
+)
+BEGIN
+    UPDATE product
+    SET stock = CAST(stock AS SIGNED) + p_change
+    WHERE id = p_product_id
+      AND CAST(stock AS SIGNED) + p_change >= 0;
+
+    IF ROW_COUNT() = 0 THEN
+        IF NOT EXISTS (SELECT 1 FROM product WHERE id = p_product_id) THEN
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Product not found';
+        ELSE
+            SIGNAL SQLSTATE '45000'
+                SET MESSAGE_TEXT = 'Insufficient stock';
+        END IF;
+    END IF;
+
+    SELECT id, code, stock
+    FROM product
+    WHERE id = p_product_id;
+END$$
+
 CREATE FUNCTION fn_price_level(p_price DECIMAL(10,2))
 RETURNS VARCHAR(10)
 DETERMINISTIC
@@ -75,6 +101,8 @@ SELECT @total AS category_stock;
 SET @number = 10;
 CALL add_to_number(@number, 5);
 SELECT @number AS number_after_call;
+CALL adjust_stock(1, -1);
+CALL adjust_stock(1, 1);
 CALL get_product_dashboard();
 SELECT code, name, fn_price_level(price) AS price_level
 FROM product

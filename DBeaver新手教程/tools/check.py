@@ -13,8 +13,10 @@ imgs=re.findall(r'!\[[^]]*\]\(([^)]+)\)',s)
 if len(imgs)<4: errors.append(f'图片少于 4 张：{len(imgs)}')
 for x in imgs:
  if not (p.parent/x).exists(): errors.append('图片不存在 '+x)
-nums=[int(x) for x in re.findall(r'\*图\s*'+str(n)+r'-(\d+)',s)]
-if nums!=list(range(1,len(nums)+1)): errors.append(f'图号不连续：{nums}')
+labels=re.findall(r'\*图\s*'+str(n)+r'-(\d+)([A-Z]?)',s)
+primary=[int(num) for num,suffix in labels if not suffix]
+if primary!=list(range(1,len(primary)+1)): errors.append(f'主图号不连续：{primary}')
+if len(labels)!=len(set(labels)): errors.append(f'图号重复：{labels}')
 probs=s.split('## ⚠ 常见问题',1)[1].split('## 📌 一句话总结',1)[0] if '## ⚠ 常见问题' in s and '## 📌 一句话总结' in s else ''
 for block in re.split(r'(?=### 问题)',probs)[1:]:
  title=block.splitlines()[0]

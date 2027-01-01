@@ -30,7 +30,9 @@
 | `SELECT command denied` | 缺少查询权限 | `SHOW GRANTS` | 第 3、15 章 |
 | `CREATE ROUTINE command denied` | 缺少建例程权限 | 核对 CREATE ROUTINE | 第 13、15 章 |
 | `execute command denied` | 缺少 EXECUTE | 核对 EXECUTE 授权 | 第 14、15 章 |
-| `TRIGGER command denied` | 缺少 TRIGGER | 核对触发器权限 | 第 15 章 |
+| `TRIGGER command denied` | 普通账号没有触发器部署权限 | 按第 15 章交给管理员审核创建 | 第 15 章 |
+| `ERROR 1419` / `SUPER privilege and binary logging` | 默认二进制日志策略限制普通账号创建函数或触发器 | 停止扩权，交管理员部署专用脚本 | 第 14、15 章 |
+| `ERROR 1044 ... shop_demo_restore` | shop_user 按设计没有还原目标库权限 | 由管理员执行还原和验收 | 第 17 章 |
 | `The user specified as a definer ... does not exist` | 对象 DEFINER 在目标环境不存在 | 查看 DDL，由管理员重建 | 第 15、17 章 |
 
 ## B.4 认证和 TLS

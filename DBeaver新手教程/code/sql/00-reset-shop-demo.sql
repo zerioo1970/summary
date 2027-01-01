@@ -5,10 +5,10 @@
 
 USE shop_demo;
 
-SET FOREIGN_KEY_CHECKS = 0;
+-- product 是外键子表，可以安全 TRUNCATE 并重置自动编号。
+-- category 是父表：子表清空后再 DELETE，不需要关闭外键检查。
 TRUNCATE TABLE product;
-TRUNCATE TABLE category;
-SET FOREIGN_KEY_CHECKS = 1;
+DELETE FROM category;
 
 INSERT INTO category (id, name)
 VALUES (1, '主机'),
@@ -39,3 +39,8 @@ VALUES ('US-1001', '便携式彩超主机',       1, 168000.00,  5, '2026-01-10'
 
 SELECT (SELECT COUNT(*) FROM category) AS category_count,
        (SELECT COUNT(*) FROM product)  AS product_count;
+
+SELECT COUNT(*) AS orphan_count
+FROM product AS p
+LEFT JOIN category AS c ON c.id = p.category_id
+WHERE c.id IS NULL;

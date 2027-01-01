@@ -21,7 +21,9 @@ if [ -z "$GUI" ] || [ "$GUI" = 1 ]; then
   export DISPLAY=:9; sleep 1
   metacity --replace >$T/run/metacity.out 2>&1 &
   sleep 1
-  (cd $T/dbeaver && ./dbeaver -nl ${DBLANG:-zh} >$T/run/dbeaver.out 2>&1) &
+  DBEAVER_ARGS=()
+  [ -n "${DBCON:-}" ] && DBEAVER_ARGS=(-con "$DBCON")
+  (cd $T/dbeaver && ./dbeaver -nl ${DBLANG:-zh} "${DBEAVER_ARGS[@]}" >$T/run/dbeaver.out 2>&1) &
 fi
 if [ -n "$ACT" ] && [ "$ACT" != - ]; then
   case "$ACT" in

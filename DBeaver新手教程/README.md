@@ -38,7 +38,7 @@
 | 你的电脑 | `ZHANG-PC`，IP `192.168.1.20`，Windows 用户 `zhang` |
 | MySQL 服务器 | `192.168.1.60`，端口 `3306`，MySQL 8.4 |
 | 练习库 | `shop_demo` |
-| 练习账号 | `shop_user`，密码 `Shop#2026`，只能从 `192.168.1.%` 网段连接，只有 `shop_demo` 库的权限（含建表、视图、存储过程、函数、触发器，见第 3 章） |
+| 练习账号 | `shop_user`，密码 `Shop#2026`，只能从 `192.168.1.%` 网段连接，只拥有 `shop_demo` 范围内的日常学习权限；MySQL 8.4 默认二进制日志策略下，函数和触发器由管理员创建（见第 14、15 章） |
 
 练习库 `shop_demo` 只有两张表：
 
@@ -47,7 +47,7 @@
 | `category` | 产品类别：主机、探头、耗材 | 3 |
 | `product` | 产品（编码、名称、类别、价格、库存、上架日期） | 20 |
 
-后面各章在这个库里再建的对象：第 10 章表 `supplier`，第 12 章视图 `v_product_list`，第 13–14 章存储过程 `get_product_count`、`get_products`、`get_category_stock`、`adjust_stock` 和函数 `fn_price_level`，第 15 章表 `product_price_log` 和它的触发器。
+后面各章在这个库里再建的对象：第 10 章表 `supplier`；第 12 章视图 `v_product_list`、`v_category_summary`；第 13–14 章过程 `get_product_count`、`get_products`、`get_category_stock`、`add_to_number`、`get_product_dashboard`、`adjust_stock` 和函数 `fn_price_level`；第 15 章表 `product_price_log` 和触发器 `trg_product_price_log`。函数和触发器在默认二进制日志策略下由管理员部署。
 
 - `code/sql/01-create-shop-demo.sql`：管理员在服务器上用 root 运行一次，建库、建账号、建表、插入数据（第 3 章）。
 - `code/sql/00-reset-shop-demo.sql`：在 DBeaver 里用练习账号运行，随时把两张表恢复到初始数据（第 9 章学会运行 .sql 文件后就能用）。
@@ -134,5 +134,7 @@
 
 ## 实测方法（写作用）
 
-- SQL 和结果在 MySQL 8.4.13 上实测。
-- DBeaver 有 Linux 版，计划在写作环境里运行 DBeaver 26.3.1 连接 MySQL 8.4，截取真实界面和真实报错；Windows 安装向导、Windows 防火墙等无法在写作环境运行的部分画示意图，并标注「未实机验证」。
+- SQL 和结果在 MySQL 8.4.13 上实测；普通过程使用 `shop_user`，函数、触发器、完整备份和还原使用教程明确指定的管理员身份测试。
+- DBeaver Community 26.3.1 已在隔离网络中真实连接 MySQL 8.4.13，核对连接向导、驱动选择、真实报错、对象树、表属性、数据网格、SQL 结果、导出、转储、本地客户端和 ER 图入口。
+- 正文现有 102 张 HTML 生成的原理图/示意图，并补充 21 张 DBeaver 26.3.1 实机截图，共 123 张。实机截图来自 Linux 写作环境，DBeaver 应用区域与 Windows 版一致；标题栏等操作系统外观差异已在图注说明。
+- Windows 安装向导、UAC、Windows 防火墙和 PowerShell 输出无法在写作环境实机运行，继续使用明确标注的示意图或示例输出。
