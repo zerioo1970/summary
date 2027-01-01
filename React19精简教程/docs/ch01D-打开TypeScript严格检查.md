@@ -4,13 +4,13 @@
 
 本教程全程用 TypeScript，靠它在你写错时提醒你：数字传成了字符串、参数忘了写类型、变量声明了没用上。但第 1B 章提过，Vite 开发服务器翻译 `.tsx` 时会直接去掉类型标注，只管翻译，**不检查类型**。本章把严格检查显式打开，并学会两种看到类型错误的办法：VS Code 里的红色波浪线，和 `npm run build`。
 
-本章只讲一个技术点：**TypeScript 严格模式**。
+本章讲两个技术点：**类型怎么写（标注和推断）**、**TypeScript 严格模式**。
 
 ## 开始之前
 
 - 上一章你已经会了：看热更新（`hmr update`）和整页刷新（`page reload`）、读错误遮罩。
 - 起点代码：仓库 `code/ch01B/price-list`（第 1C 章没有改代码）。在 `D:\react-study\price-list` 执行 `npm run dev`。
-- 预计耗时：20 分钟。
+- 预计耗时：30 分钟。
 
 ## 正文
 
@@ -22,7 +22,113 @@
 
 **反例（什么时候不该用）**：不要为了让报错消失而把 `strict` 改成 `false`，那等于关掉了 TypeScript 最有用的检查（练习 2 亲手验证）。本教程全程开启严格模式、禁止 `any`。
 
-### 1D.2 在 tsconfig.app.json 里写上 strict
+### 1D.2 类型怎么写：标注和推断
+
+**白话定义**：**类型**规定一个值是哪一种数据：文字、数字，还是「是 / 否」。给变量或参数写上类型，叫**类型标注**，写法是在名字后面加冒号和类型：`名字: 类型`。不写时，TypeScript 会根据赋给它的值自己算出类型，叫**类型推断**。两种方式定下来的类型效果一样：之后给它赋别的类型的值，都会报错。
+
+最常用的三种基本类型：
+
+| 类型 | 表示 | 例子 |
+| --- | --- | --- |
+| `string` | 文字（字符串），用单引号或双引号包起来 | `'凸阵探头 C5-2'` |
+| `number` | 数字，整数和小数都是它 | `12800`、`6.5` |
+| `boolean` | 是 / 否，只有两个值 | `true`、`false` |
+
+数组、对象、「几种之一」等写法，用到时再讲：对象类型在第 3A、3B 章，「几种之一」在第 3D 章，数组在第 5B 章。
+
+声明变量用 `const` 或 `let`：
+
+| 写法 | 意思 | 本教程 |
+| --- | --- | --- |
+| `const price = 12800` | 常量，声明之后不能再赋新值 | 绝大多数变量都用它 |
+| `let stock = 6` | 变量，之后可以再赋新值 | 只在确实要重新赋值时用 |
+
+**什么时候必须写类型**：
+
+| 情况 | 要不要写 | 为什么 |
+| --- | --- | --- |
+| 变量有初始值：`const price = 12800` | 不用写 | TypeScript 从 `12800` 推断出 `number` |
+| 函数参数：`function formatPrice(price)` | **必须写**：`price: number` | 定义函数时还不知道将来传进来什么，推断不出来 |
+| 函数的返回值 | 一般不用写 | TypeScript 从 `return` 后面的值推断 |
+| 想让别人一眼看清，或者想限制得更严 | 可以写 | 写了也不会错，只是多几个字 |
+
+所以 1D.1 说的「每个值的类型都能确定」，大部分时候是靠推断做到的，真正要你动手写的主要是函数参数。
+
+**业务场景**：库存 `stock` 推断成 `number` 后，有人写了 `stock = '6 台'`，TypeScript 立刻报错，不会等到页面上算出 `'6 台1'` 这种结果。
+
+**反例（什么时候不该用）**：有初始值的变量不要每个都手写类型，比如 `const name: string = '凸阵探头 C5-2'`。TypeScript 已经知道它是字符串，多写一遍只是噪音。
+
+#### 💻 最小可运行代码
+
+在 `App.tsx` 的 `function App() {` 下面加四行：
+
+```tsx
+  const price = 12800
+  const name = '凸阵探头 C5-2'
+  const inStock = true
+  console.log(price * 2, name, inStock)
+```
+
+#### 🔍 拆解运行结果
+
+执行 `npx tsc -b`，实测没有任何输出，也就是没有错误。三个变量都没写类型，TypeScript 分别推断成 `number`、`string`、`boolean`。在 VS Code 里把鼠标停在 `price` 上，提示里会显示 `const price: 12800`：因为它是 `const`，值永远是 12800，TypeScript 推断得更精确，把类型定成了「只能是 12800 这一个数」，它仍然属于 `number`。⚠ VS Code 提示框的样子未实机验证。
+
+浏览器控制台打印 `25600 凸阵探头 C5-2 true`。
+
+#### 改坏一处试试
+
+每个实验都是删掉上面四行，换成实验里的几行，执行 `npx tsc -b`。
+
+**① 推断出的类型也会检查。** 换成：
+
+```tsx
+  let stock = 6
+  stock = '6 台'
+  console.log(stock)
+```
+
+报：
+
+```text
+src/App.tsx(5,3): error TS2322: Type 'string' is not assignable to type 'number'.
+```
+
+没写类型，但 `let stock = 6` 已经让 TypeScript 推断出 `number`，之后就不能赋字符串。把第二行改成 `stock = stock + 1` 就不报错。
+
+**② 标注的类型和值对不上。** 换成：
+
+```tsx
+  const inStock: boolean = 'yes'
+  console.log(inStock)
+```
+
+报：
+
+```text
+src/App.tsx(4,9): error TS2322: Type 'string' is not assignable to type 'boolean'.
+```
+
+`'yes'` 是字符串，不是 `true` 或 `false`。
+
+**③ 给 const 重新赋值。** 换成：
+
+```tsx
+  const price = 12800
+  price = 13000
+  console.log(price)
+```
+
+报：
+
+```text
+src/App.tsx(5,3): error TS2588: Cannot assign to 'price' because it is a constant.
+```
+
+要改值就用 `let`。第 4A 章会再见到这条报错。
+
+实验做完，删掉加的几行。
+
+### 1D.3 在 tsconfig.app.json 里写上 strict
 
 TypeScript 7.0 默认已开启严格模式，但模板配置里没写出来。显式写上，换版本也不会变，别人看配置也一目了然。
 
@@ -80,7 +186,7 @@ TypeScript 7.0 默认已开启严格模式，但模板配置里没写出来。�
 | `"include": ["src"]` | 只检查 `src` 文件夹里的代码 |
 | `"noEmit": true` | TypeScript 只做检查、不输出文件，翻译和打包交给 Vite |
 
-### 1D.3 在哪里看到类型错误
+### 1D.4 在哪里看到类型错误
 
 要知道一件事：**Vite 开发服务器只负责翻译，不检查类型。** 实测时在 `App.tsx` 的 `function App() {` 下面加了两行：
 
@@ -160,6 +266,7 @@ src/App.tsx(4,9): error TS6133: 'total' is declared but its value is never read.
 | --- | --- | --- |
 | 代码里明明有类型错误，页面照样正常显示 | 开发服务器只翻译不检查类型 | 看 VS Code 里的红色波浪线；提交代码前执行一次 `npm run build` 或 `npx tsc -b` |
 | `npm run build` 报了类型错误，但 `dist` 文件夹还在，以为打包成功了，拿去部署发现还是旧页面 | `tsc -b` 失败后 `vite build` 根本没执行，`dist` 里是**上一次**成功打包的文件（实测：报错后 `dist/assets` 里文件的修改时间没变） | 看输出最后一行是不是 `✓ built in ...ms`。有 `error TS` 就是没打包 |
+| 给每个有初始值的变量都手写类型，代码变长 | 以为严格模式要求每个变量都写类型 | 有初始值的靠推断就够了，函数参数必须写 |
 | 为了消除报错把 `"strict"` 改成 `false`，`TS7006` 不见了 | 关掉了严格检查，参数没写类型也不报了，错误被藏起来而不是被修好 | 保持 `"strict": true`，按报错补上类型 |
 
 ## 🎯 动手练习
@@ -189,7 +296,7 @@ src/App.tsx(4,9): error TS6133: 'total' is declared but its value is never read.
 
 ## 📌 一句话总结
 
-开发服务器不查类型，看红色波浪线或跑 npm run build。
+变量靠推断，参数必须写类型；开发服务器不查类型，要跑 npm run build。
 
 ## 下一章
 
