@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">两个驱动做的是同一件事，只能二选一</div>
+<div class="layer c-cs"><div class="name">你的代码</div><div class="desc"><span class="mono">MySqlConnection</span>、<span class="mono">MySqlCommand</span>、<span class="mono">MySqlDataReader</span>、<span class="mono">MySqlDataAdapter</span><br>两个驱动的类名一模一样，区别只在文件开头的 using</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="row2">
+<div class="box c-drv"><h3>MySql.Data（本书主线）</h3><div class="mono">using MySql.Data.MySqlClient;</div><div class="small">Oracle 官方，NuGet 包 MySql.Data<br>dll：MySql.Data.dll + 13 个依赖 dll</div></div>
+<div class="box c-tool"><h3>MySqlConnector</h3><div class="mono">using MySqlConnector;</div><div class="small">社区开发，NuGet 包 MySqlConnector<br>dll：MySqlConnector.dll + 几个依赖 dll</div></div></div>
+<div class="arrow"><b>↓</b>同样的 MySQL 协议，同样的 3306 端口</div>
+<div class="layer c-db"><div class="name">MySQL 服务器</div><div class="desc">服务器分不出你用的是哪个驱动</div></div>
+</div></body></html>
