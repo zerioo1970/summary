@@ -1,0 +1,10 @@
+$ mysql -h 127.0.0.1 -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch28/examples.sql;
+INSERT INTO book_author VALUES (10, 1, '作者');
+INSERT INTO book_author VALUES (999, 1, '作者');
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch28/exercises.sql;
+UPDATE dept SET name='华东销售部' WHERE id=1;
+SELECT d.name, COUNT(*) AS employee_count FROM employee e JOIN dept d ON d.id=e.dept_id GROUP BY d.id,d.name;
+DROP DATABASE ch28_test;
+exit
