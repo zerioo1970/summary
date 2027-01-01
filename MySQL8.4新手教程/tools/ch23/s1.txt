@@ -1,0 +1,11 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT name,price FROM product WHERE price > (SELECT AVG(price) FROM product) ORDER BY price DESC,id;
+SELECT name FROM customer WHERE id IN (SELECT customer_id FROM orders WHERE status=0) ORDER BY id;
+SELECT c.id,c.name FROM customer c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status=4) ORDER BY c.id;
+SELECT x.customer_id,x.total_amount FROM (SELECT customer_id,SUM(amount) AS total_amount FROM orders GROUP BY customer_id) x WHERE x.total_amount>=100000 ORDER BY x.total_amount DESC;
+SELECT (SELECT customer_id FROM orders) AS customer_id;
+SELECT id FROM customer WHERE id IN (1,2,3) UNION SELECT customer_id FROM orders WHERE customer_id IN (1,2,3) ORDER BY id;
+SELECT id FROM customer WHERE id IN (1,2,3) UNION ALL SELECT customer_id FROM orders WHERE customer_id IN (1,2,3) ORDER BY id;
+SELECT name, 'customer' AS source FROM customer WHERE city='上海' UNION ALL SELECT name, 'employee' FROM employee WHERE dept_id=3 ORDER BY source,name;
+exit

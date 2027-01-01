@@ -164,7 +164,7 @@
 22. [外连接：LEFT JOIN](docs/第22章-外连接.md)
     - 左表的行全部保留、右表没配上的填 NULL；查“没有下过订单的客户”
     - 条件写在 `ON` 里和写在 `WHERE` 里结果不同；MySQL 没有 `FULL JOIN`，用 `UNION` 代替；自连接查员工的上级
-23. 子查询和 UNION
+23. [子查询和 UNION](docs/第23章-子查询和UNION.md)
     - 标量子查询、`IN` 子查询、`EXISTS`、放在 FROM 里的派生表；什么时候改写成 JOIN
     - `UNION` 和 `UNION ALL` 的区别（去重要排序，更慢）
 24. 公用表表达式：WITH
