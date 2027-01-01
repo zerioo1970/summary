@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">数组：一个变量里按编号存好几个值</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:18px;margin:10px 0 2px">
+ <span class="mono" style="padding:6px 6px">cities=(</span>
+ <span style="background:#e3f2fd;padding:6px 12px">北京</span><span style="background:#e8f5e9;padding:6px 12px">上海</span><span style="background:#fff3e0;padding:6px 12px">广州</span>
+ <span class="mono" style="padding:6px 6px">)</span>
+</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:14px;margin-bottom:12px" class="mono">
+ <span style="width:86px"></span><span style="width:60px;text-align:center">[0]</span><span style="width:60px;text-align:center">[1]</span><span style="width:60px;text-align:center">[2]</span>
+</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:34%">写法</th><th style="width:30%">作用</th><th>实测结果</th></tr>
+ <tr><td class="mono">"${cities[0]}"</td><td>第 1 个（编号从 0 开始）</td><td>北京</td></tr>
+ <tr><td class="mono">"${cities[@]}"</td><td>全部，每个保持独立</td><td>北京 上海 广州</td></tr>
+ <tr><td class="mono">"${#cities[@]}"</td><td>有几个</td><td>3</td></tr>
+ <tr><td class="mono">cities+=(深圳)</td><td>追加到最后</td><td>4 个</td></tr>
+ <tr><td class="mono">cities[1]=杭州</td><td>改第 2 个</td><td>北京 杭州 广州 深圳</td></tr>
+ <tr><td class="mono">files=( *.log )</td><td>把一批文件名存进数组</td><td>my notes.log 是一个元素</td></tr>
+ <tr><td class="mono">mapfile -t lines &lt; 文件</td><td>文件的每一行存成一个元素</td><td>staff.csv：7 个</td></tr>
+</table>
+<div class="note">$cities 不写方括号只得到第 1 个（北京）。遍历用 for x in "${cities[@]}"，一定要加双引号。第 18 章的 ${PIPESTATUS[@]} 就是一个数组。</div>
+</div></body></html>
