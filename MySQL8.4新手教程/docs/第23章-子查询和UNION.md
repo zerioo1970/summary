@@ -269,7 +269,7 @@ MySQL 返回 `ERROR 1222 (21000): The used SELECT statements have a different nu
 | 标量、`IN`、`EXISTS` 子查询 | 写法基本相同 | 多行放进标量位置都会报错 |
 | 派生表必须有别名 | 派生表必须有别名 | 两者规则相同 |
 | `UNION` / `UNION ALL` | `UNION` / `UNION ALL` | 列数和对应类型要求相同 |
-| 支持 `INTERSECT`、`EXCEPT` | MySQL 8.4 不支持这两个运算符 | 交集可用 `INNER JOIN`/`EXISTS`，差集可用 `NOT EXISTS` |
+| 支持 `INTERSECT`、`EXCEPT` | MySQL 8.4 也支持 `INTERSECT`、`EXCEPT` | 8.4 还支持 `ALL`；组合多个集合运算时要核对优先级与重复行语义 |
 
 ## 下一章
 
