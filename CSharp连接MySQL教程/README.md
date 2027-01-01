@@ -66,7 +66,7 @@
 | 三 建立连接 | 11–14 | ✅ |
 | 四 执行 SQL | 15–23 | ✅ |
 | 五 存储过程 | 24–26 | ✅ |
-| 六 数据类型、中文和日期 | 27–29 | ✍ 2/3 |
+| 六 数据类型、中文和日期 | 27–29 | ✅ |
 | 七 WebForm 实战和发布 | 30–35 | 📝 |
 | 八 对照和进阶 | 36–37 | 📝 |
 | 附录 | A–E | 📝 |
@@ -120,7 +120,7 @@
 
 27. **[MySQL 类型和 C# 类型对照](docs/%E7%AC%AC27%E7%AB%A0-MySQL%E7%B1%BB%E5%9E%8B%E5%92%8CCSharp%E7%B1%BB%E5%9E%8B%E5%AF%B9%E7%85%A7.md)**：signed / unsigned 整数、decimal / double、tinyint(1) 和 bool、文本、二进制
 28. **[中文和 utf8mb4](docs/%E7%AC%AC28%E7%AB%A0-%E4%B8%AD%E6%96%87%E5%92%8Cutf8mb4.md)**：utf8mb3 与 utf8mb4，表/连接/WebForm 三处编码，错误 1366 和已经损坏的 `???`
-29. **日期时间**：datetime 和 timestamp、零日期 `0000-00-00`、时区
+29. **[日期时间](docs/%E7%AC%AC29%E7%AB%A0-%E6%97%A5%E6%9C%9F%E6%97%B6%E9%97%B4.md)**：DATE / DATETIME / TIMESTAMP、DateTime 参数和半开区间、零日期兼容、会话时区
 
 ### 第七部分 WebForm 实战和发布
 
