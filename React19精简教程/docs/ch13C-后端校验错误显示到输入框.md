@@ -116,7 +116,8 @@ export async function deleteProduct(id: number): Promise<void> {
 
 - 多了 `serverErrors` 这个 state，存服务器返回的字段错误；
 - 多了 `errorOf` 函数：每个字段显示哪条错误，前端检查到的优先，没有就显示服务器给的；
-- 多了 `clearServerError` 函数：编号、名称、单价的 `onChange` 里都调用它，清掉这个字段的旧错误；
+- 多了 `clearServerError` 函数：编号、名称、分类、单价的 `onChange` 里都调用它，清掉这个字段的旧错误；
+- 分类下拉框下面也显示 `serverErrors.category`：前端选不出错的分类，但后端仍可能拒绝（比如后端的分类列表改了）。凡是后端可能返回错误的字段，都要有地方显示，否则只看到「请修改标红的项」却找不到红字；
 - `catch` 里用 `err instanceof ApiError` 判断，是就取出 `fieldErrors`；
 - 三个输入框下面改成显示 `codeMessage` 等。
 
@@ -260,12 +261,20 @@ export function ProductForm({ title = '录入新产品', initial, onSubmit }: Pr
       {nameMessage && <span className="error">{nameMessage}</span>}
       <label>
         分类{' '}
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <select
+          value={category}
+          onChange={(e) => {
+            setCategory(e.target.value)
+            clearServerError('category')
+          }}
+        >
           <option value="探头">探头</option>
           <option value="主机">主机</option>
           <option value="耗材">耗材</option>
         </select>
       </label>
+      {/* 分类是下拉框，前端不会选错，但后端仍可能拒绝（例如后端的分类列表改了），所以也要显示服务器的错误 */}
+      {serverErrors.category && <span className="error">{serverErrors.category}</span>}
       <label>单价 <input value={price} onChange={handlePriceChange} /></label>
       {priceMessage && <span className="error">{priceMessage}</span>}
       {/* type="submit"：点击或在输入框里按回车都会触发表单的 onSubmit */}
@@ -536,12 +545,20 @@ export function ProductForm({ title = '录入新产品', initial, onSubmit }: Pr
       {nameMessage && <span className="error">{nameMessage}</span>}
       <label>
         分类{' '}
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <select
+          value={category}
+          onChange={(e) => {
+            setCategory(e.target.value)
+            clearServerError('category')
+          }}
+        >
           <option value="探头">探头</option>
           <option value="主机">主机</option>
           <option value="耗材">耗材</option>
         </select>
       </label>
+      {/* 分类是下拉框，前端不会选错，但后端仍可能拒绝（例如后端的分类列表改了），所以也要显示服务器的错误 */}
+      {serverErrors.category && <span className="error">{serverErrors.category}</span>}
       <label>单价 <input value={price} onChange={handlePriceChange} /></label>
       {priceMessage && <span className="error">{priceMessage}</span>}
       <label>

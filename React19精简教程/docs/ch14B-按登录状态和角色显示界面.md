@@ -120,7 +120,7 @@ export function ListPage() {
   const { state, addProduct, deleteProduct, restockProduct } = useProducts()
   // 登录后才能录入新产品
   const { user } = useAuth()
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
   // 删除、入库失败时显示的原因（例如「还有库存，不能删除」）
   const [actionError, setActionError] = useState('')
@@ -188,7 +188,7 @@ export function ListPage() {
 | --- | --- | --- | --- |
 | 未登录 | 登录 | 0 个 | 显示「登录后才能录入新产品」 |
 | 张三（销售） | 张三（销售） 退出 | 0 个 | 显示 |
-| 点「退出」 | 登录 | 0 个 | 不显示 |
+| 点「退出」 | 登录 | 0 个 | 显示「登录后才能录入新产品」（和未登录时一样） |
 | 系统管理员（管理员） | 系统管理员（管理员） 退出 | 每行一个 | 显示 |
 
 `user?.role === 'admin'` 用了第 12C 章练习 1 里的可选链：没登录时 `user` 是 `null`，`user?.role` 得到 `undefined`，比较结果是 `false`，不会报错。

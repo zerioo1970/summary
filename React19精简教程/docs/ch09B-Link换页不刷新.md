@@ -151,6 +151,8 @@ body {
 
 **① 换成普通的 a。** 把「关于」那个 `Link` 换成 `<a href="/about">关于</a>`，再按上面的方法放标记、点它。实测：地址同样变成 `/about`，但 `window.__mark` 变成了 `undefined`，「网络」里重新请求了 `/src/main.tsx`，整个应用重新加载。对用户来说页面会闪一下；更麻烦的是所有 state 都回到初始值。改回 `Link`。
 
+注意 `Link` 保住的是「整个应用没有重新启动」：`App`、页头这些 `Routes` 外面的组件一直在，它们的 state 也还在。但被换下去的页面组件（比如从列表切到「关于」时的 `ListPage`）会从页面上移除，按第 4D 章的规则，它的 state 照样清空。第 9C 章会遇到这个问题。
+
 **② 属性写成 href。** 写成 `<Link href="/about">`，`npx tsc -b` 报：
 
 ```text

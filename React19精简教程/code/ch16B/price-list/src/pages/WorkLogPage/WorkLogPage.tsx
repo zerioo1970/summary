@@ -87,8 +87,8 @@ export function WorkLogPage() {
     <section>
       <QueryPanel onSearch={handleSearch} />
       <div className="panel">
-        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空 */}
-        <h2>查询结果{loading ? '（查询中…）' : `（共 ${rows.length} 条）`}</h2>
+        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空；查询失败时不显示条数，免得把旧条数当成新结果 */}
+        <h2>查询结果{loading ? '（查询中…）' : error ? '' : `（共 ${rows.length} 条）`}</h2>
         {/* 🟨 第 16B 章：删除失败的原因显示在表格上方 */}
         {actionError && <p className="error">{actionError}</p>}
         {error ? (

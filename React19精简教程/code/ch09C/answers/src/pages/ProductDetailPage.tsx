@@ -31,7 +31,9 @@ export function ProductDetailPage({ state }: ProductDetailPageProps) {
       <p>
         <Link to="/">← 返回列表</Link>
       </p>
-      {product ? <ProductCard product={product} /> : <p className="empty">找不到编号为 {id} 的产品</p>}
+      {/* key 换成产品 id：从 /products/1 点到 /products/2 时，React 把它当成一张新卡片重建，
+          否则卡片留在原位置被复用，询价数量会带到下一个产品上 */}
+      {product ? <ProductCard key={product.id} product={product} /> : <p className="empty">找不到编号为 {id} 的产品</p>}
       <p>
         {prev ? <Link to={`/products/${prev.id}`}>上一个：{prev.name}</Link> : '已经是第一个'}
         {' | '}

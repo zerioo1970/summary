@@ -154,7 +154,7 @@ const r = await fetch('/api/products'); [r.status, r.headers.get('content-type')
 | --- | --- | --- |
 | 接口返回了 404 或 409，页面却当作成功处理 | `fetch` 收到错误状态码不抛错，`response.ok` 为 `false` | 每次请求后检查 `response.ok`，不对就主动 `throw`（第 7C、12A 章的写法） |
 | 状态码是 200，`response.json()` 却报 `Unexpected token '<'` | 地址写错，服务器返回了网页（`Content-Type: text/html`） | 在「网络」面板里看这条请求的 `Content-Type` 和响应内容，核对地址 |
-| 给 GET 请求加了请求体，控制台报 `TypeError: Failed to execute 'fetch' on 'Window': Request with GET/HEAD method cannot have body.` | GET 只能用地址表达要什么，不能带请求体 | 查询条件放在地址里（如 `/api/products/3`）；要提交内容就用 POST 或 PUT |
+| 给 GET 请求加了请求体，控制台报 `TypeError: Failed to execute 'fetch' on 'Window': Request with GET/HEAD method cannot have body.` | GET 只能用地址表达要什么，不能带请求体 | 查询条件放在地址问号后面（如 `/api/products?keyword=探头`，第 16A 章讲）；要提交内容就用 POST 或 PUT |
 | 在 PowerShell 里执行 `curl -v ...` 报参数错误，或者输出格式和本章不一样（⚠️ 未实机验证） | 旧版 PowerShell 里 `curl` 是 `Invoke-WebRequest` 的别名 | 写成 `curl.exe` |
 
 ## 🎯 动手练习

@@ -55,7 +55,7 @@ export type LoadState =
   | { status: 'error'; message: string }
   | { status: 'success'; products: Product[] }
 
-// 名字必须以 use 开头：React 和 lint 工具靠这个识别它是 Hook，按 Hook 的规则检查
+// 名字以 use 开头是约定：lint 靠它认出这是 Hook，按 Hook 的规则检查（React 运行时并不看名字）
 export function useProducts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
 
@@ -119,7 +119,7 @@ npm run preview
 
 #### 🔍 拆解运行结果
 
-`npm run build` 的输出（实测，文件名里的随机串每次内容变化时都会变）：
+`npm run build` 的输出（实测。文件名中间那一串叫内容哈希，由文件内容算出：内容不变它就不变，内容一变它就变）：
 
 ```text
 vite v8.3.5 building client environment for production...

@@ -275,7 +275,7 @@ dotnet run
 - 直接打开 `http://localhost:5080/products/2`：显示线阵探头 L12-5。第一个请求 `GET /products/2` 返回的是 `index.html`（200），React Router 再按地址显示详情页。
 - 用 admin 登录、删除、编辑，都和开发时一样。
 
-部署到服务器时，执行 `dotnet publish -c Release`，把发布输出的文件夹交给 IIS 等托管。IIS 托管 ASP.NET Core 的步骤（安装 Hosting Bundle、应用池选「无托管代码」等）见仓库里的 Minimal API 教程（21 章版）（⚠️ 本教程未实机验证 IIS 部署）。
+部署到服务器时，执行 `dotnet publish -c Release`，把发布输出的文件夹交给 IIS 等托管。IIS 托管 ASP.NET Core 的步骤（安装 Hosting Bundle、应用池选「无托管代码」等）见微软官方文档 [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/)（⚠ 本教程未实机验证 IIS 部署）。
 
 #### 改坏一处试试
 
@@ -322,7 +322,7 @@ dotnet run
 
 ## 下一章
 
-你已经用 React 19 + TypeScript 做出一个连接 ASP.NET Core 接口、能增删改查、带登录的系统，并能把它作为一个网站部署。下一步可以给 Minimal API 接上数据库（比如仓库里的 Dapper 教程、EF Core 教程），或者给登录加上真正的身份认证。
+你已经用 React 19 + TypeScript 做出一个连接 ASP.NET Core 接口、能增删改查、带登录界面的系统，并能把它作为一个网站部署。下一步可以给 Minimal API 接上数据库（例如用 Dapper 或 EF Core），或者给登录加上真正的身份认证：现在的登录只决定界面显示什么，后端接口并不检查是谁在调用（第 14B 章）。
 
 第 16 部分是综合实战：回到本地模拟接口，用三个小章做一个「上面查询条件、中间结果表格、下面录入表单」的工作记录页。第 16A 章先做查询条件和结果表格。
 

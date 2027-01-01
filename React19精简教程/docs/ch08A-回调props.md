@@ -321,6 +321,7 @@ src/App.tsx(78,55): error TS2322: Type '(p: string) => void' is not assignable t
 | --- | --- | --- |
 | 写成 `onDelete={handleDelete(1)}`，报 `TS2322: Type 'void' is not assignable to type '(id: number) => void'.` | 传的是调用结果，不是函数（第 4B 章） | 传函数本身 `onDelete={handleDelete}`；子组件里要带参数时写 `() => onDelete(p.id)` |
 | 子组件里改了 props 里的数组（如 `products.splice(...)`），页面不更新或乱掉 | 数据归父组件所有，子组件改的是父组件的原数组，React 不知道数据变了 | 子组件只调用回调（`onDelete(id)`），由父组件生成新数组 |
+| 页面还在「加载中」或「加载失败」时就录入，表单提示「已录入」，表格里却没有 | `handleAdd` 开头 `if (state.status !== 'success') return`，数据还没加载好就直接返回了；表单只负责调用 `onAdd`，并不知道父组件没有处理 | 数据加载成功前不显示表单，或者让 `onAdd` 返回成败由表单显示（第 12C 章处理失败反馈） |
 | 新增的产品刷新后就没了 | 数据只在浏览器内存的 state 里，`products.json` 是只读的静态文件 | 正常现象。要持久保存，需要后端接口把数据写进数据库（第 12A 章） |
 
 ## 🎯 动手练习

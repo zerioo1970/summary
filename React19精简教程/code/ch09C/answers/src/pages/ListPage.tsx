@@ -16,7 +16,7 @@ type ListPageProps = {
 }
 
 export function ListPage({ state, onAdd, onDelete, onRestock }: ListPageProps) {
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
 
   const count = state.status === 'success' ? state.products.length : 0

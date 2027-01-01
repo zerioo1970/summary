@@ -137,12 +137,20 @@ export function ProductForm({ title = '录入新产品', initial, onSubmit }: Pr
       {nameMessage && <span className="error">{nameMessage}</span>}
       <label>
         分类{' '}
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <select
+          value={category}
+          onChange={(e) => {
+            setCategory(e.target.value)
+            clearServerError('category')
+          }}
+        >
           <option value="探头">探头</option>
           <option value="主机">主机</option>
           <option value="耗材">耗材</option>
         </select>
       </label>
+      {/* 分类是下拉框，前端不会选错，但后端仍可能拒绝（例如后端的分类列表改了），所以也要显示服务器的错误 */}
+      {serverErrors.category && <span className="error">{serverErrors.category}</span>}
       <label>单价 <input value={price} onChange={handlePriceChange} /></label>
       {priceMessage && <span className="error">{priceMessage}</span>}
       {/* type="submit"：点击或在输入框里按回车都会触发表单的 onSubmit */}

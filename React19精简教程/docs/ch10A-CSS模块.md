@@ -16,7 +16,7 @@
 
 ### 10A.1 CSS Modules 是什么
 
-**白话定义**：CSS Modules 是一种 CSS 文件写法：文件名以 `.module.css` 结尾，里面的类名只在导入它的组件里有效。Vite 会把类名改成带随机后缀的唯一名字（如 `.low` 变成 `_low_qadpa_31`），所以不同文件里的同名类不会冲突。
+**白话定义**：CSS Modules 是一种 CSS 文件写法：文件名以 `.module.css` 结尾，里面的类名只在导入它的组件里有效。Vite 会把类名改成带后缀的唯一名字（如 `.low` 变成 `_low_qadpa_31`，后缀由文件路径算出，不是随机的），所以不同文件里的同名类不会冲突。
 
 **业务场景**：表格的 `.low`（库存不足标红）只属于 `ProductTable`。放进 `ProductTable.module.css` 后，别的组件就算也写了 `.low`，也不会被表格的样式影响。
 
@@ -274,7 +274,7 @@ body {
 
 ### 练习 1
 
-思路：表单专用的样式搬进模块；`.error` 多个组件都在用，属于全局样式，表单里另写一份模块版本，两者互不影响。
+思路：只有表单自己用的样式（`.product-form label`、`.success`）搬进模块；`.error` 列表页、详情页也在用，属于全局样式，留在 `index.css`，表单照旧写 `className="error"`。这也示范了同一个组件里全局类和模块类可以混用。
 
 ```css
 /* src/components/ProductForm.module.css */
@@ -284,18 +284,12 @@ body {
   margin: 6px 0;
 }
 
-.error {
-  display: block;
-  color: #dc2626;
-  font-size: 14px;
-}
-
 .success {
   color: #16a34a;
 }
 ```
 
-`ProductForm.tsx` 里的改动：import 区加 `import styles from './ProductForm.module.css'`；`className="product-form"` 改成 `className={styles.form}`；三处 `className="error"` 改成 `className={styles.error}`；`className="success"` 改成 `className={styles.success}`。完整文件：
+`ProductForm.tsx` 里的改动：import 区加 `import styles from './ProductForm.module.css'`；`className="product-form"` 改成 `className={styles.form}`；三处 `className="error"` 不用改；`className="success"` 改成 `className={styles.success}`。完整文件：
 
 ```tsx
 // src/components/ProductForm.tsx
@@ -358,9 +352,9 @@ export function ProductForm({ onAdd }: ProductFormProps) {
       <h2>录入新产品</h2>
       {/* value 来自 state，onChange 把用户输入写回 state：输入框完全由 React 控制 */}
       <label>编号 <input value={code} onChange={(e) => setCode(e.target.value)} /></label>
-      {triedSubmit && codeError && <span className={styles.error}>{codeError}</span>}
+      {triedSubmit && codeError && <span className="error">{codeError}</span>}
       <label>名称 <input value={name} onChange={(e) => setName(e.target.value)} /></label>
-      {triedSubmit && nameError && <span className={styles.error}>{nameError}</span>}
+      {triedSubmit && nameError && <span className="error">{nameError}</span>}
       <label>
         分类{' '}
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -370,7 +364,7 @@ export function ProductForm({ onAdd }: ProductFormProps) {
         </select>
       </label>
       <label>单价 <input value={price} onChange={handlePriceChange} /></label>
-      {triedSubmit && priceError && <span className={styles.error}>{priceError}</span>}
+      {triedSubmit && priceError && <span className="error">{priceError}</span>}
       {/* type="submit"：点击或在输入框里按回车都会触发表单的 onSubmit */}
       <button type="submit">保存</button>
       {message && <p className={styles.success}>{message}</p>}

@@ -47,7 +47,7 @@ export type LoadState =
   | { status: 'error'; message: string }
   | { status: 'success'; products: Product[] }
 
-// 名字必须以 use 开头：React 和 lint 工具靠这个识别它是 Hook，按 Hook 的规则检查
+// 名字以 use 开头是约定：lint 靠它认出这是 Hook，按 Hook 的规则检查（React 运行时并不看名字）
 export function useProducts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
 
@@ -298,7 +298,7 @@ export type LoadState =
   | { status: 'error'; message: string }
   | { status: 'success'; products: Product[] }
 
-// 名字必须以 use 开头：React 和 lint 工具靠这个识别它是 Hook，按 Hook 的规则检查
+// 名字以 use 开头是约定：lint 靠它认出这是 Hook，按 Hook 的规则检查（React 运行时并不看名字）
 export function useProducts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   // 练习 2：每调用一次 reload 加 1，它在依赖数组里，变了就重新加载

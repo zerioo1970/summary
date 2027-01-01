@@ -136,7 +136,7 @@ export type LoadState =
   | { status: 'error'; message: string }
   | { status: 'success'; products: Product[] }
 
-// 名字必须以 use 开头：React 和 lint 工具靠这个识别它是 Hook，按 Hook 的规则检查
+// 名字以 use 开头是约定：lint 靠它认出这是 Hook，按 Hook 的规则检查（React 运行时并不看名字）
 export function useProducts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
 
@@ -406,7 +406,7 @@ export type LoadState =
   | { status: 'error'; message: string }
   | { status: 'success'; products: Product[] }
 
-// 名字必须以 use 开头：React 和 lint 工具靠这个识别它是 Hook，按 Hook 的规则检查
+// 名字以 use 开头是约定：lint 靠它认出这是 Hook，按 Hook 的规则检查（React 运行时并不看名字）
 export function useProducts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
 
@@ -550,7 +550,7 @@ import { ProductForm } from '../components/ProductForm.tsx'
 export function ListPage() {
   // 加载和增删改的细节都在 useProducts 里，列表页只拿结果
   const { state, addProduct, deleteProduct, restockProduct, shipProduct } = useProducts()
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
 
   const count = state.status === 'success' ? state.products.length : 0

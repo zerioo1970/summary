@@ -152,7 +152,7 @@ import { ProductForm } from '../components/ProductForm.tsx'
 export function ListPage() {
   // 加载和增删改的细节都在 useProducts 里，列表页只拿结果
   const { state, addProduct, deleteProduct, restockProduct } = useProducts()
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
   // 删除、入库失败时显示的原因（例如「还有库存，不能删除」）
   const [actionError, setActionError] = useState('')
@@ -267,8 +267,9 @@ export function ListPage() {
 - 「耦合剂 250ml」点「入库 +1」后立刻看：这一行显示「处理中…」，两个按钮是灰的；约半秒后恢复，库存加 1。
 - 其他行的按钮不受影响。
 - 第 12B 章练习 2 的「同一行快速点两次只加 1」不会再发生。
+- 先点「耦合剂」的「入库 +1」，马上再点「探头保护套」的「入库 +1」：两行同时显示「处理中…」，各自响应后各自恢复。
 
-提示：在 `ListPage` 里用一个 `useState<number | null>(null)` 记住正在处理的那一行的 id，传给 `ProductTable`。`number | null` 表示「要么是数字，要么是 null（没有）」。
+提示：在 `ListPage` 里用 `useState<number[]>([])` 记住正在处理的那些行的 id，传给 `ProductTable`。开始时把 id 加进数组，结束时把它去掉，两步都用更新函数（第 4C 章）。数组的 `includes(x)` 判断 `x` 在不在数组里。
 
 卡住了看文末参考答案。
 
@@ -325,7 +326,9 @@ export function ListPage() {
 
 ### 练习 2
 
-思路：「正在处理哪一行」只有一个值，用 `busyId` 记住；开始时设成这一行的 id，在 `finally` 里设回 `null`。表格按 `busyId === p.id` 决定这一行的按钮是否禁用。
+思路：可能同时有好几行在处理，所以用数组 `busyIds`：开始时把这一行的 id 加进去，在 `finally` 里只去掉这一行。表格按 `busyIds.includes(p.id)` 决定这一行的按钮是否禁用。
+
+为什么不用一个 `busyId` 记一行：先点 A 行、再点 B 行，`busyId` 就被改成 B，A 行还没处理完按钮就恢复可点了；A 先结束时又把 `busyId` 设回 `null`，B 行也提前恢复。用数组、只去掉自己那一项，各行互不干扰。
 
 ```tsx
 // src/pages/ListPage.tsx
@@ -341,12 +344,12 @@ import { ProductForm } from '../components/ProductForm.tsx'
 export function ListPage() {
   // 加载和增删改的细节都在 useProducts 里，列表页只拿结果
   const { state, addProduct, deleteProduct, restockProduct } = useProducts()
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
   // 删除、入库失败时显示的原因（例如「还有库存，不能删除」）
   const [actionError, setActionError] = useState('')
-  // 练习 2：正在处理的那一行的 id，没有就是 null
-  const [busyId, setBusyId] = useState<number | null>(null)
+  // 练习 2：正在处理的那些行的 id。可能同时有好几行在处理，所以用数组，不用单个 id
+  const [busyIds, setBusyIds] = useState<number[]>([])
 
   // 表格只负责报告「点了哪一行」，调用接口、处理失败在这里做
   async function handleDelete(id: number) {
@@ -356,25 +359,29 @@ export function ListPage() {
       return
     }
     setActionError('')
-    setBusyId(id)
+    // 用更新函数：两行几乎同时开始时，第二次要在第一次的基础上再加
+    setBusyIds((prev) => [...prev, id])
     try {
       await deleteProduct(id)
     } catch (err) {
       setActionError(`删除失败：${err instanceof Error ? err.message : String(err)}`)
     } finally {
-      setBusyId(null)
+      // 只去掉自己这一行，别的行还在处理的不受影响
+      setBusyIds((prev) => prev.filter((x) => x !== id))
     }
   }
 
   async function handleRestock(id: number) {
     setActionError('')
-    setBusyId(id)
+    // 用更新函数：两行几乎同时开始时，第二次要在第一次的基础上再加
+    setBusyIds((prev) => [...prev, id])
     try {
       await restockProduct(id)
     } catch (err) {
       setActionError(`入库失败：${err instanceof Error ? err.message : String(err)}`)
     } finally {
-      setBusyId(null)
+      // 只去掉自己这一行，别的行还在处理的不受影响
+      setBusyIds((prev) => prev.filter((x) => x !== id))
     }
   }
 
@@ -396,7 +403,7 @@ export function ListPage() {
       (p) => p.name.toLowerCase().includes(k) || p.code.toLowerCase().includes(k),
     )
     // 传的是上面包了一层错误处理的函数
-    content = <ProductTable products={visible} busyId={busyId} onDelete={handleDelete} onRestock={handleRestock} />
+    content = <ProductTable products={visible} busyIds={busyIds} onDelete={handleDelete} onRestock={handleRestock} />
   }
 
   return (
@@ -414,7 +421,7 @@ export function ListPage() {
 
 ```tsx
 // src/components/ProductTable.tsx
-// 练习 2 之后的版本：多了 busyId
+// 练习 2 之后的版本：多了 busyIds
 // 只负责显示表格。数据从 props 来；点了按钮不自己改数据，而是调用父组件给的函数「通知」它
 import { Link } from 'react-router'
 import type { Product } from '../types.ts'
@@ -423,14 +430,14 @@ import styles from './ProductTable.module.css'
 
 type ProductTableProps = {
   products: Product[]
-  // 正在处理的那一行。这一行的按钮禁用，避免重复点击
-  busyId: number | null
+  // 正在处理的那些行的 id。这些行的按钮禁用，避免重复点击
+  busyIds: number[]
   // 回调 props：类型写清楚「调用时传什么参数、返回什么」。void 表示不关心返回值
   onDelete: (id: number) => void
   onRestock: (id: number) => void
 }
 
-export function ProductTable({ products, busyId, onDelete, onRestock }: ProductTableProps) {
+export function ProductTable({ products, busyIds, onDelete, onRestock }: ProductTableProps) {
   if (products.length === 0) {
     return <p className="empty">暂无产品</p>
   }
@@ -458,13 +465,13 @@ export function ProductTable({ products, busyId, onDelete, onRestock }: ProductT
             <td>{p.price.toLocaleString()}</td>
             <td className={p.stock < 5 ? styles.low : undefined}>{p.stock}</td>
             <td>
-              <button type="button" disabled={busyId === p.id} onClick={() => onRestock(p.id)}>
+              <button type="button" disabled={busyIds.includes(p.id)} onClick={() => onRestock(p.id)}>
                 入库 +1
               </button>{' '}
-              <button type="button" disabled={busyId === p.id} onClick={() => onDelete(p.id)}>
+              <button type="button" disabled={busyIds.includes(p.id)} onClick={() => onDelete(p.id)}>
                 删除
               </button>
-              {busyId === p.id && ' 处理中…'}
+              {busyIds.includes(p.id) && ' 处理中…'}
             </td>
           </tr>
         ))}

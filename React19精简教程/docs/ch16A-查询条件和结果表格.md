@@ -700,8 +700,8 @@ export function WorkLogPage() {
     <section>
       <QueryPanel onSearch={handleSearch} />
       <div className="panel">
-        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空 */}
-        <h2>查询结果{loading ? '（查询中…）' : `（共 ${rows.length} 条）`}</h2>
+        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空；查询失败时不显示条数，免得把旧条数当成新结果 */}
+        <h2>查询结果{loading ? '（查询中…）' : error ? '' : `（共 ${rows.length} 条）`}</h2>
         {error ? <p className="error">查询失败：{error}</p> : <ResultTable rows={rows} />}
       </div>
     </section>
@@ -718,6 +718,7 @@ export function WorkLogPage() {
 | `finally` 里 `setLoading(false)` | 成功、失败都要关掉「查询中」，写在 `finally` 不会漏 |
 | `handleSearch` 先 `setLoading(true)` 再 `setCriteria(next)` | 打开「查询中」放在事件里做，effect 里只在结果回来后改 state |
 | `error ? ... : <ResultTable />` | 查询失败时显示原因，不显示表格，免得用户把旧结果当成新结果 |
+| 标题里的 `error ? '' : ...` | 查询失败时标题也不显示条数，理由同上 |
 
 ### 3.9 路由：`src/App.tsx`
 
@@ -1030,8 +1031,8 @@ export function WorkLogPage() {
     <section>
       <QueryPanel onSearch={handleSearch} />
       <div className="panel">
-        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空 */}
-        <h2>查询结果{loading ? '（查询中…）' : `（共 ${rows.length} 条）`}</h2>
+        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空；查询失败时不显示条数，免得把旧条数当成新结果 */}
+        <h2>查询结果{loading ? '（查询中…）' : error ? '' : `（共 ${rows.length} 条）`}</h2>
         {/* 🟨 练习 2：显示的是生效的条件 criteria，不是输入框里正在改的内容 */}
         <p>当前条件：{describe(criteria)}</p>
         {error ? <p className="error">查询失败：{error}</p> : <ResultTable rows={rows} />}

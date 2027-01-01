@@ -37,9 +37,9 @@ graph TB
 
 1. 在 Chrome 或 Edge 的扩展商店搜索「React Developer Tools」，安装 React 官方（Meta）发布的那个。
 2. 打开 `http://localhost:5173/`，按 `F12`。开发者工具的标签页里多了「⚛ Components」和「⚛ Profiler」。没看到的话，点标签栏右边的 `»` 找一找，或者关掉开发者工具重新打开。
-3. 点「⚛ Components」。左边是组件树：`App`、`AuthProvider`、`PageHeader`、`ListPage`、`ProductTable`……和你写的组件一一对应。
-4. 点选 `ListPage`，右边能看到它的 hooks：`useProducts` 里的 state（加载状态和产品列表）、`keyword`、`actionError` 等。
-5. 在搜索框里输入几个字，看右边 `keyword` 的值跟着变；点「入库 +1」，看产品列表里那一行的 `stock` 跟着变。
+3. 点「⚛ Components」。左边是组件树，从外到内大致是 `BrowserRouter`、`AuthProvider`、`App`、`PageHeader`、`ListPage`、`ProductTable`……中间还夹着 `Routes`、`RenderedRoute` 这类 React Router 自己的组件，可以略过，其余和你写的组件一一对应。
+4. 点选 `ListPage`，右边能看到它的 hooks。注意列表里一般**不显示变量名**：`useState` 按调用顺序显示成一行行 `State: 值`，自定义 Hook 显示成去掉 `use` 的名字（如 `Products`）。要对照变量名，就按代码里 `useState` 的先后顺序数，或者点 hooks 区解析名字的按钮（如果你的扩展版本有）。
+5. 在搜索框里输入几个字，看右边对应 `keyword` 的那一行 `State` 跟着变；点「入库 +1」，看产品列表里那一行的 `stock` 跟着变。
 
 还有一个顺手的用法：左上角有个「选择元素」的图标，点它，再点页面上的某个按钮，组件树会跳到渲染这个按钮的组件。接手别人的代码、不知道某块界面是哪个文件写的时，这个功能很有用。
 

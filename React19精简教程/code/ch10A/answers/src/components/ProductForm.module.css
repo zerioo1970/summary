@@ -5,12 +5,6 @@
   margin: 6px 0;
 }
 
-.error {
-  display: block;
-  color: #dc2626;
-  font-size: 14px;
-}
-
 .success {
   color: #16a34a;
 }

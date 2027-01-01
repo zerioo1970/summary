@@ -11,7 +11,7 @@ import { ProductForm } from '../components/ProductForm.tsx'
 export function ListPage() {
   // 加载和增删改的细节都在 useProducts 里，列表页只拿结果
   const { state, addProduct, deleteProduct, restockProduct, shipProduct } = useProducts()
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
 
   const count = state.status === 'success' ? state.products.length : 0

@@ -68,8 +68,8 @@ export function WorkLogPage() {
     <section>
       <QueryPanel onSearch={handleSearch} />
       <div className="panel">
-        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空 */}
-        <h2>查询结果{loading ? '（查询中…）' : `（共 ${rows.length} 条）`}</h2>
+        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空；查询失败时不显示条数，免得把旧条数当成新结果 */}
+        <h2>查询结果{loading ? '（查询中…）' : error ? '' : `（共 ${rows.length} 条）`}</h2>
         {/* 🟨 练习 2：显示的是生效的条件 criteria，不是输入框里正在改的内容 */}
         <p>当前条件：{describe(criteria)}</p>
         {error ? <p className="error">查询失败：{error}</p> : <ResultTable rows={rows} />}

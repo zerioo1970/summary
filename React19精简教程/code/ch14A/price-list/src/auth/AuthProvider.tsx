@@ -11,7 +11,7 @@ type AuthProviderProps = {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  // 当前用户只存在浏览器内存里：刷新页面就回到「未登录」（练习 2 解决）
+  // 当前用户只存在浏览器内存里：刷新页面就回到「未登录」（练习 1 解决）
   const [user, setUser] = useState<User | null>(null)
 
   async function login(username: string, password: string) {

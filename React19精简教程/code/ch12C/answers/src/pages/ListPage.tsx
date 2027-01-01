@@ -11,12 +11,12 @@ import { ProductForm } from '../components/ProductForm.tsx'
 export function ListPage() {
   // 加载和增删改的细节都在 useProducts 里，列表页只拿结果
   const { state, addProduct, deleteProduct, restockProduct } = useProducts()
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
   // 删除、入库失败时显示的原因（例如「还有库存，不能删除」）
   const [actionError, setActionError] = useState('')
-  // 练习 2：正在处理的那一行的 id，没有就是 null
-  const [busyId, setBusyId] = useState<number | null>(null)
+  // 练习 2：正在处理的那些行的 id。可能同时有好几行在处理，所以用数组，不用单个 id
+  const [busyIds, setBusyIds] = useState<number[]>([])
 
   // 表格只负责报告「点了哪一行」，调用接口、处理失败在这里做
   async function handleDelete(id: number) {
@@ -26,25 +26,29 @@ export function ListPage() {
       return
     }
     setActionError('')
-    setBusyId(id)
+    // 用更新函数：两行几乎同时开始时，第二次要在第一次的基础上再加
+    setBusyIds((prev) => [...prev, id])
     try {
       await deleteProduct(id)
     } catch (err) {
       setActionError(`删除失败：${err instanceof Error ? err.message : String(err)}`)
     } finally {
-      setBusyId(null)
+      // 只去掉自己这一行，别的行还在处理的不受影响
+      setBusyIds((prev) => prev.filter((x) => x !== id))
     }
   }
 
   async function handleRestock(id: number) {
     setActionError('')
-    setBusyId(id)
+    // 用更新函数：两行几乎同时开始时，第二次要在第一次的基础上再加
+    setBusyIds((prev) => [...prev, id])
     try {
       await restockProduct(id)
     } catch (err) {
       setActionError(`入库失败：${err instanceof Error ? err.message : String(err)}`)
     } finally {
-      setBusyId(null)
+      // 只去掉自己这一行，别的行还在处理的不受影响
+      setBusyIds((prev) => prev.filter((x) => x !== id))
     }
   }
 
@@ -66,7 +70,7 @@ export function ListPage() {
       (p) => p.name.toLowerCase().includes(k) || p.code.toLowerCase().includes(k),
     )
     // 传的是上面包了一层错误处理的函数
-    content = <ProductTable products={visible} busyId={busyId} onDelete={handleDelete} onRestock={handleRestock} />
+    content = <ProductTable products={visible} busyIds={busyIds} onDelete={handleDelete} onRestock={handleRestock} />
   }
 
   return (

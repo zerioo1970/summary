@@ -347,7 +347,7 @@ type ListPageProps = {
 }
 
 export function ListPage({ state, onAdd, onDelete, onRestock }: ListPageProps) {
-  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 App 里
+  // 状态提升：搜索框和表格都要用 keyword，所以放在它们共同的父组件 ListPage 里
   const [keyword, setKeyword] = useState('')
 
   const count = state.status === 'success' ? state.products.length : 0
@@ -386,6 +386,8 @@ export function ListPage({ state, onAdd, onDelete, onRestock }: ListPageProps) {
 
 思路：用 `findIndex` 找到当前产品的下标，下标减 1、加 1 就是前后两个；到头时显示文字而不是链接。
 
+还有一个容易漏掉的地方：在凸阵探头上点 3 次「+」，再点「下一个」。实测如果 `ProductCard` 不写 `key`，线阵探头也显示「询价数量 3」「小计 46,800 元」。原因是 `/products/1` 和 `/products/2` 匹配同一条路由，页面上同一个位置还是同一个 `ProductCard`，React 会复用它，里面 `QuantityPicker` 的 state 也就留着（第 4D 章：只有组件被移除才清空）。给卡片加 `key={product.id}`，id 变了 React 就把它当成新组件重建，数量回到 0。这和第 5A 章列表的 `key` 是同一个机制。
+
 ```tsx
 // src/pages/ProductDetailPage.tsx
 // 两个练习都做完后的版本
@@ -420,7 +422,9 @@ export function ProductDetailPage({ state }: ProductDetailPageProps) {
       <p>
         <Link to="/">← 返回列表</Link>
       </p>
-      {product ? <ProductCard product={product} /> : <p className="empty">找不到编号为 {id} 的产品</p>}
+      {/* key 换成产品 id：从 /products/1 点到 /products/2 时，React 把它当成一张新卡片重建，
+          否则卡片留在原位置被复用，询价数量会带到下一个产品上 */}
+      {product ? <ProductCard key={product.id} product={product} /> : <p className="empty">找不到编号为 {id} 的产品</p>}
       <p>
         {prev ? <Link to={`/products/${prev.id}`}>上一个：{prev.name}</Link> : '已经是第一个'}
         {' | '}

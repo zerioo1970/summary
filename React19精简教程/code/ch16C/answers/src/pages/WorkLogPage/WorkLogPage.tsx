@@ -97,8 +97,8 @@ export function WorkLogPage() {
     <section>
       <QueryPanel onSearch={handleSearch} />
       <div className="panel">
-        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空 */}
-        <h2>查询结果{loading ? '（查询中…）' : `（共 ${rows.length} 条）`}</h2>
+        {/* 查询期间表格保留上一次的结果，只在标题上提示，避免表格闪一下变空；查询失败时不显示条数，免得把旧条数当成新结果 */}
+        <h2>查询结果{loading ? '（查询中…）' : error ? '' : `（共 ${rows.length} 条）`}</h2>
         {actionError && <p className="error">{actionError}</p>}
         {/* 🟨 练习 2 */}
         {savedHidden && <p className="empty">刚保存的记录不符合当前查询条件，所以表格里没有显示</p>}

@@ -33,12 +33,12 @@
 
 ```mermaid
 graph TB
-    A["5173 上的页面<br/>fetch 3001 的接口"] --> B["请求照常发出<br/>服务器照常处理、返回"]
+    A["5173 上的页面<br/>fetch 3001 的接口"] --> B["本例的 GET 请求照常发出<br/>服务器照常处理、返回"]
     B --> C["浏览器检查响应头<br/>没有允许 5173 访问"]
     C --> D["浏览器扣下响应<br/>fetch 报 Failed to fetch"]
 ```
 
-拦截发生在**浏览器**里，不在服务器上：请求其实已经到达服务器并被处理了，只是浏览器不把结果交给页面。
+拦截发生在**浏览器**里，不在服务器上：像本例这样的 GET 请求其实已经到达服务器并被处理了，只是浏览器不把结果交给页面。带 JSON 请求体的 POST、PUT 和 DELETE 不一样：浏览器会先发一个 OPTIONS「预检」请求问服务器允不允许，不允许就根本不发真正的请求（第 15B 章练习 2 会看到）。
 
 #### 💻 最小可运行代码
 
@@ -55,7 +55,7 @@ export type LoadState =
   | { status: 'error'; message: string }
   | { status: 'success'; products: Product[] }
 
-// 名字必须以 use 开头：React 和 lint 工具靠这个识别它是 Hook，按 Hook 的规则检查
+// 名字以 use 开头是约定：lint 靠它认出这是 Hook，按 Hook 的规则检查（React 运行时并不看名字）
 export function useProducts() {
   const [state, setState] = useState<LoadState>({ status: 'loading' })
 
