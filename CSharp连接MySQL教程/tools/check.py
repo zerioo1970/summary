@@ -33,7 +33,7 @@ for m in re.finditer(r'```\w*\n(?://|--|<!--|#) ?(code/[^\s]+)[^\n]*\n(.*?)```',
     p = root / m.group(1)
     body = m.group(0).split('\n', 1)[1].rsplit('```', 1)[0]
     if not p.exists(): errs.append('代码文件不存在 ' + m.group(1))
-    elif p.read_text(encoding='utf-8-sig').replace('\r\n', '\n') != body.split('\n', 1)[1]: errs.append('正文代码和文件不一致 ' + m.group(1))
+    elif p.read_text(encoding='utf-8-sig').replace('\r\n', '\n') != body: errs.append('正文代码和文件不一致 ' + m.group(1))
 print(f.name, len(t.splitlines()), '行，图', len(imgs), '张')
 print('\n'.join(errs) if errs else '检查通过')
 sys.exit(1 if errs else 0)

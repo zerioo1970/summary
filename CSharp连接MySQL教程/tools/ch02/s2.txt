@@ -1,0 +1,11 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE USER 'app_test'@'192.168.1.%' IDENTIFIED BY 'Test#2027';
+SELECT user, host FROM mysql.user WHERE user LIKE 'app%';
+exit
+$ mysql -u app_test -p
+pw Test#2027
+$ mysql -u root -p
+pw Root#2026
+DROP USER 'app_test'@'192.168.1.%';
+exit

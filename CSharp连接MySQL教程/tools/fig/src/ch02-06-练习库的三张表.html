@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">练习库 invoice_demo 的三张表</div>
+<div class="row2">
+<div class="box c-drv"><h3>invoice_folder　票夹</h3><div class="mono">folder_id　　主键，自增<br>submit_by　　员工账号<br>folder_name　票夹名称</div><div class="small">同一个员工的票夹不能重名</div></div>
+<div class="box c-cs"><h3>input_invoice　发票</h3><div class="mono">invoice_id　 主键，自增<br>invoice_no　 发票号码（不能重复）<br>invoice_date 开票日期<br>amount　　　 价税合计 decimal<br>seller_name　销售方<br>folder_name　票夹，可以为 NULL<br>submit_by　　提交人<br>apply_status 0 未使用 / 1 已使用<br>remark　　　 备注，可以为 NULL<br>created_at　 录入时间</div></div>
+</div>
+<div class="arrow"><b>↓</b>标记为已使用时，按 invoice_id 写一条记录</div>
+<div class="box c-tool"><h3>invoice_use_log　使用记录</h3><div class="mono">log_id 主键　invoice_id 哪张发票　used_by 操作人　purpose 用途（报销单号）　used_at 时间</div></div>
+<div class="note">示例数据：zhangsan 有 3 个票夹、8 张发票（1 张已使用，1 张没放进票夹）；lisi 有 1 个票夹、2 张发票。</div>
+</div></body></html>

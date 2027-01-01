@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">MySQL 的账号 = 用户名 + 允许从哪里登录</div>
+<table class="t"><tr><th style="width:30%">账号写法</th><th>谁能用它登录</th><th style="width:22%">适合</th></tr>
+<tr><td class="mono">'app_invoice'@'%'</td><td>任何电脑（<span class="mono">%</span> 表示任意）</td><td>练习环境</td></tr>
+<tr><td class="mono">'app_invoice'@'192.168.1.%'</td><td>IP 以 192.168.1. 开头的电脑</td><td>公司内网</td></tr>
+<tr><td class="mono">'app_invoice'@'192.168.1.80'</td><td>只有 192.168.1.80 这一台（比如 IIS 服务器）</td><td>正式环境</td></tr>
+<tr><td class="mono">'app_invoice'@'localhost'</td><td>只能在 MySQL 服务器本机上登录</td><td>服务器上的管理脚本</td></tr></table>
+<div class="note">用户名相同、主机不同，在 MySQL 里是<b>两个不同的账号</b>，可以有不同的密码和权限。登录时 MySQL 先看你从哪台电脑来，再找匹配的账号；找不到就报 <span class="mono">Access denied</span>，即使密码是对的。</div>
+</div></body></html>
