@@ -251,10 +251,10 @@
 45. **[binlog 和按时间点恢复](docs/第45章-binlog和时间点恢复.md)** ✅
     - binlog 是什么（8.4 默认开启）、`SHOW BINARY LOGS`、`mysqlbinlog` 查看内容
     - 演示：误删了一张表 → 用昨天的备份 + binlog 恢复到误删前一刻；binlog 保留天数 `binlog_expire_logs_seconds`
-46. **定时自动备份**
+46. **[定时自动备份](docs/第46章-定时自动备份.md)** ✅
     - 用 `mysql_config_editor` 保存登录信息，脚本里不写明文密码
     - Windows：.bat 脚本 + 任务计划程序；Ubuntu：shell 脚本 + cron；只保留最近 7 天、备份失败怎样发现
-47. 日常维护和检查
+47. **日常维护和检查**
     - 错误日志在哪里、怎样看；`SHOW PROCESSLIST` 找卡住的查询、`KILL`；查每个库和表占多少空间
     - 常用参数 `innodb_buffer_pool_size`、`max_connections` 怎样设；小版本升级（8.4.x → 8.4.y）的步骤；每周检查清单
 

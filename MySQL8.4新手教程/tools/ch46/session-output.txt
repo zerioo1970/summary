@@ -1,0 +1,24 @@
+Enter password: [登录路径清单，不显示密码]
+[ch46backup]
+user = "backup46"
+password = *****
+host = "127.0.0.1"
+
+[成功备份]
+total 24
+-rw-------. 1 root 64321    78 Jan  1 21:34 backup.log
+-rw-------. 1 root 64321 16531 Jan  1 21:34 shop_20270101_213427.sql
+2027-01-01 21:34:27 OK /tmp/ch46-backups/shop_20270101_213427.sql 16531 bytes
+
+[错误库名触发失败]
+exit_code=2
+2027-01-01 21:34:27 OK /tmp/ch46-backups/shop_20270101_213427.sql 16531 bytes
+mysqldump: Got error: 1044: Access denied for user 'backup46'@'127.0.0.1' to database 'missing46' when selecting the database
+2027-01-01 21:34:27 FAIL exit=2 database=missing46
+
+[版本]
++---------+
+| version |
++---------+
+| 8.4.13  |
++---------+
