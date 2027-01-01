@@ -1,0 +1,271 @@
+# MySQL 8.4 新手教程
+
+> **版本基线**
+> - 数据库：MySQL 8.4 LTS 社区版（写作时 8.4.13，标准支持到 2029-04-30）
+> - 练习环境：Windows 11 + MySQL 8.4 官方 MSI 安装包（带 MySQL Configurator）；服务器部分用 Ubuntu 26.04 LTS（官方软件源里是 8.4.13.1）
+> - 客户端：`mysql` 命令行客户端为主，图形工具用 MySQL Workbench（待确认，见文末「待确认的问题」）
+> - 正文里的输出都在 MySQL 8.4.13 上实测；Windows 安装界面和图形工具界面无法在写作环境实测，用 HTML 画示意图并注明
+
+## 这本教程写给谁
+
+- 要在工作中用 MySQL 的新手：写查询、建表、改数据，能自己装好、备份好一个 MySQL。
+- 学完能满足日常应用开发：设计表、写各种查询、建索引让查询变快、用事务保证数据正确、管理账号权限、定时备份和出错时恢复。
+- 以后升级到 9.7 LTS 时，本书的内容基本都能照样用（附录 D 列出要改的地方）。
+
+## 每章怎么写
+
+| 顺序 | 小节 | 写什么 |
+|---|---|---|
+| 1 | 这一章学什么 | 学完能做到什么 |
+| 2 | 开始之前 | 需要先完成哪一章、准备什么 |
+| 3 | 原理 | 它是什么、为什么这样设计，配图说明 |
+| 4 | 功能和目的 | 能做什么、什么时候用、**什么时候不该用** |
+| 5 | 小例子 | 每个知识点先给一个最小的例子：完整 SQL + 实测输出 + 逐行解释 + **看到什么算做对**；再故意改错一处，看报错是什么、为什么 |
+| 6 | ⚠ 常见问题 | 每个问题固定写：现象 → 原因 → 处理步骤 → 怎样算处理好 → 怎样预防 |
+| 7 | 🎯 动手练习 | 1–2 题，每题带验收标准 |
+| 8 | 📌 一句话总结 | |
+| 9 | 下一章 | |
+| 10 | 参考答案 | 放在文末，和正文隔开 |
+
+其他约定：
+
+- **多配图**：原理图（B+ 树、JOIN 配对、事务隔离、备份流程等）用 HTML 画成 PNG；流程用 Mermaid；安装和图形工具界面用 HTML 示意图，图下注明「示意图，与真实界面可能有细节差异」。
+- **多举小例子**：每个知识点至少一个能直接复制运行的小例子，结果用表格形式的实测输出。
+- 执行位置标在命令前：`PS C:\Users\zhang>`（Windows PowerShell）、`mysql>`（MySQL 客户端）、`ubuntu@web01:~$`（Ubuntu 服务器）。
+- 文件组织：正文 `docs/第NN章-标题.md`，图片 `docs/images/chNN-序号-中文名.png`，SQL 脚本 `code/chNN/`，示例库脚本 `code/sql/`。
+
+## 示例数据库
+
+全书用同一个小型销售库 `shop`，第 10 章建好，后面各章在它上面练习。表名和列名用小写英文加下划线（MySQL 的习惯写法，第 6 章讲原因），数据用中文。
+
+| 表 | 内容 | 行数 |
+|---|---|---|
+| `dept` | 部门（带上级部门，第 24 章用来查部门树） | 6 |
+| `employee` | 员工（销售员） | 10 |
+| `customer` | 客户（医院、经销商） | 12 |
+| `category` | 产品分类：主机、探头、耗材 | 3 |
+| `product` | 产品（编码、名称、价格、库存） | 15 |
+| `orders` | 订单（客户、销售员、下单时间、状态） | 30 |
+| `order_item` | 订单明细（产品、数量、单价） | 80 |
+
+`code/sql/00-reset-shop.sql` 可以随时把示例库恢复到初始状态，练习改坏了就重新运行。
+
+## 最短路径和完整路径
+
+- **最短路径**：第 1、2、4、6–8、10–12、14–16、19–22、26–27、29–31、33、40–41、43–44 章，共 28 章，约 28 小时。学完能装好 MySQL、建表、写日常的增删改查和多表查询、建索引、用事务、给程序建账号、备份和恢复。
+- **完整路径**：47 章 + 4 个附录，约 50 小时，按每天 2 小时约 25 天。
+
+## 进度表
+
+| 部分 | 章 | 约用时 | 状态 |
+|---|---|---|---|
+| 一 认识和安装 | 1–5 | 5 小时 | 📝 |
+| 二 数据库和表 | 6–10 | 5.5 小时 | 📝 |
+| 三 增删改 | 11–13 | 3 小时 | 📝 |
+| 四 查询基础 | 14–18 | 5.5 小时 | 📝 |
+| 五 汇总和分组 | 19–20 | 2.5 小时 | 📝 |
+| 六 多表查询 | 21–25 | 6.5 小时 | 📝 |
+| 七 约束和表设计 | 26–28 | 3.5 小时 | 📝 |
+| 八 索引 | 29–32 | 5.5 小时 | 📝 |
+| 九 事务和锁 | 33–35 | 3.5 小时 | 📝 |
+| 十 视图、存储过程、触发器 | 36–39 | 4 小时 | 📝 |
+| 十一 用户和权限 | 40–42 | 2.5 小时 | 📝 |
+| 十二 备份恢复和日常维护 | 43–47 | 5 小时 | 📝 |
+| 附录 | A–D | | 📝 |
+
+状态：✅ 已完成 · 📝 待写 · 当前章加粗
+
+## 目录
+
+### 第一部分 认识和安装
+
+1. MySQL 是什么：服务器和客户端
+   - 客户端通过 3306 端口发 SQL，服务器 mysqld 执行后返回结果；数据库、表、行、列的关系；InnoDB 存储引擎是什么
+   - 版本怎么选：LTS 和创新版，社区版和企业版，为什么本书选 8.4
+2. 在 Windows 11 上安装 MySQL 8.4
+   - 下载 MSI 安装包、安装、用 MySQL Configurator 设置：root 密码、Windows 服务名 `MySQL84`、端口、开机自启
+   - 装好后确认：服务在运行、3306 在监听、`mysql --version`；把 bin 目录加进 PATH
+3. 在 Ubuntu 26.04 服务器上安装 MySQL 8.4
+   - `apt install mysql-server`、`systemctl status mysql`；为什么 Ubuntu 上的 root 不用密码就能登录（`auth_socket` 认证）
+   - `mysql_secure_installation` 每一问的作用；Windows 和 Ubuntu 上文件位置对照
+4. 用 mysql 命令行客户端连接
+   - `mysql -u root -p`、`-h`、`-P`、`-D` 的作用；提示符 `mysql>` 和 `->`；分号、`\G` 竖着显示、`\c` 取消、`exit`
+   - `SELECT VERSION(), NOW(), USER();` 第一条查询；ERROR 1045 密码错、ERROR 2003 连不上的处理
+5. 图形工具和配置文件
+   - 用图形工具连接、执行 SQL、看表结构；什么时候用图形工具、什么时候用命令行
+   - 配置文件 `my.ini`（Windows）和 `my.cnf`（Ubuntu）在哪里、怎样改、改完要重启服务；`SHOW VARIABLES` 查当前值
+
+### 第二部分 数据库和表
+
+6. 数据库：CREATE、USE、SHOW、DROP
+   - 一个数据库在磁盘上就是数据目录里的一个文件夹；`information_schema`、`mysql`、`performance_schema`、`sys` 四个系统库是做什么的
+   - 名字的规则：反引号、Linux 上表名区分大小写（`lower_case_table_names`），所以统一用小写加下划线
+7. 字符集和排序规则：utf8mb4
+   - 字符集是什么、乱码怎样产生（存进去和读出来用的字符集不一致）；`utf8` 和 `utf8mb4` 的区别，为什么 emoji 和部分生僻字存不进 `utf8`
+   - 排序规则 `utf8mb4_0900_ai_ci`：`ai` 不区分重音、`ci` 不区分大小写，所以 `'abc' = 'ABC'` 成立；需要区分时怎么办
+8. 数据类型（一）：数字和字符串
+   - `INT`、`BIGINT`、`TINYINT`、`UNSIGNED`；钱用 `DECIMAL(10,2)`，不用 `FLOAT`/`DOUBLE`（实测 0.1 + 0.2 的结果）
+   - `CHAR` 和 `VARCHAR`、`VARCHAR(50)` 的 50 是字符数不是字节数；`TEXT` 什么时候用；超长时严格模式报错 1406
+9. 数据类型（二）：日期时间、布尔、JSON
+   - `DATE`、`TIME`、`DATETIME`、`TIMESTAMP` 的区别，`TIMESTAMP` 跟着时区变、2038 年上限；`DEFAULT CURRENT_TIMESTAMP` 和 `ON UPDATE`
+   - `BOOL` 其实是 `TINYINT(1)`；`ENUM` 为什么慎用；`JSON` 列和 `->>` 取值（只简单介绍）
+10. 建表和改表：建好示例库 shop
+    - `CREATE TABLE`：主键、`AUTO_INCREMENT`、`NOT NULL`、`DEFAULT`、`COMMENT`；`SHOW CREATE TABLE`、`DESC`
+    - `ALTER TABLE` 加列、改列、删列、改名；`DROP TABLE` 和 `TRUNCATE` 的区别；运行 `00-reset-shop.sql` 建好全部 7 张表
+
+### 第三部分 增删改
+
+11. 插入数据：INSERT
+    - 单行、多行、指定列名（为什么一定要写列名）；自增列和 `LAST_INSERT_ID()`；不给值时用默认值
+    - 严格模式 `sql_mode`：为什么 8.4 插入错误数据会直接报错，而网上老教程说会“自动截断”
+12. 修改和删除：UPDATE、DELETE
+    - 一定要带 `WHERE`；先用同样条件 `SELECT` 看一遍再改；一次改多列、按计算结果改（库存减数量）
+    - 忘写 `WHERE` 的后果和保护办法（`--safe-updates`、事务里先试）；用 `JOIN` 按另一张表的数据修改
+13. 插入或更新：ON DUPLICATE KEY UPDATE
+    - 数据不存在就插入、存在就更新；`INSERT IGNORE` 和 `REPLACE` 的区别，`REPLACE` 实际是先删后插（自增 ID 会变）
+    - 用 `LOAD DATA` 把 CSV 文件导入表，`secure_file_priv` 限制和 `LOCAL` 选项
+
+### 第四部分 查询基础
+
+14. SELECT 是怎样执行的
+    - 书写顺序和执行顺序不同：FROM → WHERE → SELECT → ORDER BY → LIMIT（配图），所以 WHERE 里不能用列别名
+    - 选列、计算列、列别名、`DISTINCT` 去重；为什么程序里不要写 `SELECT *`
+15. WHERE 条件
+    - 比较运算、`AND`/`OR` 的优先级（不加括号查错数据的例子）、`IN`、`BETWEEN`、`LIKE` 的 `%` 和 `_`
+    - `NULL` 不能用 `=` 比较：`IS NULL`、三值逻辑，`NOT IN` 遇到 NULL 一行都查不出来
+16. 排序和分页：ORDER BY、LIMIT
+    - 多列排序、升序降序、NULL 排在哪里；排序列有相同值时每次顺序可能不同
+    - `LIMIT 10 OFFSET 20` 分页公式；页数很大时为什么慢，改用“上一页最后一个 ID”的写法
+17. 常用函数（一）：字符串、数值、条件
+    - `CONCAT`、`CONCAT_WS`、`SUBSTRING`、`REPLACE`、`TRIM`、`LENGTH` 和 `CHAR_LENGTH`（中文的区别）；`ROUND`、`TRUNCATE`、`ABS`
+    - `IFNULL`、`COALESCE`、`IF`、`CASE WHEN`：把状态码显示成中文、把 NULL 显示成 0
+18. 常用函数（二）：日期和时间
+    - `NOW`、`CURDATE`、`DATE_FORMAT`、`DATE_ADD`/`DATE_SUB`、`DATEDIFF`、`TIMESTAMPDIFF`、`LAST_DAY`
+    - 按日期范围查询的正确写法：`>= '2026-12-01' AND < '2027-01-01'`，为什么 `BETWEEN` 和 `DATE(列)` 会漏数据或用不上索引
+
+### 第五部分 汇总和分组
+
+19. 聚合函数：COUNT、SUM、AVG、MAX、MIN
+    - `COUNT(*)`、`COUNT(列)`、`COUNT(DISTINCT 列)` 的区别；聚合函数怎样对待 NULL（AVG 的分母不算 NULL）
+    - 没有数据时 `SUM` 返回 NULL 而不是 0
+20. 分组：GROUP BY、HAVING
+    - 分组原理图：先分成一堆一堆，再对每堆汇总；按客户、按月份统计销售额
+    - `ONLY_FULL_GROUP_BY` 报错 1055 是什么意思；`WHERE` 和 `HAVING` 的区别；`WITH ROLLUP` 加合计行
+
+### 第六部分 多表查询
+
+21. 内连接：INNER JOIN
+    - 原理图：两张表的行按 `ON` 条件配对；表别名；三张表连接（订单 + 客户 + 员工）
+    - 忘写 `ON` 条件得到“笛卡尔积”（行数相乘）的例子
+22. 外连接：LEFT JOIN
+    - 左表的行全部保留、右表没配上的填 NULL；查“没有下过订单的客户”
+    - 条件写在 `ON` 里和写在 `WHERE` 里结果不同；MySQL 没有 `FULL JOIN`，用 `UNION` 代替；自连接查员工的上级
+23. 子查询和 UNION
+    - 标量子查询、`IN` 子查询、`EXISTS`、放在 FROM 里的派生表；什么时候改写成 JOIN
+    - `UNION` 和 `UNION ALL` 的区别（去重要排序，更慢）
+24. 公用表表达式：WITH
+    - 用 `WITH` 把复杂查询拆成几步，代替多层嵌套子查询
+    - 递归 CTE：查一个部门及它下面的所有部门；递归深度上限 `cte_max_recursion_depth`
+25. 窗口函数
+    - 和 GROUP BY 的区别：汇总后不减少行数（配图）；`ROW_NUMBER`、`RANK`、`DENSE_RANK`
+    - `SUM() OVER` 累计销售额、`PARTITION BY` 每个销售员的前 3 名订单、`LAG` 和上月比较
+
+### 第七部分 约束和表设计
+
+26. 约束：主键、唯一、非空、CHECK
+    - 约束是数据库替你把关；`UNIQUE` 报错 1062；`CHECK`（8.0.16 起才真正检查，老教程说 MySQL 忽略 CHECK 已过时）
+    - 主键用自增整数还是业务编码，各自的好处
+27. 外键
+    - `FOREIGN KEY`、报错 1451（还有子记录不能删）和 1452（父记录不存在）
+    - `ON DELETE RESTRICT`/`CASCADE`/`SET NULL` 的区别；什么时候不建外键
+28. 表设计入门
+    - 用例子讲三范式：同一个信息只存一处；一对多、多对多（中间表）怎样建
+    - 示例库 shop 的 ER 图逐张表讲设计理由；命名规范；什么时候可以故意冗余（订单明细里存下单时的单价）
+
+### 第八部分 索引
+
+29. 索引的原理
+    - 没有索引时逐行找（全表扫描）；B+ 树图解：为什么几百万行也只要查三四层
+    - InnoDB 的聚簇索引（主键索引的叶子就是整行数据）和二级索引（存的是主键，要“回表”）
+30. 创建和使用索引
+    - `CREATE INDEX`、`SHOW INDEX`、`DROP INDEX`；唯一索引
+    - 联合索引和最左前缀原则（配图）；覆盖索引不用回表；索引不是越多越好（写入变慢、占空间）
+31. EXPLAIN：看懂执行计划
+    - `type`（ALL、index、range、ref、const）、`key`、`rows`、`Extra`（Using index、Using filesort、Using temporary）
+    - `EXPLAIN ANALYZE` 看实际执行时间；加索引前后对比（10 万行测试数据）
+32. 索引失效和慢查询
+    - 索引用不上的常见写法：列上套函数、隐式类型转换（字符串列和数字比较）、`LIKE '%关键字'`、`OR`
+    - 开启慢查询日志 `slow_query_log`、`long_query_time`，找到慢 SQL → EXPLAIN → 加索引的固定步骤
+
+### 第九部分 事务和锁
+
+33. 事务
+    - 转账和扣库存的例子：几条 SQL 要么全成功要么全不做；ACID 四个字母各是什么
+    - `START TRANSACTION`、`COMMIT`、`ROLLBACK`、`autocommit`；`CREATE`/`ALTER` 等语句会自动提交，不能回滚
+34. 隔离级别和 MVCC
+    - 开两个窗口演示脏读、不可重复读、幻读；四个隔离级别，MySQL 默认 `REPEATABLE READ`
+    - MVCC 原理图：每个事务看到的是它开始时的“快照”；为什么长时间不提交的事务有害
+35. 锁和死锁
+    - 行锁：两个窗口同时改同一行，后一个等待；`SELECT … FOR UPDATE` 先锁再改；锁等待超时报错 1205
+    - 演示死锁和报错 1213，MySQL 自动回滚其中一个；`SHOW ENGINE INNODB STATUS` 看最近一次死锁；减少死锁的写法
+
+### 第十部分 视图、存储过程、触发器
+
+36. 视图
+    - 视图就是保存起来的查询；用来简化常用报表和限制能看到的列
+    - 视图里不存数据；哪些视图可以 UPDATE；视图套视图为什么会变慢
+37. 存储过程（一）：创建和调用
+    - `DELIMITER` 为什么要改；`CREATE PROCEDURE`、`CALL`；`IN`、`OUT`、`INOUT` 参数
+    - 两种变量：`DECLARE` 的局部变量和 `@` 开头的用户变量；`SHOW CREATE PROCEDURE`、`DROP PROCEDURE`
+38. 存储过程（二）：流程控制和错误处理
+    - `IF`、`CASE`、`WHILE`、`LOOP`；游标逐行处理（简单介绍，能用一条 SQL 就不用游标）
+    - `DECLARE … HANDLER` 出错时回滚、`SIGNAL` 主动报错；写一个“下单扣库存”的存储过程
+39. 函数和触发器
+    - `CREATE FUNCTION`：`DETERMINISTIC`、开启 binlog 时的报错 1418
+    - `BEFORE`/`AFTER` 触发器、`NEW` 和 `OLD`；用触发器记录价格修改日志；什么时候不该用触发器
+
+### 第十一部分 用户和权限
+
+40. 用户和认证
+    - MySQL 的用户是“用户名 + 来源主机”：`'app'@'localhost'` 和 `'app'@'%'` 是两个用户
+    - `CREATE USER`、`ALTER USER` 改密码、`DROP USER`；默认认证插件 `caching_sha2_password`；忘记 root 密码怎样重置
+41. 权限和角色
+    - 权限分全局、库、表、列四级；`GRANT`、`REVOKE`、`SHOW GRANTS`
+    - 给程序建只读账号和读写账号（最小权限）；`CREATE ROLE` 把一组权限打包给多个用户
+42. 远程连接
+    - 让别的电脑连进来要满足三个条件：`bind-address`、防火墙放行 3306、有 `'用户'@'来源IP'` 账号
+    - 报错 1130（主机不允许连接）、2003（连不上端口）逐个排查；为什么不要开放 root 远程登录
+
+### 第十二部分 备份恢复和日常维护
+
+43. 备份：mysqldump
+    - 逻辑备份和物理备份的区别；`mysqldump` 备份一个库、多个库、全部库
+    - `--single-transaction` 不锁表、`--routines --triggers --events` 把存储过程也备份；备份文件里是什么
+44. 恢复和迁移
+    - `mysql < 备份.sql` 和 `SOURCE`；只恢复一个库、只恢复一张表
+    - 从一台服务器迁移到另一台；恢复后怎样核对数据
+45. binlog 和按时间点恢复
+    - binlog 是什么（8.4 默认开启）、`SHOW BINARY LOGS`、`mysqlbinlog` 查看内容
+    - 演示：误删了一张表 → 用昨天的备份 + binlog 恢复到误删前一刻；binlog 保留天数 `binlog_expire_logs_seconds`
+46. 定时自动备份
+    - 用 `mysql_config_editor` 保存登录信息，脚本里不写明文密码
+    - Windows：.bat 脚本 + 任务计划程序；Ubuntu：shell 脚本 + cron；只保留最近 7 天、备份失败怎样发现
+47. 日常维护和检查
+    - 错误日志在哪里、怎样看；`SHOW PROCESSLIST` 找卡住的查询、`KILL`；查每个库和表占多少空间
+    - 常用参数 `innodb_buffer_pool_size`、`max_connections` 怎样设；小版本升级（8.4.x → 8.4.y）的步骤；每周检查清单
+
+### 附录
+
+- A. 常用 SQL 速查表
+- B. 常见错误码速查（1045、1062、1064、1146、1205、1213、1366、1406、1451、1452 等）：含义和处理
+- C. 和 SQL Server 写法对照（`TOP` ↔ `LIMIT`、`IDENTITY` ↔ `AUTO_INCREMENT`、`[]` ↔ 反引号、`GETDATE()` ↔ `NOW()`、存储过程写法等）
+- D. 以后升级到 9.7 LTS 要注意什么（删除了 `mysql_native_password` 等）
+
+## 待确认的问题
+
+写第 1 章之前，请确认下面几项：
+
+1. **练习环境**：以 Windows 11 安装为主，第 3 章再讲 Ubuntu 服务器安装，可以吗？
+2. **要不要和 SQL Server 对照**：目前只在附录 C 里集中对照，正文不提。还是每章末尾加一个「和 SQL Server 不同的地方」小表？
+3. **图形工具**：用官方的 MySQL Workbench，还是 DBeaver 社区版？Workbench 在 2026 年换成了新一代的 26.x 版本，功能还在补齐；DBeaver 比较成熟，也能连 SQL Server。
+4. **用 C# 程序连接 MySQL**（MySqlConnector / ADO.NET）不在这 12 部分里。需要的话，我可以加一个附录或第十三部分。
