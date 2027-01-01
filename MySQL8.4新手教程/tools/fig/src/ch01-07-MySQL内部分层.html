@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一条 SQL 在 MySQL 服务器里依次经过这几层</div>
+<div class="layer c-cli"><div class="name">连接层</div><div class="desc">接受客户端连接，核对用户名和密码（第 40 章），每个连接一个编号（connection id）</div></div>
+<div class="down">↓</div>
+<div class="layer c-app"><div class="name">SQL 层</div><div class="desc">解析：SQL 有没有语法错误（ERROR 1064 就在这里报）<br>优化：决定先查哪张表、用不用索引（第 31 章的 EXPLAIN 看的就是这一步）<br>执行：按决定好的步骤，向存储引擎要数据</div></div>
+<div class="line"><span>上面这两层所有表共用；下面这一层每张表可以不同</span></div>
+<div class="layer c-db"><div class="name">存储引擎层<br><span class="tag">默认 InnoDB</span></div><div class="desc">真正把数据写到磁盘、从磁盘读出来<br>InnoDB 还负责事务（第 33 章）、行锁（第 35 章）、外键（第 27 章）、断电恢复</div></div>
+<div class="down">↓</div>
+<div class="layer c-hw"><div class="name">磁盘文件</div><div class="desc">product.ibd、ibdata1、重做日志等</div></div>
+</div></body></html>

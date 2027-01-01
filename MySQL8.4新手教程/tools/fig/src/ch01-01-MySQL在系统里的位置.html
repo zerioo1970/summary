@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">数据放在 MySQL 里，各种程序都通过 MySQL 存取数据</div>
+<div class="grid g3">
+  <div class="card c-cli"><h3>网站和业务系统</h3><p>订单系统、价格申请、员工门户<br>用户点「保存」时把数据交给 MySQL</p></div>
+  <div class="card c-cli"><h3>你写的程序</h3><p>C# 程序、Python 脚本、定时任务<br>查询报表、批量导入数据</p></div>
+  <div class="card c-cli"><h3>你自己</h3><p>在 mysql 命令行或 DBeaver 里<br>直接写 SQL 查数据、改数据</p></div>
+</div>
+<div class="arrow"><b>↓ ↑</b>发送 SQL，取回结果</div>
+<div class="layer c-db"><div class="name">MySQL</div><div class="desc">检查 SQL 写得对不对、账号有没有权限，找到数据并返回；多人同时修改时保证数据不乱、不丢</div></div>
+<div class="arrow"><b>↓ ↑</b>只有 MySQL 自己读写这些文件</div>
+<div class="layer c-hw"><div class="name">硬盘上的数据文件</div><div class="desc">每张表对应一个 .ibd 文件，放在 MySQL 的数据目录里</div></div>
+<div class="note">程序不直接打开数据文件，而是把要求写成 SQL 交给 MySQL。这样 MySQL 才能统一检查权限、排队处理多人同时修改、断电后把数据恢复完整。</div>
+</div></body></html>

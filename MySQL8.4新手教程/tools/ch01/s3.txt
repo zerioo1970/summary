@@ -1,0 +1,10 @@
+# 1.3 改一处试试、常见问题 ERROR 1064 的正确写法（接着 s2.txt 建好的 demo 库运行）
+$ mysql -u root -p
+pw Root#2026
+USE demo;
+INSERT INTO product VALUES (1, '线阵探头', 9800.00);
+CREATE USER 'app'@'%' IDENTIFIED BY 'App#2026';
+GRANT ALL ON demo.* TO 'app'@'%';
+DROP USER 'app'@'%';
+DROP DATABASE demo;
+exit

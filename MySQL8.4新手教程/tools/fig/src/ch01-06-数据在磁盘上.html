@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">数据库在磁盘上是文件夹，表是文件夹里的 .ibd 文件</div>
+<div class="tree">
+<div class="d">C:\ProgramData\MySQL\MySQL Server 8.4\Data\<span class="c">数据目录（datadir）</span></div>
+<div>├── <span class="d mp">demo\</span><span class="c">数据库 demo</span></div>
+<div>│　　└── <span class="kp">product.ibd</span><span class="c">表 product 的数据和索引</span></div>
+<div>├── <span class="d">mysql\</span> 、<span class="d">sys\</span> 、<span class="d">performance_schema\</span><span class="c">系统数据库</span></div>
+<div>├── mysql.ibd<span class="c">系统表（账号、权限等）</span></div>
+<div>├── ibdata1 、undo_001 、undo_002<span class="c">InnoDB 的公共文件</span></div>
+<div>├── #innodb_redo\<span class="c">重做日志：断电后靠它恢复</span></div>
+<div>└── binlog.000001 ……<span class="c">二进制日志：第 45 章用来恢复误删的数据</span></div>
+</div>
+<div class="note">这些文件只能让 MySQL 自己读写。<b>不要</b>在 MySQL 运行时复制、删除或用记事本打开它们，备份要用第 43 章的 mysqldump。</div>
+</div></body></html>

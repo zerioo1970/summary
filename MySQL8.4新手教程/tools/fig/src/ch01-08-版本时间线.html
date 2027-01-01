@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"><style>
+.tl2 { font-size: 14px; }
+.tl2 .axis { display: flex; margin-left: 170px; border-bottom: 1px solid #999; }
+.tl2 .axis div { flex: 1; color: #555; border-left: 1px solid #ccc; padding-left: 3px; font-size: 12px; }
+.tl2 .row { display: flex; align-items: center; height: 38px; }
+.tl2 .lab { width: 170px; flex: none; font-weight: 700; line-height: 1.2; }
+.tl2 .lab span { font-weight: 400; font-size: 12px; color: #666; display: block; }
+.tl2 .track { position: relative; flex: 1; height: 24px; background: repeating-linear-gradient(90deg, #f7f7f7 0, #f7f7f7 calc(100%/11 - 1px), #ddd calc(100%/11 - 1px), #ddd calc(100%/11)); }
+.tl2 .bar { position: absolute; top: 0; height: 24px; border-radius: 4px; font-size: 12px; line-height: 24px; padding-left: 6px; white-space: nowrap; box-sizing: border-box; color: #fff; }
+.now { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed #c0392b; }
+</style></head><body><div class="fig">
+<div class="title">MySQL 各版本的支持期（2024–2034 年）</div>
+<div class="tl2">
+<div class="axis"><div>2024</div><div>2025</div><div>2026</div><div>2027</div><div>2028</div><div>2029</div><div>2030</div><div>2031</div><div>2032</div><div>2033</div><div>2034</div></div>
+<div class="row"><div class="lab">8.0<span>2018 年发布</span></div><div class="track"><div class="bar" style="left:0;width:21.2%;background:#7f8c8d">2026-04 已停止支持</div></div></div>
+<div class="row"><div class="lab">8.4 LTS<span>本书使用</span></div><div class="track"><div class="bar" style="left:2.3%;width:45.4%;background:#00758f">标准支持到 2029-04</div><div class="bar" style="left:47.7%;width:27.3%;background:#8cc6d4;color:#222">延长支持到 2032-04</div></div></div>
+<div class="row"><div class="lab">9.0–9.6<span>创新版</span></div><div class="track"><div class="bar" style="left:4.5%;width:16%;background:#f29111">每个约 3 个月</div></div></div>
+<div class="row"><div class="lab">9.7 LTS<span>最新的 LTS</span></div><div class="track"><div class="bar" style="left:20.5%;width:45.4%;background:#00758f">标准支持到 2031-04</div><div class="bar" style="left:65.9%;width:27.3%;background:#8cc6d4;color:#222">延长支持到 2034-04</div></div></div>
+<div class="row"><div class="lab">26.7、26.10…<span>创新版，版本号改成年.月</span></div><div class="track"><div class="bar" style="left:22.7%;width:6%;background:#f29111">……</div></div></div>
+</div>
+<div class="legend"><span><i style="background:#00758f"></i>LTS 标准支持：修 bug 和安全漏洞</span><span><i style="background:#8cc6d4"></i>延长支持：只修严重问题</span><span><i style="background:#f29111"></i>创新版：下一个发布后就不再更新</span></div>
+<div class="note">LTS（Long-Term Support，长期支持版）：大约两年出一个，发布后功能不再变，只做修复，可以放心用好几年。<br>创新版（Innovation）：每季度出一个，带新功能，但下一个版本出来后旧的就不再修复。生产环境只用 LTS。</div>
+</div></body></html>
