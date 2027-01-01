@@ -1,0 +1,16 @@
+$ mysql -h 127.0.0.1 -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch27/examples.sql;
+INSERT INTO orders_restrict VALUES (102, 999);
+DELETE FROM customer WHERE id=1;
+CREATE TABLE orders_cascade (
+ id BIGINT UNSIGNED PRIMARY KEY,
+ customer_id BIGINT UNSIGNED NOT NULL,
+ CONSTRAINT fk_cascade_customer FOREIGN KEY(customer_id) REFERENCES customer(id) ON DELETE CASCADE
+);
+INSERT INTO orders_cascade VALUES (201, 2), (202, 2);
+DELETE FROM customer WHERE id=2;
+SELECT COUNT(*) AS remaining FROM orders_cascade;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch27/exercises.sql;
+DROP DATABASE ch27_test;
+exit

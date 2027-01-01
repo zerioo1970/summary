@@ -1,0 +1,6 @@
+graph TB
+  A[准备删除父记录] --> B{子记录是否应<br/>随父记录消失}
+  B -->|是| C[CASCADE]
+  B -->|否| D{子记录能否<br/>失去归属}
+  D -->|能| E[SET NULL]
+  D -->|不能| F[RESTRICT<br/>先处理子记录]
