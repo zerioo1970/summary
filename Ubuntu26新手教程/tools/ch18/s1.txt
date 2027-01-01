@@ -1,0 +1,42 @@
+mkdir -p ~/ch18 && cd ~/ch18
+ls /etc/shells
+echo $?
+ls /nosuch
+echo $?
+echo $?
+grep bash /etc/shells
+echo $?
+grep zsh /etc/shells
+echo $?
+grep bash /nosuch
+echo $?
+nosuchcmd
+echo $?
+touch t.sh
+./t.sh
+echo $?
+true; echo $?
+false; echo $?
+sleep 10
+^C
+echo $?
+mkdir logs && echo "created"
+mkdir logs && echo "created"
+cd /nosuch || echo "cd failed"
+ls /etc/shells > /dev/null && echo OK || echo FAIL
+ls /nosuch 2> /dev/null && echo OK || echo FAIL
+echo one; echo two; ls /nosuch; echo three
+cd ~/ch18 && mkdir -p a && cd a && pwd
+cd ~/ch18
+grep -q zhang /etc/passwd && echo "user exists"
+false | true
+echo $?
+false | true
+echo ${PIPESTATUS[@]}
+ls /nosuch | wc -l
+echo ${PIPESTATUS[@]}
+(cd /tmp && pwd)
+pwd
+{ echo a; echo b; } > ab.txt
+cat ab.txt
+exit

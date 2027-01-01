@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">A &amp;&amp; B || C 不完全等于「如果 A 就 B，否则 C」</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:34%">情况</th><th>结果</th></tr>
+ <tr><td>A 成功，B 成功</td><td>运行 A、B；C 不运行 ✓</td></tr>
+ <tr><td>A 失败</td><td>跳过 B，运行 C ✓</td></tr>
+ <tr><td style="color:#c0392b"><b>A 成功，B 失败</b></td><td style="color:#c0392b"><b>A、B 运行后，C 也运行了</b>：|| 看的是它前面最后一条（B）的结果</td></tr>
+</table>
+<div class="term" style="border-radius:8px;margin-top:12px"><span class="p">zhang@ZHANG-PC:~/ch18$</span> true &amp;&amp; false || echo "C 也运行了"
+C 也运行了</div>
+<div class="note">B 是 echo 这种几乎不会失败的命令时，A &amp;&amp; B || C 可以放心用（如 echo OK || echo FAIL）。B 可能失败时，用第 27 章的 if … then … else … fi。</div>
+</div></body></html>

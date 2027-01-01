@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">退出码：0 表示成功，不是 0 表示失败（下表都是实测的）</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:12%">退出码</th><th style="width:34%">哪条命令</th><th>意思</th></tr>
+ <tr><td class="mono"><b>0</b></td><td class="mono">ls /etc/shells、true</td><td>成功</td></tr>
+ <tr><td class="mono">1</td><td class="mono">grep zsh /etc/shells、false</td><td>一般性的失败；grep 用 1 表示「没找到」</td></tr>
+ <tr><td class="mono">2</td><td class="mono">ls /nosuch、grep bash /nosuch</td><td>用法或参数有问题，例如文件不存在</td></tr>
+ <tr><td class="mono">126</td><td class="mono">./t.sh（没有执行权限）</td><td>找到了，但不能运行（第 25 章）</td></tr>
+ <tr><td class="mono">127</td><td class="mono">nosuchcmd</td><td>命令不存在</td></tr>
+ <tr><td class="mono">130</td><td class="mono">sleep 10 后按 Ctrl+C</td><td>被 Ctrl+C 中断（128 + 2 号信号，第 41 章）</td></tr>
+</table>
+<div class="note">1 和 2 的具体含义由每个命令自己规定，man 手册的 EXIT STATUS 一节会写。126、127、130 是 bash 给的，所有命令都一样。</div>
+</div></body></html>
