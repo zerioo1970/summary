@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- meta charset：告诉浏览器这个文件按 UTF-8 编码，中文才不会乱码 -->
+    <meta charset="UTF-8" />
+    <!-- title：显示在浏览器标签页上的标题，不显示在页面里 -->
+    <title>产品价格清单</title>
+  </head>
+  <body>
+    <header>
+      <h1>产品价格清单</h1>
+      <p class="subtitle">超声事业部 · 内部报价参考</p>
+    </header>
+    <main id="root">
+      <section class="card">
+        <h2>凸阵探头 C5-2</h2>
+        <p>编号：P-001</p>
+        <p>单价：12,800 元</p>
+        <p>库存：<span class="stock">6</span> 台</p>
+      </section>
+      <section class="card">
+        <h2>线阵探头 L12-5</h2>
+        <p>编号：P-002</p>
+        <p>单价：15,600 元</p>
+        <!-- 一个元素可以有多个类，用空格隔开：这里同时有 stock 和 low 两个类 -->
+        <p>库存：<span class="stock low">3</span> 台</p>
+      </section>
+    </main>
+  </body>
+</html>

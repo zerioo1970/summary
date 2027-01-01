@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- meta charset：告诉浏览器这个文件按 UTF-8 编码，中文才不会乱码 -->
+    <meta charset="UTF-8" />
+    <!-- title：显示在浏览器标签页上的标题，不显示在页面里 -->
+    <title>产品价格清单</title>
+    <!-- style：在这里写 CSS，规定页面上的元素长什么样 -->
+    <style>
+      /* 标签选择器：所有 body 元素（整个页面只有一个） */
+      body {
+        margin: 24px;
+        font-family: system-ui, 'Microsoft YaHei', sans-serif;
+      }
+
+      /* 类选择器：点 + 类名，选中所有 class 里有 subtitle 的元素 */
+      .subtitle {
+        color: #666;
+      }
+
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 8px 16px;
+        margin-bottom: 12px;
+        max-width: 360px;
+      }
+
+      /* 库存偏少时标红。只有同时写了 low 类的那个 span 才会变红 */
+      .low {
+        color: #dc2626;
+        font-weight: bold;
+      }
+
+      /* id 选择器 + 后代选择器：id 是 root 的元素里面的所有 h2 */
+      #root h2 {
+        font-size: 20px;
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>产品价格清单</h1>
+      <p class="subtitle">超声事业部 · 内部报价参考</p>
+    </header>
+    <main id="root">
+      <section class="card">
+        <h2>凸阵探头 C5-2</h2>
+        <p>编号：P-001</p>
+        <p>单价：12,800 元</p>
+        <p>库存：<span class="stock">6</span> 台</p>
+      </section>
+      <section class="card">
+        <h2>线阵探头 L12-5</h2>
+        <p>编号：P-002</p>
+        <p>单价：15,600 元</p>
+        <!-- 一个元素可以有多个类，用空格隔开：这里同时有 stock 和 low 两个类 -->
+        <p>库存：<span class="stock low">3</span> 台</p>
+      </section>
+    </main>
+  </body>
+</html>

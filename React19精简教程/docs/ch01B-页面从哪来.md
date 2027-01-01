@@ -187,7 +187,7 @@ src/main.tsx(7,10): error TS2614: Module '"./App.tsx"' has no exported member 'A
 验收标准：
 
 - 页面上看不到这段文字，只有「产品价格清单」。
-- 按 `Ctrl + U` 查看网页源代码，能看到这段文字在 `<div id="root">` 里。
+- 按 `Ctrl + U` 查看网页源代码，能看到这段文字在 `<div id="root">` 里。`Ctrl + U` 看的是文件，`F12` 元素面板看的是 DOM，两者的区别见第 0 章 0.3 节。
 - 做完把 `index.html` 改回原样。
 
 卡住了看文末参考答案。

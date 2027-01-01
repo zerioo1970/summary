@@ -8,7 +8,7 @@
 
 ## 开始之前
 
-- 上一章：无，这是全书第一章。
+- 上一章你已经会了：HTML 标签和属性、CSS 选择器、DOM（第 0 章）。如果你平时就写网页，可以跳过第 0 章直接从这里开始。
 - 需要：一台 Windows 10/11 电脑，能访问 `nodejs.org`、`code.visualstudio.com` 和 npm 仓库（`registry.npmjs.org`）。
 - 预计耗时：30 分钟（装软件约 15 分钟）。
 
