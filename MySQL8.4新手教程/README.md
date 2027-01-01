@@ -206,10 +206,10 @@
 33. **[事务](docs/第33章-事务.md)** ✅
     - 转账和扣库存的例子：几条 SQL 要么全成功要么全不做；ACID 四个字母各是什么
     - `START TRANSACTION`、`COMMIT`、`ROLLBACK`、`autocommit`；`CREATE`/`ALTER` 等语句会自动提交，不能回滚
-34. **隔离级别和 MVCC**
+34. **[隔离级别和 MVCC](docs/第34章-隔离级别和MVCC.md)** ✅
     - 开两个窗口演示脏读、不可重复读、幻读；四个隔离级别，MySQL 默认 `REPEATABLE READ`
     - MVCC 原理图：每个事务看到的是它开始时的“快照”；为什么长时间不提交的事务有害
-35. 锁和死锁
+35. **锁和死锁**
     - 行锁：两个窗口同时改同一行，后一个等待；`SELECT … FOR UPDATE` 先锁再改；锁等待超时报错 1205
     - 演示死锁和报错 1213，MySQL 自动回滚其中一个；`SHOW ENGINE INNODB STATUS` 看最近一次死锁；减少死锁的写法
 
