@@ -4,3 +4,7 @@ tools/ch*/*.out
 # .NET 编译与 NuGet 恢复产物
 code/ch*/bin/
 code/ch*/obj/
+
+# Python 语法检查产物
+__pycache__/
+*.pyc
