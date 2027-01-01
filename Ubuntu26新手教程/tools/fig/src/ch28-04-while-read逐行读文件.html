@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">while IFS=, read -r … 一次读一行，按逗号拆进几个变量</div>
+<div style="display:flex;gap:6px;justify-content:center;font-size:17px;margin:10px 0 2px" class="mono">
+ <span style="background:#e3f2fd;padding:6px 10px">1001</span>,<span style="background:#e8f5e9;padding:6px 10px">张三</span>,<span style="background:#fff3e0;padding:6px 10px">技术部</span>,<span style="background:#fce4ec;padding:6px 10px">北京</span>,<span style="background:#ede7f6;padding:6px 10px">12000</span>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;font-size:15px;margin-bottom:12px" class="mono">
+ <span style="width:66px;text-align:center">id</span><span style="width:64px;text-align:center">name</span><span style="width:84px;text-align:center">dept</span><span style="width:64px;text-align:center">city</span><span style="width:76px;text-align:center">pay</span>
+</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:36%">部分</th><th>作用</th></tr>
+ <tr><td class="mono">while … done &lt; staff.csv</td><td>整个循环从 staff.csv 读入，每转一圈 read 读下一行，读完了 read 失败，循环结束</td></tr>
+ <tr><td class="mono">IFS=,</td><td>这一次 read 用逗号拆分（IFS 是 bash 的分隔符变量，写在 read 前面只对它生效）</td></tr>
+ <tr><td class="mono">read -r id name dept city pay</td><td>拆出的各列依次放进这 5 个变量，多出来的都给最后一个</td></tr>
+ <tr><td class="mono">[ "$id" = 工号 ] &amp;&amp; continue</td><td>是表头就跳过这一行，直接读下一行</td></tr>
+</table>
+</div></body></html>

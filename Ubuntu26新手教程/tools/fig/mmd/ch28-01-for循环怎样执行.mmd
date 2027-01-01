@@ -1,0 +1,6 @@
+graph TB
+    A["for city in 北京 上海 广州; do"] --> B{"列表里还有<br/>没处理的吗？"}
+    B -- "有" --> C["取下一个，放进变量 city"]
+    C --> D["执行 do 和 done 之间的命令<br/>echo 城市：$city"]
+    D --> B
+    B -- "没有了" --> E["done 之后，继续往下"]
