@@ -9,7 +9,7 @@ set -e
 TOOLS=$(cd "$(dirname "$0")" && pwd)
 T=/projects/sandbox/.tools; SRC=$(cd "$1" && pwd); NAME=$(basename "$SRC")
 export HOME=$T/home DOTNET_CLI_HOME=$T/home DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 TZ=Asia/Shanghai
-B=$T/cs/$NAME; rm -rf $B; mkdir -p $B
+B=$T/cs/$NAME; F=$T/cs/$NAME.fw48; rm -rf $B $F; mkdir -p $B $F
 cp "$SRC"/*.cs $B/
 [ -f "$SRC/App.config" ] && cp "$SRC/App.config" $B/App.config
 # 读者的 MySQL 在 192.168.1.60；写作环境在本机
@@ -18,7 +18,9 @@ sed -i 's/192\.168\.1\.60/127.0.0.1/g' $FILES
 if [ -n "$SED" ]; then sed -i "$SED" $FILES; fi
 PKG='<PackageReference Include="MySql.Data" Version="26.10.0" />'
 grep -q 'using MySqlConnector;' $B/*.cs && PKG='<PackageReference Include="MySqlConnector" Version="3.1.1" /><PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />'
+PKG48="$PKG"
 grep -q 'System.Data.SqlClient' $B/*.cs && PKG="$PKG<PackageReference Include=\"System.Data.SqlClient\" Version=\"4.9.0\" />"
+if [ -n "$NOPKG" ]; then PKG=''; PKG48=''; fi
 cat > $B/$NAME.csproj <<XML
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -30,7 +32,24 @@ cat > $B/$NAME.csproj <<XML
   <ItemGroup><None Include="App.config" Condition="Exists('App.config')" Link="$NAME.dll.config" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>
 XML
+# 另外按 .NET Framework 4.8 编译一次（用微软的 4.8 引用程序集），确认代码在读者的项目里也能编译；不运行
+cp $B/*.cs $F/
+if [ -f $B/App.config ]; then cp $B/App.config $F/; fi
+cat > $F/$NAME.csproj <<XML
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>7.3</LangVersion>
+    <AssemblyName>$NAME</AssemblyName><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects><NoWarn>NU1903;NU1902;NU1901;NU1904</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>$PKG48</ItemGroup>
+  <ItemGroup><Reference Include="System.Configuration" /><Reference Include="System.Data" /><Reference Include="System.Transactions" /></ItemGroup>
+</Project>
+XML
 cd $B
+if [ -z "$NOFW" ] && ! (cd $F && timeout 170 dotnet build -nologo -v q -clp:NoSummary -o out > build.log 2>&1); then
+  echo '[.NET Framework 4.8 编译失败]'; grep -E 'error' $F/build.log | sed -e "s#$F/##" -e 's/ \[.*csproj\]//' | sort -u
+  [ -z "$NOPKG" ] && exit 1
+fi
 if ! timeout 170 dotnet build -nologo -v q -clp:NoSummary -o out > build.log 2>&1; then
   grep -E 'error|warning CS' build.log | sed -e "s#$B/##" -e 's/ \[.*csproj\]//' | sort -u; exit 1
 fi
