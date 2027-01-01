@@ -66,7 +66,7 @@ deny  地址或网段;
 **步骤 2**：从公司外面访问（实测）：
 
 ```bash
-$ A --interface 10.0.0.5 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 10.0.0.5 http://192.168.1.50/admin/
 403
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 2026/12/11 07:25:38 [error] 10#10: *1 access forbidden by rule, client: 10.0.0.5, server: docs.price.test, request: "GET /admin/ HTTP/1.1", host: "docs.price.test"
@@ -77,7 +77,7 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 **步骤 3**：从内网访问（实测）：
 
 ```bash
-$ A --interface 192.168.1.20 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 192.168.1.20 http://192.168.1.50/admin/
 401
 ```
 
@@ -96,7 +96,7 @@ IP 这一关过了，现在是要求登录（18.2 节）。网站其他页面不
 内网带着正确的密码访问（实测）：
 
 ```bash
-$ A --interface 192.168.1.20 -u zhang:Abc12345 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 192.168.1.20 -u zhang:Abc12345 http://192.168.1.50/admin/
 403
 ```
 
@@ -153,14 +153,14 @@ ubuntu@web01:~$ ls -l /etc/nginx/htpasswd-admin
 **步骤 3**：reload 后测试（实测）：
 
 ```bash
-$ curl -s -D - -o /dev/null --interface 192.168.1.20 -H "Host: docs.price.test" http://192.168.1.50/admin/ | grep -iE 'HTTP|www-auth'
+ubuntu@web01:~$ curl -s -D - -o /dev/null --interface 192.168.1.20 -H "Host: docs.price.test" http://192.168.1.50/admin/ | grep -iE 'HTTP|www-auth'
 HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Basic realm="Price Admin"
-$ A --interface 192.168.1.20 -u zhang:wrong http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 192.168.1.20 -u zhang:wrong http://192.168.1.50/admin/
 401
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 2026/12/11 07:25:38 [error] 14#14: *4 user "zhang": password mismatch, client: 192.168.1.20, server: docs.price.test, request: "GET /admin/ HTTP/1.1", host: "docs.price.test"
-$ curl -s --interface 192.168.1.20 -u zhang:Abc12345 -H "Host: docs.price.test" http://192.168.1.50/admin/
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -u zhang:Abc12345 -H "Host: docs.price.test" http://192.168.1.50/admin/
 <h1>后台管理</h1>
 ```
 
@@ -171,9 +171,9 @@ $ curl -s --interface 192.168.1.20 -u zhang:Abc12345 -H "Host: docs.price.test" 
 ### 🔍 拆解：密码在网络上是什么样
 
 ```bash
-$ curl -s -u zhang:Abc12345 -v -H "Host: docs.price.test" http://192.168.1.50/admin/ 2>&1 | grep -i '> Authorization'
+ubuntu@web01:~$ curl -s -u zhang:Abc12345 -v -H "Host: docs.price.test" http://192.168.1.50/admin/ 2>&1 | grep -i '> Authorization'
 > Authorization: Basic emhhbmc6QWJjMTIzNDU=
-$ echo emhhbmc6QWJjMTIzNDU= | base64 -d; echo
+ubuntu@web01:~$ echo emhhbmc6QWJjMTIzNDU= | base64 -d; echo
 zhang:Abc12345
 ```
 
@@ -187,7 +187,7 @@ zhang:Abc12345
 把权限改成 `600`（只有 root 能读），用正确的密码访问（实测）：
 
 ```bash
-$ A --interface 192.168.1.20 -u zhang:Abc12345 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 192.168.1.20 -u zhang:Abc12345 http://192.168.1.50/admin/
 500
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 2026/12/11 07:25:38 [crit] 15#15: *7 open() "/etc/nginx/htpasswd-admin" failed (13: Permission denied), client: 192.168.1.20, server: docs.price.test, request: "GET /admin/ HTTP/1.1", host: "docs.price.test"
@@ -251,7 +251,7 @@ ubuntu@web01:~$ sudo cp ~/ratelimit.conf /etc/nginx/conf.d/
 检查、reload，然后从同一个 IP 连续快速请求 30 次，统计每种状态码有几个（实测）：
 
 ```bash
-$ for i in $(seq 30); do curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products; done | sort | uniq -c
+ubuntu@web01:~$ for i in $(seq 30); do curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products; done | sort | uniq -c
      11 200
      19 503
 ubuntu@web01:~$ sudo grep -m1 limiting /var/log/nginx/error.log
@@ -273,7 +273,7 @@ ubuntu@web01:~$ sudo grep -m1 limiting /var/log/nginx/error.log
 正常使用的人不会被影响。每 0.25 秒请求一次（每秒 4 个，低于 5 个），实测 12 次全部 200：
 
 ```bash
-$ for i in $(seq 12); do curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products; sleep 0.25; done | sort | uniq -c
+ubuntu@web01:~$ for i in $(seq 12); do curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products; sleep 0.25; done | sort | uniq -c
      12 200
 ```
 
@@ -313,7 +313,7 @@ server {
 **步骤 5**：测并发限制。同时发 4 个"慢请求"（每个要 2 秒才回答），`&` 表示放到后台同时运行，`wait` 等它们全部结束（实测）：
 
 ```bash
-$ for i in 1 2 3 4; do curl -s -o /dev/null -w "%{http_code}\n" --interface 10.0.0.5 -H "Host: api.price.test" "http://192.168.1.50/api/slow?seconds=2" & done; wait
+ubuntu@web01:~$ for i in 1 2 3 4; do curl -s -o /dev/null -w "%{http_code}\n" --interface 10.0.0.5 -H "Host: api.price.test" "http://192.168.1.50/api/slow?seconds=2" & done; wait
 429
 429
 200
@@ -467,11 +467,11 @@ allow/deny 先放行后拒绝，auth_basic 要配 HTTPS，限流先在 http 层�
 ```bash
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
-$ A --interface 192.168.1.20 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 192.168.1.20 http://192.168.1.50/admin/
 200
-$ A --interface 10.0.0.5 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 10.0.0.5 http://192.168.1.50/admin/
 401
-$ A --interface 10.0.0.5 -u zhang:Abc12345 http://192.168.1.50/admin/
+ubuntu@web01:~$ A --interface 10.0.0.5 -u zhang:Abc12345 http://192.168.1.50/admin/
 200
 ```
 
@@ -502,10 +502,10 @@ limit_req_zone $binary_remote_addr zone=upload_rate:10m rate=1r/s;
 ```bash
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
-$ for i in $(seq 10); do curl -s -o /dev/null -w '%{http_code}\n' -d 'a=1' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/upload; done | sort | uniq -c
+ubuntu@web01:~$ for i in $(seq 10); do curl -s -o /dev/null -w '%{http_code}\n' -d 'a=1' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/upload; done | sort | uniq -c
       3 200
       7 429
-$ curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products
+ubuntu@web01:~$ curl -s -o /dev/null -w '%{http_code}\n' --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products
 200
 ```
 

@@ -6,7 +6,7 @@
 
 在 IIS 上，网站设置都在"IIS 管理器"里点开就能看到，背后存在 `applicationHost.config` 和各网站的 `web.config` 里，但你很少直接打开它们。nginx 没有管理界面，**所有设置都写在 `/etc/nginx` 下的文本文件里**。
 
-第 3 章你看到 `/etc/nginx` 里有十几个文件和目录。这一章逐个说清：每个文件管什么、nginx 启动时按什么顺序读它们、你自己的网站配置应该放在哪里。这一章只看不改，下一章开始动手。
+第 3 章你知道了 nginx 的配置都在 `/etc/nginx` 里。这一章把这个目录打开，逐个说清：每个文件管什么、nginx 启动时按什么顺序读它们、你自己的网站配置应该放在哪里。这一章以"看"为主，只做几个做完马上恢复原样的小实验；真正修改配置从第 6 章开始。
 
 ## 开始之前
 
@@ -17,7 +17,7 @@
   PS C:\Users\zhang> ssh ubuntu@192.168.1.50
   ```
 
-- 本章不修改任何文件，不需要 `sudo`（读取 `/etc/nginx` 下的文件普通用户就有权限）。
+- 读取 `/etc/nginx` 下的文件，普通用户就有权限，不用加 `sudo`。装 `tree`、在网站目录里放测试文件、复制配置文件这几步要改系统目录，所以要加 `sudo`；做完都会删掉，不会改变 nginx 的配置。
 
 本章 3 个新概念：**主配置文件 nginx.conf**、**include（把别的文件拼进来）**、**sites-available 和 sites-enabled**。
 
@@ -63,6 +63,8 @@ ubuntu@web01:~$ tree -F /etc/nginx
 ```
 
 `-F` 让目录名后面带 `/`，一眼能分出哪些是目录。`default -> ...` 表示它是一个**软链接**（4.4 节讲）。
+
+最后一行的 `7 directories` 把最上面的 `/etc/nginx` 自己也算进去了，所以是 6 个子目录加 1。`14 files` 里包括 `sites-enabled/default` 这个软链接。
 
 ### 🔍 拆解：每一项是干什么的
 
@@ -230,7 +232,7 @@ http {
 | 行 | 含义 | 你需要改吗 |
 |---|---|---|
 | `user www-data;` | worker 进程以 `www-data` 用户运行（第 3 章 `ps` 看到的就是它） | 不改。网站文件要让 www-data 能读，第 9 章细讲 |
-| `worker_processes auto;` | worker 进程个数，`auto` 表示等于 CPU 核数 | 不改 |
+| `worker_processes auto;` | worker 进程个数，`auto` 表示等于 CPU 核数。不写这一行时 nginx 只开 1 个，Ubuntu 替你写好了 `auto` | 不改 |
 | `worker_cpu_affinity auto;` | 每个 worker 固定在一个 CPU 核上运行，减少切换 | 不改 |
 | `pid /run/nginx.pid;` | 把 master 进程的进程号写到这个文件。`nginx -s reload` 靠它找到正在运行的 nginx | 不改 |
 | `error_log /var/log/nginx/error.log;` | 错误日志的位置。**出问题先看它**，第 20 章细讲 | 不改 |
@@ -286,6 +288,19 @@ graph TB
 ```
 
 拼完之后，nginx 眼里只有一个很长的配置。第 6 章会用 `nginx -T` 把拼好的完整配置打印出来看。
+
+nginx 启动（或 reload、`nginx -t`）时读文件的顺序，从上往下：
+
+```mermaid
+graph TB
+    A["/etc/nginx/nginx.conf<br/>从第 1 行开始读"] --> B["modules-enabled/*.conf<br/>（现在是空的）"]
+    B --> C["进入 http 块<br/>mime.types"]
+    C --> D["conf.d/*.conf<br/>只读 .conf 结尾的"]
+    D --> E["sites-enabled/*<br/>里面的所有文件"]
+    E --> F["顺着软链接读到<br/>sites-available/default"]
+```
+
+顺序有影响：同一个端口有好几个网站、又都没标 `default_server` 时，**先读到的那个**当默认网站（第 7 章）；`conf.d` 先于 `sites-enabled` 读入。
 
 ### 💻 动手：看 mime.types 被拼进来以后起什么作用
 
@@ -344,7 +359,16 @@ ubuntu@web01:~$ sudo rm /var/www/html/a.css /var/www/html/a.json /var/www/html/r
 | `include /etc/nginx/conf.d/*.conf;` | 只读以 `.conf` 结尾的。`test.conf.bak` 不会被读 |
 | `include /etc/nginx/sites-enabled/*;` | 读**所有**文件，不管叫什么名字 |
 
-这个差别是下面"改坏一处"的根源。
+这个差别是下面"改坏一处"的根源。一个文件会不会被读进来，按这张图判断：
+
+```mermaid
+graph TB
+    A["/etc/nginx 下的一个文件"] --> B{"在 sites-enabled 里吗"}
+    B -->|"在"| C["一定被读入<br/>不管叫什么名字"]
+    B -->|"不在"| D{"在 conf.d 里<br/>并且以 .conf 结尾吗"}
+    D -->|"是"| E["被读入"]
+    D -->|"不是"| F["不读<br/>（sites-available 里的文件<br/>只有被链接才生效）"]
+```
 
 ### 改坏一处试试：在 sites-enabled 里留一个备份文件
 
@@ -403,7 +427,7 @@ nginx 只读 `sites-enabled/*`。所以：
 
 ```mermaid
 graph TB
-    A["sites-available/<br/>default、price、test<br/>（所有网站的配置文件）"] -.->|"软链接指向"| B["sites-enabled/<br/>default → ../default<br/>price → ../price<br/>（只放启用的）"]
+    A["sites-available/<br/>default、price、test<br/>（所有网站的配置文件）"] -.->|"软链接指向"| B["sites-enabled/<br/>default 指向 sites-available/default<br/>price 指向 sites-available/price<br/>（只放启用的）"]
     B --> C["nginx.conf<br/>include sites-enabled/*<br/>只读这里"]
 ```
 
@@ -426,8 +450,10 @@ total 4
 
 /etc/nginx/sites-enabled:
 total 0
-lrwxrwxrwx 1 root root 34 Nov 25 06:42 default -> /etc/nginx/sites-available/default
+lrwxrwxrwx 1 root root 34 Nov 25 06:27 default -> /etc/nginx/sites-available/default
 ```
+
+软链接的时间是第 3 章安装 nginx 的时间（安装时建的链接），你看到的会是你自己安装的时间。
 
 **步骤 2**：问一下这个链接最终指向哪个真实文件：
 
@@ -452,7 +478,16 @@ ubuntu@web01:~$ readlink -f /etc/nginx/sites-enabled/default
 ubuntu@web01:~$ grep -v '^\s*#' /etc/nginx/sites-available/default | grep -v '^\s*$'
 ```
 
-`grep -v '^\s*#'` 去掉注释行，第二个 `grep -v '^\s*$'` 去掉空行。实测输出：
+`grep -v` 的意思是"只显示**不匹配**的行"。引号里的是正则表达式（一种描述文字模式的写法）：
+
+| 写法 | 含义 |
+|---|---|
+| `^` | 行的开头 |
+| `\s*` | 任意多个空白（空格或 Tab），也可以一个都没有 |
+| `#` | 井号本身 |
+| `$` | 行的结尾 |
+
+所以 `^\s*#` 是"开头是空白、接着是 `#` 的行"，即注释行；`^\s*$` 是"从头到尾只有空白的行"，即空行。两个 `grep -v` 用 `|` 连起来，先去掉注释行，再去掉空行。实测输出：
 
 ```nginx
 server {
@@ -605,7 +640,7 @@ ubuntu@web01:~$ grep -n include /etc/nginx/nginx.conf
 
 ```bash
 ubuntu@web01:~$ ls -l /etc/nginx/sites-enabled
-lrwxrwxrwx 1 root root 34 Nov 25 06:42 default -> /etc/nginx/sites-available/default
+lrwxrwxrwx 1 root root 34 Nov 25 06:27 default -> /etc/nginx/sites-available/default
 ```
 
 `conf.d` 是空的，所以网站只有这一个，真正的文件是 `/etc/nginx/sites-available/default`。在里面找 `root`：

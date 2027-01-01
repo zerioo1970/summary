@@ -76,7 +76,7 @@ http_referer=$http_referer
 ```bash
 ubuntu@web01:~$ nginx -t -c ~/lab/vars.conf
 ubuntu@web01:~$ nginx -c ~/lab/vars.conf
-$ curl -s --interface 192.168.1.20 "http://192.168.1.50:8080/products/list.html?id=7&sort=price" -H "Host: lab.price.test" -H "Referer: http://www.price.test/" -A "Mozilla/5.0 (Windows NT 10.0)"
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 "http://192.168.1.50:8080/products/list.html?id=7&sort=price" -H "Host: lab.price.test" -H "Referer: http://www.price.test/" -A "Mozilla/5.0 (Windows NT 10.0)"
 host=lab.price.test
 uri=/products/list.html
 request_uri=/products/list.html?id=7&sort=price
@@ -116,7 +116,7 @@ http_referer=http://www.price.test/
 **差别 1：中文网址**（实测）：
 
 ```bash
-$ curl -s "http://localhost:8080/docs/%E4%BB%B7%E6%A0%BC.html?x=1" | head -3
+ubuntu@web01:~$ curl -s "http://localhost:8080/docs/%E4%BB%B7%E6%A0%BC.html?x=1" | head -3
 host=localhost
 uri=/docs/价格.html
 request_uri=/docs/%E4%BB%B7%E6%A0%BC.html?x=1
@@ -127,7 +127,7 @@ request_uri=/docs/%E4%BB%B7%E6%A0%BC.html?x=1
 **差别 2：路径里的 `..` 和 `//`**（实测，`--path-as-is` 让 curl 不要自己先整理路径）：
 
 ```bash
-$ curl -s --path-as-is "http://localhost:8080/a/../b//c.html" | sed -n 2,3p
+ubuntu@web01:~$ curl -s --path-as-is "http://localhost:8080/a/../b//c.html" | sed -n 2,3p
 uri=/b/c.html
 request_uri=/a/../b//c.html
 ```
@@ -144,7 +144,7 @@ request_uri=/a/../b//c.html
 **`$host` 的细节**（实测）：
 
 ```bash
-$ curl -s -H "Host: LAB.Price.Test:8080" http://localhost:8080/ | head -1
+ubuntu@web01:~$ curl -s -H "Host: LAB.Price.Test:8080" http://localhost:8080/ | head -1
 host=lab.price.test
 ```
 
@@ -159,7 +159,7 @@ ubuntu@web01:~$ nginx -c ~/lab/vars.conf -s stop
 ### 改坏一处试试：同名参数出现两次
 
 ```bash
-$ curl -s "http://localhost:8080/?id=1&id=2" | grep arg_id
+ubuntu@web01:~$ curl -s "http://localhost:8080/?id=1&id=2" | grep arg_id
 arg_id=1
 ```
 
@@ -286,11 +286,11 @@ http {
 
 ```bash
 ubuntu@web01:~$ nginx -c ~/lab/map.conf
-$ curl -s --interface 192.168.1.20 http://192.168.1.50:8080/
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 http://192.168.1.50:8080/
 site=price-lab client=pc office=yes
-$ curl -s --interface 10.0.0.5 -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" http://192.168.1.50:8080/
+ubuntu@web01:~$ curl -s --interface 10.0.0.5 -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" http://192.168.1.50:8080/
 site=price-lab client=mobile office=no
-$ curl -sI --interface 10.0.0.5 -A "Mozilla/5.0 (Linux; Android 15)" http://192.168.1.50:8080/ | grep X-Client
+ubuntu@web01:~$ curl -sI --interface 10.0.0.5 -A "Mozilla/5.0 (Linux; Android 15)" http://192.168.1.50:8080/ | grep X-Client
 X-Client-Type: mobile
 ```
 
@@ -321,9 +321,9 @@ X-Client-Type: mobile
 去掉 `default pc;` 那一行，从外面用 curl 访问（实测）：
 
 ```bash
-$ curl -s --interface 10.0.0.5 http://192.168.1.50:8080/
+ubuntu@web01:~$ curl -s --interface 10.0.0.5 http://192.168.1.50:8080/
 site=price-lab client= office=no
-$ curl -sI --interface 10.0.0.5 http://192.168.1.50:8080/ | grep -c X-Client
+ubuntu@web01:~$ curl -sI --interface 10.0.0.5 http://192.168.1.50:8080/ | grep -c X-Client
 0
 ```
 

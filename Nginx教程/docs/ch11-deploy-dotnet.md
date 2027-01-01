@@ -152,6 +152,12 @@ ubuntu@web01:~$ ls /opt/priceapi
 
 `/opt` 是 Linux 上放"另外安装的应用程序"的习惯位置。网站文件放 `/var/www`，程序放 `/opt`，各归各位。
 
+复制好以后，删掉家目录里的临时副本。留着的话，下次 `scp -r publish` 会传进 `~/publish/publish`（第 2 章 2.2 节）：
+
+```bash
+ubuntu@web01:~$ rm -rf ~/publish
+```
+
 **步骤 4**：安装 ASP.NET Core 运行时。Ubuntu 26.04 自己的软件源里就有，不用添加微软的源：
 
 ```bash
@@ -424,6 +430,33 @@ ubuntu@web01:~$ sudo journalctl -u priceapi -f
 
 ### 发布新版本
 
+程序改了以后，从 Windows 发布到服务器上线的完整过程：
+
+```mermaid
+graph TB
+    A["Windows：dotnet publish<br/>-c Release -o publish"] --> B["scp -r publish<br/>到服务器 ~/"]
+    B --> C["sudo systemctl stop priceapi"]
+    C --> D["清空 /opt/priceapi<br/>复制新文件进去"]
+    D --> E["sudo systemctl start priceapi"]
+    E --> F{"curl 5080<br/>返回 200 吗"}
+    F -->|"是"| G["rm -rf ~/publish<br/>完成"]
+    F -->|"不是"| H["journalctl -u priceapi<br/>看启动日志"]
+```
+
+**步骤 1**：在 Windows 上重新发布。先删掉旧的 `publish` 文件夹，免得旧文件混进来：
+
+```powershell
+PS D:\nginx-study> Remove-Item -Recurse -Force D:\nginx-study\publish
+PS D:\nginx-study> cd PriceApi
+PS D:\nginx-study\PriceApi> dotnet publish -c Release -o D:\nginx-study\publish
+PS D:\nginx-study\PriceApi> cd ..
+PS D:\nginx-study> scp -r publish ubuntu@192.168.1.50:~/
+```
+
+`Remove-Item -Recurse -Force` 是 PowerShell 里删除整个文件夹的命令，相当于在资源管理器里删掉它。
+
+**步骤 2**：在服务器上替换文件并重启程序：
+
 ```bash
 ubuntu@web01:~$ sudo systemctl stop priceapi
 ubuntu@web01:~$ sudo rm -rf /opt/priceapi/*
@@ -434,6 +467,8 @@ ubuntu@web01:~$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5080/a
 ```
 
 最后一条显示 `200` 就说明新版本起来了。和 IIS 上"先停应用池再覆盖文件"是一个道理：Linux 上运行中的程序文件虽然也能覆盖，但新旧文件混在一起时程序可能出错，先停再换更稳。
+
+> ⚠️ `sudo rm -rf /opt/priceapi/*` 会连 `appsettings.json` 一起删掉，换成 Windows 上发布出来的那份。如果你在服务器上直接改过 `/opt/priceapi/appsettings.json`（比如数据库连接字符串），先备份：`sudo cp /opt/priceapi/appsettings.json ~/nginx-backup/`，复制完新版本后再 `sudo cp ~/nginx-backup/appsettings.json /opt/priceapi/` 拷回去。更稳妥的办法是服务器专用的设置不写进 `appsettings.json`，而是像 `ASPNETCORE_URLS` 一样写在服务文件的 `Environment=` 里，发布时就不会被覆盖。
 
 ### 改坏一处试试（1）：改了服务文件没有 daemon-reload
 
@@ -548,7 +583,15 @@ ubuntu@web01:~$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:5080/a
 
 思路：`ASPNETCORE_URLS` 环境变量和 `appsettings.json` 里的 `Urls` 是同一个设置的两种写法。环境变量优先级更高，所以验证时不要设置它。
 
-`/opt/priceapi/appsettings.json` 改成：
+`/opt/priceapi/appsettings.json` 改成下面这样。注意 `"AllowedHosts": "*"` 后面**要加一个逗号**：JSON 里每一项之间用逗号分开，最后一项后面不能有逗号。漏了逗号，程序一启动就退出，实测报：
+
+```text
+Unhandled exception. System.IO.InvalidDataException: Failed to load configuration from file '/opt/priceapi/appsettings.json'.
+ ---> System.FormatException: Could not parse the JSON file.
+ ---> System.Text.Json.JsonReaderException: '"' is invalid after a value. Expected either ',', '}', or ']'. LineNumber: 8 | BytePositionInLine: 2.
+```
+
+`Expected either ','` 就是"这里缺一个逗号"，`LineNumber` 从 0 开始数，8 指的是第 9 行 `"Urls"` 那一行，缺的逗号在它的上一行末尾。
 
 ```json
 {

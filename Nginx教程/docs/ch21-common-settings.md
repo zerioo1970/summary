@@ -48,7 +48,7 @@ nginx 的默认设置对"放一个小网站"足够，真正上线后，下面几
 **步骤 1**：默认 1 MB，上传 2 MB（实测）：
 
 ```bash
-$ W -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload | grep -E '<h1>|^[0-9]'
+ubuntu@web01:~$ W -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload | grep -E '<h1>|^[0-9]'
 <center><h1>413 Request Entity Too Large</h1></center>
 413
 ```
@@ -67,9 +67,9 @@ $ W -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/u
 检查、reload（实测）：
 
 ```bash
-$ W -w ' %{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
+ubuntu@web01:~$ W -w ' %{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
 {"bytes":2000000} 200
-$ W -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/products
+ubuntu@web01:~$ W -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/products
 413
 ```
 
@@ -78,7 +78,7 @@ $ W -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.pri
 **步骤 3**：再上传 40 MB（没超过 nginx 的 50 MB）（实测）：
 
 ```bash
-$ W -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin https://www.price.test/api/upload
+ubuntu@web01:~$ W -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin https://www.price.test/api/upload
  413
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/www.access.log
 192.168.1.50 - - [11/Dec/2026:07:36:40 +0000] "POST /api/upload HTTP/2.0" 413 0 "-" "curl/8.18.0" host=www.price.test rid=41151c16e0e918cde3496a73dea8d733 rt=0.067 urt=0.022 ust=413
@@ -186,9 +186,9 @@ ubuntu@web01:~$ E -H 'Accept-Encoding: gzip' https://www.price.test/assets/index
 HTTP/2 200 
 vary: Accept-Encoding
 content-encoding: gzip
-$ W -o /dev/null -w '%{size_download}\n' --compressed https://www.price.test/assets/index-CPfE80ey.js
+ubuntu@web01:~$ W -o /dev/null -w '%{size_download}\n' --compressed https://www.price.test/assets/index-CPfE80ey.js
 82376
-$ W -o /dev/null -w '%{size_download}\n' https://www.price.test/assets/index-CPfE80ey.js
+ubuntu@web01:~$ W -o /dev/null -w '%{size_download}\n' https://www.price.test/assets/index-CPfE80ey.js
 258824
 ```
 

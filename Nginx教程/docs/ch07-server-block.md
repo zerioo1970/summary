@@ -183,9 +183,34 @@ ubuntu@web01:~$ sudo cp ~/price.conf /etc/nginx/sites-available/price
 
 现在没有域名，访问者都用 IP 访问，所以全都由 `default_server` 接待。第 10 章配多个网站时，再用真实的 `server_name` 区分。
 
+**一个端口上谁都没写 `default_server` 怎么办**：nginx 就把这个端口上**第一个读到的** `server` 块当作默认网站。"第一个"按第 4 章讲的读入顺序：`conf.d/*.conf` 先于 `sites-enabled/*`，同一个目录里按文件名的字母顺序。这种情况下，新加一个文件名排在前面的网站，默认网站就悄悄换了，所以**总是明确写上 `default_server`**。
+
+一个请求到了 80 端口，nginx 选网站的过程：
+
+```mermaid
+graph TB
+    A["请求到达 80 端口"] --> B{"Host 头和某个网站的<br/>server_name 对得上吗"}
+    B -->|"对得上"| C["交给那个网站"]
+    B -->|"对不上（比如用 IP 访问）"| D{"这个端口上有网站<br/>写了 default_server 吗"}
+    D -->|"有"| E["交给 default_server<br/>的那个网站"]
+    D -->|"没有"| F["交给这个端口上<br/>第一个读到的网站"]
+```
+
 ---
 
 ## 7.3 启用新站点，停用默认站点
+
+以后每加一个网站都是这几步，先看全貌：
+
+```mermaid
+graph TB
+    A["配置文件放进<br/>sites-available/price"] --> B["ln -s 建软链接<br/>到 sites-enabled/"]
+    B --> C{"sudo nginx -t<br/>通过吗"}
+    C -->|"不通过"| D["按报错修改<br/>比如两个 default_server"]
+    D --> C
+    C -->|"通过"| E["sudo systemctl reload nginx"]
+    E --> F["curl 或浏览器<br/>访问验证"]
+```
 
 ### 💻 动手
 
@@ -206,9 +231,11 @@ ubuntu@web01:~$ ls -l /etc/nginx/sites-enabled
 
 ```text
 total 0
-lrwxrwxrwx 1 root root 34 Dec  1 08:35 default -> /etc/nginx/sites-available/default
+lrwxrwxrwx 1 root root 34 Nov 25 06:27 default -> /etc/nginx/sites-available/default
 lrwxrwxrwx 1 root root 32 Dec  1 08:35 price -> /etc/nginx/sites-available/price
 ```
+
+`default` 的时间是第 3 章安装 nginx 时建链接的时间，`price` 是刚刚建的。
 
 | `ln -s` 的写法 | 含义 |
 |---|---|
@@ -430,7 +457,7 @@ ubuntu@web01:~$ curl -s http://192.168.1.50/files/notice.txt
 
 ### 改坏一处试试：index 写成网站里没有的文件名
 
-把 `price` 里的 `index index.html;` 改成 `index default.htm;`（IIS 用户的习惯），检查、reload 后访问首页：
+用 `sudo nano -l /etc/nginx/sites-available/price` 打开配置，把第 9 行 `index index.html;` 改成 `index default.htm;`（IIS 用户的习惯），保存后 `sudo nginx -t && sudo systemctl reload nginx`，再访问首页：
 
 ```bash
 ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
@@ -443,7 +470,7 @@ HTTP/1.1 403 Forbidden
 2026/12/01 08:45:28 [error] 25#25: *1 directory index of "/var/www/price/" is forbidden, client: 192.168.1.50, server: _, request: "HEAD / HTTP/1.1", host: "192.168.1.50"
 ```
 
-首页也是一个目录 `/`，里面找不到 `default.htm`，于是 403。网站上线后首页 403，先查 `index` 和文件名是否一致。改回 `index index.html;`。
+首页也是一个目录 `/`，里面找不到 `default.htm`，于是 403。网站上线后首页 403，先查 `index` 和文件名是否一致。同样用 `sudo nano -l` 把第 9 行改回 `index index.html;`，再 `sudo nginx -t && sudo systemctl reload nginx`。
 
 ---
 

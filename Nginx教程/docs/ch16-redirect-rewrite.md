@@ -48,7 +48,7 @@
 第 14 章的 http → https 跳转用的是 301。用 curl 模拟一个程序对 `http://` 的接口提交数据（`-d` 表示 POST，`-L` 表示跟着跳转走），`%{method}` 显示最后一次请求的方法（实测）：
 
 ```bash
-$ curl -s -L -o /dev/null -w '%{http_code} %{method} %{url_effective}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 -d 'a=1' http://www.price.test/api/upload
+ubuntu@web01:~$ curl -s -L -o /dev/null -w '%{http_code} %{method} %{url_effective}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 -d 'a=1' http://www.price.test/api/upload
 405 GET https://www.price.test/api/upload
 ```
 
@@ -57,7 +57,7 @@ POST 跳转后变成了 GET，`/api/upload` 只接受 POST，返回 405，数据
 把 `web` 站点 80 那个 server 的 `return 301` 改成 `return 308`，reload 后再试（实测）：
 
 ```bash
-$ curl -s -L --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 -d 'a=1' http://www.price.test/api/upload
+ubuntu@web01:~$ curl -s -L --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 -d 'a=1' http://www.price.test/api/upload
 {"bytes":3}
 ```
 
@@ -122,17 +122,17 @@ map $uri $new_uri {
 **步骤 2**：备份、覆盖、检查、reload，然后逐个测试（实测）：
 
 ```bash
-$ C https://www.price.test/about-us.aspx
+ubuntu@web01:~$ C https://www.price.test/about-us.aspx
 301 https://www.price.test/about
-$ C "https://www.price.test/about-us.aspx?from=old"
+ubuntu@web01:~$ C "https://www.price.test/about-us.aspx?from=old"
 301 https://www.price.test/about?from=old
-$ C https://www.price.test/price-list.aspx
+ubuntu@web01:~$ C https://www.price.test/price-list.aspx
 301 https://www.price.test/
-$ C "https://www.price.test/price.aspx?id=2"
+ubuntu@web01:~$ C "https://www.price.test/price.aspx?id=2"
 301 https://www.price.test/products/2
-$ C https://www.price.test/promo
+ubuntu@web01:~$ C https://www.price.test/promo
 302 https://www.price.test/products/1
-$ C https://www.price.test/about
+ubuntu@web01:~$ C https://www.price.test/about
 200 
 ```
 
@@ -183,9 +183,9 @@ ubuntu@web01:~$ sudo cp ~/price-root.conf /etc/nginx/sites-available/price-root
 ubuntu@web01:~$ sudo ln -s /etc/nginx/sites-available/price-root /etc/nginx/sites-enabled/
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
-$ C "http://price.test/about-us.aspx?from=old"
+ubuntu@web01:~$ C "http://price.test/about-us.aspx?from=old"
 301 https://www.price.test/about-us.aspx?from=old
-$ curl -s -L -o /dev/null -w '%{http_code} %{url_effective} 跳了%{num_redirects}次\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve price.test:80:192.168.1.50 "http://price.test/about-us.aspx?from=old"
+ubuntu@web01:~$ curl -s -L -o /dev/null -w '%{http_code} %{url_effective} 跳了%{num_redirects}次\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve price.test:80:192.168.1.50 "http://price.test/about-us.aspx?from=old"
 200 https://www.price.test/about?from=old 跳了2次
 ```
 
@@ -198,7 +198,7 @@ $ curl -s -L -o /dev/null -w '%{http_code} %{url_effective} 跳了%{num_redirect
 把 ① 里的 `$is_args$args` 去掉，变成 `return 301 $new_uri;`（实测）：
 
 ```bash
-$ C "https://www.price.test/about-us.aspx?from=old"
+ubuntu@web01:~$ C "https://www.price.test/about-us.aspx?from=old"
 301 https://www.price.test/about
 ```
 
@@ -209,7 +209,7 @@ $ C "https://www.price.test/about-us.aspx?from=old"
 把活动页写成跳到自己：`location = /promo { return 302 /promo; }`（实测）：
 
 ```bash
-$ curl -sS -L --max-redirs 10 -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/promo
+ubuntu@web01:~$ curl -sS -L --max-redirs 10 -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/promo
 curl: (47) Maximum (10) redirects followed
 ```
 
@@ -262,9 +262,9 @@ rewrite 正则 新网址 [标记];
 测试（实测）：
 
 ```bash
-$ C https://www.price.test/product/3
+ubuntu@web01:~$ C https://www.price.test/product/3
 301 https://www.price.test/products/3
-$ C https://www.price.test/product/abc
+ubuntu@web01:~$ C https://www.price.test/product/abc
 200 
 ```
 
@@ -283,9 +283,9 @@ $ C https://www.price.test/product/abc
 不写标记，是内部改写。测试（实测）：
 
 ```bash
-$ C https://www.price.test/download/index-M61W-sng.css
+ubuntu@web01:~$ C https://www.price.test/download/index-M61W-sng.css
 200 
-$ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/download/index-M61W-sng.css | head -c 60; echo
+ubuntu@web01:~$ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/download/index-M61W-sng.css | head -c 60; echo
 body{margin:24px;font-family:Noto Sans SC,Microsoft YaHei,sa
 ```
 
@@ -415,7 +415,7 @@ body{margin:24px;font-family:Noto Sans SC,Microsoft YaHei,sa
 ```bash
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
-$ C "https://www.price.test/Download.aspx?file=price-2026.csv"
+ubuntu@web01:~$ C "https://www.price.test/Download.aspx?file=price-2026.csv"
 301 http://docs.price.test/files/price-2026.csv
 ```
 

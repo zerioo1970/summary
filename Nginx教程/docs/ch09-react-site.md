@@ -19,6 +19,24 @@ React 项目开发时用 `npm run dev` 看效果，上线时要先打包成 `dis
 - 你的 Windows 电脑上要有一个 React 项目。如果没有，用仓库 [`code/ch09/price-web/`](../code/ch09/price-web/) 里的示例项目：React 19 + TypeScript + Vite + React Router，三个页面（`/` 产品列表、`/products/:id` 详情、`/about` 关于）。仓库里也放了打包好的 [`code/ch09/dist/`](../code/ch09/dist/)，没装 Node.js 也能直接用。
 - 示例项目用到的版本（实测）：react 19.3.1、react-router 8.5.4、vite 8.4.0、typescript 7.0.2。
 
+### 准备示例项目和 Node.js
+
+如果你用自己的 React 项目，跳过这一节。
+
+**步骤 1**：下载本教程的仓库。浏览器打开仓库首页，点绿色的 `Code` 按钮 → `Download ZIP`，解压后找到 `Nginx教程\code\ch09\price-web` 文件夹，把它整个复制到 `D:\nginx-study\`，得到 `D:\nginx-study\price-web`（里面有 `package.json`、`src` 等）。⚠️ GitHub 网页的按钮名称未实机验证。
+
+**步骤 2**：打包需要 Node.js。到 `https://nodejs.org` 下载 LTS 版（本教程用 Node.js 24）的 Windows 安装包（`.msi`），一路"下一步"装好。**装完关掉 PowerShell 再重新打开**，新装的命令才找得到。验证：
+
+```powershell
+PS C:\Users\zhang> node -v
+v24.22.2
+PS C:\Users\zhang> npm -v
+```
+
+`node -v` 显示 `v24` 开头的版本号，`npm -v` 显示一个版本号，就装好了。⚠️ Windows 上的安装过程未实机验证，版本号以你装的为准。
+
+**不想装 Node.js**：把仓库里的 `Nginx教程\code\ch09\dist` 文件夹复制到 `D:\nginx-study\price-web\dist`，跳过 9.1 节的步骤 1，从步骤 2 上传开始做。
+
 本章 3 个新概念：**部署 dist 和文件权限**、**单页面应用的路由回退**、**alias**。
 
 ---
@@ -137,70 +155,9 @@ ubuntu@web01:~$ grep -E 'title|script|stylesheet' /var/www/web/index.html
 
 文件名里的 `DbvnuHTp` 是按文件内容算出来的。代码一改，下次打包文件名就变。这样浏览器缓存里的旧文件不会被误用（第 21 章的缓存设置就利用了这一点）。
 
-### 改坏一处试试（1）：网站目录直接指向家目录
-
-"反正文件已经在 `~/dist` 了，让 nginx 直接读那里不就省一步？"把站点的 `root` 写成 `/home/ubuntu/dist`（9.2 节的配置文件里改一行），reload 后访问：
-
-```bash
-ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
-HTTP/1.1 500 Internal Server Error
-ubuntu@web01:~$ curl -sI http://192.168.1.50/assets/index-DbvnuHTp.js | head -1
-HTTP/1.1 404 Not Found
-```
-
-实测输出。看错误日志（实测，同样的行重复了很多次，这里只留两种）：
-
-```text
-2026/12/11 06:55:49 [crit] 76#76: *1 stat() "/home/ubuntu/dist/assets/index-DbvnuHTp.js" failed (13: Permission denied), client: 192.168.1.50, server: _, request: "HEAD /assets/index-DbvnuHTp.js HTTP/1.1", host: "192.168.1.50"
-2026/12/11 06:55:49 [error] 77#77: *2 rewrite or internal redirection cycle while internally redirecting to "/index.html", client: 192.168.1.50, server: _, request: "HEAD / HTTP/1.1", host: "192.168.1.50"
-```
-
-`Permission denied`：www-data 读不到。用 `namei -l` 把路径上每一层的权限列出来：
-
-```bash
-ubuntu@web01:~$ namei -l /home/ubuntu/dist/index.html
-```
-
-实测输出：
-
-```text
-f: /home/ubuntu/dist/index.html
-drwxr-xr-x root   root   /
-drwxr-xr-x root   root   home
-drwxr-x--- ubuntu ubuntu ubuntu
-drwxr-xr-x ubuntu ubuntu dist
--rw-r--r-- ubuntu ubuntu index.html
-```
-
-问题在第三行：Ubuntu 新建用户的家目录是 `drwxr-x---`（750），"其他用户"三位是 `---`，www-data 连门都进不去，里面的文件权限再宽也没用。
-
-为什么首页是 500 不是 403：首页走的是 `try_files $uri $uri/ /index.html`，三样都"找不到"（其实是没权限看），于是一直转向 `/index.html`，转成了死循环。同样的权限问题，在不同的配置下表现成 403、404、500 都有可能，**看 error.log 里的 `Permission denied` 才是确定的判断方法**。
-
-改法：不要把网站放在家目录里，按步骤 4 放到 `/var/www`。不要为了让 nginx 能读而执行 `chmod 755 ~`，那样服务器上所有用户都能看你家目录里的东西。
-
-### 改坏一处试试（2）：某个文件权限不对
-
-```bash
-ubuntu@web01:~$ sudo chmod 600 /var/www/web/index.html
-ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
-HTTP/1.1 403 Forbidden
-ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
-2026/12/11 06:55:37 [error] 92#92: *2 open() "/var/www/web/index.html" failed (13: Permission denied), client: 192.168.1.50, server: _, request: "HEAD / HTTP/1.1", host: "192.168.1.50"
-ubuntu@web01:~$ sudo chmod 644 /var/www/web/index.html
-ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
-HTTP/1.1 200 OK
-```
-
-实测输出。`600` 只有属主 root 能读。文件从别处带着严格权限复制过来时会这样，`sudo chmod 644` 改回来即可。整个目录一次修正：
-
-```bash
-ubuntu@web01:~$ sudo find /var/www/web -type d -exec chmod 755 {} +
-ubuntu@web01:~$ sudo find /var/www/web -type f -exec chmod 644 {} +
-```
-
 ### 发布新版本
 
-以后每次发布都是同样几步。**先清空旧文件再复制**，否则旧的 `index-xxx.js` 会一直堆在 `assets` 里：
+以后每次发布都是同样几步。9.2 节的实验还要用 `~/dist`，**现在先不执行**，学完本章再照着做。**先清空旧文件再复制**，否则旧的 `index-xxx.js` 会一直堆在 `assets` 里：
 
 ```bash
 ubuntu@web01:~$ sudo rm -rf /var/www/web/*
@@ -341,9 +298,84 @@ ubuntu@web01:~$ curl -s http://192.168.1.50/products/2 | grep title
 
 > ⚠️ 浏览器控制台的报错文字未实机验证，以你看到的为准。
 
-### 改坏一处试试：普通网站也用了 /index.html 回退
+### 改坏一处试试（1）：普通网站也用了 /index.html 回退
 
 第 8 章演示过：`price` 这种普通网站把最后一项写成 `/index.html`，打错的网址全都返回首页、状态码 200。路由回退**只用于单页面应用**。
+
+### 改坏一处试试（2）：网站目录直接指向家目录
+
+"反正文件已经在 `~/dist` 了，让 nginx 直接读那里不就省一步？"用 `sudo nano -l /etc/nginx/sites-available/web` 把第 8 行 `root /var/www/web;` 改成 `root /home/ubuntu/dist;`，`sudo nginx -t && sudo systemctl reload nginx` 后访问：
+
+```bash
+ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
+HTTP/1.1 500 Internal Server Error
+ubuntu@web01:~$ curl -sI http://192.168.1.50/assets/index-DbvnuHTp.js | head -1
+HTTP/1.1 404 Not Found
+```
+
+实测输出。看错误日志（实测，同样的行重复了很多次，这里只留两种）：
+
+```text
+2026/12/11 06:55:49 [crit] 76#76: *1 stat() "/home/ubuntu/dist/assets/index-DbvnuHTp.js" failed (13: Permission denied), client: 192.168.1.50, server: _, request: "HEAD /assets/index-DbvnuHTp.js HTTP/1.1", host: "192.168.1.50"
+2026/12/11 06:55:49 [error] 77#77: *2 rewrite or internal redirection cycle while internally redirecting to "/index.html", client: 192.168.1.50, server: _, request: "HEAD / HTTP/1.1", host: "192.168.1.50"
+```
+
+`Permission denied`：www-data 读不到。用 `namei -l` 把路径上每一层的权限列出来：
+
+```bash
+ubuntu@web01:~$ namei -l /home/ubuntu/dist/index.html
+```
+
+实测输出：
+
+```text
+f: /home/ubuntu/dist/index.html
+drwxr-xr-x root   root   /
+drwxr-xr-x root   root   home
+drwxr-x--- ubuntu ubuntu ubuntu
+drwxr-xr-x ubuntu ubuntu dist
+-rw-r--r-- ubuntu ubuntu index.html
+```
+
+问题在第三行：Ubuntu 新建用户的家目录是 `drwxr-x---`（750），"其他用户"三位是 `---`，www-data 连门都进不去，里面的文件权限再宽也没用。
+
+为什么首页是 500 不是 403：首页走的是 `try_files $uri $uri/ /index.html`，三样都"找不到"（其实是没权限看），于是一直转向 `/index.html`，转成了死循环。同样的权限问题，在不同的配置下表现成 403、404、500 都有可能，**看 error.log 里的 `Permission denied` 才是确定的判断方法**。
+
+改法：不要把网站放在家目录里，按步骤 4 放到 `/var/www`。不要为了让 nginx 能读而执行 `chmod 755 ~`，那样服务器上所有用户都能看你家目录里的东西。
+
+把第 8 行改回 `root /var/www/web;`，再 `sudo nginx -t && sudo systemctl reload nginx`，首页恢复 200。
+
+### 改坏一处试试（3）：某个文件权限不对
+
+```bash
+ubuntu@web01:~$ sudo chmod 600 /var/www/web/index.html
+ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
+HTTP/1.1 403 Forbidden
+ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
+2026/12/11 06:55:37 [error] 92#92: *2 open() "/var/www/web/index.html" failed (13: Permission denied), client: 192.168.1.50, server: _, request: "HEAD / HTTP/1.1", host: "192.168.1.50"
+ubuntu@web01:~$ sudo chmod 644 /var/www/web/index.html
+ubuntu@web01:~$ curl -sI http://192.168.1.50/ | head -1
+HTTP/1.1 200 OK
+```
+
+实测输出。`600` 只有属主 root 能读。文件从别处带着严格权限复制过来时会这样，`sudo chmod 644` 改回来即可。整个目录一次修正：
+
+```bash
+ubuntu@web01:~$ sudo find /var/www/web -type d -exec chmod 755 {} +
+ubuntu@web01:~$ sudo find /var/www/web -type f -exec chmod 644 {} +
+```
+
+| 部分 | 含义 |
+|---|---|
+| `find /var/www/web` | 从这个目录开始，把里面所有的文件和子目录都找出来 |
+| `-type d` / `-type f` | 只要目录 / 只要普通文件 |
+| `-exec chmod 755 {} +` | 对找到的每一个执行 `chmod 755`，`{}` 代表找到的文件名，`+` 表示命令到此结束（一次交给 chmod 一批文件） |
+
+两个实验都做完了，删掉家目录里的临时副本，免得下次上传时变成 `~/dist/dist`：
+
+```bash
+ubuntu@web01:~$ rm -rf ~/dist
+```
 
 ### 什么时候不该用路由回退
 
@@ -381,7 +413,7 @@ ubuntu@web01:~$ echo '<h1>操作手册</h1>' | sudo tee /srv/manual/guide.html
 <h1>操作手册</h1>
 ```
 
-**步骤 2**：先用 `root` 试（多数人的第一反应）。在 `web` 的 `location /assets/` 上面加：
+**步骤 2**：先用 `root` 试（多数人的第一反应）。`sudo nano -l /etc/nginx/sites-available/web`，光标移到第 16 行（`location /` 块结束后的空行，下面就是 `location /assets/` 的注释），输入：
 
 ```nginx
     location /manual/ {
@@ -389,7 +421,7 @@ ubuntu@web01:~$ echo '<h1>操作手册</h1>' | sudo tee /srv/manual/guide.html
     }
 ```
 
-检查、reload 后访问（实测）：
+保存退出，`sudo nginx -t && sudo systemctl reload nginx` 后访问（实测）：
 
 ```bash
 ubuntu@web01:~$ curl -sI http://192.168.1.50/manual/guide.html | head -1
@@ -400,7 +432,7 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 
 日志把 nginx 实际找的路径写得清清楚楚：多了一层 `manual`。
 
-**步骤 3**：改成 `alias`，**末尾带斜杠**：
+**步骤 3**：再次 `sudo nano -l /etc/nginx/sites-available/web`，把刚加的 `root /srv/manual;` 改成 `alias`，**末尾带斜杠**：
 
 ```nginx
     location /manual/ {
@@ -426,7 +458,20 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 2026/12/11 06:55:40 [error] 141#141: *6 open() "/srv/manualguide.html" failed (2: No such file or directory), client: 192.168.1.50, server: _, request: "HEAD /manual/guide.html HTTP/1.1", host: "192.168.1.50"
 ```
 
-`/manual/` 被去掉后剩下 `guide.html`，直接拼在 `/srv/manual` 后面，变成了 `/srv/manualguide.html`。规则：**location 末尾有 `/`，alias 末尾也要有 `/`**。
+`/manual/` 被去掉后剩下 `guide.html`，直接拼在 `/srv/manual` 后面，变成了 `/srv/manualguide.html`。规则：**location 末尾有 `/`，alias 末尾也要有 `/`**。做完改回 `alias /srv/manual/;`，检查、reload，练习 2 要用。
+
+三种写法的拼接过程放在一起看：
+
+```mermaid
+graph TB
+    A["请求 /manual/guide.html<br/>进了 location /manual/"] --> B{"写的是"}
+    B -->|"root /srv/manual"| C["root + 完整路径<br/>/srv/manual/manual/guide.html<br/>多一层，404"]
+    B -->|"alias"| D{"alias 末尾有 / 吗"}
+    D -->|"有：/srv/manual/"| E["去掉 /manual/ 再拼<br/>/srv/manual/guide.html<br/>200"]
+    D -->|"没有：/srv/manual"| F["/srv/manualguide.html<br/>少一个斜杠，404"]
+```
+
+遇到 404 时不用猜，`sudo tail -1 /var/log/nginx/error.log` 里 `open()` 后面的路径就是 nginx 实际找的文件。
 
 ### 什么时候不该用 alias
 
@@ -458,6 +503,18 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 | 发布后页面白屏，日志里 JS 请求都是 200 | 旧 JS 文件被删，`/assets/` 也走了 index.html 回退 | 给 `/assets/` 单独写 `try_files $uri =404;` |
 | 复制后多出 `/var/www/web/dist/` | 用了 `cp -r ~/dist /var/www/web/` | 用 `cp -r ~/dist/. /var/www/web/` |
 | `/manual/` 404，日志里路径是 `/srv/manual/manual/...` 或 `/srv/manualguide.html`（实测） | `alias` 写成了 `root`；或 alias 末尾漏了 `/` | `location /manual/ { alias /srv/manual/; }` |
+
+遇到 403、500 或怀疑是权限问题时，按这个顺序查：
+
+```mermaid
+graph TB
+    A["403 / 404 / 500<br/>怀疑是权限"] --> B{"error.log 里有<br/>Permission denied 吗"}
+    B -->|"没有"| C["不是权限问题<br/>看日志里的路径和原因"]
+    B -->|"有"| D["namei -l 日志里的路径<br/>看每一层"]
+    D --> E{"哪一层的最后三位<br/>缺 r 或 x"}
+    E -->|"某个目录缺 x<br/>（比如家目录 750）"| F["文件移到 /var/www<br/>或给那层目录 755"]
+    E -->|"文件缺 r（600）"| G["sudo chmod 644 文件"]
+```
 
 ---
 

@@ -8,4 +8,4 @@ R=${UROOT:-/projects/sandbox/.tools/u2604}
 cp "$1" "$R/opt/cmds.txt"
 LOOP='while IFS= read -r line <&3; do [ -z "$line" ] && continue; [[ "$line" == "#"* ]] && { eval "${line:1}" >/dev/null 2>&1; continue; }; printf "\$ %s\n" "$line"; eval "$line"; printf "\n"; done 3< /opt/cmds.txt'
 F=""; [ -n "$NET" ] && F="--net"
-python3 "$D/ns.py" $F -- /usr/bin/bash -c "cd /root; $LOOP" < /dev/null 2>&1
+python3 "$D/ns.py" $F -- /usr/bin/bash -c "ip link set lo up 2>/dev/null; cd /root; $LOOP" < /dev/null 2>&1

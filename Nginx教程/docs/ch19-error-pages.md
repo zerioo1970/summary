@@ -98,10 +98,10 @@ maintenance.html
 **步骤 3**：检查、reload，测试（实测）：
 
 ```bash
-$ W -w '%{http_code}\n' https://www.price.test/assets/nothing.js | grep -E '<h1>|^[0-9]'
+ubuntu@web01:~$ W -w '%{http_code}\n' https://www.price.test/assets/nothing.js | grep -E '<h1>|^[0-9]'
   <h1>页面不存在</h1>
 404
-$ W -o /dev/null -w '%{http_code}\n' https://www.price.test/404.html
+ubuntu@web01:~$ W -o /dev/null -w '%{http_code}\n' https://www.price.test/404.html
 404
 ```
 
@@ -139,7 +139,7 @@ React 页面调用 `/api/...`，PriceApi 停了时，nginx 返回 502 的 HTML �
 
 ```bash
 ubuntu@web01:~$ sudo systemctl stop priceapi
-$ W -D - https://www.price.test/api/products | grep -iE '^HTTP|content-type|error'
+ubuntu@web01:~$ W -D - https://www.price.test/api/products | grep -iE '^HTTP|content-type|error'
 HTTP/2 502 
 content-type: application/json
 x-content-type-options: nosniff
@@ -216,11 +216,11 @@ graph TB
 
 ```bash
 ubuntu@web01:~$ sudo touch /var/www/errors/maintenance.on
-$ W -D - https://www.price.test/products/2 | grep -iE '^HTTP|retry-after|<h1>'
+ubuntu@web01:~$ W -D - https://www.price.test/products/2 | grep -iE '^HTTP|retry-after|<h1>'
 HTTP/2 503 
 retry-after: 1800
   <h1>系统维护中</h1>
-$ W -s -o /dev/null -w '%{http_code}\n' https://www.price.test/api/products
+ubuntu@web01:~$ W -s -o /dev/null -w '%{http_code}\n' https://www.price.test/api/products
 503
 ```
 
@@ -234,7 +234,7 @@ $ W -s -o /dev/null -w '%{http_code}\n' https://www.price.test/api/products
 
 ```bash
 ubuntu@web01:~$ sudo rm /var/www/errors/maintenance.on
-$ W -o /dev/null -w '%{http_code}\n' https://www.price.test/products/2
+ubuntu@web01:~$ W -o /dev/null -w '%{http_code}\n' https://www.price.test/products/2
 200
 ```
 
@@ -257,7 +257,7 @@ $ W -o /dev/null -w '%{http_code}\n' https://www.price.test/products/2
 （仓库 [`code/ch19/web-wrong.conf`](../code/ch19/web-wrong.conf)）进入维护后访问（实测）：
 
 ```bash
-$ W -D - https://www.price.test/products/2 | grep -iE '^HTTP|retry-after|<h1>'
+ubuntu@web01:~$ W -D - https://www.price.test/products/2 | grep -iE '^HTTP|retry-after|<h1>'
 HTTP/2 503 
 <center><h1>503 Service Temporarily Unavailable</h1></center>
 ```
@@ -318,9 +318,9 @@ nginx 的 `if` 看起来像编程语言里的 if，其实不是：它只能判�
 `nginx -t` 通过。测试（实测）：
 
 ```bash
-$ W -o /dev/null -w '%{http_code}\n' https://www.price.test/about
+ubuntu@web01:~$ W -o /dev/null -w '%{http_code}\n' https://www.price.test/about
 200
-$ W -D - -o /dev/null "https://www.price.test/about?debug=1" | grep -iE '^HTTP|x-debug'
+ubuntu@web01:~$ W -D - -o /dev/null "https://www.price.test/about?debug=1" | grep -iE '^HTTP|x-debug'
 HTTP/2 404 
 ```
 
@@ -485,14 +485,14 @@ map $remote_addr $maint_bypass {
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
 ubuntu@web01:~$ sudo touch /var/www/errors/maintenance.on
-$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
 200
-$ W --interface 10.0.0.5 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+ubuntu@web01:~$ W --interface 10.0.0.5 -o /dev/null -w '%{http_code}\n' https://www.price.test/
 503
 ubuntu@web01:~$ sudo rm /var/www/errors/maintenance.on
-$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
 200
-$ W --interface 10.0.0.5 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+ubuntu@web01:~$ W --interface 10.0.0.5 -o /dev/null -w '%{http_code}\n' https://www.price.test/
 200
 ```
 

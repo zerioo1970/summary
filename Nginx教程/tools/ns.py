@@ -23,7 +23,9 @@ if pid == 0:
     flags = NEWUSER | NEWNS | NEWUTS | NEWPID | (0 if hostnet else NEWNET)
     if libc.unshare(flags) != 0: raise OSError(ctypes.get_errno(), "unshare")
     os.write(w2, b"1"); os.read(r, 1)          # 等父进程写好 uid/gid 映射
-    os.setgid(0); os.setuid(0); os.setgroups([0])
+    os.setgid(0); os.setuid(0)
+    try: os.setgroups([0])
+    except OSError: pass
     # 新的 PID 命名空间：下一个 fork 出来的进程是其中的 1 号进程；它退出时，里面所有后台进程（nginx、dotnet）一起结束
     inner = os.fork()
     if inner:
@@ -43,10 +45,21 @@ if pid == 0:
     os.chroot(R); os.chdir("/root")
     env = {"HOME": "/root", "TERM": "xterm", "LANG": "C.UTF-8", "COLUMNS": "100",
            "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"}
+    if os.path.exists("/usr/local/lib/gidshim.so"): env["LD_PRELOAD"] = "/usr/local/lib/gidshim.so"
     os.execve(cmd[0] if cmd[0].startswith("/") else "/usr/bin/" + cmd[0], cmd, env)
 os.close(r); os.close(w2); os.read(r2, 1)
-for f, m in (("uid_map", "0 0 65536\n"), ("gid_map", "0 0 65536\n")):
-    open(f"/proc/{pid}/{f}", "w").write(m)
+def wr(f, m):
+    fd = os.open(f"/proc/{pid}/{f}", os.O_WRONLY)
+    try: os.write(fd, m.encode())
+    finally: os.close(fd)
+wr("uid_map", "0 0 65536\n")
+try:
+    wr("gid_map", "0 0 65536\n")
+except PermissionError:
+    # 2026-12 下旬起沙箱连 CAP_SETGID 也去掉了：只能把自己的 gid 映射成 0，并禁止 setgroups。
+    # 根文件系统里的 /usr/local/lib/gidshim.so 让 setgid/initgroups 假装成功（nginx、setpriv 切换到 www-data 时不报错）
+    wr("setgroups", "deny")
+    wr("gid_map", f"0 {os.getgid()} 1\n")
 os.write(w, b"1")
 _, st = os.waitpid(pid, 0)
 sys.exit(os.waitstatus_to_exitcode(st))

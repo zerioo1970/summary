@@ -185,7 +185,7 @@ ubuntu@web01:~$ sudo ufw status
 **步骤 4**：验证跳转（实测）：
 
 ```bash
-$ curl -sI --resolve www.price.test:80:192.168.1.50 http://www.price.test/products/2?from=mail | grep -E 'HTTP|Location'
+ubuntu@web01:~$ curl -sI --resolve www.price.test:80:192.168.1.50 http://www.price.test/products/2?from=mail | grep -E 'HTTP|Location'
 HTTP/1.1 301 Moved Permanently
 Location: https://www.price.test/products/2?from=mail
 ```
@@ -195,7 +195,7 @@ Location: https://www.price.test/products/2?from=mail
 **步骤 5**：用 https 访问（实测）：
 
 ```bash
-$ curl -sS --resolve www.price.test:443:192.168.1.50 https://www.price.test/
+ubuntu@web01:~$ curl -sS --resolve www.price.test:443:192.168.1.50 https://www.price.test/
 curl: (60) SSL certificate OpenSSL verify result: self-signed certificate (18)
 More details here: https://curl.se/docs/sslcerts.html
 ```
@@ -203,9 +203,9 @@ More details here: https://curl.se/docs/sslcerts.html
 curl 和浏览器一样，不信任自签证书。两种绕过办法：
 
 ```bash
-$ curl -s -k --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | grep title
+ubuntu@web01:~$ curl -s -k --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | grep title
     <title>产品价格</title>
-$ curl -sI --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | head -1
+ubuntu@web01:~$ curl -sI --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/ | head -1
 HTTP/2 200 
 ```
 
@@ -219,7 +219,7 @@ HTTP/2 200
 **步骤 6**：程序看到的 scheme（实测）：
 
 ```bash
-$ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/whoami
+ubuntu@web01:~$ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/whoami
 {"instance":"1","remoteIp":"192.168.1.50","scheme":"https","host":"www.price.test","xForwardedFor":""}
 ```
 
@@ -299,7 +299,7 @@ nginx: configuration file /etc/nginx/nginx.conf test failed
 **步骤 1**：先看问题。`docs.price.test` 没有配 https，但访问一下（实测）：
 
 ```bash
-$ curl -sS --cacert /etc/ssl/certs/price.test.crt --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/
+ubuntu@web01:~$ curl -sS --cacert /etc/ssl/certs/price.test.crt --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/
 curl: (60) SSL: no alternative certificate subject name matches target hostname 'docs.price.test'
 ```
 
@@ -329,9 +329,9 @@ server {
 **步骤 3**：检查、reload、验证（实测）：
 
 ```bash
-$ curl -sS -k --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/
+ubuntu@web01:~$ curl -sS -k --resolve docs.price.test:443:192.168.1.50 https://docs.price.test/
 curl: (35) TLS connect error: error:0A000458:SSL routines::tlsv1 unrecognized name
-$ curl -sS -k https://192.168.1.50/
+ubuntu@web01:~$ curl -sS -k https://192.168.1.50/
 curl: (35) TLS connect error: error:0A000458:SSL routines::tlsv1 unrecognized name
 ```
 

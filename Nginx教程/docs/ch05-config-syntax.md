@@ -30,7 +30,17 @@ nginx 的配置文件看起来很简单，一行一句、末尾一个分号。�
 | 谁来运行 | root 启动（systemctl） | 你自己（ubuntu 用户），不加 sudo |
 | 端口 | 80 | 8080、8081（普通用户只能用 1024 以上的端口） |
 | 日志、进程号文件 | `/var/log/nginx/`、`/run/nginx.pid` | 都放在 `~/lab/` 里 |
-| 外面能不能访问 | 能 | 不能（防火墙只放行了 80），只在服务器上用 `curl` 看 |
+| 外面能不能访问 | 能 | 按第 3 章开了 ufw 的话不能（只放行了 22 和 80）；我们也不需要从外面访问，只在服务器上用 `curl` 看 |
+
+```mermaid
+graph TB
+    A["同一台服务器"] --> B["系统的 nginx<br/>root 启动，端口 80<br/>配置 /etc/nginx/nginx.conf"]
+    A --> C["练习用的 nginx<br/>ubuntu 启动，端口 8080<br/>配置 ~/lab/lab.conf"]
+    B --> D["继续给浏览器提供网站<br/>练习时不受影响"]
+    C --> E["只在服务器上<br/>用 curl 访问"]
+```
+
+两个 nginx 是两组独立的进程，端口、配置文件、日志、进程号文件全都不同，所以互不影响。练习时写错、停掉的都是右边那个。
 
 ### 💻 动手
 
@@ -160,7 +170,17 @@ ubuntu@web01:~$ cp ~/lab/lab.conf ~/lab/try.conf
 ubuntu@web01:~$ nano ~/lab/try.conf
 ```
 
-nano 的用法下一章细讲，这里只要会：方向键移动光标、直接打字修改、`Ctrl+O` 回车保存、`Ctrl+X` 退出。
+nano 的用法下一章细讲，这里只要会这几下：
+
+| 要做的事 | 按键 |
+|---|---|
+| 移动光标 | 方向键；`Home` 到行首，`End` 到行尾 |
+| 删掉一个字符 | `Backspace` 删光标前面的，`Delete` 删光标所在的 |
+| 插入新的一行 | 把光标移到上一行的**行尾**（按 `End`），按 `Enter`，新的一行就出现在下面，直接打字 |
+| 保存 | `Ctrl+O`，底部问文件名时直接按 `Enter` |
+| 退出 | `Ctrl+X` |
+
+比如表格第 7 条"再加一行一样的 `listen 8080;`"：把光标移到 `listen 8080;` 这一行，按 `End`，按 `Enter`，输入 `listen 8080;`，再 `Ctrl+O`、`Enter`、`Ctrl+X`。缩进空格多几个少几个都没关系。
 
 **步骤 2**：按下表每次只改一处，保存后执行 `nginx -t -c ~/lab/try.conf`，看报错。看完把文件改回来（或者重新 `cp` 一份），再试下一个。
 
@@ -168,7 +188,7 @@ nano 的用法下一章细讲，这里只要会：方向键移动光标、直接
 
 | # | 怎么改 | 报错 | 怎么看懂 |
 |---|---|---|---|
-| 1 | `listen 8080;` 去掉分号 | `invalid parameter "return" in /home/ubuntu/lab/bad/semicolon.conf:13` | 没有分号，nginx 把下一行的 `return` 也当成了 `listen` 的参数。**报错行号是下一行（13），错误在上一行（12）** |
+| 1 | `listen 8080;` 去掉分号 | `invalid parameter "return" in /home/ubuntu/lab/try.conf:13` | 没有分号，nginx 把下一行的 `return` 也当成了 `listen` 的参数。**报错行号是下一行（13），错误在上一行（12）** |
 | 2 | `listen` 拼成 `listn` | `unknown directive "listn" in ...:12` | 不认识的指令名，几乎都是拼错了 |
 | 3 | 在 `events { }` 里加一行 `listen 8080;` | `"listen" directive is not allowed here in ...:6` | 指令写错了层，5.3 节讲 |
 | 4 | 删掉 `server` 块的 `}` | `unexpected end of file, expecting "}" in ...:15` | 读到文件末尾还缺 `}`。行号是**文件最后一行**，要自己往上找哪个块没关 |
@@ -180,14 +200,14 @@ nano 的用法下一章细讲，这里只要会：方向键移动光标、直接
 | 10 | 在 `http` 里加 `client_max_body_size 10MB;` | `"client_max_body_size" directive invalid value in ...:10` | 大小单位只能写 `k`、`m`、`g`（大小写都行），不能写 `MB` |
 | 11 | `listen 8080;` 的分号换成中文全角 `；` | `host not found in "8080；" of the "listen" directive in ...:13` | 全角分号不算分号，被当成了参数的一部分。中文输入法下最容易出这个错 |
 
-> 表里的文件名 `bad/semicolon.conf` 是测试时用的名字，你看到的是 `try.conf`。
+> 测试时每种错误用了一个单独的文件，表里的文件名已经换成你用的 `try.conf`，行号和报错文字都是实测的。
 
 ### 🔍 拆解：怎么读一条 nginx 报错
 
 以第 1 条为例：
 
 ```text
-2026/12/01 08:33:11 [emerg] 7#7: invalid parameter "return" in /home/ubuntu/lab/bad/semicolon.conf:13
+2026/12/01 08:33:11 [emerg] 7#7: invalid parameter "return" in /home/ubuntu/lab/try.conf:13
 ```
 
 | 部分 | 含义 |
@@ -196,9 +216,22 @@ nano 的用法下一章细讲，这里只要会：方向键移动光标、直接
 | `[emerg]` | 级别。emerg 是最严重的一级，表示配置用不了 |
 | `7#7` | 进程号，不用管 |
 | `invalid parameter "return"` | **错在哪**：参数 `return` 不对 |
-| `in .../semicolon.conf:13` | **在哪个文件第几行**。冒号后面是行号 |
+| `in .../try.conf:13` | **在哪个文件第几行**。冒号后面是行号 |
 
 读报错的顺序：**先看文件名和行号，再看引号里的词**。如果那一行看起来没问题，就看**上一行**有没有漏分号、有没有多或少花括号（第 1、4、5、8 条都是这种情况）。
+
+```mermaid
+graph TB
+    A["nginx -t 报错"] --> B["看 in 后面的<br/>文件名和行号"]
+    B --> C["nano -l 打开文件<br/>找到那一行"]
+    C --> D{"这一行本身<br/>看得出错吗"}
+    D -->|"看得出"| E["改这一行"]
+    D -->|"看不出"| F["往上看：漏分号<br/>多或少了花括号<br/>引号没关"]
+    E --> G["再 nginx -t<br/>直到 successful"]
+    F --> G
+```
+
+`nano -l` 会在每行前面显示行号，第 6 章细讲。
 
 ### 改坏一处试试：一次有好几处错误
 
@@ -244,11 +277,43 @@ graph TB
 
 这张表的"能写在哪""默认值"来自 nginx 官方文档每条指令说明里的 `Context:` 和 `Default:` 两项。以后遇到新指令，查官方文档 `https://nginx.org/en/docs/` 里那条指令，看这两项就知道它能写在哪、不写时是什么值。
 
-> `root` 的默认值 `html` 是相对路径，相对于编译时定的 `--prefix=/usr/share/nginx`（第 4 章 `nginx -V` 的输出里有），也就是 `/usr/share/nginx/html`。Ubuntu 的默认站点写了 `root /var/www/html;`，所以用不到这个默认值。
+> `root` 的默认值 `html` 是相对路径，相对于编译 nginx 时定的"安装前缀"（prefix）。用下面的命令查看（实测）：
+>
+> ```bash
+> ubuntu@web01:~$ nginx -V 2>&1 | tr ' ' '\n' | grep -- '--prefix'
+> --prefix=/usr/share/nginx
+> ```
+>
+> `nginx -V` 打印编译参数，它把结果写到"错误输出"而不是普通输出，`2>&1` 把错误输出也接到管道里；`tr ' ' '\n'` 把空格换成换行，一个参数一行；`grep -- '--prefix'` 里的 `--` 告诉 grep"后面不是选项"，否则 grep 会把 `--prefix` 当成自己的参数。所以 `root` 的默认值是 `/usr/share/nginx/html`。Ubuntu 的默认站点写了 `root /var/www/html;`，用不到这个默认值。
 
 ### 💻 动手
 
-5.2 节表格第 3 条、第 9 条已经试过两次"写错层"。再验证一次 `root` 能写在三层：在 `try.conf` 的 `http`、`server` 里各加一行 `root /tmp;`，`nginx -t -c ~/lab/try.conf` 都通过；加在 `events` 里就报 `"root" directive is not allowed here`。
+5.2 节表格第 3 条、第 9 条已经试过两次"写错层"。再验证一次 `root` 能写在 `http`、`server`、`location` 三层。把 `try.conf` 的 `http` 块改成下面这样（三处各加一行 `root /tmp;`，`location` 块第 8 章细讲，这里照抄）：
+
+```nginx
+http {
+    access_log /home/ubuntu/lab/access.log;
+    root /tmp;                             # http 层
+
+    server {
+        listen 8080;
+        root /tmp;                         # server 层
+        location / {
+            root /tmp;                     # location 层
+        }
+    }
+}
+```
+
+实测：
+
+```bash
+ubuntu@web01:~$ nginx -t -c ~/lab/try.conf
+nginx: the configuration file /home/ubuntu/lab/try.conf syntax is ok
+nginx: configuration file /home/ubuntu/lab/try.conf test is successful
+```
+
+三层都通过。再把一行 `root /tmp;` 加进 `events { }` 里，就报 `"root" directive is not allowed here`，和表格一致。做完重新 `cp ~/lab/lab.conf ~/lab/try.conf` 恢复。
 
 ### 什么时候会被"上下文"坑
 

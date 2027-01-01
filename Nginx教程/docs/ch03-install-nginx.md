@@ -110,7 +110,7 @@ nginx version: nginx/1.28.3 (Ubuntu)
 | `Installing: nginx` | 你要装的软件 |
 | `Installing dependencies: nginx-common` | nginx 依赖的包，apt 自动一起装。默认配置文件就在这个包里 |
 | `Suggested packages` | 建议装但不是必须的，apt 不会自动装 |
-| `Created symlink ... multi-user.target.wants/nginx.service` | 把 nginx 设成了**开机自动启动**（3.2 节解释） |
+| `Created symlink ... multi-user.target.wants/nginx.service` | 把 nginx 设成了**开机自动启动**。3.2 节的 `enabled` 就是它的结果。symlink（符号链接，类似 Windows 的快捷方式）第 4 章再细讲 |
 | `1.28.3-2ubuntu1.14` | nginx 1.28.3，后面是 Ubuntu 打包的修订号。Ubuntu 修复安全问题时只增加修订号，nginx 的主版本不变 |
 
 装完后，nginx 的文件分布在这些位置。后面每一章都会用到，先有个印象：
@@ -184,10 +184,10 @@ ubuntu@web01:~$ sudo systemctl status nginx
 ```text
 ● nginx.service - A high performance web server and a reverse proxy server
      Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
-     Active: active (running) since Wed 2026-11-25 14:27:39 CST; 2min ago
+     Active: active (running) since Wed 2026-11-25 06:27:39 UTC; 2min ago
 ```
 
-> ⚠️ 本段输出未实机验证（测试环境没有以 systemd 启动）。第一行的说明文字取自 nginx 软件包里的服务文件 `/usr/lib/systemd/system/nginx.service`。
+> ⚠️ 本段输出未实机验证（测试环境没有以 systemd 启动）。第一行的说明文字取自 nginx 软件包里的服务文件 `/usr/lib/systemd/system/nginx.service`。Ubuntu Server 装好后默认时区是 UTC（世界标准时间，比北京时间晚 8 小时），所以这里显示 `UTC`；如果你改过时区（`sudo timedatectl set-timezone Asia/Shanghai`），会显示 `CST` 和北京时间。
 
 要看的只有两处：
 
@@ -263,7 +263,14 @@ LISTEN  0  511        [::]:80        [::]:*    users:(("nginx",pid=15,fd=7),...
 | 进程 | 用户 | 干什么 |
 |---|---|---|
 | master process | root | 读配置、打开 80 端口、管理 worker。只有 root 能打开 1024 以下的端口 |
-| worker process | www-data | 真正接待访问者。数量默认等于 CPU 核数，测试机有 8 核所以是 8 个 |
+| worker process | www-data | 真正接待访问者。Ubuntu 的 `nginx.conf` 第 2 行写了 `worker_processes auto;`，意思是"有几个 CPU 核就开几个"，测试机有 8 核所以是 8 个。nginx 自己的默认值是 1 个，第 4 章逐行讲这个文件 |
+
+```mermaid
+graph TB
+    A["master 进程（root）<br/>读配置、打开 80 端口"] --> B["worker 进程（www-data）<br/>接待访问者"]
+    A --> C["worker 进程（www-data）<br/>有几个 CPU 核就有几个"]
+    B --> D["读 /var/www/html 的文件<br/>用的是 www-data 的权限"]
+```
 
 worker 用权限很低的 `www-data` 用户运行，万一被攻破，攻击者也只有 www-data 的权限。这也意味着：**nginx 读取网站文件时，用的是 www-data 的身份**。第 9 章遇到 403 错误时会回到这一点。
 
@@ -463,6 +470,19 @@ Nginx HTTP (v6)            ALLOW       Anywhere (v6)
 - `(v6)` 是同一条规则的 IPv6 版本，ufw 自动一起加。
 - `From Anywhere` 表示允许任何地址访问。
 
+开防火墙的顺序决定了你会不会把自己关在门外：
+
+```mermaid
+graph TB
+    A["sudo ufw allow OpenSSH<br/>先放行 22"] --> B["sudo ufw allow 'Nginx HTTP'<br/>再放行 80"]
+    B --> C["sudo ufw enable<br/>最后才开启"]
+    C --> D{"另开一个 PowerShell<br/>ssh 还能登录吗"}
+    D -->|"能"| E["完成，再关掉旧窗口"]
+    D -->|"不能"| F["旧窗口还连着<br/>在旧窗口里补 allow OpenSSH"]
+```
+
+开启后**先别关现在的 ssh 窗口**，已经建立的连接不会被断开，留着它是给自己留一条退路。
+
 ### 改坏一处试试：删掉 80 端口的规则
 
 ```bash
@@ -552,6 +572,17 @@ ubuntu@web01:~$ grep -nE '^\s*(listen|root|index|server_name)' /etc/nginx/sites-
 46:	server_name _;
 ```
 
+`grep` 是"在文件里找包含某段文字的行"，这条命令的各部分：
+
+| 部分 | 含义 |
+|---|---|
+| `-n` | 在每行前面显示行号（`22:` 就是第 22 行） |
+| `-E` | 引号里用"扩展正则表达式"，这样才能用 `(a\|b)` 表示"a 或 b" |
+| `^\s*` | `^` 是行首，`\s*` 是任意多个空格或 Tab。合起来是"这一行开头可以有缩进" |
+| `(listen\|root\|index\|server_name)` | 紧接着是这四个词中的任意一个 |
+
+所以它找的是"去掉缩进后以这四个词开头"的行，被 `#` 注释掉的行开头是 `#`，不会被找出来。正则表达式第 4 章还会用到，记住 `^`（行首）和 `$`（行尾）这两个就够用了。
+
 | 配置 | 含义 |
 |---|---|
 | `listen 80` | 在 80 端口接待访问 |
@@ -620,10 +651,25 @@ ubuntu@web01:~$ sudo echo '<h1>Hello nginx</h1>' > /var/www/html/index.html
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
 | 执行 `sudo ufw enable` 后，ssh 窗口卡住，再也连不上（ssh 报 `Connection timed out`） | 开防火墙之前没有放行 OpenSSH | 去虚拟机窗口或云控制台的"远程连接 / VNC"登录，执行 `sudo ufw allow OpenSSH`。以后严格按 3.3 节的顺序：先 allow 再 enable |
-| 服务器上 `curl -I http://localhost` 正常，Windows 浏览器打不开 | 防火墙或云服务器安全组没放行 80 | `sudo ufw status` 看有没有 `Nginx HTTP`；云服务器检查安全组 |
+| 服务器上 `curl -I http://localhost` 正常，Windows 浏览器打不开 | 防火墙或云服务器安全组没放行 80 | `sudo ufw status` 看有没有 `Nginx HTTP`；云服务器检查安全组。完整的排查顺序见下面的流程图 |
 | `sudo systemctl status nginx` 显示完后命令行不动了 | 输出进入了分页查看模式 | 按 `q` 退出 |
-| `sudo systemctl start nginx` 失败，`status` 里有 `bind() to 0.0.0.0:80 failed (98: Address already in use)` | 80 端口被别的程序占了，常见的是 Apache，或者有人用 `sudo nginx` 直接启动过一个 nginx | `sudo ss -tlnp | grep ':80 '` 看是谁占了 80。是 Apache 就 `sudo systemctl stop apache2`；是 nginx 就 `sudo nginx -s stop`，再用 systemctl 启动 |
-| 往 `/var/www/html` 写文件报 `Permission denied` | 网站目录属于 root；`sudo echo ... > 文件` 里的 `>` 不受 sudo 影响 | 用 `| sudo tee 文件`，或先写到家目录再 `sudo cp` |
+| `sudo systemctl start nginx` 失败，`status` 里有 `bind() to 0.0.0.0:80 failed (98: Address already in use)` | 80 端口被别的程序占了，常见的是 Apache，或者有人用 `sudo nginx` 直接启动过一个 nginx | `sudo ss -tlnp \| grep ':80 '` 看是谁占了 80。是 Apache 就 `sudo systemctl stop apache2`；是 nginx 就 `sudo nginx -s stop`，再用 systemctl 启动 |
+| 往 `/var/www/html` 写文件报 `Permission denied` | 网站目录属于 root；`sudo echo ... > 文件` 里的 `>` 不受 sudo 影响 | 用 `\| sudo tee 文件`，或先写到家目录再 `sudo cp` |
+
+### Windows 浏览器打不开时的排查顺序
+
+从服务器里面往外查，每一步都确认了再查下一步：
+
+```mermaid
+graph TB
+    A["Windows 浏览器打不开<br/>http://192.168.1.50"] --> B{"服务器上执行<br/>curl -I http://localhost<br/>返回 200 吗"}
+    B -->|"不是"| C["nginx 没运行或配置有错<br/>systemctl status nginx"]
+    B -->|"是"| D{"sudo ufw status<br/>有 Nginx HTTP 吗"}
+    D -->|"没有"| E["sudo ufw allow 'Nginx HTTP'"]
+    D -->|"有"| F{"是云服务器吗"}
+    F -->|"是"| G["控制台安全组<br/>放行 TCP 80"]
+    F -->|"不是"| H["核对 IP：Windows 上<br/>ping 192.168.1.50"]
+```
 
 ---
 
@@ -657,7 +703,7 @@ apt 装上 nginx，systemctl 管它运行，防火墙先放行 22 再放行 80�
 
 ## 下一章
 
-欢迎页来自默认网站的配置文件。下一章打开 `/etc/nginx`，看懂配置文件的结构，学会安全地修改并让它生效。
+欢迎页来自默认网站的配置文件。下一章打开 `/etc/nginx`，看懂每个配置文件是干什么的、它们怎样拼在一起。怎样安全地修改配置并让它生效，在第 6 章讲。
 
 ---
 

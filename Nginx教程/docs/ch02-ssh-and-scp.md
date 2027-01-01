@@ -382,7 +382,20 @@ logo.png
 - 目标 `~/site` **不存在**时，scp 把文件夹复制过去并命名为 `site`；
 - 目标 `~/site` **已经存在**时，scp 把文件夹放**进去**，变成 `~/site/site`。
 
-所以第一次正常、第二次出错。发布新版本时，nginx 读的还是旧文件，页面不变，很难发现原因。**目标一律写上一级目录 `~/`**，就不会有这个问题。清理多出来的那层：
+所以第一次正常、第二次出错。发布新版本时，nginx 读的还是旧文件，页面不变，很难发现原因。**目标一律写上一级目录 `~/`**，就不会有这个问题。
+
+scp 判断目标的过程：
+
+```mermaid
+graph TB
+    A["scp -r site 服务器:目标"] --> B{"目标在服务器上<br/>已经是一个文件夹吗"}
+    B -->|"不存在"| C["复制过去并改名为目标<br/>~/site 就是 site 本身"]
+    B -->|"已经存在"| D["放进目标里面<br/>变成 ~/site/site"]
+```
+
+目标写 `~/` 时，`~/` 永远是已经存在的家目录，所以每次都是把 `site` 放进家目录，结果稳定。
+
+清理多出来的那层：
 
 ```powershell
 PS D:\nginx-study> ssh ubuntu@192.168.1.50 "rm -r ~/site/site"
@@ -402,6 +415,113 @@ scp: failed to upload file hello.html to /opt/
 ```
 
 `/opt`、`/etc`、`/var/www` 这些系统目录，普通用户 ubuntu 没有写权限，scp 又不能加 `sudo`。正确做法分两步：先传到家目录，再登录服务器用 `sudo` 复制过去。第 3 章往网站目录放文件时就这样做。
+
+### 在服务器上看一看：最少要会的命令
+
+后面每一章都要在服务器上看文件、进目录、改权限。这里把最常用的几条一次讲完。先登录服务器（`ssh ubuntu@192.168.1.50`），下面的命令都在 `ubuntu@web01:~$` 后面输入。
+
+**看自己在哪、这里有什么**：
+
+```bash
+ubuntu@web01:~$ pwd
+/home/ubuntu
+ubuntu@web01:~$ ls
+hello.html  site
+ubuntu@web01:~$ ls -l
+total 8
+-rw-r--r-- 1 ubuntu ubuntu  260 Nov 25 10:12 hello.html
+drwxr-xr-x 3 ubuntu ubuntu 4096 Nov 25 10:13 site
+```
+
+| 命令 | 作用 | Windows 里相当于 |
+|---|---|---|
+| `pwd` | 显示当前所在的目录（print working directory） | PowerShell 提示符里的路径 |
+| `ls` | 列出当前目录里的文件和文件夹 | `dir` |
+| `ls -l` | 一行一个，带权限、所有者、大小、修改时间 | `dir` 的详细列表 |
+| `ls -la` | 再加上以 `.` 开头的隐藏文件（比如 `.ssh`） | 资源管理器里勾选"隐藏的项目" |
+
+`ls -l` 每一行从左到右是：权限（第一个字母 `d` 表示文件夹，`-` 表示文件）、链接数、所有者、所属组、大小（字节）、修改时间、名字。你看到的日期和大小与这里不同，是正常的。
+
+**进出目录**：
+
+```bash
+ubuntu@web01:~$ cd site
+ubuntu@web01:~/site$ ls
+images  index.html
+ubuntu@web01:~/site$ cd ..
+ubuntu@web01:~$ cd /etc
+ubuntu@web01:/etc$ cd
+ubuntu@web01:~$
+```
+
+| 写法 | 含义 |
+|---|---|
+| `cd site` | 进入当前目录下的 `site` |
+| `cd ..` | 回到上一级 |
+| `cd /etc` | 以 `/` 开头是绝对路径，从根目录开始找。`/etc` 放系统的配置文件，第 3 章装好 nginx 后，它的配置在 `/etc/nginx` |
+| `cd` 或 `cd ~` | 回到家目录 `/home/ubuntu` |
+
+注意提示符里 `:` 和 `$` 之间的部分跟着变：`~/site`、`/etc`。**看提示符就知道自己在哪**。Linux 的路径分隔符是 `/`，不是 `\`，而且**区分大小写**：`Site` 和 `site` 是两个不同的文件夹。
+
+**看文件内容**：
+
+```bash
+ubuntu@web01:~$ cat hello.html
+```
+
+`cat` 把整个文件一次打印出来，适合短文件。长文件用 `less 文件名`，按空格翻页、按 `q` 退出。
+
+**把几条命令连起来**：
+
+| 写法 | 含义 | 例子 |
+|---|---|---|
+| `命令1 \| 命令2` | 管道：命令 1 的输出交给命令 2 处理 | `ls /etc \| wc -l` 数一数 `/etc` 里有几项（`wc -l` 数行数） |
+| `命令1 && 命令2` | 命令 1 **成功了**才执行命令 2 | `mkdir -p test && cd test`：目录建好了才进去 |
+| `命令1 ; 命令2` | 不管命令 1 成不成功，都接着执行命令 2 | `ssh web01 "whoami; hostname"` |
+
+后面的章节经常用 `&&`：比如 `sudo nginx -t && sudo systemctl reload nginx`，检查通过才重新加载，检查失败就停在那里，不会把错误配置加载进去。
+
+**几个按键**：
+
+| 按键 | 作用 |
+|---|---|
+| `Tab` | 自动补全。输入 `cd si` 按 Tab，自动补成 `cd site/`。按两下 Tab 列出所有可能的名字。路径长时多用它，能少打错字 |
+| `↑` `↓` | 翻出前面执行过的命令，改一改再回车 |
+| `Ctrl+C` | 中断正在运行、停不下来的命令（比如 `tail -f` 一直在等新日志），回到提示符 |
+| `q` | 退出 `less`、`systemctl status` 这类分页显示 |
+
+**在 Windows 终端里复制粘贴**：在 Windows Terminal（Windows 11 默认的终端）里，用鼠标选中文字后按 `Ctrl+C` 复制，按 `Ctrl+V` 粘贴；**没有选中文字时按 `Ctrl+C`，是中断命令**，不是复制。也可以用 `Ctrl+Shift+C`、`Ctrl+Shift+V`，或者点鼠标右键粘贴。把教程里的命令粘贴进去之前，先看一眼提示符，确认是在你想要的那台机器上。⚠️ Windows Terminal 的按键行为未实机验证。
+
+**权限数字 644、755、600 是什么**：
+
+`ls -l` 开头的 `-rw-r--r--` 除去第一个字符，分成三组，每组三个字母：
+
+```text
+ rw-    r--    r--
+所有者   所属组   其他人
+```
+
+`r` 是读，`w` 是写，`x` 是执行（对文件夹来说，`x` 表示能进入）。每个字母对应一个数：`r=4`、`w=2`、`x=1`，一组加起来就是一位数字：
+
+| 数字 | 字母 | 常见用途 |
+|---|---|---|
+| `644` | `rw-r--r--` | 普通文件：自己能改，别人只能读（网页文件、配置文件） |
+| `755` | `rwxr-xr-x` | 文件夹和程序：自己能改，别人能进入、能读 |
+| `600` | `rw-------` | 私密文件：只有自己能读写（`authorized_keys`、证书私钥） |
+| `700` | `rwx------` | 私密文件夹：只有自己能进（`.ssh`） |
+
+改权限用 `chmod 数字 文件名`：
+
+```bash
+ubuntu@web01:~$ chmod 600 hello.html
+ubuntu@web01:~$ ls -l hello.html
+-rw------- 1 ubuntu ubuntu 260 Nov 25 10:12 hello.html
+ubuntu@web01:~$ chmod 644 hello.html
+```
+
+> 上面的命令和输出在测试环境实测；测试环境的组名显示为 `root`，这里按真实服务器写成 `ubuntu`。
+
+2.3 节配密钥时会用到 `700` 和 `600`，第 9 章遇到 403 时会用到 `755` 和 `644`。
 
 ### 什么时候不该用 scp
 
@@ -517,13 +637,16 @@ PS C:\Users\zhang> ssh ubuntu@192.168.1.50 "echo 不用输密码了"
 不用输密码了
 ```
 
-**步骤 5**：给服务器起个别名，以后只打 `ssh web01`。用记事本打开（没有会新建）SSH 客户端的配置文件：
+**步骤 5**：给服务器起个别名，以后只打 `ssh web01`。SSH 客户端的配置文件叫 `config`，**没有扩展名**。如果直接用记事本新建，记事本会自动加上 `.txt`，变成 `config.txt`，ssh 不认。所以先用 PowerShell 建一个空文件，再用记事本打开它：
 
 ```powershell
+PS C:\Users\zhang> if (!(Test-Path $HOME\.ssh\config)) { New-Item -ItemType File $HOME\.ssh\config }
 PS C:\Users\zhang> notepad $HOME\.ssh\config
 ```
 
-记事本问"是否创建新文件"时选"是"。写入下面的内容并保存：
+第一条的意思是"如果 `config` 不存在，就新建一个空文件"；已经存在就什么都不做，不会清空你原来的内容。新建时会显示一个包含 `config` 的文件列表，这是正常的。⚠️ `New-Item` 的输出格式未实机验证。
+
+在记事本里写入下面的内容并保存：
 
 ```text
 # C:\Users\zhang\.ssh\config：ssh 和 scp 都会读这个文件
@@ -569,6 +692,20 @@ ubuntu@192.168.1.50's password:
 
 又开始问密码了。`777` 表示所有人都能改这个目录，服务器认为这里的公钥可能被别人替换过，就**不使用**它，退回到密码登录。没有任何报错，只是密钥"悄悄失效"。
 
+服务器决定用密钥还是问密码的过程：
+
+```mermaid
+graph TB
+    A["ssh 带着私钥来登录"] --> B{"~/.ssh 和 authorized_keys<br/>权限是否只有自己能改"}
+    B -->|"不是（比如 777）"| C["不看里面的公钥"]
+    B -->|"是（700 和 600）"| D{"authorized_keys 里<br/>有对应的公钥吗"}
+    D -->|"有"| E["直接放行<br/>不问密码"]
+    D -->|"没有"| C
+    C --> F["退回密码登录<br/>提示 password:"]
+```
+
+所以"又开始问密码"时，按图里的顺序查：先查权限，再查 `authorized_keys` 里有没有这台电脑的那一行。
+
 输入密码登录后，把权限改回来：
 
 ```bash
@@ -606,7 +743,7 @@ ubuntu@web01:~$ exit
 | `ssh: connect to host 192.168.1.50 port 22: Connection timed out`（实测） | 网络不通，或防火墙、云服务器安全组没放行 22 端口。和上一条的区别是：refused 是"有人接电话但说没这个服务"，timed out 是"根本没人接" | 先 `ping 192.168.1.50`；云服务器检查安全组；第 3 章开防火墙时一定先放行 SSH |
 | 输入密码时屏幕不动，以为卡住了，按了很多次键 | SSH 输入密码时不显示任何字符 | 照常输完回车。输乱了就连按几次退格键再重新输 |
 | 重装服务器后，ssh 报 `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`，最后是 `Host key verification failed.`（实测） | 重装后服务器的主机密钥变了，和 `known_hosts` 里记的不一样 | **确认是你自己重装的**，执行 `ssh-keygen -R 192.168.1.50` 删掉旧记录，再连接时重新输入 `yes`。不是你重装的，就不要连，先找管理员 |
-| `ssh web01` 报 `Could not resolve hostname web01`（实测，Windows 上文字可能不同） | 记事本保存成了 `config.txt`，ssh 只认没有扩展名的 `config` | 在 PowerShell 里执行 `Rename-Item $HOME\.ssh\config.txt config`；或保存时"保存类型"选"所有文件"。⚠️ 记事本的行为未实机验证 |
+| `ssh web01` 报 `Could not resolve hostname web01`（实测，Windows 上文字可能不同） | 记事本保存成了 `config.txt`，ssh 只认没有扩展名的 `config` | 用 `dir $HOME\.ssh` 看一下文件名。是 `config.txt` 就执行 `Rename-Item $HOME\.ssh\config.txt config`。以后按 2.3 节步骤 5 先用 `New-Item` 建文件再用记事本打开。⚠️ 记事本的行为未实机验证 |
 | 上传后 nginx 显示的还是旧页面 | `scp -r site ...:~/site` 执行了第二次，新文件进了 `~/site/site` | 目标写上一级目录 `~/`，见 2.2 节"改坏一处（1）" |
 
 ---

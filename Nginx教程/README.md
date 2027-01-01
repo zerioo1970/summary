@@ -1,6 +1,6 @@
 # Nginx 新手实用教程
 
-> **版本基线**（2026-11 实测）
+> **版本基线**（2026-11 至 2026-12 实测）
 >
 > | 项 | 版本 |
 > |---|---|
@@ -25,7 +25,47 @@
 - 每条命令后面给出**实际运行的输出**，再告诉你看到什么算做对了。
 - 文中服务器地址统一写成 `192.168.1.50`，用户名写成 `ubuntu`，主机名写成 `web01`；你的 Windows 用户名写成 `zhang`。照做时换成你自己的。
 
-## 学习路径
+## 开始之前你需要
+
+| 要准备的 | 说明 |
+|---|---|
+| 一台 Ubuntu Server 26.04 | 虚拟机（Hyper-V、VMware、VirtualBox 都行）或云服务器，1 核 1 GB 内存就够；安装时勾选 OpenSSH server。要能用 sudo |
+| 一台 Windows 10 / 11 电脑 | 和服务器网络相通（能 `ping` 通服务器的 IP）。自带的 PowerShell、`ssh`、`scp`、`curl.exe` 就够用 |
+| 第 9 章起 | Windows 上装 Node.js 24 LTS，用来打包 React（不想装也行，仓库里有打包好的 `dist`） |
+| 第 11 章起 | Windows 上装 .NET 10 SDK 或 Visual Studio 2026，用来发布 PriceApi（仓库里有源码） |
+| 第 14 章 certbot 一节 | 一个真实域名和一台有公网 IP 的服务器（没有就只做自签证书部分） |
+
+不需要会 Linux。第 2 章会把最少要会的命令讲一遍。
+
+## 学完做出什么
+
+照着做完 22 章，你的服务器上会是这样：
+
+```mermaid
+graph TB
+    A["Windows 浏览器<br/>https://www.price.test"] --> B["nginx（80 / 443 端口）<br/>HTTPS、跳转、限流、错误页"]
+    B -->|"/ 和 /assets/"| C["React 页面<br/>/var/www/web"]
+    B -->|"/api/"| D["PriceApi（.NET 10）<br/>127.0.0.1:5080<br/>systemd 服务"]
+```
+
+另外还有 `docs.price.test`（产品资料和带密码的后台）、`api.price.test`（单独的接口域名，带限流），以及一个拒绝陌生域名的兜底站点。
+
+## 仓库里的 code 文件夹怎么用
+
+- `code/chNN/` 是第 NN 章**做完以后**的文件，文件第一行的注释写着它在服务器上的位置（比如 `# /etc/nginx/sites-available/web`）。
+- `code/chNN/answers/` 是本章练习的参考答案。
+- 建议你照着正文自己敲一遍。做不出来时，把 `code/chNN/` 里对应的文件下载到 `D:\nginx-study`，用 `scp` 传上去对照。
+- 每章开头的"开始之前"写明了本章从哪个版本的配置开始；如果你跳着读，先把上一章 `code/` 里的文件放到服务器上。
+
+## 提示符和测试用的写法
+
+| 你在正文里看到的 | 含义 |
+|---|---|
+| `PS C:\Users\zhang>`、`PS D:\nginx-study>` | 在你的 Windows 电脑上、PowerShell 窗口里执行 |
+| `ubuntu@web01:~$` | 在已经 ssh 登录的服务器上执行 |
+| `curl --interface 192.168.1.20 ...` | **只在本教程的测试环境里有用**：测试时给服务器加了 `192.168.1.20`、`10.0.0.5` 两个地址，用来假装"公司内网的 Windows 电脑"和"公司外面的电脑"，这样 nginx 日志和程序里能看到不同的来访 IP。你的服务器上没有这两个地址，照抄会失败（`-s` 时什么都不显示，退出码 45；不带 `-s` 显示 `curl: (45) bind failed with errno 99: Cannot assign requested address`）。**你做的时候去掉 `--interface 地址`**。在服务器上执行时，nginx 看到的来访 IP 是服务器自己（`192.168.1.50`）；想看到 Windows 电脑的 IP，就在 PowerShell 里用 `curl.exe` 执行同样的命令，来访 IP 是你在 Windows 上用 `ipconfig` 看到的"IPv4 地址" |
+| `curl --resolve www.price.test:443:192.168.1.50 https://www.price.test/` | 让 curl 把 `www.price.test` 直接当成 `192.168.1.50`，不用改服务器的 hosts 文件（第 14 章起）。效果和 Windows 上改 hosts 一样 |
+| `W(){ curl -s ... "$@"; }` 这种一行的定义 | 定义一个 shell **函数**，把一长串每次都要写的参数起个短名字。之后输入 `W https://www.price.test/` 就等于把这个网址放到 `"$@"` 的位置执行整条 curl。`"$@"` 代表"调用时写在函数名后面的所有参数"，`$1` 只代表第一个。函数只在当前 ssh 窗口里有效，退出登录后要重新定义 |
 
 | 路径 | 章节 | 时间 | 做出什么 |
 |---|---|---|---|
@@ -124,8 +164,8 @@
 | 章 | 一句话说明 |
 |---|---|
 | [第 20 章 看日志和排错](docs/ch20-logs-troubleshooting.md) | `log_format`；403、404、413、502、504 的原因和排查顺序 |
-| [第 21 章 常用设置](docs/ch21-common-settings.md) | `client_max_body_size`、超时、gzip、静态文件缓存、隐藏版本号 |
-| [第 22 章 综合实战](docs/ch22-full-deployment.md) | 从一台空的 Ubuntu 开始完整部署一遍，附上线检查清单 |
+| [第 21 章 常用设置：上传大小、超时、压缩、缓存](docs/ch21-common-settings.md) | `client_max_body_size`、超时、gzip、静态文件缓存、隐藏版本号 |
+| [第 22 章 综合实战：从零部署一个完整站点](docs/ch22-full-deployment.md) | 从一台空的 Ubuntu 开始完整部署一遍，附上线检查清单 |
 
 ### 附录
 

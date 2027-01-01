@@ -278,27 +278,42 @@ ubuntu@web01:~$ nginx -c ~/lab/order.conf -s stop
 
 ### 改坏一处试试（1）：同一个前缀写两次
 
-在 `match.conf` 里再加一个 `location /docs/ { return 200 "again\n"; }`，实测 `nginx -t -c` 报：
+`match.conf` 练习 2 还要用，所以在它的副本上改：
+
+```bash
+ubuntu@web01:~$ cp ~/lab/match.conf ~/lab/dup.conf
+ubuntu@web01:~$ nano -l ~/lab/dup.conf
+```
+
+在第 36 行（`server` 块最后的那个 `}`）前面加一行 `location /docs/ { return 200 "again\n"; }`：光标移到第 35 行行尾，按 `Enter`，输入这一行。保存后检查：
+
+```bash
+ubuntu@web01:~$ nginx -t -c ~/lab/dup.conf
+```
+
+实测输出（报的是你新加的第 36 行）：
 
 ```text
-2026/12/01 08:36:14 [emerg] 22#22: duplicate location "/docs/" in /home/ubuntu/lab/dup.conf:24
+2026/12/01 08:36:14 [emerg] 22#22: duplicate location "/docs/" in /home/ubuntu/lab/dup.conf:36
+nginx: configuration file /home/ubuntu/lab/dup.conf test failed
 ```
 
 同一个网站里，同样的条件只能写一次。
 
 ### 改坏一处试试（2）：location 写在 server 外面
 
-把一个 `location /x/ { }` 写在 `http` 里、`server` 外面，实测报：
+同样用副本：`cp ~/lab/match.conf ~/lab/out.conf`，`nano -l ~/lab/out.conf`，把光标移到第 11 行（`server {` 上面那个空行），输入 `location /x/ { }`。这一行就在 `http` 里、`server` 外面。保存后 `nginx -t -c ~/lab/out.conf`，实测报：
 
 ```text
-2026/12/01 08:36:14 [emerg] 24#24: "location" directive is not allowed here in /home/ubuntu/lab/out.conf:12
+2026/12/01 08:36:14 [emerg] 24#24: "location" directive is not allowed here in /home/ubuntu/lab/out.conf:11
+nginx: configuration file /home/ubuntu/lab/out.conf test failed
 ```
 
-`location` 只能写在 `server` 里（或者另一个 `location` 里，本教程不用嵌套）。
+`location` 只能写在 `server` 里（或者另一个 `location` 里，本教程不用嵌套）。两个副本用完删掉：`rm ~/lab/dup.conf ~/lab/out.conf`。
 
 ### 改坏一处试试（3）：return 的文字里带 $
 
-如果想在回答里原样显示正则，把 F 的文字写成 `"F：~ \.csv$\n"`，实测 `nginx -t` 报：
+如果想在回答里原样显示正则，把 `match.conf` 里 F 的文字写成 `"F：~ \.csv$\n"`，实测 `nginx -t -c ~/lab/match.conf` 报（看完报错把 F 改回原样，练习 2 要用）：
 
 ```text
 2026/12/01 08:35:59 [emerg] 5#5: invalid variable name in /home/ubuntu/lab/match.conf:31
@@ -346,12 +361,16 @@ try_files $uri $uri.html $uri/ =404;
 
 ```mermaid
 graph TB
-    A["请求 /about"] --> B{"/var/www/price/about<br/>文件存在吗"}
-    B -->|"否"| C{"/var/www/price/about.html<br/>存在吗"}
+    A["请求 /about"] --> B{"① $uri<br/>文件 /var/www/price/about<br/>存在吗"}
+    B -->|"是"| B1["返回这个文件"]
+    B -->|"否"| C{"② $uri.html<br/>文件 about.html 存在吗"}
     C -->|"是"| D["返回 about.html"]
-    C -->|"否"| E{"目录 about/ 存在吗"}
-    E -->|"否"| F["返回 404"]
+    C -->|"否"| E{"③ $uri/<br/>目录 about/ 存在吗"}
+    E -->|"是"| E1["按 index 找首页<br/>（7.4 节的规则）"]
+    E -->|"否"| F["④ 最后一项 =404<br/>返回 404"]
 ```
+
+最后一项如果写的是网址（比如 `/index.html`），第④步就变成"改为处理这个网址"，从头再挑一次 location，见后面的"改坏一处"。
 
 ### 业务里的场景
 
@@ -512,6 +531,8 @@ ubuntu@web01:~$ cp /etc/nginx/sites-available/price ~/nginx-backup/price.2026120
 | `/nothing` | `location /`，`try_files` 三样都没有 | 404 |
 
 注意 `/files/.env` 这样的请求：最长前缀是 `/files/`，不带 `^~`，于是继续看正则，`/\.` 对上，依然 403。这正是把"禁止访问隐藏文件"写成**正则**的好处：不管在哪个目录下都管得到。如果把 `/files/` 写成 `^~ /files/`，正则就管不到这个目录了。
+
+这条规则也会挡住一个有正当用途的目录 `/.well-known/`：申请 HTTPS 证书、验证网站归属时，对方会来读这个目录下的文件。第 14 章用 `certbot --nginx` 申请证书时，certbot 会临时加一个 `=` 精确匹配的 location，`=` 比正则先生效（8.2 节），所以不受影响。如果你要自己在 `/.well-known/` 下放文件，在 `location ~ /\.` 前面加一个 `location ^~ /.well-known/ { }`，`^~` 让正则不再检查这个目录。
 
 ### 改坏一处试试（1）：最后一项写成首页
 

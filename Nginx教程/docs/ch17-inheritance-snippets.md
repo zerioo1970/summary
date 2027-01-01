@@ -140,7 +140,7 @@ server {
 **步骤 2**：备份原来的 `api`，覆盖、检查、reload，然后访问 whoami（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"127.0.0.1","scheme":"http","host":"127.0.0.1:5080","xForwardedFor":""}
 ```
 
@@ -159,7 +159,7 @@ $ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50
 reload 后（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"192.168.1.20","scheme":"http","host":"api.price.test","xForwardedFor":""}
 ```
 
@@ -398,7 +398,7 @@ server {
 ```bash
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"192.168.1.20","scheme":"http","host":"api.price.test","xForwardedFor":""}
 ubuntu@web01:~$ sudo nginx -T 2>/dev/null | grep -c 'proxy_pass http://127.0.0.1:5080'
 ```

@@ -19,6 +19,13 @@
 | `www.price.test` | React 页面（`web` 站点） | `/var/www/web` |
 | `docs.price.test` | 产品资料（`price` 站点） | `/var/www/price` |
 
+**本章的起点**：本章用仓库 `code/ch10/` 里的 `web.conf`、`price.conf` **整个替换**服务器上的 `web`、`price` 两个文件（10.1 节步骤 3 会先备份）。替换后：
+
+| 之前加过的 | 替换后 |
+|---|---|
+| 第 8 章练习 1 给 `price` 加的 `location = /version` | 不再保留。需要的话照第 8 章答案再加一次 |
+| 第 9 章练习 2 给 `web` 加的 `location /manual/` | 不再保留。本章练习 1 把手册做成一个独立的网站 `manual.price.test` |
+
 本章 3 个新概念：**按域名选网站（server_name 匹配）**、**兜底站点和 444**、**用 hosts 文件模拟域名**。
 
 ---
@@ -37,11 +44,14 @@
 
 ```mermaid
 graph TB
-    A["请求到达 192.168.1.50:80<br/>带着 Host 头"] --> B{"Host 是什么"}
-    B -->|"www.price.test"| C["web 站点<br/>/var/www/web"]
-    B -->|"docs.price.test"| D["price 站点<br/>/var/www/price"]
-    B -->|"IP 地址或别的域名"| E["default_server<br/>（10.2 节的兜底站点）"]
+    A["请求到达 192.168.1.50:80<br/>带着 Host 头"] --> B{"Host 是<br/>www.price.test 吗"}
+    B -->|"是"| C["web 站点<br/>/var/www/web"]
+    B -->|"不是"| D{"Host 是<br/>docs.price.test 吗"}
+    D -->|"是"| E["price 站点<br/>/var/www/price"]
+    D -->|"都不是<br/>（IP 或别的域名）"| F["default_server<br/>（10.2 节的兜底站点）"]
 ```
+
+图里是一个一个比对的样子。nginx 实际上是查表，不按文件顺序比对，结果一样：对上哪个 `server_name` 就交给哪个，谁都对不上才交给 `default_server`。
 
 ### 💻 动手
 
@@ -118,8 +128,7 @@ ubuntu@web01:~$ sudo cp ~/web.conf /etc/nginx/sites-available/web
 ubuntu@web01:~$ sudo cp ~/price.conf /etc/nginx/sites-available/price
 ubuntu@web01:~$ sudo ln -s /etc/nginx/sites-available/price /etc/nginx/sites-enabled/
 ubuntu@web01:~$ ls /etc/nginx/sites-enabled
-price
-web
+price  web
 ubuntu@web01:~$ sudo nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
@@ -244,9 +253,7 @@ PS D:\nginx-study> scp ch10\00-default.conf ubuntu@192.168.1.50:~/
 ubuntu@web01:~$ sudo cp ~/00-default.conf /etc/nginx/sites-available/00-default
 ubuntu@web01:~$ sudo ln -s /etc/nginx/sites-available/00-default /etc/nginx/sites-enabled/
 ubuntu@web01:~$ ls /etc/nginx/sites-enabled
-00-default
-price
-web
+00-default  price  web
 ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
 ```
@@ -374,9 +381,9 @@ ok
 | 现象 | 原因 | 怎么改 |
 |---|---|---|
 | 用 IP 或陌生域名访问，看到的是某个网站，而且加了新网站以后又变成了别的网站（实测） | 没有 `default_server`，nginx 交给第一个读到的 `server`（按文件名排序） | 建兜底站点 `00-default`，`listen 80 default_server;` + `return 444;` |
-| `nginx -t` 通过，但有 `conflicting server name ... ignored`，某个网站怎么也访问不到（实测） | 两个 `server` 写了同一个域名，后读到的被忽略 | `grep -rn server_name /etc/nginx/sites-enabled/` 找出重复的 |
+| `nginx -t` 通过，但有 `conflicting server name ... ignored`，某个网站怎么也访问不到（实测） | 两个 `server` 写了同一个域名，后读到的被忽略 | `grep -rn server_name /etc/nginx/sites-enabled/` 找出重复的（`-r` 在目录里逐个文件找，`-n` 显示行号，每行开头是"文件名:行号:"） |
 | `could not build server_names_hash, you should increase server_names_hash_bucket_size: 64`（实测） | 有一个很长的域名 | `nginx.conf` 里打开 `server_names_hash_bucket_size 128;` |
-| 改了 hosts，浏览器还是打不开 | 没用管理员身份保存（文件没改成功）；浏览器走了代理；地址栏没写 `http://` 被改成了 https | 用记事本重新打开 hosts 确认那一行在；关代理；地址栏写全 `http://` |
+| 改了 hosts，浏览器还是打不开 | 没用管理员身份保存（文件没改成功）；浏览器走了代理；地址栏没写 `http://` 被改成了 https；Windows 还记着改 hosts 之前查到的结果 | 用记事本重新打开 hosts 确认那一行在；关代理；地址栏写全 `http://`；在 PowerShell 里执行 `ipconfig /flushdns` 清掉 Windows 的域名缓存，再关掉浏览器重新打开。⚠️ 未实机验证 |
 | `server_name` 写成 `www.price.test:80` 或 `http://www.price.test` | `server_name` 只写域名 | 写成 `server_name www.price.test;`，端口写在 `listen` 里 |
 
 ---

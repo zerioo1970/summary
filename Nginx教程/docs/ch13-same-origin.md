@@ -336,9 +336,9 @@ Content-Type: application/json; charset=utf-8
 检查、reload 后（实测）：
 
 ```bash
-$ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: www.price.test" http://192.168.1.50/api/products/2
+ubuntu@web01:~$ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: www.price.test" http://192.168.1.50/api/products/2
 404
-$ curl -s -H "Host: www.price.test" http://192.168.1.50/api/api/products/2
+ubuntu@web01:~$ curl -s -H "Host: www.price.test" http://192.168.1.50/api/api/products/2
 {"id":2,"code":"US-200","name":"台式超声主机","price":25600}
 ```
 
@@ -356,7 +356,7 @@ $ curl -s -H "Host: www.price.test" http://192.168.1.50/api/api/products/2
 实测：
 
 ```bash
-$ curl -s -H "Host: www.price.test" http://192.168.1.50/backend/products/2
+ubuntu@web01:~$ curl -s -H "Host: www.price.test" http://192.168.1.50/backend/products/2
 {"id":2,"code":"US-200","name":"台式超声主机","price":25600}
 ```
 

@@ -44,7 +44,7 @@ total 4
 **步骤 2**：从"Windows 电脑"打开首页、再点进产品详情（`-e` 设置来源页 Referer），看最后一行（实测）：
 
 ```bash
-$ W --interface 192.168.1.20 -o /dev/null -A "Mozilla/5.0 (Windows NT 10.0)" -e https://www.price.test/ https://www.price.test/products/2
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null -A "Mozilla/5.0 (Windows NT 10.0)" -e https://www.price.test/ https://www.price.test/products/2
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/access.log
 192.168.1.20 - - [11/Dec/2026:07:34:16 +0000] "GET /products/2 HTTP/2.0" 200 400 "https://www.price.test/" "Mozilla/5.0 (Windows NT 10.0)"
 ```
@@ -101,11 +101,11 @@ log_format detail '$remote_addr - $remote_user [$time_local] "$request" '
 **步骤 3**：检查、reload，制造四种请求：正常接口、不存在的文件、慢接口、后端停掉（实测）：
 
 ```bash
-$ W --interface 192.168.1.20 -o /dev/null https://www.price.test/api/products
-$ W --interface 192.168.1.20 -o /dev/null https://www.price.test/assets/nothing.js
-$ W --interface 192.168.1.20 -o /dev/null "https://www.price.test/api/slow?seconds=1"
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null https://www.price.test/api/products
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null https://www.price.test/assets/nothing.js
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null "https://www.price.test/api/slow?seconds=1"
 ubuntu@web01:~$ sudo systemctl stop priceapi
-$ W --interface 192.168.1.20 -o /dev/null https://www.price.test/api/products
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null https://www.price.test/api/products
 ubuntu@web01:~$ sudo cat /var/log/nginx/www.access.log
 ```
 
@@ -286,7 +286,7 @@ graph TB
 
 ```bash
 ubuntu@web01:~$ head -c 2000000 /dev/zero > /tmp/2mb.bin
-$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' --data-binary @/tmp/2mb.bin https://www.price.test/api/upload
 413
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 2026/12/11 07:34:29 [error] 41#41: *1 client intended to send too large body: 2000000 bytes, client: 192.168.1.20, server: www.price.test, request: "POST /api/upload HTTP/2.0", host: "www.price.test"
@@ -297,7 +297,7 @@ ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 **504**：临时在 `location /api/` 里加一行 `proxy_read_timeout 3s;`（后端 3 秒不回答就放弃，默认是 60 秒），reload 后请求一个要 5 秒的接口（实测）：
 
 ```bash
-$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code} %{time_total}\n' "https://www.price.test/api/slow?seconds=5"
+ubuntu@web01:~$ W --interface 192.168.1.20 -o /dev/null -w '%{http_code} %{time_total}\n' "https://www.price.test/api/slow?seconds=5"
 502 3.005382
 ubuntu@web01:~$ sudo tail -1 /var/log/nginx/error.log
 2026/12/11 07:34:33 [error] 57#57: *2 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.20, server: www.price.test, request: "GET /api/slow?seconds=5 HTTP/2.0", upstream: "http://127.0.0.1:5080/api/slow?seconds=5", host: "www.price.test"

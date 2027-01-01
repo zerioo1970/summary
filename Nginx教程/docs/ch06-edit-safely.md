@@ -127,7 +127,7 @@ ubuntu@web01:~$ sudo nano -l /etc/nginx/sites-available/default
 
 最下面两行是快捷键，`^` 表示 `Ctrl`。`[ Read 91 lines ]` 说明读了 91 行。
 
-**步骤 3**：跳到第 41 行。按 `Ctrl+_`（`Ctrl` + `Shift` + 减号键），底部出现：
+**步骤 3**：跳到第 41 行。底部快捷键里写的是 `^/ Go To Line`，也就是 `Ctrl+/`。在有的终端里 `Ctrl+/` 不起作用，这时按 `Ctrl+_`（`Ctrl` + `Shift` + 减号键），效果一样：两种按法发给 nano 的是同一个按键信号。底部出现：
 
 ```text
 Enter line number, column number:
@@ -145,7 +145,7 @@ Enter line number, column number:
 41         root /var/www/ch06;
 ```
 
-顶部文件名后面出现 `*`，表示有未保存的修改。
+顶部文件名后面出现 `*`，表示有未保存的修改。窗口更宽时，nano 会在顶部右边显示 `Modified` 这个词，意思一样。
 
 **步骤 5**：保存。按 `Ctrl+O`，底部显示要保存的文件名：
 
@@ -195,13 +195,13 @@ ubuntu@web01:~$ curl -s http://192.168.1.50/ | grep title
 |---|---|
 | `Ctrl+O` 然后回车 | 保存 |
 | `Ctrl+X` | 退出。有未保存的修改时会问 `Save modified buffer?`，按 `Y` 保存、`N` 不保存、`Ctrl+C` 取消退出 |
-| `Ctrl+_` | 跳到第几行 |
+| `Ctrl+/` 或 `Ctrl+_` | 跳到第几行 |
 | `Ctrl+F` 或 `Ctrl+W` | 查找。输入要找的文字回车 |
 | `Ctrl+K` | 剪切整行（也可以当删除整行用） |
 | `Ctrl+U` | 粘贴 |
 | `Alt+U` | 撤销 |
 
-在 Windows 的终端里，用鼠标选中文字就是复制，单击右键就是粘贴到 nano 里。⚠️ 终端里复制粘贴的行为未实机验证，不同终端程序可能不同。
+把教程里的一行配置粘贴进 nano：先在浏览器里选中复制，回到终端把光标移到要插入的位置，按 `Ctrl+V` 或点鼠标右键粘贴（Windows Terminal 的做法，见第 2 章"最少要会的命令"）。**不要按 nano 自己的 `Ctrl+U`**，它粘贴的是 nano 里用 `Ctrl+K` 剪切的内容，不是 Windows 剪贴板里的。⚠️ 终端里复制粘贴的行为未实机验证，不同终端程序可能不同。
 
 ### 改坏一处试试：忘了 sudo
 
@@ -279,7 +279,7 @@ ubuntu@web01:~$ sudo systemctl reload nginx
 
 成功时什么都不显示。
 
-> 测试环境没有 systemd，用的是等效的 `sudo nginx -s reload`（Ubuntu 的 nginx 服务文件里，reload 执行的就是 `nginx -s reload`，第 3 章看过这个服务文件）。`nginx -s reload` 成功时会显示一行 `[notice] ... signal process started`。
+> 测试环境没有 systemd，用的是等效的 `sudo nginx -s reload`。systemd 管理 nginx 靠的是服务文件 `/usr/lib/systemd/system/nginx.service`，可以用 `cat` 打开看，里面 reload 那一行是 `ExecReload=/usr/sbin/nginx -g 'daemon on; master_process on;' -s reload`，执行的就是 `nginx -s reload`。`nginx -s reload` 成功时会显示一行 `[notice] ... signal process started`。
 
 **步骤 3**：验证：
 
@@ -360,7 +360,18 @@ ubuntu@web01:~$ curl http://192.168.1.50/
 ubuntu@web01:~$ sudo systemctl restart nginx
 ```
 
-restart 是"先停，再启动"。停是成功的；启动前 systemd 会先执行 `nginx -t`（第 3 章服务文件里的 `ExecStartPre` 一行），检查失败，nginx 就**起不来了**。这时整个服务器上的所有网站都打不开，直到你修好配置再启动。
+restart 是"先停，再启动"。停是成功的；启动前 systemd 会先执行 `nginx -t`（服务文件 `/usr/lib/systemd/system/nginx.service` 里 `ExecStartPre` 那一行），检查失败，nginx 就**起不来了**。这时整个服务器上的所有网站都打不开，直到你修好配置再启动。
+
+同一个有错误的配置，reload 和 restart 的结果完全不同：
+
+```mermaid
+graph TB
+    A["配置文件里有错误"] --> B{"执行的是"}
+    B -->|"reload"| C["master 读新配置失败<br/>旧 worker 照常工作"]
+    B -->|"restart"| D["先停掉 nginx<br/>再启动时检查失败"]
+    C --> E["网站正常<br/>只是新配置没生效"]
+    D --> F["nginx 起不来<br/>所有网站都打不开"]
+```
 
 > ⚠️ 本段未实机验证（测试环境没有 systemd）。依据是 `/usr/lib/systemd/system/nginx.service` 里的 `ExecStartPre=/usr/sbin/nginx -t -q -g 'daemon on; master_process on;'`。
 
@@ -428,9 +439,20 @@ ubuntu@web01:~$ curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.50/
 
 ### 改坏一处试试（4）：reload 显示成功，新配置却没生效
 
-还有一种情况连 reload 都不报错。下面的例子让 nginx 再多监听一个端口 8000，但 8000 已经被别的程序占用了（测试时用 `python3 -m http.server 8000` 占住了它）。
+还有一种情况连 reload 都不报错。下面的例子让 nginx 再多监听一个端口 8000，但 8000 已经被别的程序占用了。
 
-在第 22 行 `listen 80 default_server;` 下面加一行 `listen 8000;`，然后：
+**步骤 1**：先用 Ubuntu 自带的 Python 占住 8000 端口。`python3 -m http.server 8000` 会启动一个最简单的网站服务器；最后的 `&` 让它在后台运行，命令行马上回到提示符；`> /dev/null 2>&1` 把它打印的访问记录丢掉，免得刷屏：
+
+```bash
+ubuntu@web01:~$ python3 -m http.server 8000 > /dev/null 2>&1 &
+[1] 2741
+ubuntu@web01:~$ ss -tln | grep ':8000 '
+LISTEN 0      5            0.0.0.0:8000      0.0.0.0:*
+```
+
+`[1]` 是后台任务的编号，`2741` 是进程号（你的不同）。`ss -tln` 列出正在监听的端口，能看到 8000 已被占用。
+
+**步骤 2**：`sudo nano -l /etc/nginx/sites-available/default`，在第 22 行 `listen 80 default_server;` 下面加一行 `listen 8000;`（按 `End`、`Enter` 再输入，第 5 章讲过），保存退出，然后：
 
 ```bash
 ubuntu@web01:~$ sudo nginx -t
@@ -452,7 +474,26 @@ ubuntu@web01:~$ sudo tail -2 /var/log/nginx/error.log
 ubuntu@web01:~$ sudo tail -5 /var/log/nginx/error.log
 ```
 
-做完用备份恢复，并停掉占用 8000 端口的程序。
+**步骤 3**：用备份恢复，并停掉占用 8000 端口的 Python：
+
+```bash
+ubuntu@web01:~$ sudo cp ~/nginx-backup/default.20261201-0930 /etc/nginx/sites-available/default
+ubuntu@web01:~$ sudo nginx -t && sudo systemctl reload nginx
+ubuntu@web01:~$ kill %1
+```
+
+`kill %1` 结束 1 号后台任务，也就是步骤 1 启动的 Python。要在启动它的同一个 ssh 窗口里执行；换了窗口就用 `kill 2741`（步骤 1 显示的进程号）。
+
+验证这一步到底要看哪些东西，归纳成一张图：
+
+```mermaid
+graph TB
+    A["reload 之后"] --> B{"curl 访问<br/>状态码和内容对吗"}
+    B -->|"不对"| C["用备份回滚"]
+    B -->|"对"| D{"tail error.log<br/>有新的 emerg 吗"}
+    D -->|"有"| E["新配置没生效<br/>按报错修改或回滚"]
+    D -->|"没有"| F["这次修改完成"]
+```
 
 ---
 

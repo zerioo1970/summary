@@ -18,7 +18,7 @@
   192.168.1.50    www.price.test docs.price.test api.price.test
   ```
 
-- 本章的实测中，"Windows 电脑"用地址 `192.168.1.20` 来模拟（`curl --interface 192.168.1.20` 表示从这个地址发出请求），这样能看清楚程序收到的到底是谁的 IP。
+- 本章的实测中，"Windows 电脑"用地址 `192.168.1.20` 来模拟（`curl --interface 192.168.1.20` 表示从这个地址发出请求），这样能看清楚程序收到的到底是谁的 IP。**你做的时候去掉 `--interface 192.168.1.20`**：你的服务器上没有这个地址，照抄会失败（带 `-s` 时什么都不显示）。去掉后在服务器上执行，程序看到的来访 IP 是服务器自己的 `192.168.1.50`；同一条命令拿到 Windows 的 PowerShell 里、把 `curl` 写成 `curl.exe` 执行，看到的就是你 Windows 电脑的 IP（PowerShell 里执行 `ipconfig`，看"IPv4 地址"）。详见 README 的"提示符和测试用的写法"。
 
 本章 3 个新概念：**proxy_pass**、**用请求头转交原始信息（proxy_set_header）**、**.NET 端的 UseForwardedHeaders**。
 
@@ -76,7 +76,7 @@ ubuntu@web01:~$ sudo systemctl reload nginx
 **步骤 3**：从"Windows"访问（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products/1
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products/1
 {"id":1,"code":"US-100","name":"便携超声主机","price":12800}
 ```
 
@@ -91,7 +91,7 @@ PS C:\Users\zhang> curl.exe -s http://api.price.test/api/products/1
 **步骤 4**：看程序眼里的这个请求（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"127.0.0.1","scheme":"http","host":"127.0.0.1:5080","xForwardedFor":""}
 ```
 
@@ -116,7 +116,7 @@ $ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50
 
 ```bash
 ubuntu@web01:~$ sudo systemctl stop priceapi
-ubuntu@web01:~$ curl -s -H "Host: api.price.test" http://192.168.1.50/api/products
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products
 ```
 
 实测输出：
@@ -144,6 +144,14 @@ ubuntu@web01:~$ curl -s -H "Host: api.price.test" http://192.168.1.50/api/produc
 | `upstream: "http://127.0.0.1:5080/api/products"` | nginx 实际去连的地址，可以直接拿来 `curl` 试 |
 
 **502 Bad Gateway 的意思是"门口的代理没问题，后面的程序出了问题"**。看到 502，先查后端：`sudo systemctl status priceapi`、`sudo journalctl -u priceapi -n 50`。第 20 章会把 502、504 等放在一起讲排查顺序。
+
+```mermaid
+graph TB
+    A["访问返回 502"] --> B["sudo tail error.log<br/>看 upstream 的地址"]
+    B --> C{"curl 那个 upstream 地址<br/>（比如 127.0.0.1:5080）<br/>通吗"}
+    C -->|"不通"| D["后端没运行或端口不对<br/>systemctl status priceapi<br/>journalctl -u priceapi"]
+    C -->|"通"| E["proxy_pass 写的地址<br/>和程序监听的不一致<br/>对照 ss -tlnp"]
+```
 
 恢复：
 
@@ -194,6 +202,17 @@ proxy_set_header X-Forwarded-Proto $scheme;
 
 `proxy_set_header 头名 值;` 的意思是"转发时把这个请求头设成这个值"。
 
+第一行的 `$is_request_port$request_port`：访问者的网址里带了端口（比如 `http://api.price.test:8080/`）时，这两个变量合起来是 `:8080`，转交的 Host 就是 `api.price.test:8080`；没带端口时两个都是空的，Host 就是 `api.price.test`。这两个变量是 nginx 新版本才加的，Ubuntu 26.04 的 1.28.3 软件包已经带上了（实测 `nginx -t` 通过）。如果你用的是别处来的 nginx，检查时报 `unknown "is_request_port" variable`，就把这一行换成 `proxy_set_header Host $host;`。
+
+加上这几个头以后，一个请求经过两段连接，信息是这样传下去的：
+
+```mermaid
+graph TB
+    A["第一段连接<br/>Windows 192.168.1.20 到 nginx<br/>nginx 看到 remote_addr=192.168.1.20"] --> B["nginx 转发时加请求头<br/>X-Forwarded-For: 192.168.1.20<br/>X-Forwarded-Proto: http<br/>Host: api.price.test"]
+    B --> C["第二段连接<br/>nginx 127.0.0.1 到 PriceApi<br/>程序看到的连接来自 127.0.0.1"]
+    C --> D["程序读请求头<br/>才知道真实来访者"]
+```
+
 ### 💻 动手
 
 **步骤 1**：在 `api` 的 `location /` 里加一行（仓库 [`code/ch12/api.conf`](../code/ch12/api.conf) 是加好的版本）：
@@ -210,7 +229,7 @@ proxy_set_header X-Forwarded-Proto $scheme;
 **步骤 2**：检查、reload，再看 whoami（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"127.0.0.1","scheme":"http","host":"api.price.test","xForwardedFor":"192.168.1.20"}
 ```
 
@@ -229,7 +248,7 @@ $ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50
 请求头是谁都能写的。访问者自己带一个 `X-Forwarded-For: 1.2.3.4`（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" -H "X-Forwarded-For: 1.2.3.4" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" -H "X-Forwarded-For: 1.2.3.4" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"127.0.0.1","scheme":"http","host":"api.price.test","xForwardedFor":"1.2.3.4, 192.168.1.20"}
 ```
 
@@ -252,7 +271,15 @@ ASP.NET Core 自带"转接头中间件"（Forwarded Headers Middleware）：请�
 
 ### 💻 动手
 
-**步骤 1**：修改 `Program.cs` 开头（仓库 [`code/ch12/PriceApi/Program.cs`](../code/ch12/PriceApi/Program.cs)，后面的接口代码和第 11 章一样）：
+**步骤 1**：修改 `Program.cs`（仓库 [`code/ch12/PriceApi/Program.cs`](../code/ch12/PriceApi/Program.cs) 是改好的完整文件，后面的接口代码和第 11 章一样）。要加的是三处，位置都有讲究：
+
+| 加什么 | 放在哪 |
+|---|---|
+| `using Microsoft.AspNetCore.HttpOverrides;` | 文件**最开头**（开头的注释下面），所有代码的前面 |
+| `builder.Services.Configure<ForwardedHeadersOptions>(...)` 这一段 | `var builder = WebApplication.CreateBuilder(args);` 之后、`var app = builder.Build();` 之前 |
+| `app.UseForwardedHeaders();` | 紧接着 `var app = builder.Build();` 的下一行，在所有 `app.MapGet(...)` 前面 |
+
+改好后文件开头是这样的：
 
 ```csharp
 // PriceApi/Program.cs：产品价格接口（第 12 章：加上了"相信 nginx 转交的来访者信息"）
@@ -280,7 +307,7 @@ app.UseForwardedHeaders();
 **步骤 3**：再看 whoami（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"192.168.1.20","scheme":"http","host":"api.price.test","xForwardedFor":""}
 ```
 
@@ -289,7 +316,7 @@ $ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50
 **步骤 4**：再试伪造（实测）：
 
 ```bash
-$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" -H "X-Forwarded-For: 1.2.3.4" http://192.168.1.50/api/whoami
+ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" -H "X-Forwarded-For: 1.2.3.4" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"192.168.1.20","scheme":"http","host":"api.price.test","xForwardedFor":"1.2.3.4"}
 ```
 
@@ -320,7 +347,7 @@ ubuntu@web01:~$ curl -s -H "X-Forwarded-For: 1.2.3.4" http://127.0.0.1:5080/api/
 
 | 情况 | 原因 |
 |---|---|
-| 程序直接对外，前面没有反向代理 | 任何人都能用请求头伪造 IP。不过默认只信任本机，从外面来的请求不会被采用 |
+| 程序直接对外，前面没有反向代理 | 没有代理会正当地发这些头，打开它没有用处。默认只信任本机，外面的人伪造的头不会被采用；但服务器上的人能伪造（见上面"改坏一处"），所以用不上就别打开 |
 | nginx 在另一台服务器上 | 默认信任列表里没有那台机器，要在 `options.KnownProxies` 里加上 nginx 的 IP，否则不会生效 |
 
 ---
@@ -330,11 +357,11 @@ ubuntu@web01:~$ curl -s -H "X-Forwarded-For: 1.2.3.4" http://127.0.0.1:5080/api/
 第 1 章说过：正向代理是访问者自己设置的，替访问者去访问任何网站；反向代理是网站设置的，只替自己的网站接待。用 curl 的 `-x`（指定正向代理）把 nginx 当作代理来用，看看会发生什么（实测）：
 
 ```bash
-$ curl -s -x http://192.168.1.50:80 http://api.price.test/api/products/3
+ubuntu@web01:~$ curl -s -x http://192.168.1.50:80 http://api.price.test/api/products/3
 {"id":3,"code":"PR-01","name":"线阵探头","price":3200}
-$ curl -sS -x http://192.168.1.50:80 http://nginx.org/
+ubuntu@web01:~$ curl -sS -x http://192.168.1.50:80 http://nginx.org/
 curl: (52) Empty reply from server
-$ curl -sS -x http://192.168.1.50:80 https://nginx.org
+ubuntu@web01:~$ curl -sS -x http://192.168.1.50:80 https://nginx.org
 curl: (7) CONNECT tunnel failed, response 400
 ```
 
