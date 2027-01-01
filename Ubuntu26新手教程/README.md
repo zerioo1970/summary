@@ -54,7 +54,7 @@
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
 | 九 磁盘管理 | 48–61 | ✅ |
-| 十 网络 | 62–76 | 第 62–70 章 ✅ · **第 71 章**待写 |
+| 十 网络 | 62–76 | 第 62–71 章 ✅ · **第 72 章**待写 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
 
@@ -161,7 +161,7 @@
 68. [配置路由（一）：用 network namespace 和 veth 安全练习](docs/第68章-用network-namespace练习静态路由.md)：三节点隔离拓扑、veth 地址计划、直连验收、静态路由增改删、双向路由、metric 替换陷阱和逆序清理
 69. [配置路由（二）：ip_forward、跨网段转发和 NAT](docs/第69章-跨网段转发和NAT.md)：转发路径、去程/开关/防火墙/回程四条件、隔离 sysctl、普通路由、nftables masquerade 与连接跟踪、安全清理
 70. [永久保存网络配置：netplan YAML、generate 和 try](docs/第70章-netplan永久网络配置.md)：networkd/NetworkManager 分工，静态地址/路由/DNS，YAML 合并与权限，临时 root 实测 generate，远程 try 回滚与 WSL 边界
-71. SSH 和 scp：连接远程服务器、密钥登录、`~/.ssh/config`、传文件
+71. [SSH 和 scp：安全连接远程服务器](docs/第71章-SSH和scp.md)：首次指纹核对、密码与 Ed25519 密钥、authorized_keys 权限、~/.ssh/config 和 scp 双向传文件
 72. ufw 防火墙：默认策略、放行和拒绝端口、查看规则、删除规则
 73. 抓包看网络：`tcpdump` 入门，看到请求到底发没发出去、有没有回应
 74. 网络故障的排查方法：从下往上分层查（网卡 → IP → 网关 → DNS → 端口 → 防火墙 → 服务），每一层用哪个命令、看到什么说明正常
