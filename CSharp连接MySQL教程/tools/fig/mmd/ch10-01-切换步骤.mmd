@@ -1,0 +1,6 @@
+graph TB
+  A["① 卸载 MySql.Data<br/>Uninstall-Package -RemoveDependencies"] --> B["② 安装 MySqlConnector<br/>Install-Package MySqlConnector"]
+  B --> C["③ 全项目替换 using<br/>MySql.Data.MySqlClient → MySqlConnector"]
+  C --> D["④ 检查连接字符串参数<br/>不认识的参数会报 not supported"]
+  D --> E["⑤ 按 10.3 节的差异表<br/>检查事务、参数、类型转换"]
+  E --> F["⑥ 全部页面回归测试"]
