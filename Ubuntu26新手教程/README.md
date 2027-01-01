@@ -50,7 +50,7 @@
 | 三 Shell 基础 | 7–16 | ✅ |
 | 四 Shell 进阶 | 17–24 | ✅ |
 | 五 Shell 脚本 | 25–30 | ✅ |
-| 六 用户和权限 | 31–33 | 📝 |
+| 六 用户和权限 | 31–33 | 第 31 章 ✅，**第 32 章**起待写 |
 | 七 软件管理 | 34–36 | 📝 |
 | 八 进程管理和服务 | 37–47 | 📝 |
 | 九 磁盘管理 | 48–61 | 📝 |
@@ -109,7 +109,7 @@
 
 ### 第六部分 用户和权限
 
-31. 用户和组：root 是谁，`/etc/passwd`、`/etc/group`，`adduser`、`usermod`
+31. [用户和组：root、/etc/passwd、adduser 和 usermod](docs/第31章-用户和组.md)：UID 和三类用户、`id`、`/etc/passwd` 七列、主组和附加组、`/etc/shadow`、`adduser`、`passwd`、`usermod -aG`（漏了 a 的后果）、`gpasswd -d`、`deluser`/`userdel -r`
 32. 文件权限：rwx 的含义，`chmod`、`chown`、`umask`
 33. sudo 的原理：sudo-rs、sudoers、sudo 组
 

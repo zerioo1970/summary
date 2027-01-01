@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">账号信息存在三个文件里（权限是实测的）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:17%">文件</th><th style="width:27%">权限</th><th style="width:23%">存什么</th><th>普通用户能读吗</th></tr>
+ <tr><td class="mono">/etc/passwd</td><td class="mono">-rw-r--r-- root root</td><td>用户名、UID、家目录、Shell</td><td>能，很多程序要靠它把 UID 换成名字</td></tr>
+ <tr><td class="mono">/etc/group</td><td class="mono">-rw-r--r-- root root</td><td>组名、GID、成员</td><td>能</td></tr>
+ <tr><td class="mono">/etc/shadow</td><td class="mono">-rw-r----- root shadow</td><td>加密后的密码、密码有效期</td><td><b>不能</b>：cat 报 Permission denied</td></tr>
+</table>
+<p style="margin:12px 0 4px">sudo 才能看的 /etc/shadow，一行也是冒号分隔（实测，密码部分截短了）：</p>
+<div class="card c-user"><p class="mono" style="font-size:13px">zhang:$y$j9T$e48Q…:20819:0:99999:7:::<br>root:*:20692:0:99999:7:::</p></div>
+<table class="t" style="margin-top:8px;font-size:13px">
+ <tr><th style="width:22%">部分</th><th>含义</th></tr>
+ <tr><td class="mono">$y$…</td><td>密码经过单向加密（yescrypt）的结果，不能反推出原密码</td></tr>
+ <tr><td class="mono">*</td><td>root 没有设置密码，不能用密码登录（Ubuntu 默认如此）</td></tr>
+ <tr><td class="mono">20819</td><td>上次改密码的日期，从 1970-01-01 算起的天数</td></tr>
+</table>
+</div></body></html>

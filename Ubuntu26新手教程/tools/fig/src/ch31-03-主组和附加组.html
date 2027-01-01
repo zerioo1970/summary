@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">组：把用户归类，一起给权限。每个用户有 1 个主组，可以有多个附加组</div>
+<div class="grid g2">
+ <div class="card c-ubu"><h3>主组</h3><p>/etc/passwd 第 4 列。Ubuntu 新建用户时会同时建一个同名的组当主组（zhang 的主组就叫 zhang）</p><p style="margin-top:6px">你新建的文件，属组默认就是主组</p></div>
+ <div class="card c-tool"><h3>附加组</h3><p>写在 /etc/group 最后一列的用户名列表里</p><p class="mono" style="font-size:12.5px;margin-top:6px">sudo:x:27:zhang<br>users:x:100:zhang</p><p style="margin-top:6px">加入某个组，就获得这个组的权限</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:13.5px">
+ <tr><th style="width:18%">zhang 所在的组</th><th>作用</th></tr>
+ <tr><td class="mono">sudo</td><td>可以用 sudo 以 root 身份运行命令（第 33 章），<b>最重要</b></td></tr>
+ <tr><td class="mono">adm</td><td>可以读 /var/log 下的系统日志（第 47 章）</td></tr>
+ <tr><td class="mono">cdrom、dip、plugdev</td><td>使用光驱、拨号、插入的设备，WSL 里基本用不上，是沿用桌面系统的默认设置</td></tr>
+ <tr><td class="mono">users</td><td>26.04 新建普通用户时都会加进这个组（实测 lisi 也被加进去了）</td></tr>
+</table>
+<div class="note">/etc/group 的格式：组名:x:GID:成员1,成员2。主组不会列在成员里，所以 zhang:x:1000: 最后一列是空的。</div>
+</div></body></html>

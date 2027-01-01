@@ -1,0 +1,7 @@
+graph TB
+    A["sudo adduser lisi"] --> B["建组 lisi<br/>写进 /etc/group，GID 1001"]
+    B --> C["建用户 lisi<br/>写进 /etc/passwd，UID 1001"]
+    C --> D["建家目录 /home/lisi<br/>从 /etc/skel 复制 .bashrc 等文件"]
+    D --> E["问新密码两次<br/>加密后写进 /etc/shadow"]
+    E --> F["问全名、房间号等<br/>写进 /etc/passwd 第 5 列，可以直接回车"]
+    F --> G["加进 users 组<br/>完成"]
