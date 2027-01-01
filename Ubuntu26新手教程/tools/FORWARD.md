@@ -49,7 +49,7 @@
 | 第 8 章 8.5 | `cd -` 回到上一个目录 | 第 11 章 |
 | √ 第 9 章 | `sudo !!` | 第 33 章 |
 | √ 第 10 章 10.2 | ~/bin、/usr/local/bin 在 PATH 里 | 第 19 章 |
-| 第 10 章 10.5 | /tmp 是否 tmpfs：`findmnt /tmp` | 第 49 章 |
+| √ 第 10 章 10.5 | /tmp 是否 tmpfs：`findmnt /tmp` | 第 49 章 |
 | √ 第 10 章 10.5 | 粘滞位 t | 第 32 章 |
 | √ 第 10 章 常见问题 5 | apt upgrade 时配置文件冲突提示、.dpkg-dist | 第 35 章实测 |
 | √ 第 10 章 10.4 | /var/log/syslog 不存在，用 journalctl | 第 47 章 |
