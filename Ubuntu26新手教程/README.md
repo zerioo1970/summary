@@ -54,7 +54,7 @@
 | 七 软件管理 | 34–36 | ✅ |
 | 八 进程管理和服务 | 37–47 | ✅ |
 | 九 磁盘管理 | 48–61 | ✅ |
-| 十 网络 | 62–76 | 第 62–67 章 ✅ · **第 68 章**待写 |
+| 十 网络 | 62–76 | 第 62–68 章 ✅ · **第 69 章**待写 |
 | 十一 定时任务和综合实战 | 77–80 | 📝 |
 | 附录 | A–C | 📝 |
 
@@ -158,7 +158,7 @@
 65. [DNS 解析：hosts、getent、dig 和 resolvectl](docs/第65章-DNS解析.md)：NSS 解析顺序、`/etc/hosts` 与 `resolv.conf`、系统解析和 DNS 查询的区别、常见记录与状态、systemd-resolved 每链路 DNS
 66. [端口和连接：TCP、UDP、ss、nc 和 curl](docs/第66章-端口和连接.md)：TCP/UDP 与端口、五元组和状态、监听地址范围、`ss` 查监听、`nc` 测端口、`curl -v` 分阶段定位
 67. [路由的原理：路由表、最长前缀和 ip route get](docs/第67章-路由的原理.md)：直连与下一跳、路由字段、默认路由、最长前缀先于 metric、策略路由边界、用 `ip route get` 核对出口和源地址
-68. 配置路由（一）：用网络命名空间（`ip netns` + `veth`）搭一个不影响本机的练习网络，添加、修改、删除静态路由
+68. [配置路由（一）：用 network namespace 和 veth 安全练习](docs/第68章-用network-namespace练习静态路由.md)：三节点隔离拓扑、veth 地址计划、直连验收、静态路由增改删、双向路由、metric 替换陷阱和逆序清理
 69. 配置路由（二）：让 Linux 在两个网段之间转发（`ip_forward`、`sysctl`），NAT 伪装入门
 70. 永久保存网络配置：netplan 的 YAML 写法（静态 IP、静态路由、DNS），`netplan generate` 检查语法，`netplan try` 自动回滚（真实服务器用，WSL 里只练检查）
 71. SSH 和 scp：连接远程服务器、密钥登录、`~/.ssh/config`、传文件
