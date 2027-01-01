@@ -19,6 +19,7 @@ if [ -n "$SED" ]; then sed -i "$SED" $FILES; fi
 PKG='<PackageReference Include="MySql.Data" Version="26.10.0" />'
 grep -q 'using MySqlConnector;' $B/*.cs && PKG='<PackageReference Include="MySqlConnector" Version="3.1.1" /><PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.8" />'
 PKG48="$PKG"
+grep -q 'using MySqlConnector;' $B/*.cs && PKG48='<PackageReference Include="MySqlConnector" Version="3.1.1" />'
 grep -q 'System.Data.SqlClient' $B/*.cs && PKG="$PKG<PackageReference Include=\"System.Data.SqlClient\" Version=\"4.9.0\" />"
 if [ -n "$NOPKG" ]; then PKG=''; PKG48=''; fi
 cat > $B/$NAME.csproj <<XML
