@@ -1,0 +1,7 @@
+graph TB
+  A[数据库操作<br/>抛 MySqlException] --> B[catch 生成<br/>关联编号]
+  B --> C[服务端 App_Data 日志<br/>时间 页面 Number Message]
+  B --> D[浏览器友好提示<br/>只显示关联编号]
+  C --> E{日志写入<br/>是否成功?}
+  E -- 否 --> F[Trace 记录日志失败<br/>不覆盖原数据库异常]
+  E -- 是 --> G[管理员按编号<br/>定位同一条日志]

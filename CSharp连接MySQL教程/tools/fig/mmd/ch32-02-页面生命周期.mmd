@@ -1,0 +1,7 @@
+graph TB
+  A[首次请求<br/>IsPostBack=false] --> B[取得登录账号<br/>加载票夹一次]
+  B --> C[CurrentPage=1<br/>查询并绑定]
+  C -. 点击查询 .-> D[控件值由 ViewState 恢复<br/>CurrentPage 重置为 1]
+  D --> E[按当前条件<br/>查询并绑定]
+  E -. 点击上一页或下一页 .-> F[条件控件保持原值<br/>只修改 CurrentPage]
+  F --> G[按同一条件<br/>查询并绑定]

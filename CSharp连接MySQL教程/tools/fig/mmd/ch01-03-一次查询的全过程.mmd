@@ -1,0 +1,6 @@
+graph TB
+  A["① new MySqlConnection(连接字符串)<br/>只是准备好，还没有连"] --> B["② conn.Open()<br/>建立 TCP 连接，验证账号密码"]
+  B --> C["③ new MySqlCommand(SQL, conn)<br/>准备要执行的 SQL 和参数"]
+  C --> D["④ ExecuteReader / Fill<br/>SQL 发给服务器，服务器执行"]
+  D --> E["⑤ 结果一行行传回来<br/>驱动转换成 C# 的值"]
+  E --> F["⑥ 关闭连接<br/>using 结束时自动关闭"]

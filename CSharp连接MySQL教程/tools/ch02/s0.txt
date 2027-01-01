@@ -1,0 +1,6 @@
+$ mysql -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/CSharp连接MySQL教程/code/sql/01-create-invoice-demo.sql
+SOURCE /projects/sandbox/summary/CSharp连接MySQL教程/code/sql/02-create-app-user.sql
+SELECT invoice_id, invoice_no, amount, folder_name, submit_by, apply_status FROM invoice_demo.input_invoice;
+exit

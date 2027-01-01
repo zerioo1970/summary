@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body>
+<div class="fig">
+<div class="title">C# 程序读一张发票，数据要经过哪几层</div>
+<div class="layer c-cs"><div class="name">你的 C# 程序</div><div class="desc">WebForm 页面或控制台程序。你写的代码只说「打开连接」「执行这条 SQL」「把结果给我」<br><span class="mono">conn.Open();　cmd.ExecuteReader();</span></div></div>
+<div class="arrow"><b>↓</b>方法调用</div>
+<div class="layer c-drv"><div class="name">驱动<br><span class="small">MySql.Data.dll</span></div><div class="desc">把方法调用翻译成 MySQL 能听懂的数据包（MySQL 协议），收到回复后再翻译成 C# 对象<br>它是一个 NuGet 包，需要自己装进项目</div></div>
+<div class="arrow"><b>↓</b>TCP 网络连接，目标：服务器 IP + 端口 3306</div>
+<div class="layer c-net"><div class="name">网络</div><div class="desc">你的电脑 192.168.1.23 → 交换机、防火墙 → MySQL 服务器 192.168.1.60:3306</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-db"><div class="name">MySQL 服务器<br><span class="small">mysqld</span></div><div class="desc">一个一直在运行的程序，在 3306 端口等待连接。先检查账号密码，再执行 SQL，把结果发回去</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-hw"><div class="name">数据文件</div><div class="desc">表里的数据实际存在服务器的硬盘上，程序永远不直接碰这些文件</div></div>
+</div></body></html>

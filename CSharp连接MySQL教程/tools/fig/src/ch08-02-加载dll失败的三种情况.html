@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">Could not load file or assembly：三种常见情况</div>
+<table class="t"><tr><th style="width:24%">报错里的关键字</th><th>意思</th><th style="width:34%">怎么查</th></tr>
+<tr><td>The system cannot find the file specified<br><span class="small">系统找不到指定的文件</span></td><td>bin 里没有这个 dll</td><td>对照开发电脑的 bin，把缺的 dll 复制过去</td></tr>
+<tr><td>The located assembly's manifest definition does not match the assembly reference<br><span class="small">找到的程序集清单定义与程序集引用不匹配</span></td><td>找到了同名 dll，但版本不对</td><td>看 dll 的版本；检查 config 里的 bindingRedirect</td></tr>
+<tr><td>报错里的版本号和你装的不一样，但 bin 里的 dll 是对的</td><td>加载的不是 bin 里那个，可能来自 GAC</td><td>用第 6 章的程序打印 dll 位置（Location）</td></tr></table>
+<div class="note">报错里 <span class="mono">'名字, Version=x.x.x.x, Culture=neutral, PublicKeyToken=…'</span> 的<b>名字和版本号</b>就是缺的那个 dll 和程序想要的版本，先把这两样记下来。</div>
+</div></body></html>

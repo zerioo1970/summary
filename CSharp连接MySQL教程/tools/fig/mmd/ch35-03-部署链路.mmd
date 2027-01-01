@@ -1,0 +1,7 @@
+graph TB
+  A[开发机<br/>Release 发布到暂存文件夹] --> B[检查 bin 与配置模板<br/>形成发布包]
+  B --> C[IIS 服务器<br/>备份旧版本后部署]
+  C --> D[应用程序池<br/>.NET CLR v4.0 集成]
+  D --> E[网站进程<br/>读取生产私密配置]
+  E --> F[从 IIS 服务器 IP<br/>连接 MySQL 3306]
+  F --> G[MySQL 账号<br/>Host 匹配 IIS IP]

@@ -1,0 +1,7 @@
+flowchart TD
+    A[连接失败] --> B[1 网络<br/>IP、端口、防火墙、服务<br/>Test-NetConnection]
+    B --> C[2 账号<br/>用户名、密码、来源主机<br/>mysql 客户端复现 1045]
+    C --> D[3 数据库<br/>库存在并且有权限<br/>1049 Unknown / 1044 Access denied]
+    D --> E[4 认证方式<br/>驱动支持账号插件<br/>优先升级驱动]
+    E --> F[5 SSL<br/>SslMode、CA、证书主机名]
+    F --> G[程序配置和受限日志]

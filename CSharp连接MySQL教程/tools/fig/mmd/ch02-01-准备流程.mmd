@@ -1,0 +1,6 @@
+graph TB
+  A{"已经有 MySQL 8.4 了吗？<br/>（公司服务器或自己电脑）"} -->|有| C["2.3 确认服务在运行<br/>mysql -u root -p 能登录"]
+  A -->|没有| B["2.2 在自己电脑上安装<br/>MSI 安装包 + MySQL Configurator"]
+  B --> C
+  C --> D["2.4 执行建库脚本<br/>建 invoice_demo 库、三张表、示例数据"]
+  D --> E["2.5 执行建账号脚本<br/>建程序专用账号 app_invoice"]

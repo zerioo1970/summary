@@ -1,0 +1,9 @@
+graph TB
+  A[收集选中的 invoice_id<br/>验证用途] --> B[BeginTransaction]
+  B --> C[UPDATE 当前用户发票<br/>WHERE apply_status=0]
+  C --> D{影响行数<br/>是否为 1?}
+  D -- 否 --> E[抛出并 Rollback<br/>全部选择不生效]
+  D -- 是 --> F[INSERT 使用记录<br/>同一事务]
+  F --> G{还有选中项?}
+  G -- 是 --> C
+  G -- 否 --> H[Commit<br/>全部生效]

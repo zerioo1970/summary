@@ -1,0 +1,9 @@
+flowchart TD
+    A[new MySqlConnection<br/>只是创建对象] --> B[Open]
+    B --> C{池里有可用物理连接?}
+    C -->|有| D[取出已有连接]
+    C -->|没有| E[TCP 握手、认证、建物理连接]
+    D --> F[执行 SQL]
+    E --> F
+    F --> G[Close / Dispose]
+    G --> H[逻辑连接关闭<br/>物理连接通常回到池]

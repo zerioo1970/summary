@@ -1,0 +1,5 @@
+graph TB
+  A[浏览器 POST<br/>提交录入表单] --> B[服务器验证并 INSERT]
+  B --> C[返回 302 Redirect<br/>带 saved=id]
+  C --> D[浏览器 GET<br/>重新打开页面]
+  D --> E[显示成功提示<br/>刷新只重复 GET]

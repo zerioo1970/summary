@@ -1,0 +1,6 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE USER 'old_app'@'%' IDENTIFIED WITH mysql_native_password BY 'Old#App2027';
+SELECT plugin_name, plugin_status FROM information_schema.plugins WHERE plugin_name LIKE '%password%';
+SHOW VARIABLES LIKE 'character_set_system';
+exit

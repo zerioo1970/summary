@@ -1,0 +1,12 @@
+$ mysql -u root -p
+pw Root#2026
+UPDATE invoice_demo.input_invoice SET amount = 999.00 WHERE invoice_no = '25310003';
+SELECT amount FROM invoice_demo.input_invoice WHERE invoice_no = '25310003';
+SOURCE D:/mysql-study/sql/01-create-invoice-demo.sql
+SELECT amount FROM invoice_demo.input_invoice WHERE invoice_no = '25310003';
+exit
+$ mysql -u app_invoice -p invoice_demo
+pw Inv#App2027
+SELECT COUNT(*) FROM input_invoice;
+DROP TABLE input_invoice;
+exit

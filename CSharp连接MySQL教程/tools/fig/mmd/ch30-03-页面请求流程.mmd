@@ -1,0 +1,5 @@
+graph TB
+  A[浏览器请求<br/>Default.aspx] --> B[ASP.NET 创建页面<br/>执行 Page_Load]
+  B --> C[从 web.config<br/>按名称读连接字符串]
+  C --> D[MySqlConnection.Open<br/>执行 SELECT VERSION]
+  D --> E[Label 显示版本<br/>响应浏览器]

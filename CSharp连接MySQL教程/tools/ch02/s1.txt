@@ -1,0 +1,18 @@
+$ mysql -u root -p
+pw Root#2026
+SELECT VERSION();
+SOURCE D:/mysql-study/sql/01-create-invoice-demo.sql
+SHOW TABLES FROM invoice_demo;
+SELECT folder_id, submit_by, folder_name FROM invoice_demo.invoice_folder ORDER BY folder_id;
+SOURCE D:/mysql-study/sql/02-create-app-user.sql
+SHOW GRANTS FOR 'app_invoice'@'%';
+CREATE USER 'app_invoice'@'%' IDENTIFIED BY 'Inv#App2027';
+SELECT user, host, plugin FROM mysql.user WHERE user = 'app_invoice';
+exit
+$ mysql -u app_invoice -p invoice_demo
+pw Inv#App2027
+SELECT CURRENT_USER();
+SELECT COUNT(*) FROM input_invoice;
+CREATE TABLE t1 (id INT);
+USE mysql;
+exit

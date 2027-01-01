@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="row2">
+<div class="win" style="flex:none;width:320px"><div class="bar">解决方案资源管理器</div><div class="body tree" style="font-size:14px">
+<span class="d">解决方案 'Ch04Demo'</span>（1 个项目）<br>▾ <span class="d">Ch04Demo</span><br>　▸ Properties<br>　▾ <span class="hl">引用</span> <span class="n">1</span><br>　　Microsoft.CSharp<br>　　System<br>　　System.Core<br>　　System.Data<br>　　System.Xml<br>　　……<br>　<span class="hl">App.config</span> <span class="n">2</span><br>　<span class="hl">Program.cs</span> <span class="n">3</span></div></div>
+<div>
+<div class="box"><span class="n">1</span><b>引用</b>：项目用到的 dll。<span class="mono">System.Data</span> 里有 SqlClient，所以连 SQL Server 不用另外装东西。第 5 章装了 MySql.Data 以后，这里会多出 MySql.Data</div>
+<div class="box" style="margin-top:10px"><span class="n">2</span><b>App.config</b>：配置文件。编译后复制成 <span class="mono">bin\Debug\Ch04Demo.exe.config</span>，第 12 章把连接字符串放在这里，作用和网站的 web.config 一样</div>
+<div class="box" style="margin-top:10px"><span class="n">3</span><b>Program.cs</b>：程序从这里的 <span class="mono">Main</span> 方法开始执行，执行完程序就结束</div>
+</div></div>
+<div class="caption">示意图，与真实界面可能有细节差异</div></div></body></html>

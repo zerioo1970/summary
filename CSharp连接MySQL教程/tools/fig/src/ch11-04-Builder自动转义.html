@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">密码里有分号或引号：不要自己拼，用 Builder</div>
+<div class="row2"><div class="box" style="border-color:#c0392b;background:#fdecea"><h3 class="no">手工拼接：解析错</h3><div class="code">Pwd=Ab;12#x;</div><p><span class="mono">;</span> 被当成前一项的结束；后面的 <span class="mono">12#x</span> 被当成一个新键，报 Option not supported</p></div>
+<div class="box" style="border-color:#27ae60;background:#e9f7ef"><h3 class="yes">ConnectionStringBuilder：正确</h3><div class="code">builder.Password = "Ab;12#x\"'";</div><p>Builder 自动生成：<br><span class="mono">password="Ab;12#x""'"</span><br>双引号包住整个值，值里的双引号写两次</p></div></div>
+<div class="arrow"><b>↓</b></div><div class="result">再解析生成的字符串，能原样读回　Ab;12#x"'</div>
+<div class="note">Builder 只解决格式和转义，不会加密密码。生成的连接字符串里仍然是明文，不能写进日志。</div></div></body></html>

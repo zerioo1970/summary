@@ -1,0 +1,28 @@
+=== MySql.Data
+驱动：MySql.Data
+读零日期 ExecuteScalar → MySqlConversionException：Unable to convert MySQL date/time value to System.DateTime
+读零日期 reader.GetDateTime → MySqlConversionException：Unable to convert MySQL date/time value to System.DateTime
+读零日期 DataTable Fill → MySqlConversionException：Unable to convert MySQL date/time value to System.DateTime
+tinyint(1) 值 2 → Boolean（True）
+char(36) → Guid（3f2504e0-4f89-11d3-9a0c-0305e82c3301）
+存储过程少一个参数 → ArgumentException：Parameter 'p_b' not found in the collection.
+存储过程参数名写错 → ArgumentException：Parameter 'p_b' not found in the collection.
+存储过程参数带 @ → Int32（1）
+? 占位符 → Int64（5）
+@ 没定义的参数 → MySqlException：Fatal error encountered during command execution
+Convert Zero Datetime=true 读零日期 → DateTime（1/1/0001 12:00:00 AM）
+Allow Zero Datetime=true 读零日期 → MySqlDateTime（0/0/0000 12:00:00 AM）
+=== MySqlConnector
+驱动：MySqlConnector
+读零日期 ExecuteScalar → InvalidCastException：Unable to convert MySQL date/time to System.DateTime, set AllowZeroDateTime=True or ConvertZeroDateTime=True in the connection string. See https://mysqlconnector.net/connection-options/
+读零日期 reader.GetDateTime → InvalidCastException：Unable to convert MySQL date/time to System.DateTime, set AllowZeroDateTime=True or ConvertZeroDateTime=True in the connection string. See https://mysqlconnector.net/connection-options/
+读零日期 DataTable Fill → InvalidCastException：Unable to convert MySQL date/time to System.DateTime, set AllowZeroDateTime=True or ConvertZeroDateTime=True in the connection string. See https://mysqlconnector.net/connection-options/
+tinyint(1) 值 2 → Boolean（True）
+char(36) → Guid（3f2504e0-4f89-11d3-9a0c-0305e82c3301）
+存储过程少一个参数 → ArgumentException：Parameter 'p_b' not found in the collection.
+存储过程参数名写错 → ArgumentException：Parameter 'p_b' not found in the collection.
+存储过程参数带 @ → Int32（1）
+? 占位符 → Int64（5）
+@ 没定义的参数 → MySqlException：Parameter '@x' must be defined. To use this as a variable, set 'Allow User Variables=true' in the connection string.
+Convert Zero Datetime=true 读零日期 → DateTime（1/1/0001 12:00:00 AM）
+Allow Zero Datetime=true 读零日期 → MySqlDateTime（0000-00-00）

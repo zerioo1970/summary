@@ -1,0 +1,5 @@
+flowchart TD
+    A[App.config<br/>开发时编辑] -->|生成时复制并改名| B[Ch12Demo.exe.config<br/>程序实际读取]
+    B --> C[ConfigurationManager<br/>ConnectionStrings]
+    C -->|名称 InvoiceMySql| D[ConnectionStringSettings]
+    D --> E[MySqlConnection]

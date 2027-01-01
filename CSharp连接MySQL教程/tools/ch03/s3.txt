@@ -1,0 +1,4 @@
+$ mysql -h 192.168.1.60 -u app_invoice -p invoice_demo
+pw Inv#App2027
+SELECT COUNT(*) FROM input_invoice WHERE submit_by = 'zhangsan' AND apply_status = 0;
+exit

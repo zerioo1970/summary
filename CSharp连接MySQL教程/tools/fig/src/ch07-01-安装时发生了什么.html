@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">NuGet 安装 MySql.Data 时做了哪几件事（packages.config 方式）</div>
+<div class="layer c-net"><div class="name">① 下载</div><div class="desc">从 nuget.org 下载 MySql.Data 和它依赖的 13 个包（.nupkg 文件，其实是 zip 压缩包）</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-drv"><div class="name">② 解压</div><div class="desc">解压到<b>解决方案目录</b>下的 <span class="mono">packages\包名.版本\</span>，比如 <span class="mono">packages\MySql.Data.26.10.0\lib\net48\MySql.Data.dll</span></div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-cs"><div class="name">③ 改项目</div><div class="desc">在 <span class="mono">Ch07Demo.csproj</span> 里给每个 dll 加一条引用（HintPath 指向 packages 目录）<br>在 <span class="mono">packages.config</span> 里记下每个包的名字和版本</div></div>
+<div class="arrow"><b>↓</b></div>
+<div class="layer c-tool"><div class="name">④ 改配置</div><div class="desc">在 <span class="mono">App.config</span>（网站是 web.config）里加上需要的 <span class="mono">&lt;bindingRedirect&gt;</span>（绑定重定向）</div></div>
+<div class="arrow"><b>↓</b>以后每次生成项目</div>
+<div class="layer c-user"><div class="name">⑤ 复制</div><div class="desc">把引用的 dll 复制到 <span class="mono">bin\Debug</span>，程序运行时从这里加载</div></div>
+</div></body></html>
