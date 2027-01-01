@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">脚本就是把要输入的命令，按顺序写进一个文件</div>
+<div class="grid g2">
+ <div class="card c-user"><h3>在命令行里一条一条输入</h3><p class="mono" style="font-size:13px">$ echo "你好，$USER"<br>你好，zhang<br>$ echo "现在是 $(date +%T)"<br>现在是 07:18:59<br>$ echo "你在 $(pwd)"<br>你在 /home/zhang/ch25</p><p style="margin-top:6px">每次都要重新输入</p></div>
+ <div class="card c-tool"><h3>写进 hello.sh，一次运行</h3><p class="mono" style="font-size:13px">#!/bin/bash<br># 我的第一个脚本<br>echo "你好，$USER"<br>echo "现在是 $(date +%T)"<br>echo "你在 $(pwd)"</p><p style="margin-top:6px">运行 ./hello.sh，bash 从上到下逐行执行，结果一样</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:26%">脚本里的一行</th><th>作用</th></tr>
+ <tr><td class="mono">#!/bin/bash</td><td>第一行：告诉系统用 /bin/bash 来运行这个文件（25.2 节）</td></tr>
+ <tr><td class="mono"># 说明文字</td><td>注释：# 后面的内容 bash 不执行，写给人看</td></tr>
+ <tr><td class="mono">空行</td><td>不执行，用来分段，让脚本好读</td></tr>
+ <tr><td>其余的行</td><td>和在命令行里输入的命令完全一样</td></tr>
+</table>
+</div></body></html>

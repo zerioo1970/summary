@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">在 Windows 里编辑过的脚本：每行末尾多了一个看不见的 \r</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>症状（实测）</h3><p class="mono" style="font-size:12.5px">./crlf.sh<br>-bash: ./crlf.sh: /bin/bash^M: bad interpreter: No such file or directory</p><p class="mono" style="font-size:12.5px;margin-top:8px">bash crlf2.sh<br>cd: $'/tmp\r': No such file or directory</p><p style="margin-top:6px">^M 和 \r 都是回车符：bash 要找的是「/bin/bash 加一个回车」这个程序，当然不存在</p></div>
+ <div class="card c-tool"><h3>检查和处理</h3><p class="mono" style="font-size:12.5px">file crlf.sh<br>… with CRLF line terminators</p><p class="mono" style="font-size:12.5px;margin-top:8px">cat -A crlf.sh　（行尾是 ^M$）</p><p class="mono" style="font-size:12.5px;margin-top:8px">sed -i 's/\r$//' crlf.sh</p><p style="margin-top:6px">处理后 file 不再显示 CRLF，脚本正常运行</p></div>
+</div>
+<div class="note">预防：脚本在 Ubuntu 里用 nano 写；一定要在 Windows 里编辑时，用能选择换行符的编辑器，选 LF（⚠ 各编辑器的菜单位置未实机验证）。</div>
+</div></body></html>
