@@ -1,0 +1,9 @@
+tree -F /etc/nginx
+cat /etc/nginx/nginx.conf
+ls -l /etc/nginx/sites-available /etc/nginx/sites-enabled
+readlink -f /etc/nginx/sites-enabled/default
+dpkg -S /etc/nginx/nginx.conf /etc/nginx/sites-available/default /etc/nginx/mime.types
+grep -c . /etc/nginx/mime.types
+grep -nE 'text/html|text/css|application/javascript|image/png|application/json' /etc/nginx/mime.types
+ls -l /etc/nginx/modules-available /usr/share/nginx/modules-available 2>&1
+nginx -V

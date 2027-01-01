@@ -1,0 +1,5 @@
+grep -n include /etc/nginx/nginx.conf
+nginx -V 2>&1 | tr ' ' '\n' | grep conf-path
+grep -n 'root' /etc/nginx/sites-available/default
+ls /etc/nginx/conf.d | wc -l
+wc -l /etc/nginx/sites-available/default

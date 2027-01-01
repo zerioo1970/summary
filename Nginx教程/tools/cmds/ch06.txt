@@ -1,0 +1,37 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; nginx; rm -rf /home/ubuntu/nginx-backup /var/www/ch06; cd /home/ubuntu
+mkdir -p ~/nginx-backup
+cp /etc/nginx/sites-available/default ~/nginx-backup/default.20261201-0930
+ls -l ~/nginx-backup
+mkdir -p /var/www/ch06
+echo '<h1>第 6 章：改过配置了</h1>' | tee /var/www/ch06/index.html
+sed -i 's|^\troot /var/www/html;|\troot /var/www/ch06;|' /etc/nginx/sites-available/default
+diff ~/nginx-backup/default.20261201-0930 /etc/nginx/sites-available/default
+curl -s http://192.168.1.50/ | grep title
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://192.168.1.50/
+nginx -T | grep -n '# configuration file'
+nginx -T 2>/dev/null | grep -n 'root '
+sed -i 's|^\troot /var/www/ch06;|\troot /var/www/ch06|' /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://192.168.1.50/
+cp ~/nginx-backup/default.20261201-0930 /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://192.168.1.50/ | grep title
+sed -i 's|^\troot /var/www/html;|\troot /var/www/ch6;|' /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+#sleep 1
+curl -sI http://192.168.1.50/ | head -1
+tail -1 /var/log/nginx/access.log
+cp ~/nginx-backup/default.20261201-0930 /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.50/
+#nginx -s stop; rm -rf /var/www/ch06

@@ -1,0 +1,3 @@
+apt-cache policy nginx | grep Installed
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq dotnet-sdk-10.0 > /tmp/a.log 2>&1; echo rc=$?
+dotnet --list-sdks

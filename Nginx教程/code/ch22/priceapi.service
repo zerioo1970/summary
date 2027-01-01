@@ -1,0 +1,19 @@
+# /etc/systemd/system/priceapi.service：把 PriceApi 注册成系统服务（第 11 章）
+[Unit]
+Description=PriceApi (.NET 10 Minimal API)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/priceapi
+ExecStart=/usr/bin/dotnet /opt/priceapi/PriceApi.dll
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+SyslogIdentifier=priceapi
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5080
+Environment=DOTNET_NOLOGO=1
+
+[Install]
+WantedBy=multi-user.target

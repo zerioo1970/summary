@@ -1,0 +1,26 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -rf /var/www/web; rm -f /etc/nginx/sites-available/web /etc/nginx/sites-enabled/web; nginx
+tree /home/ubuntu/dist
+mkdir -p /var/www/web
+cp -r /home/ubuntu/dist/. /var/www/web/
+ls -l /var/www/web /var/www/web/assets
+cp /home/ubuntu/ch09/web.conf /etc/nginx/sites-available/web
+#cp /etc/nginx/sites-available/web /root/web.good; sed -i 's|        try_files \$uri \$uri/ /index.html;|        try_files $uri $uri/ =404;|' /etc/nginx/sites-available/web
+grep -n try_files /etc/nginx/sites-available/web
+rm /etc/nginx/sites-enabled/price
+ln -s /etc/nginx/sites-available/web /etc/nginx/sites-enabled/
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://192.168.1.50/ | grep -E 'title|script|stylesheet'
+curl -sI http://192.168.1.50/assets/index-DbvnuHTp.js | grep -E 'HTTP|Content-Type|Content-Length'
+curl -sI http://192.168.1.50/about | head -1
+cp /root/web.good /etc/nginx/sites-available/web
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s -w '%{http_code}\n' -o /dev/null http://192.168.1.50/about
+curl -s http://192.168.1.50/products/2 | grep title
+curl -sI http://192.168.1.50/assets/index-OLD123.js | grep -E 'HTTP|Content-Type'
+#sed -i 's|    location /assets/ {|    location /assets_x/ {|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+curl -sI http://192.168.1.50/assets/index-OLD123.js | grep -E 'HTTP|Content-Type'
+#cp /root/web.good /etc/nginx/sites-available/web; nginx -s reload; sleep 1

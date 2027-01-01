@@ -1,0 +1,8 @@
+#ip link set lo up; source /opt/lib.sh; start_api; P1=$API_PID; URLS=http://127.0.0.1:5081 Instance=2 start_api; P2=$API_PID; : > /var/log/nginx/www.access.log; : > /var/log/nginx/error.log; nginx
+#U=https://www.price.test/api/whoami; W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:127.0.0.1 "$@"; }
+W $U $U $U $U $U $U | grep -o '"instance":"[0-9]"'
+grep -c processor /proc/cpuinfo
+#kill $P2; wait $P2 2>/dev/null
+W -w '%{http_code}\n' $U $U $U $U | grep -oE '"instance":"[0-9]"|^[0-9]{3}$|[0-9]{3}$'
+grep -o 'ust=.*' /var/log/nginx/www.access.log | tail -4
+grep -c 'connect() failed' /var/log/nginx/error.log

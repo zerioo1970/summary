@@ -1,0 +1,12 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch13/web.conf /etc/nginx/sites-available/web; nginx
+curl -s -i -H "Host: www.price.test" http://192.168.1.50/api/products/2 | grep -E 'HTTP|Content-Type|"id"'
+#sed -i 's|        proxy_pass http://127.0.0.1:5080;  |        proxy_pass http://127.0.0.1:5080/; |' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+grep -n 'proxy_pass' /etc/nginx/sites-available/web
+curl -s -o /dev/null -w '%{http_code}\n' -H "Host: www.price.test" http://192.168.1.50/api/products/2
+curl -s -H "Host: www.price.test" http://192.168.1.50/api/api/products/2
+#cp /home/ubuntu/ch13/web.conf /etc/nginx/sites-available/web; sed -i 's|    location /api/ {|    location /backend/ {|; s|        proxy_pass http://127.0.0.1:5080;  |        proxy_pass http://127.0.0.1:5080/api/; |' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+grep -n -A1 'location /backend/' /etc/nginx/sites-available/web
+curl -s -H "Host: www.price.test" http://192.168.1.50/backend/products/2
+#cp /home/ubuntu/ch13/web.conf /etc/nginx/sites-available/web; sed -i 's|    location /api/ {|    location /api {|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+curl -s -o /dev/null -w '%{http_code} %{content_type}\n' -H "Host: www.price.test" http://192.168.1.50/apifoo
+#cp /home/ubuntu/ch13/web.conf /etc/nginx/sites-available/web

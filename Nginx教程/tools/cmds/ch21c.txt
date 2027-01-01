@@ -1,0 +1,6 @@
+#ip link set lo up; source /opt/lib.sh; head -c 40000000 /dev/zero > /tmp/40mb.bin; cp /opt/priceapi/appsettings.json /root/as.bak
+#python3 -c "import json;p='/opt/priceapi/appsettings.json';d=json.load(open(p));d['Kestrel']={'Limits':{'MaxRequestBodySize':104857600}};json.dump(d,open(p,'w'),indent=2)"
+cat /opt/priceapi/appsettings.json
+#start_api
+curl -s -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin http://127.0.0.1:5080/api/upload
+#stop_api; cp /root/as.bak /opt/priceapi/appsettings.json

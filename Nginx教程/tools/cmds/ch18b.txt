@@ -1,0 +1,24 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; ip addr add 10.0.0.5/24 dev lo; cp /home/ubuntu/ch18/price-admin.conf /etc/nginx/sites-available/price; nginx
+mkdir -p /var/www/price/admin
+echo '<h1>后台管理</h1>' | tee /var/www/price/admin/index.html
+nginx -t 2>&1 | tail -1
+#A(){ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: docs.price.test" "$@"; }
+A --interface 10.0.0.5 http://192.168.1.50/admin/
+tail -1 /var/log/nginx/error.log
+A --interface 192.168.1.20 http://192.168.1.50/admin/
+curl -s -D - -o /dev/null --interface 192.168.1.20 -H "Host: docs.price.test" http://192.168.1.50/admin/ | grep -iE 'HTTP|www-auth'
+tail -1 /var/log/nginx/error.log
+A --interface 192.168.1.20 -u zhang:wrong http://192.168.1.50/admin/
+tail -1 /var/log/nginx/error.log
+curl -s --interface 192.168.1.20 -u zhang:Abc12345 -H "Host: docs.price.test" http://192.168.1.50/admin/
+A --interface 192.168.1.20 http://192.168.1.50/about
+chmod 600 /etc/nginx/htpasswd-admin
+A --interface 192.168.1.20 -u zhang:Abc12345 http://192.168.1.50/admin/
+tail -1 /var/log/nginx/error.log
+chmod 644 /etc/nginx/htpasswd-admin
+#sed -i 's|        allow 192.168.1.0/24;                  # 公司内网|        deny  all;\n        allow 192.168.1.0/24;|' /etc/nginx/sites-available/price; nginx -s reload; sleep 1
+grep -n -A3 'location /admin/' /etc/nginx/sites-available/price
+A --interface 192.168.1.20 -u zhang:Abc12345 http://192.168.1.50/admin/
+#cp /home/ubuntu/ch18/price-admin.conf /etc/nginx/sites-available/price; nginx -s reload; sleep 1
+curl -s -u zhang:Abc12345 -v -H "Host: docs.price.test" http://192.168.1.50/admin/ 2>&1 | grep -i '> Authorization'
+echo emhhbmc6QWJjMTIzNDU= | base64 -d; echo

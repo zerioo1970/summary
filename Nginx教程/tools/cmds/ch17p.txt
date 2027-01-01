@@ -1,0 +1,13 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; source /opt/lib.sh; start_api; cp /etc/nginx/sites-available/api /root/api.ok; cp /home/ubuntu/ch17/web.conf /etc/nginx/sites-available/web; nginx
+#H(){ curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "https://www.price.test$1" | grep -iE '^(HTTP|x-frame|x-content|referrer|cache-control|x-api)'; }
+cp /home/ubuntu/ch17/proxy-priceapi.conf /etc/nginx/snippets/
+cp /home/ubuntu/ch17/api.conf /etc/nginx/sites-available/api
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+nginx -T 2>/dev/null | grep -c 'proxy_pass http://127.0.0.1:5080'
+#sed -i 's|        include proxy_params;                   # 其中|        add_header X-Api yes always;\n        include proxy_params;                   # 其中|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+H /api/products
+#sed -i 's|        add_header X-Api yes always;|        add_header X-Api yes always;\n        include snippets/security-headers.conf;|' /etc/nginx/sites-available/web; nginx -s reload; sleep 1
+H /api/products
+#cp /root/api.ok /etc/nginx/sites-available/api; cp /home/ubuntu/ch17/web.conf /etc/nginx/sites-available/web

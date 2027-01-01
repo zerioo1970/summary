@@ -1,0 +1,5 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/swap.conf
+curl -s http://localhost:8080/docs/api/products
+curl -s http://localhost:8080/docs/guide.html
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/swap.conf -s stop

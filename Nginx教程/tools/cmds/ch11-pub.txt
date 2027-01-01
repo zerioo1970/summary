@@ -1,0 +1,4 @@
+#export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
+cd /root/PriceApi && dotnet publish -c Release -o /root/publish 2>&1 | tail -3
+ls /root/publish
+du -sh /root/publish

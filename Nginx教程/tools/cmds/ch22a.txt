@@ -1,0 +1,6 @@
+tree -L 2 /home/ubuntu
+apt update 2>&1 | tail -1
+apt install -y nginx aspnetcore-runtime-10.0 > /tmp/i.log 2>&1; echo rc=$?
+nginx -v
+dotnet --list-runtimes
+sudo -n true && echo "sudo ok"

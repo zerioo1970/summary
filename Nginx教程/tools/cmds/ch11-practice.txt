@@ -1,0 +1,10 @@
+#ip link set lo up; cp /opt/priceapi/appsettings.json /root/as.bak
+#python3 -c "import json;p='/opt/priceapi/appsettings.json';d=json.load(open(p));d['Urls']='http://127.0.0.1:5090';json.dump(d,open(p,'w'),indent=2)"
+cd /opt/priceapi && runuser -u www-data -- dotnet PriceApi.dll > /tmp/p.log 2>&1 &
+#sleep 3
+head -2 /tmp/p.log
+curl -s http://127.0.0.1:5090/api/products/1
+#pkill -x dotnet; sleep 2; cp /root/as.bak /opt/priceapi/appsettings.json
+cd /opt/priceapi && ASPNETCORE_URLS=http://127.0.0.1:5080 runuser -u www-data -- dotnet PriceApi.dll > /tmp/p2.log 2>&1 &
+#sleep 3
+curl -s http://127.0.0.1:5080/api/whoami

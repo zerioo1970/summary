@@ -1,0 +1,8 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -rf /var/www/price; cp -r /home/ubuntu/ch07/price /var/www/price; rm -f /etc/nginx/sites-enabled/*; cp /home/ubuntu/ch08/price-version.conf /etc/nginx/sites-available/price; ln -s /etc/nginx/sites-available/price /etc/nginx/sites-enabled/; nginx
+#printf 'x\n' > /var/www/price/files/.env
+curl -sI http://192.168.1.50/files/.env | head -1
+curl http://192.168.1.50/version
+curl -sI http://192.168.1.50/version2 | head -1
+curl -sI http://192.168.1.50/version/ | head -1
+curl http://192.168.1.50/health
+#rm /var/www/price/files/.env; nginx -s stop

@@ -1,0 +1,19 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; ip addr add 10.0.0.5/24 dev lo; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+cp /home/ubuntu/ch19/web-office-bypass.conf /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1; touch /var/www/errors/maintenance.on
+W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+W --interface 10.0.0.5 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+#rm /var/www/errors/maintenance.on
+W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+W --interface 10.0.0.5 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+cp /home/ubuntu/ch19/bypass-bug.conf /etc/nginx/sites-available/web
+#nginx -s reload; sleep 1
+W --interface 192.168.1.20 -o /dev/null -w '%{http_code}\n' https://www.price.test/
+cp /home/ubuntu/ch19/debugmap.conf /etc/nginx/sites-available/web
+#nginx -s reload; sleep 1
+W -D - -o /dev/null "https://www.price.test/about?debug=1" | grep -iE '^HTTP|x-debug'
+W -D - -o /dev/null "https://www.price.test/about" | grep -iE '^HTTP|x-debug'
+W -s -D - -o /dev/null "https://www.price.test/about?debug=1"
+#cp /home/ubuntu/ch19/web.conf /etc/nginx/sites-available/web

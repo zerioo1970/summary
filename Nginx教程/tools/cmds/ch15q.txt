@@ -1,0 +1,6 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch15/web-request-id.conf /etc/nginx/sites-available/web; nginx
+curl -sI --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/products | head -1
+curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/products | grep -iE 'HTTP|x-request-id'
+curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/products | grep -i x-request-id
+curl -s -D - -o /dev/null --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 https://www.price.test/api/products/9 | grep -iE 'HTTP|x-request-id'
+#cp /home/ubuntu/ch14/web.conf /etc/nginx/sites-available/web

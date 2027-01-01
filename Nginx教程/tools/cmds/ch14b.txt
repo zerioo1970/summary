@@ -1,0 +1,13 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /etc/nginx/sites-available/web /root/web.ok; nginx
+openssl req -x509 -newkey rsa:2048 -nodes -days 1 -keyout /root/other.key -out /root/other.crt -subj "/CN=x" 2>/dev/null
+sed 's|ssl_certificate_key /etc/ssl/private/price.test.key;|ssl_certificate_key /root/other.key;|' /root/web.ok > /etc/nginx/sites-available/web
+nginx -t
+sed 's|    listen 443 ssl; |    listen 443;     |; s|    listen \[::\]:443 ssl;|    listen [::]:443;|' /root/web.ok > /etc/nginx/sites-available/web
+grep -n 'listen' /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -2
+#cp /home/ubuntu/ch10/00-default.conf /etc/nginx/sites-available/00-default; nginx -s reload; sleep 1
+curl -sS -k --resolve www.price.test:443:192.168.1.50 https://www.price.test/ 2>&1 | head -2
+curl -s --resolve www.price.test:443:192.168.1.50 http://www.price.test:443/ | grep title
+sed 's|ssl_certificate     /etc/ssl/certs/price.test.crt;|ssl_certificate     /etc/ssl/certs/price-test.crt;|' /root/web.ok > /etc/nginx/sites-available/web
+nginx -t
+#cp /root/web.ok /etc/nginx/sites-available/web; cp /home/ubuntu/ch14/00-default.conf /etc/nginx/sites-available/00-default; nginx -s reload; sleep 1

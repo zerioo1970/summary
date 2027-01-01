@@ -1,0 +1,16 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; cp /home/ubuntu/ch10/price.conf /etc/nginx/sites-available/price; nginx
+#C(){ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 --resolve price.test:80:192.168.1.50 "$@"; }
+curl -s -L -o /dev/null -w '%{http_code} %{url_effective} 跳了%{num_redirects}次\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve price.test:80:192.168.1.50 "http://price.test/about-us.aspx?from=old"
+#sed -i 's|    # ④ 活动页|    location = /Download.aspx {\n        return 301 http://docs.price.test/files/$arg_file;\n    }\n\n    # ④ 活动页|' /etc/nginx/sites-available/web
+#sed -i 's|    root /var/www/price;|    root /var/www/price;\n    rewrite ^/notice$ /files/notice.txt;|' /etc/nginx/sites-available/price
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+C "https://www.price.test/Download.aspx?file=price-2026.csv"
+curl -s -H "Host: docs.price.test" http://192.168.1.50/notice
+curl -s -o /dev/null -w '%{http_code}\n' -H "Host: docs.price.test" http://192.168.1.50/notice
+printf '/old-a.aspx /about;\n/old-b.aspx /;\n' > /etc/nginx/snippets/old-urls.map
+#sed -i 's|    /contact.aspx       /about;|    /contact.aspx       /about;\n    include /etc/nginx/snippets/old-urls.map;|' /etc/nginx/sites-available/web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+C https://www.price.test/old-a.aspx
+#cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; cp /home/ubuntu/ch10/price.conf /etc/nginx/sites-available/price; rm /etc/nginx/snippets/old-urls.map

@@ -1,0 +1,9 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -rf /var/www/price; cp -r /home/ubuntu/ch07/price /var/www/price; cp /home/ubuntu/ch07/price.conf /etc/nginx/sites-available/price; rm -f /etc/nginx/sites-enabled/*; ln -s /etc/nginx/sites-available/price /etc/nginx/sites-enabled/; nginx
+sed -i 's|    index index.html; |    index default.htm;|' /etc/nginx/sites-available/price
+grep -n index /etc/nginx/sites-available/price
+nginx -t
+nginx -s reload
+#sleep 1
+curl -sI http://192.168.1.50/ | head -1
+tail -1 /var/log/nginx/error.log
+#cp /home/ubuntu/ch07/price.conf /etc/nginx/sites-available/price; nginx -s stop

@@ -1,0 +1,16 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -rf /var/www/price; cp -r /home/ubuntu/ch07/price /var/www/price; cp /home/ubuntu/ch07/price.conf /etc/nginx/sites-available/price; rm -f /etc/nginx/sites-enabled/*; ln -s /etc/nginx/sites-available/price /etc/nginx/sites-enabled/; nginx
+printf 'DB_PASSWORD=Abc12345\n' | tee /var/www/price/.env
+curl -s http://192.168.1.50/.env
+curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.50/about
+curl -s -o /dev/null -w '%{http_code}\n' http://192.168.1.50/health
+cp /home/ubuntu/ch08/price.conf /etc/nginx/sites-available/price
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://192.168.1.50/health
+curl -s http://192.168.1.50/about | grep '<h1>'
+curl -s http://192.168.1.50/files/
+curl -sI http://192.168.1.50/.env | head -1
+curl -sI http://192.168.1.50/nothing | head -1
+tail -1 /var/log/nginx/error.log
+#rm /var/www/price/.env

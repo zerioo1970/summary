@@ -1,0 +1,6 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; head -c 40000000 /dev/zero > /tmp/40mb.bin
+#start_api
+curl -s -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin http://127.0.0.1:5080/api/upload
+grep -iE 'too large|fail' /tmp/api.log | head -3
+#stop_api; export Kestrel__Limits__MaxRequestBodySize=104857600; start_api
+curl -s -w ' %{http_code}\n' --data-binary @/tmp/40mb.bin http://127.0.0.1:5080/api/upload

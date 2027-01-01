@@ -1,0 +1,14 @@
+#ip link set lo up; source /opt/lib.sh; start_api; P1=$API_PID; URLS=http://127.0.0.1:5081 Instance=2 start_api; P2=$API_PID; cp /etc/nginx/sites-available/price-web /root/pw.ok; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:127.0.0.1 "$@"; }
+curl -s http://127.0.0.1:5081/api/whoami; echo
+cp /home/ubuntu/appb/upstream.conf /etc/nginx/conf.d/
+sed -i 's|proxy_pass http://127.0.0.1:5080;    |proxy_pass http://priceapi;          |' /etc/nginx/sites-available/price-web
+grep -n 'proxy_pass' /etc/nginx/sites-available/price-web
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+for i in 1 2 3 4 5 6; do W https://www.price.test/api/whoami | grep -o '"instance":"[0-9]"'; done
+#kill $P2; wait $P2 2>/dev/null
+for i in 1 2 3 4 5 6; do W -o /dev/null -w '%{http_code} ' https://www.price.test/api/whoami; done; echo
+grep -c 'connect() failed' /var/log/nginx/error.log
+grep 'connect() failed' /var/log/nginx/error.log | tail -1
+grep -o 'ust=[^ ]*' /var/log/nginx/www.access.log | tail -6

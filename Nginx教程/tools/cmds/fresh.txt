@@ -1,0 +1,3 @@
+apt-get update -qq 2>&1 | tail -1
+DEBIAN_FRONTEND=noninteractive apt-get install -y -qq curl ca-certificates iproute2 sudo nano tree openssl > /tmp/a.log 2>&1; echo rc=$?
+useradd -m -s /bin/bash -G sudo,adm ubuntu; echo "ubuntu:Abc12345" | chpasswd; echo web01 > /etc/hostname; id ubuntu

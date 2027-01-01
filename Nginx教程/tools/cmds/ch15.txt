@@ -1,0 +1,7 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/vars.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/vars.conf
+curl -s --interface 192.168.1.20 "http://192.168.1.50:8080/products/list.html?id=7&sort=price" -H "Host: lab.price.test" -H "Referer: http://www.price.test/" -A "Mozilla/5.0 (Windows NT 10.0)"
+curl -s "http://localhost:8080/docs/%E4%BB%B7%E6%A0%BC.html?x=1" | head -3
+curl -s "http://localhost:8080/a/../b//c.html" | head -3
+curl -s -H "Host: LAB.Price.Test:8080" http://localhost:8080/ | head -1

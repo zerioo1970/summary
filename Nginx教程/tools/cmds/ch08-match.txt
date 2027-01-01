@@ -1,0 +1,18 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/match.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/match.conf
+curl -s http://localhost:8080/
+curl -s http://localhost:8080/index.html
+curl -s http://localhost:8080/about
+curl -s http://localhost:8080/docs/
+curl -s http://localhost:8080/docs/guide.html
+curl -s http://localhost:8080/docs/api/products
+curl -s http://localhost:8080/docs/price.csv
+curl -s http://localhost:8080/files/price.csv
+curl -s http://localhost:8080/files/logo.png
+curl -s http://localhost:8080/img/logo.png
+curl -s http://localhost:8080/img/LOGO.PNG
+curl -s http://localhost:8080/report/a.CSV
+curl -s http://localhost:8080/DOCS/
+curl -s http://localhost:8080/docs
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/match.conf -s stop

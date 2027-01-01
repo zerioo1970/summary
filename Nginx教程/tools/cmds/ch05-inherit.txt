@@ -1,0 +1,13 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/site.conf
+curl -s http://localhost:8080/
+curl -s http://localhost:8081/
+curl -s http://localhost:8081/index.html
+curl -sI http://localhost:8080/style.css
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/site.conf -s stop
+#sed -i 's|    access_log /home/ubuntu/lab/access.log;|    include /etc/nginx/mime.types;\n    access_log /home/ubuntu/lab/access.log;|' /home/ubuntu/lab/site.conf
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/site.conf
+curl -sI http://localhost:8080/style.css
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/site.conf -s stop
+cat /home/ubuntu/lab/error.log
+tail -3 /home/ubuntu/lab/access.log

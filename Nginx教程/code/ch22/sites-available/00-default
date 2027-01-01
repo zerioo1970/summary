@@ -1,0 +1,14 @@
+# /etc/nginx/sites-available/00-default：兜底站点，80 和 443 都管（第 14 章）
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    return 444;
+}
+
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    server_name _;
+    ssl_reject_handshake on;                    # 不认识的域名，在加密握手阶段就拒绝，不需要证书
+}

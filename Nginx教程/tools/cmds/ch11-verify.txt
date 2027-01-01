@@ -1,0 +1,5 @@
+#DEBIAN_FRONTEND=noninteractive apt-get install -y -qq systemd > /tmp/s.log 2>&1
+systemd-analyze --version | head -1
+systemd-analyze verify /etc/systemd/system/priceapi.service; echo "exit=$?"
+sed 's|ExecStart=/usr/bin/dotnet|ExecStart=dotnet|' /etc/systemd/system/priceapi.service > /tmp/bad.service; systemd-analyze verify /tmp/bad.service; echo "exit=$?"
+sed 's|^User=www-data|User=priceuser|' /etc/systemd/system/priceapi.service > /tmp/bad2.service; systemd-analyze verify /tmp/bad2.service; echo "exit=$?"

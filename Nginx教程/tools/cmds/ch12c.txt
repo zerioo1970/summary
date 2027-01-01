@@ -1,0 +1,8 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; cp /etc/nginx/sites-available/api /root/api.bak
+sed 's|proxy_pass http://127.0.0.1:5080;|proxy_pass 127.0.0.1:5080;|' /root/api.bak > /etc/nginx/sites-available/api
+nginx -t
+cp /home/ubuntu/ch12/api-health.conf /etc/nginx/sites-available/api
+#nginx
+curl -s -H "Host: api.price.test" http://192.168.1.50/health
+curl -s -o /dev/null -w '%{http_code}\n' -H "Host: api.price.test" http://192.168.1.50/api/products
+#cp /root/api.bak /etc/nginx/sites-available/api

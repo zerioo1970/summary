@@ -1,0 +1,9 @@
+#ip link set lo up; nginx; python3 -m http.server 8000 >/dev/null 2>&1 & sleep 1; cp /etc/nginx/sites-available/default /root/default.bak
+ss -tlnp | grep 8000
+sed -i 's|^\tlisten 80 default_server;|\tlisten 80 default_server;\n\tlisten 8000;|' /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+#sleep 1
+tail -2 /var/log/nginx/error.log
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost/
+#cp /root/default.bak /etc/nginx/sites-available/default; nginx -s stop

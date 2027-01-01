@@ -1,0 +1,4 @@
+#cp /etc/nginx/sites-available/web /root/w.ok
+sed -i 's|    listen 443 ssl; |    listen 443 ssl http2;|' /etc/nginx/sites-available/web
+nginx -t
+#cp /root/w.ok /etc/nginx/sites-available/web

@@ -1,0 +1,2 @@
+{"setup": "cd /home/ubuntu", "cmd": "runuser -u ubuntu -- env HOME=/home/ubuntu nano -l /etc/nginx/sites-available/default",
+ "steps": [[1.5, "", 1], [0.3, "{C-_}41{ENTER}{END}{BS}{BS}{BS}{BS}{BS}ch06;{C-o}", 0], [0.3, "{ENTER}", 1], [0.3, "{C-x}", 0], [0.3, "n", 0], [0.5, "", 0]]}

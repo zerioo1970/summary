@@ -1,0 +1,26 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; ip addr add 192.168.1.20/24 dev lo; rm -f /etc/nginx/sites-*/api; nginx
+#source /opt/lib.sh
+#start_api
+sed '/include proxy_params;/d' /home/ubuntu/ch12/api.conf > /etc/nginx/sites-available/api
+cat /etc/nginx/sites-available/api
+ln -s /etc/nginx/sites-available/api /etc/nginx/sites-enabled/
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products/1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+cat /etc/nginx/proxy_params
+cp /home/ubuntu/ch12/api.conf /etc/nginx/sites-available/api
+#nginx -s reload; sleep 1
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+#stop_api; rm -rf /opt/priceapi/*; cp -r /home/ubuntu/ch12/publish/. /opt/priceapi/; start_api
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
+curl -s --interface 192.168.1.20 -H "Host: api.price.test" -H "X-Forwarded-For: 1.2.3.4" http://192.168.1.50/api/whoami
+curl -s http://127.0.0.1:5080/api/whoami
+curl -s -H "X-Forwarded-For: 1.2.3.4" http://127.0.0.1:5080/api/whoami
+tail -1 /var/log/nginx/access.log
+#stop_api
+curl -s -i --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/products | head -8
+tail -1 /var/log/nginx/error.log
+#start_api
+curl -s -x http://192.168.1.50:80 http://api.price.test/api/products/3
+curl -sS -x http://192.168.1.50:80 https://nginx.org 2>&1 | head -2

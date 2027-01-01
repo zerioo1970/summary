@@ -1,0 +1,16 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch16/web.conf /etc/nginx/sites-available/web; nginx
+#C(){ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 --resolve price.test:80:192.168.1.50 "$@"; }
+nginx -t 2>&1 | tail -1
+C https://www.price.test/about-us.aspx
+C https://www.price.test/price-list.aspx
+C "https://www.price.test/price.aspx?id=2"
+C https://www.price.test/product/3
+C https://www.price.test/product/abc
+C https://www.price.test/promo
+C https://www.price.test/about
+cp /home/ubuntu/ch16/price-root.conf /etc/nginx/sites-available/price-root
+ln -s /etc/nginx/sites-available/price-root /etc/nginx/sites-enabled/
+#nginx -s reload; sleep 1
+C "http://price.test/about-us.aspx?from=old"
+curl -s -L -o /dev/null -w '%{http_code} %{url_effective} 跳了%{num_redirects}次\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 --resolve price.test:80:192.168.1.50 "http://price.test/about-us.aspx?from=old"
+curl -s -X POST -L -o /dev/null -w '%{http_code} %{url_effective}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 -d 'a=1' http://www.price.test/api/upload

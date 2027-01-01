@@ -1,0 +1,8 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; source /opt/lib.sh; start_api; cp /home/ubuntu/ch20/log-format.conf /etc/nginx/conf.d/; cp /home/ubuntu/ch20/web.conf /etc/nginx/sites-available/web; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 "$@"; }
+for s in 1 2; do W -o /dev/null "https://www.price.test/api/slow?seconds=$s"; done; W -o /dev/null https://www.price.test/api/products
+awk '{for(i=1;i<=NF;i++) if($i ~ /^rt=/) {sub("rt=","",$i); print $i, $6, $7, $8}}' /var/log/nginx/www.access.log | sort -rn | head -1
+grep -c /api/health /var/log/nginx/www.access.log
+for i in $(seq 10); do W -o /dev/null https://www.price.test/api/health; done
+grep -c /api/health /var/log/nginx/www.access.log
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/api/health

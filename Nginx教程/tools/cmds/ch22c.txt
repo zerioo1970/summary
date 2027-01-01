@@ -1,0 +1,12 @@
+#ip link set lo up; source /opt/lib.sh; nginx
+#W(){ curl -s --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:127.0.0.1 "$@"; }
+W https://www.price.test/ | grep -o 'index-[^"]*\.js'
+mkdir -p /var/www/web-releases/20261211-2
+cp -r /home/ubuntu/dist2/. /var/www/web-releases/20261211-2/
+ln -sfn /var/www/web-releases/20261211-2 /var/www/web
+W https://www.price.test/ | grep -o 'index-[^"]*\.js'
+W -o /dev/null -w '%{http_code}\n' https://www.price.test/assets/index-CPfE80ey.js
+ln -sfn /var/www/web-releases/20261211-1 /var/www/web
+W https://www.price.test/ | grep -o 'index-[^"]*\.js'
+ls /var/www/web-releases
+bash /home/ubuntu/check.sh | grep -E '失败|共'

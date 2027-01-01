@@ -1,0 +1,11 @@
+#ip link set lo up
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/match.conf
+curl -s "http://localhost:8080/docs/price.csv?v=2"
+curl -s "http://localhost:8080/files/../docs/price.csv"
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/match.conf -s stop; sleep 0.5
+runuser -u ubuntu -- nginx -c /home/ubuntu/lab/order.conf
+curl -s http://localhost:8080/docs/price.csv
+curl -s http://localhost:8080/docs/readme.txt
+#runuser -u ubuntu -- nginx -c /home/ubuntu/lab/order.conf -s stop
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/dup.conf
+runuser -u ubuntu -- nginx -t -c /home/ubuntu/lab/out.conf

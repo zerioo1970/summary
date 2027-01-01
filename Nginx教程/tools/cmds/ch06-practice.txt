@@ -1,0 +1,13 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -f /etc/nginx/sites-enabled/*; ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default; cp /etc/nginx/sites-available/default /root/d.bak; nginx
+nginx -T 2>/dev/null | wc -l
+nginx -T 2>/dev/null | grep -nE '^\s*gzip '
+nginx -T 2>/dev/null | grep -nE '# configuration file|^\s*access_log'
+grep -n access_log /etc/nginx/nginx.conf
+echo '<h1>home.html 优先</h1>' | tee /var/www/html/home.html
+sed -i '44s|index index.html|index home.html index.html|' /etc/nginx/sites-available/default
+diff /root/d.bak /etc/nginx/sites-available/default
+nginx -t
+nginx -s reload
+#sleep 1
+curl http://192.168.1.50/
+#cp /root/d.bak /etc/nginx/sites-available/default; rm /var/www/html/home.html; nginx -s stop

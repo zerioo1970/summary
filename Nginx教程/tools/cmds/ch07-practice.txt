@@ -1,0 +1,24 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -rf /var/www/test8088 /etc/nginx/sites-*/test8088; cp /home/ubuntu/ch07/price.conf /etc/nginx/sites-available/price; nginx
+mkdir -p /var/www/test8088
+echo '<h1>8088 测试站点</h1>' | tee /var/www/test8088/index.html
+cp /home/ubuntu/ch07/test8088.conf /etc/nginx/sites-available/test8088
+ln -s /etc/nginx/sites-available/test8088 /etc/nginx/sites-enabled/
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://localhost:8088/
+curl -s http://localhost/ | grep '<h1>'
+rm /etc/nginx/sites-enabled/test8088
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://localhost:8088/
+ls /etc/nginx/sites-available
+sed -i 's|    index index.html;|    index index.html notice.txt;|' /etc/nginx/sites-available/price
+grep -n 'index ' /etc/nginx/sites-available/price
+nginx -t
+nginx -s reload
+#sleep 1
+curl -s http://localhost/files/
+curl -s http://localhost/ | grep '<h1>'
+#cp /home/ubuntu/ch07/price.conf /etc/nginx/sites-available/price; rm -rf /var/www/test8088 /etc/nginx/sites-available/test8088; nginx -s stop

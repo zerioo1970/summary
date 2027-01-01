@@ -1,0 +1,18 @@
+#ip link set lo up; ip addr add 192.168.1.50/24 dev lo; rm -f /etc/nginx/sites-enabled/*; ln -s /etc/nginx/sites-available/web /etc/nginx/sites-enabled/; ln -s /etc/nginx/sites-available/price /etc/nginx/sites-enabled/; nginx
+curl -s -H "Host: www.price.test" http://192.168.1.50/ | grep -E 'id="root"|<h1>'
+curl -s -H "Host: docs.price.test" http://192.168.1.50/ | grep -E 'id="root"|<h1>'
+curl -s http://192.168.1.50/ | grep -E 'id="root"|<h1>'
+curl -s -H "Host: shop.price.test" http://192.168.1.50/ | grep -E 'id="root"|<h1>'
+#ln -s /etc/nginx/sites-available/00-default /etc/nginx/sites-enabled/; nginx -s reload; sleep 1
+curl -sS -H "Host: shop.price.test" http://192.168.1.50/
+sed 's/server_name docs.price.test;/server_name www.price.test;/' /etc/nginx/sites-available/price > /etc/nginx/sites-enabled/zz-dup
+nginx -t
+rm /etc/nginx/sites-enabled/zz-dup
+sed 's/server_name docs.price.test;/server_name docs-and-manuals-for-the-ultrasound-product-price-system.example-company.test;/' /etc/nginx/sites-available/price > /etc/nginx/sites-enabled/zz-long
+nginx -t
+rm /etc/nginx/sites-enabled/zz-long
+sed -i 's/server_name docs.price.test;/server_name docs.price.test manual.price.test;/' /etc/nginx/sites-available/price
+nginx -t 2>&1 | tail -1
+#nginx -s reload; sleep 1
+curl -s -H "Host: manual.price.test" http://192.168.1.50/health
+#cp /home/ubuntu/ch10/price.conf /etc/nginx/sites-available/price
