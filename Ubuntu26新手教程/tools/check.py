@@ -19,6 +19,7 @@ for blk in re.split(r'\n### ', t.split('## ⚠ 常见问题')[1].split('## 🎯'
 # 参考答案前至少 30 个空行
 m = re.search(r'\n((?:\n){30,})## 参考答案', t)
 if not m: errs.append('参考答案前空行不足 30 行')
+if '```mermaid' in t: errs.append('正文里不能直接写 Mermaid（GitHub 在国内常显示 Unable to render rich display），源文件放 tools/fig/mmd/，用 mmshot.mjs 生成 PNG')
 if t.count('```') % 2: errs.append('代码块 ``` 不成对')
 print(f.name, len(t.splitlines()), '行')
 print('\n'.join(errs) if errs else '检查通过')

@@ -12,7 +12,9 @@
 | 脚本 | 作用 |
 |---|---|
 | `python3 tools/check.py 01` | 检查第 1 章骨架顺序、图片是否存在、常见问题五要素、参考答案前空行 |
-| `node tools/mmcheck.mjs docs/第01章-*.md` | 渲染每个 Mermaid 图，报语法错误，宽度超过 700 像素报警 |
+| `cd tools/fig && node mmshot.mjs ch01` | 把 `fig/mmd/ch01-*.mmd`（Mermaid 流程图源文件）渲染成 `docs/images/` 下的 PNG，报语法错误，宽度超过 700 像素报警 |
 | `cd tools/fig && node shot.mjs ch01` | 把 `fig/src/ch01-*.html` 截图到 `docs/images/` |
 
 实测的限制：根文件系统里没有 systemd、没有真实的 sudo 权限，内核是宿主机的；WSL 自身（`wsl.exe`、Windows 端操作）无法实测，正文标「⚠ 未实机验证」。
+
+流程图不直接写在 MD 里：GitHub 显示 Mermaid 要从 `viewscreen.githubusercontent.com` 加载渲染器，国内网络经常加载失败，只显示 “Unable to render rich display”。所以流程图和示意图一样，都生成 PNG 放进 `docs/images/`，文件名序号和正文图号一致。
