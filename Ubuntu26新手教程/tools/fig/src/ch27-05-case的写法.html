@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">case：拿一个值，依次和几种样子比较，匹配到哪个就执行哪段</div>
+<div class="grid g2">
+<div class="card c-ubu"><p class="mono" style="font-size:13.5px;line-height:1.7">case "$1" in<br>&nbsp;&nbsp;&nbsp;&nbsp;start)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo "启动中……"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;;<br>&nbsp;&nbsp;&nbsp;&nbsp;status|st)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo "运行状态：正常"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;;<br>&nbsp;&nbsp;&nbsp;&nbsp;*)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo "用法：…"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit 1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;;;<br>esac</p></div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:36%">部分</th><th>作用</th></tr>
+ <tr><td class="mono">case "$1" in</td><td>拿 $1 来比较</td></tr>
+ <tr><td class="mono">start)</td><td>一种样子，右括号结尾</td></tr>
+ <tr><td class="mono">status|st)</td><td>| 表示「或者」，两种写法都算</td></tr>
+ <tr><td class="mono">*.log)　[1-5])</td><td>可以用通配符</td></tr>
+ <tr><td class="mono">*)</td><td>什么都能匹配，放在最后当「以上都不是」</td></tr>
+ <tr><td class="mono">;;</td><td>这一段结束，跳到 esac</td></tr>
+ <tr><td class="mono">esac</td><td>case 倒过来写，表示结束</td></tr>
+</table>
+</div>
+<div class="note">从上往下比，匹配到第一个就执行，后面的不再比较。实测 ./ctl.sh st 输出「运行状态：正常」，./ctl.sh 不给参数输出用法、退出码 1。</div>
+</div></body></html>

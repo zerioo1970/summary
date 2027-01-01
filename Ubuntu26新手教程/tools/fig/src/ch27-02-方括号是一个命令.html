@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">[ 是一个命令：每个部分之间都要有空格</div>
+<div style="display:flex;gap:10px;justify-content:center;font-size:22px;margin:10px 0 2px" class="mono">
+ <span style="background:#e3f2fd;padding:6px 12px">[</span><span style="background:#e8f5e9;padding:6px 12px">"$a"</span><span style="background:#fff3e0;padding:6px 12px">=</span><span style="background:#e8f5e9;padding:6px 12px">yes</span><span style="background:#e3f2fd;padding:6px 12px">]</span>
+</div>
+<div style="display:flex;gap:10px;justify-content:center;font-size:13px;color:#555;margin-bottom:12px">
+ <span style="width:50px;text-align:center">命令名</span><span style="width:70px;text-align:center">参数 1</span><span style="width:50px;text-align:center">参数 2</span><span style="width:60px;text-align:center">参数 3</span><span style="width:60px;text-align:center;white-space:nowrap">必须是 ]</span>
+</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:32%">写错的样子</th><th>实测结果</th><th style="width:26%">原因</th></tr>
+ <tr><td class="mono">[$a = yes]</td><td class="mono" style="font-size:12.5px">Command '[yes' not found</td><td>[ 和 $a 连在一起成了一个词</td></tr>
+ <tr><td class="mono">[ "$a"=no ]</td><td>退出码 0（判断永远成立）</td><td>= 两边没空格，成了一个词，只判断「非空」</td></tr>
+ <tr><td class="mono">[ $b = yes ]（b 为空）</td><td class="mono" style="font-size:12.5px">[: =: unary operator expected</td><td>$b 没加引号，空值消失了</td></tr>
+ <tr><td class="mono">[ -f app.conf</td><td class="mono" style="font-size:12.5px">[: missing `]'</td><td>少了最后的 ]</td></tr>
+ <tr><td class="mono">[ 10 &gt; 9 ]</td><td>退出码 0，但目录里多了一个叫 9 的文件</td><td>&gt; 被当成了重定向（第 16 章）</td></tr>
+</table>
+<div class="note">[ 和 test 是同一个命令：test -f app.conf 等于 [ -f app.conf ]。它在 bash 里是内置命令（type [ 显示 shell builtin），/usr/bin/[ 也有一个同名程序。</div>
+</div></body></html>
