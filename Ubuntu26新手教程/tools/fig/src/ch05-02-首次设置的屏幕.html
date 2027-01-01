@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">首次设置时屏幕上的内容，每一行是什么意思</div>
+<div class="term" style="border-radius:8px">Provisioning the new WSL instance Ubuntu-26.04
+This might take a while...
+<span class="n">1</span><span class="g">Create a default Unix user account: </span>zhang
+<span class="n">2</span><span class="g">New password: </span>
+<span class="n">3</span><span class="g">Retype new password: </span>
+<span class="n">4</span>passwd: password updated successfully
+<span class="n">5</span><span class="c">usermod: no changes</span>
+<span class="n">6</span><span class="y">Would you like to opt-in to platform metrics collection (Y/n)? To see an example of the
+data collected, enter 'e'.</span>
+<span class="y">[Y/n/e]: </span>n</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><td style="width:36px">①</td><td>输入 Ubuntu 的用户名，按回车。已经预先填了你的 Windows 用户名（小写），可以直接回车，也可以先删掉再改</td></tr>
+ <tr><td>②③</td><td>输入密码、再输入一遍。<b>输入时屏幕上什么都不显示</b>，这是正常的，输完按回车</td></tr>
+ <tr><td>④</td><td>密码设置成功</td></tr>
+ <tr><td>⑤</td><td>把你加入 sudo 等组时的提示，说明已经加好了，不用管</td></tr>
+ <tr><td>⑥</td><td>问你是否愿意向 Ubuntu 发送匿名的系统统计数据。Y 同意，n 不同意，e 先看看会发送什么。选哪个都不影响使用</td></tr>
+</table>
+<div class="caption">①—⑤ 是在 Ubuntu 26.04.1 官方 WSL 安装包里运行首次设置脚本的实测输出；⑥ 取自脚本原文（写作环境无法显示这一步）。</div>
+</div></body></html>

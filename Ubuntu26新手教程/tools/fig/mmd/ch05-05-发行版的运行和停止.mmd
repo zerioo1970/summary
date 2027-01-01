@@ -1,0 +1,6 @@
+graph TB
+    A["Stopped 已停止"] --> B["打开 Ubuntu 窗口<br/>或运行 wsl -d Ubuntu-26.04"]
+    B --> C["Running 正在运行"]
+    C --> D{"怎样停下来？"}
+    D -- "关掉所有 Ubuntu 窗口" --> E["空闲约 15 秒后<br/>自动变回 Stopped"]
+    D -- "马上停" --> F["wsl -t Ubuntu-26.04 停一个<br/>wsl --shutdown 全部停<br/>并关闭虚拟机"]
