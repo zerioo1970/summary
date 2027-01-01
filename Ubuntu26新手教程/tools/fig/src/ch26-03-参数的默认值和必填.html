@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">参数没给怎么办：默认值、必填、逐个取出</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:30%">写法</th><th style="width:30%">作用</th><th>运行结果（实测）</th></tr>
+ <tr><td class="mono">name=${1:-朋友}</td><td>$1 为空时用「朋友」</td><td class="mono">./greet.sh → 你好，朋友<br>./greet.sh 张三 → 你好，张三</td></tr>
+ <tr><td class="mono">dir=${1:?用法：…}</td><td>$1 为空时显示提示并结束脚本，退出码 1</td><td class="mono" style="font-size:12.5px">./need.sh: line 3: 1: 用法：./need.sh 目录</td></tr>
+ <tr><td class="mono">shift</td><td>扔掉 $1，后面的依次往前挪一位，$# 减 1</td><td class="mono">3 个，第 1 个是 a<br>→ 2 个，第 1 个是 b</td></tr>
+</table>
+<div class="note">:- 和 :? 的写法同样可以用在普通变量上，例如 ${EDITOR:-nano}（第 20 章）。</div>
+</div></body></html>

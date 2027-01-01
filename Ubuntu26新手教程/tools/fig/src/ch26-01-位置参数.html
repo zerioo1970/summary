@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">命令行上的每个词，在脚本里都有一个编号</div>
+<div style="display:flex;gap:6px;justify-content:center;font-size:20px;margin:10px 0 2px" class="mono">
+ <span style="background:#e3f2fd;padding:6px 12px">./args.sh</span><span style="background:#e8f5e9;padding:6px 12px">北京</span><span style="background:#fff3e0;padding:6px 12px">上海</span><span style="background:#fce4ec;padding:6px 12px">广州</span>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;font-size:16px;margin-bottom:12px" class="mono">
+ <span style="width:118px;text-align:center">$0</span><span style="width:70px;text-align:center">$1</span><span style="width:70px;text-align:center">$2</span><span style="width:70px;text-align:center">$3</span>
+</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:18%">写法</th><th style="width:40%">含义</th><th>这个例子里的值（实测）</th></tr>
+ <tr><td class="mono">$0</td><td>脚本自己的名字（按你输入的样子）</td><td class="mono">./args.sh</td></tr>
+ <tr><td class="mono">$1 $2 …</td><td>第 1、2 … 个参数；没给就是空的</td><td class="mono">北京　上海</td></tr>
+ <tr><td class="mono">${10}</td><td>第 10 个以后要加大括号，$10 是 $1 后面跟一个 0</td><td>给 a 到 j 时：${10} 是 j，$10 是 a0</td></tr>
+ <tr><td class="mono">$#</td><td>一共几个参数（不算 $0）</td><td class="mono">3</td></tr>
+ <tr><td class="mono">"$@"</td><td>全部参数，每个保持独立</td><td class="mono">北京 上海 广州</td></tr>
+</table>
+<div class="note">参数之间用空格分开。一个参数里本身有空格，运行时要加引号：./args.sh "New York" Tokyo，$1 就是 New York。</div>
+</div></body></html>
