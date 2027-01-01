@@ -187,7 +187,7 @@ Access to fetch at 'http://api.price.test/api/products' from origin 'http://www.
 
 | 情况 | 原因 |
 |---|---|
-| 接口要给好几个不同域名的网站、手机 App、合作方用 | 接口独立一个域名更合理，在 .NET 里配置 CORS（`builder.Services.AddCors`），明确列出允许的源 |
+| 接口要给好几个不同域名的网站、手机 App、合作方用 | 接口独立一个域名更合理，在 .NET 里配置 CORS（`builder.Services.AddCors`），明确列出允许的源。注意：页面发 `POST` 提交 JSON、或者带了自定义请求头时，浏览器会先发一个 `OPTIONS` 请求问对方"允许吗"（叫预检，preflight），对方答应了才发真正的请求。CORS 要在 .NET 里配，由程序回答这个 `OPTIONS`，不要在 nginx 里手写一堆 `add_header Access-Control-...` |
 | 开发时页面在 `localhost:5173`，接口在别处 | 开发阶段用 Vite 的开发代理解决，和部署无关 |
 
 ---
@@ -250,7 +250,15 @@ server {
 }
 ```
 
-**步骤 3**：备份、覆盖、检查、reload（第 6 章流程）：
+**步骤 3**：上传到服务器家目录：
+
+```powershell
+PS D:\nginx-study> scp ch13\web.conf ubuntu@192.168.1.50:~/
+```
+
+这里假设你把仓库的 `code/ch13/web.conf` 放在了 `D:\nginx-study\ch13\` 里；你自己新建的文件放在别处，就换成你的路径。
+
+**步骤 4**：备份、覆盖、检查、reload（第 6 章流程）：
 
 ```bash
 ubuntu@web01:~$ cp /etc/nginx/sites-available/web ~/nginx-backup/web.$(date +%Y%m%d-%H%M)
@@ -265,7 +273,9 @@ Content-Type: application/json; charset=utf-8
 
 实测输出，`Content-Type` 是 JSON 了。
 
-**步骤 4**：浏览器刷新 `http://www.price.test`：
+第一行的 `$(date +%Y%m%d-%H%M)` 会先被替换成当前的日期时间（比如 `20261211-0715`），所以备份文件名是 `web.20261211-0715`，每次备份都不会重名。`$( )` 的意思是"先执行括号里的命令，把它的输出放在这里"。最后一行的 `curl -i` 把响应头和内容一起显示，`grep -E 'A|B|C'` 只留下包含 A、B 或 C 的行。
+
+**步骤 5**：浏览器刷新 `http://www.price.test`：
 
 ![同域名下读取成功](images/ch13-同域成功.png)
 
@@ -303,7 +313,14 @@ Content-Type: application/json; charset=utf-8
 
 ### 改坏一处试试：location 写成 /api（不带斜杠）
 
-写成 `location /api {`，`/apifoo` 这种网址也会被转给后端（第 8 章 8.1 节：前缀不带斜杠会匹配更多）。实测 `curl -s -o /dev/null -w '%{http_code}\n' http://www.price.test/apifoo` 得到的是 .NET 返回的 `404`，而不是 React 页面。给接口写前缀时带上末尾的 `/`。
+写成 `location /api {`，`/apifoo` 这种网址也会被转给后端（第 8 章 8.1 节：前缀不带斜杠会匹配更多）。实测：
+
+```bash
+ubuntu@web01:~$ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: www.price.test" http://192.168.1.50/apifoo
+404
+```
+
+这个 `404` 是 .NET 返回的，而不是 React 页面（写成 `location /api/` 时，`/apifoo` 走 `location /`，返回 index.html，状态 200）。给接口写前缀时带上末尾的 `/`。
 
 ### 什么时候不该放在同一个域名
 
@@ -360,7 +377,18 @@ ubuntu@web01:~$ curl -s -H "Host: www.price.test" http://192.168.1.50/backend/pr
 {"id":2,"code":"US-200","name":"台式超声主机","price":25600}
 ```
 
-**步骤 3**：改回 13.2 节的写法（不带斜杠），检查、reload。
+**步骤 3**：改回 13.2 节的写法：`proxy_pass http://127.0.0.1:5080;`（不带斜杠），并**删掉步骤 2 加的整个 `location /backend/ { ... }` 块**（页面用不到它，留着等于多开了一个接口入口），检查、reload。
+
+三种写法放在一起看：
+
+```mermaid
+graph TB
+    A["请求 /api/products/2<br/>进了 location /api/"] --> B{"proxy_pass 地址后面<br/>有没有路径"}
+    B -->|"没有<br/>http://127.0.0.1:5080"| C["原样转发<br/>/api/products/2"]
+    B -->|"有"| D{"写的路径是"}
+    D -->|"/"| E["去掉 /api/ 换成 /<br/>/products/2，404"]
+    D -->|"/api/"| F["去掉前缀换成 /api/<br/>/api/products/2"]
+```
 
 ### 🔍 怎么选
 
@@ -368,7 +396,7 @@ ubuntu@web01:~$ curl -s -H "Host: www.price.test" http://192.168.1.50/backend/pr
 
 ### 改坏一处试试
 
-上面步骤 1 就是：多一个斜杠，所有接口 404，而且 404 是 .NET 返回的（响应头里没有 nginx 的错误页面），容易误以为是程序的问题。遇到"经过 nginx 是 404，直接 `curl http://127.0.0.1:5080/api/...` 是 200"，先看 `proxy_pass` 末尾。
+上面步骤 1 就是：多一个斜杠，所有接口 404，而且 404 是 .NET 返回的（响应内容是空的，不是 nginx 那个写着 `404 Not Found` 和 `nginx/1.28.3` 的错误页面），容易误以为是程序的问题。遇到"经过 nginx 是 404，直接 `curl http://127.0.0.1:5080/api/...` 是 200"，先看 `proxy_pass` 末尾。
 
 ---
 

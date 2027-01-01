@@ -14,6 +14,8 @@
 
 - 第 5 章 5.4 节学过继承；第 12 章用过 `include proxy_params`；第 15 章练习 1 用过 `add_header ... always`。
 - 本章在 `web`（第 14 章的 HTTPS 版）和 `api`（第 12 章）两个站点上做。文件在仓库 [`code/ch17/`](../code/ch17/)。
+- **本章的起点**：17.1 节用 `code/ch17/` 里的 `web.conf` **整个替换** `web` 站点。这个文件是在第 14 章的版本上加安全响应头，所以第 16 章加的跳转规则（旧网址对照表、`/price.aspx`、`/promo` 等）、第 15 章练习里加的 `X-Request-Id` 都不在里面了。后面各章都从这个版本继续。需要保留跳转规则的话，照第 16 章把那几段再加进去，效果不受影响。
+- 实测时 `--interface 192.168.1.20` 模拟 Windows 电脑，**你做的时候去掉它**（你的服务器上没有这个地址，照抄会失败），`remoteIp` 会显示服务器自己的 `192.168.1.50`。
 - 本章用一个 shell 函数 `H` 只看关心的几个响应头。在服务器上执行一次：
 
   ```bash
@@ -171,8 +173,19 @@ ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http:
 |---|---|---|
 | 单值指令 | `root`、`index`、`client_max_body_size`、`proxy_read_timeout` | 替换外层的值，其他指令不受影响 |
 | 可以写多条、合成一组的指令 | `add_header`、`proxy_set_header` | **整组替换**，外层写的全部失效 |
+| 同样规则的其他常用指令 | `allow`/`deny`（第 18 章）、`error_page`（第 19 章）、`access_log`（第 20 章） | 里层写了一条，外层写的同类规则全部不再生效。比如 server 里写了 `deny 10.0.0.0/8;`，某个 location 里又写了 `allow 192.168.1.0/24; deny all;`，这个 location 只按自己的两条判断 |
 
 判断方法：同一层能写好几条、每条加一项的，就要小心。不确定时，用 `curl` 实际看一下效果。
+
+> nginx 官方较新的版本（1.29 系列）加了一个 `add_header_inherit` 指令，可以让里层的 `add_header` 和外层的合并，而不是整组替换。本教程用的 Ubuntu 26.04 自带 1.28.3，没有这个指令（实测 `nginx -t` 报 `unknown directive "add_header_inherit"`），所以仍用 17.3 节的片段做法。
+
+```mermaid
+graph TB
+    A["server 层<br/>include proxy_params（4 个头）"] --> B["location /<br/>自己没写 proxy_set_header"]
+    A --> C["location /api/whoami<br/>自己写了 1 条 X-Request-Id"]
+    B --> D["继承外层<br/>转发时带 4 个头"]
+    C --> E["外层整组作废<br/>只带 X-Request-Id 这 1 个"]
+```
 
 ### 什么时候可以把 proxy_params 放在 server 层
 
@@ -187,6 +200,14 @@ server 里所有转发的 location 都不写自己的 `proxy_set_header`。只�
 `/etc/nginx/snippets/` 是 Ubuntu 准备好的目录（第 4 章看过），专门放**配置片段**：几行指令存成一个文件，需要的地方 `include snippets/文件名;`。`proxy_params` 也是这样一个片段，只是放在了 `/etc/nginx` 下。
 
 用它解决 17.1 节的问题：安全头写成一个片段，server 层 include 一次；自己写了 `add_header` 的 location 里再 include 一次。改安全头时只改片段这一个文件。
+
+```mermaid
+graph TB
+    A["snippets/security-headers.conf<br/>三条 add_header"] --> B["server 层<br/>include 一次"]
+    A --> C["location /assets/<br/>自己的 Cache-Control<br/>再 include 一次"]
+    B --> D["其他 location<br/>继承 server 层的三个头"]
+    C --> E["这里四个头都有"]
+```
 
 ### 💻 动手
 
@@ -307,7 +328,7 @@ referrer-policy: strict-origin-when-cross-origin
 验收标准：
 
 - `curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami` 里 `host` 是 `api.price.test`；
-- `sudo nginx -T 2>/dev/null | grep -c 'proxy_pass http://127.0.0.1:5080'` 至少为 2，能说明为什么一个片段在 `-T` 里会出现两次。
+- 执行 `sudo nginx -T 2>/dev/null | grep -c 'proxy_pass http://127.0.0.1:5080;'`（数一数完整配置里有几行这样的 `proxy_pass`），说出结果里每一处来自哪个文件；片段被两个 location 用到，为什么只数到它一次。
 
 **练习 2：找出被吞掉的头**
 
@@ -400,7 +421,7 @@ ubuntu@web01:~$ sudo nginx -t
 ubuntu@web01:~$ sudo systemctl reload nginx
 ubuntu@web01:~$ curl -s --interface 192.168.1.20 -H "Host: api.price.test" http://192.168.1.50/api/whoami
 {"instance":"1","remoteIp":"192.168.1.20","scheme":"http","host":"api.price.test","xForwardedFor":""}
-ubuntu@web01:~$ sudo nginx -T 2>/dev/null | grep -c 'proxy_pass http://127.0.0.1:5080'
+ubuntu@web01:~$ sudo nginx -T 2>/dev/null | grep -c 'proxy_pass http://127.0.0.1:5080;'
 ```
 
 实测输出 `2`：一处是 `web` 站点里直接写的 `proxy_pass`，一处是片段文件。`nginx -T` 把每个文件的内容只打印一次，所以片段虽然被两个 location 使用，在输出里只出现一次；nginx 在内存里会为两个 location 各展开一份。文件在 [`code/ch17/answers/`](../code/ch17/answers/)。

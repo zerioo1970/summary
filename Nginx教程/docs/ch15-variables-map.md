@@ -18,7 +18,7 @@
   PS D:\nginx-study> scp ch15\vars.conf ch15\map.conf ubuntu@192.168.1.50:~/lab/
   ```
 
-- 和第 12 章一样，实测时用 `192.168.1.20` 模拟你的 Windows 电脑，用 `10.0.0.5` 模拟公司外面的一台电脑。
+- 和第 12 章一样，实测时用 `192.168.1.20` 模拟你的 Windows 电脑，用 `10.0.0.5` 模拟公司外面的一台电脑。**你做的时候去掉 `--interface 地址`**（你的服务器上没有这两个地址，照抄会失败）。练习 nginx 的 8080 端口没有在防火墙放行，Windows 访问不到，所以本章的命令全部在服务器上执行。去掉 `--interface` 后，`$remote_addr` 显示的是服务器自己的 `192.168.1.50`；想看到"外面的电脑"的效果，可以临时把 `map.conf` 里的 `192.168.1.` 换成一个别的网段，比如 `172.16.`。
 
 本章 3 个新概念：**内置变量**、**set 自定义变量**、**map**。
 
@@ -102,7 +102,7 @@ http_referer=http://www.price.test/
 | `$request_uri` | `/products/list.html?id=7&sort=price` | 浏览器发来的原始路径**加参数** | 第 14 章跳转时保留参数 |
 | `$args` | `id=7&sort=price` | `?` 后面的全部参数 | 第 16 章 |
 | `$arg_参数名` | `$arg_id` = `7` | 某一个参数的值 | 15.3 节 |
-| `$request_method` | `GET` | 请求方法 | 第 18 章限制只能 GET |
+| `$request_method` | `GET` | 请求方法（GET、POST 等） | 第 16 章 301 和 308 的区别就在于会不会改掉它 |
 | `$remote_addr` | `192.168.1.20` | 和 nginx 直接相连的那一方的 IP | 第 12 章 `X-Real-IP` |
 | `$scheme` | `http` | http 还是 https | 第 12 章 `X-Forwarded-Proto` |
 | `$server_name` | `lab.price.test` | 处理这个请求的 server 的第一个 `server_name` | 日志 |
@@ -136,10 +136,38 @@ request_uri=/a/../b//c.html
 
 **差别 3：参数**：`$uri` 不带 `?` 后面的部分，`$request_uri` 带。
 
+**差别 4：处理过程中 `$uri` 会变，`$request_uri` 不变**。`index`、`try_files` 最后一项、`rewrite`、`error_page` 都会让 nginx 改为处理另一个网址（叫"内部跳转"），这时 `$uri` 变成新的网址，`$request_uri` 始终是浏览器最初发来的那一个。下面这个小配置演示 `index`（实测）：
+
+```nginx
+    # 网站目录里有 index.html
+    location / {
+        index index.html;            # 访问 / 时，改为处理 /index.html
+    }
+    location = /index.html {
+        return 200 "uri=$uri request_uri=$request_uri\n";
+    }
+```
+
+```bash
+ubuntu@web01:~$ curl -s http://localhost:8080/
+uri=/index.html request_uri=/
+ubuntu@web01:~$ curl -s "http://localhost:8080/?x=1"
+uri=/index.html request_uri=/?x=1
+```
+
+浏览器请求的是 `/`，被 `index` 换成 `/index.html` 以后，进了第二个 location，`$uri` 已经是 `/index.html`。所以要记录"用户最初访问的是什么"，用 `$request_uri`。
+
+```mermaid
+graph TB
+    A["浏览器请求 /?x=1"] --> B["location /<br/>uri=/  request_uri=/?x=1"]
+    B -->|"index 内部跳转"| C["location = /index.html<br/>uri=/index.html<br/>request_uri 仍是 /?x=1"]
+```
+
 | 用途 | 用哪个 | 原因 |
 |---|---|---|
 | 找文件（`try_files`） | `$uri` | 要整理过、解码过的路径，才对得上硬盘上的文件名 |
 | 跳转到另一个地址并保留原样 | `$request_uri` | 要连参数一起原样带过去 |
+| 日志里记录用户访问的网址 | `$request_uri` | 不受内部跳转影响 |
 
 **`$host` 的细节**（实测）：
 
@@ -192,14 +220,21 @@ arg_id=1
 
 ### 改坏一处试试：变量名拼错
 
-把 `return` 里的 `$site_name` 写成 `$site_nam`，`nginx -t -c ~/lab/map.conf` 实测：
+在副本上改，原文件 15.3 节还要用：
+
+```bash
+ubuntu@web01:~$ cp ~/lab/map.conf ~/lab/bad2.conf
+ubuntu@web01:~$ nano -l ~/lab/bad2.conf
+```
+
+把 `return` 里的 `$site_name` 写成 `$site_nam`，保存后 `nginx -t -c ~/lab/bad2.conf` 实测：
 
 ```text
 2026/12/11 07:18:44 [emerg] 31#31: unknown "site_nam" variable
 nginx: configuration file /home/ubuntu/lab/bad2.conf test failed
 ```
 
-nginx 在检查时就会发现用了不存在的变量。第 8 章遇到的 `invalid variable name` 也是同一类问题：文字里的 `$` 后面必须是一个合法的变量名。
+nginx 在检查时就会发现用了不存在的变量。第 8 章遇到的 `invalid variable name` 也是同一类问题：文字里的 `$` 后面必须是一个合法的变量名。看完删掉副本：`rm ~/lab/bad2.conf`。
 
 ### 什么时候不该用 set
 
@@ -304,17 +339,26 @@ X-Client-Type: mobile
 
 `map` 的判断顺序：先比精确的文字，再**按写的先后**试正则，第一个对上的就用；都不对上用 `default`。和第 8 章 location 的正则一样，正则要把具体的写在前面。
 
+```mermaid
+graph TB
+    A["要用到 $client_type 时<br/>拿出 $http_user_agent 的值"] --> B{"和某一行精确文字<br/>完全相同吗"}
+    B -->|"是"| C["用那一行的值"]
+    B -->|"否"| D{"按写的先后试正则<br/>有对上的吗"}
+    D -->|"有"| E["用第一个对上的那行"]
+    D -->|"没有"| F["用 default<br/>没写 default 就是空"]
+```
+
 `map` 还有一个特点：**用到时才计算**。没有用到 `$client_type` 的请求，nginx 不会去看 User-Agent，所以在 `http` 层定义很多 map 也不影响速度。
 
 ### 改坏一处试试（1）：map 写在 server 里
 
-实测：
+同样在副本上做：`cp ~/lab/map.conf ~/lab/bad1.conf`，`nano -l ~/lab/bad1.conf`，把文件里第一个 `map ... { ... }` 整块剪下来（光标放在块的第一行，连按几次 `Ctrl+K`，每按一次剪掉一行），移到 `server {` 的下一行，按 `Ctrl+U` 粘贴。保存后 `nginx -t -c ~/lab/bad1.conf`，实测（行号是 map 移过去之后所在的行，可能和这里不同）：
 
 ```text
 2026/12/11 07:18:44 [emerg] 29#29: "map" directive is not allowed here in /home/ubuntu/lab/bad1.conf:29
 ```
 
-在系统配置里，`sites-available/xxx` 文件的最外层就是 `http` 层（第 5 章 5.3 节），所以 map 写在网站文件里、`server { }` 外面就可以。
+在系统配置里，`sites-available/xxx` 文件的最外层就是 `http` 层（第 5 章 5.3 节），所以 map 写在网站文件里、`server { }` 外面就可以。看完删掉副本：`rm ~/lab/bad1.conf`。
 
 ### 改坏一处试试（2）：忘了写 default
 

@@ -154,7 +154,11 @@ server {
 
 HTTPS 协议版本不用另外写：第 4 章看过，`nginx.conf` 的 `http` 块里已经有 `ssl_protocols TLSv1.2 TLSv1.3;`，所有网站都继承它。
 
-**步骤 2**：备份、覆盖、检查、reload：
+**步骤 2**：上传，再备份、覆盖、检查、reload：
+
+```powershell
+PS D:\nginx-study> scp ch14\web.conf ubuntu@192.168.1.50:~/
+```
 
 ```bash
 ubuntu@web01:~$ cp /etc/nginx/sites-available/web ~/nginx-backup/web.$(date +%Y%m%d-%H%M)
@@ -191,6 +195,8 @@ Location: https://www.price.test/products/2?from=mail
 ```
 
 路径 `/products/2` 和参数 `?from=mail` 都保留了。
+
+`--resolve www.price.test:80:192.168.1.50` 是 curl 的一个参数，意思是"访问 `www.price.test` 的 80 端口时，直接连 `192.168.1.50`，不用去查域名"。服务器上没有改过 hosts 文件，不加它 curl 就不知道 `www.price.test` 在哪。和第 10 章用 `-H "Host: ..."` 相比，`--resolve` 更接近浏览器的真实行为：HTTPS 握手时要说出域名（14.3 节的 SNI），只改 Host 头做不到这一点。端口 80 和 443 要分别写，所以下面访问 https 时写的是 `:443:`。在 Windows 上已经改好 hosts 的话，直接 `curl.exe https://www.price.test/` 就行，不用这个参数。
 
 **步骤 5**：用 https 访问（实测）：
 
@@ -263,14 +269,20 @@ curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number
 
 ### 改坏一处试试（2）：证书和私钥不是一对
 
-`ssl_certificate_key` 指向另一把私钥，`nginx -t` 实测：
+先生成另一把私钥：
+
+```bash
+ubuntu@web01:~$ sudo openssl genrsa -out /root/other.key 2048
+```
+
+成功时不显示任何东西。然后 `sudo nano -l /etc/nginx/sites-available/web`，把 443 那个 server 里的 `ssl_certificate_key /etc/ssl/private/price.test.key;` 改成 `ssl_certificate_key /root/other.key;`，保存后 `sudo nginx -t` 实测：
 
 ```text
 2026/12/11 07:15:32 [emerg] 17#17: SSL_CTX_use_PrivateKey("/root/other.key") failed (SSL: error:05800074:x509 certificate routines::key values mismatch)
 nginx: configuration file /etc/nginx/nginx.conf test failed
 ```
 
-`key values mismatch`：证书里的公钥和这把私钥对不上。续期、换证书时最容易把新证书配上旧私钥。
+`key values mismatch`：证书里的公钥和这把私钥对不上。续期、换证书时最容易把新证书配上旧私钥。把那一行改回 `/etc/ssl/private/price.test.key`，再 `sudo nginx -t` 确认通过，然后 `sudo rm /root/other.key`。
 
 ### 改坏一处试试（3）：证书文件名写错
 
@@ -325,6 +337,18 @@ server {
 ```
 
 `ssl_reject_handshake on;`：握手时浏览器会先说出要访问的域名（这个机制叫 SNI），对不上就直接拒绝。这样兜底站点不需要准备证书。
+
+加上兜底站点后，一个 https 请求到达 443 端口时 nginx 的选择过程：
+
+```mermaid
+graph TB
+    A["https 请求到达 443"] --> B["握手的第一句话<br/>浏览器说出域名（SNI）"]
+    B --> C{"443 上有 server_name<br/>对得上这个域名吗"}
+    C -->|"www.price.test"| D["443 的 web 站点<br/>出示证书，正常访问"]
+    C -->|"对不上<br/>docs、IP 或别的"| E["00-default<br/>ssl_reject_handshake<br/>握手就拒绝"]
+```
+
+80 端口上还是第 10 章的规则：对得上的 `server_name` 照常访问（`www.price.test` 会被 301 跳到 https），对不上的交给 `00-default`，`return 444` 断开。
 
 **步骤 3**：检查、reload、验证（实测）：
 
@@ -386,7 +410,7 @@ ubuntu@web01:~$ sudo certbot --nginx -d price.example.com
 
 第一次运行会问你：
 
-1. 联系邮箱（证书快到期而续期失败时，Let's Encrypt 会发邮件提醒）；
+1. 联系邮箱（账号和重要通知用。注意：Let's Encrypt 从 2025 年 6 月起**不再发送证书快到期的提醒邮件**，续期是否正常要靠步骤 4 自己检查）；
 2. 是否同意服务条款（输入 `Y`）；
 3. 是否愿意接收新闻邮件（随意）。
 
@@ -432,10 +456,27 @@ ubuntu@web01:~$ sudo certbot renew --dry-run
 
 | IIS | nginx + certbot |
 |---|---|
-| 服务器证书 → 导入 .pfx | 证书和私钥是两个文件，写在配置里 |
+| 服务器证书 → 导入 .pfx | 证书和私钥是两个文件，写在配置里。手上只有 IIS 用的 `.pfx`，用下面的命令拆成两个文件 |
 | 网站 → 绑定 → 添加 https，选证书 | `listen 443 ssl;` + `ssl_certificate*` |
 | URL 重写规则把 http 跳转到 https | `return 301 https://$host$request_uri;` |
 | 用 win-acme 之类的工具申请 Let's Encrypt | `certbot --nginx` |
+
+公司买的证书只给了 `.pfx` 文件（IIS 导出的也是这种），先上传到服务器家目录，再拆成 nginx 要的证书和私钥（实测，`Abc12345` 换成 .pfx 的密码）：
+
+```bash
+ubuntu@web01:~$ openssl pkcs12 -in ~/site.pfx -nokeys -out ~/site.crt -passin pass:Abc12345
+ubuntu@web01:~$ openssl pkcs12 -in ~/site.pfx -nocerts -nodes -out ~/site.key -passin pass:Abc12345
+ubuntu@web01:~$ sudo mv ~/site.crt /etc/ssl/certs/ && sudo mv ~/site.key /etc/ssl/private/
+ubuntu@web01:~$ sudo chmod 600 /etc/ssl/private/site.key
+```
+
+| 参数 | 含义 |
+|---|---|
+| `-nokeys` | 只导出证书（包括中间证书），不要私钥 |
+| `-nocerts -nodes` | 只导出私钥，并且不给私钥加密码（nginx 启动时不能输密码） |
+| `-passin pass:密码` | .pfx 的密码。不写就会提示 `Enter Import Password:` 让你输入 |
+
+导出的文件开头有几行 `Bag Attributes` 说明文字，不用删，nginx 会跳过它们（实测 `nginx -t` 通过）。配置里写 `ssl_certificate /etc/ssl/certs/site.crt;`、`ssl_certificate_key /etc/ssl/private/site.key;`。用完删掉家目录里的 `site.pfx`，它里面有私钥。
 
 ### 什么时候不该用 certbot
 
@@ -468,7 +509,7 @@ ubuntu@web01:~$ sudo certbot renew --dry-run
 | `key values mismatch`（实测） | 证书和私钥不是一对 | 确认两个文件来自同一次申请 |
 | 外面打不开 https，服务器上 `curl` 正常 | 防火墙或安全组没放行 443 | `sudo ufw allow 'Nginx Full'`；云服务器安全组加 TCP 443 |
 | 程序生成的链接还是 http | 没有 `X-Forwarded-Proto` 或程序没 `UseForwardedHeaders` | `include proxy_params;` + 第 12 章的 .NET 设置（实测 scheme 为 https） |
-| 证书 90 天后过期，网站打不开 | 续期失败（80 端口被关、域名解析改了） | `sudo certbot renew --dry-run` 检查；留意 Let's Encrypt 的提醒邮件 |
+| 证书 90 天后过期，网站打不开 | 续期失败（80 端口被关、域名解析改了） | `sudo certbot renew --dry-run` 检查；`sudo certbot certificates` 看每张证书还剩几天。Let's Encrypt 已不再发到期提醒邮件，要自己定期看 |
 
 ---
 

@@ -18,7 +18,7 @@
   ubuntu@web01:~$ C(){ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' --cacert /etc/ssl/certs/price.test.crt --resolve www.price.test:443:192.168.1.50 --resolve www.price.test:80:192.168.1.50 --resolve price.test:80:192.168.1.50 "$@"; }
   ```
 
-  `%{redirect_url}` 是响应里 `Location` 头的值。你在 Windows 上改好 hosts 文件（加上 `price.test`）后，也可以直接用浏览器试。
+  `%{redirect_url}` 是响应里 `Location` 头的值。`C(){ ...; }` 定义了一个叫 `C` 的 shell 函数，以后输入 `C 网址`，就等于把网址放在 `"$@"` 的位置执行这一长串 curl（README"提示符和测试用的写法"里有说明）。你在 Windows 上改好 hosts 文件（加上 `price.test`）后，也可以直接用浏览器试。
 
 本章 3 个新概念：**301、302、308**、**return 跳转和 map 批量迁移**、**rewrite**。
 
@@ -53,6 +53,15 @@ ubuntu@web01:~$ curl -s -L -o /dev/null -w '%{http_code} %{method} %{url_effecti
 ```
 
 POST 跳转后变成了 GET，`/api/upload` 只接受 POST，返回 405，数据丢了。
+
+```mermaid
+graph TB
+    A["程序 POST 到<br/>http://www.price.test/api/upload"] --> B{"80 的 server<br/>返回的是"}
+    B -->|"301"| C["curl、浏览器改用 GET<br/>去访问 https 地址"]
+    B -->|"308"| D["保持 POST<br/>带着数据去 https 地址"]
+    C --> E["405，数据丢了"]
+    D --> F["程序收到数据"]
+```
 
 把 `web` 站点 80 那个 server 的 `return 301` 改成 `return 308`，reload 后再试（实测）：
 
@@ -119,7 +128,20 @@ map $uri $new_uri {
     }
 ```
 
-**步骤 2**：备份、覆盖、检查、reload，然后逐个测试（实测）：
+这几条规则写在同一个 443 的 server 里，nginx 处理一个请求的顺序是：
+
+```mermaid
+graph TB
+    A["请求到达 443 的 server"] --> B{"① if ($new_uri)<br/>对照表里有吗"}
+    B -->|"有"| C["301 到新网址<br/>后面都不看了"]
+    B -->|"没有"| D{"③ server 里的 rewrite<br/>是 /product/数字 吗"}
+    D -->|"是"| E["301 到 /products/数字"]
+    D -->|"不是"| F["按第 8 章的规则挑 location<br/>② = /price.aspx、④ = /promo<br/>/api/、/assets/、/"]
+```
+
+写在 `server` 里、location 外面的 `if`、`return`、`rewrite`，**在挑 location 之前**按写的先后执行。所以 ① 和 ③ 对所有请求都先试一遍，② 和 ④ 要等挑中了那个 location 才执行。
+
+**步骤 2**：上传（`scp ch16\web.conf ubuntu@192.168.1.50:~/`），备份、覆盖、检查、reload，然后逐个测试（实测）：
 
 ```bash
 ubuntu@web01:~$ C https://www.price.test/about-us.aspx
@@ -240,8 +262,39 @@ rewrite 正则 新网址 [标记];
 |---|---|---|
 | `permanent` | 返回 301 跳转 | 变成新网址 |
 | `redirect` | 返回 302 跳转 | 变成新网址 |
-| 不写（或 `last`） | **内部改写**：nginx 自己按新网址重新找 location 处理，不告诉浏览器 | 不变 |
+| `last` | **内部改写**：后面的 rewrite 不再执行，nginx 马上按新网址重新找 location 处理，不告诉浏览器 | 不变 |
+| 不写 | 内部改写，但**接着执行后面的 rewrite**（新网址可能被后面的规则再改一次），都执行完了再按最后的网址找 location | 不变 |
 | `break` | 内部改写，并且就在当前 location 里处理，不再重新找 | 不变 |
+
+"不写"和 `last` 的区别，实测（练习环境里的两组规则）：
+
+```nginx
+        rewrite ^/a$ /b;           # 不写标记
+        rewrite ^/b$ /c;
+        rewrite ^/x$ /b last;      # last
+        rewrite ^/b$ /c;
+        location = /b { return 200 "b\n"; }
+        location = /c { return 200 "c\n"; }
+```
+
+访问 `/a` 得到 `c`：`/a` 改成 `/b` 后继续往下，被第二条又改成 `/c`。访问 `/x` 得到 `b`：`last` 让后面的规则不再执行，直接去找 `location = /b`。只有一条 rewrite 时两者结果一样。
+
+```mermaid
+graph TB
+    A["rewrite 的正则对上了<br/>网址换成新的"] --> B{"标记是"}
+    B -->|"permanent / redirect"| C["返回 301 / 302<br/>浏览器地址栏变"]
+    B -->|"last / break / 不写"| D["内部改写<br/>地址栏不变"]
+    D --> E{"是 break 吗"}
+    E -->|"是"| F["留在当前 location 处理"]
+    E -->|"不是"| G["按新网址重新找 location<br/>（不写标记时先执行完<br/>后面的 rewrite）"]
+```
+
+两个容易忽略的规则（实测）：
+
+| 规则 | 例子 |
+|---|---|
+| rewrite 的正则只和**路径**（`$uri`）比，不看 `?` 后面的参数；参数会**自动**加到新网址后面 | `rewrite ^/product/(\d+)$ /products/$1 permanent;`，访问 `/product/3?from=mail` 跳到 `/products/3?from=mail`。不想要原来的参数，新网址末尾加一个 `?`：`/products/$1?` |
+| 正则里有 `{ }`（比如 `\d{4}` 表示 4 位数字）时，整个正则要用**双引号**括起来 | 不加引号，nginx 把 `{` 当成块的开始，报 `directive "rewrite" is not terminated by ";"`。写成 `rewrite "^/report/(\d{4})$" /reports/$1 permanent;` |
 
 和 `return` 的区别：`return` 直接回答，不能用正则提取；`rewrite` 能用正则提取网址里的一部分。**能用 `return` 解决的就用 `return`**，更清楚，也更快。
 
