@@ -8,3 +8,8 @@ code/ch*/obj/
 # Python 语法检查产物
 __pycache__/
 *.pyc
+
+# PDF 构建临时文件和依赖；最终 PDF 保留在教程根目录
+tools/pdf/node_modules/
+tools/pdf/book.html
+tools/pdf/page-*.png

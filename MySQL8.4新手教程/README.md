@@ -7,6 +7,11 @@
 > - 第十三部分 C# 程序：.NET 10 + C# 14 + Visual Studio 2026 + MySqlConnector 3.1.1（NuGet 包）
 > - 正文里的输出都在 MySQL 8.4.13 上实测；Windows 安装界面和图形工具界面无法在写作环境实测，用 HTML 画示意图并注明
 
+## PDF 下载
+
+- [下载《MySQL 8.4 新手教程》完整 PDF](MySQL8.4新手教程.pdf)：A4 版式，607 页，约 26 MB；含可点击目录、标题书签、页码、50 章正文、附录 A–D 和全部 360 张图。
+- PDF 生成和检查方法见 [`tools/pdf/README.md`](tools/pdf/README.md)。
+
 ## 这本教程写给谁
 
 - 要在工作中用 MySQL 的新手：写查询、建表、改数据，能自己装好、备份好一个 MySQL。
