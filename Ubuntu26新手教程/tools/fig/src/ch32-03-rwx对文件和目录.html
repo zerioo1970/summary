@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">r、w、x 对文件和对目录的意思不一样（都已实测）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:8%"></th><th style="width:40%">对文件</th><th>对目录</th></tr>
+ <tr><td class="mono">r</td><td>能看内容：cat、less、cp 它<br>去掉后：cat: note.txt: Permission denied</td><td>能列出里面有哪些名字：ls<br>去掉后：ls: cannot open directory 'box': Permission denied，但 cat box/a.txt 照样能读</td></tr>
+ <tr><td class="mono">w</td><td>能改内容：nano 保存、&gt;&gt; 追加<br>去掉后：-bash: note.txt: Permission denied</td><td>能在里面<b>新建、删除、改名</b>文件<br>去掉后：touch、rm 都报 Permission denied，但里面已有的文件照样能改</td></tr>
+ <tr><td class="mono">x</td><td>能当程序运行：./run.sh<br>去掉后：-bash: ./run.sh: Permission denied</td><td>能进入、能访问里面的东西：cd、读里面的文件<br>去掉后：cd 报 Permission denied，ls -l 显示 ????????</td></tr>
+</table>
+<div class="note">要点：能不能删一个文件，看的是它所在<b>目录</b>的 w，和文件本身的权限无关。所以 /tmp 要加粘滞位（32.6 节）。目录一般 r 和 x 一起给。</div>
+</div></body></html>

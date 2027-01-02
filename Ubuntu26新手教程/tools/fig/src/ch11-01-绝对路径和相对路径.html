@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">同一个文件的两种写法：你现在在 docs 目录里（★）</div>
+<div class="grid g2" style="grid-template-columns:1fr 1.15fr;align-items:start">
+<div class="tree">
+<div class="d">/</div>
+<div>└── <span class="d">home</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="d">zhang</span> <span class="c">~</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="d">ch11</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="d">project</span> <span class="c">..</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="kp">docs ★</span> <span class="c">.</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── readme.txt</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="d">logs</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="mp">src</span></div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── app.sh</div>
+</div>
+<div>
+ <div class="card c-app"><h3>绝对路径：从根目录 / 开始写</h3><p class="mono">/home/zhang/ch11/project/src/app.sh</p><p style="margin-top:6px">不管你在哪里，意思都一样</p></div>
+ <div class="card c-tool" style="margin-top:10px"><h3>相对路径：从当前目录开始写</h3><p class="mono">../src/app.sh</p><p style="margin-top:6px">从 docs 出发：.. 上一级到 project，再进 src。换个目录就指向别的地方了</p></div>
+ <div class="card c-ubu" style="margin-top:10px"><h3>以 ~ 开头：从家目录开始写</h3><p class="mono">~/ch11/project/src/app.sh</p><p style="margin-top:6px">bash 会先把 ~ 换成 /home/zhang，效果和绝对路径一样</p></div>
+</div>
+</div>
+</div></body></html>

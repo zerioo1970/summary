@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">多用户：每个文件有主人，每个程序以某个用户的身份运行</div>
+<div class="grid g3">
+ <div class="card c-kern"><h3>root（编号 0）</h3><p>管理员。能读写所有文件</p><p style="margin-top:6px">拥有：<span class="mono">/etc/shadow</span>（密码文件）、<span class="mono">/root</span></p></div>
+ <div class="card c-app"><h3>zhang（编号 1000）</h3><p>你自己，普通用户。只能随意改自己的文件</p><p style="margin-top:6px">拥有：<span class="mono">/home/zhang</span> 和里面的文件</p></div>
+ <div class="card c-oth"><h3>www-data 等系统用户</h3><p>专门给某个程序用的账号，不能登录。例如 Nginx 用 www-data 运行</p><p style="margin-top:6px">拥有：这个程序自己的数据</p></div>
+</div>
+<div class="down">↓ zhang 运行 cat 读 /etc/shadow</div>
+<div class="result" style="font-size:18px;background:#fdecea;border-color:#c0392b">内核检查：文件属于 root，权限不允许 zhang 读 → cat: /etc/shadow: Permission denied</div>
+<div class="note">好处：一个用户或程序出了问题，只能破坏它自己有权限的文件，不会波及整台机器。</div>
+</div></body></html>

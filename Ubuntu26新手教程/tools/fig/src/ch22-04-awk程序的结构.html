@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">awk 程序的结构：条件 {动作}，每一行都检查一次</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:20px;margin:10px 0 4px" class="mono">
+ <span style="padding:6px 2px">awk '</span><span style="background:#fff3e0;padding:6px 10px">$9 == 404</span>
+ <span style="background:#e8f5e9;padding:6px 10px">{print $1, $7}</span><span style="padding:6px 2px">' access.log</span>
+</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:13px;color:#555;margin-bottom:12px">
+ <span style="width:170px;text-align:center">条件：第 9 列等于 404</span><span style="width:200px;text-align:center">动作：输出第 1 和第 7 列</span>
+</div>
+<div class="grid g2">
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:30%">写法</th><th>含义</th></tr>
+ <tr><td class="mono">$1 $2 …</td><td>第 1、2 … 列</td></tr>
+ <tr><td class="mono">$0</td><td>整行</td></tr>
+ <tr><td class="mono">$NF</td><td>最后一列</td></tr>
+ <tr><td class="mono">NR</td><td>当前是第几行</td></tr>
+ <tr><td class="mono">NF</td><td>这一行有几列</td></tr>
+ <tr><td class="mono">-F,</td><td>以逗号分列（默认按空白）</td></tr>
+</table>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:40%">省略时</th><th>效果</th></tr>
+ <tr><td>只写条件</td><td>输出符合条件的整行</td></tr>
+ <tr><td>只写 {动作}</td><td>每一行都执行</td></tr>
+ <tr><td class="mono">BEGIN {…}</td><td>读第一行之前执行一次</td></tr>
+ <tr><td class="mono">END {…}</td><td>读完最后一行之后执行一次，常用来输出合计</td></tr>
+</table>
+</div>
+<div class="note">awk 程序一律用单引号括起来，否则 bash 会先把 $1 换成它自己的变量（通常是空的）。</div>
+</div></body></html>

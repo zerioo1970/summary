@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">为什么一定要 set -u：一个拼错的变量名（用 echo 代替 rm 实测）</div>
+<div class="card c-user"><p class="mono" style="font-size:13.5px">mydir=~/ch30/tmpfiles<br>echo rm -rf "$mydri"/*　　　　# mydir 拼成了 mydri</p></div>
+<div class="grid g2" style="margin-top:10px">
+ <div class="card c-kern"><h3>没有 set -u</h3><p>$mydri 没定义，是空的，"$mydri"/* 变成 /*</p><p class="mono" style="font-size:12px;margin-top:6px">rm -rf /bin /boot /dev /etc /home /lib /lib64 /media /mnt /opt /proc /root /run /sbin /snap /srv /sys /tmp /usr /var</p><p style="margin-top:6px">如果真的是 rm，又用 sudo 运行，整个系统就没了</p></div>
+ <div class="card c-tool"><h3>有 set -u</h3><p>用到没定义的变量，脚本立刻停止，rm 根本不会执行</p><p class="mono" style="font-size:12px;margin-top:6px">./rmdemo2.sh: line 4: mydri: unbound variable</p></div>
+</div>
+<div class="note">第 12 章提醒过 rm -rf $DIR/* 的危险，这就是原因。set -u 之外，删除前再检查一次变量非空、不是 /（30.4 节的脚本）。</div>
+</div></body></html>

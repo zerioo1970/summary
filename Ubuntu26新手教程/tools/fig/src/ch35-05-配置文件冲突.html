@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">升级时问你「这个配置文件怎么办」（实测 /etc/zsh/zshrc）</div>
+<div class="card c-user"><p class="mono" style="font-size:12.5px">Configuration file '/etc/zsh/zshrc'<br>&nbsp;==&gt; Modified (by you or by a script) since installation.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Version in package is the same as at last installation.<br>&nbsp;&nbsp;&nbsp;What would you like to do about it ?&nbsp; Your options are:<br>&nbsp;&nbsp;&nbsp;&nbsp;Y or I&nbsp; : install the package maintainer's version<br>&nbsp;&nbsp;&nbsp;&nbsp;N or O&nbsp; : keep your currently-installed version<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp; : show the differences between the versions<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Z&nbsp;&nbsp;&nbsp;&nbsp; : start a shell to examine the situation<br>&nbsp;The default action is to keep your current version.<br>*** zshrc (Y/I/N/O/D/Z) [default=N] ?</p></div>
+<table class="t" style="margin-top:10px;font-size:13.5px">
+ <tr><th style="width:14%">选</th><th style="width:40%">结果</th><th>什么时候选</th></tr>
+ <tr><td class="mono">D</td><td>先看两个版本有什么不同</td><td>不确定时先按 D</td></tr>
+ <tr><td class="mono">N（默认）</td><td>保留你改过的；新版本存成 zshrc.dpkg-dist</td><td>你改过这个文件、想保留自己的设置</td></tr>
+ <tr><td class="mono">Y</td><td>换成新版本；你的存成 zshrc.dpkg-old</td><td>你没改过（是别的脚本改的），或者改动不重要</td></tr>
+</table>
+<div class="note">不管选哪个，另一个版本都会留一份，之后可以用 diff 慢慢对比、把需要的部分合并（第 10 章常见问题 5 提到过 .dpkg-dist）。</div>
+</div></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">重定向的几种写法（以 ls /etc/shells /nosuch 为例，结果为实测）</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:26%">写法</th><th style="width:26%">作用</th><th>屏幕上还剩</th><th>文件里有</th></tr>
+ <tr><td class="mono">&gt; out.txt</td><td>正常结果写进文件，<b>先清空原内容</b></td><td>报错</td><td>/etc/shells</td></tr>
+ <tr><td class="mono">&gt;&gt; out.txt</td><td>正常结果<b>追加</b>到文件末尾</td><td>报错</td><td>原内容 + /etc/shells</td></tr>
+ <tr><td class="mono">2&gt; err.txt</td><td>报错写进文件</td><td>/etc/shells</td><td>ls: cannot access…</td></tr>
+ <tr><td class="mono">&gt; all.txt 2&gt;&amp;1</td><td>两条都写进同一个文件</td><td>（什么都没有）</td><td>两行都有</td></tr>
+ <tr><td class="mono">&amp;&gt; all.txt</td><td>同上的简写（bash 专用）</td><td>（什么都没有）</td><td>两行都有</td></tr>
+ <tr><td class="mono">2&gt; /dev/null</td><td>报错直接丢掉</td><td>/etc/shells</td><td>（/dev/null 什么都不留，第 3 章）</td></tr>
+ <tr><td class="mono">&lt; 文件</td><td>从文件读入，代替键盘</td><td colspan="2"><span class="mono">wc -l &lt; /etc/passwd</span> → 27（不显示文件名）</td></tr>
+</table>
+<div class="note">2&gt;&amp;1 的意思是「让 2 号（报错）去 1 号现在去的地方」，所以要写在 &gt; 文件 的后面（常见问题 3）。</div>
+</div></body></html>

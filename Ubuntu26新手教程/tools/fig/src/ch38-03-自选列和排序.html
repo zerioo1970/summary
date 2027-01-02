@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">-o 自己挑列，--sort 排序（实测）</div>
+<div class="card c-user"><p class="mono" style="font-size:12.5px">ps -eo pid,ppid,user,%cpu,%mem,rss,cmd --sort=-%mem | head -n 5<br>&nbsp;&nbsp;&nbsp; PID&nbsp;&nbsp;&nbsp; PPID USER&nbsp;&nbsp;&nbsp;&nbsp; %CPU %MEM&nbsp;&nbsp; RSS CMD<br>&nbsp;&nbsp;&nbsp; 114&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 23 zhang&nbsp;&nbsp;&nbsp;&nbsp; 1.9&nbsp; 0.6 214392 python3 -c x = bytearray(…)<br>&nbsp;&nbsp;&nbsp; 125&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 23 zhang&nbsp;&nbsp;&nbsp;&nbsp; 1.1&nbsp; 0.0 21544 python3 -m http.server 8000</p></div>
+<table class="t" style="margin-top:10px;font-size:13px">
+ <tr><th style="width:34%">写法</th><th>作用</th></tr>
+ <tr><td class="mono">-e</td><td>所有进程</td></tr>
+ <tr><td class="mono">-o pid,user,cmd</td><td>只显示这几列，逗号分隔，不能有空格</td></tr>
+ <tr><td class="mono">--sort=-%mem</td><td>按内存从大到小排（- 表示倒序）；--sort=-%cpu 按 CPU</td></tr>
+ <tr><td class="mono">-p PID</td><td>只看这个 PID</td></tr>
+ <tr><td class="mono">-C 程序名</td><td>只看这个名字的进程</td></tr>
+ <tr><td class="mono">etime</td><td>已经运行了多久（elapsed time），如 00:05</td></tr>
+</table>
+</div></body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ps / top 里的 PRI 和 NI</div>
+<div class="card c-user"><p class="mono">PID&nbsp; NI PRI STAT CMD<br>&nbsp;89&nbsp; 10&nbsp;&nbsp; 9 SN&nbsp;&nbsp; sleep 500<br>&nbsp;89&nbsp; 15&nbsp;&nbsp; 4 S&nbsp;&nbsp;&nbsp; sleep 500</p></div>
+<table class="t" style="margin-top:10px;font-size:13.5px"><tr><th style="width:18%">列</th><th>怎样看</th></tr><tr><td class="mono">NI</td><td>你设置的 nice 值，越大越低优先级；日常看这一列</td></tr><tr><td class="mono">PRI / PR</td><td>调度器内部优先级。procps 的 ps 里数字越大优先级越高，所以 NI 10 时 PRI 9、NI 15 时 PRI 4；top 的 PR 显示方式不同。不要拿 PRI 和 NI 直接比较</td></tr><tr><td class="mono">STAT 的 N</td><td>nice 值大于 0（低优先级），例如 SN；小于 0 时可能有 &lt; 后缀</td></tr></table>
+</div></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">在一行命令里移动光标和删除（光标在 ▌ 处）</div>
+<div style="font-family:'DejaVu Sans Mono',monospace;font-size:24px;text-align:center;margin:14px 0 4px">
+<span style="color:#c0392b">▲</span><span>echo hello wor</span><span style="background:#ffd866">▌</span><span>ld</span><span style="color:#1f5fa8">▲</span>
+</div>
+<div style="display:flex;justify-content:space-between;width:330px;margin:0 auto 14px;font-size:14px"><span style="color:#c0392b">Ctrl+A 行首</span><span style="color:#1f5fa8">Ctrl+E 行尾</span></div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:20%">按键</th><th style="width:34%">作用</th><th>在上面这一行按下后</th></tr>
+ <tr><td class="mono">Ctrl+A / Ctrl+E</td><td>跳到行首 / 行尾</td><td>光标到 echo 前面 / ld 后面</td></tr>
+ <tr><td class="mono">Alt+B / Alt+F</td><td>往前 / 往后跳一个单词</td><td>光标到 wor 前面 / ld 后面</td></tr>
+ <tr><td class="mono">Ctrl+W</td><td>删掉光标前的一个单词</td><td class="mono">echo hello ▌ld</td></tr>
+ <tr><td class="mono">Ctrl+U</td><td>删掉光标前的全部内容</td><td class="mono">▌ld</td></tr>
+ <tr><td class="mono">Ctrl+K</td><td>删掉光标后的全部内容</td><td class="mono">echo hello wor▌</td></tr>
+ <tr><td class="mono">Ctrl+Y</td><td>把刚删掉的内容粘回来</td><td>撤回上面三种删除</td></tr>
+</table>
+<div class="note">这些删除只改正在输入的这一行，不会删任何文件。按 Home、End 键也能跳到行首行尾。</div>
+</div></body></html>

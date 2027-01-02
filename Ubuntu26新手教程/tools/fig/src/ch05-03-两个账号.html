@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Windows 账号和 Ubuntu 账号是两个不同的账号</div>
+<div class="grid g2">
+ <div class="card c-app"><h3>Windows 账号</h3><p>登录 Windows 用的，可能是微软账户或公司域账号</p><p style="margin-top:8px">家目录：<span class="mono">C:\Users\zhang</span></p><p>在 Ubuntu 里看是：<span class="mono">/mnt/c/Users/zhang</span></p></div>
+ <div class="card c-ubu"><h3>Ubuntu 账号（首次设置时新建）</h3><p>只在 Ubuntu 里有效，用户名、密码都是你这次自己定的</p><p style="margin-top:8px">家目录：<span class="mono">/home/zhang</span>（即 <span class="mono">~</span>）</p><p>密码用在：运行 <span class="mono">sudo</span> 命令时（第 33 章）</p></div>
+</div>
+<table class="t" style="margin-top:14px;font-size:14px">
+ <tr><th>常见误会</th><th>实际情况</th></tr>
+ <tr><td>Ubuntu 密码就是 Windows 密码</td><td>不是。改了 Windows 密码，Ubuntu 密码不变，反过来也一样</td></tr>
+ <tr><td>每次打开 Ubuntu 都要输密码</td><td>不用。WSL 直接以这个用户登录，只有 sudo 时才问密码</td></tr>
+ <tr><td>两个用户名必须一样</td><td>不必。一样只是方便记忆</td></tr>
+</table>
+</div></body></html>

@@ -1,0 +1,11 @@
+cd ~/ch13
+head -n 1 users.txt | cat -n
+tail -n 2 users.txt
+head -n 7 users.txt | tail -n 3
+grep -n www-data users.txt
+rm -f ticks.log
+(for i in 1 2; do sleep 2; echo "tick $i" >> ticks.log; done) &
+tail -F ticks.log
+#sleep 5
+^C
+exit

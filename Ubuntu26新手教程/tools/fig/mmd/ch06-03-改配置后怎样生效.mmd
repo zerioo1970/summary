@@ -1,0 +1,7 @@
+graph TB
+    A["改好 /etc/wsl.conf<br/>保存"] --> B["关掉所有 Ubuntu 窗口"]
+    B --> C["PowerShell 里运行<br/>wsl --list --running"]
+    C --> D{"还列出<br/>Ubuntu-26.04 吗？"}
+    D -- "还在运行" --> E["再等几秒<br/>或者 wsl -t Ubuntu-26.04"]
+    E --> C
+    D -- "没有正在运行的分发" --> F["重新打开 Ubuntu<br/>新设置生效"]

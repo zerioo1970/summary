@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">改文件名常用：${变量%结尾} 去掉结尾，${变量#开头} 去掉开头</div>
+<table class="t" style="font-size:14px">
+ <tr><th style="width:34%">写法（f=photo.jpeg）</th><th style="width:22%">结果（实测）</th><th>说明</th></tr>
+ <tr><td class="mono">"${f%.jpeg}"</td><td class="mono">photo</td><td>从结尾去掉 .jpeg</td></tr>
+ <tr><td class="mono">"${f%.jpeg}.jpg"</td><td class="mono">photo.jpg</td><td>去掉旧扩展名再接上新的，批量改扩展名就靠它</td></tr>
+ <tr><td class="mono">"${f#photo}"</td><td class="mono">.jpeg</td><td>从开头去掉 photo</td></tr>
+</table>
+<div class="note">% 和 # 后面可以写通配符：${f%.*} 去掉最后一个点以后的部分（扩展名），${path##*/} 去掉最后一个 / 之前的部分（只留文件名）。记法：键盘上 # 在 $ 左边，去开头；% 在 $ 右边，去结尾。</div>
+</div></body></html>

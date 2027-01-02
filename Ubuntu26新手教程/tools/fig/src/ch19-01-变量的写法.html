@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">变量：给一个值起个名字（结果都是实测的）</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:28%">写法</th><th style="width:30%">作用</th><th>说明</th></tr>
+ <tr><td class="mono">name=web01</td><td>定义（赋值）</td><td><b>等号两边不能有空格</b>；名字用字母、数字、下划线，不以数字开头</td></tr>
+ <tr><td class="mono">echo $name</td><td>使用：前面加 $</td><td>→ web01</td></tr>
+ <tr><td class="mono">"${name}_backup"</td><td>名字后面紧跟文字时加大括号</td><td>→ web01_backup；写成 $name_backup 会找一个叫 name_backup 的变量（空的）</td></tr>
+ <tr><td class="mono">count=$((count + 1))</td><td>存计算结果</td><td>3 → 4（第 17 章）</td></tr>
+ <tr><td class="mono">today=$(date +%F)</td><td>存命令的输出</td><td>→ 2027-01-01</td></tr>
+ <tr><td class="mono">unset name</td><td>删除变量</td><td>之后 $name 是空的</td></tr>
+</table>
+<div class="note">用没定义过的变量不会报错，只是得到空值，所以名字打错很难发现（常见问题 2）。</div>
+</div></body></html>

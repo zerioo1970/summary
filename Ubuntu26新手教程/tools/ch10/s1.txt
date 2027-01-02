@@ -1,0 +1,18 @@
+ls /usr
+ls /usr/bin | wc -l
+ls /usr/sbin | wc -l
+ls /usr/local
+ls /usr/local/bin
+du -sh /usr 2>/dev/null
+ls /etc | wc -l
+ls -d /etc/*.d | head -8
+cat /etc/hostname
+ls /var
+ls /var/log
+head -3 /var/log/README
+du -sh /var/log 2>/dev/null
+ls /boot
+ls /opt /srv /media
+man hier | head -20
+man file-hierarchy | sed -n '1,12p'
+exit

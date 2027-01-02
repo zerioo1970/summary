@@ -1,0 +1,8 @@
+graph TB
+    A["apt update 出现 Err 或 Error"] --> B{"报错里写的是什么？"}
+    B -- "没有 Release file" --> C["Suites 或 URIs 写错了<br/>查代号和 /ubuntu/"]
+    B -- "NO_PUBKEY" --> D["Signed-By 的<br/>公钥文件不对"]
+    B -- "resolve、timed out" --> E["网络或 DNS 问题<br/>（第 75 章）"]
+    C --> F["改正后再 apt update<br/>不行就恢复 .bak"]
+    D --> F
+    E --> F

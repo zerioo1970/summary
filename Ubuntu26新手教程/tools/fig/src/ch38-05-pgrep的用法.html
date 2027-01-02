@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">pgrep：按名字找进程，输出 PID（都已实测）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:32%">写法</th><th style="width:38%">作用</th><th>实测输出</th></tr>
+ <tr><td class="mono">pgrep python3</td><td>名字是 python3 的进程的 PID</td><td class="mono">114<br>125</td></tr>
+ <tr><td class="mono">pgrep -a python3</td><td>同时显示完整命令行</td><td class="mono" style="font-size:12px">114 python3 -c x = …<br>125 python3 -m http.server 8000</td></tr>
+ <tr><td class="mono">pgrep -l yes</td><td>显示 PID 和名字</td><td class="mono">103 yes</td></tr>
+ <tr><td class="mono">pgrep -f http.server</td><td>在完整命令行里找（不只是程序名）</td><td class="mono">125</td></tr>
+ <tr><td class="mono">pgrep -u zhang -c</td><td>zhang 的进程有几个</td><td>一个数字</td></tr>
+ <tr><td class="mono">pgrep nothere</td><td>找不到</td><td>没有输出，退出码 1</td></tr>
+</table>
+<div class="note">pgrep 的退出码：找到 0、没找到 1，脚本里可以写 if pgrep -x nginx &gt;/dev/null; then …（-x 表示名字完全相同）。</div>
+</div></body></html>

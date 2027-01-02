@@ -1,0 +1,8 @@
+#b cat /u\tsh\tdoc/bas\t\t
+#b \x03
+#b ls /e\tapt/so\t
+#b \x03
+ls /etc/apt/sources.list.d/
+head -n 5 /etc/passwd
+#b ls /usr/share/doc/bash/co\t
+#b \x03

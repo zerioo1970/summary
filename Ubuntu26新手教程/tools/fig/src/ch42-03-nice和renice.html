@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">nice 启动新进程，renice 调整正在运行的进程</div>
+<table class="t" style="font-size:13.5px"><tr><th style="width:38%">命令</th><th>作用 / 实测</th></tr><tr><td class="mono">nice -n 10 命令</td><td>以 NI 10 启动新进程，STAT 里多一个 N（低优先级）</td></tr><tr><td class="mono">renice -n 15 -p PID</td><td>NI 从 10 改成 15：old priority 10, new priority 15</td></tr><tr><td class="mono">renice -n 5 -p PID</td><td>普通用户尝试提高优先级：Permission denied</td></tr><tr><td class="mono">renice -n 30 -p PID</td><td>范围外自动限制为最大值 19（实测 new priority 19）</td></tr><tr><td class="mono">sudo renice -n -5 -p PID</td><td>管理员提高优先级（⚠ 未实测）</td></tr></table>
+</div></body></html>

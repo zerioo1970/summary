@@ -1,0 +1,7 @@
+graph TB
+    A["确认 PID 和完整命令<br/>ps -p PID -o pid,user,stat,cmd"] --> B["kill PID<br/>发送 TERM 15"]
+    B --> C["等几秒，再 kill -0 PID"]
+    C --> D{"进程还在吗？"}
+    D -- "不在" --> E["完成：程序有机会<br/>保存数据和清理"]
+    D -- "还在" --> F["查日志、状态 D/T<br/>确认不是正在正常收尾"]
+    F --> G["确认卡死才 kill -KILL PID<br/>信号 9"]

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">/etc/passwd 一行一个用户，冒号分成 7 列</div>
+<div style="text-align:center;font-size:20px;margin:10px 0 14px" class="mono"><span style="background:#e3f2fd;padding:6px 8px">zhang</span>:<span style="background:#f5f5f5;padding:6px 8px">x</span>:<span style="background:#e8f5e9;padding:6px 8px">1000</span>:<span style="background:#fff3e0;padding:6px 8px">1000</span>:<span style="background:#fce4ec;padding:6px 8px">&nbsp;&nbsp;</span>:<span style="background:#ede7f6;padding:6px 8px">/home/zhang</span>:<span style="background:#fffde7;padding:6px 8px">/bin/bash</span></div>
+<table class="t" style="font-size:13.5px">
+<tr><th style="width:8%">列</th><th style="width:22%">这一行的值</th><th>含义</th></tr>
+<tr><td>1</td><td class="mono">zhang</td><td>用户名</td></tr>
+<tr><td>2</td><td class="mono">x</td><td>密码占位。真正的密码（加密后的）在 /etc/shadow 里</td></tr>
+<tr><td>3</td><td class="mono">1000</td><td>UID，用户编号</td></tr>
+<tr><td>4</td><td class="mono">1000</td><td>GID，主组的编号（这里是同名的组 zhang）</td></tr>
+<tr><td>5</td><td>（空）</td><td>说明，一般写全名。lisi 那一行是 李四,,,</td></tr>
+<tr><td>6</td><td class="mono">/home/zhang</td><td>家目录，登录后所在的目录，也就是 ~</td></tr>
+<tr><td>7</td><td class="mono">/bin/bash</td><td>登录后运行的 Shell；/usr/sbin/nologin 表示不允许登录</td></tr>
+</table>
+<div class="note">第 21 章的 cut -d: -f1,7 /etc/passwd 取的就是第 1 列和第 7 列。这个文件所有人都能读，但只有 root 能改，要改用 usermod 等命令，不要直接编辑。</div>
+</div></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">发行版 = 内核 + 工具 + 软件 + 安装和更新服务</div>
+<div class="sub">以 Ubuntu 26.04 LTS 为例，这六块由 Ubuntu 挑选、编译、测试后一起发布</div>
+<div class="grid g3">
+ <div class="card c-kern"><h3>① Linux 内核</h3><p>Ubuntu 在官方内核上加了补丁，版本写成 <span class="mono">7.0.0-56-generic</span></p></div>
+ <div class="card c-tool"><h3>② 基本工具</h3><p>bash、ls、cp、sudo 等命令；26.04 的基本命令换成了 Rust 写的 uutils</p></div>
+ <div class="card c-tool"><h3>③ 软件包管理</h3><p>apt 和 dpkg，软件打包成 <span class="mono">.deb</span> 文件，装、删、升级都靠它</p></div>
+ <div class="card c-app"><h3>④ 软件源</h3><p>Ubuntu 的服务器上放着几万个已经编译好的软件包，一条命令就能装</p></div>
+ <div class="card c-app"><h3>⑤ 安装程序和默认配置</h3><p>装系统的向导、默认用户、默认开的服务、默认的配置文件</p></div>
+ <div class="card c-user"><h3>⑥ 更新和安全支持</h3><p>按固定时间发布新版本；LTS 版本提供 5 年安全更新</p></div>
+</div>
+<div class="down">↓ 组装在一起</div>
+<div class="result">Ubuntu 26.04 LTS（一个发行版）</div>
+</div></body></html>

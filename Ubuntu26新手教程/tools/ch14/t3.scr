@@ -1,0 +1,9 @@
+run nano /etc/wsl.conf
+shot ro-open
+keys x
+shot ro-type
+keys \x0f\r
+shot ro-save
+keys \x18
+keys n
+wait 1

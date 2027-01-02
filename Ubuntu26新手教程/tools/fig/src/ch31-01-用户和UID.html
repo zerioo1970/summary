@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">系统用编号认人：每个用户有一个 UID，名字只是给人看的</div>
+<div class="grid g3">
+ <div class="card c-kern"><h3>root　UID 0</h3><p>超级用户，系统里权限最高，能读写任何文件、结束任何进程</p><p style="margin-top:6px">WSL 里平时不用它登录，需要时用 sudo（第 33 章）</p></div>
+ <div class="card c-ubu"><h3>系统账号　UID 1–999</h3><p>给服务程序用的，如 daemon、_chrony、polkitd</p><p style="margin-top:6px">Shell 是 /usr/sbin/nologin，不能登录</p><p style="margin-top:6px">实测 27 个账号里 23 个是 nologin</p></div>
+ <div class="card c-tool"><h3>普通用户　UID 1000 起</h3><p>给人用的。第 5 章建的 zhang 是 1000，再建的用户依次是 1001、1002……</p><p style="margin-top:6px">只能管自己家目录里的东西</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:13.5px">
+ <tr><th style="width:26%">命令</th><th>实测输出</th></tr>
+ <tr><td class="mono">whoami</td><td class="mono">zhang</td></tr>
+ <tr><td class="mono">id zhang</td><td class="mono" style="font-size:12.5px">uid=1000(zhang) gid=1000(zhang) groups=1000(zhang),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)</td></tr>
+ <tr><td class="mono">id root</td><td class="mono">uid=0(root) gid=0(root) groups=0(root)</td></tr>
+</table>
+<div class="note">文件记录的是属主的 UID 而不是名字。ls -l 显示名字，是因为它去 /etc/passwd 查了这个编号对应谁。</div>
+</div></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">把参数交给别的命令：用 "$@"（实测 ./each.sh "my file.txt" b.txt）</div>
+<div class="grid g3">
+ <div class="card c-kern"><h3>$@（不加引号）</h3><p class="mono">[my]<br>[file.txt]<br>[b.txt]</p><p style="margin-top:6px">带空格的参数被拆开了，变成 3 个</p></div>
+ <div class="card c-tool"><h3>"$@"</h3><p class="mono">[my file.txt]<br>[b.txt]</p><p style="margin-top:6px">原样保持 2 个参数，<b>几乎总是用它</b></p></div>
+ <div class="card c-user"><h3>"$*"</h3><p class="mono">[my file.txt b.txt]</p><p style="margin-top:6px">合成 1 个，中间用空格连接，只在要拼成一句话时用</p></div>
+</div>
+<div class="note">printf '[%s]\n' 会把收到的每个参数单独放进一对方括号，所以方括号有几对，就说明命令收到了几个参数。</div>
+</div></body></html>

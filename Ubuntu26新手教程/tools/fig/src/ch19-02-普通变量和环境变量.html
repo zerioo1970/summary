@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">普通变量只在当前 bash 里有效，export 以后才会传给它启动的程序</div>
+<div style="display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;gap:6px">
+ <div class="card c-ubu"><h3>当前的 bash</h3><p class="mono">city=Beijing</p><p style="margin-top:6px">普通变量（也叫 Shell 变量）</p><p class="mono" style="margin-top:8px">export city</p><p style="margin-top:6px">变成环境变量</p></div>
+ <div style="text-align:center;font-size:13px;color:#555">启动<br><span style="font-size:24px;color:#888">→</span><br>程序</div>
+ <div class="card c-app"><h3>bash -c 'echo $city'</h3><p>export 之前：<span class="mono">child sees: []</span></p><p style="margin-top:6px">export 之后：<span class="mono">child sees: [Beijing]</span></p><p style="margin-top:8px">（实测）</p></div>
+</div>
+<table class="t" style="margin-top:14px;font-size:14px">
+ <tr><th style="width:30%">写法</th><th>效果</th></tr>
+ <tr><td class="mono">export 名字=值</td><td>定义并导出，一步完成</td></tr>
+ <tr><td class="mono">名字=值 命令</td><td>只给这一条命令设置，不影响当前 bash，例如 <span class="mono">TZ=Asia/Shanghai date</span></td></tr>
+ <tr><td class="mono">env、printenv 名字</td><td>列出全部环境变量、看一个环境变量</td></tr>
+</table>
+<div class="note">传递只有一个方向：父传子。子程序改了自己的环境变量，不会影响启动它的 bash。关掉窗口后，这里设置的一切都没有了，要长期生效写进 ~/.bashrc（第 20 章）。</div>
+</div></body></html>

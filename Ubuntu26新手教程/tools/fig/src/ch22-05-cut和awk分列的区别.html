@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">同一行 a␣␣␣b␣␣␣␣c，cut 和 awk 切出来的列不一样（实测）</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>cut -d' ' -f2</h3><p>每个空格都切一刀：</p><p class="mono" style="margin-top:6px">第 1 列 a<br>第 2 列 （空）<br>第 3 列 （空）<br>第 4 列 b …</p><p style="margin-top:6px">输出：空行</p></div>
+ <div class="card c-tool"><h3>awk '{print $2}'</h3><p>连续的空格、Tab 当成一个分隔，行首行尾的空白不算：</p><p class="mono" style="margin-top:6px">第 1 列 a<br>第 2 列 b<br>第 3 列 c</p><p style="margin-top:6px">输出：b</p></div>
+</div>
+<div class="note">所以 ls -l、df、ps 这类用空格对齐的输出，取列用 awk：ls -l … | awk '{print $5, $9}' 实测输出 22 /etc/hostname。</div>
+</div></body></html>

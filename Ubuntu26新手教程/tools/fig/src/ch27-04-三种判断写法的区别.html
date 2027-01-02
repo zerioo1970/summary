@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">[ ]、[[ ]]、(( )) 三种写法的区别（都已实测）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:26%"></th><th style="width:25%">[ ]</th><th style="width:25%">[[ ]]</th><th>(( ))</th></tr>
+ <tr><td>是什么</td><td>命令（test）</td><td>bash 的关键字</td><td>bash 的算术判断</td></tr>
+ <tr><td>变量不加引号、值为空</td><td>报 unary operator expected</td><td>正常，按空处理</td><td>按 0 处理</td></tr>
+ <tr><td>通配符匹配</td><td>不支持</td><td class="mono">[[ $f == *.log ]] → 0</td><td>—</td></tr>
+ <tr><td>正则匹配</td><td>不支持</td><td class="mono">[[ $ip =~ ^192\.168\. ]]</td><td>—</td></tr>
+ <tr><td>里面写 &amp;&amp; ||</td><td>不行，要写在外面</td><td class="mono">[[ -f a &amp;&amp; -d b ]]</td><td class="mono">(( a &gt; 1 &amp;&amp; a &lt; 9 ))</td></tr>
+ <tr><td>写 10 &gt; 9</td><td>变成重定向，建出文件 9</td><td>按文字比较，结果是 1（不成立！）</td><td>按数值比较，结果 0</td></tr>
+ <tr><td>/bin/sh（dash）能用吗</td><td>能</td><td>不能</td><td>不能</td></tr>
+</table>
+<div class="note">本书的建议：判断文件和文字用 [[ ]]，比较数字用 (( ))。看别人的脚本时会大量遇到 [ ]，要认识它的写法和坑。</div>
+</div></body></html>

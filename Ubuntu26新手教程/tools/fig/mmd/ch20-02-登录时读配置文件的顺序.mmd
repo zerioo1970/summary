@@ -1,0 +1,8 @@
+graph TB
+    A["打开 Ubuntu 窗口<br/>（登录 Shell）"] --> B["/etc/profile<br/>（系统的，所有用户）"]
+    B --> C{"家目录里有<br/>~/.bash_profile 吗？"}
+    C -- "有" --> D["只读 ~/.bash_profile<br/>~/.profile 被跳过"]
+    C -- "没有（Ubuntu 默认）" --> E["读 ~/.profile<br/>设置 PATH 等"]
+    E --> F["~/.profile 开头读 ~/.bashrc<br/>别名、提示符、历史记录"]
+    F --> G["~/.bashrc 读 ~/.bash_aliases<br/>（有这个文件才读）"]
+    G --> H["显示提示符，等你输入"]

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">[ ] 里常用的判断条件（成立时退出码 0）</div>
+<div class="grid g2">
+<table class="t" style="font-size:13.5px">
+ <tr><th colspan="2">文件</th></tr>
+ <tr><td class="mono" style="width:32%">-e 路径</td><td>存在（文件、目录都算）</td></tr>
+ <tr><td class="mono">-f 路径</td><td>存在，并且是普通文件</td></tr>
+ <tr><td class="mono">-d 路径</td><td>存在，并且是目录</td></tr>
+ <tr><td class="mono">-s 文件</td><td>存在，并且不是空的</td></tr>
+ <tr><td class="mono">-r -w -x</td><td>当前用户能读、能写、能执行</td></tr>
+ <tr><th colspan="2">组合</th></tr>
+ <tr><td class="mono">! 条件</td><td>不成立</td></tr>
+ <tr><td class="mono">[ A ] &amp;&amp; [ B ]</td><td>两个都成立</td></tr>
+ <tr><td class="mono">[ A ] || [ B ]</td><td>至少一个成立</td></tr>
+</table>
+<table class="t" style="font-size:13.5px">
+ <tr><th colspan="2">文字（字符串）</th></tr>
+ <tr><td class="mono" style="width:36%">"$a" = "文字"</td><td>相同</td></tr>
+ <tr><td class="mono">"$a" != "文字"</td><td>不同</td></tr>
+ <tr><td class="mono">-z "$a"</td><td>是空的（zero）</td></tr>
+ <tr><td class="mono">-n "$a"</td><td>不是空的</td></tr>
+ <tr><th colspan="2">整数</th></tr>
+ <tr><td class="mono">-eq　-ne</td><td>等于、不等于</td></tr>
+ <tr><td class="mono">-gt　-ge</td><td>大于、大于等于</td></tr>
+ <tr><td class="mono">-lt　-le</td><td>小于、小于等于</td></tr>
+</table>
+</div>
+<div class="note">比较数字用 -gt 这些字母，比较文字用 = 和 !=，不要混用。只能比较整数：[ 10 -eq 10.0 ] 实测报 integer expected。</div>
+</div></body></html>

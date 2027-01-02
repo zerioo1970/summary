@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">top 运行时的常用按键（区分大小写）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:14%">按键</th><th>作用</th></tr>
+ <tr><td class="mono">q</td><td>退出</td></tr>
+ <tr><td class="mono">P</td><td>按 %CPU 排序（默认）</td></tr>
+ <tr><td class="mono">M</td><td>按 %MEM 排序（实测 python3 跳到第一行）</td></tr>
+ <tr><td class="mono">1</td><td>每个 CPU 核心单独一行，再按一次合并</td></tr>
+ <tr><td class="mono">c</td><td>COMMAND 列显示完整命令行，再按一次只显示程序名</td></tr>
+ <tr><td class="mono">u</td><td>只看某个用户的进程（会提示输入用户名）</td></tr>
+ <tr><td class="mono">k</td><td>结束一个进程：提示 PID to signal/kill [default pid = 最上面那个]（第 41 章）</td></tr>
+ <tr><td class="mono">空格</td><td>马上刷新</td></tr>
+ <tr><td class="mono">h</td><td>帮助</td></tr>
+</table>
+<div class="note">启动时就指定：top -o %MEM 按内存排序；top -u zhang 只看 zhang；top -b -n 1 不进入交互界面，输出一次就结束，可以接管道、写进日志。</div>
+</div></body></html>

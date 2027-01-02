@@ -1,0 +1,7 @@
+graph TB
+    A["备份：sudo cp ubuntu.sources ubuntu.sources.bak"] --> B["用 sed 替换两处 URIs<br/>archive 和 security 换成镜像地址"]
+    B --> C["grep 检查：URIs 都变了<br/>Suites 没被改坏"]
+    C --> D["sudo apt update"]
+    D --> E{"每行都是 Get 或 Hit<br/>并且是镜像的地址吗？"}
+    E -- "是" --> F["完成，之后 apt 都从镜像下载"]
+    E -- "有 Err" --> G["按报错处理<br/>不行就把 .bak 复制回来"]

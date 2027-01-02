@@ -1,0 +1,22 @@
+run cd ch14 && printf "server_name=web01\nport=8080\nroot=/var/www/html\n" > app.conf && nano app.conf
+keys \e[B
+keys \e[F
+keys \x7f
+keys 1
+shot modified
+keys \x0f
+shot writeout
+keys \r
+shot wrote
+keys \x17
+keys root
+shot search
+keys \r
+keys \x0b
+shot cut
+keys \x15
+shot paste
+keys \x18
+shot exit-prompt
+keys n
+wait 1

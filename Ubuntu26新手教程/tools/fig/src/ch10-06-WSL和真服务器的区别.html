@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">WSL 里这几个目录和真服务器不一样</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:16%">目录</th><th style="width:40%">真服务器 / 虚拟机</th><th>WSL</th></tr>
+ <tr><td class="mono">/boot</td><td>内核文件 vmlinuz、initrd 和 GRUB 配置，开机必需</td><td><b>空的</b>（实测）。内核由 Windows 提供（第 1 章图 1-7）</td></tr>
+ <tr><td class="mono">/mnt</td><td>空的，临时挂载磁盘时用</td><td>Windows 的盘挂在这里：/mnt/c、/mnt/d（第 3、5 章）</td></tr>
+ <tr><td class="mono">/etc/fstab</td><td>开机自动挂载的磁盘清单（第 55 章）</td><td>只有一行注释，根目录由 WSL 挂载</td></tr>
+ <tr><td class="mono">/etc/hosts、/etc/resolv.conf</td><td>自己配置</td><td>WSL 每次启动时自动生成（第 6 章、第 65 章）</td></tr>
+ <tr><td class="mono">/usr/lib/wsl</td><td>没有</td><td>WSL 首次设置的脚本等（第 5 章）</td></tr>
+</table>
+<div class="note">除了这几处，目录结构和真服务器完全相同，所以在 WSL 里学的「去哪里找什么」，在服务器上照样适用。</div>
+</div></body></html>

@@ -1,0 +1,6 @@
+graph TB
+    A["要打开<br/>/mnt/c/Users/zhang/a.txt"] --> B["从根目录 / 开始<br/>（Ubuntu 的虚拟磁盘）"]
+    B --> C["进入 mnt 目录<br/>（还在 Ubuntu 的磁盘上）"]
+    C --> D["进入 c：这是挂载点<br/>转到 Windows 的 C 盘"]
+    D --> E["进入 Users、zhang<br/>（在 C 盘上）"]
+    E --> F["找到 a.txt<br/>实际是 C:\Users\zhang\a.txt"]

@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">--help 的输出怎么读（以 head --help 为例）</div>
+<div class="term" style="border-radius:8px"><span class="n">1</span>Print the first 10 lines of each FILE to standard output.
+With more than one FILE, precede each with a header giving the file name.
+With no FILE, or when FILE is -, read standard input.
+
+<span class="n">2</span><span class="y">Usage: head [FLAG]... [FILE]...</span>
+
+<span class="n">3</span>Options:
+  <span class="g">-c, --bytes &lt;[-]NUM&gt;</span>   print the first NUM bytes of each file;
+  <span class="g">-n, --lines &lt;[-]NUM&gt;</span>   print the first NUM lines instead of the first 10;
+  ……
+  <span class="g">-h, --help</span>             Print help
+  <span class="g">-V, --version</span>          Print version</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><td style="width:36px">①</td><td>一句话说明：显示每个文件的前 10 行；不给文件时读键盘输入</td></tr>
+ <tr><td>②</td><td><b>用法（Usage）</b>：命令的格式。大写的 FLAG、FILE 表示「换成你自己的」</td></tr>
+ <tr><td>③</td><td><b>选项列表</b>：左边是短选项和对应的长选项，&lt;NUM&gt; 表示要跟一个数字；右边是说明</td></tr>
+</table>
+<table class="t" style="margin-top:10px;font-size:14px">
+ <tr><th style="width:22%">用法里的符号</th><th>意思</th><th style="width:30%">例子</th></tr>
+ <tr><td class="mono">[ ]</td><td>方括号里的可以不写</td><td class="mono">[FILE] 文件可写可不写</td></tr>
+ <tr><td class="mono">...</td><td>前面那一项可以写多个</td><td class="mono">[FILE]... 可以写好几个文件</td></tr>
+ <tr><td class="mono">&lt; &gt; 或大写单词</td><td>换成实际的值，不要照抄</td><td class="mono">-n &lt;NUM&gt; → -n 5</td></tr>
+ <tr><td class="mono">a|b</td><td>二选一</td><td class="mono">[-l|--long]</td></tr>
+</table>
+<div class="caption">实测输出（中间省略了几行）。</div>
+</div></body></html>

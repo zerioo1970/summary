@@ -1,0 +1,5 @@
+graph TB
+    A["软件源（仓库）<br/>archive.ubuntu.com<br/>存着几万个 .deb 和一份索引"] -- "sudo apt update<br/>只下载索引" --> B["本机的软件索引<br/>/var/lib/apt/lists/（实测 171M）"]
+    B -- "sudo apt install nginx<br/>查索引，算出依赖" --> C["从软件源下载需要的 .deb<br/>放在 /var/cache/apt/archives/"]
+    C --> D["交给 dpkg 一个个安装<br/>文件放进系统，运行安装脚本"]
+    D --> E["记录到 dpkg 的数据库<br/>dpkg -l 能看到"]

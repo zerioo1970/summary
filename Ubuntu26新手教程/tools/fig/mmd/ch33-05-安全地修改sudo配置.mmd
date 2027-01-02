@@ -1,0 +1,8 @@
+graph TB
+    A["需要改 sudo 的规则"] --> B["不改 /etc/sudoers 本身<br/>在 /etc/sudoers.d/ 里新建一个文件"]
+    B --> C["sudo visudo -f /etc/sudoers.d/zhang<br/>保存时自动检查语法"]
+    C --> D["sudo visudo -c<br/>检查全部配置"]
+    D --> E{"parsed OK 吗？"}
+    E -- "是" --> F["新开一个窗口<br/>试 sudo -l 确认"]
+    E -- "不是" --> G["按报错的文件名和行号改正<br/>或删掉这个文件"]
+    G --> D

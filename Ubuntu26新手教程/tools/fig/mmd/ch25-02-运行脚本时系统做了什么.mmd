@@ -1,0 +1,8 @@
+graph TB
+    A["输入 ./hello.sh 回车"] --> B{"文件有执行权限 x 吗？"}
+    B -- "没有" --> C["Permission denied<br/>退出码 126"]
+    B -- "有" --> D{"第一行是 #! 开头吗？"}
+    D -- "是，#!/bin/bash" --> E{"/bin/bash 存在吗？"}
+    E -- "存在" --> F["实际运行：/bin/bash ./hello.sh"]
+    E -- "不存在（拼错、行尾有 ^M）" --> G["bad interpreter<br/>退出码 126"]
+    D -- "没有第一行" --> H["bash 自己接着运行它<br/>（不推荐依赖这一点）"]

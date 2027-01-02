@@ -1,0 +1,17 @@
+[Unit]
+Description=Chapter 46 demo worker
+After=network.target
+
+[Service]
+Type=simple
+User=zhang
+WorkingDirectory=/home/zhang/ch46
+ExecStart=/home/zhang/ch46/worker.sh
+Restart=on-failure
+RestartSec=3s
+MemoryMax=100M
+CPUQuota=25%
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

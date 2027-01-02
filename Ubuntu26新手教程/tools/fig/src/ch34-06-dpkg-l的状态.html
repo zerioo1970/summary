@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">dpkg -l 每行开头的两个字母</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:12%">状态</th><th style="width:32%">含义</th><th>什么时候会见到</th></tr>
+ <tr><td class="mono">ii</td><td>想要安装 · 已经装好</td><td>正常状态，绝大多数都是这个</td></tr>
+ <tr><td class="mono">iU</td><td>想要安装 · 只解压了、没配置</td><td>dpkg -i 时缺依赖（实测 nginx 就是 iU）</td></tr>
+ <tr><td class="mono">iF</td><td>想要安装 · 配置失败</td><td>安装脚本出错</td></tr>
+ <tr><td class="mono">rc</td><td>已删除 · 配置文件还留着</td><td>apt remove 以后（第 35 章，purge 才删干净）</td></tr>
+</table>
+<div class="note">第一个字母是「你想要它怎样」（i 安装、r 删除、h 保持），第二个是「实际怎样」（i 装好、c 只剩配置文件、U 已解压、F 配置失败）。看到不是 ii 也不是 rc 的，说明安装没完成，用 sudo apt --fix-broken install 修复。</div>
+</div></body></html>

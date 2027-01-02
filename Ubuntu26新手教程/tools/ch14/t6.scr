@@ -1,0 +1,7 @@
+run cd ch14 && cp app.conf t.conf && nano t.conf
+keys x
+keys \x13
+shot ctrl-s
+keys \x1a
+wait 1
+shot ctrl-z

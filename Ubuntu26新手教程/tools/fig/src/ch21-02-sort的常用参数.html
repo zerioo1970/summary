@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">sort 默认按「文字」一个字符一个字符比，比数字大小要加 -n</div>
+<div class="grid g3">
+ <div class="card c-user"><h3>原文件 n.txt</h3><p class="mono">10<br>9<br>100<br>2</p></div>
+ <div class="card c-kern"><h3>sort（按文字）</h3><p class="mono">10<br>100<br>2<br>9</p><p style="margin-top:6px">先比第一个字符：1 &lt; 2 &lt; 9</p></div>
+ <div class="card c-tool"><h3>sort -n（按数值）</h3><p class="mono">2<br>9<br>10<br>100</p><p style="margin-top:6px">加 -r 倒过来：100 10 9 2</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:26%">参数</th><th>作用（都已实测）</th></tr>
+ <tr><td class="mono">-n</td><td>按数值大小排</td></tr>
+ <tr><td class="mono">-r</td><td>倒序，从大到小</td></tr>
+ <tr><td class="mono">-t, -k5</td><td>以逗号分列，按第 5 列排；只比第 5 列写 -k5,5</td></tr>
+ <tr><td class="mono">-u</td><td>排完去掉重复的行（配合 -k 时，按那一列判断重复，会丢行！）</td></tr>
+ <tr><td class="mono">-o 文件</td><td>结果写回文件。不要用 sort f &gt; f，那样会把 f 清空</td></tr>
+</table>
+</div></body></html>

@@ -1,0 +1,36 @@
+mkdir -p ~/ch15 && cd ~/ch15
+touch a1.txt a2.txt a10.txt b1.txt B2.txt data.csv report-2027-01.log report-2027-02.log .hidden.txt
+ls
+ls *.txt
+ls a*
+ls a?.txt
+ls a??.txt
+ls [ab]1.txt
+ls report-2027-0[12].log
+ls [A-Z]*
+ls *.xls
+echo *.txt
+echo '*.txt'
+echo *
+ls .*.txt
+touch "my file.txt"
+ls
+ls my file.txt
+ls "my file.txt"
+ls 'my file.txt'
+ls my\ file.txt
+echo $HOME
+echo "$HOME"
+echo '$HOME'
+echo \$HOME
+echo "a     b"
+echo a     b
+echo "It's ok"
+echo 'say "hi"'
+echo 'It\'s'
+^C
+echo "today is $(date +%F)"
+echo 'today is $(date +%F)'
+rm "my file.txt"
+ls
+exit

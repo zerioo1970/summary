@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">文件名里有空格：xargs 默认按空格拆开，要改用 -print0 和 -0</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>find … | xargs wc -l</h3><p>收到：<span class="mono">site/my notes.txt</span></p><p style="margin-top:6px">按空格拆成两个参数：<span class="mono">site/my</span> 和 <span class="mono">notes.txt</span></p><p class="mono" style="font-size:12.5px;margin-top:6px">wc: site/my: No such file or directory<br>wc: notes.txt: No such file or directory</p></div>
+ <div class="card c-tool"><h3>find … -print0 | xargs -0 wc -l</h3><p>find 用一个特殊的「空字符」分隔文件名，xargs -0 也按空字符拆</p><p style="margin-top:6px">空格保持原样</p><p class="mono" style="font-size:12.5px;margin-top:6px">1 site/my notes.txt</p></div>
+</div>
+<div class="note">-print0 和 -0 必须成对使用。用 find 的 -exec … {} + 也不怕空格。</div>
+</div></body></html>

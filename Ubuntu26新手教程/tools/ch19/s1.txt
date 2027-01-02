@@ -1,0 +1,35 @@
+mkdir -p ~/ch19 && cd ~/ch19
+name=web01
+echo $name
+echo "server: $name"
+name = web02
+echo "${name}_backup"
+echo "$name_backup"
+count=3
+count=$((count + 1))
+echo $count
+today=$(date +%F)
+echo "backup-$today.tar"
+unset name
+echo "[$name]"
+city=Beijing
+bash -c 'echo "child sees: [$city]"'
+export city
+bash -c 'echo "child sees: [$city]"'
+env | grep city
+printenv HOME
+echo $PATH
+echo $PATH | tr ':' '\n'
+type ls
+mkdir -p ~/bin
+printf '#!/bin/bash\necho "hello from my tool"\n' > ~/bin/mytool
+chmod +x ~/bin/mytool
+mytool
+~/bin/mytool
+PATH="$HOME/bin:$PATH"
+mytool
+type mytool
+LANG=C ls /nosuch
+TZ=Asia/Shanghai date
+date
+exit

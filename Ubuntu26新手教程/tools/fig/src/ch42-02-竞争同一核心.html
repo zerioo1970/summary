@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">两个 yes 固定在同一个 CPU 核心：nice 0 和 nice 15 的实测差距</div>
+<div class="card c-user"><p class="mono">taskset -c 0 yes &gt;/dev/null &amp;<br>taskset -c 0 nice -n 15 yes &gt;/dev/null &amp;<br><br>&nbsp;&nbsp;PID&nbsp; NI %CPU&nbsp;&nbsp;&nbsp;&nbsp; TIME CMD<br>&nbsp;&nbsp;195&nbsp;&nbsp;&nbsp;0 96.2 00:00:04 yes<br>&nbsp;&nbsp;196&nbsp; 15&nbsp; 3.6 00:00:00 yes</p></div>
+<div class="note">taskset -c 0 把两个进程都限制在第 0 个核心，否则 8 核机器会各用一个核心、根本不争。nice 不是硬限制：它只改变争用时分到的份额。</div>
+</div></body></html>

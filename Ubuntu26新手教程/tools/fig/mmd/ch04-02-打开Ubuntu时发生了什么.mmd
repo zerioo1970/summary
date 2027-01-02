@@ -1,0 +1,8 @@
+graph TB
+    A["你在开始菜单<br/>打开 Ubuntu 26.04 LTS"] --> B["wsl.exe 请 WSL 服务<br/>启动 Ubuntu-26.04"]
+    B --> C{"WSL 2 虚拟机<br/>已经在运行吗？"}
+    C -- "没有" --> D["启动虚拟机和 Linux 内核<br/>（一般一两秒）"]
+    C -- "已经在运行" --> E["挂载 Ubuntu-26.04 的<br/>ext4.vhdx 作为根目录"]
+    D --> E
+    E --> F["启动 systemd<br/>（第 45 章）"]
+    F --> G["以你的用户身份启动 bash<br/>显示提示符"]

@@ -1,0 +1,9 @@
+graph TB
+    A["输入 命令 回车"] --> B["前台运行<br/>占着窗口"]
+    A2["输入 命令 &"] --> D["后台运行 Running<br/>提示符马上回来"]
+    B -- "Ctrl+Z" --> C["暂停 Stopped<br/>不占 CPU，也不往前走"]
+    C -- "bg" --> D
+    C -- "fg" --> B
+    D -- "fg" --> B
+    B -- "Ctrl+C 或运行完" --> E["结束"]
+    D -- "kill %N 或运行完（Done）" --> E

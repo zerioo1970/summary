@@ -1,0 +1,38 @@
+mkdir -p ~/ch17 && cd ~/ch17
+echo {a,b,c}
+echo file-{a,b,c}.txt
+echo {1..5}
+echo {01..12}
+echo {a..e}
+echo report-{2026,2027}-{01,02}.log
+mkdir -p proj/{src,docs,logs}
+ls proj
+touch app.conf
+cp app.conf{,.bak}
+ls
+echo ~
+echo ~/ch17
+echo $USER
+echo "I am $USER, home is $HOME"
+echo "now in $(pwd)"
+echo "today: $(date +%Y-%m-%d)"
+echo "files: $(ls | wc -l)"
+echo $((3 + 4))
+echo $((10 / 3))
+echo $((10 % 3))
+echo $((2 ** 10))
+n=5
+echo $((n * 2))
+x=3
+echo {1..$x}
+p='*.conf*'
+echo $p
+echo "$p"
+msg="hello     world"
+echo $msg
+echo "$msg"
+set -x
+echo ~/proj/{src,docs} $((1+1))
+set +x
+echo {a, b}
+exit

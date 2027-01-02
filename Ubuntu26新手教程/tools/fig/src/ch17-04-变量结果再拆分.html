@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">变量替换以后还会再被拆分一次：所以变量要加双引号</div>
+<div class="term" style="border-radius:8px"><span class="p">zhang@ZHANG-PC:~/ch17$</span> msg="hello     world"
+<span class="p">zhang@ZHANG-PC:~/ch17$</span> echo $msg
+hello world
+<span class="p">zhang@ZHANG-PC:~/ch17$</span> echo "$msg"
+hello     world
+<span class="p">zhang@ZHANG-PC:~/ch17$</span> p='*.conf*'
+<span class="p">zhang@ZHANG-PC:~/ch17$</span> echo $p
+app.conf app.conf.bak
+<span class="p">zhang@ZHANG-PC:~/ch17$</span> echo "$p"
+*.conf*</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:24%">写法</th><th>发生了什么</th></tr>
+ <tr><td class="mono">echo $msg</td><td>换成 hello     world 以后，又按空格拆成两个参数，多个空格没了（图 17-1 第⑤步）</td></tr>
+ <tr><td class="mono">echo $p</td><td>换成 *.conf* 以后，又被当成通配符展开成了文件名（第⑥步）</td></tr>
+ <tr><td class="mono">"$msg"、"$p"</td><td>双引号挡住了第⑤⑥步，变量的值原样交给命令</td></tr>
+</table>
+<div class="note">规则：用变量时，除非你明确想要它被拆开或展开，否则一律写成 "$变量"。文件名里有空格时，这条规则能救命（第 19、30 章）。</div>
+</div></body></html>

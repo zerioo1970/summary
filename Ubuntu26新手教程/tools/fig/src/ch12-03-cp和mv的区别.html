@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">cp 和 mv：执行完以后原来的还在不在</div>
+<div class="grid g2">
+ <div class="card c-app"><h3>cp 复制</h3><p class="mono">cp notes.txt backup/</p><div class="down">↓</div><p>notes.txt <b>还在</b><br>backup/notes.txt 是新的一份</p><p style="margin-top:6px">两份互不相干，改一份另一份不变</p><p style="margin-top:6px">复制目录要加 <span class="mono">-r</span></p></div>
+ <div class="card c-ubu"><h3>mv 移动 / 改名</h3><p class="mono">mv notes.txt backup/</p><div class="down">↓</div><p>notes.txt <b>没有了</b><br>它搬到了 backup/notes.txt</p><p style="margin-top:6px">同一个目录里 mv 就是改名：<span class="mono">mv notes.txt todo.txt</span></p><p style="margin-top:6px">移动目录不用加 -r</p></div>
+</div>
+<div class="note">相同点：目标已有同名文件时，两者都会<b>直接覆盖、不提示</b>（实测）。加 -i 才会先问：<span class="mono">cp: overwrite 'backup/index.html'?</span></div>
+</div></body></html>

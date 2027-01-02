@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">镜像源：国内的服务器定时复制一份官方软件源</div>
+<div style="display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;gap:6px">
+ <div class="card c-ubu"><h3>官方软件源</h3><p class="mono" style="font-size:12.5px">archive.ubuntu.com<br>security.ubuntu.com</p><p style="margin-top:6px">服务器在国外，国内访问常常很慢</p></div>
+ <div style="text-align:center;font-size:13px;color:#555">每隔几小时<br><span style="font-size:24px;color:#888">→</span><br>同步</div>
+ <div class="card c-tool"><h3>国内镜像</h3><p class="mono" style="font-size:12.5px">mirrors.tuna.tsinghua.edu.cn<br>mirrors.aliyun.com<br>mirrors.ustc.edu.cn</p><p style="margin-top:6px">内容和官方完全一样</p></div>
+ <div style="text-align:center;font-size:13px;color:#555">apt<br><span style="font-size:24px;color:#888">→</span><br>下载</div>
+ <div class="card c-user"><h3>你的 WSL</h3><p>只改 ubuntu.sources 里的 URIs</p><p style="margin-top:6px">索引和软件都从镜像下载</p></div>
+</div>
+<div class="note">为什么可以放心用镜像：索引带着 Ubuntu 的数字签名（Signed-By），镜像改不了内容，被改过的话 apt 会拒绝（第 34 章）。镜像可能比官方晚几个小时，安全更新想最快拿到，security 那一段也可以继续用官方地址。</div>
+</div></body></html>

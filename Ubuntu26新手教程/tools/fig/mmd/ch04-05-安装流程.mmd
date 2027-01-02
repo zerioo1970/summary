@@ -1,0 +1,7 @@
+graph TB
+    A["管理员 PowerShell 里运行<br/>wsl --install Ubuntu-26.04"] --> B{"提示要重新启动<br/>电脑吗？"}
+    B -- "是（第一次装 WSL）" --> C["重启电脑后<br/>再运行一次同一条命令"]
+    B -- "否（WSL 已装好）" --> D["下载并安装<br/>Ubuntu 26.04 LTS"]
+    C --> D
+    D --> E["自动启动 Ubuntu-26.04<br/>做首次设置"]
+    E --> F["出现 Create a default<br/>Unix user account<br/>→ 接着看第 5 章"]

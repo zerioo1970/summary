@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">三种把命令写在一行的办法</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:12%">符号</th><th style="width:26%">意思</th><th style="width:34%">例子</th><th>结果（实测）</th></tr>
+ <tr><td class="mono"><b>;</b></td><td>依次运行，不管成败</td><td class="mono">echo one; echo two; ls /nosuch; echo three</td><td>四条都运行了，中间那条报错也不影响后面</td></tr>
+ <tr><td class="mono"><b>&amp;&amp;</b></td><td>前一条<b>成功</b>才运行后一条</td><td class="mono">mkdir logs &amp;&amp; echo "created"</td><td>第一次输出 created；第二次 mkdir 报 File exists，echo 没运行</td></tr>
+ <tr><td class="mono"><b>||</b></td><td>前一条<b>失败</b>才运行后一条</td><td class="mono">cd /nosuch || echo "cd failed"</td><td>cd 报错，然后输出 cd failed</td></tr>
+</table>
+<div class="grid g2" style="margin-top:12px">
+ <div class="card c-tool"><h3>&amp;&amp; 的典型用法：一串步骤，错一步就停</h3><p class="mono">cd ~/ch18 &amp;&amp; mkdir -p a &amp;&amp; cd a &amp;&amp; pwd</p></div>
+ <div class="card c-kern"><h3>; 的风险：错了也继续</h3><p class="mono">cd /nosuch; rm *</p><p>cd 失败了，rm 还是会在<b>原来的目录</b>里运行</p></div>
+</div>
+</div></body></html>

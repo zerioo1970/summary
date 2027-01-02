@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">把用户加进组：usermod -aG，千万别漏了 a（实测 wangwu）</div>
+<div class="grid g2">
+ <div class="card c-tool"><h3>sudo usermod -aG dev wangwu</h3><p>a = append，<b>追加</b>到 dev 组，原来的组都保留</p><p class="mono" style="font-size:12.5px;margin-top:6px">groups=1003(wangwu),100(users),1002(dev)</p></div>
+ <div class="card c-kern"><h3>sudo usermod -G dev wangwu</h3><p>没有 a：附加组<b>整个换成</b> dev，原来的 users 没了</p><p class="mono" style="font-size:12.5px;margin-top:6px">groups=1003(wangwu),1002(dev)</p><p style="margin-top:6px">对 zhang 这样做会把 sudo 组也删掉，从此不能再用 sudo</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:13.5px">
+ <tr><th style="width:40%">只对一个组操作，更安全的写法</th><th>作用</th></tr>
+ <tr><td class="mono">sudo adduser 用户 组</td><td>把用户加进一个组</td></tr>
+ <tr><td class="mono">sudo deluser 用户 组</td><td>把用户移出一个组（不删用户）</td></tr>
+ <tr><td class="mono">sudo gpasswd -d 用户 组</td><td>同上，实测显示 Removing user lisi from group dev</td></tr>
+</table>
+<div class="note">加进组以后，已经打开的窗口不会马上生效，要重新登录（WSL 里关掉所有 Ubuntu 窗口再打开，31.4 节）。</div>
+</div></body></html>

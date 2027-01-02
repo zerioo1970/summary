@@ -1,0 +1,55 @@
+mkdir ~/ch12
+cd ~/ch12
+mkdir site
+mkdir site
+mkdir site/html/css
+mkdir -p site/html/css
+mkdir -pv site/logs backup
+ls -R
+touch site/html/index.html
+touch notes.txt
+ls -l --time-style=+%H:%M:%S notes.txt
+#sleep 2
+touch notes.txt
+ls -l --time-style=+%H:%M:%S notes.txt
+echo "version 1" > site/html/index.html
+cp site/html/index.html backup/
+cp site/html/index.html backup/index.html.bak
+cp -v notes.txt backup/
+ls backup
+echo "version 2" > site/html/index.html
+cp site/html/index.html backup/
+cat backup/index.html
+cp -i site/html/index.html backup/
+n
+cp site backup/
+cp -r site backup/site-20270101
+ls -R backup
+mv notes.txt todo.txt
+ls
+mv todo.txt backup/
+ls backup
+mv -i backup/todo.txt backup/notes.txt
+n
+mv backup/site-20270101 backup/site-old
+ls backup
+rmdir site/logs
+rmdir site
+rm backup/index.html.bak
+rm backup
+rm -r backup/site-old
+rm -i backup/todo.txt
+y
+rm nosuch.txt
+rm -f nosuch.txt
+ln -s site/html/index.html home.html
+ls -l home.html
+cat home.html
+mv site/html/index.html site/html/main.html
+cat home.html
+ls -l home.html
+mv site/html/main.html site/html/index.html
+ls -l
+cp --version | head -1
+mkdir --version | head -1
+exit

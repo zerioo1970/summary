@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">在循环里计数：输入从 &lt; 进来，不要从管道进来</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>tail … | while read …</h3><p>管道右边的 while 在<b>子进程</b>里运行（第 16 章）</p><p style="margin-top:6px">循环里 count 加到了 6，但加的是子进程自己的 count</p><p style="margin-top:6px">循环结束，子进程结束，外面的 count 还是 0</p><p class="mono" style="margin-top:6px">实测：管道写法：0 人</p></div>
+ <div class="card c-tool"><h3>while read … done &lt; 文件</h3><p>循环在<b>当前脚本</b>里运行，只是输入换成了文件</p><p style="margin-top:6px">循环里改的变量，循环结束后还在</p><p class="mono" style="margin-top:6px;">实测：重定向写法：6 人</p></div>
+</div>
+<div class="note">循环里只是输出内容、不需要在循环外面用到变量时，用管道也没关系。</div>
+</div></body></html>

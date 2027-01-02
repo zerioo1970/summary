@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">首次设置完成后看到的欢迎信息和提示符</div>
+<div class="term" style="border-radius:8px"><span class="n">1</span>Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+<span class="n">2</span> System information as of ……
+
+  System load:  0.66              Processes:             10
+  Usage of /:   ……                Users logged in:       0
+  Memory usage: 7%                IPv4 address for eth0: ……
+  Swap usage:   0%
+
+<span class="n">3</span>This message is shown once a day. To disable it please create the
+/home/zhang/.hushlogin file.
+<span class="n">4</span><span class="g">zhang@ZHANG-PC</span>:<span class="p">~</span>$ </div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><td style="width:36px">①</td><td>欢迎信息：Ubuntu 版本和内核版本（WSL 里是微软的内核）</td></tr>
+ <tr><td>②</td><td>系统概况：负载、磁盘、内存、IP 地址，每台电脑数字不同</td></tr>
+ <tr><td>③</td><td>这段信息每天只显示一次；在家目录建一个 .hushlogin 文件就不再显示</td></tr>
+ <tr><td>④</td><td>提示符：<b>用户名@电脑名:当前目录$</b>，<span class="mono">~</span> 表示在家目录。看到它就可以输入命令了（第 7 章细讲）</td></tr>
+</table>
+<div class="caption">按写作环境里以 zhang 登录的实测输出整理；内核版本按 WSL 3.0.5 填写，省略号处每台电脑不同。</div>
+</div></body></html>

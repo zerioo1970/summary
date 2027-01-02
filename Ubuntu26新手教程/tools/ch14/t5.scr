@@ -1,0 +1,23 @@
+run cd ch14 && vim app.conf
+shot open
+keys hello
+shot typed-hello-in-normal
+keys \x1b
+keys u
+shot after-undo
+keys G
+keys A
+keys  # end
+shot append
+keys \x1b
+keys :q\r
+shot E37
+keys :q!\r
+wait 1
+run cd ch14 && vim app.conf
+keys G
+keys o
+keys log=/var/log/app.log
+keys \x1b
+keys :wq\r
+wait 1

@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">用 ps | grep 找进程：会把 grep 自己也找出来</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>ps aux | grep python3</h3><p>管道两边同时运行，ps 列进程时 grep 已经在运行了，它的命令行里正好有 python3：</p><p class="mono" style="font-size:12px;margin-top:6px">zhang 195 … grep --color=auto python3</p><p style="margin-top:6px">于是「明明没有这个进程，也总能找到一行」</p></div>
+ <div class="card c-tool"><h3>两种解决办法</h3><p class="mono" style="font-size:12.5px">ps aux | grep '[p]ython3'</p><p style="margin-top:6px">正则 [p]ython3 匹配 python3，但 grep 自己的命令行是 [p]ython3，匹配不上自己</p><p class="mono" style="font-size:12.5px;margin-top:8px">pgrep -a python3</p><p style="margin-top:6px">专门按名字找进程的命令，不会找到自己，<b>推荐</b></p></div>
+</div>
+</div></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">/etc/sudoers 里最重要的一行：%sudo ALL=(ALL:ALL) ALL</div>
+<div style="display:flex;gap:6px;justify-content:center;font-size:22px;margin:10px 0 2px" class="mono">
+<span style="background:#e3f2fd;padding:6px 10px">%sudo</span><span style="background:#e8f5e9;padding:6px 10px">ALL</span>=<span style="background:#fff3e0;padding:6px 10px">(ALL:ALL)</span><span style="background:#fce4ec;padding:6px 10px">ALL</span></div>
+<div style="display:flex;gap:6px;justify-content:center;font-size:13px;color:#555;margin-bottom:12px">
+<span style="width:90px;text-align:center">谁</span><span style="width:60px;text-align:center">在哪台机器</span><span style="width:130px;text-align:center">可以变成谁</span><span style="width:70px;text-align:center">能运行什么</span></div>
+<table class="t" style="font-size:13.5px">
+<tr><th style="width:22%">部分</th><th>含义</th></tr>
+<tr><td class="mono">%sudo</td><td>% 开头表示一个组：sudo 组里的所有人。不带 % 就是一个用户名，如 root</td></tr>
+<tr><td class="mono">ALL</td><td>在所有主机上（给多台机器共用一份配置时才有用）</td></tr>
+<tr><td class="mono">(ALL:ALL)</td><td>可以变成任何用户（冒号前）、任何组（冒号后）来运行命令</td></tr>
+<tr><td class="mono">ALL</td><td>可以运行任何命令</td></tr>
+</table>
+<p style="margin:12px 0 4px">26.04 默认的 /etc/sudoers（去掉注释后，实测）：</p>
+<div class="card c-user"><p class="mono" style="font-size:12.5px">Defaults env_reset<br>Defaults mail_badpass<br>Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"<br>Defaults use_pty<br>root ALL=(ALL:ALL) ALL<br>%admin ALL=(ALL) ALL<br>%sudo ALL=(ALL:ALL) ALL<br>@includedir /etc/sudoers.d</p></div>
+</div></body></html>

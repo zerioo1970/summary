@@ -1,0 +1,15 @@
+ls --help | grep -i time
+ls --help | grep -i human
+head -c 20 /etc/os-release
+ls -lh /etc/skel
+ls -lah /etc/skel
+type pwd
+type sleep
+type history
+type -a pwd
+help pwd | head -3
+whatis sleep
+man gnuls | head -8
+ls --help | wc -l
+cd --help | head -2
+exit

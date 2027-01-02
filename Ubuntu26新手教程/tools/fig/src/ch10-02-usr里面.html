@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">/usr 里面：程序和程序要用的文件</div>
+<div class="grid g2" style="grid-template-columns:1fr 1.2fr;align-items:start">
+<div class="tree">
+<div class="d">/usr <span class="c">1.2 GB（实测）</span></div>
+<div>├── <span class="d">bin</span> <span class="c">普通命令，903 个</span></div>
+<div>├── <span class="d">sbin</span> <span class="c">管理命令，175 个</span></div>
+<div>├── <span class="d">lib</span> <span class="c">程序要用的库文件</span></div>
+<div>├── <span class="d">share</span></div>
+<div>│&nbsp;&nbsp;&nbsp;├── <span class="d">doc</span> <span class="c">每个软件的说明</span></div>
+<div>│&nbsp;&nbsp;&nbsp;└── <span class="d">man</span> <span class="c">手册页（第 8 章）</span></div>
+<div>├── <span class="d">include</span>、<span class="d">src</span> <span class="c">编程用</span></div>
+<div>└── <span class="kp">local</span> <span class="c">你自己装的软件</span></div>
+</div>
+<table class="t" style="font-size:14px">
+ <tr><th>目录</th><th>谁往里放东西</th></tr>
+ <tr><td class="mono" style="width:34%">/usr/bin<br>/usr/sbin<br>/usr/lib<br>/usr/share</td><td>apt 安装软件时自动放进来，<b>不要手动改</b>，升级时会被覆盖</td></tr>
+ <tr><td class="mono">/usr/local/…</td><td><b>你自己</b>：自己下载、编译的程序放这里。结构和 /usr 一样，刚装好时都是空的。apt 不会碰它</td></tr>
+</table>
+</div>
+<div class="note">bin 是 binary（程序文件）的缩写，sbin 是 system binary（系统管理用的程序），lib 是 library（库）。</div>
+</div></body></html>

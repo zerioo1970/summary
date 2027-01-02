@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">find 的写法：从哪里找 + 按什么条件 + 找到后做什么</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:19px;margin:8px 0 4px" class="mono">
+ <span style="padding:6px 2px">find</span><span style="background:#e3f2fd;padding:6px 10px">site</span>
+ <span style="background:#fff3e0;padding:6px 10px">-name '*.log' -mtime +30</span><span style="background:#fce4ec;padding:6px 10px">-delete</span>
+</div>
+<div style="display:flex;gap:4px;justify-content:center;font-size:13px;color:#555;margin-bottom:10px">
+ <span style="width:90px;text-align:center">从哪里找</span><span style="width:290px;text-align:center">条件（都满足才算）</span><span style="width:150px;text-align:center;white-space:nowrap">动作（默认 -print）</span>
+</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:30%">条件</th><th>含义</th></tr>
+ <tr><td class="mono">-name '*.log'</td><td>文件名符合，区分大小写（一定要加引号）；-iname 不区分</td></tr>
+ <tr><td class="mono">-type f　-type d</td><td>只要普通文件；只要目录</td></tr>
+ <tr><td class="mono">-size +1M　-size -10k</td><td>大于 1 MB；小于 10 KB（c 字节、k、M、G）</td></tr>
+ <tr><td class="mono">-mtime +30　-mtime -1</td><td>30 天以前修改的；最近 1 天内修改的</td></tr>
+ <tr><td class="mono">-maxdepth 1</td><td>只找这一层，不进子目录</td></tr>
+ <tr><td class="mono">-empty</td><td>空文件或空目录</td></tr>
+ <tr><td class="mono">-o</td><td>或者（两个条件满足一个即可）</td></tr>
+</table>
+<div class="note">动作：-print 列出（默认）、-delete 删除、-exec 命令 {} + 交给别的命令。-delete 前一定先不带它运行一次，看清楚会删哪些。</div>
+</div></body></html>

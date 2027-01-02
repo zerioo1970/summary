@@ -1,0 +1,16 @@
+ls --help | head -20
+head --help
+type ls
+type cd
+type head
+type ll
+type -a ls
+which ls
+whatis ls
+whatis head cd
+apropos "list directory"
+apropos -s 1 password | head
+help cd | head -12
+man -f passwd
+cd --help
+exit

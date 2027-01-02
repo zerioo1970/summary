@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">提示符的每一部分</div>
+<div style="font-family:'DejaVu Sans Mono',monospace;font-size:30px;text-align:center;margin:8px 0 18px">
+<span class="col" style="background:#e9f7ef;color:#1e8449">zhang</span><span class="col">@</span><span class="col" style="background:#e9f7ef;color:#1e8449">ZHANG-PC</span><span class="col">:</span><span class="col" style="background:#eaf2fb;color:#1f5fa8">~/ch03</span><span class="col" style="background:#fdf2e9">$</span>
+</div>
+<table class="t" style="font-size:15px">
+ <tr><th style="width:20%">部分</th><th style="width:20%">例子</th><th>含义</th></tr>
+ <tr><td>用户名</td><td class="mono">zhang</td><td>你现在是谁。以 root 身份时这里显示 root</td></tr>
+ <tr><td>主机名</td><td class="mono">ZHANG-PC</td><td>在哪台机器上。WSL 里默认是 Windows 的计算机名（第 6 章可以改）</td></tr>
+ <tr><td>当前目录</td><td class="mono">~/ch03</td><td>你现在在哪个目录。<span class="mono">~</span> 代表家目录 /home/zhang，所以这里是 /home/zhang/ch03</td></tr>
+ <tr><td>结尾符号</td><td class="mono">$ 或 #</td><td><b>$</b> 普通用户；<b>#</b> root，每条命令都不受权限限制，要格外小心</td></tr>
+</table>
+<div class="note">在终端里，用户名和主机名一般显示为绿色，当前目录显示为蓝色。提示符不是命令的一部分，照抄网上的命令时不要把它也复制进来。</div>
+</div></body></html>

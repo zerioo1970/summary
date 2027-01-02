@@ -1,0 +1,43 @@
+mkdir -p ~/ch11/project/docs ~/ch11/project/src ~/ch11/project/logs
+touch ~/ch11/project/docs/readme.txt ~/ch11/project/src/app.sh ~/ch11/project/logs/2027-01.log
+pwd
+cd /etc/apt
+pwd
+cd sources.list.d
+pwd
+cd ..
+pwd
+cd ../..
+pwd
+cd -
+cd -
+cd
+pwd
+cd ch11/project
+pwd
+cd ./docs
+ls
+ls ../src
+ls ~/ch11/project/logs
+ls /home/zhang/ch11/project/logs
+cd ../../..
+pwd
+cd ~/ch11/project
+ls
+ls -F
+ls -1
+ls -R
+ls -l
+ls -lh /usr/bin/bash /etc/passwd
+ls -lt /etc/apt
+ls -ltr /etc/apt
+ls -A ~
+ls -d docs
+ls -ld docs
+cd readme.txt
+cd docs/readme.txt
+cd /root
+ls nosuch
+cd ~/ch11/Project
+cd My Documents
+exit

@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Ubuntu 软件源分成四个部分</div>
+<div class="grid g2">
+ <div class="card c-ubu"><h3>main（主要）</h3><p>Canonical 负责维护的开源软件。<br>例：bash、apt、nginx、openssh<br><b>标准支持期 5 年内免费出安全更新</b></p></div>
+ <div class="card c-oth"><h3>restricted（受限）</h3><p>Canonical 维护，但不是开源的驱动程序。<br>例：显卡驱动</p></div>
+ <div class="card c-app"><h3>universe（社区）</h3><p>社区维护的开源软件，数量最多。<br>例：fastfetch、很多小工具<br><b>免费阶段不保证出安全更新，ESM 才覆盖</b></p></div>
+ <div class="card c-oth"><h3>multiverse（其他）</h3><p>有版权或专利限制的软件，不是开源的。<br>例：某些字体、多媒体解码器</p></div>
+</div>
+<div class="note">用 <span class="mono">apt-cache policy 软件包名</span> 可以看到一个软件来自哪一部分，例如 <span class="mono">resolute/main</span> 或 <span class="mono">resolute/universe</span>（2.6 节第 6 步）。</div>
+</div></body></html>

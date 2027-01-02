@@ -1,0 +1,7 @@
+graph TB
+    A["你输入 ls *.txt"] --> B["bash 在当前目录里<br/>找所有以 .txt 结尾的名字"]
+    B --> C{"找到了吗？"}
+    C -- "找到了" --> D["把 *.txt 换成这些名字<br/>ls B2.txt a1.txt a10.txt …"]
+    C -- "一个都没有" --> E["原样保留 *.txt<br/>交给 ls"]
+    D --> F["ls 只看到一串文件名<br/>它不知道你写过 *"]
+    E --> G["ls 去找一个名字就叫 *.txt 的文件<br/>报 cannot access '*.txt'"]

@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">大括号和通配符长得像，其实完全不同</div>
+<div class="grid g2">
+ <div class="card c-app"><h3>大括号 {a,b}：生成名字</h3><p>不管文件存不存在，照写的生成</p><p class="mono" style="margin-top:6px">mkdir -p proj/{src,docs,logs}</p><p>→ 三个目录原来都不存在，照样建出来</p><p class="mono" style="margin-top:6px">cp app.conf{,.bak}</p><p>→ cp app.conf app.conf.bak（备份的简写）</p></div>
+ <div class="card c-ubu"><h3>通配符 *、?、[ ]：找名字</h3><p>只匹配<b>已经存在</b>的文件</p><p class="mono" style="margin-top:6px">ls *.conf*</p><p>→ 目录里实际有的 app.conf app.conf.bak</p><p class="mono" style="margin-top:6px">ls *.xls</p><p>→ 没有就原样保留，报 cannot access（第 15 章）</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:34%">大括号的写法</th><th>结果（实测）</th></tr>
+ <tr><td class="mono">{a..e}</td><td class="mono">a b c d e</td></tr>
+ <tr><td class="mono">report-{2026,2027}-{01,02}.log</td><td class="mono">report-2026-01.log report-2026-02.log report-2027-01.log report-2027-02.log</td></tr>
+ <tr><td class="mono">{a, b}（逗号后有空格）</td><td class="mono">{a, b}（不展开，原样输出）</td></tr>
+</table>
+</div></body></html>

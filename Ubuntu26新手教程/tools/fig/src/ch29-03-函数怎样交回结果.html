@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">函数交回结果的两种方式：return 交回「成功/失败」，echo 交回「内容」</div>
+<div class="grid g2">
+ <div class="card c-ubu"><h3>return 数字</h3><p class="mono" style="font-size:12.5px">is_big() {<br>&nbsp;&nbsp;(( $1 &gt; 100 )) &amp;&amp; return 0<br>&nbsp;&nbsp;return 1<br>}<br>if is_big 200; then echo "200 很大"; fi</p><p style="margin-top:6px">设置函数的退出码，和命令一样用 $?、if 判断</p><p style="margin-top:6px">只能是 0–255：实测 return 300 得到 44</p></div>
+ <div class="card c-tool"><h3>echo 内容 + $( )</h3><p class="mono" style="font-size:12.5px">add() {<br>&nbsp;&nbsp;echo $(( $1 + $2 ))<br>}<br>sum=$(add 3 5)　# sum 是 8</p><p style="margin-top:6px">函数把结果输出出来，调用的地方用 $( ) 接住（第 17 章）</p><p style="margin-top:6px">想要文字、数字、文件名，都用这种方式</p></div>
+</div>
+<div class="note">不写 return 时，函数的退出码是函数里最后一条命令的退出码。</div>
+</div></body></html>

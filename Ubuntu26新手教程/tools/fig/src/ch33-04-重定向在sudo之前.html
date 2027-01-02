@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">sudo echo hi &gt; /etc/test.conf 为什么不行</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>实际发生的顺序</h3><p>① zhang 的 bash 先处理 &gt; /etc/test.conf，以 <b>zhang</b> 的身份打开文件</p><p style="margin-top:6px">② 打不开：-bash: /etc/test.conf: Permission denied（实测）</p><p style="margin-top:6px">③ sudo 根本没有运行</p></div>
+ <div class="card c-tool"><h3>正确写法</h3><p class="mono" style="font-size:13px">echo hi | sudo tee /etc/test.conf</p><p style="margin-top:6px">tee 是在 sudo 后面运行的，由它以 root 身份打开文件。追加用 tee -a，不想在屏幕上多显示一遍就加 &gt; /dev/null</p><p class="mono" style="font-size:13px;margin-top:8px">sudo sh -c 'echo hi &gt; /etc/test.conf'</p><p style="margin-top:6px">整条命令连同重定向一起交给 root 的 Shell</p></div>
+</div>
+<div class="note">同理，sudo cd /root 也不行：cd 是 bash 内置命令，要改变的是当前 bash 的目录，sudo 没法替它做（要进 root 的目录用 sudo -i）。</div>
+</div></body></html>

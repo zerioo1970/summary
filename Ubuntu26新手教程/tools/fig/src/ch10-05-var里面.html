@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">/var 里面：运行中不断变化的数据</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:20%">目录</th><th style="width:16%">实测大小</th><th>放什么</th><th style="width:24%">什么时候来</th></tr>
+ <tr><td class="mono">/var/log</td><td>544 KB</td><td>日志：rsyslog 写的 syslog、各软件自己的日志；journal 目录要用 journalctl 看（第 47 章）</td><td>程序出错时</td></tr>
+ <tr><td class="mono">/var/lib</td><td>193 MB</td><td>程序的持久数据：apt 的软件包记录、数据库的数据文件</td><td>备份数据时</td></tr>
+ <tr><td class="mono">/var/cache</td><td>123 MB</td><td>缓存：下载过的软件包、手册页索引。删了能重新生成</td><td>磁盘空间不够时（第 60 章）</td></tr>
+ <tr><td class="mono">/var/www</td><td>（还没有）</td><td>网站文件，装了 Nginx 后出现</td><td>部署网站时（第 78 章）</td></tr>
+ <tr><td class="mono">/var/tmp</td><td></td><td>临时文件，和 /tmp 不同：重启后保留</td><td></td></tr>
+ <tr><td class="mono">/var/backups</td><td></td><td>系统自动备份的几个重要文件（如 passwd）</td><td></td></tr>
+</table>
+<div class="note">/var 是 variable（可变的）的缩写。服务器磁盘被占满，十有八九是 /var 里的日志或数据涨满了。大小为刚装好的 Ubuntu 26.04 实测值。</div>
+</div></body></html>

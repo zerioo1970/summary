@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">程序是磁盘上的文件，进程是正在运行的程序</div>
+<div style="display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:6px">
+ <div class="card c-ubu"><h3>程序（一个文件）</h3><p class="mono">/usr/bin/sleep</p><p style="margin-top:6px">放在磁盘上，不运行就不占 CPU 和内存</p><p style="margin-top:6px">像一份菜谱</p></div>
+ <div style="text-align:center;font-size:13px;color:#555">运行两次<br><span style="font-size:24px;color:#888">→</span></div>
+ <div class="card c-tool"><h3>进程（正在运行）</h3><p class="mono">PID 131　sleep 300<br>PID 142　sleep 300</p><p style="margin-top:6px">各自占一份内存，各有一个编号（PID），互不影响</p><p style="margin-top:6px">像照着菜谱同时做的两盘菜</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:13.5px">
+ <tr><th style="width:28%">每个进程都有</th><th>说明</th></tr>
+ <tr><td>PID</td><td>进程编号（process ID），系统里唯一</td></tr>
+ <tr><td>PPID</td><td>父进程的编号：是谁启动了它</td></tr>
+ <tr><td>所有者（UID）</td><td>以哪个用户的身份运行，决定它能读写哪些文件（第 31、32 章）</td></tr>
+ <tr><td>状态、CPU 和内存用量</td><td>第 39、40 章</td></tr>
+ <tr><td>当前目录、打开的文件、环境变量</td><td>第 19、43 章</td></tr>
+</table>
+</div></body></html>

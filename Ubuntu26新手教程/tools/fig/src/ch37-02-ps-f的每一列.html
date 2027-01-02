@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ps -f 的每一列（实测）</div>
+<div class="card c-user"><p class="mono" style="font-size:13px">UID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PID&nbsp;&nbsp;&nbsp; PPID&nbsp; C STIME TTY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TIME CMD<br>zhang&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 20&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 17&nbsp; 0 08:31 pts/0&nbsp;&nbsp;&nbsp; 00:00:00 -bash<br>zhang&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 131&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 20&nbsp; 0 08:31 pts/0&nbsp;&nbsp;&nbsp; 00:00:00 sleep 300<br>zhang&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 142&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 20&nbsp; 0 08:31 pts/0&nbsp;&nbsp;&nbsp; 00:00:00 sleep 300</p></div>
+<table class="t" style="margin-top:10px;font-size:13.5px">
+ <tr><th style="width:14%">列</th><th>含义</th></tr>
+ <tr><td class="mono">UID</td><td>以谁的身份运行</td></tr>
+ <tr><td class="mono">PID</td><td>这个进程的编号</td></tr>
+ <tr><td class="mono">PPID</td><td>父进程的编号：两个 sleep 的 PPID 都是 20，就是 bash（它们是 bash 启动的）</td></tr>
+ <tr><td class="mono">C</td><td>CPU 使用率（粗略）</td></tr>
+ <tr><td class="mono">STIME</td><td>启动时间</td></tr>
+ <tr><td class="mono">TTY</td><td>在哪个终端里运行；pts/0 是第一个终端窗口，? 表示不属于任何终端（后台服务）</td></tr>
+ <tr><td class="mono">TIME</td><td>一共用了多少 CPU 时间（不是运行了多久）</td></tr>
+ <tr><td class="mono">CMD</td><td>启动它的命令；-bash 前面的 - 表示登录 Shell（第 20 章）</td></tr>
+</table>
+</div></body></html>

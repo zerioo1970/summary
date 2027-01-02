@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">/etc 里常见的写法：一个主配置文件 + 一个 .d 目录</div>
+<div class="grid g2" style="align-items:start">
+<div class="tree">
+<div class="d">/etc/apt/</div>
+<div>├── sources.list <span class="c">老的主文件（26.04 里只剩说明）</span></div>
+<div>├── <span class="d">sources.list.d/</span></div>
+<div>│&nbsp;&nbsp;&nbsp;└── ubuntu.sources <span class="c">软件源（第 36 章）</span></div>
+<div>├── <span class="d">apt.conf.d/</span> <span class="c">apt 的设置片段</span></div>
+<div>└── <span class="d">keyrings/</span></div>
+</div>
+<div>
+ <div class="card c-ubu"><h3>.d 目录是什么</h3><p>d 是 directory。程序读完主配置文件，再把 .d 目录里的文件一个个读进来，当成主文件的补充</p></div>
+ <div class="card c-tool" style="margin-top:10px"><h3>为什么这样设计</h3><p>每个软件、每项设置单独一个小文件：加一项就放一个文件，不要了就删掉这个文件，不用去改一个大文件</p></div>
+</div>
+</div>
+<div class="note">实测 /etc 下有 168 项，其中 apparmor.d、cron.d、sudoers.d、sysctl.d 等都是这种 .d 目录。自己加设置时，优先在 .d 目录里新建文件，而不是改主文件。</div>
+</div></body></html>

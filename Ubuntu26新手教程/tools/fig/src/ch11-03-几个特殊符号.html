@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">路径里的几个特殊写法</div>
+<table class="t" style="font-size:15px">
+ <tr><th style="width:12%">写法</th><th style="width:28%">意思</th><th style="width:30%">例子</th><th>在 ~/ch11/project/docs 里运行的结果</th></tr>
+ <tr><td class="mono">/</td><td>根目录；写在中间是分隔符</td><td class="mono">cd /</td><td>到根目录</td></tr>
+ <tr><td class="mono">~</td><td>你的家目录</td><td class="mono">cd ~</td><td>到 /home/zhang</td></tr>
+ <tr><td class="mono">.</td><td>当前目录</td><td class="mono">ls .</td><td>列出 docs 里的文件</td></tr>
+ <tr><td class="mono">..</td><td>上一级目录</td><td class="mono">cd ..</td><td>到 ~/ch11/project</td></tr>
+ <tr><td class="mono">../..</td><td>上两级</td><td class="mono">cd ../..</td><td>到 ~/ch11</td></tr>
+ <tr><td class="mono">-</td><td>（只用于 cd）上一次所在的目录</td><td class="mono">cd -</td><td>回到进 docs 之前的目录，并显示它</td></tr>
+ <tr><td>什么都不写</td><td>（只用于 cd）回家目录</td><td class="mono">cd</td><td>到 /home/zhang，和 cd ~ 一样</td></tr>
+</table>
+<div class="note">. 和 .. 是每个目录里都有的两个特殊名字，ls -a 能看到它们（第 3 章）。根目录的 .. 还是根目录自己。</div>
+</div></body></html>

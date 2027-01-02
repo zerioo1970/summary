@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">加第三方软件源：公钥放 /etc/apt/keyrings，用 Signed-By 指定</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>旧方法：apt-key（已经没有了）</h3><p class="mono" style="font-size:12.5px">apt-key add …</p><p style="margin-top:6px">把公钥加进一个全局的信任列表：这把钥匙能给<b>所有</b>软件源签名，不安全</p><p class="mono" style="font-size:12.5px;margin-top:6px">实测：type: apt-key: not found</p></div>
+ <div class="card c-tool"><h3>新方法：每个源只认自己的钥匙</h3><p class="mono" style="font-size:12.5px">/etc/apt/keyrings/docker.asc</p><p class="mono" style="font-size:12.5px;margin-top:6px">docker.sources 里写：<br>Signed-By: /etc/apt/keyrings/docker.asc</p><p style="margin-top:6px">这把钥匙只用来检查 Docker 这一个源</p></div>
+</div>
+<div class="card c-user" style="margin-top:10px"><h3>没有钥匙时 apt update 的报错（实测，节选）</h3><p class="mono" style="font-size:12px">Err:1 https://download.docker.com/linux/ubuntu resolute InRelease<br>&nbsp;&nbsp;The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 7EA0A9C3F273FCD8</p></div>
+</div></body></html>

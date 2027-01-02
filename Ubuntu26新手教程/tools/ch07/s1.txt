@@ -1,0 +1,32 @@
+echo $SHELL
+ps -p $$
+cat /etc/shells
+bash --version
+tty
+echo $PS1
+cd /etc
+cd /usr/share
+cd ~
+ls
+ls -l
+ls -a
+ls -la
+ls -l -a
+ls --all
+head -n 2 /etc/os-release
+head --lines=2 /etc/os-release
+head -n2 /etc/os-release
+echo hello world
+echo hello      world
+LS
+ls-l
+ls l
+ls -z
+$ ls
+ls　-l
+echo "hello
+^C
+sleep 30
+#sleep 1
+^C
+exit

@@ -1,0 +1,6 @@
+graph TB
+    A["上游：bash 的作者<br/>修复 bug，发布新版本"] --> B["Debian 的维护者<br/>把新版本打成 .deb 包"]
+    B --> C["Ubuntu 的开发者<br/>同步过来、加补丁、测试"]
+    C --> D["放到 Ubuntu 的软件源<br/>（Ubuntu 的下载服务器）"]
+    D --> E["你运行<br/>sudo apt upgrade"]
+    E --> F["你电脑上的 bash<br/>更新到修复后的版本"]

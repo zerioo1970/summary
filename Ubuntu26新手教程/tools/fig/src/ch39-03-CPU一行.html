@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">%Cpu(s) 一行：CPU 的时间都花在了哪里（加起来是 100%）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:10%">简写</th><th style="width:26%">全称</th><th>含义，什么时候高</th></tr>
+ <tr><td class="mono">us</td><td>user</td><td>运行程序自己的代码。程序在计算时高</td></tr>
+ <tr><td class="mono">sy</td><td>system</td><td>内核替程序做事（读写文件、网络）。yes 不停地往 /dev/null 写，所以 sy 也高</td></tr>
+ <tr><td class="mono">ni</td><td>nice</td><td>调低了优先级的进程（第 42 章）</td></tr>
+ <tr><td class="mono">id</td><td>idle</td><td><b>空闲</b>。越低越忙</td></tr>
+ <tr><td class="mono">wa</td><td>I/O wait</td><td>CPU 闲着，在等磁盘。持续很高说明磁盘是瓶颈</td></tr>
+ <tr><td class="mono">hi、si</td><td>硬件/软件中断</td><td>处理网卡、磁盘等设备的请求</td></tr>
+ <tr><td class="mono">st</td><td>steal</td><td>虚拟机里被宿主机「偷走」的时间。WSL 就是一台虚拟机，Windows 很忙时它会变大</td></tr>
+</table>
+<div class="note">这一行是所有核心的平均。按 1 可以一个核心一行显示（实测写作环境有 %Cpu0 到 %Cpu7 共 8 行）。</div>
+</div></body></html>

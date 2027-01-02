@@ -1,0 +1,5 @@
+cd ~/ch16
+echo "[network]" >> /etc/wsl.conf
+ls /etc | tee etc-list.txt | tail -3
+wc -l etc-list.txt
+exit

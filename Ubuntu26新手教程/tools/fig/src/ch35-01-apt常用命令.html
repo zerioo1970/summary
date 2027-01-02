@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">apt 常用命令一览（改动系统的要加 sudo）</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:38%">命令</th><th>作用</th></tr>
+ <tr><td class="mono">sudo apt update</td><td>更新本机的软件索引（第 34 章），装软件、升级前先做</td></tr>
+ <tr><td class="mono">sudo apt upgrade</td><td>把已装的软件升级到新版本，不删除任何软件</td></tr>
+ <tr><td class="mono">sudo apt full-upgrade</td><td>同上，必要时允许删除或新装软件来完成升级</td></tr>
+ <tr><td class="mono">sudo apt install 包…</td><td>安装（连同依赖）</td></tr>
+ <tr><td class="mono">sudo apt remove 包</td><td>删除软件，保留它的配置文件</td></tr>
+ <tr><td class="mono">sudo apt purge 包</td><td>删除软件和配置文件</td></tr>
+ <tr><td class="mono">sudo apt autoremove</td><td>删除「当初作为依赖装进来、现在没人要了」的包</td></tr>
+ <tr><td class="mono">apt search 关键词</td><td>在包名和说明里搜索</td></tr>
+ <tr><td class="mono">apt show 包</td><td>查看包的详细信息</td></tr>
+ <tr><td class="mono">apt list --installed / --upgradable</td><td>列出已安装的 / 可以升级的</td></tr>
+</table>
+<div class="note">apt 是给人用的，输出会变；写脚本时用 apt-get 和 apt-cache，它们的输出格式稳定（非终端运行 apt 时它自己会提醒 apt does not have a stable CLI interface）。</div>
+</div></body></html>

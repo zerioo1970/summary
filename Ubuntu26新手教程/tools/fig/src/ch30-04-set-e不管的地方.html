@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">set -e 不会让脚本停下的几种情况</div>
+<table class="t" style="font-size:13.5px">
+ <tr><th style="width:40%">写法</th><th>为什么不停</th></tr>
+ <tr><td class="mono">if grep -q ERROR 文件; then</td><td>if 的条件本来就是用来判断成功失败的，失败是正常结果</td></tr>
+ <tr><td class="mono">ls /nothere &amp;&amp; echo 找到了 || echo 没找到</td><td>&amp;&amp; 和 || 前面的命令失败是预料中的</td></tr>
+ <tr><td class="mono">while [ … ]、until …</td><td>循环条件同理</td></tr>
+ <tr><td class="mono">命令 || true</td><td>true 永远成功，整行就算成功。用来明确说「这一步失败也没关系」</td></tr>
+</table>
+<div class="grid g2" style="margin-top:12px">
+ <div class="card c-kern"><h3>陷阱：count=$(grep -c ERROR 文件)</h3><p>文件里没有 ERROR 时，grep 退出码是 1（第 18 章）</p><p style="margin-top:6px">set -e 下脚本在这一行<b>悄悄结束</b>，连错误信息都没有，实测退出码 1</p></div>
+ <div class="card c-tool"><h3>改成 count=$(grep -c ERROR 文件 || true)</h3><p>没找到时 count 是 0，脚本继续</p><p class="mono" style="margin-top:6px">实测：错误行数：0</p></div>
+</div>
+</div></body></html>

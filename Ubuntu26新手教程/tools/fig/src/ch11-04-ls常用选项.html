@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ls 最常用的选项（都可以组合，如 ls -lhtr）</div>
+<table class="t" style="font-size:14.5px">
+ <tr><th style="width:14%">选项</th><th style="width:34%">作用</th><th>什么时候用</th></tr>
+ <tr><td class="mono">-l</td><td>每个文件一行，显示详细信息（第 3 章图 3-3）</td><td>看大小、时间、属主</td></tr>
+ <tr><td class="mono">-a / -A</td><td>显示隐藏文件；-A 不显示 . 和 ..</td><td>找 .bashrc 这类配置文件</td></tr>
+ <tr><td class="mono">-h</td><td>大小显示成 1.4K、1.5M（配合 -l）</td><td>看文件有多大</td></tr>
+ <tr><td class="mono">-t</td><td>按修改时间排序，最新的在前</td><td>找刚改过、刚生成的文件</td></tr>
+ <tr><td class="mono">-r</td><td>倒过来排序</td><td>-ltr：最新的在最后一行，列表长时最方便</td></tr>
+ <tr><td class="mono">-F</td><td>名字后面加符号：目录 /、程序 *、链接 @</td><td>没有颜色时区分类型</td></tr>
+ <tr><td class="mono">-1</td><td>每行只显示一个名字</td><td>要把结果交给别的命令处理</td></tr>
+ <tr><td class="mono">-R</td><td>连同所有子目录一起列出</td><td>看一个目录下的全部内容（目录大时输出很长）</td></tr>
+ <tr><td class="mono">-d</td><td>只显示目录本身，不进去</td><td>-ld 目录：看目录自己的权限</td></tr>
+</table>
+</div></body></html>

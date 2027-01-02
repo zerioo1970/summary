@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">不加引号、双引号、单引号、反斜杠：bash 会不会「动」里面的内容</div>
+<table class="t" style="font-size:14px"><style>.t td.mono{white-space:pre}</style>
+ <tr><th style="width:20%">写法</th><th>多个空格</th><th>通配符 *</th><th>变量 $HOME</th><th>命令 $(date +%F)</th></tr>
+ <tr><td>不加引号</td><td class="mono">echo a     b
+→ a b</td><td class="mono">echo *.txt
+→ B2.txt a1.txt …</td><td class="mono">→ /home/zhang</td><td class="mono">→ 2027-01-01</td></tr>
+ <tr><td><b>双引号 " "</b></td><td class="mono">echo "a     b"
+→ a     b</td><td class="mono">echo "*.txt"
+→ *.txt</td><td class="mono">echo "$HOME"
+→ /home/zhang</td><td class="mono">→ 2027-01-01</td></tr>
+ <tr><td><b>单引号 ' '</b></td><td class="mono">→ a     b</td><td class="mono">echo '*.txt'
+→ *.txt</td><td class="mono">echo '$HOME'
+→ $HOME</td><td class="mono">→ $(date +%F)</td></tr>
+ <tr><td>反斜杠 \</td><td colspan="4">只管紧跟在后面的<b>一个</b>字符：<span class="mono">my\ file.txt</span> 里的空格不再分隔，<span class="mono">\$HOME</span> → $HOME</td></tr>
+</table>
+<div class="grid g2" style="margin-top:12px">
+ <div class="card c-app"><h3>双引号：保住空格和通配符，但变量和命令照样换</h3><p>最常用。文件名、路径、带变量的文字都用它</p></div>
+ <div class="card c-ubu"><h3>单引号：里面的东西一个都不动</h3><p>要原样保留 $、*、反斜杠时用它</p></div>
+</div>
+<div class="caption">结果都是实测的。</div>
+</div></body></html>

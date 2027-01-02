@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">前台命令占着窗口，后台命令让你马上能输下一条</div>
+<div class="grid g2">
+ <div class="card c-kern"><h3>前台：sleep 300</h3><p class="mono" style="font-size:13px">zhang@ZHANG-PC:~/ch24$ sleep 300<br>▌（光标停在这里，没有提示符）</p><p style="margin-top:8px">bash 等它运行完才显示下一个提示符；你按的键都交给它</p><p style="margin-top:6px">Ctrl+C 结束它，Ctrl+Z 暂停它</p></div>
+ <div class="card c-tool"><h3>后台：sleep 100 &amp;</h3><p class="mono" style="font-size:13px">zhang@ZHANG-PC:~/ch24$ sleep 100 &amp;<br>[1] 100<br>zhang@ZHANG-PC:~/ch24$ ▌</p><p style="margin-top:8px">[1] 是作业号，100 是进程号（PID）；提示符马上回来了</p><p style="margin-top:6px">它在后台继续运行，结束时 bash 提示 Done</p></div>
+</div>
+<table class="t" style="margin-top:12px;font-size:14px">
+ <tr><th style="width:30%">写法 / 按键</th><th>作用（都已实测）</th></tr>
+ <tr><td class="mono">命令 &amp;</td><td>直接在后台运行</td></tr>
+ <tr><td class="mono">jobs　jobs -l</td><td>列出这个窗口的后台作业；-l 多显示 PID</td></tr>
+ <tr><td class="mono">Ctrl+Z</td><td>暂停前台命令，状态变成 Stopped</td></tr>
+ <tr><td class="mono">bg %3　fg %1</td><td>让 3 号作业在后台继续；把 1 号作业拿回前台</td></tr>
+ <tr><td class="mono">kill %2</td><td>结束 2 号作业</td></tr>
+</table>
+</div></body></html>
