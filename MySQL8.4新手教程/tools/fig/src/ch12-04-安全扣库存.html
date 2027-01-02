@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">扣库存：把「库存够不够」也写进 WHERE</div>
+<div class="term" style="font-size:15px">UPDATE product
+SET stock = stock - <span class="y">2</span>
+WHERE id = 5 <span class="g">AND stock &gt;= 2</span>;</div>
+<div class="grid g2" style="margin-top:10px"><div class="card c-tool"><h3>库存 25，扣 2</h3><p>25 >= 2，WHERE 成立<br>stock 变成 23<br><span class="yes">matched 1, changed 1</span></p></div><div class="card c-kern"><h3>库存 23，想扣 100</h3><p>23 >= 100 不成立<br>一行都不改<br><span class="no">matched 0, changed 0</span></p></div></div>
+<div class="note">不要先 SELECT 库存、在程序里判断、再 UPDATE：两个用户可能同时通过判断，最后扣成负数。把判断和扣减放在一条 UPDATE 里，MySQL 会原子地完成（第 33、35 章讲原理）。</div></div></body></html>

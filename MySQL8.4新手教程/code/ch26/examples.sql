@@ -1,0 +1,13 @@
+-- MySQL8.4新手教程/code/ch26/examples.sql
+DROP DATABASE IF EXISTS ch26_test;
+CREATE DATABASE ch26_test CHARACTER SET utf8mb4;
+USE ch26_test;
+CREATE TABLE member (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  member_no VARCHAR(20) NOT NULL UNIQUE,
+  name VARCHAR(50) NOT NULL,
+  age TINYINT UNSIGNED,
+  CONSTRAINT chk_member_age CHECK (age IS NULL OR age BETWEEN 18 AND 100)
+);
+INSERT INTO member(member_no, name, age) VALUES ('M001', '张三', 35);
+SELECT * FROM member;

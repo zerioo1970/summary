@@ -1,0 +1,7 @@
+$ mysql -u root -p --table --force
+pw Root#2026
+SELECT VERSION() AS version;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch36/examples.sql;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch36/exercises.sql;
+SELECT id,name,dept FROM ch36_test.employee ORDER BY id;
+exit

@@ -1,0 +1,6 @@
+$ mysql -u root -p
+pw Root#2026
+SELECT VERSION()\G;
+exit
+$ mysql -u root -p Root#2026
+pw Root#2026

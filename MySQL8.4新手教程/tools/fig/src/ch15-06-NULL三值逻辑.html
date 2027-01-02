@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">有 NULL 后，逻辑不只有 TRUE/FALSE，还有 UNKNOWN（未知）</div>
+<table class="t"><tr><th>表达式（实测）</th><th>结果</th><th>原因</th></tr><tr><td class="mono">NULL = NULL</td><td>NULL（UNKNOWN）</td><td>两个未知值不一定相等</td></tr><tr><td class="mono">NULL &lt;&gt; NULL</td><td>NULL（UNKNOWN）</td><td>也不知道是否不等</td></tr><tr><td class="mono">NULL IS NULL</td><td class="yes">1（TRUE）</td><td>IS NULL 专门判断没有值</td></tr><tr><td class="mono">NULL IS NOT NULL</td><td class="no">0（FALSE）</td><td></td></tr></table>
+<div class="note">WHERE 只保留 TRUE，所以 WHERE phone = NULL 不会返回任何行；必须写 WHERE phone IS NULL。</div></div></body></html>

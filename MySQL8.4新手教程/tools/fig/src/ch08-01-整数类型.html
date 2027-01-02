@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">整数类型：字节越多，能存的数越大</div>
+<table class="t">
+<tr><th>类型</th><th>字节</th><th>范围（有符号）</th><th>UNSIGNED 范围</th><th>典型用途</th></tr>
+<tr><td class="mono">TINYINT</td><td>1</td><td class="mono">-128 ～ 127</td><td class="mono">0 ～ 255</td><td>状态码、是否（0/1）</td></tr>
+<tr><td class="mono">SMALLINT</td><td>2</td><td class="mono">-32768 ～ 32767</td><td class="mono">0 ～ 65535</td><td>年份、较小的数量</td></tr>
+<tr class="hl"><td class="mono"><b>INT</b></td><td>4</td><td class="mono">约 ±21 亿</td><td class="mono">0 ～ 约 42 亿</td><td><b>主键、数量、大多数整数</b></td></tr>
+<tr><td class="mono">BIGINT</td><td>8</td><td class="mono">约 ±922 亿亿</td><td class="mono">0 ～ 约 1845 亿亿</td><td>数据量可能超过 21 亿的主键、以分为单位的大金额</td></tr>
+</table>
+<div class="note">UNSIGNED（无符号）：不能存负数，换来正数范围翻一倍。超出范围时 MySQL 8.4 直接报错 ERROR 1264，不会悄悄存成最大值。<br>INT(11) 里的 11 是「显示宽度」，不影响能存多大的数，8.4 已经不推荐写（警告 1681），直接写 INT。</div>
+</div></body></html>

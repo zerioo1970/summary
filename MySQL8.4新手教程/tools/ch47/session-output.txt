@@ -1,0 +1,68 @@
+[维护检查]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++---------+----------------------------------------+
+| version | log_error                              |
++---------+----------------------------------------+
+| 8.4.13  | /projects/sandbox/.tools/run/error.log |
++---------+----------------------------------------+
++----------------------+-------+
+| Variable_name        | Value |
++----------------------+-------+
+| Max_used_connections | 1     |
+| Threads_connected    | 1     |
+| Threads_running      | 2     |
+| Uptime               | 1     |
++----------------------+-------+
++-------------------------+-----------+
+| Variable_name           | Value     |
++-------------------------+-----------+
+| innodb_buffer_pool_size | 134217728 |
+| max_connections         | 151       |
++-------------------------+-----------+
++--------------+----------+
+| TABLE_SCHEMA | total_mb |
++--------------+----------+
+| shop         |     0.11 |
+| ch38_test    |     0.06 |
+| ch33_test    |     0.03 |
+| ch39_test    |     0.03 |
+| ch34_test    |     0.02 |
+| ch35_test    |     0.02 |
+| ch36_test    |     0.02 |
++--------------+----------+
++--------------+------------+------------+----------+
+| TABLE_SCHEMA | TABLE_NAME | TABLE_ROWS | total_mb |
++--------------+------------+------------+----------+
+| shop         | category   |          3 |     0.02 |
+| shop         | customer   |         12 |     0.02 |
+| shop         | dept       |          6 |     0.02 |
+| shop         | employee   |         10 |     0.02 |
+| shop         | order_item |          0 |     0.02 |
+| shop         | orders     |          0 |     0.02 |
+| shop         | product    |         15 |     0.02 |
++--------------+------------+------------+----------+
+
+[启动并找到长查询]
+mysql: [Warning] Using a password on the command line interface can be insecure.
++----+------+-----------------+------+---------+------+------------+--------------------------------------+
+| ID | USER | HOST            | DB   | COMMAND | TIME | STATE      | INFO                                 |
++----+------+-----------------+------+---------+------+------------+--------------------------------------+
+|  9 | root | localhost:43458 | NULL | Query   |    1 | User sleep | SELECT SLEEP(30) AS should_be_killed |
++----+------+-----------------+------+---------+------+------------+--------------------------------------+
+mysql: [Warning] Using a password on the command line interface can be insecure.
+kill_connection_id=9
+mysql: [Warning] Using a password on the command line interface can be insecure.
+[被终止客户端输出]
+mysql: [Warning] Using a password on the command line interface can be insecure.
+should_be_killed
+1
+
+[错误日志尾部]
+2027-01-01T13:35:26.450199Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2027-01-01T13:35:26.658551Z 0 [System] [MY-010116] [Server] /projects/sandbox/.tools/mysql84/bin/mysqld (mysqld 8.4.13) starting as process 10
+2027-01-01T13:35:26.658556Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'
+2027-01-01T13:35:26.664248Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2027-01-01T13:35:26.849629Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2027-01-01T13:35:27.034778Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2027-01-01T13:35:27.034804Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2027-01-01T13:35:27.051915Z 0 [System] [MY-010931] [Server] /projects/sandbox/.tools/mysql84/bin/mysqld: ready for connections. Version: '8.4.13'  socket: '/projects/sandbox/.tools/run/mysql.sock'  port: 3306  MySQL Community Server - GPL.

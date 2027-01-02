@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">DELETE：WHERE 找到哪些行，就把哪些行整个删除</div>
+<div class="term" style="font-size:16px;text-align:center"><span class="y">DELETE FROM customer</span> <span class="p">WHERE id = 13</span>;</div>
+<table class="t" style="margin-top:12px"><tr><th>语句</th><th>结果</th></tr>
+<tr><td class="mono">DELETE FROM t WHERE id = 2;</td><td>只删 id=2 的一行，其他行保留</td></tr>
+<tr><td class="mono">DELETE FROM t;</td><td class="no"><b>没有 WHERE：全部行删除</b>，表结构和自动编号计数器保留</td></tr>
+<tr><td class="mono">TRUNCATE TABLE t;</td><td>全部行删除，自动编号重置；不能在事务里回滚（第 10 章）</td></tr></table>
+<div class="note">DELETE 删除的是整行，不能写 DELETE 某一列。要把一列清空，使用 UPDATE … SET 列=NULL。</div></div></body></html>

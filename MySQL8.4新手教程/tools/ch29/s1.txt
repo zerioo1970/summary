@@ -1,0 +1,7 @@
+$ mysql -h 127.0.0.1 -u root -p
+pw Root#2026
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch29/examples.sql;
+CREATE INDEX idx_member_mobile ON member(mobile);
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch29/exercises.sql;
+DROP DATABASE ch29_test;
+exit

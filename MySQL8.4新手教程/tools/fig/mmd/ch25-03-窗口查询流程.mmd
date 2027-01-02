@@ -1,0 +1,5 @@
+graph TB
+ A[FROM 与 WHERE<br/>准备明细行] --> B[GROUP BY 与 HAVING<br/>如有则先汇总]
+ B --> C[计算窗口函数]
+ C --> D[SELECT 输出列]
+ D --> E[ORDER BY 与 LIMIT]

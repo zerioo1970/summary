@@ -1,0 +1,6 @@
+graph TB
+    A["START TRANSACTION<br/>开始一组临时修改"] --> B["执行 UPDATE 或 DELETE"]
+    B --> C["SELECT 检查修改后的结果"]
+    C --> D{"结果正确吗？"}
+    D -- "不正确" --> E["ROLLBACK<br/>全部恢复原样"]
+    D -- "正确" --> F["COMMIT<br/>正式保存"]

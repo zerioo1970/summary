@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">表和 Excel 工作表的区别：每一列事先规定好能放什么</div>
+<div class="row2">
+<div class="box">
+<h3>Excel 工作表</h3>
+<table class="data" style="margin:6px 0">
+<tr><th>编号</th><th>名称</th><th>价格</th></tr>
+<tr><td>1</td><td>凸阵探头</td><td>12800</td></tr>
+<tr><td>1</td><td>耦合剂</td><td>三十五</td></tr>
+</table>
+<p class="no">× 编号可以重复</p>
+<p class="no">× 价格里可以写汉字</p>
+<p class="small">格子里写什么都行，错了要靠人发现</p>
+</div>
+<div class="box c-db">
+<h3>MySQL 的表 product</h3>
+<table class="t" style="margin:6px 0;background:#fff">
+<tr><th>列名</th><th>规定</th></tr>
+<tr><td class="mono">id</td><td>整数 INT，<b>主键</b>：不能重复、不能为空</td></tr>
+<tr><td class="mono">name</td><td>文字 VARCHAR(50)：最多 50 个字</td></tr>
+<tr><td class="mono">price</td><td>金额 DECIMAL(10,2)：保留 2 位小数</td></tr>
+</table>
+<p class="yes">√ 插入重复的 id 会被拒绝</p>
+<p class="yes">√ 价格写成汉字会被拒绝</p>
+<p class="small">规定写在建表语句里，MySQL 每次都自动检查</p>
+</div>
+</div>
+</div></body></html>

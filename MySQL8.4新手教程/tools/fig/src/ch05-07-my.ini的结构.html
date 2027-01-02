@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">my.ini 由几个「组」组成，每个组给一个程序用</div>
+<div class="term" style="font-size:14px"><span class="y">[client]</span>                     <span class="c"># 所有客户端程序都读：mysql、mysqldump……</span>
+port=3306
+
+<span class="y">[mysql]</span>                      <span class="c"># 只有 mysql 命令行客户端读</span>
+no-beep
+
+<span class="y">[mysqld]</span>                     <span class="c"># 只有服务器 mysqld 读，大部分设置都在这里</span>
+port=3306
+datadir=C:/ProgramData/MySQL/MySQL Server 8.4/Data
+max_connections=151
+log-error="ZHANGSAN-PC.err"
+<span class="c"># ……（还有很多行）</span></div><div class="caption">示例：只摘了几行，你电脑上的 my.ini 内容以实际为准</div>
+<table class="t" style="margin-top:10px">
+<tr><th>规则</th><th>例子</th></tr>
+<tr><td>每行一个设置：名字=值</td><td class="mono">max_connections=200</td></tr>
+<tr><td># 开头是注释，不生效</td><td class="mono"># max_connections=200</td></tr>
+<tr><td>名字里的 - 和 _ 一样</td><td class="mono">log-error 等于 log_error</td></tr>
+<tr><td>路径用正斜杠 /</td><td class="mono">C:/ProgramData/…（写反斜杠 \ 时要写两个 \\）</td></tr>
+<tr><td>设置必须写在某个 [组] 下面</td><td>文件第一行之前不能有别的字符（见常见问题「BOM」）</td></tr>
+</table>
+</div></body></html>

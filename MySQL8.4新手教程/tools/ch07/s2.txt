@@ -1,0 +1,18 @@
+# 终端实际发送 UTF-8，却告诉服务器自己是 latin1
+$ mysql -u root -p --default-character-set=latin1
+pw Root#2026
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE m (name VARCHAR(20));
+INSERT INTO m VALUES ('耦合剂');
+SELECT name FROM m;
+exit
+# 换一个按 utf8mb4 连接的客户端来看
+$ mysql -u root -p
+pw Root#2026
+USE demo;
+SELECT name, CHAR_LENGTH(name), HEX(name) FROM m;
+INSERT INTO m VALUES ('耦合剂');
+SELECT name, CHAR_LENGTH(name), HEX(name) FROM m;
+DROP DATABASE demo;
+exit

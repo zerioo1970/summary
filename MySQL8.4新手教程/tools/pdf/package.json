@@ -1,0 +1,13 @@
+{
+  "name": "mysql84-tutorial-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build the complete MySQL 8.4 tutorial PDF",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "17.0.1"
+  }
+}

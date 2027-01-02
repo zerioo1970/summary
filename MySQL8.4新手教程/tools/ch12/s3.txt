@@ -1,0 +1,10 @@
+$ mysql -u root -p --safe-updates -D shop
+pw Root#2026
+SELECT @@sql_safe_updates;
+UPDATE product SET price = price + 1;
+UPDATE product SET price = price + 1 WHERE category_id = 3;
+UPDATE product SET price = price + 1 WHERE id = 10;
+DELETE FROM product;
+UPDATE product SET price = price + 1 LIMIT 1;
+SELECT id, code, price FROM product WHERE id = 10;
+exit

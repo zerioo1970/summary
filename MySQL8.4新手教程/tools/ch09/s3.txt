@@ -1,0 +1,21 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE IF NOT EXISTS demo;
+USE demo;
+CREATE TABLE orders_test (
+  id INT PRIMARY KEY,
+  order_time DATETIME,
+  ship_date DATE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  need_invoice BOOL
+);
+INSERT INTO orders_test (id, order_time) VALUES (1, '2026-12-01 14:30:00');
+SELECT SLEEP(2);
+UPDATE orders_test SET need_invoice = 1 WHERE id = 1;
+SELECT * FROM orders_test\G
+SELECT SLEEP(2);
+UPDATE orders_test SET need_invoice = 1 WHERE id = 1;
+SELECT updated_at FROM orders_test;
+DROP DATABASE demo;
+exit

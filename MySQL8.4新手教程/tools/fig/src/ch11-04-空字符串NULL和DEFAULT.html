@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">空字符串、NULL、DEFAULT 是三件不同的事</div>
+<table class="t"><tr><th>写法</th><th>含义</th><th>name NOT NULL</th></tr>
+<tr><td class="mono">''</td><td>有一个值，只是长度为 0</td><td class="yes">能存，查出来用方括号看是 []</td></tr>
+<tr><td class="mono">NULL</td><td>没有值、未知</td><td class="no">ERROR 1048 cannot be null</td></tr>
+<tr><td class="mono">DEFAULT</td><td>使用列定义里的默认值</td><td>有 DEFAULT 就用；没有时按列定义处理</td></tr></table>
+<div class="note">空字符串不是 NULL。联系人确实不知道时存 NULL；用户输入了空白却不允许空白时，应在程序和数据库约束里拒绝，不要把空字符串当作「没填」。</div></div></body></html>

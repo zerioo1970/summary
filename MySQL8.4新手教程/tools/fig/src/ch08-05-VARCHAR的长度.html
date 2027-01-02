@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">VARCHAR(5) 的 5 是字符数，不是字节数（实测）</div>
+<table class="t">
+<tr><th>插入的值</th><th>字符数</th><th>utf8mb4 字节数</th><th>结果</th></tr>
+<tr><td>超声探头耦</td><td>5</td><td>15</td><td class="yes">存进去</td></tr>
+<tr><td>超声探头耦合剂</td><td>7</td><td>21</td><td class="no">ERROR 1406 Data too long</td></tr>
+<tr><td>abcde</td><td>5</td><td>5</td><td class="yes">存进去</td></tr>
+</table>
+<div class="note">5 个汉字和 5 个英文字母都能存，不用为中文多算长度。<br>VARCHAR 最长多少：一列最多 16383 个字符（utf8mb4 每字按 4 字节算，65535 ÷ 4），而且一行里所有 VARCHAR 加起来不能超过 65535 字节。更长的文字用 TEXT。</div>
+</div></body></html>

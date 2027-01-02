@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">Ubuntu 上装好以后，文件放在这几个地方</div>
+<div class="grid g2">
+<div class="card c-app"><h3>程序</h3><p class="mono">/usr/sbin/mysqld　　服务器<br>/usr/bin/mysql　　　命令行客户端<br>/usr/bin/mysqldump　备份工具</p></div>
+<div class="card c-db"><h3>数据目录</h3><p class="mono">/var/lib/mysql/</p><p>所有数据库和 InnoDB 文件，属于 mysql 用户，其他用户不能进</p></div>
+<div class="card c-tool"><h3>配置文件</h3><p class="mono">/etc/mysql/mysql.conf.d/mysqld.cnf</p><p>服务器的主要配置：bind-address、日志位置等</p></div>
+<div class="card c-kern"><h3>错误日志</h3><p class="mono">/var/log/mysql/error.log</p><p>服务启动失败先看这里</p></div>
+<div class="card c-cli"><h3>服务</h3><p class="mono">mysql.service</p><p>systemd 管理，开机自动启动；用 systemctl 启动、停止</p></div>
+<div class="card c-oth"><h3>本机连接用的套接字</h3><p class="mono">/var/run/mysqld/mysqld.sock</p><p>同一台机器上的客户端默认走这个文件连接，不走 3306 端口</p></div>
+</div>
+<div class="note">Linux 的习惯是按用途分目录：程序在 /usr，配置在 /etc，数据在 /var/lib，日志在 /var/log。Windows 上是按软件分文件夹，这是两边最大的区别。</div>
+</div></body></html>

@@ -1,0 +1,5 @@
+$ mysql -u root -p
+pw Root#2026
+SELECT @@max_connections;
+RESET PERSIST max_connections;
+exit

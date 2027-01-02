@@ -1,0 +1,20 @@
+$ mysql -u root -p
+pw Root#2026
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+USE shop;
+SELECT id, code, name, price, stock FROM product LIMIT 5;
+SELECT name, code, stock, price FROM product LIMIT 3;
+SELECT id, name, price, stock, price * stock AS inventory_amount FROM product WHERE id <= 5;
+SELECT id, name, price * stock AS inventory_amount FROM product WHERE inventory_amount > 100000;
+SELECT id, name, price * stock AS inventory_amount FROM product WHERE price * stock > 100000 ORDER BY inventory_amount DESC;
+SELECT id, name, price * stock AS inventory_amount FROM product ORDER BY inventory_amount DESC LIMIT 5;
+SELECT 1 + 1 AS answer, VERSION() AS server_version, 'MySQL 8.4' AS course;
+SELECT category_id FROM product ORDER BY category_id;
+SELECT DISTINCT category_id FROM product ORDER BY category_id;
+SELECT DISTINCT category_id, is_active FROM product ORDER BY category_id, is_active;
+SELECT DISTINCT(category_id), is_active FROM product ORDER BY category_id, is_active;
+SELECT * FROM customer WHERE id = 10\G
+SELECT id, name, city FROM customer WHERE id = 10;
+SELECT id, name, phone FROM customer LIMIT 3;
+SELECT id, name, phone, contact FROM customer LIMIT 3;
+exit

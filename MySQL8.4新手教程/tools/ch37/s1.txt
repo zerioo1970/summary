@@ -1,0 +1,9 @@
+$ mysql -u root -p --table --force
+pw Root#2026
+SELECT VERSION() AS version;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch37/examples.sql;
+DECLARE v_bad INT;
+SET @shared_value = 42;
+SELECT @shared_value AS user_variable;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch37/exercises.sql;
+exit

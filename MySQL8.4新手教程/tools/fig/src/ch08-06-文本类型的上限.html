@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">放长文字：VARCHAR 还是 TEXT</div>
+<table class="t">
+<tr><th>类型</th><th>最多多少字节</th><th>约等于多少汉字</th><th>适合</th></tr>
+<tr><td class="mono">VARCHAR(n)</td><td>n 个字符，一行合计 ≤ 65535</td><td>n</td><td>名称、地址、备注（几百字以内）</td></tr>
+<tr><td class="mono">TEXT</td><td>65535</td><td>21845（实测：21846 个报 1406）</td><td>文章正文、较长的说明</td></tr>
+<tr><td class="mono">MEDIUMTEXT</td><td>约 16 MB</td><td>约 559 万</td><td>很长的内容</td></tr>
+<tr><td class="mono">LONGTEXT</td><td>约 4 GB</td><td></td><td>一般不需要</td></tr>
+</table>
+<div class="note">TEXT 的数据存在行外面，不能有默认值，建索引要指定前缀长度（第 30 章）。<b>能确定上限的，优先用 VARCHAR</b>；图片和文件不要存进数据库，存文件路径。</div>
+</div></body></html>

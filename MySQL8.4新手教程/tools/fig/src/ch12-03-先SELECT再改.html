@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">安全修改的固定四步：同一个 WHERE 先查再改</div>
+<table class="t"><tr><th>步骤</th><th>语句</th><th>要确认什么</th></tr>
+<tr><td>1 写 WHERE</td><td class="mono">WHERE category_id = 3</td><td>条件表达的是谁</td></tr>
+<tr><td>2 先 SELECT</td><td class="mono">SELECT id, code, price FROM product WHERE category_id = 3;</td><td><b>行数、每一行</b>都正是要改的</td></tr>
+<tr><td>3 把 SELECT 换成 UPDATE</td><td class="mono">UPDATE product SET price = ROUND(price * 0.90, 2) WHERE category_id = 3;</td><td>WHERE 原样复制，不重新手写</td></tr>
+<tr><td>4 再 SELECT</td><td>和第 2 步相同</td><td>结果是否符合预期</td></tr></table>
+<div class="note">实测第 2 步查到 6 个耗材，第 3 步输出 Rows matched: 6 Changed: 6，第 4 步正好 6 行价格九折。正式数据修改都按这四步做。</div></div></body></html>

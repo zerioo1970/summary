@@ -1,0 +1,7 @@
+# DBeaver 会把 \G 原样发给服务器；用 PREPARE 让服务器直接收到这段文字
+$ mysql -u root -p
+pw Root#2026
+SET @q = 'SELECT VERSION()\\G';
+SELECT @q;
+PREPARE s FROM @q;
+exit

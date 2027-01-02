@@ -1,0 +1,39 @@
+version = 8.4.13
+
+=== FOR UPDATE：B 等 A 提交后成功 ===
+[连接 A] rc=0
+A已锁定	10
+0
+A提交	14
+[连接 B，耗时 0.98s] rc=0
+B完成	14
+
+=== 1205：锁等待超过 1 秒 ===
+[连接 A] rc=0
+A持锁	14
+0
+[连接 B，耗时 1.03s] rc=1
+ERROR 1205 (HY000) at line 2: Lock wait timeout exceeded; try restarting transaction
+
+=== 1213：相反顺序形成死锁 ===
+[连接 A] rc=0
+A锁1
+0
+A结束
+[连接 B] rc=1
+B锁2
+0
+ERROR 1213 (40001) at line 2: Deadlock found when trying to get lock; try restarting transaction
+
+=== SHOW ENGINE INNODB STATUS 摘要 ===
+*** (1) TRANSACTION:
+TRANSACTION 44072, ACTIVE 1 sec starting index read
+RECORD LOCKS space id 142 page no 4 n bits 72 index PRIMARY of table `ch35_test`.`stock` trx id 44072 lock_mode X locks rec but not gap
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 142 page no 4 n bits 72 index PRIMARY of table `ch35_test`.`stock` trx id 44072 lock_mode X locks rec but not gap waiting
+*** (2) TRANSACTION:
+TRANSACTION 44073, ACTIVE 1 sec starting index read
+RECORD LOCKS space id 142 page no 4 n bits 72 index PRIMARY of table `ch35_test`.`stock` trx id 44073 lock_mode X locks rec but not gap
+*** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 142 page no 4 n bits 72 index PRIMARY of table `ch35_test`.`stock` trx id 44073 lock_mode X locks rec but not gap waiting
+*** WE ROLL BACK TRANSACTION (2)

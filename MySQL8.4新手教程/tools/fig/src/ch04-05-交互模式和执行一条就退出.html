@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">两种用法：进去慢慢输入，或者执行一条就退出</div>
+<div class="row2">
+<div class="box c-cli"><h3>交互模式</h3>
+<div class="mono">mysql -u root -p</div>
+<div style="margin-top:6px">进入 <span class="mono">mysql&gt;</span>，一条一条输入，看结果再决定下一条</div>
+<div class="small" style="margin-top:6px">适合：学习、排查问题、临时查数据</div></div>
+<div class="box c-app"><h3>-e：执行完就退出</h3>
+<div class="mono">mysql -u root -p -e "SELECT VERSION();"</div>
+<div style="margin-top:6px">执行引号里的 SQL，显示结果，回到 PowerShell</div>
+<div class="small" style="margin-top:6px">适合：脚本、定时任务、把结果存到文件（第 46 章）</div></div>
+</div>
+<div class="note">-e 的结果直接显示在屏幕上时是表格；用 <span class="mono">&gt; 文件</span> 重定向到文件时，变成用 Tab 分隔的纯文本，没有边框线，方便别的程序读。</div>
+</div></body></html>

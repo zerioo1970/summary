@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">IN 是多个等于的简写；BETWEEN 包含两端</div>
+<div class="row2"><div class="box c-cli"><h3>IN</h3><div class="mono" style="font-size:12px">category_id IN (1, 3)</div><p>等于：</p><div class="mono" style="font-size:12px">category_id=1 OR category_id=3</div><p>主机或耗材，共 10 行</p></div><div class="box c-db"><h3>BETWEEN</h3><div class="mono" style="font-size:12px">price BETWEEN 35.50 AND 45.00</div><p>等于：</p><div class="mono" style="font-size:12px">price &gt;= 35.50 AND price &lt;= 45.00</div><p>35.50 和 45.00 两端都包含</p></div></div>
+<div class="note">NOT IN、NOT BETWEEN 表示反面。日期时间的 BETWEEN 很容易漏掉结束日当天，第 18 章改用「&gt;= 开始 AND &lt; 下一天」。</div></div></body></html>

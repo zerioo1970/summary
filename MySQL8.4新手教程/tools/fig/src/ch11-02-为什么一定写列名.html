@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">为什么 INSERT 一定写列名</div>
+<div class="row2"><div class="box c-kern"><h3>省略列名：依赖整张表的结构和顺序</h3><div class="mono" style="font-size:12px">INSERT INTO insert_demo<br>VALUES (NULL, 'A01', '第一行');</div><p>原来 3 列时成功。后来加了一列 remark，旧语句仍只有 3 个值：</p><p class="no">ERROR 1136 Column count doesn't match value count</p></div>
+<div class="box c-tool"><h3>写出列名：只依赖自己用到的列</h3><div class="mono" style="font-size:12px">INSERT INTO insert_demo<br>(code, name)<br>VALUES ('A02', '第二行');</div><p>新增 remark 列后照样成功：</p><p class="yes">id 自动填 2，remark 填 NULL</p></div></div>
+<div class="note">省略列名还容易把值放错列，而且读 SQL 时看不出每个值是什么。正式代码和教程练习都写列名。</div></div></body></html>

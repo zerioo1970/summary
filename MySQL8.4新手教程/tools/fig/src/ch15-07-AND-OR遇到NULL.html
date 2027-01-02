@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">AND、OR 遇到 UNKNOWN 时怎样算</div>
+<table class="t"><tr><th>表达式</th><th>实测结果</th><th>白话解释</th></tr><tr><td class="mono">TRUE AND NULL</td><td>NULL</td><td>另一项未知，整体可能真也可能假</td></tr><tr><td class="mono">FALSE AND NULL</td><td class="no">0</td><td>已经有一个假，整体一定是假</td></tr><tr><td class="mono">TRUE OR NULL</td><td class="yes">1</td><td>已经有一个真，整体一定是真</td></tr><tr><td class="mono">FALSE OR NULL</td><td>NULL</td><td>另一项未知，整体可能真也可能假</td></tr></table>
+<div class="note">UNKNOWN 在结果网格里显示为 NULL。它不是 FALSE，但放在 WHERE 中同样不会通过筛选。</div></div></body></html>

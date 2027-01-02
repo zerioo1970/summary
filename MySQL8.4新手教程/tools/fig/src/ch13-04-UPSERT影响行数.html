@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">UPSERT 的 affected rows 有三种结果（实测）</div>
+<table class="t"><tr><th>发生什么</th><th>输出</th><th>例子</th></tr>
+<tr><td>插入新行</td><td><b>1 row affected</b></td><td>code 第一次出现</td></tr>
+<tr><td>找到重复键，至少一列真的改变</td><td><b>2 rows affected</b></td><td>价格从 12800 改成 13500</td></tr>
+<tr><td>找到重复键，但新旧值完全相同</td><td><b>0 rows affected</b></td><td>再次导入相同名称、价格、库存</td></tr></table>
+<div class="note">批量语句里：一条新增算 1，一条更新算 2。所以实测两行（新增 1 行 + 更新 1 行）显示 3 rows affected、Records: 2、Duplicates: 1。</div></div></body></html>

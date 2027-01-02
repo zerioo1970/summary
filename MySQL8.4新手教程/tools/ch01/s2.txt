@@ -1,0 +1,18 @@
+$ mysql -u root -p
+pw Root#2026
+\s
+SHOW PROCESSLIST;
+SHOW ENGINES;
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE product (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  price DECIMAL(10,2)
+);
+INSERT INTO product VALUES (1, '凸阵探头', 12800.00), (2, '耦合剂', 35.50);
+SELECT * FROM product;
+SHOW CREATE TABLE product\G
+SELECT @@datadir, @@port;
+GRANT ALL ON demo.* TO 'app'@'%' IDENTIFIED BY 'App#2026';
+exit

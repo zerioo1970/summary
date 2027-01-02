@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">CREATE DATABASE 建一个文件夹，DROP DATABASE 连文件夹带里面的表一起删</div>
+<div class="row2">
+<div class="box"><h3>执行 CREATE DATABASE shop; 之后</h3>
+<div class="tree" style="font-size:14px">
+<div class="d">Data\</div>
+<div>├── mysql\</div><div>├── performance_schema\</div>
+<div>├── <span class="mp d">shop\</span><span class="c">新建的空文件夹</span></div>
+<div>├── sys\</div><div>└── ……</div></div></div>
+<div class="box"><h3>建了表以后</h3>
+<div class="tree" style="font-size:14px">
+<div class="d">Data\shop\</div>
+<div>├── <span class="kp">order.ibd</span></div>
+<div>└── <span class="kp">product.ibd</span></div></div>
+<div class="small" style="margin-top:8px">执行 DROP DATABASE shop; 以后，整个 shop 文件夹和里面的表都没有了，<b>不进回收站</b></div></div>
+</div>
+<div class="note">information_schema 不在磁盘上：它的内容是 MySQL 运行时临时生成的，所以 Data 里没有这个文件夹。</div>
+</div></body></html>

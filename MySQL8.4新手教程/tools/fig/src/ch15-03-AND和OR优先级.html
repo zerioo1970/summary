@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">AND 比 OR 先算：没有括号时，条件可能不是你以为的意思</div>
+<div class="row2"><div class="box c-kern"><h3>没括号</h3><div class="mono" style="font-size:12px">category_id=1<br>OR category_id=2 AND is_active=1</div><p>等于：主机<br>OR（探头 AND 在售）</p><p class="no">停售主机 HOST-B10 也被选中：9 行</p></div><div class="box c-tool"><h3>按业务意思加括号</h3><div class="mono" style="font-size:12px">(category_id=1 OR category_id=2)<br>AND is_active=1</div><p>等于：（主机 OR 探头）<br>AND 在售</p><p class="yes">排除停售主机：8 行</p></div></div>
+<div class="note">优先级：NOT → AND → OR。只要同一条件同时有 AND 和 OR，就用括号明确分组，不靠记忆。</div></div></body></html>

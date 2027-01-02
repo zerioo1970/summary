@@ -1,0 +1,19 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE IF NOT EXISTS demo;
+USE demo;
+CREATE TABLE product_test (
+  id INT UNSIGNED,
+  code VARCHAR(20),
+  name VARCHAR(50),
+  price DECIMAL(10,2),
+  weight DECIMAL(8,2),
+  intro TEXT
+);
+INSERT INTO product_test VALUES (1, 'PRB-C5-2', '凸阵探头', 12800.00, 0.35, '适用于腹部检查');
+SELECT * FROM product_test;
+INSERT INTO product_test (id, price) VALUES (2, 12.345);
+INSERT INTO product_test (id, name) VALUES (3, REPEAT('测', 51));
+CREATE TABLE ix (v VARCHAR(1000), INDEX (v));
+DROP DATABASE demo;
+exit

@@ -1,0 +1,21 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+SELECT id, code, name, price FROM product WHERE price >= 100000 ORDER BY price DESC;
+SELECT id, code, category_id, is_active FROM product WHERE category_id = 1 OR category_id = 2 AND is_active = 1 ORDER BY id;
+SELECT id, code, category_id, is_active FROM product WHERE (category_id = 1 OR category_id = 2) AND is_active = 1 ORDER BY id;
+SELECT id, code, category_id FROM product WHERE category_id IN (1, 3) ORDER BY id;
+SELECT id, code, price FROM product WHERE price BETWEEN 35.50 AND 45.00 ORDER BY price;
+SELECT 35.50 BETWEEN 35.50 AND 45.00, 45.00 BETWEEN 35.50 AND 45.00;
+SELECT id, code, name FROM product WHERE code LIKE 'PRB-%' ORDER BY id;
+SELECT id, name FROM customer WHERE name LIKE '%医院%' ORDER BY id;
+SELECT 'ABC' LIKE 'A_C', 'AC' LIKE 'A_C', 'ABBC' LIKE 'A%C';
+SELECT 'A_1' LIKE 'A\_%', 'AB1' LIKE 'A\_%';
+SELECT id, name, contact, phone FROM customer WHERE phone IS NULL ORDER BY id;
+SELECT id, name, phone FROM customer WHERE phone = NULL;
+SELECT NULL = NULL, NULL <> NULL, NULL IS NULL, NULL IS NOT NULL;
+SELECT TRUE AND NULL, FALSE AND NULL, TRUE OR NULL, FALSE OR NULL;
+SELECT id, name FROM customer WHERE id NOT IN (1, 2) ORDER BY id;
+SELECT id, name FROM customer WHERE id NOT IN (1, 2, NULL) ORDER BY id;
+SELECT id, code FROM product WHERE code = 'host-p50';
+SELECT id, code, stock FROM product WHERE stock <> 0 AND stock <= 3 ORDER BY stock, id;
+exit

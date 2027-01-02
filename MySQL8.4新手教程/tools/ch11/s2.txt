@@ -1,0 +1,21 @@
+$ mysql -u root -p
+pw Root#2026
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+USE shop;
+INSERT INTO category (name) VALUES ('配件'), (NULL), ('服务');
+SELECT * FROM category;
+INSERT INTO category (id, name) VALUES (NULL, '配件');
+SELECT LAST_INSERT_ID();
+INSERT INTO category (id, name) VALUES (100, '指定编号');
+SELECT LAST_INSERT_ID();
+INSERT INTO category (id, name) VALUES (0, '零编号');
+SELECT id, name FROM category WHERE name IN ('配件', '指定编号', '零编号') ORDER BY id;
+SELECT LAST_INSERT_ID();
+CREATE TABLE insert_demo (id INT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(10) NOT NULL, name VARCHAR(20) NOT NULL);
+INSERT INTO insert_demo VALUES (NULL, 'A01', '第一行');
+ALTER TABLE insert_demo ADD COLUMN remark VARCHAR(20) NULL;
+INSERT INTO insert_demo VALUES (NULL, 'A02', '第二行');
+INSERT INTO insert_demo (code, name) VALUES ('A02', '第二行');
+SELECT * FROM insert_demo;
+DROP TABLE insert_demo;
+exit

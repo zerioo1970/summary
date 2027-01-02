@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">装好以后，电脑上多了三样东西</div>
+<div class="grid g3">
+<div class="card c-app"><h3>① 程序文件（安装目录）</h3><p class="mono">C:\Program Files\MySQL\<br>MySQL Server 8.4\bin\</p><p>mysqld.exe　服务器<br>mysql.exe　命令行客户端<br>mysqldump.exe　备份工具<br>mysql-configurator.exe</p><p class="small">MSI 安装包放进来的，升级时整个换掉</p></div>
+<div class="card c-db"><h3>② 配置和数据（数据目录）</h3><p class="mono">C:\ProgramData\MySQL\<br>MySQL Server 8.4\</p><p>my.ini　配置文件<br>Data\　所有数据库和日志</p><p class="small">MySQL Configurator 建的，<b>你的数据都在这里</b>；ProgramData 是隐藏文件夹</p></div>
+<div class="card c-cli"><h3>③ Windows 服务</h3><p class="mono">服务名：MySQL84</p><p>开机自动运行 mysqld.exe<br>告诉它配置文件在哪里</p><p class="small">MySQL Configurator 注册的，在「服务」窗口里能看到</p></div>
+</div>
+<div class="arrow"><b>↓</b>开机时，Windows 启动服务 MySQL84，实际运行的是这一行</div>
+<div class="term">"C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe" <span class="y">--defaults-file="C:\ProgramData\MySQL\MySQL Server 8.4\my.ini"</span> MySQL84</div>
+<div class="note">程序和数据分开放：升级 MySQL 只换 ① 的程序文件，② 里的数据不动。my.ini 里写着 datadir（数据目录）在哪里，mysqld 读了配置文件才知道去哪里找数据。</div>
+<div class="caption">示意图，与真实界面可能有细节差异</div></div></body></html>

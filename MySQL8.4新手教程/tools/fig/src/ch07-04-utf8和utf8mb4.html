@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">MySQL 里的 utf8 不是完整的 UTF-8，要用 utf8mb4</div>
+<table class="t">
+<tr><th></th><th>utf8mb3（旧名 utf8）</th><th>utf8mb4</th></tr>
+<tr><td>每个字最多几个字节</td><td>3</td><td>4（完整的 UTF-8）</td></tr>
+<tr><td>常用汉字、英文</td><td class="yes">√</td><td class="yes">√</td></tr>
+<tr><td>表情符号、部分生僻字（姓名里常见）</td><td class="no">× ERROR 1366</td><td class="yes">√</td></tr>
+<tr><td>MySQL 8.4 的状态</td><td>已过时，建表时给警告 3719</td><td><b>默认值</b></td></tr>
+</table>
+<div class="note">mb4 的意思是 most bytes 4，每个字最多 4 个字节。MySQL 早年的 utf8 只支持到 3 个字节，后来为了兼容没有改名，另起了 utf8mb4。<br>MySQL 8.4 的默认值已经是 utf8mb4，只要建库、建表时<b>不写</b>字符集就是对的。要注意的是从老系统迁来的库和网上老教程里的 CHARSET=utf8。</div>
+</div></body></html>

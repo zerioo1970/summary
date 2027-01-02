@@ -1,0 +1,7 @@
+# 服务器刚启动、缓存为空时，不加密连接
+$ mysql -u root -p --ssl-mode=DISABLED
+pw Root#2026
+$ mysql -u root -p --ssl-mode=DISABLED --get-server-public-key
+pw Root#2026
+\s
+exit

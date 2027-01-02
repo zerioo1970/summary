@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">你在 mysql&gt; 后面输入的，有两类东西</div>
+<div class="row2">
+<div class="box c-db"><h3>SQL 语句：发给服务器执行</h3>
+<div class="mono">SELECT VERSION();<br>SHOW DATABASES;<br>USE mysql;</div>
+<div style="margin-top:6px">· 以分号 <span class="mono">;</span>（或 <span class="mono">\g</span>、<span class="mono">\G</span>）结束</div>
+<div>· 可以分多行写</div>
+<div>· 关键字不分大小写：select 和 SELECT 一样</div>
+<div>· 在 DBeaver、C# 程序里也能用</div>
+</div>
+<div class="box c-cli"><h3>客户端命令：客户端自己处理</h3>
+<div class="mono">\s　\c　\G　\u mysql　\q<br>exit　help　tee</div>
+<div style="margin-top:6px">· 反斜杠开头，或者几个英文单词</div>
+<div>· 不用分号，只能写在一行里</div>
+<div>· 不发给服务器（\u 除外，它替你发 USE）</div>
+<div>· <b>只有 mysql 命令行客户端认识</b>，DBeaver 里不能用</div>
+</div>
+</div>
+</div></body></html>

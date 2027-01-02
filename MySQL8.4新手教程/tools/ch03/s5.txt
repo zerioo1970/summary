@@ -1,0 +1,13 @@
+# 改成密码登录后的情况
+$ mysql -u root -p
+pw Root#2026
+SELECT CURRENT_USER();
+exit
+$ sudo mysql
+$ mysql -u root -p
+pw Root#2026
+ALTER USER 'root'@'localhost' IDENTIFIED WITH auth_socket;
+exit
+$ sudo mysql
+SELECT user, host, plugin FROM mysql.user WHERE user = 'root';
+exit

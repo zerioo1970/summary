@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一个 MySQL 服务器，多个客户端同时连接</div>
+<div class="grid g3">
+  <div class="card c-cli"><h3>mysql 命令行</h3><p class="mono">mysql.exe</p><p>第 4 章</p></div>
+  <div class="card c-cli"><h3>图形工具</h3><p class="mono">DBeaver</p><p>第 5 章</p></div>
+  <div class="card c-cli"><h3>C# 程序</h3><p class="mono">MySqlConnector</p><p>第 48 章</p></div>
+</div>
+<div class="arrow"><b>↓</b>每个客户端各自建立一个连接：地址 + 端口 3306 + 用户名 + 密码</div>
+<div class="box c-db">
+  <h3>MySQL 服务器：mysqld 程序</h3>
+  <div>· 在 Windows 上是一个「服务」，服务名 <span class="mono">MySQL84</span>，开机自动启动，一直在后台运行</div>
+  <div>· 在 3306 端口等待连接（像一家店开着门等客人）</div>
+  <div>· 收到 SQL → 执行 → 把结果发回给发来这条 SQL 的客户端</div>
+</div>
+<div class="note"><b>客户端（client）</b>：发 SQL、显示结果的程序，可以装很多个，关掉也不影响数据。<br><b>服务器（server）</b>：真正保存和处理数据的程序，只有一个。服务器停了，所有客户端都连不上。</div>
+</div></body></html>

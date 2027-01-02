@@ -1,0 +1,17 @@
+$ mysql -u root -p
+pw Root#2026
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+USE shop;
+INSERT INTO category (name) VALUES ('配件');
+SELECT LAST_INSERT_ID();
+INSERT INTO product (code, name, category_id, price) VALUES ('ACC-PRINTER', '彩超打印机', 4, 3200.00);
+SELECT LAST_INSERT_ID();
+SELECT * FROM product WHERE id = LAST_INSERT_ID()\G
+INSERT INTO customer (name, type, city, contact, phone) VALUES
+('无锡市第二人民医院', 1, '无锡', '周主任', NULL),
+('佛山康达医疗器械公司', 2, '佛山', NULL, '0757-81234567'),
+('石家庄市中心医院', 1, '石家庄', '赵科长', '0311-87654321');
+SELECT id, name, type, city, contact, phone FROM customer WHERE id >= LAST_INSERT_ID();
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+SELECT COUNT(*) FROM customer;
+exit

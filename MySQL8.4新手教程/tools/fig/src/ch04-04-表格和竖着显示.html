@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">同一条查询：分号结尾横着显示，\G 结尾竖着显示</div>
+<div class="row2">
+<div><div class="small" style="margin-bottom:4px">SELECT VERSION(), NOW(), USER(), DATABASE();</div>
+<div class="term" style="font-size:12px">+-----------+---------------------+----------------+------------+
+| VERSION() | NOW()               | USER()         | DATABASE() |
++-----------+---------------------+----------------+------------+
+| 8.4.13    | 2027-01-01 16:14:18 | root@localhost | NULL       |
++-----------+---------------------+----------------+------------+</div>
+<div class="small" style="margin-top:6px">一行一条记录。列多、内容长时会折行，很难看</div></div>
+<div style="flex:0.6"><div class="small" style="margin-bottom:4px">SELECT VERSION(), NOW(), USER(), DATABASE()\G</div>
+<div class="term" style="font-size:12px">*************************** 1. row ***
+ VERSION(): 8.4.13
+     NOW(): 2027-01-01 16:14:18
+    USER(): root@localhost
+DATABASE(): NULL</div>
+<div class="small" style="margin-top:6px">一条记录一段，每列一行：「列名: 值」。适合列很多的时候</div></div>
+</div>
+<div class="note">\G 本身就表示语句结束，后面<b>不要再加分号</b>；加了会多出一条空语句，显示 ERROR: No query specified。</div>
+</div></body></html>

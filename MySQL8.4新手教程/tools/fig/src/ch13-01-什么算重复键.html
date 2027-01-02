@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">只有主键或唯一键冲突，才会走 UPDATE</div>
+<div class="row2"><div class="box c-db"><h3>主键 PRIMARY KEY (id)</h3><p>id=1 已存在，再插入 id=1 → 重复键</p></div><div class="box c-cli"><h3>唯一键 UNIQUE KEY uk_code (code)</h3><p>code='P001' 已存在，再插入 P001 → 重复键</p></div></div>
+<div class="box c-oth" style="margin-top:10px"><h3>普通列 name、price、stock</h3><p>内容相同也不算重复；表里可以有多行同名、同价、同库存。</p></div>
+<div class="note">没有主键/唯一键来定义「相同记录」时，ON DUPLICATE KEY UPDATE 永远只会插入。示例表给 code 建唯一键，因为产品编码在业务上不能重复。第 26、30 章正式讲唯一约束和索引。</div></div></body></html>

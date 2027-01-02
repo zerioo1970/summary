@@ -1,0 +1,6 @@
+graph TB
+  A[确认慢 SQL 与参数] --> B[运行 EXPLAIN]
+  B --> C[检查 key、rows、Extra]
+  C --> D[小心运行<br/>EXPLAIN ANALYZE]
+  D --> E[修改索引或 SQL]
+  E --> F[同条件复测]

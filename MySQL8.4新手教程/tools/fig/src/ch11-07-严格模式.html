@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">严格模式：错误数据不偷偷进表</div>
+<table class="t"><tr><th>错误输入（实测）</th><th>MySQL 8.4 严格模式</th><th>关掉严格模式的老行为</th></tr>
+<tr><td>漏掉必填 code</td><td class="no">ERROR 1364</td><td>可能填空字符串或 0</td></tr>
+<tr><td>VARCHAR(20) 放 23 个字符</td><td class="no">ERROR 1406</td><td>可能截成 20 个字符</td></tr>
+<tr><td>DECIMAL 放 '12abc'</td><td class="no">ERROR 1366</td><td>可能存 12 或 0</td></tr>
+<tr><td>INT 放 3.6</td><td class="no">仍不报错，四舍五入成 4</td><td>同样会转换</td></tr></table>
+<div class="note">STRICT_TRANS_TABLES 在 @@sql_mode 里，表示 InnoDB 表遇到错误值就拒绝整条语句。不要为了兼容老教程而关闭它。应用程序也要先校验，但数据库是最后一道防线。</div></div></body></html>

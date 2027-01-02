@@ -1,0 +1,36 @@
+$ mysql -u root -p
+pw Root#2026
+SELECT VERSION(), NOW(), USER(), DATABASE();
+SELECT 1 + 1
+;
+SELECT
+  VERSION()
+\c
+SELECT 'abc;
+';
+select version();
+SELECT VERSION() \G
+SELECT user, host, plugin FROM mysql.user\G
+\u mysql
+SELECT DATABASE();
+SELEC 1;
+help
+\q
+$ mysql -u root -pRoot#2026
+exit
+$ mysql -u root -p -h 127.0.0.1 -P 3306 -D mysql
+pw Root#2026
+SELECT DATABASE();
+exit
+$ mysql -u root -p -P 3307
+pw Root#2026
+$ mysql -u root -p 3306
+pw Root#2026
+$ mysql -u root -p -D shopp
+pw Root#2026
+$ mysql -u root -p -e "SELECT VERSION(), NOW();"
+pw Root#2026
+$ mysql -u root -p -t -e "SELECT VERSION(), NOW();"
+pw Root#2026
+$ mysql -u root -p -N -e "SELECT VERSION();"
+pw Root#2026

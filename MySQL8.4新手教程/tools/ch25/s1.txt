@@ -1,0 +1,9 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+WITH score AS (SELECT '甲' AS name,90 AS score UNION ALL SELECT '乙',80 UNION ALL SELECT '丙',80 UNION ALL SELECT '丁',70) SELECT name,score,ROW_NUMBER() OVER(ORDER BY score DESC,name) AS row_no,RANK() OVER(ORDER BY score DESC) AS rank_no,DENSE_RANK() OVER(ORDER BY score DESC) AS dense_rank_no FROM score ORDER BY score DESC,name;
+SELECT id,order_no,amount,SUM(amount) OVER(ORDER BY order_time,id ROWS UNBOUNDED PRECEDING) AS running_amount FROM orders ORDER BY order_time,id LIMIT 5;
+WITH ranked AS (SELECT employee_id,order_no,amount,ROW_NUMBER() OVER(PARTITION BY employee_id ORDER BY amount DESC,id) AS rn FROM orders WHERE employee_id IN (6,8)) SELECT employee_id,order_no,amount,rn FROM ranked WHERE rn<=3 ORDER BY employee_id,rn;
+WITH monthly AS (SELECT DATE_FORMAT(order_time,'%Y-%m') AS month,SUM(amount) AS amount FROM orders GROUP BY DATE_FORMAT(order_time,'%Y-%m')), compared AS (SELECT month,amount,LAG(amount) OVER(ORDER BY month) AS previous_amount FROM monthly) SELECT month,amount,previous_amount,amount-previous_amount AS change_amount FROM compared ORDER BY month;
+SELECT id,ROW_NUMBER() OVER(ORDER BY amount DESC) AS rn FROM orders WHERE ROW_NUMBER() OVER(ORDER BY amount DESC)<=3;
+SELECT employee_id,order_no,amount,RANK() OVER(PARTITION BY employee_id ORDER BY amount DESC) AS amount_rank FROM orders WHERE employee_id=8 ORDER BY amount_rank,id;
+exit

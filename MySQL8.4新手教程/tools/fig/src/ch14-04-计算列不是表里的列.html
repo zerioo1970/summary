@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">计算列：查询时临时算出来，不会写回表里</div>
+<table class="t"><tr><th>price</th><th>stock</th><th class="c-db">price * stock AS inventory_amount</th></tr><tr><td>168000.00</td><td>5</td><td><b>840000.00</b></td></tr><tr><td>398000.00</td><td>2</td><td><b>796000.00</b></td></tr><tr><td>35000.00</td><td>0</td><td><b>0.00</b></td></tr></table>
+<div class="note">inventory_amount 只存在于这次查询结果中，DESC product 看不到它，product 表也没有改变。AS 后的别名让表达式结果有清楚的列名。</div></div></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">字符集和排序规则可以在四个层次设置，下一层默认继承上一层</div>
+<div class="layer c-oth"><div class="name">服务器</div><div class="desc">character_set_server = utf8mb4，collation_server = utf8mb4_0900_ai_ci（默认值）</div></div>
+<div class="down">↓ 建库时不写，就用服务器的</div>
+<div class="layer c-db"><div class="name">数据库</div><div class="desc">CREATE DATABASE shop; → DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci</div></div>
+<div class="down">↓ 建表时不写，就用库的</div>
+<div class="layer c-app"><div class="name">表</div><div class="desc">SHOW CREATE TABLE 末尾的 DEFAULT CHARSET=utf8mb4 COLLATE=…</div></div>
+<div class="down">↓ 列上不写，就用表的</div>
+<div class="layer c-tool"><div class="name">列</div><div class="desc">真正决定数据怎样存、怎样比较的是<b>列</b>的设置</div></div>
+<div class="note">只改库的字符集，不会改已经建好的表；只改表的默认值，也不会改已有的列。本书全部使用默认值，不在任何一层单独设置。</div>
+</div></body></html>

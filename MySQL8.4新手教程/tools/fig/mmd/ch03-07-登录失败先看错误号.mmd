@@ -1,0 +1,6 @@
+graph TB
+    A["在 Ubuntu 上登录 MySQL 失败"] --> B{"错误号是多少？"}
+    B -- "2002" --> C["服务器没运行<br/>sudo systemctl start mysql"]
+    B -- "1698 或 1045" --> D{"1698 还是 1045？"}
+    D -- "1698" --> E["root 用 auth_socket<br/>改用 sudo mysql"]
+    D -- "1045" --> F["密码错，或者账号<br/>已改成密码登录"]

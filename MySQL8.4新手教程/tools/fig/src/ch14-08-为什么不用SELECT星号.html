@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">程序里不写 SELECT *：只取真正需要的列</div>
+<div class="row2"><div class="box c-kern"><h3>SELECT *</h3><p>customer 的 7 列全部传回：id、name、type、city、contact、phone、created_at</p><p class="no">多传数据；以后加列，程序收到的结果形状突然变化；可能无意带回手机号等敏感列</p></div><div class="box c-tool"><h3>SELECT id, name, city</h3><p>页面只显示这 3 列，就只查询这 3 列</p><p class="yes">结果稳定、意图清楚、网络数据少；更容易使用覆盖索引（第 30 章）</p></div></div>
+<div class="note">临时查看一张小表时可以 SELECT *；写进程序、接口、报表的正式 SQL 必须列出列名。</div></div></body></html>

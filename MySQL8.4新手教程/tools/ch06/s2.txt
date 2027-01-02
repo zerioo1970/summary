@@ -1,0 +1,6 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE `my-db`;
+CREATE DATABASE 销售;
+CREATE DATABASE Shop;
+exit

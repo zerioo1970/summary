@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">-p 和 -P：差一个大小写，意思完全不同</div>
+<table class="t">
+<tr><th>你输入的</th><th>客户端的理解</th><th>结果（实测）</th></tr>
+<tr><td class="mono">mysql -u root -p -P 3307</td><td>要输入密码；端口 3307</td><td>连 3307 端口。那里没有服务器时：ERROR 2003 … '…:3307'</td></tr>
+<tr><td class="mono">mysql -u root -p 3306</td><td>要输入密码；<b>3306 是数据库名</b>（命令最后单独的一个词是数据库名）</td><td class="no">ERROR 1049 (42000): Unknown database '3306'</td></tr>
+<tr><td class="mono">mysql -u root -pRoot#2026</td><td>-p 后面<b>紧跟</b>的是密码</td><td>能登录，但有警告：Using a password on the command line interface can be insecure.</td></tr>
+<tr><td class="mono">mysql -u root -p Root#2026</td><td>要输入密码；Root#2026 是数据库名</td><td class="no">输入正确密码后 ERROR 1049 … Unknown database 'Root#2026'</td></tr>
+</table>
+<div class="note">密码不要写在命令里：命令会留在 PowerShell 的历史记录里，别人也可能看到屏幕。用 -p 回车，再在提示下输入。</div>
+</div></body></html>

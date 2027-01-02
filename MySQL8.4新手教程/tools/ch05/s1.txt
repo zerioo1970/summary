@@ -1,0 +1,11 @@
+$ mysql -u root -p
+pw Root#2026
+SHOW VARIABLES LIKE 'max_connections';
+SELECT @@max_connections;
+SHOW VARIABLES LIKE 'slow_query%';
+SET GLOBAL max_connections = 300;
+SELECT @@max_connections;
+SET GLOBAL datadir = 'D:/data';
+SET GLOBAL max_conections = 300;
+SET PERSIST max_connections = 250;
+exit

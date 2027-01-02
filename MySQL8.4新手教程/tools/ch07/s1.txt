@@ -1,0 +1,28 @@
+$ mysql -u root -p
+pw Root#2026
+SELECT LENGTH('A'), LENGTH('耦合剂'), CHAR_LENGTH('耦合剂'), LENGTH('😀'), CHAR_LENGTH('😀');
+SELECT HEX('A'), HEX('中'), HEX('😀');
+SHOW VARIABLES LIKE 'character_set%';
+SHOW VARIABLES LIKE 'collation%';
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE t3 (name VARCHAR(10)) CHARACTER SET utf8mb3;
+CREATE TABLE t4 (name VARCHAR(10)) CHARACTER SET utf8;
+SHOW WARNINGS;
+INSERT INTO t3 VALUES ('耦合剂');
+INSERT INTO t3 VALUES ('好评😀');
+INSERT INTO t3 VALUES ('𠀀');
+CREATE TABLE t (name VARCHAR(10));
+INSERT INTO t VALUES ('好评😀'), ('𠀀');
+SELECT name, CHAR_LENGTH(name), LENGTH(name) FROM t;
+SELECT 'abc' = 'ABC', 'a' = 'á', 'abc' = 'abc ';
+SELECT 'abc' = 'ABC' COLLATE utf8mb4_0900_as_cs;
+CREATE TABLE u (login VARCHAR(20) PRIMARY KEY);
+INSERT INTO u VALUES ('zhang');
+INSERT INTO u VALUES ('Zhang');
+CREATE TABLE p (name VARCHAR(10));
+INSERT INTO p VALUES ('探头'), ('主机'), ('耗材'), ('彩超'), ('安装费');
+SELECT name FROM p ORDER BY name;
+SELECT name FROM p ORDER BY name COLLATE utf8mb4_zh_0900_as_cs;
+SELECT HEX('探头'), HEX('主机');
+exit

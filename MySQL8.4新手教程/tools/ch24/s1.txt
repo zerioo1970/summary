@@ -1,0 +1,11 @@
+$ mysql -u root -p -D shop
+pw Root#2026
+WITH customer_total AS (SELECT customer_id,SUM(amount) AS total_amount FROM orders GROUP BY customer_id) SELECT c.name,t.total_amount FROM customer_total t JOIN customer c ON c.id=t.customer_id WHERE t.total_amount>=100000 ORDER BY t.total_amount DESC;
+WITH RECURSIVE dept_tree AS (SELECT id,name,parent_id,0 AS level,CAST(name AS CHAR(200)) AS path FROM dept WHERE id=1 UNION ALL SELECT d.id,d.name,d.parent_id,t.level+1,CONCAT(t.path,' > ',d.name) FROM dept d JOIN dept_tree t ON d.parent_id=t.id) SELECT id,name,level,path FROM dept_tree ORDER BY path;
+WITH RECURSIVE n AS (SELECT 1 AS value UNION ALL SELECT value+1 FROM n WHERE value<5) SELECT * FROM n;
+SET SESSION cte_max_recursion_depth=3;
+WITH RECURSIVE n AS (SELECT 1 AS value UNION ALL SELECT value+1 FROM n WHERE value<5) SELECT * FROM n;
+SET SESSION cte_max_recursion_depth=1000;
+WITH RECURSIVE dept_tree AS (SELECT id,name,parent_id,name AS path FROM dept WHERE id=1 UNION ALL SELECT d.id,d.name,d.parent_id,CONCAT(t.path,' > ',d.name) FROM dept d JOIN dept_tree t ON d.parent_id=t.id) SELECT * FROM dept_tree;
+WITH totals AS (SELECT customer_id,SUM(amount) AS total_amount FROM orders GROUP BY customer_id) SELECT customer_id,total_amount FROM totals WHERE total_amount>=100000 ORDER BY total_amount DESC;
+exit

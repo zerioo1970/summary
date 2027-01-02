@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一列的定义：列名 + 类型 + 几个可选的规则</div>
+<table class="t">
+<tr><th>部分</th><th>例子</th><th>作用</th><th>不写时</th></tr>
+<tr><td>列名</td><td class="mono">name</td><td>必须</td><td></td></tr>
+<tr><td>类型</td><td class="mono">VARCHAR(50)</td><td>必须（第 8、9 章）</td><td></td></tr>
+<tr><td class="mono">NOT NULL</td><td class="mono">NOT NULL</td><td>不允许空着（NULL），插入时必须给值或有默认值</td><td>允许 NULL</td></tr>
+<tr><td class="mono">DEFAULT 值</td><td class="mono">DEFAULT '上海'</td><td>插入时没给这一列，就用这个值</td><td>没有默认值（可为 NULL 的列默认 NULL）</td></tr>
+<tr><td class="mono">AUTO_INCREMENT</td><td class="mono">AUTO_INCREMENT</td><td>自动编号 1、2、3……，只能用在主键这类整数列上</td><td>不自动编号</td></tr>
+<tr><td class="mono">COMMENT '说明'</td><td class="mono">COMMENT '供应商名称'</td><td>这一列的中文说明，DBeaver 里能看到</td><td>没有说明</td></tr>
+</table>
+<div class="note">本书的习惯：每一列都写 NOT NULL 或 NULL（明确表态）、都写 COMMENT。确实可以没有的（例如电话）才写 NULL。</div>
+</div></body></html>

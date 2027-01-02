@@ -1,0 +1,17 @@
+-- MySQL8.4新手教程/code/ch44/setup.sql
+DROP DATABASE IF EXISTS ch44_source;
+DROP DATABASE IF EXISTS ch44_target;
+DROP DATABASE IF EXISTS ch44_table_only;
+CREATE DATABASE ch44_source CHARACTER SET utf8mb4;
+USE ch44_source;
+CREATE TABLE product(id INT PRIMARY KEY, name VARCHAR(30), price DECIMAL(10,2));
+CREATE TABLE price_log(id BIGINT AUTO_INCREMENT PRIMARY KEY, product_id INT, old_price DECIMAL(10,2));
+INSERT INTO product VALUES(1,'监护仪',1000.00),(2,'血氧仪',300.00),(3,'心电图机',5000.00);
+DELIMITER $$
+CREATE PROCEDURE p_product_count(OUT p_count INT) READS SQL DATA
+BEGIN SELECT COUNT(*) INTO p_count FROM product; END$$
+CREATE TRIGGER trg_product_bu BEFORE UPDATE ON product FOR EACH ROW
+BEGIN INSERT INTO price_log(product_id,old_price) VALUES(OLD.id,OLD.price); END$$
+CREATE EVENT e_monthly_mark ON SCHEDULE EVERY 1 MONTH STARTS '2035-01-01 00:00:00'
+DO SET @ch44_event_mark=NOW()$$
+DELIMITER ;

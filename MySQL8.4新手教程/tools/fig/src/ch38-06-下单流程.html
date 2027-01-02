@@ -1,0 +1,1 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig"><div class="title">下单与扣库存必须在同一事务</div><div class="grid g2"><div class="card c-blue"><h3>锁库存 → 校验 → 扣减</h3><p>保护当前库存</p></div><div class="card c-ok"><h3>写订单 → 明细 → COMMIT</h3><p>任一步错就全部回滚</p></div></div></div></body></html>

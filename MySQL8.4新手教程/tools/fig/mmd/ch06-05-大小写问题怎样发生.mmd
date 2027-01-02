@@ -1,0 +1,5 @@
+graph TB
+    A["在 Windows 上开发<br/>CREATE TABLE Product"] --> B["Windows 存成 product<br/>程序里写 Product、product 都能查"]
+    B --> C["把建表脚本拿到<br/>Ubuntu 服务器上运行"]
+    C --> D["Ubuntu 存成 Product"]
+    D --> E["程序里写 product 的地方<br/>ERROR 1146 表不存在"]

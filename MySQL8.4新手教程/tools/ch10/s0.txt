@@ -1,0 +1,9 @@
+$ mysql -u root -p
+pw Root#2026
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id ORDER BY customer_id;
+SELECT status, COUNT(*) FROM orders GROUP BY status;
+SELECT MIN(order_time), MAX(order_time), SUM(amount) FROM orders;
+SELECT product_id, SUM(quantity) FROM order_item GROUP BY product_id ORDER BY product_id;
+SELECT o.id, o.amount, SUM(i.quantity*i.price) FROM orders o JOIN order_item i ON i.order_id=o.id GROUP BY o.id HAVING o.amount <> SUM(i.quantity*i.price);
+exit

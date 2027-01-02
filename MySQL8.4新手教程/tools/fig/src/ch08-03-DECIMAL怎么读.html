@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">DECIMAL(10,2)：一共 10 位数字，其中 2 位是小数</div>
+<div style="text-align:center;font-family:'DejaVu Sans Mono',monospace;font-size:30px;margin:10px 0">
+<span class="mp">99999999</span>.<span class="kp">99</span></div>
+<div style="text-align:center;margin-bottom:12px"><span class="mp">整数部分 8 位</span>　+　<span class="kp">小数部分 2 位</span>　=　共 10 位</div>
+<table class="t">
+<tr><th>插入的值（实测）</th><th>结果</th></tr>
+<tr><td class="mono">12345.67</td><td class="yes">12345.67</td></tr>
+<tr><td class="mono">0.1</td><td>0.10（小数位不够时补 0）</td></tr>
+<tr><td class="mono">12.345</td><td>12.35，四舍五入，给一个 Note 1265 提示</td></tr>
+<tr><td class="mono">99999999.99</td><td class="yes">能存，这是最大值</td></tr>
+<tr><td class="mono">123456789</td><td class="no">ERROR 1264 Out of range：整数部分有 9 位，超过了 8 位</td></tr>
+</table>
+<div class="note">产品单价用 DECIMAL(10,2) 就够了（最大九千九百多万）；订单总金额可以用 DECIMAL(12,2)。</div>
+</div></body></html>

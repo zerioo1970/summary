@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">NOT IN 列表里只要有一个 NULL，通常一行都查不出来</div>
+<div class="term" style="font-size:14px">WHERE id NOT IN (1, 2, NULL)</div>
+<div class="arrow"><b>↓</b>对 id=3 展开</div>
+<div class="term" style="font-size:14px">3 &lt;&gt; 1　AND　3 &lt;&gt; 2　AND　3 &lt;&gt; NULL
+  TRUE　　　　TRUE　　　　 UNKNOWN　→　<span class="y">UNKNOWN</span></div>
+<div class="result" style="background:#fdecea;border-color:#c0392b">WHERE 不保留 UNKNOWN → Empty set</div>
+<div class="note">NOT IN 的值来自程序列表或子查询时，要先排除 NULL。去掉 NULL 后，NOT IN (1,2) 实测返回其余 10 个客户。</div></div></body></html>

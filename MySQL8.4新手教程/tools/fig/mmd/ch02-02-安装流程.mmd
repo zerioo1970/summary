@@ -1,0 +1,6 @@
+graph TB
+    A["下载 MSI 安装包<br/>mysql-8.4.13-winx64.msi"] --> B["运行 MSI：复制程序文件<br/>到 Program Files"]
+    B --> C["MySQL Configurator：<br/>写 my.ini、初始化数据目录"]
+    C --> D["MySQL Configurator：<br/>注册并启动服务 MySQL84"]
+    D --> E["确认：服务在运行、<br/>3306 在监听、能登录"]
+    E --> F["把 bin 目录加进 Path"]

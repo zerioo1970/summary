@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">lower_case_table_names：Windows 和 Linux 的默认值不同（实测）</div>
+<div class="row2">
+<div class="box c-cli"><h3>Windows：默认 1</h3>
+<div class="mono" style="font-size:13px">CREATE TABLE Product (id INT);<br>SHOW TABLES;　→ <b>product</b><br>SELECT * FROM PRODUCT;　→ 能查</div>
+<div style="margin-top:6px">建的时候是什么写法，存下来都变成小写；查的时候大小写随便写</div></div>
+<div class="box c-app"><h3>Linux（Ubuntu）：默认 0</h3>
+<div class="mono" style="font-size:13px">CREATE TABLE Product (id INT);<br>SHOW TABLES;　→ <b>Product</b><br>SELECT * FROM product;　→ <span class="no">ERROR 1146</span></div>
+<div style="margin-top:6px">原样保存，查的时候大小写必须完全一致</div></div>
+</div>
+<div class="note">只有数据库名和表名受这个设置影响（因为它们对应磁盘上的文件夹和文件）。列名在两边都不区分大小写。这个值<b>只能在初始化数据目录时设定</b>，之后改了服务就起不来。</div>
+</div></body></html>

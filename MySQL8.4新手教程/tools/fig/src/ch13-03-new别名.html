@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">AS new：给 VALUES 里的新数据起一个名字</div>
+<table class="t"><tr><th>位置</th><th>写法</th><th>意思</th></tr>
+<tr><td>数据库里的旧行</td><td class="mono">name、price、stock</td><td>当前表里已经存着的值</td></tr>
+<tr><td>VALUES 准备写入的新行</td><td class="mono">new.name、new.price、new.stock</td><td>这次导入的新值</td></tr></table>
+<div class="term" style="font-size:14px;margin-top:10px">ON DUPLICATE KEY UPDATE
+  name = <span class="y">new.name</span>,
+  price = <span class="y">new.price</span>,
+  stock = <span class="y">new.stock</span>;</div>
+<div class="note">网上常见 stock=VALUES(stock) 是旧写法。MySQL 8.4 实测给警告 1287：VALUES() 函数已弃用，将来会删除。新代码用 VALUES (…) AS new 和 new.stock。</div></div></body></html>

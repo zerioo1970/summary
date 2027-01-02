@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">CHAR 和 VARCHAR：定长和变长</div>
+<div class="row2">
+<div class="box"><h3>CHAR(5)：总是占 5 个字符的位置</h3>
+<div class="mono" style="font-size:15px">'ab' → [a][b][ ][ ][ ]</div>
+<div style="margin-top:6px">不够 5 个字符就用空格补满；读出来时<b>去掉末尾的空格</b>（实测 'ab  ' 读出来是 'ab'）</div>
+<div class="small" style="margin-top:6px">适合长度固定的：性别代码、国家代码 CN</div></div>
+<div class="box c-db"><h3>VARCHAR(5)：有几个字符就占几个</h3>
+<div class="mono" style="font-size:15px">'ab' → [长度][a][b]</div>
+<div style="margin-top:6px">多用 1～2 个字节记下实际长度；末尾的空格<b>原样保留</b>（实测 'ab  ' 读出来还是 'ab  '）</div>
+<div class="small" style="margin-top:6px">适合长度不固定的：名称、地址、备注。<b>绝大多数文字列用 VARCHAR</b></div></div>
+</div>
+</div></body></html>

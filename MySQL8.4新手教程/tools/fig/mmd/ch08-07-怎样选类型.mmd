@@ -1,0 +1,4 @@
+graph TB
+    A["这一列存什么？"] --> B{"数字还是文字？"}
+    B -- "数字" --> C["没有小数：INT<br/>可能超过 21 亿：BIGINT<br/>钱等精确小数：DECIMAL<br/>测量等近似值：DOUBLE"]
+    B -- "文字" --> D["长度有上限：VARCHAR(上限)<br/>长度固定：CHAR(长度)<br/>很长的正文：TEXT"]

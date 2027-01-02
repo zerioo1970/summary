@@ -1,0 +1,19 @@
+$ mysql -u root -p
+pw Root#2026
+source /projects/sandbox/.tools/run/00-reset-shop.sql
+USE shop;
+SELECT id, code, name, price, stock FROM product WHERE id = 5;
+UPDATE product SET price = 13500.00, stock = stock + 5 WHERE id = 5;
+SELECT id, code, name, price, stock FROM product WHERE id = 5;
+UPDATE product SET price = 13500.00, stock = stock + 0 WHERE id = 5;
+SELECT id, code, stock FROM product WHERE id = 5 AND stock >= 2;
+UPDATE product SET stock = stock - 2 WHERE id = 5 AND stock >= 2;
+SELECT id, code, stock FROM product WHERE id = 5;
+UPDATE product SET stock = stock - 100 WHERE id = 5 AND stock >= 100;
+SELECT id, code, stock FROM product WHERE id = 5;
+SELECT id, code, price FROM product WHERE category_id = 3 ORDER BY id;
+UPDATE product SET price = ROUND(price * 0.90, 2) WHERE category_id = 3;
+SELECT id, code, price FROM product WHERE category_id = 3 ORDER BY id;
+UPDATE product SET remark = NULL WHERE id = 1;
+SELECT id, remark FROM orders WHERE id = 1;
+exit

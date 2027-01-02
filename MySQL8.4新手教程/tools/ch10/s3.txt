@@ -1,0 +1,11 @@
+# 写作环境里脚本放在 /projects/sandbox/.tools/run/，正文里写成读者的路径 D:/mysql-study/
+$ mysql -u root -p -e "source /projects/sandbox/.tools/run/00-reset-shop.sql"
+pw Root#2026
+$ mysql -u root -p -D shop
+pw Root#2026
+SHOW TABLES;
+DESC product;
+SELECT * FROM category;
+SELECT id, code, name, price, stock FROM product;
+SELECT * FROM orders WHERE id = 1\G
+exit

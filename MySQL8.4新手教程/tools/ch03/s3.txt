@@ -1,0 +1,6 @@
+$ sudo mysql_secure_installation
+n
+y
+y
+y
+y

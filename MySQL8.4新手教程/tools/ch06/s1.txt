@@ -1,0 +1,30 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE shop;
+CREATE DATABASE shop;
+CREATE DATABASE IF NOT EXISTS shop;
+SHOW WARNINGS;
+SHOW DATABASES;
+SHOW CREATE DATABASE shop\G
+USE shop;
+SELECT DATABASE();
+CREATE DATABASE my-db;
+CREATE DATABASE `my-db`;
+CREATE DATABASE 销售;
+CREATE TABLE order (id INT);
+CREATE TABLE `order` (id INT);
+CREATE TABLE Product (id INT);
+SELECT * FROM product;
+SELECT * FROM Product;
+SHOW TABLES;
+SELECT @@lower_case_table_names;
+SELECT schema_name FROM information_schema.schemata;
+SELECT table_schema, COUNT(*) FROM information_schema.tables GROUP BY table_schema;
+SELECT * FROM sys.version;
+DROP DATABASE `my-db`;
+DROP DATABASE 销售;
+DROP DATABASE nothere;
+DROP DATABASE IF EXISTS nothere;
+DROP DATABASE shop;
+SHOW DATABASES;
+exit

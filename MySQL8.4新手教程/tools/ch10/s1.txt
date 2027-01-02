@@ -1,0 +1,37 @@
+$ mysql -u root -p
+pw Root#2026
+CREATE DATABASE demo;
+USE demo;
+CREATE TABLE supplier (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '供应商编号',
+  name       VARCHAR(50)  NOT NULL                COMMENT '供应商名称',
+  city       VARCHAR(20)  NOT NULL DEFAULT '上海'  COMMENT '城市',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (id)
+) COMMENT = '供应商';
+SHOW TABLES;
+DESC supplier;
+SHOW CREATE TABLE supplier\G
+INSERT INTO supplier (name) VALUES ('迈瑞配件厂'), ('华声探头厂');
+SELECT * FROM supplier;
+INSERT INTO supplier (city) VALUES ('杭州');
+CREATE TABLE supplier (id INT);
+ALTER TABLE supplier ADD COLUMN phone VARCHAR(20) NULL COMMENT '电话' AFTER city;
+ALTER TABLE supplier MODIFY COLUMN name VARCHAR(100) NOT NULL COMMENT '供应商名称';
+ALTER TABLE supplier RENAME COLUMN phone TO tel;
+ALTER TABLE supplier MODIFY COLUMN city VARCHAR(2) NOT NULL;
+ALTER TABLE supplier DROP COLUMN tel;
+DESC supplier;
+RENAME TABLE supplier TO vendor;
+SHOW TABLES;
+CREATE TABLE vendor_copy LIKE vendor;
+SELECT COUNT(*) FROM vendor_copy;
+TRUNCATE TABLE vendor;
+SELECT * FROM vendor;
+INSERT INTO vendor (name) VALUES ('新供应商');
+SELECT id, name FROM vendor;
+DROP TABLE vendor_copy;
+DROP TABLE nothere;
+DROP TABLE IF EXISTS nothere;
+DROP DATABASE demo;
+exit

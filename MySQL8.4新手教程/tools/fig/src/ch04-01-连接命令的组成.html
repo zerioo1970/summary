@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一条连接命令由这几部分组成</div>
+<div class="term" style="font-size:17px;text-align:center">mysql  <span class="y">-u root</span>  <span class="g">-p</span>  <span class="p">-h localhost</span>  <span class="c" style="color:#f0a27f">-P 3306</span>  <span style="color:#c9a0dc">-D shop</span></div>
+<table class="t" style="margin-top:12px">
+<tr><th>参数</th><th>全称</th><th>作用</th><th>不写时</th></tr>
+<tr><td class="mono">-u root</td><td class="mono">--user</td><td>用哪个 MySQL 用户登录</td><td>Windows 上是 ODBC，所以一定要写</td></tr>
+<tr><td class="mono">-p</td><td class="mono">--password</td><td>要输入密码，回车后提示 Enter password:</td><td>不发送密码</td></tr>
+<tr><td class="mono">-h localhost</td><td class="mono">--host</td><td>服务器在哪台电脑（主机名或 IP）</td><td>localhost，本机</td></tr>
+<tr><td class="mono">-P 3306</td><td class="mono">--port</td><td>服务器的端口（<b>大写 P</b>）</td><td>3306</td></tr>
+<tr><td class="mono">-D shop</td><td class="mono">--database</td><td>登录后直接进入哪个数据库</td><td>不进入任何数据库</td></tr>
+</table>
+<div class="note">连本机、默认端口时，只需要 <span class="mono">mysql -u root -p</span>。<b>小写 -p 是密码，大写 -P 是端口</b>，这是最常见的混淆。</div>
+</div></body></html>

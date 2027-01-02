@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">UPDATE 输出里的 matched 和 changed 不一定相同</div>
+<div class="row2"><div class="box c-tool"><h3>真的改了</h3><div class="mono">SET price=13500,<br>stock=stock+5 WHERE id=5</div><p>Rows matched: <b>1</b><br>Changed: <b class="yes">1</b></p></div>
+<div class="box c-oth"><h3>新值和旧值相同</h3><div class="mono">SET price=13500,<br>stock=stock+0 WHERE id=5</div><p>Rows matched: <b>1</b><br>Changed: <b>0</b></p></div></div>
+<table class="t" style="margin-top:10px"><tr><th>matched</th><td>WHERE 找到多少行</td></tr><tr><th>changed</th><td>其中多少行的新值和旧值不同，真正写回了磁盘</td></tr></table>
+<div class="note">matched=0：条件没找到行；matched>0、changed=0：找到了，但值本来就是这样。程序判断「记录存在吗」时要分清两者。</div></div></body></html>

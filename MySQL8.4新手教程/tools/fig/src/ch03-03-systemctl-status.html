@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">systemctl status mysql 的输出怎么看</div>
+<div class="term"><span class="p">ubuntu@web01:~$</span> systemctl status mysql
+<span class="g">●</span> mysql.service - MySQL Community Server
+     Loaded: loaded (/usr/lib/systemd/system/mysql.service; <span class="y">enabled</span>; preset: enabled)
+     Active: <span class="g">active (running)</span> since Fri 2027-01-01 16:05:30 CST; 3min ago
+    Process: 2311 ExecStartPre=/usr/share/mysql/mysql-systemd-start pre (code=exited, status=0/SUCCESS)
+   Main PID: 2319 (mysqld)
+     Status: "Server is operational"
+      Tasks: 35 (limit: 4545)
+     Memory: 366.2M (peak: 380.1M)
+        CPU: 1.502s
+     CGroup: /system.slice/mysql.service
+             └─2319 /usr/sbin/mysqld</div>
+<table class="t" style="margin-top:10px">
+<tr><th>看哪里</th><th>意思</th></tr>
+<tr><td class="mono">enabled</td><td>开机自动启动（Windows 服务的「启动类型：自动」）</td></tr>
+<tr><td class="mono">active (running)</td><td>正在运行（「状态：正在运行」）；停止时是 inactive (dead)，启动失败是 failed</td></tr>
+<tr><td class="mono">Status: "Server is operational"</td><td>mysqld 告诉 systemd：已经可以接受连接</td></tr>
+</table>
+<div class="caption">示意图，与真实界面可能有细节差异</div></div></body></html>

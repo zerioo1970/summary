@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">ALTER TABLE：加列、改列、改名、删列</div>
+<table class="t">
+<tr><th>要做的事</th><th>写法</th></tr>
+<tr><td>加一列（放在 city 后面）</td><td class="mono">ALTER TABLE supplier ADD COLUMN phone VARCHAR(20) NULL COMMENT '电话' AFTER city;</td></tr>
+<tr><td>改类型、长度、NULL、默认值、注释</td><td class="mono">ALTER TABLE supplier MODIFY COLUMN name VARCHAR(100) NOT NULL COMMENT '供应商名称';</td></tr>
+<tr><td>只改列名</td><td class="mono">ALTER TABLE supplier RENAME COLUMN phone TO tel;</td></tr>
+<tr><td>删一列（连同这一列的数据）</td><td class="mono">ALTER TABLE supplier DROP COLUMN tel;</td></tr>
+<tr><td>改表名</td><td class="mono">RENAME TABLE supplier TO vendor;</td></tr>
+</table>
+<div class="note">不写 AFTER 时新列加在最后；写 FIRST 加在最前面。列的顺序只影响 SELECT * 和 DESC 的显示顺序，不影响功能。</div>
+</div></body></html>

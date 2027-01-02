@@ -1,0 +1,7 @@
+$ mysql -u root -p --table --force
+pw Root#2026
+SELECT VERSION() AS version;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch38/examples.sql;
+SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch38/exercises.sql;
+SELECT COUNT(*) AS current_innodb_trx FROM information_schema.innodb_trx WHERE trx_mysql_thread_id=CONNECTION_ID();
+exit

@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">一个 MySQL 服务器 → 多个数据库 → 多张表 → 行和列</div>
+<div class="box c-db">
+<h3>MySQL 服务器（一个 mysqld）</h3>
+<div class="grid g2" style="margin-top:8px">
+  <div class="box" style="background:#fff">
+    <h3>数据库 shop（销售）</h3>
+    <div class="grid g2">
+      <div class="card"><h3>表 product</h3><p>产品</p></div>
+      <div class="card"><h3>表 orders</h3><p>订单</p></div>
+      <div class="card"><h3>表 customer</h3><p>客户</p></div>
+      <div class="card"><h3>……</h3><p>共 7 张表</p></div>
+    </div>
+  </div>
+  <div class="box" style="background:#fff">
+    <h3>数据库 hr（人事）</h3>
+    <div class="grid g2">
+      <div class="card"><h3>表 employee</h3><p>员工</p></div>
+      <div class="card"><h3>表 dept</h3><p>部门</p></div>
+    </div>
+    <p class="small" style="margin-top:8px">另外还有 MySQL 自己用的系统数据库：mysql、sys 等</p>
+  </div>
+</div>
+</div>
+<div class="arrow"><b>↓</b>打开表 product，看到的是行和列</div>
+<table class="data">
+<tr><th>id</th><th>name</th><th>price</th></tr>
+<tr><td>1</td><td>凸阵探头</td><td>12800.00</td></tr>
+<tr class="hl"><td>2</td><td>耦合剂</td><td>35.50</td></tr>
+</table>
+<div class="note">数据库（database）：一组相关的表，一般一个业务系统用一个数据库。<br>表（table）：同一类东西的清单，例如所有产品。<br>行（row）：一个具体的东西，例如红框里的「耦合剂」。列（column）：每个东西都有的一项信息，例如价格 price。</div>
+</div></body></html>

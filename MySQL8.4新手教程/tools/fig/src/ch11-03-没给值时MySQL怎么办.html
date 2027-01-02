@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">INSERT 没给某一列时，MySQL 按这个顺序决定填什么</div>
+<table class="t"><tr><th>列的定义</th><th>product 表的例子</th><th>结果</th></tr>
+<tr><td>AUTO_INCREMENT</td><td class="mono">id</td><td>从计数器取下一个编号</td></tr>
+<tr><td>有 DEFAULT</td><td class="mono">stock DEFAULT 0<br>is_active DEFAULT 1<br>created_at DEFAULT CURRENT_TIMESTAMP</td><td>填默认值 0、1、当前时间</td></tr>
+<tr><td>允许 NULL、没有默认值</td><td class="mono">customer.contact、phone</td><td>填 NULL</td></tr>
+<tr><td>NOT NULL、没有默认值</td><td class="mono">product.code、name、category_id、price</td><td class="no">ERROR 1364，整行不插入</td></tr></table>
+<div class="note">在 VALUES 里写 DEFAULT，也会使用这一列的默认值。写 NULL 则是真的要存「没有值」；NOT NULL 列会拒绝 NULL。</div></div></body></html>

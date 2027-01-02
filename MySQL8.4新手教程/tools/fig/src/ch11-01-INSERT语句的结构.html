@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../common.css"></head><body><div class="fig">
+<div class="title">INSERT：把一行值按列名放进表里</div>
+<div class="term" style="font-size:16px;text-align:center"><span class="y">INSERT INTO product</span> <span class="p">(code, name, category_id, price)</span><br><span class="g">VALUES</span> <span style="color:#f0a27f">('ACC-CART', '移动台车', 4, 2800.00)</span>;</div>
+<div class="arrow"><b>↓</b>第 1 个值给第 1 个列名，第 2 个值给第 2 个列名……</div>
+<table class="t"><tr><th>code</th><th>name</th><th>category_id</th><th>price</th></tr><tr><td>ACC-CART</td><td>移动台车</td><td>4</td><td>2800.00</td></tr></table>
+<div class="note">列名和值必须一一对应，数量相同。列名的顺序可以和表结构不同；值跟着你写出的列名走。没有列出的列由 MySQL 填自动编号、默认值或 NULL。</div></div></body></html>

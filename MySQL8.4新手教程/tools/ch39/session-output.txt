@@ -1,0 +1,131 @@
+PS C:\Users\zhang> mysql -u root -p --table --force
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 7
+Server version: 8.4.13 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SELECT VERSION() AS version, @@log_bin AS log_bin, @@log_bin_trust_function_creators AS trust_creators;
++---------+---------+----------------+
+| version | log_bin | trust_creators |
++---------+---------+----------------+
+| 8.4.13  |       1 |              0 |
++---------+---------+----------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch39/examples.sql;
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 1 row affected (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
++-----------+
+| tax_price |
++-----------+
+|    113.00 |
++-----------+
+1 row in set (0.00 sec)
+
+Query OK, 1 row affected, 1 warning (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 1
+
++----+-----------+---------+
+| id | name      | price   |
++----+-----------+---------+
+|  1 | 监护仪    | 1099.88 |
++----+-----------+---------+
+1 row in set (0.00 sec)
+
++------------+-----------+-----------+----------------+
+| product_id | old_price | new_price | changed_by     |
++------------+-----------+-----------+----------------+
+|          1 |   1000.00 |   1099.88 | root@127.0.0.1 |
++------------+-----------+-----------+----------------+
+1 row in set (0.00 sec)
+
+mysql> SOURCE /projects/sandbox/summary/MySQL8.4新手教程/code/ch39/exercises.sql;
+Query OK, 0 rows affected (0.00 sec)
+
+Database changed
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
++----------------------+
+| log_count_after_name |
++----------------------+
+|                    1 |
++----------------------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+ERROR 1644 (45000): 价格不能为负数
++---------+
+| price   |
++---------+
+| 1099.88 |
++---------+
+1 row in set (0.00 sec)
+
++-----------------------+
+| log_count_after_error |
++-----------------------+
+|                     1 |
++-----------------------+
+1 row in set (0.00 sec)
+
++------------------+-----------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| Function         | sql_mode                                                                                                              | Create Function                                                                                                                                                                                 | character_set_client | collation_connection | Database Collation |
++------------------+-----------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+| f_price_with_tax | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION | CREATE DEFINER=`root`@`127.0.0.1` FUNCTION `f_price_with_tax`(p_price DECIMAL(10,2), p_rate DECIMAL(5,4)) RETURNS decimal(10,2)
+    NO SQL
+    DETERMINISTIC
+RETURN ROUND(p_price*(1+p_rate),2) | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++------------------+-----------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+--------------------+
+1 row in set (0.00 sec)
+
++----------------+--------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-----------------------------------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+| Trigger        | Event  | Table   | Statement                                                                                                                                                                                                | Timing | Created                | sql_mode                                                                                                              | Definer        | character_set_client | collation_connection | Database Collation |
++----------------+--------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-----------------------------------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+| trg_product_bu | UPDATE | product | BEGIN
+  IF NEW.price < 0 THEN SIGNAL SQLSTATE '45000' SET MYSQL_ERRNO=1644, MESSAGE_TEXT='价格不能为负数'; END IF;
+  SET NEW.price=ROUND(NEW.price,2);
+END                                               | BEFORE | 2027-01-01 21:24:23.92 | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION | root@127.0.0.1 | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
+| trg_product_au | UPDATE | product | BEGIN
+  IF NOT (OLD.price <=> NEW.price) THEN
+    INSERT INTO price_log(product_id,old_price,new_price,changed_at,changed_by)
+    VALUES(NEW.id,OLD.price,NEW.price,NOW(),CURRENT_USER());
+  END IF;
+END | AFTER  | 2027-01-01 21:24:23.93 | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION | root@127.0.0.1 | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++----------------+--------+---------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------+------------------------+-----------------------------------------------------------------------------------------------------------------------+----------------+----------------------+----------------------+--------------------+
+2 rows in set (0.00 sec)
+
+mysql> DELIMITER $$
+mysql> CREATE FUNCTION f_bad() RETURNS INT RETURN 1$$
+ERROR 1418 (HY000): This function has none of DETERMINISTIC, NO SQL, or READS SQL DATA in its declaration and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable)
+mysql> DELIMITER ;
+mysql> exit
+Bye
